@@ -2,7 +2,7 @@ using System;
 using HarmonyLib;
 using UnityEngine;
 
-namespace com.github.lhervier.ksp.nmw.core.autostrut
+namespace com.github.lhervier.ksp.nmw.offrails.autostrut
 {
     /// <summary>
     /// Installs the fix once, when KSP starts, when it is enabled: from then on, every autostrut KSP builds in flight holds the
@@ -11,7 +11,7 @@ namespace com.github.lhervier.ksp.nmw.core.autostrut
     [KSPAddon(KSPAddon.Startup.Instantly, true)]
     public class AutoStrutInstaller : MonoBehaviour
     {
-        private const string HarmonyId = "com.github.lhervier.ksp.nmw.core.autostrut";
+        private const string HarmonyId = "com.github.lhervier.ksp.nmw.offrails.autostrut";
 
         private void Start()
         {

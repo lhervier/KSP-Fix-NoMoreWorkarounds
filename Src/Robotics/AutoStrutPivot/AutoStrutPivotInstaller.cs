@@ -2,7 +2,7 @@ using System;
 using HarmonyLib;
 using UnityEngine;
 
-namespace com.github.lhervier.ksp.nmw.core.autostrutpivot
+namespace com.github.lhervier.ksp.nmw.robotics.autostrutpivot
 {
     /// <summary>
     /// Installs the fix when the settings turn it on, once, when KSP starts: from then on, no autostrut of an unlocked
@@ -11,7 +11,7 @@ namespace com.github.lhervier.ksp.nmw.core.autostrutpivot
     [KSPAddon(KSPAddon.Startup.Instantly, true)]
     public class AutoStrutPivotInstaller : MonoBehaviour
     {
-        private const string HarmonyId = "com.github.lhervier.ksp.nmw.core.autostrutpivot";
+        private const string HarmonyId = "com.github.lhervier.ksp.nmw.robotics.autostrutpivot";
 
         private void Start()
         {

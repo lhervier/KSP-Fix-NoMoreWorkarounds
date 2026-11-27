@@ -1,4 +1,4 @@
-namespace com.github.lhervier.ksp.nmw.core.autostrutpivot
+namespace com.github.lhervier.ksp.nmw.robotics.autostrutpivot
 {
     /// <summary>
     /// What the player can set in the AutoStrutPivot node of PluginData/settings.cfg. Read once, when KSP starts.

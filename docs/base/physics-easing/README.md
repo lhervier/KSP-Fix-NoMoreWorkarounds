@@ -231,7 +231,7 @@ Part of [No More Workarounds](../../../README.md): installed with it, see [Insta
 On by default; its node of the settings turns it off ([Settings](#settings)).
 
 It was made and tested with KSP Community Fixes, [Terrain](../../ground/terrain/README.md) and
-[Auto Strut](../auto-strut/README.md) on. Without KSP Community Fixes and its `PartStartStability` patch, nothing
+[Auto Strut](../../off-rails/auto-strut/README.md) on. Without KSP Community Fixes and its `PartStartStability` patch, nothing
 replaces what the easing hid at a flight scene load
 ([What the easing stood in for](#what-the-easing-stood-in-for)).
 

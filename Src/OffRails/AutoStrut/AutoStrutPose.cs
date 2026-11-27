@@ -1,7 +1,7 @@
 using HarmonyLib;
 using UnityEngine;
 
-namespace com.github.lhervier.ksp.nmw.core.autostrut
+namespace com.github.lhervier.ksp.nmw.offrails.autostrut
 {
     /// <summary>
     /// Makes every autostrut built in flight hold its part where the vessel's original layout puts it relative

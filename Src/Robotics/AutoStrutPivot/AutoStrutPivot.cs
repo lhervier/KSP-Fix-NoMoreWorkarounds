@@ -3,7 +3,7 @@ using Expansions.Serenity;
 using HarmonyLib;
 using UnityEngine;
 
-namespace com.github.lhervier.ksp.nmw.core.autostrutpivot
+namespace com.github.lhervier.ksp.nmw.robotics.autostrutpivot
 {
     /// <summary>
     /// Keeps the autostrut of an unlocked robotic part in Heaviest mode on one side of the part's own pivot.

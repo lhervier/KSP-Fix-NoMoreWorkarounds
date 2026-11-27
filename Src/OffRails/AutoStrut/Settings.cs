@@ -1,6 +1,6 @@
 using System;
 
-namespace com.github.lhervier.ksp.nmw.core.autostrut
+namespace com.github.lhervier.ksp.nmw.offrails.autostrut
 {
     /// <summary>How the mod makes a rebuilt autostrut hold the vessel's original shape.</summary>
     internal enum FixMode

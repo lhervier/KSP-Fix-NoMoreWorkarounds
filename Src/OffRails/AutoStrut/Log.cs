@@ -1,9 +1,9 @@
-namespace com.github.lhervier.ksp.nmw.core.autostrutpivot
+namespace com.github.lhervier.ksp.nmw.offrails.autostrut
 {
     /// <summary>Writes to KSP.log for this fix, at its own logLevel: see <see cref="FixLog"/>.</summary>
     internal static class Log
     {
-        public static readonly FixLog Instance = new FixLog("AutoStrutPivot");
+        public static readonly FixLog Instance = new FixLog("AutoStrut");
 
         /// <summary>The level messages are filtered at.</summary>
         public static LogLevel Level

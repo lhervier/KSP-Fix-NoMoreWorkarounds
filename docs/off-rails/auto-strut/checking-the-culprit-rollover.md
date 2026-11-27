@@ -16,7 +16,7 @@ too, to play the protocol by script.
 
 ## The protocol
 
-The save is [rollover-kerbin.sfs](../../../ksp-auto-tests/base/auto-strut/checking-the-culprit-rollover/rollover-kerbin.sfs): a sandbox
+The save is [rollover-kerbin.sfs](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/rollover-kerbin.sfs): a sandbox
 game with a small rover, four medium wheels under a lander cabin, with batteries and solar panels on its
 sides, parked in the grass west of the KSC, facing south. Jebediah Kerman is at the wheel and volunteered
 for every try; Bill Kerman, beside him, did not. Its wheels have their autostrut set to the
@@ -29,18 +29,18 @@ heaviest part, as wheels have by default. Copy the save into the folder of a san
    load the save again and start over.
 5. Note the heading on the navball, wait thirty seconds, and note it again.
 
-Played by [run-rollover.py](../../../ksp-auto-tests/base/auto-strut/automation/run-rollover.py), three tries that count in each install:
+Played by [run-rollover.py](../../../ksp-auto-tests/off-rails/auto-strut/automation/run-rollover.py), three tries that count in each install:
 it takes a screenshot at each reading. Started from the main menu with the save copied into a sandbox game
 `<game>`: `python run-rollover.py --folder <game> --runs 3 --out out`. The heading readings below are the
 ones the navball shows on the screenshots; the mission clock in their top left corner shows the time
-between them. What the script printed, for each series: [on stock](../../../ksp-auto-tests/base/auto-strut/checking-the-culprit-rollover/stock/runs.json),
-[with this mod](../../../ksp-auto-tests/base/auto-strut/checking-the-culprit-rollover/fix/runs.json),
-[in `TwistLimitKSPCF` mode](../../../ksp-auto-tests/base/auto-strut/checking-the-culprit-rollover/twist-limit-kspcf/runs.json),
-[in `TwistLimit` mode](../../../ksp-auto-tests/base/auto-strut/checking-the-culprit-rollover/twist-limit/runs.json); the KSP logs:
-[on stock](../../../ksp-auto-tests/base/auto-strut/checking-the-culprit-rollover/stock/KSP.log.gz),
-[with this mod](../../../ksp-auto-tests/base/auto-strut/checking-the-culprit-rollover/fix/KSP.log.gz),
-[in `TwistLimitKSPCF` mode](../../../ksp-auto-tests/base/auto-strut/checking-the-culprit-rollover/twist-limit-kspcf/KSP.log.gz),
-[in `TwistLimit` mode](../../../ksp-auto-tests/base/auto-strut/checking-the-culprit-rollover/twist-limit/KSP.log.gz).
+between them. What the script printed, for each series: [on stock](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/stock/runs.json),
+[with this mod](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/fix/runs.json),
+[in `TwistLimitKSPCF` mode](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/twist-limit-kspcf/runs.json),
+[in `TwistLimit` mode](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/twist-limit/runs.json); the KSP logs:
+[on stock](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/stock/KSP.log.gz),
+[with this mod](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/fix/KSP.log.gz),
+[in `TwistLimitKSPCF` mode](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/twist-limit-kspcf/KSP.log.gz),
+[in `TwistLimit` mode](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/twist-limit/KSP.log.gz).
 
 ## On stock
 

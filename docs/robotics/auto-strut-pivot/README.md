@@ -93,7 +93,7 @@ parent.
 ## Checking the culprit
 
 KSP 1.12.5 with the Breaking Ground expansion and [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
-1.41.1. The vessel is [Piston-Heaviest.craft](../../../ksp-auto-tests/base/auto-strut-pivot/Piston-Heaviest.craft): a 1P2 hydraulic cylinder as its root part,
+1.41.1. The vessel is [Piston-Heaviest.craft](../../../ksp-auto-tests/robotics/auto-strut-pivot/Piston-Heaviest.craft): a 1P2 hydraulic cylinder as its root part,
 unlocked, autostrut set to *Heaviest part*; under its base, an empty FL-T100 tank and an RC-001S probe core; on its rod,
 a full FL-T200 tank, the heaviest part of the vessel.
 

@@ -22,5 +22,5 @@ either of its modes, it stays where it is, brakes on.
 3. Do it again with this mod installed.
 
 The rover's wheels read a constant sideways speed that does not match any motion of the rover: the part
-holding each wheel reports a velocity it does not have, as described in [the culprit](../../../../docs/base/auto-strut/the-culprit.md),
+holding each wheel reports a velocity it does not have, as described in [the culprit](../../../../docs/off-rails/auto-strut/the-culprit.md),
 and the tyre pushes against it.

@@ -1,7 +1,7 @@
 using HarmonyLib;
 using UnityEngine;
 
-namespace com.github.lhervier.ksp.nmw.core.autostrut
+namespace com.github.lhervier.ksp.nmw.offrails.autostrut
 {
     /// <summary>
     /// Gives every part joint KSP sets up, attach joints and autostruts alike, a twist range of [−177°, +177°]

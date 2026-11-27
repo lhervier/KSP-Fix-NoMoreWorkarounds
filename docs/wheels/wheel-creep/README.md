@@ -136,7 +136,7 @@ Each of the three settings of `settings.cfg` turns the fix of one culprit on or 
 Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
 On by default; its node of the settings turns it off ([Settings](#settings)).
 
-Keep [Terrain](../../ground/terrain/README.md), [Auto Strut](../../base/auto-strut/README.md) and the
+Keep [Terrain](../../ground/terrain/README.md), [Auto Strut](../../off-rails/auto-strut/README.md) and the
 suspension fixes of the [wheels](../README.md) on with it, for the reasons given at the top of this page.
 ## Settings
 

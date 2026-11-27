@@ -12,13 +12,11 @@ the bugs players keep working around, fixed one by one, each with its own switch
 Each fix has its page: the bug, why it matters, the stock code at fault, the fix, and how to see it for yourself. Its
 name is that of its node in the settings. *See it* opens the recording of the bug, in stock KSP, when its page has one.
 
-### Base: the fixes others build on
+### Base: Squad's own workarounds, taken out
 
 | Fix | The bug | |
 |---|---|---|
 | [Physics Easing](docs/base/physics-easing/README.md) | When physics starts on a landed vessel, or after a docking, KSP takes its weight away and brings it back over a few steps: a rover braked on a slope slips and turns as it loads. | |
-| [Auto Strut](docs/base/auto-strut/README.md) | Autostruts rebuilt while a vessel is bent hold it bent. | [See it](docs/base/auto-strut/imgs/why-bent-autostruts-matter/4-turning-on-the-spot.gif) |
-| [Auto Strut Pivot](docs/base/auto-strut-pivot/README.md) | A robotic part set to autostrut to the heaviest part can lock up. | [See it](docs/base/auto-strut-pivot/imgs/auto-strut-pivot.gif) |
 | [Lone Part Mass](docs/base/lone-parts/README.md) | A wheel set down in EVA construction, or a part lying alone when you reload, flies off: KSP makes it weigh tonnes for 3 seconds. | [See it](docs/base/lone-parts/imgs/thesis.gif) |
 
 ### [Ground](docs/ground/README.md)
@@ -73,6 +71,7 @@ name is that of its node in the settings. *See it* opens the recording of the bu
 | [Robotics Strut Drift](docs/robotics/robotics-strut-drift/README.md) | A strut across robotic parts comes loose a little more at each load. | [See it](docs/robotics/robotics-strut-drift/imgs/strut-drift.gif) |
 | [Robotics Tip Gap](docs/robotics/robotics-tip-gap/README.md) | A part at the tip of a robotic part can hang away from it. | [See it](docs/robotics/robotics-tip-gap/imgs/tip-gap.gif) |
 | [Robotics Travel Snap](docs/robotics/robotics-travel-snap/README.md) | A robotic part that was moving when you saved, or when time warp started, snaps when the game resumes. | [See it](docs/robotics/robotics-travel-snap/imgs/load-stock.gif) |
+| [Auto Strut Pivot](docs/robotics/auto-strut-pivot/README.md) | A robotic part set to autostrut to the heaviest part can lock up. | [See it](docs/robotics/auto-strut-pivot/imgs/auto-strut-pivot.gif) |
 
 ### Interface
 
@@ -88,6 +87,7 @@ name is that of its node in the settings. *See it* opens the recording of the bu
 | Fix | The bug | |
 |---|---|---|
 | [Landed Shape](docs/off-rails/landed-shape/README.md) | A vessel standing on the ground jumps when physics starts on it: at load, when time warp stops, when you come within 200 m. | [See it](docs/off-rails/landed-shape/imgs/20-lander-minmus-warp-stock.gif) |
+| [Auto Strut](docs/off-rails/auto-strut/README.md) | Autostruts rebuilt while a vessel is bent hold it bent. | [See it](docs/off-rails/auto-strut/imgs/why-bent-autostruts-matter/4-turning-on-the-spot.gif) |
 
 ### [Common](docs/common/README.md): the services
 
@@ -118,6 +118,11 @@ every load ([Terrain](docs/ground/terrain/README.md)), the weight the game takes
 the game sets from a load it cannot compute ([Fixed Tuning](docs/wheels/fixed-tuning/README.md)), the dampers that
 throw a wheel back ([Damper Bounce](docs/wheels/damper-bounce/README.md)), the tyres that misread their own slide
 ([Wheel Creep](docs/wheels/wheel-creep/README.md))...
+
+KSP has workarounds of its own, put in by Squad to make the game hold still: it takes a vessel's weight away as
+physics starts and brings it back slowly, and it makes a part lying alone weigh tonnes for 3 seconds. Like Parking
+Brake, once the causes are fixed, they get in the way: [Physics Easing](docs/base/physics-easing/README.md) and
+[Lone Part Mass](docs/base/lone-parts/README.md) take them out.
 
 **The two do not work together: with Parking Brake installed, this mod does not work.** Setting the speeds back to
 zero at every step, under the springs of Fixed Tuning, makes a vessel loaded off its resting height rock a little

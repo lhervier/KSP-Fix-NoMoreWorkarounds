@@ -40,7 +40,7 @@ are checked the same way, in [Checking the culprit: a rollover](checking-the-cul
 ## How OriginalPose works
 
 The mod is one Harmony postfix on `Part.SecureAutoStrut`, the stock method that builds an autostrut, in
-[`Src/AutoStrutPose.cs`](../../../Src/Base/AutoStrut/AutoStrutPose.cs). For each new autostrut:
+[`Src/AutoStrutPose.cs`](../../../Src/OffRails/AutoStrut/AutoStrutPose.cs). For each new autostrut:
 
 1. it works out where the vessel's original layout (`Part.orgPos`, `Part.orgRot`) puts the part relative to
    the strut's anchor, the part the strut goes to;
@@ -65,7 +65,7 @@ Like `AutoStrutDrift`, it leaves alone an autostrut that goes through a robotic 
 ## How TwistLimit works
 
 A second postfix, on `PartJoint.SetJointLimits` itself, in
-[`Src/JointTwistLimit.cs`](../../../Src/Base/AutoStrut/JointTwistLimit.cs), does the same for every part joint KSP sets up, as
+[`Src/JointTwistLimit.cs`](../../../Src/OffRails/AutoStrut/JointTwistLimit.cs), does the same for every part joint KSP sets up, as
 it sets it up: attach joints, autostruts, robotic parts' autostruts included. A rigid attachment, whose
 motions are all locked, is left as it is. The joints that robotic parts and docking ports set up for their
 own motion have limits of their own, and are not touched.
