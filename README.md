@@ -22,12 +22,13 @@ are fixed, they do more harm than good.
 | [Physics Easing](docs/base/physics-easing/README.md) | When physics starts on a landed vessel, or after a docking, KSP takes its weight away and brings it back over a few steps: a rover braked on a slope slips and turns as it loads. | |
 | [Lone Part Mass](docs/base/lone-parts/README.md) | A wheel set down in EVA construction, or a part lying alone when you reload, flies off: KSP makes it weigh tonnes for 3 seconds. | [See it](docs/base/lone-parts/imgs/thesis.gif) |
 
-### [Ground](docs/ground/README.md)
+### Ground
 
 KSP builds the ground in single precision, in a frame that moves with your craft: at the scale of a planet, it
 lands a few centimetres off, and differently at each load ([How KSP builds the
 ground](docs/ground/how-ksp-builds-the-ground/README.md)). These fixes place the ground, the buildings, the rocks
-and the surface features where their own coordinates say they are, the same way every time.
+and the surface features where their own coordinates say they are, the same way every time. What they share, and
+the mods they were tried with: [the ground](docs/ground/README.md).
 
 | Fix | The bug | |
 |---|---|---|
@@ -53,10 +54,11 @@ without fighting the tools.
 | [Construction Buttons](docs/construction/construction-buttons/README.md) | Two buttons of the construction mode do not show the mode in use. | |
 | [Ground Anchor](docs/construction/ground-anchor/README.md) | A ground anchor can never be left on the ground: each load raises the anchored base, and the anchor holds it in the air. | |
 
-### [Wheels](docs/wheels/README.md)
+### Wheels
 
 Rovers and landers that bounce, slide or creep, on every body. How KSP sets a suspension, and why it goes
-wrong: [How KSP sets a suspension](docs/wheels/how-ksp-sets-a-suspension/README.md).
+wrong: [How KSP sets a suspension](docs/wheels/how-ksp-sets-a-suspension/README.md); what the fixes of the
+suspensions share: [the wheels](docs/wheels/README.md).
 
 | Fix | The bug | |
 |---|---|---|
@@ -112,9 +114,9 @@ physics: what it rebuilds wrong shows there.
 | [Landed Shape](docs/off-rails/landed-shape/README.md) | A vessel standing on the ground jumps when physics starts on it: at load, when time warp stops, when you come within 200 m. | [See it](docs/off-rails/landed-shape/imgs/20-lander-minmus-warp-stock.gif) |
 | [Auto Strut](docs/off-rails/auto-strut/README.md) | Autostruts rebuilt while a vessel is bent hold it bent. | [See it](docs/off-rails/auto-strut/imgs/why-bent-autostruts-matter/4-turning-on-the-spot.gif) |
 
-### [Common](docs/common/README.md): the services
+### Common: the services
 
-Code several fixes share, without a switch of their own: [Vessel Bodies](docs/common/vessel-bodies/README.md) reads
+Code several fixes share, without a switch of their own ([what they share](docs/common/README.md)): [Vessel Bodies](docs/common/vessel-bodies/README.md) reads
 each vessel as one rigid body for the fixes of the suspensions; [Planet Frame](docs/common/planet-frame/README.md)
 places in double precision for the fixes of the ground.
 
