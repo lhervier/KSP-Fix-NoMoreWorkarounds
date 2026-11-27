@@ -7,31 +7,125 @@ A pack of fixes for stock KSP 1.12, on top of [KSP Community Fixes](https://gith
 the bugs players keep working around, fixed one by one, each with its own switch in
 `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`.
 
-## Why this mod
+## The fixes
+
+Each fix has its page: the bug, why it matters, the stock code at fault, the fix, and how to see it for yourself. Its
+name is that of its node in the settings. *See it* opens the recording of the bug, in stock KSP, when its page has one.
+
+### Base: the fixes others build on
+
+| Fix | The bug | |
+|---|---|---|
+| [Physics Easing](docs/base/physics-easing/README.md) | When physics starts on a landed vessel, or after a docking, KSP takes its weight away and brings it back over a few steps: a rover braked on a slope slips and turns as it loads. | |
+| [Auto Strut](docs/base/auto-strut/README.md) | Autostruts rebuilt while a vessel is bent hold it bent. | [See it](docs/base/auto-strut/imgs/why-bent-autostruts-matter/4-turning-on-the-spot.gif) |
+| [Auto Strut Pivot](docs/base/auto-strut-pivot/README.md) | A robotic part set to autostrut to the heaviest part can lock up. | [See it](docs/base/auto-strut-pivot/imgs/auto-strut-pivot.gif) |
+| [Lone Part Mass](docs/base/lone-parts/README.md) | A wheel set down in EVA construction, or a part lying alone when you reload, flies off: KSP makes it weigh tonnes for 3 seconds. | [See it](docs/base/lone-parts/imgs/thesis.gif) |
+
+### [Ground](docs/ground/README.md)
+
+| Fix | The bug | |
+|---|---|---|
+| [Terrain](docs/ground/terrain/README.md) | The ground under a craft is never built at the same height twice: what stands on it is set down a little off at every load. | |
+| [Statics](docs/ground/statics/README.md) | The runway, the launchpad and the KSC buildings are never placed at the same height twice either, each apart from the ground beside it. | |
+| [Scatter](docs/ground/scatter/README.md) | Rocks, grass and trees float above the ground or sink into it, and jump every 500 m as you drive. | |
+| [Rocs](docs/ground/rocs/README.md) | Breaking Ground's surface features come back at another height at each load, and nudge whatever rests on them. | |
+
+### Construction: EVA construction and the ground anchor
+
+| Fix | The bug | |
+|---|---|---|
+| [Construction Ground](docs/construction/construction-ground/README.md) | Nothing stops a part you move into the ground; the damage shows at the next load. | |
+| [Construction Collider](docs/construction/construction-collider/README.md) | A part switched between the Move and Rotate tools no longer collides with anything once released. | |
+| [Construction Selection Sag](docs/construction/construction-selection-sag/README.md) | A vessel sags onto the part you select with the Move or Rotate tool. | [See it](docs/construction/construction-selection-sag/imgs/selection-sag.gif) |
+| [Construction Warp Fall](docs/construction/construction-warp-fall/README.md) | Warping time with a part in hand makes the physicsless parts fall off. | |
+| [Construction Laser](docs/construction/construction-laser/README.md) | In a game that is not in English, an engineer never welds. | |
+| [Construction Panel Hover](docs/construction/construction-panel-hover/README.md) | A part in hand stays red everywhere after the mouse went over a window. | |
+| [Construction Toolbar](docs/construction/construction-toolbar/README.md) | A click on the Place tool warps time to the next morning. | |
+| [Construction Buttons](docs/construction/construction-buttons/README.md) | Two buttons of the construction mode do not show the mode in use. | |
+| [Ground Anchor](docs/construction/ground-anchor/README.md) | A ground anchor can never be left on the ground: each load raises the anchored base, and the anchor holds it in the air. | |
+
+### [Wheels](docs/wheels/README.md)
+
+| Fix | The bug | |
+|---|---|---|
+| [Damper Bounce](docs/wheels/damper-bounce/README.md) | Heavy rovers on light wheels, and landing legs set down alone, bounce off the ground: think of a rover on Eve. | [See it](docs/wheels/damper-bounce/imgs/bulldozer-stock-eve.gif) |
+| [End-Stop Slide](docs/wheels/end-stop-slide/README.md) | A rover resting on its end-stops slides, sideways on flat ground and down a slope, brakes on. | [See it](docs/wheels/end-stop-slide/imgs/rover.gif) |
+| [Fixed Tuning](docs/wheels/fixed-tuning/README.md) | Suspensions throw light vessels off the ground, and push vessels up when something else carries them. | |
+| [Wheel Creep](docs/wheels/wheel-creep/README.md) | A vessel on its wheels never quite stands still: it creeps, and a rover turns on itself as it comes to rest. | [See it](docs/wheels/wheel-creep/imgs/crane-without-fix.gif) |
+| [Terrain Grip](docs/wheels/terrain-grip/README.md) | Every terrain is ice: wheels and landing legs slide on the regolith of the Mun as on a frozen lake. | [See it](docs/wheels/terrain-grip/imgs/legs-slide.gif) |
+
+### Docking
+
+| Fix | The bug | |
+|---|---|---|
+| [Docking Snap](docs/docking/docking-snap/README.md) | When two vessels dock, KSP snaps one into line with the other at once, sometimes into the ground. | |
+| [Docking Wheel Jump](docs/docking/docking-wheel-jump/README.md) | A vessel standing on its landing legs jumps when it docks. | [See it](docs/docking/docking-wheel-jump/imgs/docking.gif) |
+| [Resource Transfer](docs/docking/resource-transfer/README.md) | The In, Out and Stop buttons of a resource transfer do not always do what they say. | |
+
+### Robotics
+
+| Fix | The bug | |
+|---|---|---|
+| [Robotics Load Shift](docs/robotics/robotics-load-shift/README.md) | On load, a robotic part moves while its vessel is still on rails, and shifts the parts it carries. | |
+| [Robotics Loose Lock](docs/robotics/robotics-loose-lock/README.md) | After a time warp, a locked robotic part can stop holding. | [See it](docs/robotics/robotics-loose-lock/imgs/robotics-loose.gif) |
+| [Robotics Menu Refresh](docs/robotics/robotics-menu-refresh/README.md) | After a load, the window of a robotic part shows controls that do nothing. | [See it](docs/robotics/robotics-menu-refresh/imgs/hinge-stock.gif) |
+| [Robotics Servo Lock](docs/robotics/robotics-servo-lock/README.md) | A hinge that stands still can refuse to lock. | [See it](docs/robotics/robotics-servo-lock/imgs/robotics-servo-lock.gif) |
+| [Robotics Strut Drift](docs/robotics/robotics-strut-drift/README.md) | A strut across robotic parts comes loose a little more at each load. | [See it](docs/robotics/robotics-strut-drift/imgs/strut-drift.gif) |
+| [Robotics Tip Gap](docs/robotics/robotics-tip-gap/README.md) | A part at the tip of a robotic part can hang away from it. | [See it](docs/robotics/robotics-tip-gap/imgs/tip-gap.gif) |
+| [Robotics Travel Snap](docs/robotics/robotics-travel-snap/README.md) | A robotic part that was moving when you saved, or when time warp started, snaps when the game resumes. | [See it](docs/robotics/robotics-travel-snap/imgs/load-stock.gif) |
+
+### Interface
+
+| Fix | The bug | |
+|---|---|---|
+| [Brakes Button](docs/interface/brakes-button/README.md) | A click on the lower left of the brakes button does nothing. | |
+| [Map Filter](docs/interface/map-filter/README.md) | In the map view, a click on the tab of the vessel filters toggles a filter instead of opening them. | |
+| [Map Icon Circling](docs/interface/map-icon-circling/README.md) | In time warp, the map icon of a landed vessel circles around its place. | [See it](docs/interface/map-icon-circling/imgs/circling.gif) |
+| [Tracking Selection](docs/interface/tracking-selection/README.md) | In the tracking station, the top row of the list looks selected while nothing is, and a hidden vessel stays selected. | |
+
+### Off-rails
+
+| Fix | The bug | |
+|---|---|---|
+| [Landed Shape](docs/off-rails/landed-shape/README.md) | A vessel standing on the ground jumps when physics starts on it: at load, when time warp stops, when you come within 200 m. | [See it](docs/off-rails/landed-shape/imgs/20-lander-minmus-warp-stock.gif) |
+
+### [Common](docs/common/README.md): the services
+
+Code several fixes share, without a switch of their own: [Vessel Bodies](docs/common/vessel-bodies/README.md) reads
+each vessel as one rigid body for the fixes of the suspensions; [Planet Frame](docs/common/planet-frame/README.md)
+places in double precision for the fixes of the ground.
+
+### Compat: the patches to other mods
+
+`KopernicusCompat` and `KerbalKonstructsCompat` patch these two mods, when they are installed, so that they cope
+with the [Statics](docs/ground/statics/README.md) fix; `BurstPQSCompat` leaves BurstPQS the bodies it builds itself.
+See [It changes how some stock objects are organised](#it-changes-how-some-stock-objects-are-organised).
+
+## ⚠️ Read this before you jump in
 
 What follows is told again, in more detail, in the pages of the fixes. It is repeated here on purpose: this page
 alone should say what you take on by installing the mod.
 
-### It makes some mods unnecessary: a tribute to Parking Brake
+### It does not work with Parking Brake: a tribute
 
 [Parking Brake](https://github.com/jarosm/KSP-ParkingBrake) is a great mod. For years, it is the one I used to make
 the world of KSP hold still: it sets the speed of every part of a braked vessel back to zero at every physics step,
-and a parked rover, a base on its legs or a lander stays where it is. But it treats the symptoms. This mod goes after
-their causes, one by one: the ground that moves at every load ([Terrain](docs/ground/terrain/README.md)), the weight
-the game takes away or fakes when physics starts ([Physics Easing](docs/base/physics-easing/README.md),
-[Lone Part Mass](docs/base/lone-parts/README.md)), the springs the game sets from a load it cannot compute
-([Fixed Tuning](docs/wheels/fixed-tuning/README.md)), the dampers that throw a wheel back
-([Damper Bounce](docs/wheels/damper-bounce/README.md)), the tyres that misread their own slide
+and a parked rover, a base on its legs or a lander stays where it is. But it only treats the symptoms, and only while
+the brake is on: it never could make a rover stand on Eve. Release the parking brake, and the rover was bouncing
+again, breaking its wheels, out of control. This mod goes after the causes, one by one: the ground that moves at
+every load ([Terrain](docs/ground/terrain/README.md)), the weight the game takes away or fakes when physics starts
+([Physics Easing](docs/base/physics-easing/README.md), [Lone Part Mass](docs/base/lone-parts/README.md)), the springs
+the game sets from a load it cannot compute ([Fixed Tuning](docs/wheels/fixed-tuning/README.md)), the dampers that
+throw a wheel back ([Damper Bounce](docs/wheels/damper-bounce/README.md)), the tyres that misread their own slide
 ([Wheel Creep](docs/wheels/wheel-creep/README.md))...
 
-With the causes fixed, Parking Brake has nothing left to hold, and the two do not work together: setting the speeds
-back to zero at every step, under the springs of Fixed Tuning, makes a vessel loaded off its resting height rock a
-little harder at each step, until it leaves the ground. Remove Parking Brake when you install this mod. Thank you
-for those years of stable bases.
+**The two do not work together: with Parking Brake installed, this mod does not work.** Setting the speeds back to
+zero at every step, under the springs of Fixed Tuning, makes a vessel loaded off its resting height rock a little
+harder at each step, until it leaves the ground. Remove Parking Brake when you install this mod.
 
 ### It changes how some stock objects are organised
 
-To place the statics (the KSC buildings, the launch sites) in double precision, the
+So that the statics (the KSC buildings, the runway, the launch sites) come back at the same height at every load, the
 [Statics](docs/ground/statics/README.md) fix takes them out of the terrain sphere they hang from; the
 [Scatter](docs/ground/scatter/README.md) and [Rocs](docs/ground/rocs/README.md) fixes move the objects that hold the
 rocks, the grass and the surface features. A mod that looks for those objects where stock puts them can break. Two
@@ -45,8 +139,11 @@ did:
 When they are installed, both are patched (the `KopernicusCompat` and `KerbalKonstructsCompat` nodes of the
 settings). Their pages give the small change in each mod's own code that would make the patch unnecessary; it will be
 proposed to them as a pull request if this mod finds its players. The fixes of the ground were tried with Kopernicus,
-Kerbal Konstructs, Real Solar System, Parallax and BurstPQS; other mods were not: if one misbehaves around rocks,
-grass or trees, turn the Scatter fix off.
+Kerbal Konstructs, Real Solar System, Parallax and BurstPQS; other mods were not.
+
+**If you find another mod it breaks, [open an issue](https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/issues)
+right away**, and I will see whether it can be fixed. Meanwhile, if one misbehaves around rocks, grass or trees, turn
+the Scatter fix off.
 
 ### It changes the gameplay, on purpose
 
@@ -65,12 +162,13 @@ aligned.
 
 **Suspensions: [Fixed Tuning](docs/wheels/fixed-tuning/README.md).** KSP sets the spring of every wheel and landing
 leg at every physics step, from the vessel's mass shared among the wheels on the ground. That only works while the
-wheels alone carry the vessel. As soon as something else carries part of it (a base the rover is docked to, standing
-on its own legs; more wheels on uneven ground than needed to stand), how much each wheel carries can no longer be
-computed from the masses: it depends on how far each spring was already pushed in, on the vessel's history. Engineers
-call such a support *statically indeterminate*: the case cannot be computed. KSP computes it anyway, wrongly, and the
-springs it sets push the vessel around: a lander docked to an anchored base rises on its legs, rovers bounce, and the
-springs, set again at every step, feed oscillations.
+springs alone carry the vessel. As soon as something rigid carries part of it, how much each wheel carries can no
+longer be computed from the masses: it depends on how far each spring was already pushed in, on the vessel's history.
+That rigid support can be a base the rover is docked to, standing on its own legs; or a suspension pressed down to
+its end-stop, which then carries its load like a stilt, whatever its spring says. Engineers call such a support
+*statically indeterminate*: the case cannot be computed. KSP computes it anyway, wrongly, and the springs it sets
+push the vessel around: a lander docked to an anchored base rises on its legs, rovers bounce, and the springs, set
+again at every step, feed oscillations.
 
 Real suspensions mostly avoid it: a coil spring has a fixed stiffness. The ones that adjust to the load, as KSP does,
 are the height-levelling air suspensions, and they have the same flaw: a lorry trailer backed against a loading dock
@@ -80,8 +178,9 @@ trailers have a valve to let the air out before loading.
 So Fixed Tuning hands the springs to you: each suspension has its spring, in kN/m, and its damping ratio, and nothing
 changes them behind your back. A window, from the toolbar, computes them for you, for a body and a mass, in the
 editor or in flight, and levels a vessel standing on the ground: the same idea as what KSP does at every step, done
-once, when you ask. [Damper Bounce](docs/wheels/damper-bounce/README.md) and
-[End-Stop Slide](docs/wheels/end-stop-slide/README.md) take care of the rest of the bouncing.
+once, when you ask. A suspension on its end-stop is then handled by [End-Stop Slide](docs/wheels/end-stop-slide/README.md),
+which tells the tyres the weight the end-stop carries, and [Damper Bounce](docs/wheels/damper-bounce/README.md) takes
+care of the rest of the bouncing.
 
 ### It costs some performance
 
@@ -116,52 +215,6 @@ the game.
 
 The mod targets KSP 1.12.5. Its next step is [KSP 1.13, KSP Retooled](https://github.com/KSP1Retooled/retooled), the
 community continuation of KSP 1.
-
-## The fixes
-
-Each fix has its page, named after its node in the settings; a service is code several fixes share, without a
-switch of its own.
-
-- **Base**, the fixes others build on: [Physics Easing](docs/base/physics-easing/README.md),
-  [Auto Strut](docs/base/auto-strut/README.md), [Auto Strut Pivot](docs/base/auto-strut-pivot/README.md),
-  [Lone Part Mass](docs/base/lone-parts/README.md).
-- **[Ground](docs/ground/README.md)**: [Terrain](docs/ground/terrain/README.md),
-  [Statics](docs/ground/statics/README.md), [Scatter](docs/ground/scatter/README.md),
-  [Rocs](docs/ground/rocs/README.md); how KSP builds the ground:
-  [How KSP builds the ground](docs/ground/how-ksp-builds-the-ground/README.md).
-- **Construction**, EVA construction and the ground anchor:
-  [Construction Buttons](docs/construction/construction-buttons/README.md),
-  [Construction Collider](docs/construction/construction-collider/README.md),
-  [Construction Ground](docs/construction/construction-ground/README.md),
-  [Construction Laser](docs/construction/construction-laser/README.md),
-  [Construction Panel Hover](docs/construction/construction-panel-hover/README.md),
-  [Construction Selection Sag](docs/construction/construction-selection-sag/README.md),
-  [Construction Toolbar](docs/construction/construction-toolbar/README.md),
-  [Construction Warp Fall](docs/construction/construction-warp-fall/README.md),
-  [Ground Anchor](docs/construction/ground-anchor/README.md).
-- **[Wheels](docs/wheels/README.md)**: [Fixed Tuning](docs/wheels/fixed-tuning/README.md),
-  [Damper Bounce](docs/wheels/damper-bounce/README.md), [End-Stop Slide](docs/wheels/end-stop-slide/README.md),
-  [Wheel Creep](docs/wheels/wheel-creep/README.md), [Terrain Grip](docs/wheels/terrain-grip/README.md); how KSP
-  sets a suspension: [How KSP sets a suspension](docs/wheels/how-ksp-sets-a-suspension/README.md).
-- **Docking**: [Docking Snap](docs/docking/docking-snap/README.md),
-  [Docking Wheel Jump](docs/docking/docking-wheel-jump/README.md),
-  [Resource Transfer](docs/docking/resource-transfer/README.md).
-- **Robotics**: [Robotics Load Shift](docs/robotics/robotics-load-shift/README.md),
-  [Robotics Loose Lock](docs/robotics/robotics-loose-lock/README.md),
-  [Robotics Menu Refresh](docs/robotics/robotics-menu-refresh/README.md),
-  [Robotics Servo Lock](docs/robotics/robotics-servo-lock/README.md),
-  [Robotics Strut Drift](docs/robotics/robotics-strut-drift/README.md),
-  [Robotics Tip Gap](docs/robotics/robotics-tip-gap/README.md),
-  [Robotics Travel Snap](docs/robotics/robotics-travel-snap/README.md).
-- **Interface**: [Brakes Button](docs/interface/brakes-button/README.md),
-  [Map Filter](docs/interface/map-filter/README.md),
-  [Map Icon Circling](docs/interface/map-icon-circling/README.md),
-  [Tracking Selection](docs/interface/tracking-selection/README.md).
-- **Off-rails**: [Landed Shape](docs/off-rails/landed-shape/README.md).
-- **[Common](docs/common/README.md)**, the services: [Planet Frame](docs/common/planet-frame/README.md),
-  [Vessel Bodies](docs/common/vessel-bodies/README.md).
-- **Compat**, the patches to other mods: `KopernicusCompat`, `KerbalKonstructsCompat` and `BurstPQSCompat`,
-  described with the [statics](docs/ground/statics/README.md) and the [terrain](docs/ground/terrain/README.md).
 
 ## Installing
 
