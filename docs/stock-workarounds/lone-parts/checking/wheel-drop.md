@@ -12,9 +12,9 @@ instrument and KSP-Util-MCPServer — and this mod, or not. The game is played i
 ## The protocol
 
 Unzip the save into the folder of a sandbox game and load it:
-[`wheel-drop-kerbin.sfs.zip`](../../../../ksp-auto-tests/base/lone-parts/checking/wheel-drop/wheel-drop-kerbin.sfs.zip), Bill Kerman
+[`wheel-drop-kerbin.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/wheel-drop-kerbin.sfs.zip), Bill Kerman
 on EVA on the grass north-west of the runway, between two rovers, Jebediah Kerman beside him to help lift
-the wheel; or [`wheel-drop-mun.sfs.zip`](../../../../ksp-auto-tests/base/lone-parts/checking/wheel-drop/wheel-drop-mun.sfs.zip), Récas
+the wheel; or [`wheel-drop-mun.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/wheel-drop-mun.sfs.zip), Récas
 Kerman on EVA next to a crane on the Mun. Then, by hand, five times:
 
 1. load the save;
@@ -22,11 +22,11 @@ Kerman on EVA next to a crane on the Mun. Then, by hand, five times:
    Mun), and click the ground a few metres away: the wheel drops there;
 3. wait 15 seconds, set the wheel as target, and *Record*.
 
-The campaign is played by [`run-wheel-drop.py`](../../../../ksp-auto-tests/base/lone-parts/automation/run-wheel-drop.py), which
+The campaign is played by [`run-wheel-drop.py`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/run-wheel-drop.py), which
 does what the protocol asks, the same wheel and the same spot at every drop, and takes a screenshot of the
 scene 4.5 seconds after each drop and one of the table at the end. In each install, the log of the session,
 what the script printed and every line it recorded are in
-[`docs/lone-parts/diag/checking/wheel-drop/`](../../../../ksp-auto-tests/base/lone-parts/checking/wheel-drop/).
+[`docs/lone-parts/diag/checking/wheel-drop/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/).
 
 ## On Kerbin
 

@@ -185,7 +185,7 @@ it by hand, with the mod and without:
 Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
 On by default; its node of the settings turns it off ([Settings](#settings)).
 
-Keep [Terrain](../../ground/terrain/README.md), [Physics Easing](../../base/physics-easing/README.md) and the
+Keep [Terrain](../../ground/terrain/README.md), [Physics Easing](../../stock-workarounds/physics-easing/README.md) and the
 fixes of the [wheels](../../wheels/README.md) on with it: see [Why it matters](#why-it-matters).
 
 ## Settings

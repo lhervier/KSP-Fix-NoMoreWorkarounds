@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-namespace com.github.lhervier.ksp.nmw.core.lonepartmass
+namespace com.github.lhervier.ksp.nmw.stockworkarounds.lonepartmass
 {
     /// <summary>
     /// Lets a part lying alone on the ground settle with its own mass.

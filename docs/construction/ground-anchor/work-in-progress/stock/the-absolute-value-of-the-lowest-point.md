@@ -11,11 +11,11 @@ takes the absolute value of the lowest point of a craft: with its origin below i
 put back 4.2 cm higher than it was placed ([The anchor's model](../../the-culprit.md#the-anchors-model)).
 
 The anchor is not the only part it moves. In
-[Checking parts lying alone: on the runway](../../../../base/lone-parts/checking/runway.md), two OX-STAT photovoltaic
+[Checking parts lying alone: on the runway](../../../../stock-workarounds/lone-parts/checking/runway.md), two OX-STAT photovoltaic
 panels lying alone on the runway go 107 mm up and fall back at every load, with this mod as installed and
 with `enabled = false` in the `LonePartMass` node alike. `KSP.log` names the pass each time, 20 lines in each of the two
 sessions, one per panel and per load
-([`runway-fix.log.gz`](../../../../../ksp-auto-tests/base/lone-parts/checking/runway/runway-fix.log.gz)):
+([`runway-fix.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/runway-fix.log.gz)):
 
 ```
 [Panneaux photovoltaïques OX-STAT]: ground contact! - error. Moving Vessel  up 0.107m
@@ -33,14 +33,14 @@ moved whatever the distance.
 - **The lift is set by the part, not by the ground.** With this mod, the line reads `up 0.107m` 39 times
   out of 40 and `up 0.108m` once, over the two sessions: the runway comes back where it was, and the lift is
   the same at every load. On stock, the same line reads from `up 0.101m` to `up 0.135m`, 18 times out of 20
-  ([`runway-stock.log.gz`](../../../../../ksp-auto-tests/base/lone-parts/checking/runway/runway-stock.log.gz)): the runway moving at
+  ([`runway-stock.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/runway-stock.log.gz)): the runway moving at
   every load adds to the lift or takes from it, and at the load where it came back lower, the move fell under
   the 10 cm the pass ignores and the panels were left where they were.
 - **It depends on how the part lies.** A part has its origin below its colliders in one position only: a
   panel lying the other way round, or standing, keeps its origin above its lowest point, and the pass leaves
   it alone. None of the six parts lying alone on the Mun, in
-  [Checking parts lying alone: loading the same save](../../../../base/lone-parts/checking/loading.md), has the line in
-  [`loading-fix.log.gz`](../../../../../ksp-auto-tests/base/lone-parts/checking/loading/loading-fix.log.gz).
+  [Checking parts lying alone: loading the same save](../../../../stock-workarounds/lone-parts/checking/loading.md), has the line in
+  [`loading-fix.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/loading-fix.log.gz).
 - **Not measured yet**, and to be read with an instrument: that the panel is lifted in one step, at its first
   physics step, rather than pushed out by the physics; and how deep its origin lies below its collider, which
   the reading above puts at half of 107 mm.
@@ -76,7 +76,7 @@ Before taking it away, what it is for has to be found. It is not written anywher
   higher than it rested starts above the ground even when the ground comes back a few centimetres higher;
   on stock's ground, that is what keeps it from being pushed out. If that is what the absolute value is for,
   it is no longer needed with this mod's ground, as for
-  [the extra mass of the parts lying alone](../../../../base/lone-parts/the-culprit.md#stocks-answer-the-extra-mass).
+  [the extra mass of the parts lying alone](../../../../stock-workarounds/lone-parts/the-culprit.md#stocks-answer-the-extra-mass).
 - **Against that reading:** the lowest point is measured on the craft alone, not against the ground, and the
   pass already finds the ground with a ray cast at load. What the absolute value adds depends on the part's
   model, not on how far the ground moved, and it only reaches the parts whose origin lies below their

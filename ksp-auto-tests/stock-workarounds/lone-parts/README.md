@@ -1,6 +1,6 @@
 # The runs: parts lying alone
 
-Part of [Terrain Precision Fix](../../../docs/ground/README.md), [parts lying alone](../../../docs/base/lone-parts/README.md): the saves, the scripts and the `KSP.log` of every session ([filtered](../../common/ground/README.md)), on stock, with this mod and one of its settings turned off, and with this mod as installed. The scripts are in [`automation/`](automation).
+Part of [Terrain Precision Fix](../../../docs/ground/README.md), [parts lying alone](../../../docs/stock-workarounds/lone-parts/README.md): the saves, the scripts and the `KSP.log` of every session ([filtered](../../common/ground/README.md)), on stock, with this mod and one of its settings turned off, and with this mod as installed. The scripts are in [`automation/`](automation).
 
 KSP 1.12.5 on Windows, played in French, `GameData` holding Harmony, ModuleManager, KSP Community Fixes
 1.41.1, KSP Diag - Landed Vessel, KSP-Util-MCPServer, and this mod or not. Each configuration is a single
@@ -10,7 +10,7 @@ session of KSP. Unzip a save into the folder of a sandbox game and load it from 
 
 [`lone-parts-mun.sfs.zip`](checking/loading/lone-parts-mun.sfs.zip), loaded ten times per configuration by
 [`run-lone-parts.py`](automation/run-lone-parts.py). Read in
-[Checking parts lying alone: loading the same save](../../../docs/base/lone-parts/checking/loading.md).
+[Checking parts lying alone: loading the same save](../../../docs/stock-workarounds/lone-parts/checking/loading.md).
 
 - on stock: [`loading-stock.log.gz`](checking/loading/loading-stock.log.gz),
   [`loading-stock-script.txt`](checking/loading/loading-stock-script.txt),
@@ -30,7 +30,7 @@ session of KSP. Unzip a save into the folder of a sandbox game and load it from 
 [`wheel-drop-kerbin.sfs.zip`](checking/wheel-drop/wheel-drop-kerbin.sfs.zip) and
 [`wheel-drop-mun.sfs.zip`](checking/wheel-drop/wheel-drop-mun.sfs.zip), five drops per configuration by
 [`run-wheel-drop.py`](automation/run-wheel-drop.py). Read in
-[Checking parts lying alone: a wheel dropped in EVA construction](../../../docs/base/lone-parts/checking/wheel-drop.md).
+[Checking parts lying alone: a wheel dropped in EVA construction](../../../docs/stock-workarounds/lone-parts/checking/wheel-drop.md).
 In [`checking/wheel-drop/`](checking/wheel-drop/), for each body (`kerbin`, `mun`) and each configuration
 (`stock`, `no-lone-part-mass`, `fix`): `wheel-drop-<body>-<configuration>.log.gz`, `-script.txt` and
 `-lines.json`.
@@ -40,7 +40,7 @@ In [`checking/wheel-drop/`](checking/wheel-drop/), for each body (`kerbin`, `mun
 [`lone-parts-runway.sfs.zip`](checking/runway/lone-parts-runway.sfs.zip), made around the rover of
 [`Diag2-Rover.craft`](checking/runway/Diag2-Rover.craft), loaded ten times per configuration by
 [`run-lone-parts.py`](automation/run-lone-parts.py). Read in
-[Checking parts lying alone: on the runway](../../../docs/base/lone-parts/checking/runway.md). In
+[Checking parts lying alone: on the runway](../../../docs/stock-workarounds/lone-parts/checking/runway.md). In
 [`checking/runway/`](checking/runway/), for each configuration (`stock`, `no-lone-part-mass`, `fix`):
 `runway-<configuration>.log.gz`, `-script.txt` and `-lines.json`.
 
@@ -49,4 +49,4 @@ In [`checking/wheel-drop/`](checking/wheel-drop/), for each body (`kerbin`, `mun
 [`landing-leg-kerbin.sfs.zip`](limits/landing-leg/landing-leg-kerbin.sfs.zip) and
 [`landing-leg-minmus.sfs.zip`](limits/landing-leg/landing-leg-minmus.sfs.zip), a leg set down by hand in EVA construction,
 without this mod, with it, and with it and Suspension Bounce Fix. Read in
-[A landing leg set down alone](../../../docs/base/lone-parts/limits/stock/a-landing-leg-set-down-alone.md).
+[A landing leg set down alone](../../../docs/stock-workarounds/lone-parts/limits/stock/a-landing-leg-set-down-alone.md).

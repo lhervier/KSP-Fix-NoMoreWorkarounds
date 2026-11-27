@@ -83,7 +83,7 @@ of 26.3 cm. Settings: `fixGroundAnchor…`.
 Not a rounding: for 3 seconds, stock makes a part lying alone far heavier, which throws a wheel up. The mod removes
 that weight: a wheel alone on the Mun rises 13 to 15 mm at a load, not 1.3 to 13.7 m. Setting: `LonePartMass`.
 
-**→ Full chapter: [Parts lying alone](../base/lone-parts/README.md)**
+**→ Full chapter: [Parts lying alone](../stock-workarounds/lone-parts/README.md)**
 
 ## Checked
 

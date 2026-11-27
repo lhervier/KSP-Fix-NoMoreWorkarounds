@@ -6,7 +6,7 @@ What is left to do, and only that.
 
 Everything already measured is in [the ground's README](docs/ground/README.md) and its pages, one folder per
 fixed object (`docs/ground/terrain`, `statics`, `scatter`, `rocs`, `docs/construction/ground-anchor`,
-`docs/base/lone-parts`) plus [docs/common](docs/common/README.md), each with its runs under
+`docs/stock-workarounds/lone-parts`) plus [docs/common](docs/common/README.md), each with its runs under
 [ksp-auto-tests/](ksp-auto-tests/) (the performance runs in
 [ksp-auto-tests/common/ground/perfs/](ksp-auto-tests/common/ground/perfs)) and in the repositories of the Diags; no
 result is recorded here. **The tests still to play are not here either**: they are in the *Work in progress* of

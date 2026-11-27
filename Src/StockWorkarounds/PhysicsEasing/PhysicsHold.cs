@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace com.github.lhervier.ksp.nmw.core.physicseasing
+namespace com.github.lhervier.ksp.nmw.stockworkarounds.physicseasing
 {
     /// <summary>
     /// Holds a landed or splashed vessel with wheels still as it leaves the rails, until its wheels hold it, then lets

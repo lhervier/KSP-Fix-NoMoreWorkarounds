@@ -1,4 +1,4 @@
-namespace com.github.lhervier.ksp.nmw.core.lonepartmass
+namespace com.github.lhervier.ksp.nmw.stockworkarounds.lonepartmass
 {
     /// <summary>
     /// What the player can set in the LonePartMass node of PluginData/settings.cfg. Read once, when KSP starts.

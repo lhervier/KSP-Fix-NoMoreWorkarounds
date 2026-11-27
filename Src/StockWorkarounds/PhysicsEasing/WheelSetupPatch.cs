@@ -1,7 +1,7 @@
 using HarmonyLib;
 using ModuleWheels;
 
-namespace com.github.lhervier.ksp.nmw.core.physicseasing
+namespace com.github.lhervier.ksp.nmw.stockworkarounds.physicseasing
 {
     /// <summary>
     /// As soon as the game builds a wheel, keeps its part held still while its vessel is.

@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-namespace com.github.lhervier.ksp.nmw.core.physicseasing
+namespace com.github.lhervier.ksp.nmw.stockworkarounds.physicseasing
 {
     /// <summary>
     /// Skips every physics easing of the game: a vessel leaving the rails landed or splashed, and a vessel just docked,

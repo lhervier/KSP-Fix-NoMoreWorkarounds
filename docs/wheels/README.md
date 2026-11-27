@@ -80,9 +80,9 @@ its graph of each suspension's compression at every physics step:
 Part of [No More Workarounds](../../README.md): installed with it, see [Installing](../../README.md#installing). Each
 fix is on by default, and turned off in its node of the settings.
 
-The fixes of the suspensions rely on two others, on by default: [Lone Part Mass](../base/lone-parts/README.md),
+The fixes of the suspensions rely on two others, on by default: [Lone Part Mass](../stock-workarounds/lone-parts/README.md),
 which removes the 4 t, or 20 t below 0.8 g, that `ModuleCargoPart.MakePartSettle` gives a part placed alone for its
-first seconds on the ground; and [Physics Easing](../base/physics-easing/README.md): without it, the game takes the
+first seconds on the ground; and [Physics Easing](../stock-workarounds/physics-easing/README.md): without it, the game takes the
 weight off a vessel when physics starts and brings it back over a few physics steps, while its wheels are built and
 its tyres take hold of the ground: a rover braked on a slope slips and turns as it loads. Physics Easing gives the
 vessel its full weight at once, and holds a vessel on wheels or landing legs still until they hold it.

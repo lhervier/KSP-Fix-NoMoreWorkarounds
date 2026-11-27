@@ -12,15 +12,15 @@ the bugs players keep working around, fixed one by one, each with its own switch
 Each fix has its page: the bug, why it matters, the stock code at fault, the fix, and how to see it for yourself. Its
 name is that of its node in the settings. *See it* opens the recording of the bug, in stock KSP, when its page has one.
 
-### Base: Squad's own workarounds, taken out
+### Stock workarounds: Squad's own, taken out
 
 Squad put these in to make the game hold still, while the causes stayed. Once the ground and the suspensions
 are fixed, they do more harm than good.
 
 | Fix | The bug | |
 |---|---|---|
-| [Physics Easing](docs/base/physics-easing/README.md) | When physics starts on a landed vessel, or after a docking, KSP takes its weight away and brings it back over a few steps: a rover braked on a slope slips and turns as it loads. | |
-| [Lone Part Mass](docs/base/lone-parts/README.md) | A wheel set down in EVA construction, or a part lying alone when you reload, flies off: KSP makes it weigh tonnes for 3 seconds. | [See it](docs/base/lone-parts/imgs/thesis.gif) |
+| [Physics Easing](docs/stock-workarounds/physics-easing/README.md) | When physics starts on a landed vessel, or after a docking, KSP takes its weight away and brings it back over a few steps: a rover braked on a slope slips and turns as it loads. | |
+| [Lone Part Mass](docs/stock-workarounds/lone-parts/README.md) | A wheel set down in EVA construction, or a part lying alone when you reload, flies off: KSP makes it weigh tonnes for 3 seconds. | [See it](docs/stock-workarounds/lone-parts/imgs/thesis.gif) |
 
 ### Ground
 
@@ -139,15 +139,15 @@ and a parked rover, a base on its legs or a lander stays where it is. But it onl
 the brake is on: it never could make a rover stand on Eve. Release the parking brake, and the rover was bouncing
 again, breaking its wheels, out of control. This mod goes after the causes, one by one: the ground that moves at
 every load ([Terrain](docs/ground/terrain/README.md)), the weight the game takes away or fakes when physics starts
-([Physics Easing](docs/base/physics-easing/README.md), [Lone Part Mass](docs/base/lone-parts/README.md)), the springs
+([Physics Easing](docs/stock-workarounds/physics-easing/README.md), [Lone Part Mass](docs/stock-workarounds/lone-parts/README.md)), the springs
 the game sets from a load it cannot compute ([Fixed Tuning](docs/wheels/fixed-tuning/README.md)), the dampers that
 throw a wheel back ([Damper Bounce](docs/wheels/damper-bounce/README.md)), the tyres that misread their own slide
 ([Wheel Creep](docs/wheels/wheel-creep/README.md))...
 
 KSP has workarounds of its own, put in by Squad to make the game hold still: it takes a vessel's weight away as
 physics starts and brings it back slowly, and it makes a part lying alone weigh tonnes for 3 seconds. Like Parking
-Brake, once the causes are fixed, they get in the way: [Physics Easing](docs/base/physics-easing/README.md) and
-[Lone Part Mass](docs/base/lone-parts/README.md) take them out.
+Brake, once the causes are fixed, they get in the way: [Physics Easing](docs/stock-workarounds/physics-easing/README.md) and
+[Lone Part Mass](docs/stock-workarounds/lone-parts/README.md) take them out.
 
 **The two do not work together: with Parking Brake installed, this mod does not work.** Setting the speeds back to
 zero at every step, under the springs of Fixed Tuning, makes a vessel loaded off its resting height rock a little

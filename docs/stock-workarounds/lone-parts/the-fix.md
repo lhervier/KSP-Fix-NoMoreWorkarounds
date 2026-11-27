@@ -15,7 +15,7 @@ part's mass, it gives the part its own mass back, the one `MakePartSettle` kept 
 coroutine raises the mass before it first waits, so the part never goes through a physics step with the
 extra mass. Three seconds later, the coroutine gives back the same mass, and nothing changes. It has a
 setting of its own, `LonePartMass`, on by default, and lives in
-[`Src/LonePartMassFix.cs`](../../../Src/Base/LonePartMass/LonePartMassFix.cs).
+[`Src/LonePartMassFix.cs`](../../../Src/StockWorkarounds/LonePartMass/LonePartMassFix.cs).
 
 At `logLevel = Debug`, the log says it for each part given its mass back:
 

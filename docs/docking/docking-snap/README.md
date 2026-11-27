@@ -98,7 +98,7 @@ with the mod and without:
 Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
 On by default; its node of the settings turns it off ([Settings](#settings)).
 
-**Keep [Physics Easing](../../base/physics-easing/README.md) on.** After a docking, the game takes the weight of
+**Keep [Physics Easing](../../stock-workarounds/physics-easing/README.md) on.** After a docking, the game takes the weight of
 the docked vessel away and brings it back over a few physics steps, to soften its snap: with nothing moved, this
 only makes a vessel on wheels bounce. Physics Easing skips it.
 

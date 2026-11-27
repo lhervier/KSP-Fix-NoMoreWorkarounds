@@ -8,7 +8,7 @@ session, without this mod and with it, in a `diag` folder in the folder of each 
 - [the scatter](../../ground/scatter/README.md), read in [the scatter](../../../docs/ground/scatter/README.md);
 - [the ROCs](../../ground/rocs/README.md), read in [the ROCs](../../../docs/ground/rocs/README.md);
 - [the ground anchor](../../construction/ground-anchor/README.md), read in [the ground anchor](../../../docs/construction/ground-anchor/README.md);
-- [parts lying alone](../../base/lone-parts/README.md), read in [parts lying alone](../../../docs/base/lone-parts/README.md);
+- [parts lying alone](../../stock-workarounds/lone-parts/README.md), read in [parts lying alone](../../../docs/stock-workarounds/lone-parts/README.md);
 - [this mod's safeguard](../planet-frame/README.md), read in [Planet Frame](../../../docs/common/planet-frame/README.md);
 - and here, what the fixes share: Principia and the [performance runs](perfs/README.md), read in
   [what the fixes share](../../../docs/common/README.md).

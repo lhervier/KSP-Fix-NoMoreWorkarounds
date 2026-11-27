@@ -2,7 +2,7 @@ using System;
 using HarmonyLib;
 using UnityEngine;
 
-namespace com.github.lhervier.ksp.nmw.core.physicseasing
+namespace com.github.lhervier.ksp.nmw.stockworkarounds.physicseasing
 {
     /// <summary>
     /// Reads the settings and installs the patches, once, when KSP starts, when the fix is enabled: from then on, the game no longer eases any
@@ -11,7 +11,7 @@ namespace com.github.lhervier.ksp.nmw.core.physicseasing
     [KSPAddon(KSPAddon.Startup.Instantly, true)]
     public class PhysicsEasingInstaller : MonoBehaviour
     {
-        private const string HarmonyId = "com.github.lhervier.ksp.nmw.core.physicseasing";
+        private const string HarmonyId = "com.github.lhervier.ksp.nmw.stockworkarounds.physicseasing";
 
         private void Start()
         {

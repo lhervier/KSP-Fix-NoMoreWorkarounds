@@ -9,9 +9,9 @@ script are those of [Loading the same save](loading.md).
 
 ## The protocol
 
-Unzip [`lone-parts-runway.sfs.zip`](../../../../ksp-auto-tests/base/lone-parts/checking/runway/lone-parts-runway.sfs.zip) into the
+Unzip [`lone-parts-runway.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/lone-parts-runway.sfs.zip) into the
 folder of a sandbox game and load it: Bill Kerman on EVA on the runway of the KSC, next to the rover of
-[`Diag2-Rover.craft`](../../../../ksp-auto-tests/base/lone-parts/checking/runway/Diag2-Rover.craft), and around them six parts
+[`Diag2-Rover.craft`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/Diag2-Rover.craft), and around them six parts
 lying alone, each a craft of a single part, taken off the rover in EVA construction and dropped there: two
 OX-STAT photovoltaic panels, two Z-400 batteries and two TR-2L rover wheels. Then, by hand, ten times:
 
@@ -23,9 +23,9 @@ OX-STAT photovoltaic panels, two Z-400 batteries and two TR-2L rover wheels. The
 
 *The save loaded with this mod as installed, 5.5 seconds in.*
 
-The campaign is played by [`run-lone-parts.py`](../../../../ksp-auto-tests/base/lone-parts/automation/run-lone-parts.py). In
+The campaign is played by [`run-lone-parts.py`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/run-lone-parts.py). In
 each install, the log of the session, what the script printed and every line it recorded are in
-[`docs/lone-parts/diag/checking/runway/`](../../../../ksp-auto-tests/base/lone-parts/checking/runway/). With this mod as installed,
+[`docs/lone-parts/diag/checking/runway/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/). With this mod as installed,
 the log has the line of the fix 60 times, once for each part at each load; none in the two other installs.
 
 ## On stock

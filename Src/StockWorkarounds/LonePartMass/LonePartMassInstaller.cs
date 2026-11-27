@@ -2,7 +2,7 @@ using System;
 using HarmonyLib;
 using UnityEngine;
 
-namespace com.github.lhervier.ksp.nmw.core.lonepartmass
+namespace com.github.lhervier.ksp.nmw.stockworkarounds.lonepartmass
 {
     /// <summary>
     /// Installs the fix once, when KSP starts, when the settings turn it on: a part lying alone on the ground settles with its own mass.
@@ -10,7 +10,7 @@ namespace com.github.lhervier.ksp.nmw.core.lonepartmass
     [KSPAddon(KSPAddon.Startup.Instantly, true)]
     public class LonePartMassInstaller : MonoBehaviour
     {
-        private const string HarmonyId = "com.github.lhervier.ksp.nmw.core.lonepartmass";
+        private const string HarmonyId = "com.github.lhervier.ksp.nmw.stockworkarounds.lonepartmass";
 
         private void Start()
         {

@@ -1,4 +1,4 @@
-namespace com.github.lhervier.ksp.nmw.core.physicseasing
+namespace com.github.lhervier.ksp.nmw.stockworkarounds.physicseasing
 {
     /// <summary>
     /// What the player can set in the PhysicsEasing node of PluginData/settings.cfg. Read once, when KSP starts.

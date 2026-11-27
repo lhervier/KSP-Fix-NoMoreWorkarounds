@@ -15,7 +15,7 @@ the same way every time. What a player with a long-running save should expect:
   repair once the ground is stable, where in stock the next loading draws the ground under it again;
 - **a part lying alone can pop up higher than in stock at that one loading**: it is pushed out of the
   ground under its own mass, without the extra mass stock gives it
-  ([Parts lying alone: limits and solutions](../base/lone-parts/README.md#existing-saves)).
+  ([Parts lying alone: limits and solutions](../stock-workarounds/lone-parts/README.md#existing-saves)).
 
 Seen on the Moon under Real Solar System: a craft saved without this mod, loaded once and saved again
 with it (`reload-moon-rss-resave.sfs`), then loaded 42 times with it. What tells is Real Solar System's

@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-namespace com.github.lhervier.ksp.nmw.core.physicseasing
+namespace com.github.lhervier.ksp.nmw.stockworkarounds.physicseasing
 {
     /// <summary>
     /// Gives the orbit of a vessel <see cref="PhysicsHold"/> holds still the velocity of a vessel at rest on the
