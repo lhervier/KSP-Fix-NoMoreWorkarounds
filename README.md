@@ -14,12 +14,20 @@ name is that of its node in the settings. *See it* opens the recording of the bu
 
 ### Base: Squad's own workarounds, taken out
 
+Squad put these in to make the game hold still, while the causes stayed. Once the ground and the suspensions
+are fixed, they do more harm than good.
+
 | Fix | The bug | |
 |---|---|---|
 | [Physics Easing](docs/base/physics-easing/README.md) | When physics starts on a landed vessel, or after a docking, KSP takes its weight away and brings it back over a few steps: a rover braked on a slope slips and turns as it loads. | |
 | [Lone Part Mass](docs/base/lone-parts/README.md) | A wheel set down in EVA construction, or a part lying alone when you reload, flies off: KSP makes it weigh tonnes for 3 seconds. | [See it](docs/base/lone-parts/imgs/thesis.gif) |
 
 ### [Ground](docs/ground/README.md)
+
+KSP builds the ground in single precision, in a frame that moves with your craft: at the scale of a planet, it
+lands a few centimetres off, and differently at each load ([How KSP builds the
+ground](docs/ground/how-ksp-builds-the-ground/README.md)). These fixes place the ground, the buildings, the rocks
+and the surface features where their own coordinates say they are, the same way every time.
 
 | Fix | The bug | |
 |---|---|---|
@@ -29,6 +37,9 @@ name is that of its node in the settings. *See it* opens the recording of the bu
 | [Rocs](docs/ground/rocs/README.md) | Breaking Ground's surface features come back at another height at each load, and nudge whatever rests on them. | |
 
 ### Construction: EVA construction and the ground anchor
+
+The construction mode of Breaking Ground, and the ground anchor: building a base on the ground, part by part,
+without fighting the tools.
 
 | Fix | The bug | |
 |---|---|---|
@@ -44,6 +55,9 @@ name is that of its node in the settings. *See it* opens the recording of the bu
 
 ### [Wheels](docs/wheels/README.md)
 
+Rovers and landers that bounce, slide or creep, on every body. How KSP sets a suspension, and why it goes
+wrong: [How KSP sets a suspension](docs/wheels/how-ksp-sets-a-suspension/README.md).
+
 | Fix | The bug | |
 |---|---|---|
 | [Damper Bounce](docs/wheels/damper-bounce/README.md) | Heavy rovers on light wheels, and landing legs set down alone, bounce off the ground: think of a rover on Eve. | [See it](docs/wheels/damper-bounce/imgs/bulldozer-stock-eve.gif) |
@@ -54,6 +68,8 @@ name is that of its node in the settings. *See it* opens the recording of the bu
 
 ### Docking
 
+Docking two vessels, on the ground above all, without making either of them jump.
+
 | Fix | The bug | |
 |---|---|---|
 | [Docking Snap](docs/docking/docking-snap/README.md) | When two vessels dock, KSP snaps one into line with the other at once, sometimes into the ground. | |
@@ -61,6 +77,8 @@ name is that of its node in the settings. *See it* opens the recording of the bu
 | [Resource Transfer](docs/docking/resource-transfer/README.md) | The In, Out and Stop buttons of a resource transfer do not always do what they say. | |
 
 ### Robotics
+
+The robotic parts of Breaking Ground, across loads and time warp: what moves, what lets go, what locks up.
 
 | Fix | The bug | |
 |---|---|---|
@@ -75,6 +93,8 @@ name is that of its node in the settings. *See it* opens the recording of the bu
 
 ### Interface
 
+Clicks that do not reach what you click on, and what the screen shows wrong.
+
 | Fix | The bug | |
 |---|---|---|
 | [Brakes Button](docs/interface/brakes-button/README.md) | A click on the lower left of the brakes button does nothing. | |
@@ -83,6 +103,9 @@ name is that of its node in the settings. *See it* opens the recording of the bu
 | [Tracking Selection](docs/interface/tracking-selection/README.md) | In the tracking station, the top row of the list looks selected while nothing is, and a hidden vessel stays selected. | |
 
 ### Off-rails
+
+When a vessel comes off rails (a load, the end of time warp, coming within 200 m of it), KSP rebuilds its
+physics: what it rebuilds wrong shows there.
 
 | Fix | The bug | |
 |---|---|---|
