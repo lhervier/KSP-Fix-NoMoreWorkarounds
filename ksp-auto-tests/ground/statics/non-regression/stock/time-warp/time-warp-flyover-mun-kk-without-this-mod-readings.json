@@ -1,0 +1,68 @@
+[
+ {
+  "step": 1,
+  "arrival": "loaded",
+  "launchpad": false,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 74571.95390204302,
+   "warpRate": 1,
+   "vessel": {
+    "id": "3f2e19ca-72a8-4c2d-9305-66eb914c7040",
+    "name": "Capsule",
+    "situation": "LANDED",
+    "packed": false,
+    "body": "Mun",
+    "latitude": -0.27727229983342533,
+    "longitude": -132.9520549791595,
+    "altitude": 5976.972319758439,
+    "heightFromTerrain": 0.31250718235969543,
+    "surfaceSpeed": 2.675201844164788e-05,
+    "heading": 73.80385765744501,
+    "pitch": 89.9436962869082,
+    "brakes": false,
+    "sas": true,
+    "localTime": 0.298143951580476,
+    "solarDay": 141115.38529617633
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 5976659.813256236,
+   "ComputedTerrainMm": 5949050.907813536
+  }
+ },
+ {
+  "step": 2,
+  "arrival": "after pass 1",
+  "launchpad": false,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 74780.30170310034,
+   "warpRate": 1,
+   "vessel": {
+    "id": "3f2e19ca-72a8-4c2d-9305-66eb914c7040",
+    "name": "Capsule",
+    "situation": "LANDED",
+    "packed": false,
+    "body": "Mun",
+    "latitude": -0.2772723002063088,
+    "longitude": -132.95205497970719,
+    "altitude": 5976.961641468864,
+    "heightFromTerrain": 0.31250497698783875,
+    "surfaceSpeed": 3.0135573876038153e-05,
+    "heading": 73.90088637004506,
+    "pitch": 89.94383747694702,
+    "brakes": false,
+    "sas": true,
+    "localTime": 0.29962078899254185,
+    "solarDay": 141115.38529617633
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 5976649.136884254,
+   "ComputedTerrainMm": 5949050.907668629
+  }
+ }
+]

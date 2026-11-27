@@ -1,0 +1,177 @@
+[
+ {
+  "scenario": "crane-rest",
+  "save": "SuspensionBounceCraneMunAuto",
+  "windowInFront": [
+   false,
+   false,
+   false
+  ],
+  "parkedStill": null,
+  "measure": [
+   1795380115.7684762,
+   1795380150.7692091
+  ],
+  "cost": [],
+  "speed": 0.0006691224459848754,
+  "heading": [
+   176.69764544944886,
+   176.76313490426685
+  ]
+ },
+ {
+  "scenario": "crane-end-stops",
+  "save": "SuspensionBounceCraneMunAuto",
+  "windowInFront": [
+   false,
+   false,
+   false
+  ],
+  "parkedStill": null,
+  "measure": [
+   1795380253.9639108,
+   1795380288.964148
+  ],
+  "cost": [],
+  "speed": 0.09674464181938955,
+  "heading": [
+   175.5250629068688,
+   174.19231400029557
+  ]
+ },
+ {
+  "scenario": "rover-driving",
+  "save": "SuspensionBounceRoverFlat",
+  "windowInFront": [
+   false,
+   false,
+   false
+  ],
+  "parkedStill": null,
+  "measure": [
+   1795380324.621676,
+   1795380359.6222765
+  ],
+  "cost": [
+   {
+    "steps": 500.0,
+    "suspensions": 4.0,
+    "total": 134.1,
+    "wheels": 86.5,
+    "mod": 47.6,
+    "dampers": 20.8,
+    "endStops": 26.8,
+    "records": 4.0,
+    "solver": 0.0,
+    "solverRuns": 0.0
+   },
+   {
+    "steps": 501.0,
+    "suspensions": 4.0,
+    "total": 136.5,
+    "wheels": 87.4,
+    "mod": 49.2,
+    "dampers": 21.6,
+    "endStops": 27.6,
+    "records": 4.1,
+    "solver": 0.0,
+    "solverRuns": 0.0
+   },
+   {
+    "steps": 501.0,
+    "suspensions": 4.0,
+    "total": 136.7,
+    "wheels": 86.8,
+    "mod": 49.9,
+    "dampers": 22.4,
+    "endStops": 27.4,
+    "records": 4.2,
+    "solver": 0.0,
+    "solverRuns": 0.0
+   }
+  ],
+  "speed": 30.02727465402162,
+  "heading": [
+   201.11870723514411,
+   200.9717232224257
+  ]
+ },
+ {
+  "scenario": "rover-end-stops-driving",
+  "save": "SuspensionBounceEndStopsFlat",
+  "windowInFront": [
+   false,
+   false,
+   false
+  ],
+  "parkedStill": null,
+  "measure": [
+   1795380388.8372438,
+   1795380423.8373451
+  ],
+  "cost": [
+   {
+    "steps": 500.0,
+    "suspensions": 4.0,
+    "total": 174.0,
+    "wheels": 82.9,
+    "mod": 91.1,
+    "dampers": 14.3,
+    "endStops": 76.8,
+    "records": 4.0,
+    "solver": 30.9,
+    "solverRuns": 500.0
+   }
+  ],
+  "speed": 30.233193862498975,
+  "heading": [
+   201.02176529552167,
+   200.94840592760687
+  ]
+ },
+ {
+  "scenario": "light-rover-eve",
+  "save": "SuspensionBounceLightRoverEve",
+  "windowInFront": [
+   false,
+   false,
+   false
+  ],
+  "parkedStill": null,
+  "measure": [
+   1795380457.8884208,
+   1795380492.8890326
+  ],
+  "cost": [
+   {
+    "steps": 501.0,
+    "suspensions": 4.0,
+    "total": 1043.7,
+    "wheels": 994.3,
+    "mod": 49.3,
+    "dampers": 19.1,
+    "endStops": 30.2,
+    "records": 2.6,
+    "solver": 0.0,
+    "solverRuns": 0.0
+   },
+   {
+    "steps": 500.0,
+    "suspensions": 4.0,
+    "total": 1048.7,
+    "wheels": 998.9,
+    "mod": 49.7,
+    "dampers": 19.0,
+    "endStops": 30.7,
+    "records": 2.6,
+    "solver": 0.0,
+    "solverRuns": 0.0
+   }
+  ],
+  "speed": 7.429425333934533e-05,
+  "heading": [
+   71.5813984831687,
+   71.57811879603868
+  ]
+ }
+]

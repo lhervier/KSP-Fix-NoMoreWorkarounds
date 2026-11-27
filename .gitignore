@@ -1,0 +1,4 @@
+obj/
+GameData/KSPFixNoMoreWorkarounds/*.dll
+GameData/*.zip
+__pycache__/

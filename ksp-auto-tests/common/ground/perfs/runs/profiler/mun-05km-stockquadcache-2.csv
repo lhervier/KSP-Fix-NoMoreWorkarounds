@@ -1,0 +1,34 @@
+Statistic;Mean;Median;Worst 25%;Worst 1%
+FPS;96.0;94.8;86.3;28.3
+Frame time;10.42;10.54;11.59;35.36
+Profiler overhead;0.46;0.40;0.53;1.55
+Frame init;0.03;0.02;0.03;0.05
+Target framerate;0.02;0.01;0.02;0.03
+EarlyUpdate;0.09;0.09;0.11;0.17
+FixedUpdate;1.35;2.22;2.59;4.20
+FixedUpdate usercode;0.62;0.60;0.72;1.51
+Physics;1.97;1.93;2.01;3.17
+Coroutines;0.02;0.02;0.02;0.03
+PreUpdate;0.08;0.06;0.10;0.16
+OnMouse events;0.06;0.05;0.08;0.14
+Update;2.88;1.89;2.12;25.16
+Update;1.22;1.17;1.29;1.62
+Coroutines;1.94;1.30;1.36;24.65
+LateUpdate;0.66;0.64;0.67;0.86
+LateUpdate;0.54;0.52;0.55;0.69
+PostLateUpdate;4.88;4.46;5.85;6.60
+UGUI;0.15;0.13;0.14;0.41
+Audio;0.09;0.09;0.10;0.14
+Renderers;0.88;0.24;1.68;1.88
+Mesh skinning;0.01;0.00;0.00;0.04
+UGUI geometry;0.06;0.06;0.07;0.15
+Render;3.63;3.62;3.85;4.37
+VSync;0.06;0.06;0.07;0.11
+Cameras render;3.50;3.49;3.71;4.22
+OnGUI;0.02;0.02;0.02;0.05
+EndOfFrame Coroutines;0.00;0.00;0.00;0.01
+Fixed calls / frame;0.52;1.00;1.00;2.00
+FixedUpdate loop;1.34;2.23;2.59;3.09
+FixedUpdate usercode;0.32;0.41;0.61;0.89
+Physics;1.01;1.75;1.94;2.43
+Coroutines;0.01;0.01;0.02;0.02

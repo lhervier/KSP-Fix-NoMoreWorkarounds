@@ -1,0 +1,48 @@
+01:50:09 closed: dialog 'IntroKSC', pressing 'Merci, j'ai compris'
+01:50:12 Research and Development upgraded to level 2 of 3, 454900 funds left
+01:50:14 Research and Development upgraded to level 3 of 3, 285900 funds left
+01:50:20 21 nodes researched, 2517 science left
+01:50:21 closed: RnD
+01:50:42 01 launched from the space centre: ground under craft 77341.943 mm, KSP computes 74039.222 mm: +3302.721 mm, PRELAUNCH
+01:50:42 case revert-to-launch: Revert to Launch, twice.
+01:50:56 02 revert to launch 1: ground under craft 77356.183 mm, KSP computes 74039.222 mm: +3316.961 mm, PRELAUNCH
+01:51:10 03 revert to launch 2: ground under craft 77806.067 mm, KSP computes 74039.222 mm: +3766.845 mm, PRELAUNCH
+01:51:10 case quicksave: A quicksave (F5), then a quickload of it (F9), twice.
+01:51:24 04 quickload 1: ground under craft 77519.417 mm, KSP computes 74039.222 mm: +3480.195 mm, PRELAUNCH
+01:51:38 05 quickload 2: ground under craft 77668.664 mm, KSP computes 74039.222 mm: +3629.442 mm, PRELAUNCH
+01:51:38 case space-centre: The space centre, the screen of each of its buildings, then the tracking station, and the craft flown from there.
+01:51:49 screenshot 06-space-centre-from-flight.png
+01:51:53 screenshot 07-open-AstronautComplex.png
+01:51:54 closed: AstronautComplex
+01:51:59 screenshot 08-open-RnD.png
+01:52:00 closed: RnD
+01:52:05 screenshot 09-open-MissionControl.png
+01:52:06 closed: MissionControl
+01:52:11 screenshot 10-open-Administration.png
+01:52:12 closed: Administration
+01:52:17 closed: dialog 'IntroTS', pressing 'Compris !'
+01:52:18 screenshot 11-tracking-station.png
+01:52:32 12 flown from the tracking station: ground under craft 77791.383 mm, KSP computes 74039.222 mm: +3752.161 mm, PRELAUNCH
+01:52:32 case vab: The Vehicle Assembly Building, entered through its building at the space centre, and a launch from it.
+01:52:44 closed: dialog 'IntroVAB', pressing 'Compris !'
+01:52:45 screenshot 13-vab-from-space-centre.png
+01:53:01 14 launched from the VAB: ground under craft 77498.997 mm, KSP computes 74039.222 mm: +3459.775 mm, PRELAUNCH
+01:53:01 case revert-to-vab: Revert to Vehicle Assembly Building, and a launch from it.
+01:53:05 screenshot 15-vab-after-revert.png
+01:53:21 16 launched after a revert to the VAB: ground under craft 77738.774 mm, KSP computes 74039.222 mm: +3699.552 mm, LANDED
+01:53:21 case recovery: Recover, the recovery report closed, and a launch from the space centre.
+01:53:29 recovered: {"location": "\u00c0 Aire de lancement", "factor": "100.0% "}
+01:53:32 screenshot 17-recovery-report.png
+01:53:33 closed: recovery report
+01:53:37 screenshot 18-space-centre-after-recovery.png
+01:53:52 19 launched after a recovery: ground under craft 77704.040 mm, KSP computes 74039.222 mm: +3664.818 mm, LANDED
+01:53:52 case main-menu: Quit to Main Menu, and the game loaded back into the flight of the craft.
+01:53:56 screenshot 20-main-menu.png
+01:54:10 21 loaded from the main menu: ground under craft 77941.000 mm, KSP computes 74039.222 mm: +3901.777 mm, LANDED
+01:54:10 case another-body: A trip to another body: a second craft launched from the SPH, sent around it, and back to the launchpad craft.
+01:54:22 screenshot 22-sph-from-space-centre.png
+01:54:38 23 second craft launched from the SPH onto the runway: ground under craft 77944.792 mm, KSP computes 74039.223 mm: +3905.569 mm, PRELAUNCH
+01:54:45 screenshot 24-second-craft-around-moon.png
+01:54:59 25 switched to from around Moon: ground under craft 77505.020 mm, KSP computes 74039.222 mm: +3465.798 mm, LANDED
+01:55:00 screenshot 26-table.png
+01:55:00 done: 12 arrivals in flight, 11 of them on the launchpad, in D:\ksp-dev\campagnes\2026-10-12-scene-changes-rss\stock\run

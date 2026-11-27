@@ -1,0 +1,15 @@
+00:58:14 closed: dialog 'IntroKSC', pressing 'Merci, j'ai compris'
+00:58:38 01 launched onto the runway: ground under craft 69034.026 mm, KSP computes 64785.048 mm: +4248.978 mm, PRELAUNCH
+00:58:41 screenshot 02-launched.png
+00:58:42 warping at 100000x
+00:58:44 back to normal time at UT 127915
+00:58:54 03 after 3 days at the highest rate: ground under craft 69034.015 mm, KSP computes 64785.048 mm: +4248.966 mm, PRELAUNCH
+00:58:57 screenshot 04-after-warp.png
+00:59:07 warped 9389 s, to local time 0.900
+00:59:29 05 at night: ground under craft 69033.927 mm, KSP computes 64785.048 mm: +4248.879 mm, PRELAUNCH
+00:59:33 screenshot 06-night.png
+00:59:47 warped 12935 s, to local time 0.500
+01:00:09 07 at noon: ground under craft 69034.047 mm, KSP computes 64785.048 mm: +4248.999 mm, PRELAUNCH
+01:00:12 screenshot 08-noon.png
+01:00:13 screenshot 09-table.png
+01:00:21 done: 4 readings, in D:\ksp-dev\campagnes\2026-10-12-time-warp\stock\run

@@ -1,0 +1,398 @@
+[
+ {
+  "step": 1,
+  "arrival": "launched from the space centre",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64811.13999999822,
+   "warpRate": 1,
+   "vessel": {
+    "id": "bb4e8d13-99f2-49eb-a038-485e59aff128",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.608392468228647,
+    "longitude": -80.59975201451253,
+    "altitude": 82.661027636379,
+    "heightFromTerrain": 5.040095329284668,
+    "surfaceSpeed": 0.00022920708035485676,
+    "heading": 183.71265000239052,
+    "pitch": 89.98346713419049,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5248201685814141,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77620.9321077913,
+   "ComputedTerrainMm": 74039.2220877111
+  }
+ },
+ {
+  "step": 2,
+  "arrival": "revert to launch 1",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64811.459999998166,
+   "warpRate": 1,
+   "vessel": {
+    "id": "bb4e8d13-99f2-49eb-a038-485e59aff128",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.60839248418812,
+    "longitude": -80.59975201392199,
+    "altitude": 82.66097588185221,
+    "heightFromTerrain": 5.040060043334961,
+    "surfaceSpeed": 2.1528760296671325e-05,
+    "heading": 353.28795120297497,
+    "pitch": 89.99528785663911,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5248238710825829,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77620.91672979295,
+   "ComputedTerrainMm": 74039.2220877111
+  }
+ },
+ {
+  "step": 3,
+  "arrival": "revert to launch 2",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64811.75999999812,
+   "warpRate": 1,
+   "vessel": {
+    "id": "bb4e8d13-99f2-49eb-a038-485e59aff128",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.608392494690268,
+    "longitude": -80.59975201505918,
+    "altitude": 82.66101498901844,
+    "heightFromTerrain": 5.0400776863098145,
+    "surfaceSpeed": 9.694374410881715e-05,
+    "heading": 354.23695215577266,
+    "pitch": 89.98183210358262,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5248273421727322,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77620.93876581639,
+   "ComputedTerrainMm": 74039.2220877111
+  }
+ },
+ {
+  "step": 4,
+  "arrival": "quickload 1",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64822.85999999634,
+   "warpRate": 1,
+   "vessel": {
+    "id": "bb4e8d13-99f2-49eb-a038-485e59aff128",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.608392464617072,
+    "longitude": -80.5997520186193,
+    "altitude": 82.66102355439216,
+    "heightFromTerrain": 5.0401082038879395,
+    "surfaceSpeed": 0.00029787710471404776,
+    "heading": 195.2368432653991,
+    "pitch": 89.98134729496077,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5249557726152667,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77620.91573607177,
+   "ComputedTerrainMm": 74039.2220877111
+  }
+ },
+ {
+  "step": 5,
+  "arrival": "quickload 2",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64822.85999999634,
+   "warpRate": 1,
+   "vessel": {
+    "id": "bb4e8d13-99f2-49eb-a038-485e59aff128",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.608392464667247,
+    "longitude": -80.59975201859085,
+    "altitude": 82.66106018517166,
+    "heightFromTerrain": 5.040106773376465,
+    "surfaceSpeed": 0.0002892894686145678,
+    "heading": 195.17218059271985,
+    "pitch": 89.98141386149922,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5249557726153457,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77620.95390539616,
+   "ComputedTerrainMm": 74039.2220877111
+  }
+ },
+ {
+  "step": 12,
+  "arrival": "flown from the tracking station",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64854.379999991295,
+   "warpRate": 1,
+   "vessel": {
+    "id": "bb4e8d13-99f2-49eb-a038-485e59aff128",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.608392486610573,
+    "longitude": -80.59975201705561,
+    "altitude": 82.66099351365119,
+    "heightFromTerrain": 5.0400872230529785,
+    "surfaceSpeed": 0.00014629105555609773,
+    "heading": 347.169369990595,
+    "pitch": 89.99003225248663,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5253204688235718,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77620.908472687,
+   "ComputedTerrainMm": 74039.2220877111
+  }
+ },
+ {
+  "step": 14,
+  "arrival": "launched from the VAB",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64870.35999998874,
+   "warpRate": 1,
+   "vessel": {
+    "id": "1da9c03f-8cda-458f-8854-71fe5a378654",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.60839320198813,
+    "longitude": -80.5997448182498,
+    "altitude": 82.66104330215603,
+    "heightFromTerrain": 5.040090084075928,
+    "surfaceSpeed": 3.2226350584666596e-05,
+    "heading": 2.944059803407904,
+    "pitch": 89.99114115252176,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5255053823908462,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77620.95298338681,
+   "ComputedTerrainMm": 74039.22208864242
+  }
+ },
+ {
+  "step": 16,
+  "arrival": "launched after a revert to the VAB",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64870.379999988734,
+   "warpRate": 1,
+   "vessel": {
+    "id": "94de06f0-7699-44ba-aedf-1f03183b6745",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.608391092952015,
+    "longitude": -80.59974360485056,
+    "altitude": 82.66113587282598,
+    "heightFromTerrain": 5.040102481842041,
+    "surfaceSpeed": 6.088832906754173e-05,
+    "heading": 26.199064182645586,
+    "pitch": 89.98612223460343,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5255056171676205,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77621.03405594826,
+   "ComputedTerrainMm": 74039.22208864242
+  }
+ },
+ {
+  "step": 19,
+  "arrival": "launched after a recovery",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64894.9599999848,
+   "warpRate": 1,
+   "vessel": {
+    "id": "9430dcb7-5441-4e65-9cb3-fddcc10ee0d5",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.60839218542812,
+    "longitude": -80.5997427193871,
+    "altitude": 82.66109881736338,
+    "heightFromTerrain": 5.040055751800537,
+    "surfaceSpeed": 0.00012739825430461727,
+    "heading": 154.98186637480126,
+    "pitch": 89.99548174290527,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5257900178731084,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77621.043484658,
+   "ComputedTerrainMm": 74039.22208864242
+  }
+ },
+ {
+  "step": 21,
+  "arrival": "loaded from the main menu",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64906.05999998302,
+   "warpRate": 1,
+   "vessel": {
+    "id": "9430dcb7-5441-4e65-9cb3-fddcc10ee0d5",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.608392184970413,
+    "longitude": -80.59974271952449,
+    "altitude": 82.66111606452614,
+    "heightFromTerrain": 5.0400848388671875,
+    "surfaceSpeed": 7.857744218561399e-05,
+    "heading": 136.39118522586264,
+    "pitch": 89.99482964322763,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5259184483255929,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77621.03367317468,
+   "ComputedTerrainMm": 74039.22208864242
+  }
+ },
+ {
+  "step": 23,
+  "arrival": "second craft launched from the SPH onto the runway",
+  "launchpad": false,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64922.11999998045,
+   "warpRate": 1,
+   "vessel": {
+    "id": "c101211a-7add-4ef6-a6a7-b1a84564e25f",
+    "name": "Diag3-Rover",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.612838862739036,
+    "longitude": -80.61614455071111,
+    "altitude": 78.64430884178728,
+    "heightFromTerrain": 0.7438766956329346,
+    "surfaceSpeed": 0.00015664018638306587,
+    "heading": 90.0130205008212,
+    "pitch": -0.00489193565138775,
+    "brakes": true,
+    "sas": false,
+    "localTime": 0.5260587068792814,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77900.38734767586,
+   "ComputedTerrainMm": 74039.2233422026
+  }
+ },
+ {
+  "step": 25,
+  "arrival": "switched to from around Moon",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 64938.55999997782,
+   "warpRate": 1,
+   "vessel": {
+    "id": "9430dcb7-5441-4e65-9cb3-fddcc10ee0d5",
+    "name": "Diag3-Rocket",
+    "situation": "LANDED",
+    "packed": false,
+    "body": "Earth",
+    "latitude": 28.60839218365689,
+    "longitude": -80.5997427220596,
+    "altitude": 82.66108838748187,
+    "heightFromTerrain": 5.04008674621582,
+    "surfaceSpeed": 0.00010622895321682169,
+    "heading": 151.65361522300853,
+    "pitch": 89.99487393691156,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.5262944834286346,
+    "solarDay": 86399.99796525008
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 77621.00388668478,
+   "ComputedTerrainMm": 74039.22208864242
+  }
+ }
+]

@@ -1,0 +1,398 @@
+[
+ {
+  "step": 1,
+  "arrival": "launched from the space centre",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3611.11999999999,
+   "warpRate": 1,
+   "vessel": {
+    "id": "f79bab93-8e8f-4b20-a1f4-a84b73a4c810",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.09717842232211675,
+    "longitude": -74.55768886737837,
+    "altitude": 72.57194089167751,
+    "heightFromTerrain": 5.040104866027832,
+    "surfaceSpeed": 0.00016258109750495603,
+    "heading": 290.1666909781358,
+    "pitch": 89.96212294459403,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7103302521786392,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.83706267737,
+   "ComputedTerrainMm": 64784.70550547354
+  }
+ },
+ {
+  "step": 2,
+  "arrival": "revert to launch 1",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3611.4399999999896,
+   "warpRate": 1,
+   "vessel": {
+    "id": "f79bab93-8e8f-4b20-a1f4-a84b73a4c810",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.09717841799010216,
+    "longitude": -74.55768886734177,
+    "altitude": 72.5720178905176,
+    "heightFromTerrain": 5.040110111236572,
+    "surfaceSpeed": 0.00014891728235225872,
+    "heading": 290.70568689970366,
+    "pitch": 89.96193735914207,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7103450669935556,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.90896683373,
+   "ComputedTerrainMm": 64784.705505589955
+  }
+ },
+ {
+  "step": 3,
+  "arrival": "revert to launch 2",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3611.7199999999893,
+   "warpRate": 1,
+   "vessel": {
+    "id": "f79bab93-8e8f-4b20-a1f4-a84b73a4c810",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.09717842220048814,
+    "longitude": -74.5576888681184,
+    "altitude": 72.57202368509024,
+    "heightFromTerrain": 5.040110111236572,
+    "surfaceSpeed": 0.00015858720400346694,
+    "heading": 290.05139319130274,
+    "pitch": 89.96198636852326,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7103580299543613,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.9133172743,
+   "ComputedTerrainMm": 64784.70550547354
+  }
+ },
+ {
+  "step": 4,
+  "arrival": "quickload 1",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3622.8199999999792,
+   "warpRate": 1,
+   "vessel": {
+    "id": "f79bab93-8e8f-4b20-a1f4-a84b73a4c810",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.09717856228409096,
+    "longitude": -74.55768890719129,
+    "altitude": 72.57200342055876,
+    "heightFromTerrain": 5.040085792541504,
+    "surfaceSpeed": 0.00014523444184534758,
+    "heading": 266.8831610092863,
+    "pitch": 89.96198611658708,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7108719187347139,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.91799891647,
+   "ComputedTerrainMm": 64784.70550500788
+  }
+ },
+ {
+  "step": 5,
+  "arrival": "quickload 2",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3622.8199999999792,
+   "warpRate": 1,
+   "vessel": {
+    "id": "f79bab93-8e8f-4b20-a1f4-a84b73a4c810",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.0971785623130944,
+    "longitude": -74.55768890725614,
+    "altitude": 72.57197821163572,
+    "heightFromTerrain": 5.040085315704346,
+    "surfaceSpeed": 0.00013753395521732815,
+    "heading": 266.85443779441187,
+    "pitch": 89.96191304204098,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7108719187345338,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.89380490221,
+   "ComputedTerrainMm": 64784.70550500788
+  }
+ },
+ {
+  "step": 12,
+  "arrival": "flown from the tracking station",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3655.13999999995,
+   "warpRate": 1,
+   "vessel": {
+    "id": "f79bab93-8e8f-4b20-a1f4-a84b73a4c810",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.09717856510051867,
+    "longitude": -74.5576889366123,
+    "altitude": 72.57202092092484,
+    "heightFromTerrain": 5.040078163146973,
+    "surfaceSpeed": 6.202009635469966e-05,
+    "heading": 264.99180856367997,
+    "pitch": 89.9600516976716,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7123682149492839,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.94274019916,
+   "ComputedTerrainMm": 64784.70550489146
+  }
+ },
+ {
+  "step": 14,
+  "arrival": "launched from the VAB",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3671.1999999999352,
+   "warpRate": 1,
+   "vessel": {
+    "id": "7f159b0d-6f96-4250-975b-c263a8ccb1b5",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.0971784161030676,
+    "longitude": -74.55769251074207,
+    "altitude": 72.57201973069459,
+    "heightFromTerrain": 5.04010534286499,
+    "surfaceSpeed": 0.00013952481741681815,
+    "heading": 287.69719276179114,
+    "pitch": 89.96179441795623,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7131117235396633,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.91510168836,
+   "ComputedTerrainMm": 64784.70550244674
+  }
+ },
+ {
+  "step": 16,
+  "arrival": "launched after a revert to the VAB",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3671.259999999935,
+   "warpRate": 1,
+   "vessel": {
+    "id": "fe72eb66-6e0c-427a-85c0-3f6652759b94",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.09717850841654499,
+    "longitude": -74.55768845645687,
+    "altitude": 72.57198289630469,
+    "heightFromTerrain": 5.040064334869385,
+    "surfaceSpeed": 3.0127479159005365e-05,
+    "heading": 270.3232646446256,
+    "pitch": 89.96241623669313,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7131145125793446,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.91945841536,
+   "ComputedTerrainMm": 64784.705505589955
+  }
+ },
+ {
+  "step": 19,
+  "arrival": "launched after a recovery",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3695.759999999913,
+   "warpRate": 1,
+   "vessel": {
+    "id": "a6496e5d-8a06-42ba-83f5-3932ea7a33a8",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.09717850851907803,
+    "longitude": -74.5576884567741,
+    "altitude": 72.57198232540395,
+    "heightFromTerrain": 5.040063381195068,
+    "surfaceSpeed": 3.348602302608398e-05,
+    "heading": 270.29959345775956,
+    "pitch": 89.96238220432046,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7142487718377216,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.91949496977,
+   "ComputedTerrainMm": 64784.705505589955
+  }
+ },
+ {
+  "step": 21,
+  "arrival": "loaded from the main menu",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3706.839999999903,
+   "warpRate": 1,
+   "vessel": {
+    "id": "a6496e5d-8a06-42ba-83f5-3932ea7a33a8",
+    "name": "Diag3-Rocket",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.09717854376187034,
+    "longitude": -74.55768849632317,
+    "altitude": 72.57199190801475,
+    "heightFromTerrain": 5.040074348449707,
+    "surfaceSpeed": 6.958829364404284e-05,
+    "heading": 263.16916882813956,
+    "pitch": 89.95924489996531,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.7147617346908255,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.91894630436,
+   "ComputedTerrainMm": 64784.705505357124
+  }
+ },
+ {
+  "step": 23,
+  "arrival": "second craft launched from the SPH onto the runway",
+  "launchpad": false,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3723.019999999888,
+   "warpRate": 1,
+   "vessel": {
+    "id": "284e2c1f-97fb-48d4-a932-9bf58f83faff",
+    "name": "Diag3-Rover",
+    "situation": "PRELAUNCH",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.04890441740296095,
+    "longitude": -74.7101625415198,
+    "altitude": 69.59355462912936,
+    "heightFromTerrain": 0.7442675828933716,
+    "surfaceSpeed": 4.100367542345769e-05,
+    "heading": 90.46504257653166,
+    "pitch": -0.10974447100661676,
+    "brakes": true,
+    "sas": false,
+    "localTime": 0.7150872697504639,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 68849.29895587265,
+   "ComputedTerrainMm": 64785.01380153466
+  }
+ },
+ {
+  "step": 25,
+  "arrival": "switched to from around Mun",
+  "launchpad": true,
+  "state": {
+   "scene": "FLIGHT",
+   "paused": false,
+   "ut": 3739.479999999873,
+   "warpRate": 1,
+   "vessel": {
+    "id": "a6496e5d-8a06-42ba-83f5-3932ea7a33a8",
+    "name": "Diag3-Rocket",
+    "situation": "LANDED",
+    "packed": false,
+    "body": "Kerbin",
+    "latitude": -0.09717844284897188,
+    "longitude": -74.55768851685656,
+    "altitude": 72.57200467993971,
+    "heightFromTerrain": 5.040078163146973,
+    "surfaceSpeed": 0.00012773049948367715,
+    "heading": 280.3015469556947,
+    "pitch": 89.95814780303752,
+    "brakes": false,
+    "sas": false,
+    "localTime": 0.716272845744898,
+    "solarDay": 21599.999999999996
+   }
+  },
+  "line": {
+   "CollisionSurfaceMm": 67531.92717547063,
+   "ComputedTerrainMm": 64784.70550570637
+  }
+ }
+]
