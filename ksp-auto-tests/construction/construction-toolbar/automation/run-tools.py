@@ -8,8 +8,8 @@ into a sandbox game, then run:
 
     python run-tools.py --folder <your sandbox game> --out out
 
-construction-toolbar.sfs holds a small capsule on the launch pad at night, its engineer on EVA on its ladder, the
-active vessel: only an engineer opens the construction mode. Each protocol loads it first, from the space centre:
+construction-toolbar.sfs holds a small capsule on the launch pad at night, its engineer on EVA standing next to it,
+the active vessel: only an engineer opens the construction mode. Each protocol loads it first, from the space centre:
 the game is opened there first when KSP is at its main menu. The game remembers whether the next alarm shows above
 the time display: each protocol hides it first.
 
@@ -92,8 +92,8 @@ DATE = "TextTime"
 SUNRISE = "WarpToSunriseButton"
 ALARM = "alarmButton"
 # The tracking station's warp-to-morning button, always shown, and the vessel whose row is clicked: the kerbal on EVA,
-# the active vessel (the capsule may not survive the load: it sometimes breaks up on the launch pad, with or without
-# this mod).
+# the active vessel (the capsule may not survive the load: it broke up on the launch pad when the save had the kerbal on
+# its ladder, a state the game never saves).
 STATION_SUNRISE = "WarpToMorning"
 STATION_VESSEL = "Bill Kerman"
 # The header of each container of the construction mode's list of parts, the kerbal's inventory first.
@@ -603,8 +603,9 @@ def alarm(options, out):
 
 def enter_station(options):
     """Loads the save, goes to the tracking station, and returns the window and the kerbal's row once a single
-    click selects it. The capsule sometimes breaks up on the launch pad as the save loads, with or without this
-    mod; the station then rebuilds its list and shows the top row, the kerbal's, lit with nothing selected, and a
+    click selects it. When the capsule breaks up on the launch pad as the save loads (it did when the save had
+    the kerbal on its ladder), the station then rebuilds its list and shows the top row, the kerbal's, lit with
+    nothing selected, and a
     click on a lit row does nothing (a stock defect of the station's own). The save is then loaded again."""
     for attempt in range(4):
         screen = start(options)

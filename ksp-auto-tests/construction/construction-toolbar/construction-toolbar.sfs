@@ -601,7 +601,7 @@ GAME
 	FLIGHTSTATE
 	{
 		version = 1.12.5
-		UT = 31511.380000000248
+		UT = 31526.740000000584
 		activeVessel = 10
 		mapViewFiltering = -1
 		commNetUIModeTracking = Network
@@ -725,6 +725,12 @@ GAME
 				SuspensionLoadBalancer
 				{
 				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
+				{
+				}
 			}
 		}
 		VESSEL
@@ -844,6 +850,12 @@ GAME
 				{
 				}
 				SuspensionLoadBalancer
+				{
+				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
 				{
 				}
 			}
@@ -967,6 +979,12 @@ GAME
 				SuspensionLoadBalancer
 				{
 				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
+				{
+				}
 			}
 		}
 		VESSEL
@@ -1086,6 +1104,12 @@ GAME
 				{
 				}
 				SuspensionLoadBalancer
+				{
+				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
 				{
 				}
 			}
@@ -1209,6 +1233,12 @@ GAME
 				SuspensionLoadBalancer
 				{
 				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
+				{
+				}
 			}
 		}
 		VESSEL
@@ -1328,6 +1358,12 @@ GAME
 				{
 				}
 				SuspensionLoadBalancer
+				{
+				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
 				{
 				}
 			}
@@ -1451,6 +1487,12 @@ GAME
 				SuspensionLoadBalancer
 				{
 				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
+				{
+				}
 			}
 		}
 		VESSEL
@@ -1570,6 +1612,12 @@ GAME
 				{
 				}
 				SuspensionLoadBalancer
+				{
+				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
 				{
 				}
 			}
@@ -1693,6 +1741,12 @@ GAME
 				SuspensionLoadBalancer
 				{
 				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
+				{
+				}
 			}
 		}
 		VESSEL
@@ -1701,27 +1755,27 @@ GAME
 			persistentId = 1568102895
 			name = Capsule
 			type = Ship
-			sit = PRELAUNCH
+			sit = LANDED
 			landed = True
-			skipGroundPositioning = False
+			skipGroundPositioning = True
 			skipGroundPositioningForDroppedPart = False
 			vesselSpawning = False
 			launchedFrom = LaunchPad
 			landedAt = LaunchPad
 			displaylandedAt = #autoLOC_6002112
 			splashed = False
-			met = 0
-			lct = 31511.380000000248
-			lastUT = 31511.380000000248
+			met = 15.320000000334403
+			lct = 31511.420000000249
+			lastUT = 31526.740000000584
 			distanceTraveled = 0
 			root = 0
-			lat = -0.09694850859222591
-			lon = -74.557410904853413
-			alt = 72.728424983331934
-			hgt = 0.312528372
-			nrm = -4.17530537E-05,1,2.25305557E-05
-			rot = -0.700995088,-0.0922345966,-0.0972779244,0.700453997
-			CoM = 5.96046448E-07,0.661998868,5.96046448E-08
+			lat = -0.096948508888750673
+			lon = -74.557410904094255
+			alt = 72.728350908611901
+			hgt = 0.312564611
+			nrm = -6.8128109E-05,1.00000012,4.25577164E-05
+			rot = -0.701001227,-0.0922451466,-0.0972857699,0.700445354
+			CoM = -1.49011612E-07,0.661999166,-4.17232513E-07
 			stg = 0
 			prst = False
 			ref = 1513991983
@@ -1734,18 +1788,18 @@ GAME
 			OverrideAxisControl = 0,0,0,0
 			OverrideGroupNames = ,,,
 			altDispState = ASL
-			cPch = 0.2
-			cHdg = 0.3
+			cPch = 0
+			cHdg = 0
 			cMod = 0
 			ORBIT
 			{
-				SMA = 300819.05060146289
-				ECC = 0.9947984983789967
-				INC = 0.096948509981800671
-				LPE = 90.000148341247055
-				LAN = 271.86468694637051
-				MNA = 3.1415923369795489
-				EPH = 31511.380000000248
+				SMA = 300819.05051941855
+				ECC = 0.99479849867796122
+				INC = 0.096948511591224099
+				LPE = 90.000180819014119
+				LAN = 272.12125528891187
+				MNA = 3.1415923328803164
+				EPH = 31526.740000000584
 				REF = 1
 			}
 			PART
@@ -1774,10 +1828,10 @@ GAME
 				attN = bottom, -1
 				mass = 0.0625
 				shielded = False
-				temp = 307.5885454316462
-				tempExt = 307.24217991976428
-				tempExtUnexp = 307.24232394403276
-				staticPressureAtm = 0.98926867022209619
+				temp = 307.56715168862718
+				tempExt = 307.19732357474527
+				tempExtUnexp = 307.19734622297739
+				staticPressureAtm = 0.98926874551836597
 				expt = 0.5
 				state = 0
 				PreFailState = 0
@@ -1785,7 +1839,7 @@ GAME
 				autostrutMode = Off
 				rigidAttachment = False
 				flag = Squad/Flags/default
-				rTrf = fuelTankSmallFlat
+				rTrf = fuelTankSmallFlat (Capsule)
 				modCost = 0
 				modMass = 0
 				moduleVariantName = De base
@@ -1928,9 +1982,9 @@ GAME
 				attN = top, -1
 				mass = 0.70600003
 				shielded = False
-				temp = 307.61286412229367
-				tempExt = 307.11949092760659
-				tempExtUnexp = 307.11972859053071
+				temp = 307.59785880822625
+				tempExt = 307.05259594023522
+				tempExtUnexp = 307.05261737114716
 				staticPressureAtm = 0.98916333074073215
 				expt = 0.5
 				state = 0
@@ -2357,6 +2411,14 @@ GAME
 					controlState = Kerbal
 					canComm = False
 				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
+				{
+					rootVel = 0,0,0
+					rootAngVel = 0,0,0
+				}
 			}
 		}
 		VESSEL
@@ -2369,22 +2431,22 @@ GAME
 			landed = True
 			skipGroundPositioning = False
 			skipGroundPositioningForDroppedPart = False
-			vesselSpawning = True
+			vesselSpawning = False
 			launchedFrom = LaunchPad
 			landedAt = LaunchPad
 			displaylandedAt = #autoLOC_6002112
 			splashed = False
 			met = 0
-			lct = 31511.380000000248
-			lastUT = 31511.380000000248
+			lct = 31526.740000000584
+			lastUT = 31526.740000000584
 			distanceTraveled = 0.0056597889263356608
 			root = 0
-			lat = -0.0970164280471741
-			lon = -74.55741156819812
-			alt = 73.403767803916708
-			hgt = 0.987875462
-			nrm = -0.00583744049,0.956843376,-0.29054603
-			rot = -0.589254439,-0.102306224,-0.0918296725,0.796165884
+			lat = -0.097090972370336578
+			lon = -74.557411565155022
+			alt = 72.672628194908611
+			hgt = 0.256844074
+			nrm = -0.000738710165,0.999999046,-0.00123029947
+			rot = -0.700522363,-0.0925282687,-0.0974756926,0.7008605
 			CoM = 0,0,0
 			stg = 0
 			prst = False
@@ -2398,18 +2460,18 @@ GAME
 			OverrideAxisControl = 0,0,0,0
 			OverrideGroupNames = ,,,
 			altDispState = ASL
-			cPch = 0
-			cHdg = 0
+			cPch = 0.2
+			cHdg = 0.3
 			cMod = 0
 			ORBIT
 			{
-				SMA = 300819.05825520935
-				ECC = 0.99479849845142887
-				INC = 0.097016428050669401
-				LPE = 90.000152762838084
-				LAN = 271.86434784506054
-				MNA = 3.1418201018895981
-				EPH = 31511.380000000248
+				SMA = 300818.68789847894
+				ECC = 0.99479851740696668
+				INC = 0.097090972370615494
+				LPE = 89.999862649347079
+				LAN = 272.12157235142331
+				MNA = 3.1415926667519005
+				EPH = 31526.740000000584
 				REF = 1
 			}
 			PART
@@ -2436,10 +2498,10 @@ GAME
 				srfN = , -1
 				mass = 0.0939999968
 				shielded = False
-				temp = 308.78277775982968
-				tempExt = 308.34733992029942
-				tempExtUnexp = 308.34752127828813
-				staticPressureAtm = 0.98916890266469282
+				temp = 308.68707523552121
+				tempExt = 308.25336578248999
+				tempExtUnexp = 308.25347375489264
+				staticPressureAtm = 0.98927687751549775
 				expt = 0
 				state = 0
 				PreFailState = 0
@@ -2528,7 +2590,7 @@ GAME
 					_flags = 1
 					useGlobalPhysicMaterial = True
 					stagingEnabled = True
-					state = Ladder (Idle)
+					state = Idle_b (Grounded)
 					EVENTS
 					{
 					}
@@ -2922,7 +2984,7 @@ GAME
 								cid = 4294885216
 								uid = 0
 								mid = 0
-								persistentId = 2478630078
+								persistentId = 3782449602
 								launchID = 0
 								parent = 0
 								position = 0,0,0
@@ -3046,7 +3108,7 @@ GAME
 								cid = 4294885278
 								uid = 0
 								mid = 0
-								persistentId = 2168877906
+								persistentId = 485760786
 								launchID = 0
 								parent = 0
 								position = 0,0,0
@@ -3261,6 +3323,14 @@ GAME
 					controlState = None
 					canComm = False
 				}
+				PhysicsHold
+				{
+				}
+				LandedShapeModule
+				{
+					rootVel = -2.693363E-08,3.06104567E-07,1.21058719E-07
+					rootAngVel = -8.445355E-07,1.7848512E-08,-9.316426E-08
+				}
 			}
 		}
 	}
@@ -3293,26 +3363,40 @@ GAME
 		KSPMCPServer v0.0.0.0 = False
 		TerrainPrecisionFixMod v0.2.0.0 / v0.2.0+284f8f4c3b22fe4a1a8daf574f05fb98d44ff9be = False
 		KSPDiagLandedVessel = True
-		KSPDiagTerrainHeight = False
+		KSPDiagTerrainHeight = True
 		KSPMCPServer = False
 		KSPDiagColliders v1.0.9776.38890 = False
 		KSPDiagColliders = False
-		KSPUtilMCPServer v0.0.0.0 = True
+		KSPUtilMCPServer v0.0.0.0 = False
 		KSPUtilMCPServer = True
 		KSPDiagResourceTransfer v1.0.9791.23323 = False
 		KSPFixResourceTransfer v0.1.0.0 / v0.1.0+f990d332cc9f5d3711e799c3d5c582296a5c4dbd = False
-		KSPDiagResourceTransfer = False
+		KSPDiagResourceTransfer = True
 		KSPFixResourceTransfer = False
 		KSPFixMapFilter v0.1.0.0 / v0.1.0 = False
 		KSPFixMapFilter = False
 		KSPFixMapFilter v0.1.0.0 / v0.1.0+a662c954b7f5188bf70df550de02a1c31753f95e = False
 		KSPFixBrakesButton v0.1.0.0 / v0.1.0 = False
 		KSPFixBrakesButton = False
-		KSPDiagLandedVessel v1.0.9790.34542 = True
-		KSPFixGrabTool v0.1.0.0 / v0.1.0 = True
-		KSPFixTerrainPrecision v0.3.0.0 / v0.3.0+eb75bd4c0728e34bb61d9561ce7ea49beb1e9c3f = True
-		KSPFixGrabTool = True
-		KSPFixTerrainPrecision = True
+		KSPDiagLandedVessel v1.0.9790.34542 = False
+		KSPFixGrabTool v0.1.0.0 / v0.1.0 = False
+		KSPFixTerrainPrecision v0.3.0.0 / v0.3.0+eb75bd4c0728e34bb61d9561ce7ea49beb1e9c3f = False
+		KSPFixGrabTool = False
+		KSPFixTerrainPrecision = False
+		KSPDiagFloatingOrigin v0.1.1.0 / v0.1.1-dev+6257c5e4ee503fce91f01d2b26b0e0848753e6c2 = True
+		KSPDiagLandedVessel v0.1.1.0 / v0.1.1-dev+5e2552c878f9113c6dd1dad19cc1ebf0a516b700 = True
+		KSPDiagResourceTransfer v0.1.0.0 / v0.1.0-dev+fc3b4ce611992cb996740ec35984f6a3d106525b = True
+		KSPDiagScatter v0.1.1.0 / v0.1.1-dev+c6778ed1525ab60acdfd67b98bb006a21c64badd = True
+		KSPDiagSuspension v0.1.0.0 / v0.1.0-dev+f2e8be0bc69bfe0550f932c58135c1cf417f50c8 = True
+		KSPDiagTerrainHeight v0.1.1.0 / v0.1.1-dev+a2a3273ee6a7b287c968071e5cf57ba737c6c898 = True
+		KSPDiagTerrainQuads v0.1.1.0 / v0.1.1-dev+c39969d4f2c912737e197ae06bda00cfed58c38e = True
+		KSPFixNoMoreWorkarounds v0.1.0.0 / v0.1.0-dev+dd3e7281e6d2bac678c96d7c32023771692f3dee = True
+		KSPUtilMCPServer v0.1.2.0 / v0.1.2-dev+015962f9ac8238e668dc9340838be4d9795b94e2 = True
+		KSPDiagFloatingOrigin = True
+		KSPDiagScatter = True
+		KSPDiagSuspension = True
+		KSPDiagTerrainQuads = True
+		KSPFixNoMoreWorkarounds = True
 	}
 	ROSTER
 	{
@@ -3327,7 +3411,7 @@ GAME
 			badS = True
 			veteran = True
 			tour = False
-			state = Missing
+			state = Available
 			inactive = False
 			inactiveTimeEnd = 0
 			gExperienced = 0
@@ -3634,6 +3718,7 @@ GAME
 			FLIGHT_LOG
 			{
 				flight = 2
+				2 = Spawn
 			}
 		}
 		KERBAL
@@ -3733,7 +3818,7 @@ GAME
 							cid = 4294885216
 							uid = 0
 							mid = 0
-							persistentId = 2478630078
+							persistentId = 3782449602
 							launchID = 0
 							parent = 0
 							position = 0,0,0
@@ -3857,7 +3942,7 @@ GAME
 							cid = 4294885278
 							uid = 0
 							mid = 0
-							persistentId = 2168877906
+							persistentId = 485760786
 							launchID = 0
 							parent = 0
 							position = 0,0,0
