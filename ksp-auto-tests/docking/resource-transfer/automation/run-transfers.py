@@ -366,8 +366,27 @@ def docking(options, out):
         raise RuntimeError("the ports did not dock again")
     # Docking makes a new vessel, and the camera goes back to its default framing.
     frame()
+    # With Docking Snap, the ports dock where they stand, and the transfer buttons between the two vessels stay
+    # hidden until the player turns on Align ports in a port's window and the ports are aligned. Without it, no
+    # port shows the switch, and the buttons show at once.
+    for candidate in named("dockingPort2"):
+        try:
+            open_at(candidate["id"], RIGHT)
+            call("click_part_menu_field", part=candidate["id"], field="Align ports")
+            log("Align ports turned on")
+            break
+        except RuntimeError:
+            pass
+        finally:
+            call("part_menu", action="close")
     open_at(tanker, LEFT, pin=True)
     open_at(ship, LEFT_BESIDE)
+    deadline = time.time() + 60
+    while time.time() < deadline:
+        shown = {w["part"]: w["resources"] for w in summary(call("read_part_menus"))}
+        if all("buttons" in shown.get(p, {}).get("LiquidFuel", {}) for p in (tanker, ship)):
+            break
+        time.sleep(0.5)
     step(record, out, "2-docked-again")
     call("press_part_button", part=ship, resource="LiquidFuel", transfer="in")
     wait_for(ship, "LiquidFuel", lambda value, capacity: value >= capacity)
