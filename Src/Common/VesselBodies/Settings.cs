@@ -4,19 +4,13 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
     /// What the player can set in the VesselBodies node of PluginData/settings.cfg, a service without a switch. Read
     /// once, when KSP starts.
     /// </summary>
-    internal static class Settings
+    internal sealed class Settings : SettingsBase<Settings, Log>
     {
-        public const string Name = "VesselBodies";
+        protected override bool HasSwitch => false;
 
-        /// <summary>
-        /// Reads the service's node and applies its log level. A missing node, a missing value or an unknown value
-        /// leaves the default: logging at Info, no cost measure.
-        /// </summary>
-        public static void Load()
+        protected override void Read(FixNode node)
         {
-            ConfigNode node = SettingsFile.Node(Name);
-            SettingsFile.ReadLogLevel(node, Name, Log.Instance);
-            CostMeasure.Enabled = SettingsFile.ReadBool(node, Name, "measureCost", CostMeasure.Enabled, Log.Instance);
+            CostMeasure.Enabled = node.Bool("measureCost", CostMeasure.Enabled);
         }
     }
 }

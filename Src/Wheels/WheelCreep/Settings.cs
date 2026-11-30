@@ -5,26 +5,13 @@ namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
     /// switch of each patch stays with its patch (<see cref="TyreStaticGrip.Enabled"/>,
     /// <see cref="PoseMotion.Enabled"/>, <see cref="TyreResponse.Enabled"/>).
     /// </summary>
-    internal static class Settings
+    internal sealed class Settings : SettingsBase<Settings, Log>
     {
-        public const string Name = "WheelCreep";
-
-        /// <summary>Whether the fix is on: when off, none of its patches is installed.</summary>
-        public static bool Enabled { get; private set; } = true;
-
-        /// <summary>
-        /// Reads the fix's node and applies its log level. A missing node, a missing value or an unknown value
-        /// leaves the default: the fix and its patches on, logging at Info.
-        /// </summary>
-        public static void Load()
+        protected override void Read(FixNode node)
         {
-            ConfigNode node = SettingsFile.Node(Name);
-            Enabled = SettingsFile.ReadFix(node, Name, Log.Instance);
-            TyreStaticGrip.Enabled = SettingsFile.ReadBool(node, Name, "staticGrip", TyreStaticGrip.Enabled,
-                Log.Instance);
-            PoseMotion.Enabled = SettingsFile.ReadBool(node, Name, "tyreReadsPoses", PoseMotion.Enabled, Log.Instance);
-            TyreResponse.Enabled = SettingsFile.ReadBool(node, Name, "tyreRespondsInTime", TyreResponse.Enabled,
-                Log.Instance);
+            TyreStaticGrip.Enabled = node.Bool("staticGrip", TyreStaticGrip.Enabled);
+            PoseMotion.Enabled = node.Bool("tyreReadsPoses", PoseMotion.Enabled);
+            TyreResponse.Enabled = node.Bool("tyreRespondsInTime", TyreResponse.Enabled);
         }
     }
 }

@@ -20,8 +20,12 @@ namespace com.github.lhervier.ksp.nmw
 
         public FixLog(string name)
         {
+            Name = name;
             prefix = "[NMW/" + name + "] ";
         }
+
+        /// <summary>The name of the fix or service, as in its node of settings.cfg.</summary>
+        public string Name { get; }
 
         /// <summary>The level messages are filtered at.</summary>
         public LogLevel Level { get; set; } = LogLevel.Info;

@@ -1,5 +1,3 @@
-using System;
-
 namespace com.github.lhervier.ksp.nmw.offrails.autostrut
 {
     /// <summary>How the mod makes a rebuilt autostrut hold the vessel's original shape.</summary>
@@ -26,41 +24,14 @@ namespace com.github.lhervier.ksp.nmw.offrails.autostrut
         TwistLimit
     }
 
-    /// <summary>
-    /// What the player can set in the AutoStrut node of PluginData/settings.cfg. Read once, when KSP starts.
-    /// </summary>
-    internal static class Settings
+    internal sealed class Settings : SettingsBase<Settings, Log>
     {
-        public const string Name = "AutoStrut";
-
-        /// <summary>Whether the fix is on: when off, no patch is installed and KSP Community Fixes is left alone.</summary>
-        public static bool Enabled { get; private set; } = true;
-
         /// <summary>How rebuilt autostruts are fixed.</summary>
         public static FixMode Mode { get; private set; } = FixMode.TwistLimit;
 
-        /// <summary>
-        /// Reads the fix's node and applies its log level. A missing node, a missing value or an unknown value
-        /// leaves the default: the fix on, the twist limit of every joint fixed, logging at Info.
-        /// </summary>
-        public static void Load()
+        protected override void Read(FixNode node)
         {
-            ConfigNode node = SettingsFile.Node(Name);
-            Enabled = SettingsFile.ReadFix(node, Name, Log.Instance);
-            string mode = node?.GetValue("mode");
-            if (mode == null)
-            {
-                return;
-            }
-            FixMode parsedMode;
-            if (Enum.TryParse(mode, true, out parsedMode) && Enum.IsDefined(typeof(FixMode), parsedMode))
-            {
-                Mode = parsedMode;
-            }
-            else
-            {
-                Log.Warning($"Unknown mode '{mode}' in the {Name} node of {SettingsFile.Path}, using {Mode}");
-            }
+            Mode = node.Enum("mode", Mode);
         }
     }
 }

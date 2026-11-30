@@ -1,4 +1,3 @@
-using System;
 using System.IO;
 
 namespace com.github.lhervier.ksp.nmw
@@ -6,7 +5,7 @@ namespace com.github.lhervier.ksp.nmw
     /// <summary>
     /// PluginData/settings.cfg, next to the DLL: one node per fix or service, named after it, holding its switch
     /// (enabled, fixes only), its logLevel and its own settings. Read once, the first time a fix asks for its node,
-    /// when KSP starts.
+    /// when KSP starts. Its values are read through <see cref="FixNode"/>.
     /// </summary>
     internal static class SettingsFile
     {
@@ -45,77 +44,6 @@ namespace com.github.lhervier.ksp.nmw
                 log.Warning($"No {name} node in {Path}, {name} keeps its defaults");
             }
             return node;
-        }
-
-        /// <summary>
-        /// Reads, from the node of a fix, its logLevel into <paramref name="log"/> and its switch, enabled; returns
-        /// the switch. A missing node or value leaves the defaults: the fix on, logging at Info.
-        /// </summary>
-        public static bool ReadFix(ConfigNode node, string name, FixLog log)
-        {
-            ReadLogLevel(node, name, log);
-            return ReadBool(node, name, "enabled", true, log);
-        }
-
-        /// <summary>Reads, from the node of a fix or service, its logLevel into <paramref name="log"/>.</summary>
-        public static void ReadLogLevel(ConfigNode node, string name, FixLog log)
-        {
-            string level = node?.GetValue("logLevel");
-            if (level == null)
-            {
-                return;
-            }
-            LogLevel parsed;
-            if (Enum.TryParse(level, true, out parsed) && Enum.IsDefined(typeof(LogLevel), parsed))
-            {
-                log.Level = parsed;
-            }
-            else
-            {
-                log.Warning($"Unknown logLevel '{level}' in the {name} node of {Path}, logging at {log.Level}");
-            }
-        }
-
-        /// <summary>
-        /// Returns the boolean <paramref name="value"/> of <paramref name="node"/>, or <paramref name="fallback"/>
-        /// when the node or the value is missing, or the value is not a boolean (the latter with a warning).
-        /// </summary>
-        public static bool ReadBool(ConfigNode node, string name, string value, bool fallback, FixLog log)
-        {
-            string text = node?.GetValue(value);
-            if (text == null)
-            {
-                return fallback;
-            }
-            bool parsed;
-            if (bool.TryParse(text, out parsed))
-            {
-                return parsed;
-            }
-            log.Warning($"Unknown {value} '{text}' in the {name} node of {Path}, using {fallback}");
-            return fallback;
-        }
-
-        /// <summary>
-        /// Returns the number <paramref name="value"/> of <paramref name="node"/> (invariant culture), or
-        /// <paramref name="fallback"/> when the node or the value is missing, or the value is not a number (the latter
-        /// with a warning).
-        /// </summary>
-        public static float ReadFloat(ConfigNode node, string name, string value, float fallback, FixLog log)
-        {
-            string text = node?.GetValue(value);
-            if (text == null)
-            {
-                return fallback;
-            }
-            float parsed;
-            if (float.TryParse(text, System.Globalization.NumberStyles.Float,
-                System.Globalization.CultureInfo.InvariantCulture, out parsed))
-            {
-                return parsed;
-            }
-            log.Warning($"Unknown {value} '{text}' in the {name} node of {Path}, using {fallback}");
-            return fallback;
         }
 
         private static void Load()
