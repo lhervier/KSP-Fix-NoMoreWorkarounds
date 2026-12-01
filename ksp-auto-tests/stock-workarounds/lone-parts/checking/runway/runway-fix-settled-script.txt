@@ -1,0 +1,71 @@
+12:53:56 load 1
+12:53:56   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     103.4 mm
+12:53:57   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     103.4 mm
+12:53:58   Pile rechargeable Z-400                  Moved     -0.8 mm  Highest       0.0 mm
+12:53:58   Pile rechargeable Z-400                  Moved    -75.5 mm  Highest       0.0 mm
+12:53:59   Roue pour véhicule tout-terrain TR-2L    Moved      0.2 mm  Highest       0.3 mm
+12:53:59   Roue pour véhicule tout-terrain TR-2L    Moved      0.3 mm  Highest       0.3 mm
+12:54:21 load 2
+12:54:21   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     103.5 mm
+12:54:22   Panneaux photovoltaïques OX-STAT         Moved      0.5 mm  Highest     103.4 mm
+12:54:23   Pile rechargeable Z-400                  Moved      3.2 mm  Highest       3.2 mm
+12:54:23   Pile rechargeable Z-400                  Moved   -126.3 mm  Highest       0.0 mm
+12:54:24   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.3 mm
+12:54:24   Roue pour véhicule tout-terrain TR-2L    Moved      0.2 mm  Highest       0.4 mm
+12:54:46 load 3
+12:54:46   Panneaux photovoltaïques OX-STAT         Moved      0.3 mm  Highest     103.5 mm
+12:54:47   Panneaux photovoltaïques OX-STAT         Moved      0.1 mm  Highest     103.4 mm
+12:54:47   Pile rechargeable Z-400                  Moved      2.4 mm  Highest       2.4 mm
+12:54:48   Pile rechargeable Z-400                  Moved   -121.5 mm  Highest       0.0 mm
+12:54:49   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.3 mm
+12:54:49   Roue pour véhicule tout-terrain TR-2L    Moved      0.5 mm  Highest       0.6 mm
+12:55:11 load 4
+12:55:11   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     107.3 mm
+12:55:12   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     107.3 mm
+12:55:12   Pile rechargeable Z-400                  Moved      2.4 mm  Highest       2.4 mm
+12:55:13   Pile rechargeable Z-400                  Moved   -126.3 mm  Highest       0.0 mm
+12:55:14   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.5 mm
+12:55:14   Roue pour véhicule tout-terrain TR-2L    Moved      0.3 mm  Highest       0.4 mm
+12:55:36 load 5
+12:55:36   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     107.3 mm
+12:55:37   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     107.3 mm
+12:55:38   Pile rechargeable Z-400                  Moved      0.3 mm  Highest       0.3 mm
+12:55:38   Pile rechargeable Z-400                  Moved    -71.9 mm  Highest       0.0 mm
+12:55:39   Roue pour véhicule tout-terrain TR-2L    Moved     -0.1 mm  Highest       0.3 mm
+12:55:39   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.3 mm
+12:56:01 load 6
+12:56:01   Panneaux photovoltaïques OX-STAT         Moved      0.2 mm  Highest     107.4 mm
+12:56:02   Panneaux photovoltaïques OX-STAT         Moved      0.2 mm  Highest     107.5 mm
+12:56:03   Pile rechargeable Z-400                  Moved      2.9 mm  Highest       2.9 mm
+12:56:03   Pile rechargeable Z-400                  Moved   -126.2 mm  Highest       0.0 mm
+12:56:04   Roue pour véhicule tout-terrain TR-2L    Moved     -0.0 mm  Highest       0.5 mm
+12:56:04   Roue pour véhicule tout-terrain TR-2L    Moved      0.6 mm  Highest       0.6 mm
+12:56:26 load 7
+12:56:26   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     107.4 mm
+12:56:27   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     107.3 mm
+12:56:27   Pile rechargeable Z-400                  Moved      2.5 mm  Highest       2.5 mm
+12:56:28   Pile rechargeable Z-400                  Moved   -113.3 mm  Highest       0.0 mm
+12:56:29   Roue pour véhicule tout-terrain TR-2L    Moved     -0.0 mm  Highest       0.3 mm
+12:56:29   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.4 mm
+12:56:51 load 8
+12:56:51   Panneaux photovoltaïques OX-STAT         Moved      0.2 mm  Highest     103.5 mm
+12:56:52   Panneaux photovoltaïques OX-STAT         Moved      0.1 mm  Highest     103.4 mm
+12:56:52   Pile rechargeable Z-400                  Moved      2.5 mm  Highest       2.5 mm
+12:56:53   Pile rechargeable Z-400                  Moved   -126.3 mm  Highest       0.0 mm
+12:56:54   Roue pour véhicule tout-terrain TR-2L    Moved     -0.1 mm  Highest       0.2 mm
+12:56:54   Roue pour véhicule tout-terrain TR-2L    Moved      0.2 mm  Highest       0.4 mm
+12:57:16 load 9
+12:57:16   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     103.4 mm
+12:57:17   Panneaux photovoltaïques OX-STAT         Moved      0.0 mm  Highest     103.4 mm
+12:57:17   Pile rechargeable Z-400                  Moved      2.4 mm  Highest       2.5 mm
+12:57:18   Pile rechargeable Z-400                  Moved   -126.3 mm  Highest       0.0 mm
+12:57:18   Roue pour véhicule tout-terrain TR-2L    Moved      0.2 mm  Highest       0.2 mm
+12:57:19   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.3 mm
+12:57:40 load 10
+12:57:41   Panneaux photovoltaïques OX-STAT         Moved      0.1 mm  Highest     103.4 mm
+12:57:42   Panneaux photovoltaïques OX-STAT         Moved      0.1 mm  Highest     103.4 mm
+12:57:42   Pile rechargeable Z-400                  Moved      2.6 mm  Highest       2.6 mm
+12:57:43   Pile rechargeable Z-400                  Moved   -126.3 mm  Highest       0.0 mm
+12:57:43   Roue pour véhicule tout-terrain TR-2L    Moved      0.5 mm  Highest       0.5 mm
+12:57:44   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.6 mm
+12:57:45 done

@@ -51,7 +51,9 @@ mod and `LonePartMass` on, the log says, for each part at each load:
 [KSPFixTerrainPrecision] [DEBUG] Lone part mass fix: 'Pile rechargeable Z-400' given back its own mass, 0.020 t, instead of 20 t
 ```
 
-60 such lines in each of the two installs where it is on, none in the two others.
+60 such lines in the install with `enabled = false` in the `Terrain` node, where it is on, none on stock or with it
+off. The line is written at the `Debug` level: with this mod as installed, `logLevel = Info` in the
+`LonePartMass` node, its log has only `Lone part mass fix installed`.
 
 ## On stock
 
@@ -237,19 +239,22 @@ This mod's ground, without stock's extra mass:
 
 | load | wheel 1 | wheel 2 | battery 1 | battery 2 | solar panels | strut |
 |---|---|---|---|---|---|---|
-| 1 | +13.4 | +14.4 | +7.9 | +5.4 | +0.0 | +0.0 |
-| 2 | +13.4 | +14.2 | +7.9 | +5.3 | +0.0 | +0.0 |
-| 3 | +13.0 | +14.9 | +7.9 | +5.3 | +0.0 | +0.0 |
-| 4 | +13.3 | +14.2 | +7.9 | +5.3 | +0.0 | +0.0 |
-| 5 | +13.1 | +14.3 | +7.9 | +5.3 | +0.0 | +0.0 |
-| 6 | +13.1 | +15.0 | +7.9 | +5.3 | +0.0 | +0.0 |
-| 7 | +13.2 | +14.2 | +7.9 | +5.3 | +0.0 | +0.0 |
-| 8 | +13.3 | +14.1 | +7.9 | +5.4 | +0.0 | +0.0 |
-| 9 | +13.0 | +14.1 | +8.0 | +5.4 | +0.0 | +0.0 |
-| 10 | +13.1 | +14.2 | +7.9 | +5.3 | +0.0 | +0.0 |
+| 1 | +0.0 | +0.0 | +6.4 | +4.2 | +0.0 | +0.0 |
+| 2 | +0.0 | +0.0 | +6.3 | +4.3 | +0.0 | +0.0 |
+| 3 | +0.0 | +0.0 | +6.3 | +4.3 | +0.0 | +0.0 |
+| 4 | +0.0 | +0.0 | +6.3 | +4.2 | +0.0 | +0.0 |
+| 5 | +0.0 | +0.0 | +6.3 | +4.3 | +0.0 | +0.0 |
+| 6 | +0.0 | +0.0 | +6.3 | +4.3 | +0.0 | +0.0 |
+| 7 | +0.0 | +0.0 | +6.3 | +4.3 | +0.0 | +0.0 |
+| 8 | +0.0 | +0.0 | +6.3 | +4.2 | +0.0 | +0.0 |
+| 9 | +0.0 | +0.0 | +6.3 | +4.3 | +0.0 | +0.0 |
+| 10 | +0.0 | +0.0 | +6.3 | +4.3 | +0.0 | +0.0 |
 
-Every part reads the same at every load. The solar panels and the strut never go above where they
-start; the batteries go 5.3 and 7.9 mm up, the wheels 13 and 15 mm, and none is thrown.
+Every part reads the same at every load. The wheels, the solar panels and the strut never go above where
+they start; the batteries go 4.3 and 6.4 mm up, and no part is thrown. The wheels drop instead, 80 to 82 mm
+at every load (*Moved*): the save was written before this mod held the colliders under a wheel's suspension
+where the suspension is at its highest (the `SuspensionColliders` node), and the bracket of the TR-2L, moved
+by the suspension then, held the wheel up. Saved again once at rest, they no longer move (below).
 
 <p class="thumbs">
 <a href="../imgs/checking/loading/fix-load01.jpg"><img src="../imgs/checking/loading/fix-load01.jpg" alt="Load 1 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
@@ -293,6 +298,30 @@ start; the batteries go 5.3 and 7.9 mm up, the wheels 13 and 15 mm, and none is 
 
 *5.5 seconds into the second load: on stock, left; with this mod as installed, right.*
 
+### Saved again once at rest
+
+A save written with this mod: the save above loaded with this mod as installed, every vessel left to come to
+rest (below 5 mm/s for 5 seconds, after 15 seconds at least), saved as `lone-parts-mun-settled`, then the same
+ten loads from it, by [`run-all.py --settled`](../../../../ksp-auto-tests/run-all.py) as well. *Moved*, in millimetres:
+
+| load | wheel 1 | wheel 2 | battery 1 | battery 2 | solar panels | strut |
+|---|---|---|---|---|---|---|
+| 1 | +0.0 | +0.0 | -0.1 | +0.0 | +0.0 | +0.1 |
+| 2 | +0.1 | +0.1 | -0.1 | +0.0 | +0.0 | +0.1 |
+| 3 | -0.0 | -0.0 | +4.3 | -0.0 | +0.0 | +0.1 |
+| 4 | +0.3 | +0.3 | -0.1 | -0.0 | -0.0 | +0.0 |
+| 5 | +0.0 | +0.0 | -0.1 | +0.0 | +0.1 | +0.1 |
+| 6 | +0.0 | -0.0 | +0.6 | -0.0 | +0.1 | +0.1 |
+| 7 | -0.0 | +0.0 | -0.1 | -0.0 | +0.0 | +0.1 |
+| 8 | +0.0 | +0.1 | -0.0 | +0.0 | +0.1 | +0.1 |
+| 9 | +0.0 | -0.1 | +0.6 | -0.0 | +0.1 | +0.1 |
+| 10 | +0.1 | +0.0 | -0.1 | -0.0 | +0.0 | +0.1 |
+
+Every part ends within 0.3 mm of where it starts, but battery 1, 4.3 mm once; *Highest* stays at 0.4 mm for the
+wheels, and at 4.2 and 6.1 mm for the batteries, as above.
+
+![Load 10 from the save written at rest, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-settled-load10.jpg)
+
 ## What the measurements say
 
 - **On stock's ground, the extra mass helps the parts without a suspension.** The ground moves at every
@@ -302,3 +331,5 @@ start; the batteries go 5.3 and 7.9 mm up, the wheels 13 and 15 mm, and none is 
   and settle the same way, with or without it: a few millimetres at most, the same at every load.
 - **It throws the parts with a suspension, on either ground.** With it, the wheels go up by metres at
   every load, as high on this mod's ground as on stock's; without it, they settle as the other parts do.
+- **A wheel saved before this mod drops once, onto the ground.** Its bracket no longer holds it up: the
+  TR-2L ends 81 mm lower at the first load. Saved again, it stays where it is.

@@ -1,0 +1,71 @@
+12:49:10 load 1
+12:49:11   Roue pour véhicule tout-terrain TR-2L    Moved      0.0 mm  Highest       0.2 mm
+12:49:11   Roue pour véhicule tout-terrain TR-2L    Moved      0.0 mm  Highest       0.2 mm
+12:49:12   Pile rechargeable Z-400                  Moved     -0.1 mm  Highest       5.9 mm
+12:49:12   Pile rechargeable Z-400                  Moved      0.0 mm  Highest       4.2 mm
+12:49:13   Panneaux photovoltaïques 3x2 SP-W        Moved      0.0 mm  Highest       0.1 mm
+12:49:14   Étai octogonal cubique                   Moved      0.1 mm  Highest       0.1 mm
+12:49:36 load 2
+12:49:37   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.4 mm
+12:49:37   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.1 mm
+12:49:38   Pile rechargeable Z-400                  Moved     -0.1 mm  Highest       5.9 mm
+12:49:38   Pile rechargeable Z-400                  Moved      0.0 mm  Highest       4.2 mm
+12:49:39   Panneaux photovoltaïques 3x2 SP-W        Moved      0.0 mm  Highest       0.1 mm
+12:49:40   Étai octogonal cubique                   Moved      0.1 mm  Highest       0.1 mm
+12:50:02 load 3
+12:50:03   Roue pour véhicule tout-terrain TR-2L    Moved     -0.0 mm  Highest       0.2 mm
+12:50:03   Roue pour véhicule tout-terrain TR-2L    Moved     -0.0 mm  Highest       0.1 mm
+12:50:04   Pile rechargeable Z-400                  Moved      4.3 mm  Highest       5.9 mm
+12:50:04   Pile rechargeable Z-400                  Moved     -0.0 mm  Highest       4.1 mm
+12:50:05   Panneaux photovoltaïques 3x2 SP-W        Moved      0.0 mm  Highest       0.1 mm
+12:50:06   Étai octogonal cubique                   Moved      0.1 mm  Highest       0.1 mm
+12:50:28 load 4
+12:50:29   Roue pour véhicule tout-terrain TR-2L    Moved      0.3 mm  Highest       0.3 mm
+12:50:29   Roue pour véhicule tout-terrain TR-2L    Moved      0.3 mm  Highest       0.3 mm
+12:50:30   Pile rechargeable Z-400                  Moved     -0.1 mm  Highest       5.9 mm
+12:50:30   Pile rechargeable Z-400                  Moved     -0.0 mm  Highest       4.2 mm
+12:50:31   Panneaux photovoltaïques 3x2 SP-W        Moved     -0.0 mm  Highest       0.1 mm
+12:50:32   Étai octogonal cubique                   Moved      0.0 mm  Highest       0.0 mm
+12:50:54 load 5
+12:50:55   Roue pour véhicule tout-terrain TR-2L    Moved      0.0 mm  Highest       0.1 mm
+12:50:55   Roue pour véhicule tout-terrain TR-2L    Moved      0.0 mm  Highest       0.2 mm
+12:50:56   Pile rechargeable Z-400                  Moved     -0.1 mm  Highest       5.9 mm
+12:50:57   Pile rechargeable Z-400                  Moved      0.0 mm  Highest       4.2 mm
+12:50:57   Panneaux photovoltaïques 3x2 SP-W        Moved      0.1 mm  Highest       0.1 mm
+12:50:58   Étai octogonal cubique                   Moved      0.1 mm  Highest       0.1 mm
+12:51:20 load 6
+12:51:21   Roue pour véhicule tout-terrain TR-2L    Moved      0.0 mm  Highest       0.2 mm
+12:51:21   Roue pour véhicule tout-terrain TR-2L    Moved     -0.0 mm  Highest       0.2 mm
+12:51:22   Pile rechargeable Z-400                  Moved      0.6 mm  Highest       5.9 mm
+12:51:23   Pile rechargeable Z-400                  Moved     -0.0 mm  Highest       4.2 mm
+12:51:23   Panneaux photovoltaïques 3x2 SP-W        Moved      0.1 mm  Highest       0.1 mm
+12:51:24   Étai octogonal cubique                   Moved      0.1 mm  Highest       0.1 mm
+12:51:46 load 7
+12:51:47   Roue pour véhicule tout-terrain TR-2L    Moved     -0.0 mm  Highest       0.2 mm
+12:51:47   Roue pour véhicule tout-terrain TR-2L    Moved      0.0 mm  Highest       0.1 mm
+12:51:48   Pile rechargeable Z-400                  Moved     -0.1 mm  Highest       6.1 mm
+12:51:49   Pile rechargeable Z-400                  Moved     -0.0 mm  Highest       4.2 mm
+12:51:49   Panneaux photovoltaïques 3x2 SP-W        Moved      0.0 mm  Highest       0.1 mm
+12:51:50   Étai octogonal cubique                   Moved      0.1 mm  Highest       0.1 mm
+12:52:12 load 8
+12:52:13   Roue pour véhicule tout-terrain TR-2L    Moved      0.0 mm  Highest       0.2 mm
+12:52:13   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.2 mm
+12:52:14   Pile rechargeable Z-400                  Moved     -0.0 mm  Highest       5.9 mm
+12:52:15   Pile rechargeable Z-400                  Moved      0.0 mm  Highest       4.2 mm
+12:52:15   Panneaux photovoltaïques 3x2 SP-W        Moved      0.1 mm  Highest       0.1 mm
+12:52:16   Étai octogonal cubique                   Moved      0.1 mm  Highest       0.1 mm
+12:52:38 load 9
+12:52:39   Roue pour véhicule tout-terrain TR-2L    Moved      0.0 mm  Highest       0.3 mm
+12:52:40   Roue pour véhicule tout-terrain TR-2L    Moved     -0.1 mm  Highest       0.4 mm
+12:52:40   Pile rechargeable Z-400                  Moved      0.6 mm  Highest       5.9 mm
+12:52:41   Pile rechargeable Z-400                  Moved     -0.0 mm  Highest       4.2 mm
+12:52:41   Panneaux photovoltaïques 3x2 SP-W        Moved      0.1 mm  Highest       0.1 mm
+12:52:42   Étai octogonal cubique                   Moved      0.1 mm  Highest       0.1 mm
+12:53:05 load 10
+12:53:05   Roue pour véhicule tout-terrain TR-2L    Moved      0.1 mm  Highest       0.2 mm
+12:53:06   Roue pour véhicule tout-terrain TR-2L    Moved      0.0 mm  Highest       0.2 mm
+12:53:06   Pile rechargeable Z-400                  Moved     -0.1 mm  Highest       5.9 mm
+12:53:07   Pile rechargeable Z-400                  Moved     -0.0 mm  Highest       4.2 mm
+12:53:07   Panneaux photovoltaïques 3x2 SP-W        Moved      0.0 mm  Highest       0.1 mm
+12:53:08   Étai octogonal cubique                   Moved      0.1 mm  Highest       0.1 mm
+12:53:09 done

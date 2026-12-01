@@ -25,8 +25,9 @@ OX-STAT photovoltaic panels, two Z-400 batteries and two TR-2L rover wheels. The
 
 The campaign is played by [`run-lone-parts.py`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/run-lone-parts.py). In
 each install, the log of the session, what the script printed and every line it recorded are in
-[`docs/lone-parts/diag/checking/runway/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/). With this mod as installed,
-the log has the line of the fix 60 times, once for each part at each load; none in the two other installs.
+[`docs/lone-parts/diag/checking/runway/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/). The line of the fix, once for
+each part at each load, is written at the `Debug` level: with this mod as installed, `logLevel = Info` in the
+`LonePartMass` node, the log has only `Lone part mass fix installed`.
 
 ## On stock
 
@@ -146,19 +147,24 @@ same to the tenth of a millimetre. The wheels are still thrown 13 to 14 m up, at
 
 | load | panel 1 | panel 2 | battery 1 | battery 2 | wheel 1 | wheel 2 |
 |---|---|---|---|---|---|---|
-| 1 | +107.0 | +107.0 | +0.0 | +0.0 | +18.1 | +19.0 |
-| 2 | +107.4 | +107.3 | +0.0 | +0.0 | +22.0 | +21.8 |
-| 3 | +107.5 | +107.4 | +0.0 | +0.0 | +21.2 | +22.6 |
-| 4 | +107.3 | +107.3 | +0.0 | +0.0 | +21.9 | +22.4 |
-| 5 | +107.2 | +107.3 | +0.0 | +0.0 | +20.3 | +21.8 |
-| 6 | +107.3 | +107.2 | +0.0 | +0.0 | +21.0 | +21.3 |
-| 7 | +107.4 | +107.3 | +0.0 | +0.0 | +20.6 | +22.3 |
-| 8 | +107.3 | +107.2 | +0.0 | +0.0 | +20.8 | +21.7 |
-| 9 | +107.2 | +107.1 | +0.0 | +0.0 | +20.7 | +21.8 |
-| 10 | +107.1 | +107.1 | +0.0 | +0.0 | +21.0 | +22.5 |
+| 1 | +103.5 | +103.5 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 2 | +107.3 | +107.2 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 3 | +103.5 | +103.3 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 4 | +103.4 | +103.4 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 5 | +107.2 | +107.2 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 6 | +103.4 | +103.4 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 7 | +103.4 | +103.3 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 8 | +103.4 | +103.3 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 9 | +103.4 | +103.4 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 10 | +103.4 | +103.2 | +0.0 | +0.0 | +0.0 | +0.0 |
 
-The batteries and the panels read as with `enabled = false` in the `LonePartMass` node, panels included. The wheels go 18 to
-23 mm up, and none is thrown.
+The batteries never go above where they start, and the panels go 103 or 107 mm up at every load and fall back
+(107 mm with `enabled = false` in the `LonePartMass` node). The wheels never go up, and none is thrown; they drop 41 to
+42 mm at every load (*Moved*): the save was written before this mod held the colliders under a wheel's
+suspension where the suspension is at its highest (the `SuspensionColliders` node), and the bracket of the
+TR-2L, moved by the suspension then, held the wheel up. Saved again once at rest, they no longer move (below).
+Battery 2 ends 20 to 192 mm lower at every load, and still 72 to 126 mm with the save written at rest: it rests
+on an edge of its base.
 
 <p class="thumbs">
 <a href="../imgs/checking/runway/fix-load01.jpg"><img src="../imgs/checking/runway/fix-load01.jpg" alt="Load 1 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
@@ -202,10 +208,36 @@ The batteries and the panels read as with `enabled = false` in the `LonePartMass
 
 *5.5 seconds into the second load: on stock, left; with this mod as installed, right.*
 
+### Saved again once at rest
+
+A save written with this mod: the save above loaded with this mod as installed, every vessel left to come to
+rest (below 5 mm/s for 5 seconds, after 15 seconds at least), saved as `lone-parts-runway-settled`, then the
+same ten loads from it, by [`run-all.py --settled`](../../../../ksp-auto-tests/run-all.py) as well. *Moved*, in millimetres:
+
+| load | panel 1 | panel 2 | battery 1 | battery 2 | wheel 1 | wheel 2 |
+|---|---|---|---|---|---|---|
+| 1 | +0.0 | +0.0 | -0.8 | -75.5 | +0.2 | +0.3 |
+| 2 | +0.0 | +0.5 | +3.2 | -126.3 | +0.1 | +0.2 |
+| 3 | +0.3 | +0.1 | +2.4 | -121.5 | +0.1 | +0.5 |
+| 4 | +0.0 | +0.0 | +2.4 | -126.3 | +0.1 | +0.3 |
+| 5 | +0.0 | +0.0 | +0.3 | -71.9 | -0.1 | +0.1 |
+| 6 | +0.2 | +0.2 | +2.9 | -126.2 | -0.0 | +0.6 |
+| 7 | +0.0 | +0.0 | +2.5 | -113.3 | -0.0 | +0.1 |
+| 8 | +0.2 | +0.1 | +2.5 | -126.3 | -0.1 | +0.2 |
+| 9 | +0.0 | +0.0 | +2.4 | -126.3 | +0.2 | +0.1 |
+| 10 | +0.1 | +0.1 | +2.6 | -126.3 | +0.5 | +0.1 |
+
+The wheels end within 0.6 mm of where they start, and go no higher (*Highest*); the panels still go 103 or 107 mm
+up and fall back. Battery 2 still ends lower.
+
+![Load 10 from the save written at rest, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-settled-load10.jpg)
+
 ## What the measurements say
 
 - **On this mod's runway, the extra mass changes nothing for the parts without a suspension.** The batteries
   and the panels read the same with it and without it, at every load.
 - **It throws the wheels**, on the runway as on the ground, and this mod takes it away.
 - **The panels' 107 mm are not the extra mass**: they read the same with it and without it, and on stock
-  as well, where the moving runway adds to them or takes from them.
+  as well, where the moving runway adds to them or takes from them; nor a save written before this mod, since
+  they read the same from a save written with it.
+- **A wheel saved before this mod drops once, onto the runway**: 41 mm at the first load, then it stays.

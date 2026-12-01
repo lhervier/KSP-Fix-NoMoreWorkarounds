@@ -4,29 +4,29 @@
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "db330225-463a-4cc2-b31b-027096180e80",
   "situation": "LANDED",
-  "OnRailsMm": 600069043.2551758,
-  "SettledMm": 600069043.1885245,
-  "MovedMm": -0.0666513442993164,
-  "HighestMm": 107.01281273365021
+  "OnRailsMm": 600069043.2549597,
+  "SettledMm": 600069043.3672004,
+  "MovedMm": 0.11224067211151123,
+  "HighestMm": 103.53474354743958
  },
  {
   "load": 1,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
   "situation": "LANDED",
-  "OnRailsMm": 600069036.426719,
-  "SettledMm": 600069036.395556,
-  "MovedMm": -0.03116297721862793,
-  "HighestMm": 107.01287364959717
+  "OnRailsMm": 600069036.4272823,
+  "SettledMm": 600069036.5148829,
+  "MovedMm": 0.08760058879852295,
+  "HighestMm": 103.50686252117157
  },
  {
   "load": 1,
   "part": "Pile rechargeable Z-400",
   "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
   "situation": "LANDED",
-  "OnRailsMm": 600069066.018201,
-  "SettledMm": 600069058.435936,
-  "MovedMm": -7.582265019416809,
+  "OnRailsMm": 600069066.0190887,
+  "SettledMm": 600069063.2401797,
+  "MovedMm": -2.7789090871810913,
   "HighestMm": 0
  },
  {
@@ -34,59 +34,59 @@
   "part": "Pile rechargeable Z-400",
   "id": "589c389c-962a-470d-adba-79a50f405e54",
   "situation": "LANDED",
-  "OnRailsMm": 600069286.6957603,
-  "SettledMm": 600069198.3435713,
-  "MovedMm": -88.35218894481659,
+  "OnRailsMm": 600069286.6970462,
+  "SettledMm": 600069107.596713,
+  "MovedMm": -179.10033321380615,
   "HighestMm": 0
  },
  {
   "load": 1,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
-  "situation": "LANDED",
-  "OnRailsMm": 600069444.4825013,
-  "SettledMm": 600069437.9098728,
-  "MovedMm": -6.572628498077393,
-  "HighestMm": 18.103235840797424
+  "situation": "FLYING",
+  "OnRailsMm": 600069444.4819975,
+  "SettledMm": 600069402.6722814,
+  "MovedMm": -41.80971610546112,
+  "HighestMm": 0
  },
  {
   "load": 1,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "8994903e-b632-47e8-9007-2a63034c00f7",
-  "situation": "LANDED",
-  "OnRailsMm": 600069432.9716737,
-  "SettledMm": 600069426.8835636,
-  "MovedMm": -6.088110089302063,
-  "HighestMm": 19.030769109725952
+  "situation": "FLYING",
+  "OnRailsMm": 600069432.9716787,
+  "SettledMm": 600069392.1112783,
+  "MovedMm": -40.860400438308716,
+  "HighestMm": 0
  },
  {
   "load": 2,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "db330225-463a-4cc2-b31b-027096180e80",
   "situation": "LANDED",
-  "OnRailsMm": 600069043.2553039,
-  "SettledMm": 600069043.58503,
-  "MovedMm": 0.32972609996795654,
-  "HighestMm": 107.37889921665192
+  "OnRailsMm": 600069043.2553129,
+  "SettledMm": 600069043.29026,
+  "MovedMm": 0.03494703769683838,
+  "HighestMm": 107.31786370277405
  },
  {
   "load": 2,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
   "situation": "LANDED",
-  "OnRailsMm": 600069036.4267454,
-  "SettledMm": 600069036.7395728,
-  "MovedMm": 0.31282734870910645,
-  "HighestMm": 107.25685322284698
+  "OnRailsMm": 600069036.4267286,
+  "SettledMm": 600069036.4336846,
+  "MovedMm": 0.006955981254577637,
+  "HighestMm": 107.19586515426636
  },
  {
   "load": 2,
   "part": "Pile rechargeable Z-400",
   "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
   "situation": "LANDED",
-  "OnRailsMm": 600069066.0180978,
-  "SettledMm": 600069059.2938052,
-  "MovedMm": -6.724292516708374,
+  "OnRailsMm": 600069066.0182168,
+  "SettledMm": 600069063.8319637,
+  "MovedMm": -2.1862531900405884,
   "HighestMm": 0
  },
  {
@@ -94,59 +94,59 @@
   "part": "Pile rechargeable Z-400",
   "id": "589c389c-962a-470d-adba-79a50f405e54",
   "situation": "LANDED",
-  "OnRailsMm": 600069286.6957936,
-  "SettledMm": 600069095.7527022,
-  "MovedMm": -190.9430913925171,
+  "OnRailsMm": 600069286.6957248,
+  "SettledMm": 600069200.6462132,
+  "MovedMm": -86.04951167106628,
   "HighestMm": 0
  },
  {
   "load": 2,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
-  "situation": "LANDED",
-  "OnRailsMm": 600069444.4826504,
-  "SettledMm": 600069438.3513536,
-  "MovedMm": -6.131296753883362,
-  "HighestMm": 21.991907238960266
+  "situation": "FLYING",
+  "OnRailsMm": 600069444.4826373,
+  "SettledMm": 600069402.6651165,
+  "MovedMm": -41.81752073764801,
+  "HighestMm": 0
  },
  {
   "load": 2,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "8994903e-b632-47e8-9007-2a63034c00f7",
-  "situation": "LANDED",
-  "OnRailsMm": 600069432.9716737,
-  "SettledMm": 600069427.3769608,
-  "MovedMm": -5.594712972640991,
-  "HighestMm": 21.804251074790955
+  "situation": "FLYING",
+  "OnRailsMm": 600069432.9716702,
+  "SettledMm": 600069392.0669847,
+  "MovedMm": -40.904685497283936,
+  "HighestMm": 0
  },
  {
   "load": 3,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "db330225-463a-4cc2-b31b-027096180e80",
   "situation": "LANDED",
-  "OnRailsMm": 600069043.2551726,
-  "SettledMm": 600069043.4201497,
-  "MovedMm": 0.1649770736694336,
-  "HighestMm": 107.50099527835846
+  "OnRailsMm": 600069043.2552543,
+  "SettledMm": 600069043.3053116,
+  "MovedMm": 0.050057291984558105,
+  "HighestMm": 103.47630107402802
  },
  {
   "load": 3,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
   "situation": "LANDED",
-  "OnRailsMm": 600069036.4267266,
-  "SettledMm": 600069036.5138057,
-  "MovedMm": 0.08707916736602783,
-  "HighestMm": 107.37899243831635
+  "OnRailsMm": 600069036.4266893,
+  "SettledMm": 600069036.4553354,
+  "MovedMm": 0.028646111488342285,
+  "HighestMm": 103.32363307476044
  },
  {
   "load": 3,
   "part": "Pile rechargeable Z-400",
   "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
   "situation": "LANDED",
-  "OnRailsMm": 600069066.0181508,
-  "SettledMm": 600069058.5868179,
-  "MovedMm": -7.431332945823669,
+  "OnRailsMm": 600069066.0182363,
+  "SettledMm": 600069063.646245,
+  "MovedMm": -2.371991276741028,
   "HighestMm": 0
  },
  {
@@ -154,59 +154,59 @@
   "part": "Pile rechargeable Z-400",
   "id": "589c389c-962a-470d-adba-79a50f405e54",
   "situation": "LANDED",
-  "OnRailsMm": 600069286.695743,
-  "SettledMm": 600069197.3047009,
-  "MovedMm": -89.39104211330414,
+  "OnRailsMm": 600069286.6957618,
+  "SettledMm": 600069200.4591347,
+  "MovedMm": -86.2366271018982,
   "HighestMm": 0
  },
  {
   "load": 3,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
-  "situation": "LANDED",
-  "OnRailsMm": 600069444.4825758,
-  "SettledMm": 600069438.0420299,
-  "MovedMm": -6.440545916557312,
-  "HighestMm": 21.209513306617737
+  "situation": "FLYING",
+  "OnRailsMm": 600069444.4825729,
+  "SettledMm": 600069402.6544404,
+  "MovedMm": -41.82813251018524,
+  "HighestMm": 0
  },
  {
   "load": 3,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "8994903e-b632-47e8-9007-2a63034c00f7",
-  "situation": "LANDED",
-  "OnRailsMm": 600069432.9716743,
-  "SettledMm": 600069427.199434,
-  "MovedMm": -5.7722402811050415,
-  "HighestMm": 22.608840942382812
+  "situation": "FLYING",
+  "OnRailsMm": 600069432.9716687,
+  "SettledMm": 600069392.0484201,
+  "MovedMm": -40.923248648643494,
+  "HighestMm": 0
  },
  {
   "load": 4,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "db330225-463a-4cc2-b31b-027096180e80",
   "situation": "LANDED",
-  "OnRailsMm": 600069043.2552494,
-  "SettledMm": 600069043.4133549,
-  "MovedMm": 0.1581054925918579,
-  "HighestMm": 107.34856867790222
+  "OnRailsMm": 600069043.255338,
+  "SettledMm": 600069043.3428472,
+  "MovedMm": 0.08750927448272705,
+  "HighestMm": 103.44569063186646
  },
  {
   "load": 4,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
   "situation": "LANDED",
-  "OnRailsMm": 600069036.4267135,
-  "SettledMm": 600069036.5740622,
-  "MovedMm": 0.14734876155853271,
-  "HighestMm": 107.31788635253906
+  "OnRailsMm": 600069036.4266995,
+  "SettledMm": 600069036.4645745,
+  "MovedMm": 0.03787493705749512,
+  "HighestMm": 103.38468754291534
  },
  {
   "load": 4,
   "part": "Pile rechargeable Z-400",
   "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
   "situation": "LANDED",
-  "OnRailsMm": 600069066.0182009,
-  "SettledMm": 600069058.5940825,
-  "MovedMm": -7.424118399620056,
+  "OnRailsMm": 600069066.0182118,
+  "SettledMm": 600069063.8033352,
+  "MovedMm": -2.214876651763916,
   "HighestMm": 0
  },
  {
@@ -214,59 +214,59 @@
   "part": "Pile rechargeable Z-400",
   "id": "589c389c-962a-470d-adba-79a50f405e54",
   "situation": "LANDED",
-  "OnRailsMm": 600069286.6957148,
-  "SettledMm": 600069198.6750011,
-  "MovedMm": -88.02071368694305,
+  "OnRailsMm": 600069286.6957623,
+  "SettledMm": 600069094.6839064,
+  "MovedMm": -192.01185584068298,
   "HighestMm": 0
  },
  {
   "load": 4,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
-  "situation": "LANDED",
-  "OnRailsMm": 600069444.4826258,
-  "SettledMm": 600069438.8908688,
-  "MovedMm": -5.59175705909729,
-  "HighestMm": 21.869970679283142
+  "situation": "FLYING",
+  "OnRailsMm": 600069444.4825813,
+  "SettledMm": 600069402.6749858,
+  "MovedMm": -41.8075954914093,
+  "HighestMm": 0
  },
  {
   "load": 4,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "8994903e-b632-47e8-9007-2a63034c00f7",
-  "situation": "LANDED",
-  "OnRailsMm": 600069432.9716738,
-  "SettledMm": 600069428.3959199,
-  "MovedMm": -4.575753927230835,
-  "HighestMm": 22.362830877304077
+  "situation": "FLYING",
+  "OnRailsMm": 600069432.9716748,
+  "SettledMm": 600069391.9440061,
+  "MovedMm": -41.027668714523315,
+  "HighestMm": 0
  },
  {
   "load": 5,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "db330225-463a-4cc2-b31b-027096180e80",
   "situation": "LANDED",
-  "OnRailsMm": 600069043.2553304,
-  "SettledMm": 600069043.2460897,
-  "MovedMm": -0.00924074649810791,
-  "HighestMm": 107.22629535198212
+  "OnRailsMm": 600069043.2552563,
+  "SettledMm": 600069043.206518,
+  "MovedMm": -0.04873824119567871,
+  "HighestMm": 107.22635328769684
  },
  {
   "load": 5,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
   "situation": "LANDED",
-  "OnRailsMm": 600069036.4267385,
-  "SettledMm": 600069036.340133,
-  "MovedMm": -0.08660554885864258,
-  "HighestMm": 107.28743636608124
+  "OnRailsMm": 600069036.4266979,
+  "SettledMm": 600069036.3660522,
+  "MovedMm": -0.0606456995010376,
+  "HighestMm": 107.16536629199982
  },
  {
   "load": 5,
   "part": "Pile rechargeable Z-400",
   "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
   "situation": "LANDED",
-  "OnRailsMm": 600069066.0181898,
-  "SettledMm": 600069059.1979487,
-  "MovedMm": -6.820241093635559,
+  "OnRailsMm": 600069066.0182074,
+  "SettledMm": 600069063.9200883,
+  "MovedMm": -2.0981191396713257,
   "HighestMm": 0
  },
  {
@@ -274,59 +274,59 @@
   "part": "Pile rechargeable Z-400",
   "id": "589c389c-962a-470d-adba-79a50f405e54",
   "situation": "LANDED",
-  "OnRailsMm": 600069286.6957669,
-  "SettledMm": 600069195.337723,
-  "MovedMm": -91.35804390907288,
+  "OnRailsMm": 600069286.6957507,
+  "SettledMm": 600069201.0753833,
+  "MovedMm": -85.62036740779877,
   "HighestMm": 0
  },
  {
   "load": 5,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
-  "situation": "LANDED",
-  "OnRailsMm": 600069444.4827297,
-  "SettledMm": 600069437.974363,
-  "MovedMm": -6.508366703987122,
-  "HighestMm": 20.347394704818726
+  "situation": "FLYING",
+  "OnRailsMm": 600069444.4825972,
+  "SettledMm": 600069402.5385802,
+  "MovedMm": -41.94401705265045,
+  "HighestMm": 0
  },
  {
   "load": 5,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "8994903e-b632-47e8-9007-2a63034c00f7",
-  "situation": "LANDED",
-  "OnRailsMm": 600069432.971667,
-  "SettledMm": 600069427.3702767,
-  "MovedMm": -5.601390361785889,
-  "HighestMm": 21.75111746788025
+  "situation": "FLYING",
+  "OnRailsMm": 600069432.9716692,
+  "SettledMm": 600069392.0213488,
+  "MovedMm": -40.95032036304474,
+  "HighestMm": 0
  },
  {
   "load": 6,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "db330225-463a-4cc2-b31b-027096180e80",
   "situation": "LANDED",
-  "OnRailsMm": 600069043.255236,
-  "SettledMm": 600069043.393931,
-  "MovedMm": 0.13869500160217285,
-  "HighestMm": 107.28738903999329
+  "OnRailsMm": 600069043.255328,
+  "SettledMm": 600069043.3306687,
+  "MovedMm": 0.0753406286239624,
+  "HighestMm": 103.44579982757568
  },
  {
   "load": 6,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
   "situation": "LANDED",
-  "OnRailsMm": 600069036.4267175,
-  "SettledMm": 600069036.6028612,
-  "MovedMm": 0.17614364624023438,
-  "HighestMm": 107.1653904914856
+  "OnRailsMm": 600069036.4267536,
+  "SettledMm": 600069036.4485688,
+  "MovedMm": 0.021815180778503418,
+  "HighestMm": 103.38473665714264
  },
  {
   "load": 6,
   "part": "Pile rechargeable Z-400",
   "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
   "situation": "LANDED",
-  "OnRailsMm": 600069066.0181353,
-  "SettledMm": 600069058.3892058,
-  "MovedMm": -7.628929495811462,
+  "OnRailsMm": 600069066.0181799,
+  "SettledMm": 600069064.1196805,
+  "MovedMm": -1.8984993696212769,
   "HighestMm": 0
  },
  {
@@ -334,9 +334,9 @@
   "part": "Pile rechargeable Z-400",
   "id": "589c389c-962a-470d-adba-79a50f405e54",
   "situation": "LANDED",
-  "OnRailsMm": 600069286.6957184,
-  "SettledMm": 600069110.4522346,
-  "MovedMm": -176.24348378181458,
+  "OnRailsMm": 600069286.6957552,
+  "SettledMm": 600069266.2930593,
+  "MovedMm": -20.402695894241333,
   "HighestMm": 0
  },
  {
@@ -344,49 +344,49 @@
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
   "situation": "LANDED",
-  "OnRailsMm": 600069444.4826885,
-  "SettledMm": 600069437.288425,
-  "MovedMm": -7.194263577461243,
-  "HighestMm": 21.040876984596252
+  "OnRailsMm": 600069444.4826487,
+  "SettledMm": 600069402.7342848,
+  "MovedMm": -41.748363971710205,
+  "HighestMm": 0
  },
  {
   "load": 6,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "8994903e-b632-47e8-9007-2a63034c00f7",
   "situation": "LANDED",
-  "OnRailsMm": 600069432.9716707,
-  "SettledMm": 600069426.8878739,
-  "MovedMm": -6.083796858787537,
-  "HighestMm": 21.271092653274536
+  "OnRailsMm": 600069432.9716694,
+  "SettledMm": 600069392.0269147,
+  "MovedMm": -40.94475471973419,
+  "HighestMm": 0
  },
  {
   "load": 7,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "db330225-463a-4cc2-b31b-027096180e80",
   "situation": "LANDED",
-  "OnRailsMm": 600069043.2553909,
-  "SettledMm": 600069043.6146727,
-  "MovedMm": 0.3592817783355713,
-  "HighestMm": 107.37892997264862
+  "OnRailsMm": 600069043.2553355,
+  "SettledMm": 600069043.2644068,
+  "MovedMm": 0.00907135009765625,
+  "HighestMm": 103.41517579555511
  },
  {
   "load": 7,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
   "situation": "LANDED",
-  "OnRailsMm": 600069036.4267005,
-  "SettledMm": 600069036.466468,
-  "MovedMm": 0.03976750373840332,
-  "HighestMm": 107.31789553165436
+  "OnRailsMm": 600069036.4267311,
+  "SettledMm": 600069036.4078264,
+  "MovedMm": -0.018904685974121094,
+  "HighestMm": 103.29320728778839
  },
  {
   "load": 7,
   "part": "Pile rechargeable Z-400",
   "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
   "situation": "LANDED",
-  "OnRailsMm": 600069066.0182201,
-  "SettledMm": 600069058.5859185,
-  "MovedMm": -7.4323015213012695,
+  "OnRailsMm": 600069066.0182302,
+  "SettledMm": 600069064.0265212,
+  "MovedMm": -1.9917089939117432,
   "HighestMm": 0
  },
  {
@@ -394,59 +394,59 @@
   "part": "Pile rechargeable Z-400",
   "id": "589c389c-962a-470d-adba-79a50f405e54",
   "situation": "LANDED",
-  "OnRailsMm": 600069286.6958009,
-  "SettledMm": 600069205.251571,
-  "MovedMm": -81.4442298412323,
+  "OnRailsMm": 600069286.6957319,
+  "SettledMm": 600069202.0738885,
+  "MovedMm": -84.6218433380127,
   "HighestMm": 0
  },
  {
   "load": 7,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
-  "situation": "LANDED",
-  "OnRailsMm": 600069444.482564,
-  "SettledMm": 600069438.0168151,
-  "MovedMm": -6.465748906135559,
-  "HighestMm": 20.639541745185852
+  "situation": "FLYING",
+  "OnRailsMm": 600069444.4825977,
+  "SettledMm": 600069402.6065556,
+  "MovedMm": -41.87604212760925,
+  "HighestMm": 0
  },
  {
   "load": 7,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "8994903e-b632-47e8-9007-2a63034c00f7",
-  "situation": "LANDED",
-  "OnRailsMm": 600069432.9716678,
-  "SettledMm": 600069427.6546565,
-  "MovedMm": -5.31701123714447,
-  "HighestMm": 22.280686378479004
+  "situation": "FLYING",
+  "OnRailsMm": 600069432.9716702,
+  "SettledMm": 600069391.9850551,
+  "MovedMm": -40.98661506175995,
+  "HighestMm": 0
  },
  {
   "load": 8,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "db330225-463a-4cc2-b31b-027096180e80",
   "situation": "LANDED",
-  "OnRailsMm": 600069043.2551996,
-  "SettledMm": 600069043.3089192,
-  "MovedMm": 0.05371963977813721,
-  "HighestMm": 107.31802809238434
+  "OnRailsMm": 600069043.2552435,
+  "SettledMm": 600069043.2080302,
+  "MovedMm": -0.04721331596374512,
+  "HighestMm": 103.35418379306793
  },
  {
   "load": 8,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
   "situation": "LANDED",
-  "OnRailsMm": 600069036.4267296,
-  "SettledMm": 600069036.3514593,
-  "MovedMm": -0.07527029514312744,
-  "HighestMm": 107.19578862190247
+  "OnRailsMm": 600069036.4267106,
+  "SettledMm": 600069036.3356916,
+  "MovedMm": -0.09101903438568115,
+  "HighestMm": 103.29319739341736
  },
  {
   "load": 8,
   "part": "Pile rechargeable Z-400",
   "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
   "situation": "LANDED",
-  "OnRailsMm": 600069066.0181792,
-  "SettledMm": 600069058.3832641,
-  "MovedMm": -7.634915113449097,
+  "OnRailsMm": 600069066.0182356,
+  "SettledMm": 600069064.1983436,
+  "MovedMm": -1.8198919296264648,
   "HighestMm": 0
  },
  {
@@ -454,119 +454,119 @@
   "part": "Pile rechargeable Z-400",
   "id": "589c389c-962a-470d-adba-79a50f405e54",
   "situation": "LANDED",
-  "OnRailsMm": 600069286.6957929,
-  "SettledMm": 600069204.0127319,
-  "MovedMm": -82.683061003685,
+  "OnRailsMm": 600069286.6957358,
+  "SettledMm": 600069142.9915538,
+  "MovedMm": -143.70418202877045,
   "HighestMm": 0
  },
  {
   "load": 8,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
-  "situation": "LANDED",
-  "OnRailsMm": 600069444.4826099,
-  "SettledMm": 600069437.6705433,
-  "MovedMm": -6.812066555023193,
-  "HighestMm": 20.771865606307983
+  "situation": "FLYING",
+  "OnRailsMm": 600069444.482715,
+  "SettledMm": 600069402.5517172,
+  "MovedMm": -41.93099784851074,
+  "HighestMm": 0
  },
  {
   "load": 8,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "8994903e-b632-47e8-9007-2a63034c00f7",
-  "situation": "LANDED",
-  "OnRailsMm": 600069432.9716703,
-  "SettledMm": 600069427.3827842,
-  "MovedMm": -5.588886022567749,
-  "HighestMm": 21.680790305137634
- },
- {
-  "load": 9,
-  "part": "Panneaux photovolta\u00efques OX-STAT",
-  "id": "db330225-463a-4cc2-b31b-027096180e80",
-  "situation": "LANDED",
-  "OnRailsMm": 600069043.2551225,
-  "SettledMm": 600069043.1407672,
-  "MovedMm": -0.11435532569885254,
-  "HighestMm": 107.19582378864288
- },
- {
-  "load": 9,
-  "part": "Panneaux photovolta\u00efques OX-STAT",
-  "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
-  "situation": "LANDED",
-  "OnRailsMm": 600069036.4266841,
-  "SettledMm": 600069036.4498272,
-  "MovedMm": 0.02314305305480957,
-  "HighestMm": 107.13482904434204
- },
- {
-  "load": 9,
-  "part": "Pile rechargeable Z-400",
-  "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
-  "situation": "LANDED",
-  "OnRailsMm": 600069066.0181935,
-  "SettledMm": 600069058.3526046,
-  "MovedMm": -7.665588855743408,
-  "HighestMm": 0
- },
- {
-  "load": 9,
-  "part": "Pile rechargeable Z-400",
-  "id": "589c389c-962a-470d-adba-79a50f405e54",
-  "situation": "LANDED",
-  "OnRailsMm": 600069286.6957263,
-  "SettledMm": 600069270.980484,
-  "MovedMm": -15.715242266654968,
-  "HighestMm": 0
- },
- {
-  "load": 9,
-  "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
-  "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
-  "situation": "LANDED",
-  "OnRailsMm": 600069444.48254,
-  "SettledMm": 600069437.527812,
-  "MovedMm": -6.954728007316589,
-  "HighestMm": 20.693803071975708
- },
- {
-  "load": 9,
-  "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
-  "id": "8994903e-b632-47e8-9007-2a63034c00f7",
-  "situation": "LANDED",
+  "situation": "FLYING",
   "OnRailsMm": 600069432.9716717,
-  "SettledMm": 600069427.1993502,
-  "MovedMm": -5.772321462631226,
-  "HighestMm": 21.753238916397095
+  "SettledMm": 600069391.9946971,
+  "MovedMm": -40.97697460651398,
+  "HighestMm": 0
+ },
+ {
+  "load": 9,
+  "part": "Panneaux photovolta\u00efques OX-STAT",
+  "id": "db330225-463a-4cc2-b31b-027096180e80",
+  "situation": "LANDED",
+  "OnRailsMm": 600069043.2552644,
+  "SettledMm": 600069043.3070714,
+  "MovedMm": 0.05180704593658447,
+  "HighestMm": 103.44574451446533
+ },
+ {
+  "load": 9,
+  "part": "Panneaux photovolta\u00efques OX-STAT",
+  "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
+  "situation": "LANDED",
+  "OnRailsMm": 600069036.4267256,
+  "SettledMm": 600069036.4344012,
+  "MovedMm": 0.007675528526306152,
+  "HighestMm": 103.41519486904144
+ },
+ {
+  "load": 9,
+  "part": "Pile rechargeable Z-400",
+  "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
+  "situation": "LANDED",
+  "OnRailsMm": 600069066.0181602,
+  "SettledMm": 600069064.1371602,
+  "MovedMm": -1.88100004196167,
+  "HighestMm": 0
+ },
+ {
+  "load": 9,
+  "part": "Pile rechargeable Z-400",
+  "id": "589c389c-962a-470d-adba-79a50f405e54",
+  "situation": "LANDED",
+  "OnRailsMm": 600069286.6957345,
+  "SettledMm": 600069194.6957479,
+  "MovedMm": -91.99998664855957,
+  "HighestMm": 0
+ },
+ {
+  "load": 9,
+  "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
+  "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
+  "situation": "FLYING",
+  "OnRailsMm": 600069444.4826242,
+  "SettledMm": 600069402.6178914,
+  "MovedMm": -41.86473274230957,
+  "HighestMm": 0
+ },
+ {
+  "load": 9,
+  "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
+  "id": "8994903e-b632-47e8-9007-2a63034c00f7",
+  "situation": "FLYING",
+  "OnRailsMm": 600069432.9716738,
+  "SettledMm": 600069391.9346334,
+  "MovedMm": -41.03704047203064,
+  "HighestMm": 0
  },
  {
   "load": 10,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "db330225-463a-4cc2-b31b-027096180e80",
   "situation": "LANDED",
-  "OnRailsMm": 600069043.2552931,
-  "SettledMm": 600069043.452036,
-  "MovedMm": 0.19674289226531982,
-  "HighestMm": 107.13476419448853
+  "OnRailsMm": 600069043.2552667,
+  "SettledMm": 600069043.2224628,
+  "MovedMm": -0.032803893089294434,
+  "HighestMm": 103.38468098640442
  },
  {
   "load": 10,
   "part": "Panneaux photovolta\u00efques OX-STAT",
   "id": "3cf7990e-90da-42be-86bd-ea1dfa314c2e",
   "situation": "LANDED",
-  "OnRailsMm": 600069036.4266577,
-  "SettledMm": 600069036.4650446,
-  "MovedMm": 0.03838694095611572,
-  "HighestMm": 107.1043084859848
+  "OnRailsMm": 600069036.42673,
+  "SettledMm": 600069036.3817039,
+  "MovedMm": -0.045026183128356934,
+  "HighestMm": 103.23213005065918
  },
  {
   "load": 10,
   "part": "Pile rechargeable Z-400",
   "id": "30ffae8b-fd96-4e40-a52a-38ca434cd7e3",
   "situation": "LANDED",
-  "OnRailsMm": 600069066.0182798,
-  "SettledMm": 600069059.1343986,
-  "MovedMm": -6.883881211280823,
+  "OnRailsMm": 600069066.0181763,
+  "SettledMm": 600069063.4558059,
+  "MovedMm": -2.5623704195022583,
   "HighestMm": 0
  },
  {
@@ -574,29 +574,29 @@
   "part": "Pile rechargeable Z-400",
   "id": "589c389c-962a-470d-adba-79a50f405e54",
   "situation": "LANDED",
-  "OnRailsMm": 600069286.6957612,
-  "SettledMm": 600069203.9622717,
-  "MovedMm": -82.73348951339722,
+  "OnRailsMm": 600069286.6957648,
+  "SettledMm": 600069267.1664729,
+  "MovedMm": -19.52929186820984,
   "HighestMm": 0
  },
  {
   "load": 10,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9",
-  "situation": "LANDED",
-  "OnRailsMm": 600069444.4823997,
-  "SettledMm": 600069438.1057206,
-  "MovedMm": -6.376679062843323,
-  "HighestMm": 20.986878871917725
+  "situation": "FLYING",
+  "OnRailsMm": 600069444.4826632,
+  "SettledMm": 600069402.5819339,
+  "MovedMm": -41.900729298591614,
+  "HighestMm": 0
  },
  {
   "load": 10,
   "part": "Roue pour v\u00e9hicule tout-terrain TR-2L",
   "id": "8994903e-b632-47e8-9007-2a63034c00f7",
-  "situation": "LANDED",
-  "OnRailsMm": 600069432.971668,
-  "SettledMm": 600069427.4668977,
-  "MovedMm": -5.504770278930664,
-  "HighestMm": 22.468733549118042
+  "situation": "FLYING",
+  "OnRailsMm": 600069432.9716676,
+  "SettledMm": 600069391.9480106,
+  "MovedMm": -41.02365708351135,
+  "HighestMm": 0
  }
 ]

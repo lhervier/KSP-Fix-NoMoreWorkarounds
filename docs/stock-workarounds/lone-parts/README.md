@@ -66,8 +66,8 @@ which plays the protocols.
 - **Loading the same save**, ten times, six parts lying alone on the Mun. On stock's ground, the extra mass
   makes the pops smaller: the solar panels pop up 105 mm in the median with it, 303 mm without it. On this
   mod's ground, the parts start where they were, and read the same at every load, with it or without it.
-  The wheels are thrown by metres at every load with it, on either ground, and settle within 15 mm without
-  it.
+  The wheels are thrown by metres at every load with it, on either ground; with this mod as installed, they
+  never go up, and a wheel saved before this mod drops 81 mm once, onto the ground.
 
   **→ Full chapter: [Checking parts lying alone: loading the same save](checking/loading.md)**
 
@@ -79,7 +79,7 @@ which plays the protocols.
 
 - **On the runway**, ten loads, six parts lying alone on the runway of the KSC. With this mod, the batteries
   and the panels read the same with the extra mass and without it; the wheels are thrown 13 to 14 m up
-  with it, and stay within 23 mm without it.
+  with it, and never go up with this mod as installed.
 
   **→ Full chapter: [Checking parts lying alone: on the runway](checking/runway.md)**
 
