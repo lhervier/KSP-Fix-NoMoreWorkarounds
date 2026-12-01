@@ -71,12 +71,14 @@ and the strut are `LANDED` every time, in every install; the two wheels:
 *The tracking station's list after the save is played by hand once in each install, as above.*
 
 **On stock**, a wheel saved `SUB_ORBITAL` with `landed = True` lies on the ground: the game holds it landed, its
-situation says otherwise. The wheels hop on stock (the suspension moves the bracket into the ground, and the physics
-engine pushes the part out), and land on their brackets with their tyres lifted between hops: once out of six, the
-save caught a wheel in the air (`landed = False`), and once a wheel saved `LANDED`.
+situation says otherwise. The wheels are thrown up on stock as the save loads, by the extra mass the game gives a part
+lying alone for its first seconds ([Lone Part Mass](../../../stock-workarounds/lone-parts/README.md)), bounce, and land
+on their brackets with their tyres lifted between bounces: once out of six, the save caught a wheel in the air
+(`landed = False`), and once a wheel saved `LANDED`.
 
-**With this fix turned off**, this mod stops the hops: both wheels settle onto their brackets, their tyres a few
-centimetres off the ground, and stay there. They are saved `SUB_ORBITAL` every time, landed every time.
+**With this fix turned off**, this mod does not throw the wheels, and holds their brackets still in their parts
+([Suspension Colliders](../../suspension-colliders/README.md)): both wheels settle onto their brackets, their tyres a
+few centimetres off the ground, and stay there. They are saved `SUB_ORBITAL` every time, landed every time.
 
 **With this mod**, they lie in the same place, and are saved landed on the Mun every time.
 

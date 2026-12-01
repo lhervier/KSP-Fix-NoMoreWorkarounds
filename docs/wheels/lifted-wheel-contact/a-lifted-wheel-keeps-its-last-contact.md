@@ -220,11 +220,12 @@ empty. The first time the tyre touches the ground and leaves it, it starts over.
 
 ## On stock, and with this mod
 
-On stock, a TR-2L left alone on its side rests on its tyre and its bracket at once, and hops: the suspension moves
-the bracket into the ground at every frame, and the physics engine pushes the part back out. Between hops, it lands
-on its bracket with its tyre lifted, and the loop above runs until the next hop.
+On stock, a TR-2L left alone on the ground is thrown up as it loads, by the extra mass the game gives a part lying
+alone for its first seconds ([Lone Part Mass](../../stock-workarounds/lone-parts/README.md)), and bounces and
+tumbles for a while. Between bounces, it lands on its bracket with its tyre lifted, and the loop above runs until
+the next bounce.
 
-With this mod, the suspension no longer carries the bracket's collider with it (the `SuspensionColliders` node of
-the settings), and the wheel stops hopping. A TR-2L lying on its side then settles onto its bracket, its tyre a few
-centimetres off the ground for good, after it touched the ground on the way down: the loop runs at every physics
-step, for as long as it lies there.
+With this mod, the wheel is not thrown, and its suspension no longer carries the bracket's collider with it
+([Suspension Colliders](../suspension-colliders/README.md)). A TR-2L lying on its side then settles onto its
+bracket, its tyre a few centimetres off the ground for good, after it touched the ground on the way down: the loop
+runs at every physics step, for as long as it lies there.

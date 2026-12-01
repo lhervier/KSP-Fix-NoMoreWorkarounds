@@ -56,6 +56,14 @@ the force of their springs. The mod holds the end-stops itself, and tells the ty
 
 **→ Full chapter: [End-Stop Slide](end-stop-slide/README.md)**
 
+## Suspension Colliders
+
+A wheel lying alone on its side, on its tyre and its bracket, hops on its own suspension without end: the suspension
+carries the bracket's collider into the ground at every extension, and the physics engine pushes the part out. The
+mod holds the colliders under a suspension where the suspension is at its highest.
+
+**→ Full chapter: [Suspension Colliders](suspension-colliders/README.md)**
+
 ## Lifted Wheel Contact
 
 A wheel lying alone on the ground is saved, and listed by the tracking station, on a sub-orbital trajectory: a tyre

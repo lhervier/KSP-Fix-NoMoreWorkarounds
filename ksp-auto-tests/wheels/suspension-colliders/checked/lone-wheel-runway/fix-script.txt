@@ -1,0 +1,14 @@
+16:46:29 opening claude-nmw
+16:46:40 wheels: 7b94c3b4-63a7-44e3-9bc4-793d87d270f9, 8994903e-b632-47e8-9007-2a63034c00f7
+16:46:40 loading lone-parts-runway
+16:47:30 {"save": "lone-parts-runway", "wheel": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9", "trial": 1, "csv": "suspension-20261201-164700.csv", "moved_mm": -41.7989661693573, "highest_mm": 0, "steps": 1503, "max_speed_mm_s": 0.2, "max_vertical_mm_s": 2.9, "last_speed_mm_s": 0.1, "share_tyre_grounded": 0.0, "compression": null}
+16:47:30 loading lone-parts-runway
+16:48:21 {"save": "lone-parts-runway", "wheel": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9", "trial": 2, "csv": "suspension-20261201-164750.csv", "moved_mm": -41.774203062057495, "highest_mm": 0, "steps": 1503, "max_speed_mm_s": 0.1, "max_vertical_mm_s": 2.3, "last_speed_mm_s": 0.1, "share_tyre_grounded": 0.0, "compression": null}
+16:48:21 loading lone-parts-runway
+16:49:11 {"save": "lone-parts-runway", "wheel": "7b94c3b4-63a7-44e3-9bc4-793d87d270f9", "trial": 3, "csv": "suspension-20261201-164841.csv", "moved_mm": -41.90508198738098, "highest_mm": 0, "steps": 1502, "max_speed_mm_s": 0.2, "max_vertical_mm_s": 3.2, "last_speed_mm_s": 0.1, "share_tyre_grounded": 0.0, "compression": null}
+16:49:11 loading lone-parts-runway
+16:50:01 {"save": "lone-parts-runway", "wheel": "8994903e-b632-47e8-9007-2a63034c00f7", "trial": 1, "csv": "suspension-20261201-164931.csv", "moved_mm": -40.86608600616455, "highest_mm": 0, "steps": 1502, "max_speed_mm_s": 0.2, "max_vertical_mm_s": 3.1, "last_speed_mm_s": 0.0, "share_tyre_grounded": 0.0, "compression": null}
+16:50:01 loading lone-parts-runway
+16:50:52 {"save": "lone-parts-runway", "wheel": "8994903e-b632-47e8-9007-2a63034c00f7", "trial": 2, "csv": "suspension-20261201-165022.csv", "moved_mm": -41.10964632034302, "highest_mm": 0, "steps": 1502, "max_speed_mm_s": 0.2, "max_vertical_mm_s": 2.5, "last_speed_mm_s": 0.0, "share_tyre_grounded": 0.0, "compression": null}
+16:50:52 loading lone-parts-runway
+16:51:42 {"save": "lone-parts-runway", "wheel": "8994903e-b632-47e8-9007-2a63034c00f7", "trial": 3, "csv": "suspension-20261201-165112.csv", "moved_mm": -41.07821428775787, "highest_mm": 0, "steps": 1502, "max_speed_mm_s": 0.1, "max_vertical_mm_s": 1.8, "last_speed_mm_s": 0.1, "share_tyre_grounded": 0.0, "compression": null}

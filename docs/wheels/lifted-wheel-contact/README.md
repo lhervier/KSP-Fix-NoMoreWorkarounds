@@ -61,10 +61,10 @@ on stock, with this mod and this fix turned off, and with this mod. It was playe
 ### A lone wheel resting on the Mun
 
 The save of six parts lying alone on the Mun, two of them TR-2L wheels, loaded and left to run for 30 seconds before
-the tracking station saves it and lists it. On stock, the wheels hop and land on their brackets: five times out of
-six they are saved on a sub-orbital trajectory, four of them while the game holds them landed. With this mod and
-this fix turned off, they rest on their brackets, their tyres in the air: six out of six. With this mod, none: they
-are landed on the Mun.
+the tracking station saves it and lists it. On stock, the wheels are thrown up as the save loads, bounce, and land
+on their brackets: five times out of six they are saved on a sub-orbital trajectory, four of them while the game
+holds them landed. With this mod and this fix turned off, they rest on their brackets, their tyres in the air:
+six out of six. With this mod, none: they are landed on the Mun.
 
 **→ Full chapter: [A lone wheel resting on the Mun](checked/a-lone-wheel-resting-on-the-mun.md)**
 

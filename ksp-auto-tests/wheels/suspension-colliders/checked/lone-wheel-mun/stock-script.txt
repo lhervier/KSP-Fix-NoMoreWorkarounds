@@ -1,0 +1,14 @@
+16:39:54 opening claude-nmw
+16:40:04 wheels: 5193776e-390c-40e2-9186-5c594e3ce480, 716e83d0-e988-470d-8035-da636ffd624c
+16:40:04 loading lone-parts-mun
+16:40:56 {"save": "lone-parts-mun", "wheel": "5193776e-390c-40e2-9186-5c594e3ce480", "trial": 1, "csv": "suspension-20261201-164026.csv", "moved_mm": -14.541075259447098, "highest_mm": 2609.6504332125187, "steps": 1502, "max_speed_mm_s": 605.6, "max_vertical_mm_s": 777.5, "last_speed_mm_s": 0.0, "share_tyre_grounded": 0.443, "compression": [0.007, 0.149]}
+16:40:56 loading lone-parts-mun
+16:41:47 {"save": "lone-parts-mun", "wheel": "5193776e-390c-40e2-9186-5c594e3ce480", "trial": 2, "csv": "suspension-20261201-164117.csv", "moved_mm": 820.8900602757931, "highest_mm": 3064.5701054036617, "steps": 1502, "max_speed_mm_s": 1831.4, "max_vertical_mm_s": 1327.8, "last_speed_mm_s": 88.8, "share_tyre_grounded": 0.065, "compression": [-0.019, 0.123]}
+16:41:47 loading lone-parts-mun
+16:42:39 {"save": "lone-parts-mun", "wheel": "5193776e-390c-40e2-9186-5c594e3ce480", "trial": 3, "csv": "suspension-20261201-164209.csv", "moved_mm": 193.3534123301506, "highest_mm": 2091.8368464410305, "steps": 1503, "max_speed_mm_s": 544.9, "max_vertical_mm_s": 470.2, "last_speed_mm_s": 0.6, "share_tyre_grounded": 0.246, "compression": [-0.037, 0.11]}
+16:42:39 loading lone-parts-mun
+16:43:31 {"save": "lone-parts-mun", "wheel": "716e83d0-e988-470d-8035-da636ffd624c", "trial": 1, "csv": "suspension-20261201-164300.csv", "moved_mm": -53.21831977367401, "highest_mm": 2095.525637447834, "steps": 1503, "max_speed_mm_s": 778.6, "max_vertical_mm_s": 904.8, "last_speed_mm_s": 0.5, "share_tyre_grounded": 0.08, "compression": [0.001, 0.112]}
+16:43:31 loading lone-parts-mun
+16:44:22 {"save": "lone-parts-mun", "wheel": "716e83d0-e988-470d-8035-da636ffd624c", "trial": 2, "csv": "suspension-20261201-164352.csv", "moved_mm": -621.797407835722, "highest_mm": 3653.354803830385, "steps": 1503, "max_speed_mm_s": 1578.4, "max_vertical_mm_s": 1678.3, "last_speed_mm_s": 69.6, "share_tyre_grounded": 0.12, "compression": [-0.1, 0.128]}
+16:44:22 loading lone-parts-mun
+16:45:14 {"save": "lone-parts-mun", "wheel": "716e83d0-e988-470d-8035-da636ffd624c", "trial": 3, "csv": "suspension-20261201-164444.csv", "moved_mm": -739.5145761370659, "highest_mm": 2352.280899643898, "steps": 1502, "max_speed_mm_s": 2441.5, "max_vertical_mm_s": 1293.1, "last_speed_mm_s": 58.6, "share_tyre_grounded": 0.154, "compression": [-0.119, 0.123]}

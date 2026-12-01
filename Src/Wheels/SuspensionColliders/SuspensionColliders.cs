@@ -17,7 +17,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.suspensioncolliders
     /// alone on the runway hops forever. Stock knew it for two parts only: <c>suspensionColliderName</c> switches one
     /// collider off (the LT-1's piston, the large gear's damper).</para>
     /// <para>Fix: when the wheel is set up, every enabled, solid collider under the suspension's transform, but the
-    /// tyre's own shell (<c>collisionEnhancer</c>), is moved up to the transform's parent, where the suspension at its
+    /// tyre's own shell (<c>collisionEnhancer</c>) and the tyre <c>ModuleWheelDamage</c> swaps when the wheel breaks, is moved up to the transform's parent, where the suspension at its
     /// highest puts it (<c>UpdateVisualWheel</c> with the ground touching at full compression): a collider held there
     /// is never lower in its part than stock ever puts it, so it touches the ground only where stock already would (the
     /// LT-05's lower leg, held at rest, would stick out under the foot of a leg compressed further). The drawing still
@@ -57,6 +57,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.suspensioncolliders
                 return;
             }
             List<string> moved = null;
+            List<Transform> tyres = Tyres(__instance.part);
             // The colliders' poses are taken with the suspension at its highest, then it is put back where it was:
             // UpdateVisualWheel's own placement, the contact at no distance.
             Vector3 current = pivot.position;
@@ -76,6 +77,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.suspensioncolliders
                     continue;
                 }
                 Transform t = collider.transform;
+                // The tyre, whole or broken (ModuleWheelDamage shows one or the other, the XL3's bustedwheel): it is
+                // drawn, and must follow the suspension like the tyre's shell.
+                if (tyres.Exists(tyre => t.IsChildOf(tyre)))
+                {
+                    continue;
+                }
                 if (!t.IsChildOf(pivot))
                 {
                     // Already moved up with a parent of its own.
@@ -104,6 +111,24 @@ namespace com.github.lhervier.ksp.nmw.wheels.suspensioncolliders
             {
                 Log.Debug(line);
             }
+        }
+
+        /// <summary>The tyre's models a part's <c>ModuleWheelDamage</c> swaps when the wheel breaks.</summary>
+        private static List<Transform> Tyres(Part part)
+        {
+            var tyres = new List<Transform>();
+            foreach (ModuleWheelDamage damage in part.FindModulesImplementing<ModuleWheelDamage>())
+            {
+                foreach (string name in new[] { damage.damagedTransformName, damage.undamagedTransformName })
+                {
+                    Transform tyre = string.IsNullOrEmpty(name) ? null : part.FindModelTransform(name);
+                    if (tyre != null)
+                    {
+                        tyres.Add(tyre);
+                    }
+                }
+            }
+            return tyres;
         }
     }
 }
