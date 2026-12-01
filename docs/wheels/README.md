@@ -56,6 +56,14 @@ the force of their springs. The mod holds the end-stops itself, and tells the ty
 
 **→ Full chapter: [End-Stop Slide](end-stop-slide/README.md)**
 
+## Lifted Wheel Contact
+
+A wheel lying alone on the ground is saved, and listed by the tracking station, on a sub-orbital trajectory: a tyre
+that left the ground keeps its last contact, which the game reads as a change at every physics step. The mod clears
+the contact of a wheel off the ground.
+
+**→ Full chapter: [Lifted Wheel Contact](lifted-wheel-contact/README.md)**
+
 ## Checked
 
 Each fix's checked cases have their pages in its folder: the save each starts from, how to play it by hand, the script

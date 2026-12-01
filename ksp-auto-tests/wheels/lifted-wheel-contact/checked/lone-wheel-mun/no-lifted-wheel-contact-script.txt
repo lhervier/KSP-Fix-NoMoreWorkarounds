@@ -1,0 +1,33 @@
+15:36:28 opening claude-nmw
+15:36:33 loading lone-parts-mun
+15:36:40 parts left alone: Roue pour véhicule tout-terrain TR-2L, Roue pour véhicule tout-terrain TR-2L, Pile rechargeable Z-400, Pile rechargeable Z-400, Panneaux photovoltaïques 3x2 SP-W, Étai octogonal cubique
+15:36:40 waiting 30 s
+15:37:10 going to the tracking station
+15:37:12 Roue pour véhicule tout-terrain TR-2L         sit = SUB_ORBITAL, landed = True
+15:37:12 Roue pour véhicule tout-terrain TR-2L         sit = SUB_ORBITAL, landed = True
+15:37:12 Pile rechargeable Z-400                       sit = LANDED, landed = True
+15:37:12 Pile rechargeable Z-400                       sit = LANDED, landed = True
+15:37:12 Panneaux photovoltaïques 3x2 SP-W             sit = LANDED, landed = True
+15:37:12 Étai octogonal cubique                        sit = LANDED, landed = True
+15:37:12 opening claude-nmw
+15:37:17 loading lone-parts-mun
+15:37:24 parts left alone: Roue pour véhicule tout-terrain TR-2L, Roue pour véhicule tout-terrain TR-2L, Pile rechargeable Z-400, Pile rechargeable Z-400, Panneaux photovoltaïques 3x2 SP-W, Étai octogonal cubique
+15:37:24 waiting 30 s
+15:37:54 going to the tracking station
+15:37:55 Roue pour véhicule tout-terrain TR-2L         sit = SUB_ORBITAL, landed = True
+15:37:55 Roue pour véhicule tout-terrain TR-2L         sit = SUB_ORBITAL, landed = True
+15:37:55 Pile rechargeable Z-400                       sit = LANDED, landed = True
+15:37:55 Pile rechargeable Z-400                       sit = LANDED, landed = True
+15:37:55 Panneaux photovoltaïques 3x2 SP-W             sit = LANDED, landed = True
+15:37:55 Étai octogonal cubique                        sit = LANDED, landed = True
+15:37:56 opening claude-nmw
+15:38:00 loading lone-parts-mun
+15:38:07 parts left alone: Roue pour véhicule tout-terrain TR-2L, Roue pour véhicule tout-terrain TR-2L, Pile rechargeable Z-400, Pile rechargeable Z-400, Panneaux photovoltaïques 3x2 SP-W, Étai octogonal cubique
+15:38:07 waiting 30 s
+15:38:38 going to the tracking station
+15:38:39 Roue pour véhicule tout-terrain TR-2L         sit = SUB_ORBITAL, landed = True
+15:38:39 Roue pour véhicule tout-terrain TR-2L         sit = SUB_ORBITAL, landed = True
+15:38:39 Pile rechargeable Z-400                       sit = LANDED, landed = True
+15:38:39 Pile rechargeable Z-400                       sit = LANDED, landed = True
+15:38:39 Panneaux photovoltaïques 3x2 SP-W             sit = LANDED, landed = True
+15:38:39 Étai octogonal cubique                        sit = LANDED, landed = True
