@@ -11,22 +11,21 @@ session of KSP. Unzip a save into the folder of a sandbox game and load it from 
 
 ## Loading the same save
 
-[`lone-parts-mun.sfs.zip`](checking/loading/lone-parts-mun.sfs.zip), loaded ten times per configuration by
-[`run-lone-parts.py`](automation/run-lone-parts.py). Read in
-[Checking parts lying alone: loading the same save](../../../docs/stock-workarounds/lone-parts/checking/loading.md).
+Three saves, each made from the one before: [`lone-parts-mun-1.sfs.zip`](checking/loading/lone-parts-mun-1.sfs.zip)
+(the crane), [`lone-parts-mun-2.sfs.zip`](checking/loading/lone-parts-mun-2.sfs.zip) (the parts set down, on stock),
+[`lone-parts-mun-3.sfs.zip`](checking/loading/lone-parts-mun-3.sfs.zip) (saved again with this mod). Read in
+[Checking parts lying alone: loading the same save](../../../docs/stock-workarounds/lone-parts/checking/loading.md),
+which tells which script plays each step, and how to extract and validate its results. In
+[`checking/loading/`](checking/loading/), the raw log each script printed (`.txt`) and the `KSP.log` of its session
+(`.log.gz`):
 
-- on stock: [`loading-stock.log.gz`](checking/loading/loading-stock.log.gz),
-  [`loading-stock-script.txt`](checking/loading/loading-stock-script.txt),
-  [`loading-stock-lines.json`](checking/loading/loading-stock-lines.json);
-- with `enabled = false` in the `Terrain` node: [`loading-no-terrain.log.gz`](checking/loading/loading-no-terrain.log.gz),
-  [`loading-no-terrain-script.txt`](checking/loading/loading-no-terrain-script.txt),
-  [`loading-no-terrain-lines.json`](checking/loading/loading-no-terrain-lines.json);
-- with `enabled = false` in the `LonePartMass` node: [`loading-no-lone-part-mass.log.gz`](checking/loading/loading-no-lone-part-mass.log.gz),
-  [`loading-no-lone-part-mass-script.txt`](checking/loading/loading-no-lone-part-mass-script.txt),
-  [`loading-no-lone-part-mass-lines.json`](checking/loading/loading-no-lone-part-mass-lines.json);
-- as installed: [`loading-fix.log.gz`](checking/loading/loading-fix.log.gz),
-  [`loading-fix-script.txt`](checking/loading/loading-fix-script.txt),
-  [`loading-fix-lines.json`](checking/loading/loading-fix-lines.json).
+- the parts set down, on stock, by [`run-set-down.py`](automation/run-set-down.py): `set-down`;
+- saved again with this mod, by [`run-save-again.py`](automation/run-save-again.py): `save-again`;
+- ten loads by [`run-loads.py`](automation/run-loads.py), on stock: `loads-stock`; with this mod as installed:
+  `loads-fix`.
+
+The save of an earlier campaign, [`lone-parts-mun.sfs.zip`](checking/loading/lone-parts-mun.sfs.zip), and the
+[`loading-fix.log.gz`](checking/loading/loading-fix.log.gz) of its session stay for the pages that still read them.
 
 ## A wheel dropped in EVA construction
 

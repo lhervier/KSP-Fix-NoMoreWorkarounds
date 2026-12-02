@@ -4,11 +4,10 @@ Part of [No More Workarounds](../../../README.md#stock-workarounds-squads-own-ta
 [Lone Part Mass](README.md#the-fix): what this fix does to the extra mass of a part lying alone, why for every part,
 and what it leaves alone.
 
-Stock makes a part lying alone much heavier for 3 seconds every time it goes off rails, which made its pops
-smaller on the moving ground, and throws the parts with a suspension
-([The culprit: parts lying alone](the-culprit.md)). With the ground fixed, no part starts inside it any
-more: for a part without a suspension, the extra mass has nothing left to soften, and for a part with one,
-it still throws it. This fix turns it off.
+Stock makes a part lying alone much heavier for 3 seconds every time it goes off rails, which throws the
+parts with a suspension ([The culprit: parts lying alone](the-culprit.md)). With the ground fixed, a part
+alone comes back where it was saved: nothing calls for the extra mass any more, and for a part with a
+suspension, it still throws it. This fix turns it off.
 
 ## The extra mass given back
 
@@ -45,9 +44,7 @@ does not.
 ## Independent of the fix of the ground
 
 The setting acts whether `Terrain` is on or off. With `enabled = false` in the `Terrain` node and `enabled = true` in the `LonePartMass` node,
-the ground moves as on stock and the parts lie alone without the extra mass: the install that shows what the
-extra mass did on stock's ground
-([Checking parts lying alone: loading the same save](checking/loading.md)). On a body above 1.1 g, where
+the ground moves as on stock and the parts lie alone without the extra mass. On a body above 1.1 g, where
 stock adds nothing, it does nothing.
 
 ## What it leaves alone

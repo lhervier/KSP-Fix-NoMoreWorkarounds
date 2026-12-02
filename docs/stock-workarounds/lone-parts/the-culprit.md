@@ -67,11 +67,8 @@ base.part.prefabMass = preSettlingPrefabMass;
 - **371 stock parts carry `ModuleCargoPart`**: every part that fits in an inventory. A craft of several
   parts never goes through this.
 
-**And it works.** On the Mun, on stock's ground, we loaded the same save ten times with the extra mass,
-then ten times without it. Without it, the parts pop out higher: the batteries by 60 to 69 mm in the median
-instead of 26, the solar panels by 303 mm instead of 105, the strut by 41 mm instead of 19
-([Checking parts lying alone: loading the same save](checking/loading.md)). The extra mass does not stop the
-pops, the parts still start inside the ground, but it makes them two to three times smaller.
+Whether it does make the pops smaller is not what this mod checks: it does not stop them, the parts still start
+inside the ground, and what matters here is what the extra mass does to the parts that carry a suspension.
 
 ## The price: the parts with a suspension
 
@@ -91,30 +88,27 @@ comes back, the spring is still pressed for tons, lets go all at once, and throw
 A rover wheel taken off a rover in EVA construction and set down on the ground lies still for about
 3 seconds, then flies several metres up and lands tens of metres away
 ([Checking parts lying alone: a wheel dropped in EVA construction](checking/wheel-drop.md)). Wheels already
-lying on the ground do it again at every load.
-
-Here the extra mass works the other way round. In the same ten loads on the Mun, on stock's ground, the
-wheels were thrown 1.3 to 13.7 m up with it; without it, they popped out of the ground like the other
-parts, by 11 to 57 mm.
+lying on the ground do it again at every load: on the Mun, two TR-2L wheels lying alone on their tyre were
+thrown at each of ten loads of the same save, by 1.2 to 5.9 m
+([Checking parts lying alone: loading the same save](checking/loading.md)).
 
 Among the parts carrying `ModuleCargoPart`, 12 have a suspension: the landing legs LT-05, LT-1 and LT-2,
 the five landing gears, and the rover wheels M1, S2, TR-2L and the Making History one.
 
 ## With the ground fixed
 
-On stock's ground, the extra mass is a trade: fewer pops for the parts without a suspension, wheels and
-legs thrown into the air. This fix changes the terms of that trade.
+With this mod, the ground comes back where it was, at every load: a part alone starts where it was saved, and
+nothing pushes it out. Whatever the extra mass was there for, the ground no longer calls for it.
 
-- **The parts without a suspension no longer need it.** With the ground fixed, a part alone starts where it
-  was, at every load, and nothing pushes it out: it settles the same way with the extra mass and without it.
 - **The parts with a suspension are still thrown.** The extra mass has nothing to do with the precision of
-  the ground: it presses their spring on any ground, moving or not, and the wheels are thrown as high on
-  this mod's ground as on stock's.
+  the ground: it presses their spring on any ground, moving or not. On this mod's ground, with the extra mass
+  left in place, a wheel set down in EVA construction is still thrown every time it lands on its tyre
+  ([Checking parts lying alone: a wheel dropped in EVA construction](checking/wheel-drop.md)).
 
 The extra mass now only does harm, which is why this fix takes it away: see
-[The fix: parts lying alone](the-fix.md). With both, the ground fixed and the extra mass gone, the parts
-without a suspension stay where they are, and a wheel or a leg lying alone only presses its spring under its
-own mass.
+[The fix: parts lying alone](the-fix.md). With both, the ground fixed and the extra mass gone, nothing moves: on the
+Mun, over ten loads of the same save, no part lying alone went up by more than 2.1 mm, and each ended within a
+millimetre of where it started ([Checking parts lying alone: loading the same save](checking/loading.md)).
 
 ## Breaking Ground's deployed experiments
 
