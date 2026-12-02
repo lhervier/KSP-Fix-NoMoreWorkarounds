@@ -53,16 +53,15 @@ raises it, whether the fix of the ground is on or off.
 
 ## Checked
 
-Measured on stock and with this mod as installed, and, for a wheel dropped and on the runway, with
-`enabled = false` in the `LonePartMass` node as well, in an install with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): KSP 1.12.5,
+Measured on stock and with this mod as installed, in an install with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): KSP 1.12.5,
 Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel), which reads how high each part
 goes above where it starts (*Highest*) and where it ends (*Moved*), and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
 which plays the protocols.
 
-- **A wheel dropped in EVA construction**, five drops on Kerbin and five on the Mun. On stock and with
-  `enabled = false` in the `LonePartMass` node, the wheel is thrown 13 to 15 m up on Kerbin whenever it lands on its tyre, 0.7
-  to 5.3 m on the Mun at every drop; with this fix as installed, never.
+- **A wheel dropped in EVA construction**, five times, a wheel taken off a crane on the Mun and set down on the
+  ground. On stock, it is thrown at every drop, 0.4 to 2.3 m up; with this mod as installed, never: it falls onto
+  the ground and stays there.
 
   **→ Full chapter: [Checking parts lying alone: a wheel dropped in EVA construction](checking/wheel-drop.md)**
 

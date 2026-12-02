@@ -1,0 +1,26 @@
+===== drop 1 =====
+{"t": 16.9, "source": "set_down", "data": {"part": "Roue pour véhicule tout-terrain TR-2L", "held": "wheelMed", "spot": [760, 380], "placed": true}}
+{"t": 52.7, "source": "rest", "data": {"seconds": 35.7, "vessels": [{"id": "b7656be2-c382-45c8-9a8e-db9ca17ef742", "name": "Roue pour véhicule tout-terrain TR-2L", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": false, "target": false, "distance": 4.644204743374634, "srfSpeed": 0.00021919002753164674}]}}
+{"t": 53.4, "source": "landedvessel_record", "data": {"OnRailsMm": 201839462.55370507, "SettledMm": 201839012.95219824, "MovedMm": -449.6015068292618, "HighestMm": 2289.999385923147}}
+{"t": 53.4, "source": "list_parts", "args": {"vessel": "b7656be2-c382-45c8-9a8e-db9ca17ef742"}, "data": [{"id": 555296816, "name": "wheelMed", "title": "Roue pour véhicule tout-terrain TR-2L", "resources": [], "menuOpen": false, "menuPinned": false, "wheel": {"grounded": true}}]}
+===== drop 2 =====
+{"t": 64.4, "source": "set_down", "data": {"part": "Roue pour véhicule tout-terrain TR-2L", "held": "wheelMed", "spot": [760, 380], "placed": true}}
+{"t": 111.7, "source": "rest", "data": {"seconds": 47.2, "vessels": [{"id": "06bfa43f-3116-4da5-9ba6-5892f0404154", "name": "Roue pour véhicule tout-terrain TR-2L", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": false, "target": false, "distance": 8.592950320765047, "srfSpeed": 8.977130697984163e-05}]}}
+{"t": 112.3, "source": "landedvessel_record", "data": {"OnRailsMm": 201839473.49247104, "SettledMm": 201838904.3427891, "MovedMm": -569.1496819257736, "HighestMm": 1972.0511197447777}}
+{"t": 112.3, "source": "list_parts", "args": {"vessel": "06bfa43f-3116-4da5-9ba6-5892f0404154"}, "data": [{"id": 2576713477, "name": "wheelMed", "title": "Roue pour véhicule tout-terrain TR-2L", "resources": [], "menuOpen": false, "menuPinned": false, "wheel": {"grounded": true}}]}
+===== drop 3 =====
+{"t": 123.4, "source": "set_down", "data": {"part": "Roue pour véhicule tout-terrain TR-2L", "held": "wheelMed", "spot": [760, 380], "placed": true}}
+{"t": 161.2, "source": "rest", "data": {"seconds": 37.8, "vessels": [{"id": "a442355d-4e6c-45c1-a2cb-7ebeb8985891", "name": "Roue pour véhicule tout-terrain TR-2L", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": false, "target": false, "distance": 5.526181763821477, "srfSpeed": 0.0006613281010769065}]}}
+{"t": 161.8, "source": "landedvessel_record", "data": {"OnRailsMm": 201839444.05307508, "SettledMm": 201839173.4011769, "MovedMm": -270.651898175478, "HighestMm": 388.91880390048027}}
+{"t": 161.9, "source": "list_parts", "args": {"vessel": "a442355d-4e6c-45c1-a2cb-7ebeb8985891"}, "data": [{"id": 2889292316, "name": "wheelMed", "title": "Roue pour véhicule tout-terrain TR-2L", "resources": [], "menuOpen": false, "menuPinned": false, "wheel": {"grounded": true}}]}
+===== drop 4 =====
+{"t": 172.8, "source": "set_down", "data": {"part": "Roue pour véhicule tout-terrain TR-2L", "held": "wheelMed", "spot": [760, 380], "placed": true}}
+{"t": 217.9, "source": "rest", "data": {"seconds": 45.1, "vessels": [{"id": "8158d094-be9f-453b-a72c-fe202951a58a", "name": "Roue pour véhicule tout-terrain TR-2L", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": false, "target": false, "distance": 11.513166095712782, "srfSpeed": 0.00041345995808669415}]}}
+{"t": 218.6, "source": "landedvessel_record", "data": {"OnRailsMm": 201839462.26735088, "SettledMm": 201838831.67383817, "MovedMm": -630.5935127139091, "HighestMm": 1307.8427022099495}}
+{"t": 218.6, "source": "list_parts", "args": {"vessel": "8158d094-be9f-453b-a72c-fe202951a58a"}, "data": [{"id": 2807386045, "name": "wheelMed", "title": "Roue pour véhicule tout-terrain TR-2L", "resources": [], "menuOpen": false, "menuPinned": false, "wheel": {"grounded": true}}]}
+===== drop 5 =====
+{"t": 229.6, "source": "set_down", "data": {"part": "Roue pour véhicule tout-terrain TR-2L", "held": "wheelMed", "spot": [760, 380], "placed": true}}
+{"t": 258.0, "source": "rest", "data": {"seconds": 28.3, "vessels": [{"id": "8fe285a3-82f2-4cfc-a4b9-fc1408c8cc5a", "name": "Roue pour véhicule tout-terrain TR-2L", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": false, "target": false, "distance": 2.951993496059732, "srfSpeed": 0.0002898293560420814}]}}
+{"t": 258.6, "source": "landedvessel_record", "data": {"OnRailsMm": 201839452.77441865, "SettledMm": 201838973.37830272, "MovedMm": -479.3961159288883, "HighestMm": 1277.5660873055458}}
+{"t": 258.6, "source": "list_parts", "args": {"vessel": "8fe285a3-82f2-4cfc-a4b9-fc1408c8cc5a"}, "data": [{"id": 2871103915, "name": "wheelMed", "title": "Roue pour véhicule tout-terrain TR-2L", "resources": [], "menuOpen": false, "menuPinned": false, "wheel": {"grounded": true}}]}
+===== end =====

@@ -2,8 +2,8 @@
 
 Part of [No More Workarounds](../../../../README.md#stock-workarounds-squads-own-taken-out),
 [Lone Part Mass](../README.md#checked): the measurements that check [their culprit](../the-culprit.md) on a static,
-parts left alone on the runway of the KSC, the same save loaded ten times on stock, with this mod and `enabled = false`
-in the `LonePartMass` node, and with this fix as installed.
+parts left alone on the runway of the KSC, the same save loaded ten times on stock, then ten times with this mod as
+installed.
 
 A part dropped on the runway lies on a static, not on the terrain, and stock makes it heavier there as
 anywhere else. The runway moves at every load on stock, as the ground does
@@ -90,62 +90,6 @@ most loads, the batteries by up to 21 mm. The wheels are thrown 13 to 16 m up at
 
 </details>
 
-## This mod, `enabled = false` in the `LonePartMass` node
-
-| load | panel 1 | panel 2 | battery 1 | battery 2 | wheel 1 | wheel 2 |
-|---|---|---|---|---|---|---|
-| 1 | +107.1 | +107.1 | +0.0 | +0.0 | +13,401.2 | +188.5 |
-| 2 | +107.3 | +107.3 | +0.0 | +0.0 | +195.6 | +13,403.7 |
-| 3 | +107.2 | +107.2 | +0.0 | +0.0 | +13,555.5 | +13,421.2 |
-| 4 | +107.3 | +107.3 | +0.0 | +0.0 | +13,219.0 | +13,438.7 |
-| 5 | +107.3 | +107.3 | +0.0 | +0.0 | +13,463.1 | +13,507.4 |
-| 6 | +107.4 | +107.3 | +0.0 | +0.0 | +13,362.5 | +13,567.7 |
-| 7 | +107.3 | +107.3 | +0.0 | +0.0 | +13,587.0 | +13,302.4 |
-| 8 | +107.3 | +107.2 | +0.0 | +0.0 | +13,443.9 | +13,538.4 |
-| 9 | +107.4 | +107.3 | +0.0 | +0.0 | +13,502.5 | +13,477.8 |
-| 10 | +107.3 | +107.3 | +0.0 | +0.0 | +13,317.8 | +13,547.7 |
-
-The batteries never go above where they start; the panels go 107 mm up and fall back at every load, the
-same to the tenth of a millimetre. The wheels are still thrown 13 to 14 m up, at every load but one each.
-
-<p class="thumbs">
-<a href="../imgs/checking/runway/no-lone-part-mass-load01.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load01.jpg" alt="Load 1 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load02.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load02.jpg" alt="Load 2 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load03.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load03.jpg" alt="Load 3 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load04.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load04.jpg" alt="Load 4 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load05.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load05.jpg" alt="Load 5 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load06.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load06.jpg" alt="Load 6 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load07.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load07.jpg" alt="Load 7 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load08.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load08.jpg" alt="Load 8 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load09.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load09.jpg" alt="Load 9 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load10.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load10.jpg" alt="Load 10 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-</p>
-
-<details>
-<summary>The 10 screenshots</summary>
-
-![Load 1 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load01.jpg)
-
-![Load 2 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load02.jpg)
-
-![Load 3 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load03.jpg)
-
-![Load 4 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load04.jpg)
-
-![Load 5 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load05.jpg)
-
-![Load 6 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load06.jpg)
-
-![Load 7 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load07.jpg)
-
-![Load 8 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load08.jpg)
-
-![Load 9 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load09.jpg)
-
-![Load 10 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load10.jpg)
-
-</details>
-
 ## This fix as installed
 
 | load | panel 1 | panel 2 | battery 1 | battery 2 | wheel 1 | wheel 2 |
@@ -161,8 +105,8 @@ same to the tenth of a millimetre. The wheels are still thrown 13 to 14 m up, at
 | 9 | +103.4 | +103.4 | +0.0 | +0.0 | +0.0 | +0.0 |
 | 10 | +103.4 | +103.2 | +0.0 | +0.0 | +0.0 | +0.0 |
 
-The batteries never go above where they start, and the panels go 103 or 107 mm up at every load and fall back
-(107 mm with `enabled = false` in the `LonePartMass` node). The wheels never go up, and none is thrown; they drop 41 to
+The batteries never go above where they start, and the panels go 103 or 107 mm up at every load and fall back.
+The wheels never go up, and none is thrown; they drop 41 to
 42 mm at every load (*Moved*): the save was written before this fix held the colliders under a wheel's
 suspension where the suspension is at its highest (the `SuspensionColliders` node), and the bracket of the
 TR-2L, moved by the suspension then, held the wheel up. Saved again once at rest, they no longer move (below).
@@ -237,10 +181,8 @@ up and fall back. Battery 2 still ends lower.
 
 ## What the measurements say
 
-- **On this mod's runway, the extra mass changes nothing for the parts without a suspension.** The batteries
-  and the panels read the same with it and without it, at every load.
-- **It throws the wheels**, on the runway as on the ground, and this fix takes it away.
-- **The panels' 107 mm are not the extra mass**: they read the same with it and without it, and on stock
-  as well, where the moving runway adds to them or takes from them; nor a save written before this fix, since
-  they read the same from a save written with it.
+- **On stock, the wheels lying alone are thrown 13 to 16 m up**, at every load but one each.
+- **With this mod, they never go up.**
+- **The panels go about 10 cm up at every load and fall back**, on stock as with this mod, and from a save written
+  with it as well: this protocol does not say why.
 - **A wheel saved before this fix drops once, onto the runway**: 41 mm at the first load, then it stays.

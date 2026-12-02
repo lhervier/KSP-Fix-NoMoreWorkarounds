@@ -72,10 +72,9 @@ TESTS += [
      "--save lone-parts-mun-3 --loads 10 --keep-running"),
     ("stock-workarounds", "lone-parts-runway", "stock-workarounds/lone-parts/automation/run-lone-parts.py",
      "--save lone-parts-runway --loads 10 --skip Diag2-Rover " + K),
-    ("stock-workarounds", "wheel-drop-kerbin", "stock-workarounds/lone-parts/automation/run-wheel-drop.py",
-     "--save wheel-drop-kerbin --wheel 4029216261 --drop 760 470 --camera 12 17.19 25 --drops 3 " + K),
-    ("stock-workarounds", "wheel-drop-mun", "stock-workarounds/lone-parts/automation/run-wheel-drop.py",
-     "--save wheel-drop-mun --wheel 3086203544 --drop 820 400 --camera 12 17.19 30 --drops 3 " + K),
+    # Its raw log goes to output.txt.
+    ("stock-workarounds", "wheel-drop", "stock-workarounds/lone-parts/automation/run-wheel-drop.py",
+     "--save lone-parts-mun-1 --drops 5 --keep-running"),
     ("wheels", "legs-slope", "wheels/terrain-grip/run-legs-slope.py", "--trials 2"),
     ("wheels", "legs-ice", "wheels/terrain-grip/run-legs-slope.py", "--save TerrainGripLegsIce --trials 2"),
     ("wheels", "tank-graze", "../docs/wheels/fixed-tuning/run-tank-graze.py", "--trials 10 " + K),

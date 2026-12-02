@@ -45,6 +45,28 @@ def record_parts():
     ksptest.call("set_target")
 
 
+# The camera of the scripts that set parts down: 16 m from Récas, heading -20 deg, pitch 45 deg.
+CAMERA = dict(distance=16, heading=-20, pitch=45)
+# The top of an inventory slot lies under the mask of the time warp's "to sunrise" button, which takes the click:
+# the slot is clicked this many pixels below its middle.
+SLOT_BELOW_MIDDLE = 22
+
+
+def set_down(spot, what):
+    """Sets the part held by the mouse down at spot, as a player does: the part follows the pointer once it moves
+    (held still, it stays where it was taken, red against the crane), then the click on the ground drops it."""
+    for share in (0.5, 1.0):
+        ksptest.call("mouse_move", x=640 + (spot[0] - 640) * share, y=400 + (spot[1] - 400) * share)
+        ksptest.wait(0.3)
+    held = ksptest.call("read_inventories")["held"]["part"]
+    ksptest.call("mouse_click", x=spot[0], y=spot[1])
+    ksptest.wait(0.5)
+    tool = ksptest.call("construction_tool")
+    ksptest.entry("set_down", {"part": what, "held": held, "spot": spot, "placed": tool["selectedPart"] is None})
+    if tool["selectedPart"] is not None:
+        raise SystemExit("%s: not set down at %s" % (what, spot))
+
+
 # --- Extracting --------------------------------------------------------------------------------------------------
 
 def parts(entries):

@@ -29,13 +29,15 @@ The save of an earlier campaign, [`lone-parts-mun.sfs.zip`](checking/loading/lon
 
 ## A wheel dropped in EVA construction
 
-[`wheel-drop-kerbin.sfs.zip`](checking/wheel-drop/wheel-drop-kerbin.sfs.zip) and
-[`wheel-drop-mun.sfs.zip`](checking/wheel-drop/wheel-drop-mun.sfs.zip), five drops per configuration by
-[`run-wheel-drop.py`](automation/run-wheel-drop.py). Read in
-[Checking parts lying alone: a wheel dropped in EVA construction](../../../docs/stock-workarounds/lone-parts/checking/wheel-drop.md).
-In [`checking/wheel-drop/`](checking/wheel-drop/), for each body (`kerbin`, `mun`) and each configuration
-(`stock`, `no-lone-part-mass`, `fix`): `wheel-drop-<body>-<configuration>.log.gz`, `-script.txt` and
-`-lines.json`.
+The first save of loading the same save, [`lone-parts-mun-1.sfs.zip`](checking/loading/lone-parts-mun-1.sfs.zip):
+a wheel taken off the crane and set down, five drops on stock and five with this mod, by
+[`run-wheel-drop.py`](automation/run-wheel-drop.py), then `extract-wheel-drop.py` and `validate-wheel-drop.py`. Read
+in [Checking parts lying alone: a wheel dropped in EVA construction](../../../docs/stock-workarounds/lone-parts/checking/wheel-drop.md).
+In [`checking/wheel-drop/`](checking/wheel-drop/): `drops-stock` and `drops-fix`, the raw log (`.txt`) and the
+`KSP.log` (`.log.gz`) of each run.
+
+The save of an earlier campaign, [`wheel-drop-mun.sfs.zip`](checking/wheel-drop/wheel-drop-mun.sfs.zip), stays for
+the film of the README.
 
 ## On the runway
 
@@ -43,7 +45,7 @@ In [`checking/wheel-drop/`](checking/wheel-drop/), for each body (`kerbin`, `mun
 [`Diag2-Rover.craft`](checking/runway/Diag2-Rover.craft), loaded ten times per configuration by
 [`run-lone-parts.py`](automation/run-lone-parts.py). Read in
 [Checking parts lying alone: on the runway](../../../docs/stock-workarounds/lone-parts/checking/runway.md). In
-[`checking/runway/`](checking/runway/), for each configuration (`stock`, `no-lone-part-mass`, `fix`):
+[`checking/runway/`](checking/runway/), for each configuration (`stock`, `fix`):
 `runway-<configuration>.log.gz`, `-script.txt` and `-lines.json`.
 
 ## A landing leg set down alone

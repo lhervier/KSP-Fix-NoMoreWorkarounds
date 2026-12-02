@@ -36,7 +36,7 @@ probe standing on its landing legs on the runway, with no part lying alone and w
 
 *The solution.* [Damper Bounce](../../../../wheels/damper-bounce/README.md), another fix of this mod, on by default. The
 leg then stands up and tips over onto its side, on Kerbin as on Minmus, where it still makes a small hop. A wheel set
-down alone is fixed by Lone Part Mass alone (see [Checking parts lying alone: a wheel dropped in EVA
+down alone is no longer thrown with this mod (see [Checking parts lying alone: a wheel dropped in EVA
 construction](../../checking/wheel-drop.md)), and settles the same way with both fixes.
 
 *The saves.* [`landing-leg-kerbin.sfs.zip`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/limits/landing-leg/landing-leg-kerbin.sfs.zip) and

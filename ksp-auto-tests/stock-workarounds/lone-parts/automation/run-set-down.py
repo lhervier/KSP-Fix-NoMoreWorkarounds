@@ -31,27 +31,6 @@ CRANE_PARTS = [129149390, 1721380406, 475734837, 1389039191, 3086203544]
 INVENTORY_PART = "strutCube"
 # Where each part is set down, in pixels of the window, the strut first: around Récas, away from the crane.
 SPOTS = [(760, 270), (880, 320), (900, 430), (800, 500), (680, 480), (760, 380)]
-CAMERA = dict(distance=16, heading=-20, pitch=45)
-# The top of an inventory slot lies under the mask of the time warp's "to sunrise" button, which takes the click:
-# the slot is clicked this many pixels below its middle.
-SLOT_BELOW_MIDDLE = 22
-
-
-def set_down(spot, what):
-    """Sets the part held by the mouse down at spot, as a player does: the part follows the pointer once it moves
-    (held still, it stays where it was taken, red against the crane), then the click on the ground drops it."""
-    for share in (0.5, 1.0):
-        ksptest.call("mouse_move", x=640 + (spot[0] - 640) * share, y=400 + (spot[1] - 400) * share)
-        ksptest.wait(0.3)
-    held = ksptest.call("read_inventories")["held"]["part"]
-    ksptest.call("mouse_click", x=spot[0], y=spot[1])
-    ksptest.wait(0.5)
-    tool = ksptest.call("construction_tool")
-    ksptest.entry("set_down", {"part": what, "held": held, "spot": spot, "placed": tool["selectedPart"] is None})
-    if tool["selectedPart"] is not None:
-        raise SystemExit("%s: not set down at %s" % (what, spot))
-
-
 def main():
     parser = ksptest.arguments(__doc__.splitlines()[0])
     parser.add_argument("--save", default="lone-parts-mun-1", help="the save it starts from, without .sfs")
@@ -65,7 +44,7 @@ def main():
     ksptest.call("set_target")
     ksptest.call("landedvessel_clear")
     ksptest.call("landedvessel_show_window", visible=False)
-    ksptest.call("set_camera", **CAMERA)
+    ksptest.call("set_camera", **loneparts.CAMERA)
     ksptest.read("list_vessels")
 
     ksptest.section("set down")
@@ -73,14 +52,14 @@ def main():
     ksptest.wait(2)
     inventory = ksptest.read("read_inventories")["inventories"][0]
     slot = [s for s in inventory["slots"] if s.get("part") == INVENTORY_PART][0]
-    ksptest.call("mouse_click", x=slot["x"], y=slot["y"] + SLOT_BELOW_MIDDLE)
+    ksptest.call("mouse_click", x=slot["x"], y=slot["y"] + loneparts.SLOT_BELOW_MIDDLE)
     ksptest.wait(1)
-    set_down(SPOTS[0], INVENTORY_PART)
+    loneparts.set_down(SPOTS[0], INVENTORY_PART)
     for spot, part in zip(SPOTS[1:], CRANE_PARTS):
         located = ksptest.call("locate_part", part=part)
         ksptest.call("mouse_click", x=located["point"]["x"], y=located["point"]["y"])
         ksptest.wait(0.7)
-        set_down(spot, located["title"])
+        loneparts.set_down(spot, located["title"])
     ksptest.call("construction_tool", panel="close")
 
     ksptest.section("rest")

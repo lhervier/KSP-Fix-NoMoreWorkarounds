@@ -85,8 +85,8 @@ For the 3 seconds of the extra mass, the suspension of a 0.1 t wheel is set for 
 Mun, and pressed by them: Unity's wheel collider takes the mass it carries from the part's rigidbody.
 Depending on how the part rests on the ground, the spring ends up pressed hard. When the part's own mass
 comes back, the spring is still pressed for tons, lets go all at once, and throws the part into the air.
-A rover wheel taken off a rover in EVA construction and set down on the ground lies still for about
-3 seconds, then flies several metres up and lands tens of metres away
+A rover wheel taken off a crane on the Mun in EVA construction and set down on the ground is thrown into
+the air at every drop, up to 2.3 m
 ([Checking parts lying alone: a wheel dropped in EVA construction](checking/wheel-drop.md)). Wheels already
 lying on the ground do it again at every load: on the Mun, two TR-2L wheels lying alone on their tyre were
 thrown at each of ten loads of the same save, by 1.2 to 5.9 m
@@ -100,10 +100,8 @@ the five landing gears, and the rover wheels M1, S2, TR-2L and the Making Histor
 With this mod, the ground comes back where it was, at every load: a part alone starts where it was saved, and
 nothing pushes it out. Whatever the extra mass was there for, the ground no longer calls for it.
 
-- **The parts with a suspension are still thrown.** The extra mass has nothing to do with the precision of
-  the ground: it presses their spring on any ground, moving or not. On this mod's ground, with the extra mass
-  left in place, a wheel set down in EVA construction is still thrown every time it lands on its tyre
-  ([Checking parts lying alone: a wheel dropped in EVA construction](checking/wheel-drop.md)).
+- **The parts with a suspension would still be thrown.** The extra mass has nothing to do with the precision
+  of the ground: it presses their spring on any ground, moving or not.
 
 The extra mass now only does harm, which is why this fix takes it away: see
 [The fix: parts lying alone](the-fix.md). With both, the ground fixed and the extra mass gone, nothing moves: on the

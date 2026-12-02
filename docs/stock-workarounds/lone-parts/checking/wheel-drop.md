@@ -1,161 +1,88 @@
 # Checking parts lying alone: a wheel dropped in EVA construction
 
 Part of [No More Workarounds](../../../../README.md#stock-workarounds-squads-own-taken-out),
-[Lone Part Mass](../README.md#checked): the measurements that check [their culprit](../the-culprit.md) where a player
-meets it, a rover wheel taken off a rover in EVA construction and dropped on the ground, on Kerbin and on the Mun, on
-stock, with this mod and `enabled = false` in the `LonePartMass` node, and with this fix as installed.
+[Lone Part Mass](../README.md#checked): the measurements that check [its culprit](../the-culprit.md) where a player
+meets it. On the Mun, Récas Kerman takes a wheel off a crane in EVA construction and sets it down on the ground,
+five times on stock, then five times with this mod.
 
-[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) takes the readings, on the
-wheel dropped, set as target once it has come to rest. *On rails* is where the wheel was held when it was
-dropped; *Highest*, how far above that it went before it came to rest; *Moved*, where it ended, a drop of
-about half a metre when it falls and stays. The install is the one of
-[Loading the same save](loading.md): KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, the
-instrument and KSP-Util-MCPServer — and this fix, or not. The game is played in French.
+[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) takes the readings, on its target, the
+wheel set down. *Highest* is how far above where it was set down the wheel went; *Moved*, where it came to rest,
+from there: a wheel that only falls onto the ground reads 0 in *Highest*, and its fall in *Moved*. Its page has its
+method.
+
+The install is the one of [Loading the same save](loading.md): KSP 1.12.5 with Harmony, ModuleManager, KSP Community
+Fixes 1.41.1, the instrument and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays
+the protocol — and this mod, or not. The game is played in French.
+
+## The save
+
+[`lone-parts-mun-1.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-mun-1.sfs.zip),
+the first save of [Loading the same save](loading.md#the-crane), saved on stock: Récas Kerman on EVA on the Mun,
+next to a crane that carries two TR-2L rover wheels. Both installs load it.
 
 ## The protocol
 
-Unzip the save into the folder of a sandbox game and load it:
-[`wheel-drop-kerbin.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/wheel-drop-kerbin.sfs.zip), Bill Kerman
-on EVA on the grass north-west of the runway, between two rovers, Jebediah Kerman beside him to help lift
-the wheel; or [`wheel-drop-mun.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/wheel-drop-mun.sfs.zip), Récas
-Kerman on EVA next to a crane on the Mun. Then, by hand, five times:
+Unzip the save into the folder of a sandbox game, then, by hand, five times:
 
 1. load the save;
-2. open the construction panel, pick the *Place* tool, click a front wheel of the rover (of the crane, on the
-   Mun), and click the ground a few metres away: the wheel drops there;
-3. wait 15 seconds, set the wheel as target, and *Record*.
+2. open the construction panel, pick the *Place* tool, click one of the wheels on the crane, always the same, and click the
+   ground beside Récas: the wheel drops there;
+3. wait until the wheel lies still, 15 seconds at least, set it as target and *Record*, and look whether it stands
+   on its tyre.
 
-The campaign is played by [`run-wheel-drop.py`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/run-wheel-drop.py), which
-does what the protocol asks, the same wheel and the same spot at every drop, and takes a screenshot of the
-scene 4.5 seconds after each drop and one of the table at the end. In each install, the log of the session,
-what the script printed and every line it recorded are in
-[`ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/).
+Once on stock, without this mod, and once with this mod as installed.
 
-## On Kerbin
+## On stock
 
-*Highest*, in millimetres, as recorded:
-
-| drop | on stock | with this fix and the LonePartMass fix off | with this fix as installed |
+| drop | Highest (mm) | Moved (mm) | at rest |
 |---|---|---|---|
-| 1 | +14,782.7 | +0.0 | +0.0 |
-| 2 | +14,750.0 | +13,437.2 | +0.0 |
-| 3 | +0.0 | +0.0 | +0.0 |
-| 4 | +13,053.9 | +13,435.8 | +0.0 |
-| 5 | +0.0 | +13,017.8 | +0.0 |
+| 1 | +2,290.0 | -449.6 | on its tyre |
+| 2 | +1,972.1 | -569.1 | on its tyre |
+| 3 | +388.9 | -270.7 | on its tyre |
+| 4 | +1,307.8 | -630.6 | on its tyre |
+| 5 | +1,277.6 | -479.4 | on its tyre |
 
-<p class="thumbs">
-<a href="../imgs/checking/wheel-drop/kerbin-stock-table.jpg"><img src="../imgs/checking/wheel-drop/kerbin-stock-table.jpg" alt="Five drops on Kerbin on stock, read by Diag LandedVessel: one line per drop" width="96"></a>
-<a href="../imgs/checking/wheel-drop/kerbin-no-lone-part-mass-table.jpg"><img src="../imgs/checking/wheel-drop/kerbin-no-lone-part-mass-table.jpg" alt="Five drops on Kerbin with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per drop" width="96"></a>
-<a href="../imgs/checking/wheel-drop/kerbin-fix-table.jpg"><img src="../imgs/checking/wheel-drop/kerbin-fix-table.jpg" alt="Five drops on Kerbin with this fix as installed, read by Diag LandedVessel: one line per drop" width="96"></a>
-</p>
+The wheel lies still for about 3 seconds, then is thrown into the air at every drop, 0.4 to 2.3 m up, and comes
+down on its tyre.
 
-<details>
-<summary>The 3 tables and the 15 scenes</summary>
+## This mod as installed
 
-![Five drops on Kerbin on stock, read by Diag LandedVessel: one line per drop](../imgs/checking/wheel-drop/kerbin-stock-table.jpg)
-
-![Five drops on Kerbin with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per drop](../imgs/checking/wheel-drop/kerbin-no-lone-part-mass-table.jpg)
-
-![Five drops on Kerbin with this fix as installed, read by Diag LandedVessel: one line per drop](../imgs/checking/wheel-drop/kerbin-fix-table.jpg)
-
-![Drop 1 on Kerbin on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-stock-drop01.jpg)
-
-![Drop 2 on Kerbin on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-stock-drop02.jpg)
-
-![Drop 3 on Kerbin on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-stock-drop03.jpg)
-
-![Drop 4 on Kerbin on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-stock-drop04.jpg)
-
-![Drop 5 on Kerbin on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-stock-drop05.jpg)
-
-![Drop 1 on Kerbin with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-no-lone-part-mass-drop01.jpg)
-
-![Drop 2 on Kerbin with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-no-lone-part-mass-drop02.jpg)
-
-![Drop 3 on Kerbin with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-no-lone-part-mass-drop03.jpg)
-
-![Drop 4 on Kerbin with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-no-lone-part-mass-drop04.jpg)
-
-![Drop 5 on Kerbin with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-no-lone-part-mass-drop05.jpg)
-
-![Drop 1 on Kerbin with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-fix-drop01.jpg)
-
-![Drop 2 on Kerbin with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-fix-drop02.jpg)
-
-![Drop 3 on Kerbin with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-fix-drop03.jpg)
-
-![Drop 4 on Kerbin with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-fix-drop04.jpg)
-
-![Drop 5 on Kerbin with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/kerbin-fix-drop05.jpg)
-
-</details>
-
-On stock and with `enabled = false` in the `LonePartMass` node, the wheel is thrown 13 to 15 m up three times out of five.
-The other two times it falls on its side, its tyre off the ground, and its suspension takes no load. With
-this fix as installed, it never goes above where it was dropped.
-
-## On the Mun
-
-| drop | on stock | with this fix and the LonePartMass fix off | with this fix as installed |
+| drop | Highest (mm) | Moved (mm) | at rest |
 |---|---|---|---|
-| 1 | +742.5 | +1,903.4 | +0.0 |
-| 2 | +1,200.3 | +1,865.1 | +0.0 |
-| 3 | +1,756.4 | +5,321.1 | +0.0 |
-| 4 | +1,177.3 | +2,522.5 | +0.0 |
-| 5 | +1,873.9 | +1,631.1 | +0.0 |
+| 1 | +0.0 | -546.1 | off its tyre |
+| 2 | +0.0 | -546.2 | off its tyre |
+| 3 | +0.0 | -546.3 | off its tyre |
+| 4 | +0.0 | -546.1 | off its tyre |
+| 5 | +0.0 | -546.2 | off its tyre |
 
-<p class="thumbs">
-<a href="../imgs/checking/wheel-drop/mun-stock-table.jpg"><img src="../imgs/checking/wheel-drop/mun-stock-table.jpg" alt="Five drops on the Mun on stock, read by Diag LandedVessel: one line per drop" width="96"></a>
-<a href="../imgs/checking/wheel-drop/mun-no-lone-part-mass-table.jpg"><img src="../imgs/checking/wheel-drop/mun-no-lone-part-mass-table.jpg" alt="Five drops on the Mun with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per drop" width="96"></a>
-<a href="../imgs/checking/wheel-drop/mun-fix-table.jpg"><img src="../imgs/checking/wheel-drop/mun-fix-table.jpg" alt="Five drops on the Mun with this fix as installed, read by Diag LandedVessel: one line per drop" width="96"></a>
-</p>
-
-<details>
-<summary>The 3 tables and the 15 scenes</summary>
-
-![Five drops on the Mun on stock, read by Diag LandedVessel: one line per drop](../imgs/checking/wheel-drop/mun-stock-table.jpg)
-
-![Five drops on the Mun with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per drop](../imgs/checking/wheel-drop/mun-no-lone-part-mass-table.jpg)
-
-![Five drops on the Mun with this fix as installed, read by Diag LandedVessel: one line per drop](../imgs/checking/wheel-drop/mun-fix-table.jpg)
-
-![Drop 1 on the Mun on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-stock-drop01.jpg)
-
-![Drop 2 on the Mun on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-stock-drop02.jpg)
-
-![Drop 3 on the Mun on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-stock-drop03.jpg)
-
-![Drop 4 on the Mun on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-stock-drop04.jpg)
-
-![Drop 5 on the Mun on stock, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-stock-drop05.jpg)
-
-![Drop 1 on the Mun with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-no-lone-part-mass-drop01.jpg)
-
-![Drop 2 on the Mun with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-no-lone-part-mass-drop02.jpg)
-
-![Drop 3 on the Mun with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-no-lone-part-mass-drop03.jpg)
-
-![Drop 4 on the Mun with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-no-lone-part-mass-drop04.jpg)
-
-![Drop 5 on the Mun with this fix and the LonePartMass fix off, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-no-lone-part-mass-drop05.jpg)
-
-![Drop 1 on the Mun with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-fix-drop01.jpg)
-
-![Drop 2 on the Mun with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-fix-drop02.jpg)
-
-![Drop 3 on the Mun with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-fix-drop03.jpg)
-
-![Drop 4 on the Mun with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-fix-drop04.jpg)
-
-![Drop 5 on the Mun with this fix as installed, 4.5 seconds after the click](../imgs/checking/wheel-drop/mun-fix-drop05.jpg)
-
-</details>
-
-On stock, the wheel is thrown at every drop, 0.7 to 1.9 m up; with `enabled = false` in the `LonePartMass` node, at every drop
-too, 1.6 to 5.3 m up. With this fix as installed, never.
+The wheel is never thrown: it falls the same 546 mm at every drop and stays there, on its bracket, its tyre off the
+ground, as a wheel lying alone does with this mod
+([Suspension Colliders](../../../wheels/suspension-colliders/README.md)). Its `KSP.log` has `[NMW/Terrain] Terrain
+fix installed` and `[NMW/LonePartMass] Lone part mass fix installed`.
 
 ## What the measurements say
 
-- **A wheel dropped in EVA construction is thrown by the extra mass**, with or without this mod's ground:
-  every time it lands on its tyre.
-- **With this fix as installed, it stays where it fell**, on both bodies, at every drop.
+- **On stock, a wheel set down alone is thrown at every drop.** For 3 seconds, stock makes the part weigh 20 t on the
+  Mun; its suspension is set for that weight, and throws the wheel once the part's own mass comes back.
+- **With this mod, it falls and stays where it fell**, at every drop.
+
+## Played by a script
+
+The protocol is played by a script, through KSP-Util-MCPServer, and needs nothing but Python 3: no AI, no package to
+install. Start KSP with KSP-Util-MCPServer and KSP Diag - Landed Vessel installed, and this mod or not, unzip the save
+into a sandbox game, wait for the main menu, then run, in
+[`ksp-auto-tests/stock-workarounds/lone-parts/automation/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/):
+
+    python run-wheel-drop.py --folder <your sandbox game>
+
+It prints a raw log: one section per drop, one line per reading of the game. Keep it, with the `KSP.log` of the
+session. From them, `extract-wheel-drop.py` writes the tables of this page, and `validate-wheel-drop.py --install
+stock` (or `fix`) checks what this page says of them, one PASS or FAIL per claim. Each script tells how to run it.
+
+The raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/):
+
+- on stock: [`drops-stock.txt`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/drops-stock.txt),
+  [`drops-stock.log.gz`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/drops-stock.log.gz);
+- this mod as installed: [`drops-fix.txt`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/drops-fix.txt),
+  [`drops-fix.log.gz`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/drops-fix.log.gz).

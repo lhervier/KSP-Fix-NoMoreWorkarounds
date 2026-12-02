@@ -1,6 +1,0 @@
-12:44:34 drop 1  Roue pour véhicule tout-terrain TR-2L    Moved   -550.1 mm  Highest       0.0 mm
-12:44:57 drop 2  Roue pour véhicule tout-terrain TR-2L    Moved   -550.1 mm  Highest       0.0 mm
-12:45:20 drop 3  Roue pour véhicule tout-terrain TR-2L    Moved   -550.3 mm  Highest       0.0 mm
-12:45:43 drop 4  Roue pour véhicule tout-terrain TR-2L    Moved   -550.2 mm  Highest       0.0 mm
-12:46:06 drop 5  Roue pour véhicule tout-terrain TR-2L    Moved   -550.3 mm  Highest       0.0 mm
-12:46:07 done
