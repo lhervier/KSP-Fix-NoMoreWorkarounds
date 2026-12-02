@@ -1,7 +1,7 @@
 # Kopernicus: a body from a planet pack
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
-the work in progress, on Kopernicus.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#work-in-progress): one
+point of the work in progress, on Kopernicus.
 
 **Status: planned — nothing has been measured on one.** On a stock body Kopernicus rebuilds a terrain that
 already exists; for a planet pack it does more. Each added body is built by cloning the terrain sphere of

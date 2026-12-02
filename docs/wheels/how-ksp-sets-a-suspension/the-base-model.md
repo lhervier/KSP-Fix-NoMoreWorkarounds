@@ -1,7 +1,7 @@
 # The base model
 
-Part of [No More Workarounds](../../../README.md), [How KSP sets a suspension](README.md): how KSP 1.12.5 sets the
-spring and the damper of a suspension, before any patch.
+Part of [No More Workarounds](../../../README.md#wheels), [How KSP sets a suspension](README.md): how KSP 1.12.5 sets
+the spring and the damper of a suspension, before any patch.
 
 In KSP, a suspension is a spring and a damper. The stiffness of the spring decides how far the leg sinks under the
 vessel's weight. The damper slows the leg's movements, so that it does not bounce on and on. KSP runs them on its own,

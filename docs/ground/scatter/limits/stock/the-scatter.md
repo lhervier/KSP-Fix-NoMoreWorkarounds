@@ -1,7 +1,7 @@
 # The scatter
 
-Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#limits-and-solutions): one limit,
-on stock.
+Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#limits-and-solutions): one
+limit, on stock.
 
 **Status: checked on Kerbin and on the Mun, a stock gap the terrain fix widens on Kerbin at loading, and a
 jump it adds while you drive, both closed by the scatter fix of this mod, on by default — visual only on a

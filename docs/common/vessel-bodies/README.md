@@ -1,9 +1,9 @@
 # Vessel Bodies
 
-Part of [No More Workarounds](../../../README.md), [what the fixes share](../README.md): a service the fixes share, not
-a fix of its own. It has no switch: it runs whenever a fix that needs it does. It reads a vessel as one rigid body, and
-the contact of each of its wheels with the ground, once per vessel and per physics step, and holds contacts of the
-vessel within their limits for the fixes that hand it some.
+Part of [No More Workarounds](../../../README.md#common-the-services), [what the fixes share](../README.md): a service
+the fixes share, not a fix of its own. It has no switch: it runs whenever a fix that needs it does. It reads a vessel as
+one rigid body, and the contact of each of its wheels with the ground, once per vessel and per physics step, and holds
+contacts of the vessel within their limits for the fixes that hand it some.
 
 ## One read per vessel and per step
 
@@ -146,7 +146,7 @@ solver holds the end-stops, what is left is close to zero.
 The solver plans the coming step from the vessel's velocities as it reads them and from the forces it knows. A
 velocity changed after that read throws every force off by as much: Parking Brake, which sets the speed of every part
 back to zero at each step, makes the forces holding a vessel at rest on its end-stops overshoot, one long side held at
-a step, the other at the next ([Installing](../../wheels/README.md#installing)). A wheel that crosses its whole travel within a
+a step, the other at the next ([Parking Brake](../../wheels/README.md#other-fixes-and-parking-brake)). A wheel that crosses its whole travel within a
 step meets PhysX's own end-stop, which the solver does not foresee either
 ([End-Stop Slide](../../wheels/end-stop-slide/README.md#limits)).
 

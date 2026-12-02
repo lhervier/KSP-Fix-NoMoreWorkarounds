@@ -1,7 +1,7 @@
 # The fix: stop what no longer flows, pair with every open window
 
-Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). The two patches, what each
-changes, and what they leave as stock has it. Why they are needed is in [The culprit](the-culprit.md).
+Part of [No More Workarounds](../../../README.md#docking), [Resource Transfer Fix](README.md). The two patches, what
+each changes, and what they leave as stock has it. Why they are needed is in [The culprit](the-culprit.md).
 
 ## Two patches, two switches
 

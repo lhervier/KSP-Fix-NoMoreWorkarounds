@@ -1,13 +1,6 @@
 # Brakes Button Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, which puts one component on the
-altimeter, in one source file. It is built on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
-Here is what it fixes:
+[← No More Workarounds: Interface](../../../README.md#interface)
 
 > **In flight, a click on the lower left of the brakes button, right of the altimeter at the top of the
 > screen, does nothing.** The button shows there, but the altimeter's frame, drawn over it and transparent
@@ -173,11 +166,6 @@ What a player would see if this fix broke something, and how to try it by hand, 
   adds buttons next to it, could change what shows over the plates. With such a mod installed, hover and click
   the lower left of each plate, then the altimeter just left of the plates, then open the drawer and click its
   buttons.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

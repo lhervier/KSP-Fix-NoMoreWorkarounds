@@ -1,12 +1,6 @@
 # Robotics Load Shift Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one source file. It is built on top of [KSP
-Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run, and it completes its
-`RoboticsDrift` patch. Here is what it fixes:
+[← No More Workarounds: Robotics](../../../README.md#robotics)
 
 > **On load, a robotic part can move while its vessel is still on rails.** A piston stretched by its load, a hinge
 > bent under an arm, springs back towards its target before physics starts. KSP Community Fixes' `RoboticsDrift`,
@@ -48,7 +42,6 @@ crane thrown up from the ground. Which way round the piston is attached makes no
 *KSP 1.12 in French, on the Mun: the crane at rest, holding its tanker, the part action window of the 1P4 piston
 open. The piston is circled; framed, its target extension (*Extension cible*) and its current extension (*Extension
 actuelle*).*
-
 
 ## The culprit
 
@@ -146,14 +139,9 @@ it by hand, with the fix and without:
 - **A robotic part placed in EVA construction mode**, and **a vessel with robotic parts that docks**, should behave as
   without the fix.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Settings
 
 It only acts on the robotic parts of the Breaking Ground expansion.
-
-## Settings
 
 Its `RoboticsLoadShift` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when
 KSP starts:

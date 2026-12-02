@@ -1,7 +1,7 @@
 # KAS: a pylon linked to a craft
 
-Part of [No More Workarounds](../../../../../README.md), [parts lying alone](../../README.md#work-in-progress): one
-point of the work in progress, on KAS.
+Part of [No More Workarounds](../../../../../README.md#stock-workarounds-squads-own-taken-out),
+[Lone Part Mass](../../README.md#work-in-progress): one point of the work in progress, on KAS.
 
 **Status: planned — read in the source, not played. Expected: no worse, and likely better, than stock.**
 

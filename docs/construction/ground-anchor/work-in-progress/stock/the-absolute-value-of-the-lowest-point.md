@@ -1,7 +1,7 @@
 # The absolute value of the lowest point
 
-Part of [No More Workarounds](../../../../../README.md), [the ground anchor](../../README.md#work-in-progress): one
-point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Ground Anchor](../../README.md#work-in-progress): one point of the work in progress, on stock.
 
 **Status: planned — seen on another part, read in the code; nothing changed yet.**
 

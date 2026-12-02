@@ -1,8 +1,8 @@
 # Checking the three buttons
 
-Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). In flight, the pointer rests on the
-lower left of the brakes button, then on its middle; then each is clicked, and the lights and gear buttons are clicked
-on their lower left. Does each button respond wherever it shows? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Brakes Button Fix](README.md). In flight, the pointer
+rests on the lower left of the brakes button, then on its middle; then each is clicked, and the lights and gear buttons
+are clicked on their lower left. Does each button respond wherever it shows? Played without this fix, then with it.
 
 ## The install
 

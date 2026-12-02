@@ -1,6 +1,6 @@
 # Destroyed buildings
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: checked on Kerbin.** The VAB, brought down in flight while this fix has the KSC out of its terrain

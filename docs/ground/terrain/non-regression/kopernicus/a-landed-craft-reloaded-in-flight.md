@@ -1,6 +1,6 @@
 # Kopernicus: a landed craft reloaded in flight
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on Kopernicus.
 
 **Status: checked, no problem — a landed craft reloaded in flight comes back where it was.** Under

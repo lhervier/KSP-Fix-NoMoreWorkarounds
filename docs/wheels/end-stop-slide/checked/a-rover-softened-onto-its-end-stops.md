@@ -1,6 +1,6 @@
 # A rover softened onto its end-stops
 
-Part of [No More Workarounds](../../../../README.md), [End-Stop Slide](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md#wheels), [End-Stop Slide](../README.md#checking-the-culprit):
 [a bottomed wheel hides its weight from the tyres](../a-bottomed-wheel-hides-its-weight-from-the-tyres.md).
 
 If this fix passed on the wrong weight, a rover on its end-stops would grip less or more than it should: slide as

@@ -1,7 +1,7 @@
 # A vessel is saved in the shape it was built with
 
-Part of [No More Workarounds](../../../../README.md), [the culprits](../README.md#the-culprits): the shape its weight
-gave a vessel is lost at every save and every time warp.
+Part of [No More Workarounds](../../../../README.md#off-rails), [the culprits](../README.md#the-culprits): the shape its
+weight gave a vessel is lost at every save and every time warp.
 
 The game saves each part at its construction pose (`Part.orgPos`, `Part.orgRot`), never where its load bent it to:
 

@@ -1,6 +1,6 @@
 # Kerbal Konstructs: a ground station opened in flight
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on Kerbal Konstructs.
 
 **Status: checked, no problem — a CommNet ground station of Kerbal Konstructs, opened in flight beside a

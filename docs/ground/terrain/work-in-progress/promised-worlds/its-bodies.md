@@ -1,7 +1,7 @@
 # Promised Worlds: its bodies
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
-the work in progress, on Promised Worlds.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#work-in-progress): one
+point of the work in progress, on Promised Worlds.
 
 **Status: planned — read in the source, not played.** [Promised Worlds](https://github.com/PromisedWorlds/PromisedWorlds)
 is a planet pack that recreates the star systems planned for KSP 2, Debdeb and Tuun, through

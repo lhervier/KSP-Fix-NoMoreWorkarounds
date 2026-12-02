@@ -1,12 +1,6 @@
 # Robotics Loose Lock Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony prefix and one add-on, in one source file. It is built
-on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is
-what it fixes:
+[← No More Workarounds: Robotics](../../../README.md#robotics)
 
 > **After a time warp, a locked robotic part can stop holding.** A locked piston slides in and out as the vessel
 > moves, through its whole range, while its part action window still says it is locked. It takes a time warp at the
@@ -146,14 +140,9 @@ it by hand, with the fix and without:
   controller during a warp**: after the warp, it should hold, with the fix.
 - **Physics warp** (2x to 4x) should change nothing, with the fix or without: the stock branch only applies on rails.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Settings
 
 It only acts on the robotic parts of the Breaking Ground expansion.
-
-## Settings
 
 Its `RoboticsLooseLock` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when
 KSP starts:

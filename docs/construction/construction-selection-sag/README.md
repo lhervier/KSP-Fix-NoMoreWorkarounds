@@ -1,12 +1,6 @@
 # Construction Selection Sag Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one add-on, in one source file, with no patch to the game's code.
-It is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
-the base most players run. Here is what it fixes:
+[← No More Workarounds: Construction](../../../README.md#construction-eva-construction-and-the-ground-anchor)
 
 > **In EVA construction mode, a vessel sags onto the part selected with the Move or Rotate tool.** If that part bears
 > weight, a leg or a wheel, the vessel leans or tips over onto it as soon as anything jolts it: a time warp, the
@@ -126,11 +120,6 @@ it by hand, with the fix and without:
   a reload, it should settle on the ground.
 - **Switching from Rotate to Move with a part selected, or closing the panel with a part selected**: the vessel
   should be let go only once the part is solid again.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

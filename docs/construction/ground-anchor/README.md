@@ -1,8 +1,9 @@
-# The ground anchor
+# Ground Anchor
 
-Part of [No More Workarounds](../../../README.md): the stock ground anchor, and the base it holds. Unlike the
-ground, the statics and the scatter, its culprit is not a rounding: two stock behaviours raise an anchored
-base when it is loaded. How this fix takes them away, how that is checked, and what keeps working.
+Part of [No More Workarounds](../../../README.md#construction-eva-construction-and-the-ground-anchor): the stock ground
+anchor, and the base it holds. Unlike the ground, the statics and the scatter, its culprit is not a rounding: two stock
+behaviours raise an anchored base when it is loaded. How this fix takes them away, how that is checked, and what keeps
+working.
 
 > **A ground anchor can never be left on the ground.** At its next load, its collider, which stops 2 cm
 > above its bottom, puts it back a little in the air. And KSP puts a landed vessel back at the height it

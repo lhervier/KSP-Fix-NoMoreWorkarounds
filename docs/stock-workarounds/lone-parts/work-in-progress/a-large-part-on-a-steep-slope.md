@@ -1,7 +1,7 @@
 # A tall part on a steep slope
 
-Part of [No More Workarounds](../../../../README.md), [parts lying alone](../README.md#work-in-progress): one point of
-the work in progress, on stock.
+Part of [No More Workarounds](../../../../README.md#stock-workarounds-squads-own-taken-out),
+[Lone Part Mass](../README.md#work-in-progress): one point of the work in progress, on stock.
 
 **Status: on hold — read in the code; a first try found no part that both stands on the slope and is tall
 enough to be sunk.**

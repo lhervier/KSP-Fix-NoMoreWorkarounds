@@ -1,8 +1,9 @@
 # Checking the culprit: anchoring a base
 
-Part of [No More Workarounds](../../../../README.md), [the ground anchor](../README.md#checked): the measurements that
-check [the ground anchor](../the-culprit.md), an anchor placed alone and an anchor with a battery on it, on stock, with
-the model fix of this mod alone, and with this fix; and, below 50 frames per second, the rivet.
+Part of [No More Workarounds](../../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Ground Anchor](../README.md#checked): the measurements that check [the ground anchor](../the-culprit.md), an anchor
+placed alone and an anchor with a battery on it, on stock, with the model fix of this mod alone, and with this fix; and,
+below 50 frames per second, the rivet.
 
 Two instruments take the readings, and both read the target when one is set, here the anchor.
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) reads the vessel:

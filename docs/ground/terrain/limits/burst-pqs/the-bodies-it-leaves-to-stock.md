@@ -1,7 +1,7 @@
 # BurstPQS: the bodies it leaves to stock
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#limits-and-solutions): one limit,
-on BurstPQS.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#limits-and-solutions): one
+limit, on BurstPQS.
 
 **Status: checked, a limit this fix handles by itself, until the next Real Solar System.** BurstPQS builds a body only if every terrain mod of that body has a
 Burst version; otherwise it gives the whole body back to stock, and says so in `KSP.log`:

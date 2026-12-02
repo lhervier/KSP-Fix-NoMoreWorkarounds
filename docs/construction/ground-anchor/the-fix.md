@@ -1,7 +1,8 @@
 # The fix: the ground anchor
 
-Part of [No More Workarounds](../../../README.md), [the ground anchor](README.md#the-fix): what this fix does to the
-ground anchor and to the loading of an anchored vessel, what it leaves alone, and what removing it does.
+Part of [No More Workarounds](../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Ground Anchor](README.md#the-fix): what this fix does to the ground anchor and to the loading of an anchored
+vessel, what it leaves alone, and what removing it does.
 
 Two stock behaviours raise an anchored vessel when it is loaded, and the anchor holds it where they left
 it; a third moves it by under a millimetre ([The culprit: the ground anchor](the-culprit.md)).

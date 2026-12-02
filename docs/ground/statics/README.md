@@ -1,6 +1,6 @@
-# The statics
+# Statics
 
-Part of [No More Workarounds](../../../README.md), [the ground](../README.md): the runway, the launchpad and the
+Part of [No More Workarounds](../../../README.md#ground), [Ground](../README.md): the runway, the launchpad and the
 buildings of the KSC, the launch sites of the Making History expansion, and the bases a mod such as Kerbal Konstructs
 plants anywhere on a body. Where the rounding strikes them in the stock code, how this fix takes it away, how that is
 checked, what keeps working, what it makes worse, and what is still to check.

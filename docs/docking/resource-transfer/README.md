@@ -1,12 +1,8 @@
 # Resource Transfer Fix
 
-[← No More Workarounds](../../../README.md)
+[← No More Workarounds: Docking](../../../README.md#docking)
 
 **⚠️ Work in progress.** This is an active investigation, not a finished mod. The figures, the code and the conclusions on this page can still change, and several questions are still open — they are listed in [Work in progress](#work-in-progress).
-
-A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, in two short source files. It is built and
-measured on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players
-run. Here is what it fixes:
 
 > **The In, Out and Stop buttons of a resource transfer, in the part action windows, do not always do
 > what they say.** A tank that has filled another one keeps showing Stop although nothing leaves it any
@@ -165,11 +161,6 @@ not fix yet. What you would see, and how to check it by hand:
   pipe, move fuel through its window, dock them through the pipe, and move fuel with the part action
   windows, without this fix and with it. AlternateResourcePanel, likewise, has In and Out buttons of its own,
   in windows of its own, and moves the resources itself: this fix leaves them alone.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

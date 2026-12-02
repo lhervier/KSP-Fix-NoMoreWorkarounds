@@ -1,11 +1,6 @@
 # Wheel Creep Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still
-change.
-
-A fix for stock KSP 1.12: a few Harmony patches. Here is what it fixes:
+[← No More Workarounds: Wheels](../../../README.md#wheels)
 
 > **In KSP, a vessel standing on its wheels never quite stands still.** Parked with its brakes on, a heavy vessel of
 > many parts creeps slowly sideways, and a rover coming to rest with its brakes off turns on itself.
@@ -131,13 +126,11 @@ Each of the three settings of `settings.cfg` turns the fix of one culprit on or 
   them; the same
   cases, played with this fix alone, may hold less on wheels resting on their end-stops.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Works best with
 
 Keep [Terrain](../../ground/terrain/README.md), [Auto Strut](../../off-rails/auto-strut/README.md) and the
 suspension fixes of the [wheels](../README.md) on with it, for the reasons given at the top of this page.
+
 ## Settings
 
 Its `WheelCreep` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when

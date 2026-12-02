@@ -1,7 +1,7 @@
 # Kerbal Konstructs: a section of the runway at the first loading
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#work-in-progress): one point of
-the work in progress, on Kerbal Konstructs.
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#work-in-progress): one
+point of the work in progress, on Kerbal Konstructs.
 
 **Status: planned — seen, not explained.** The statics of [Kerbal Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs)
 hang from a stock `PQSCity` and carry the same defect as the KSC's

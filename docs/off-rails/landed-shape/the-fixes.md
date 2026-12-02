@@ -1,6 +1,6 @@
 # The fixes
 
-Part of [No More Workarounds](../../../README.md), [the fixes](README.md#the-fixes): every patch, by switch.
+Part of [No More Workarounds](../../../README.md#off-rails), [the fixes](README.md#the-fixes): every patch, by switch.
 
 Its switches are in [Settings](README.md#settings), all on by default.
 

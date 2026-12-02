@@ -1,8 +1,8 @@
 # The culprit: parts lying alone
 
-Part of [No More Workarounds](../../../README.md), [parts lying alone](README.md#the-culprit): why a part lying alone on
-the ground pops out of it, the extra mass stock gives it in answer, and why that mass throws the parts with a
-suspension.
+Part of [No More Workarounds](../../../README.md#stock-workarounds-squads-own-taken-out),
+[Lone Part Mass](README.md#the-culprit): why a part lying alone on the ground pops out of it, the extra mass stock
+gives it in answer, and why that mass throws the parts with a suspension.
 
 Stock does not say why it makes a part lying alone heavier. What follows is our reading of it: a story we
 cannot prove, but every step of which is in stock's code or in our measurements.

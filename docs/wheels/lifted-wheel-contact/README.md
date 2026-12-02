@@ -1,7 +1,7 @@
 # Lifted Wheel Contact
 
-Part of [No More Workarounds](../../../README.md), [the wheels](../README.md): a fix of how a wheel tells the game it
-touches the ground. Here is what it fixes:
+Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md): a fix of how a wheel tells the
+game it touches the ground.
 
 > **In KSP, a wheel that touched the ground and left it can make its vessel lose its landed state at every physics
 > step: a wheel lying alone on the ground is then saved, and listed by the tracking station, on a sub-orbital

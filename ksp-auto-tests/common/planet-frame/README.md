@@ -1,6 +1,6 @@
 # The runs: the safeguard
 
-Part of [No More Workarounds](../../../README.md),
+Part of [No More Workarounds](../../../README.md#common-the-services),
 [Planet Frame](../../../docs/common/planet-frame/README.md#the-safeguard): the saves and the `KSP.log`
 ([filtered](../ground/README.md)) of [This mod's safeguard](../../../docs/common/planet-frame/safeguard.md) on Venus,
 Mars and Mercury in Real Solar System.

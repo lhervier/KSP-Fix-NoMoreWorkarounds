@@ -1,10 +1,10 @@
 # Checking the altimeter's drawer
 
-Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). The pointer at the top of the screen,
-over the altimeter, opens a drawer under it with two buttons, *Recover* and *Space Center*; open, the drawer reaches
-over the left of the brakes button. The covered part of the brakes button is clicked, then its middle, then the drawer
-is opened again and *Space Center* clicked. Does the drawer still open, does what it covers keep the click, and do its
-buttons respond? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Brakes Button Fix](README.md). The pointer at the top of
+the screen, over the altimeter, opens a drawer under it with two buttons, *Recover* and *Space Center*; open, the drawer
+reaches over the left of the brakes button. The covered part of the brakes button is clicked, then its middle, then the
+drawer is opened again and *Space Center* clicked. Does the drawer still open, does what it covers keep the click, and
+do its buttons respond? Played without this fix, then with it.
 
 ## The install
 

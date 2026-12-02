@@ -1,8 +1,8 @@
 # Checking other resources
 
-Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). Liquid fuel, monopropellant,
-xenon and ore, each moved from a "tanker" to a "ship" across two docking ports. Does each transfer run, and does the
-tanker stop once the ship's tank is full? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#docking), [Resource Transfer Fix](README.md). Liquid fuel,
+monopropellant, xenon and ore, each moved from a "tanker" to a "ship" across two docking ports. Does each transfer run,
+and does the tanker stop once the ship's tank is full? Played without this fix, then with it.
 
 ## The install
 

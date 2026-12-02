@@ -1,8 +1,8 @@
 # Checking the culprit: launching from a launch pad of Making History
 
-Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked): the measurements that check
-[the statics](../the-culprit.md) on a launch pad of the Making History expansion, the Desert Launch Site, on stock and
-with this fix.
+Part of [No More Workarounds](../../../../README.md#ground), [Statics](../README.md#checked): the measurements that
+check [the statics](../the-culprit.md) on a launch pad of the Making History expansion, the Desert Launch Site, on stock
+and with this fix.
 
 [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) takes the readings: it
 measures the ground under a craft, here the deck of the launch pad the craft stands on. It has its own

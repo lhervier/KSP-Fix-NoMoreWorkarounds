@@ -1,7 +1,7 @@
 # Checking the scatter: in flight
 
-Part of [No More Workarounds](../../../../README.md), [the scatter](../README.md#checked): the measurements that check
-[its culprit](../the-culprit.md), along a flight over the Mun, on stock and with this fix.
+Part of [No More Workarounds](../../../../README.md#ground), [Scatter](../README.md#checked): the measurements that
+check [its culprit](../the-culprit.md), along a flight over the Mun, on stock and with this fix.
 
 [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) measures the terrain scatter against
 the ground: for every quad carrying scatter, the height of its holders and of the matrices they are drawn

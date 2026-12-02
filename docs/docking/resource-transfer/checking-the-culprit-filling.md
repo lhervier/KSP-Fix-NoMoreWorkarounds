@@ -1,8 +1,8 @@
 # Checking the culprit: filling a tank
 
-Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). A full tank fills an empty one
-through their part action windows. Once the empty tank is full, does the full one go back to its In and Out buttons, or
-keep showing Stop? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#docking), [Resource Transfer Fix](README.md). A full tank fills an
+empty one through their part action windows. Once the empty tank is full, does the full one go back to its In and Out
+buttons, or keep showing Stop? Played without this fix, then with it.
 
 ## The install
 

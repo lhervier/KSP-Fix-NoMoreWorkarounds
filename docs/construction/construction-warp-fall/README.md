@@ -1,11 +1,6 @@
 # Construction Warp Fall Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, in one source file. It is built on top of [KSP
-Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it fixes:
+[← No More Workarounds: Construction](../../../README.md#construction-eva-construction-and-the-ground-anchor)
 
 > **In EVA construction mode, warping time with a part in hand makes the physicsless parts fall off.** The lights,
 > batteries, small struts, antennas and other parts that have no physics of their own, on every vessel nearby, drop
@@ -140,11 +135,6 @@ it by hand, with the fix and without:
   walk to it, part in hand, until it comes off rails. On stock, its physicsless parts should fall the same way; with
   the fix, none should move.
 - **Wheels moved or rotated in EVA construction mode** should drive and brake as on stock.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

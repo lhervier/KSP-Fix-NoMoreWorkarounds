@@ -1,9 +1,9 @@
 # Checking the IVA and map views
 
-Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). The IVA view and the map view hide
-the altimeter and the three buttons, by sliding the top of the interface out of the screen. Each view is entered and
-left, then the lower left of the brakes button is clicked. Does it still respond once back in the flight view? Played
-without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Brakes Button Fix](README.md). The IVA view and the map
+view hide the altimeter and the three buttons, by sliding the top of the interface out of the screen. Each view is
+entered and left, then the lower left of the brakes button is clicked. Does it still respond once back in the flight
+view? Played without this fix, then with it.
 
 ## The install
 

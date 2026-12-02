@@ -1,6 +1,6 @@
 # Colliders below the highest subdivision level
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: not a regression, and not corrected either — on stock, no such collider exists.** This fix

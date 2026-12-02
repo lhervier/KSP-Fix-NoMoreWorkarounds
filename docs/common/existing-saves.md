@@ -1,7 +1,7 @@
 # Existing saves
 
-Part of [No More Workarounds](../../README.md), [what the fixes share](README.md#non-regression-tests): one
-non-regression test, on stock.
+Part of [No More Workarounds](../../README.md#common-the-services),
+[what the fixes share](README.md#non-regression-tests): one non-regression test, on stock.
 
 **Status: checked, no problem — a landed craft goes through one more draw, always the same one.** The fix takes away the draw, and the draw was also an escape hatch: in stock, a base
 that comes back buried and tears itself apart can be reloaded until it survives. With the fix, it breaks

@@ -1,7 +1,7 @@
 # The fix: the ROCs
 
-Part of [No More Workarounds](../../../README.md), [the ROCs](README.md#the-fix): what the patches do for Breaking
-Ground's surface features, where they do it, what they leave alone, and when to turn them off.
+Part of [No More Workarounds](../../../README.md#ground), [Rocs](README.md#the-fix): what the patches do for
+Breaking Ground's surface features, where they do it, what they leave alone, and when to turn them off.
 
 The features of a quad hang from a holder that is placed and drawn from a 600 km float, and that does not
 share the correction the terrain fix gives the quad ([The culprit: the ROCs](the-culprit.md)). So this fix

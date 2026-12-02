@@ -1,12 +1,6 @@
 # Tracking Selection Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, in two short source files. It is built on top
-of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what
-it fixes:
+[← No More Workarounds: Interface](../../../README.md#interface)
 
 > **In the tracking station, after a vessel is terminated or recovered, or a filter changes the list, the top
 > row of the list looks selected while nothing is, and a click on it does nothing.** And when a filter hides
@@ -170,11 +164,6 @@ What a player would see if this fix broke something, and how to try it by hand, 
   [Tracking Station Evolved](checking-tracking-station-evolved.md), checked, a mod that adds rows or buttons
   there, or rebuilds the list itself, could rely on the top row lighting by itself. With such a mod installed, terminate a vessel, then
   click the top row and that mod's own controls.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

@@ -1,10 +1,10 @@
-# Parts lying alone
+# Lone Part Mass
 
-Part of [No More Workarounds](../../../README.md): a part lying alone on the ground, a craft of a single part, such as a
-battery, a strut or a wheel dropped in EVA construction. Unlike the ground, the statics and the scatter, its culprit is
-not a rounding: stock makes such a part much heavier for 3 seconds, which softens the pops of the parts without a
-suspension on the moving ground, and throws the parts with one. What it does, how this fix takes it away, how that is
-checked, and what is still to check.
+Part of [No More Workarounds](../../../README.md#stock-workarounds-squads-own-taken-out): a part lying alone on the
+ground, a craft of a single part, such as a battery, a strut or a wheel dropped in EVA construction. Unlike the ground,
+the statics and the scatter, its culprit is not a rounding: stock makes such a part much heavier for 3 seconds, which
+softens the pops of the parts without a suspension on the moving ground, and throws the parts with one. What it does,
+how this fix takes it away, how that is checked, and what is still to check.
 
 > **Set a wheel down on the ground in EVA construction, or reload your save: sometimes it flies off. The
 > culprit is a huge weight stock adds, for 3 seconds, to every part lying alone.** That weight makes

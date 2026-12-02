@@ -1,7 +1,7 @@
 # The fix: the ground
 
-Part of [No More Workarounds](../../../README.md), [the ground](README.md#the-fix): what the patches do for the ground,
-where they do it, and what they leave alone.
+Part of [No More Workarounds](../../../README.md#ground), [Terrain](README.md#the-fix): what the patches do for the
+ground, where they do it, and what they leave alone.
 
 ## Two ways out, one taken
 

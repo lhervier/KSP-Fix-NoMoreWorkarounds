@@ -1,8 +1,8 @@
 # Checking the map view
 
-Part of [No More Workarounds](../../../README.md), [Map Filter Fix](README.md). In the map view of a flight, the tab of
-the vessel filters is clicked on the top row of pixels of the screen, then the filters of the open row are clicked. Does
-the tab open the row, and do the filters still respond? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Map Filter Fix](README.md). In the map view of a flight,
+the tab of the vessel filters is clicked on the top row of pixels of the screen, then the filters of the open row are
+clicked. Does the tab open the row, and do the filters still respond? Played without this fix, then with it.
 
 ## The install
 

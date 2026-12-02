@@ -1,13 +1,13 @@
 # The protocol: coming back to a craft left parked
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [Checking the culprit:
-coming back to a craft left parked](approach.md): how a craft loaded into a scene already running is read, step by step,
-by [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). Nothing is loaded here — from the
-first line to the last, it is one single flight. The columns it fills are in [its
-window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md). [KSP Diag - Terrain
-Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the same moments: [The
-ground under the parked craft](#the-ground-under-the-parked-craft). The protocol is the same without this fix and with
-it.
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked), for
+[Checking the culprit: coming back to a craft left parked](approach.md): how a craft loaded into a scene already running
+is read, step by step, by [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). Nothing is
+loaded here — from the first line to the last, it is one single flight. The columns it fills are in
+[its window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md).
+[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the
+same moments: [The ground under the parked craft](#the-ground-under-the-parked-craft). The protocol is the same without
+this fix and with it.
 
 A craft is parked on bare ground. A rover drives far enough for the game to unload it, then comes
 back, and the window follows the parked craft throughout.

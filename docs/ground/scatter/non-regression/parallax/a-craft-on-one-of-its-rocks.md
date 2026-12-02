@@ -1,6 +1,6 @@
 # Parallax: a craft on one of its rocks
 
-Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#non-regression-tests): one
 non-regression test, on Parallax.
 
 **Status: checked on the Mun — a craft resting on a rock of Parallax stays on it, load after load, an hour

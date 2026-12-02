@@ -1,7 +1,7 @@
 # A large stock base on Kerbin
 
-Part of [No More Workarounds](../../../../README.md), [two examples](../README.md#two-examples): a heavy vessel that
-loses its shape.
+Part of [No More Workarounds](../../../../README.md#off-rails), [two examples](../README.md#two-examples): a heavy
+vessel that loses its shape.
 
 This base, its modules carried on docking ports, stands on the grass west of the space centre, far enough from it for
 the ground to be no longer flat: on the flattened ground around the space centre, the defect would hardly show.

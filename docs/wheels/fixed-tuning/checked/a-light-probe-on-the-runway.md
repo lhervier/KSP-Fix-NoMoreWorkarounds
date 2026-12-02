@@ -1,6 +1,6 @@
 # A light probe on the runway
 
-Part of [No More Workarounds](../../../../README.md), [Fixed Tuning](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../README.md#checking-the-culprit):
 [a damper too strong for a light vessel](../a-damper-too-strong-for-a-light-vessel.md).
 
 ## The craft

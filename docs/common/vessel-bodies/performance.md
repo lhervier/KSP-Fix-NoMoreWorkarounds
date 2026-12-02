@@ -1,7 +1,7 @@
 # Performance
 
-Part of [No More Workarounds](../../../README.md), [Vessel Bodies](README.md): what the mod costs, measured against the
-game's own wheels.
+Part of [No More Workarounds](../../../README.md#common-the-services), [Vessel Bodies](README.md): what the mod costs,
+measured against the game's own wheels.
 
 The mod works at every physics step, on every wheel of every vessel in flight: it bounds each damper, reads each
 wheel's contact, and, while a wheel nears the end of its travel, holds the end-stops of its vessel. **The current

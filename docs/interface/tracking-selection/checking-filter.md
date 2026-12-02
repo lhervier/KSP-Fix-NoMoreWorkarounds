@@ -1,8 +1,8 @@
 # Checking a filter
 
-Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). A filter of the tracking station
-hides the selected vessel; then the top row is clicked, and *Fly*. Which vessel flies? Played without this fix, then
-with it.
+Part of [No More Workarounds](../../../README.md#interface), [Tracking Selection Fix](README.md). A filter of the
+tracking station hides the selected vessel; then the top row is clicked, and *Fly*. Which vessel flies? Played without
+this fix, then with it.
 
 ## The install
 

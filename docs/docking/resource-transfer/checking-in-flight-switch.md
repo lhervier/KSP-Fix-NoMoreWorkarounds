@@ -1,9 +1,9 @@
 # Checking a tank's contents switched in flight
 
-Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). With the windows of a tanker and
-of an empty tank open and paired, the empty tank's contents are switched in flight with B9PartSwitch, from liquid fuel
-and oxidizer to liquid fuel only, and In is pressed for its liquid fuel. Are the two tanks still paired, and does the
-transfer run? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#docking), [Resource Transfer Fix](README.md). With the windows of a
+tanker and of an empty tank open and paired, the empty tank's contents are switched in flight with B9PartSwitch, from
+liquid fuel and oxidizer to liquid fuel only, and In is pressed for its liquid fuel. Are the two tanks still paired, and
+does the transfer run? Played without this fix, then with it.
 
 ## The install
 

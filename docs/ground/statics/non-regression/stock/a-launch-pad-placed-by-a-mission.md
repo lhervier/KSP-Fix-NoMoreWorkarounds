@@ -1,6 +1,6 @@
 # A launch pad placed by a mission
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: impossible to reproduce — we found no way to launch a craft from such a launch pad on stock.**

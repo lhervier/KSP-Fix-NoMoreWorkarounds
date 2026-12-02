@@ -1,8 +1,8 @@
 # Checking the ground: in flight
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked): the measurements that check
-[its culprit](../the-culprit.md), in flight, where the quads of the highest level are built and dropped all the time as
-the craft goes, on stock and with this fix, on Kerbin and on Earth in Real Solar System.
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked): the measurements that
+check [its culprit](../the-culprit.md), in flight, where the quads of the highest level are built and dropped all the
+time as the craft goes, on stock and with this fix, on Kerbin and on Earth in Real Solar System.
 
 [KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) reads the quads, and
 [KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-FloatingOrigin), which only reads,

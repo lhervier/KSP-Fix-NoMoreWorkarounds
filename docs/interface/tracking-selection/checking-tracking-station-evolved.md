@@ -1,6 +1,6 @@
 # Checking Tracking Station Evolved
 
-Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). [Tracking Station
+Part of [No More Workarounds](../../../README.md#interface), [Tracking Selection Fix](README.md). [Tracking Station
 Evolved](https://github.com/linuxgurugamer/KSP_BetterTracking) replaces the list of the tracking station with its own,
 grouped by body or by vessel type, sorted and searchable. Does the stock defect show through it, and does this fix still
 fix it? The protocols of this fix's other checks, played with Tracking Station Evolved installed, without this fix, then

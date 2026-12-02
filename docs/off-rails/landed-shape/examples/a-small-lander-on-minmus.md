@@ -1,6 +1,7 @@
 # A small lander on Minmus
 
-Part of [No More Workarounds](../../../../README.md), [two examples](../README.md#two-examples): a light vessel on legs.
+Part of [No More Workarounds](../../../../README.md#off-rails), [two examples](../README.md#two-examples): a light
+vessel on legs.
 
 A Mk1 pod on a fuel tank and an engine, on four LT-1 landing legs, from the
 [SuspensionBounceLegMinmus.sfs](../../../../ksp-auto-tests/off-rails/landed-shape/saves/SuspensionBounceLegMinmus.sfs)

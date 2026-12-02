@@ -1,7 +1,7 @@
 # The culprit: the statics
 
-Part of [No More Workarounds](../../../README.md), [the statics](README.md#the-culprit): the stock code that places the
-statics standing on the ground, and why it places them somewhere else at every load.
+Part of [No More Workarounds](../../../README.md#ground), [Statics](README.md#the-culprit): the stock code that
+places the statics standing on the ground, and why it places them somewhere else at every load.
 
 Here it is straight away.
 

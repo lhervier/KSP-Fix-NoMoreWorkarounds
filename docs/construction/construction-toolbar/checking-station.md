@@ -1,9 +1,10 @@
 # Checking the tracking station
 
-Part of [No More Workarounds](../../../README.md), [Construction Toolbar Fix](README.md). The tracking station shows the
-time too, with a warp-to-morning button. In flight, that button sits in a drawer that slides out of the time display
-when the pointer is over it, the drawer this fix changes; in the tracking station, it is always shown, right of the time
-warp buttons, and has no drawer. Does it still warp to the morning? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Construction Toolbar Fix](README.md). The tracking station shows the time too, with a warp-to-morning button. In
+flight, that button sits in a drawer that slides out of the time display when the pointer is over it, the drawer this
+fix changes; in the tracking station, it is always shown, right of the time warp buttons, and has no drawer. Does it
+still warp to the morning? Played without this fix, then with it.
 
 ## The install
 

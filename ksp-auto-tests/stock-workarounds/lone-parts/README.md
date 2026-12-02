@@ -1,7 +1,7 @@
-# The runs: parts lying alone
+# The runs: Lone Part Mass
 
-Part of [No More Workarounds](../../../README.md),
-[parts lying alone](../../../docs/stock-workarounds/lone-parts/README.md): the saves, the scripts and the `KSP.log` of
+Part of [No More Workarounds](../../../README.md#stock-workarounds-squads-own-taken-out),
+[Lone Part Mass](../../../docs/stock-workarounds/lone-parts/README.md): the saves, the scripts and the `KSP.log` of
 every session ([filtered](../../common/ground/README.md)), on stock, with this mod and one of its settings turned off,
 and with this mod as installed. The scripts are in [`automation/`](automation).
 

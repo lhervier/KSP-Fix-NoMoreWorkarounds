@@ -1,7 +1,7 @@
 # Kerbal Konstructs: the ground it flattens
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
-the work in progress, on Kerbal Konstructs.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#work-in-progress): one
+point of the work in progress, on Kerbal Konstructs.
 
 **Status: planned — read in the source, not measured.** [Kerbal Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs)
 flattens the ground to seat its statics. A fix that quietly undid those edits would be exactly the kind

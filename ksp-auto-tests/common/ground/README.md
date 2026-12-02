@@ -1,14 +1,15 @@
 # The runs
 
-Part of [No More Workarounds](../../../README.md), [Ground](../../../docs/ground/README.md): the saves, the scripts and
-the `KSP.log` of every session, without this mod and with it, in the folder of each fix under `ksp-auto-tests/`:
+Part of [No More Workarounds](../../../README.md#common-the-services), [Ground](../../../docs/ground/README.md): the
+saves, the scripts and the `KSP.log` of every session, without this mod and with it, in the folder of each fix under
+`ksp-auto-tests/`:
 
-- [the ground](../../ground/terrain/README.md), read in [the ground](../../../docs/ground/terrain/README.md);
-- [the statics](../../ground/statics/README.md), read in [the statics](../../../docs/ground/statics/README.md);
-- [the scatter](../../ground/scatter/README.md), read in [the scatter](../../../docs/ground/scatter/README.md);
-- [the ROCs](../../ground/rocs/README.md), read in [the ROCs](../../../docs/ground/rocs/README.md);
-- [the ground anchor](../../construction/ground-anchor/README.md), read in [the ground anchor](../../../docs/construction/ground-anchor/README.md);
-- [parts lying alone](../../stock-workarounds/lone-parts/README.md), read in [parts lying alone](../../../docs/stock-workarounds/lone-parts/README.md);
+- [Terrain](../../ground/terrain/README.md), read in [Terrain](../../../docs/ground/terrain/README.md);
+- [Statics](../../ground/statics/README.md), read in [Statics](../../../docs/ground/statics/README.md);
+- [Scatter](../../ground/scatter/README.md), read in [Scatter](../../../docs/ground/scatter/README.md);
+- [Rocs](../../ground/rocs/README.md), read in [Rocs](../../../docs/ground/rocs/README.md);
+- [Ground Anchor](../../construction/ground-anchor/README.md), read in [Ground Anchor](../../../docs/construction/ground-anchor/README.md);
+- [Lone Part Mass](../../stock-workarounds/lone-parts/README.md), read in [Lone Part Mass](../../../docs/stock-workarounds/lone-parts/README.md);
 - [this mod's safeguard](../planet-frame/README.md), read in [Planet Frame](../../../docs/common/planet-frame/README.md);
 - and here, what the fixes share: Principia and the [performance runs](perfs/README.md), read in
   [what the fixes share](../../../docs/common/README.md).

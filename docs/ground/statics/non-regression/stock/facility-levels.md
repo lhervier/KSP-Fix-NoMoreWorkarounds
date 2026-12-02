@@ -1,6 +1,6 @@
 # Facility levels
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: checked on Kerbin.** At each of their three levels, a craft launched onto the launchpad stands on

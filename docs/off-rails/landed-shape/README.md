@@ -1,12 +1,6 @@
 # Landed Shape Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still
-change.
-
-A fix for stock KSP 1.12: a few Harmony patches and a vessel module. It is built on top of [KSP Community
-Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it fixes:
+[← No More Workarounds: Off-rails](../../../README.md#off-rails)
 
 > **In KSP, a vessel standing on the ground can jump when physics starts on it: when the game is loaded, when time
 > warp stops, or when you come within 200 m of it.** While it is on rails, the game places its parts in the shape the
@@ -175,10 +169,7 @@ it by hand, with the fix and without:
   back: physics starts on it again when you come within 200 m. Without the fix, it should jump as it does when the
   game is loaded; with the fix, it should not move.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Works best with
 
 Keep [Terrain](../../ground/terrain/README.md), [Physics Easing](../../stock-workarounds/physics-easing/README.md) and the
 fixes of the [wheels](../../wheels/README.md) on with it: see [Why it matters](#why-it-matters).

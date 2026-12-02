@@ -1,7 +1,7 @@
 # A suspension carries colliders with it
 
-Part of [No More Workarounds](../../../README.md), [Suspension Colliders](README.md#the-culprits): why a wheel lying
-alone on its side hops without end.
+Part of [No More Workarounds](../../../README.md#wheels), [Suspension Colliders](README.md#the-culprits): why a wheel
+lying alone on its side hops without end.
 
 A wheel's suspension is drawn by moving a part of its model up and down at every frame, and whatever hangs under that
 part of the model moves with it, colliders included. The physics engine does not see a collider moved that way as a

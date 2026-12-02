@@ -1,7 +1,7 @@
-# The runs: the statics
+# The runs: Statics
 
-Part of [No More Workarounds](../../../README.md), [Ground](../../../docs/ground/README.md),
-[the statics](../../../docs/ground/statics/README.md): the saves, the scripts and the `KSP.log` of every session
+Part of [No More Workarounds](../../../README.md#ground), [Ground](../../../docs/ground/README.md),
+[Statics](../../../docs/ground/statics/README.md): the saves, the scripts and the `KSP.log` of every session
 ([filtered](../../common/ground/README.md)), without this fix and with it. The scripts are in
 [`automation/`](automation).
 

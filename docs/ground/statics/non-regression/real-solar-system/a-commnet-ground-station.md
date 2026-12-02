@@ -1,6 +1,6 @@
 # Real Solar System: a CommNet ground station
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on Real Solar System.
 
 **Status: checked, no problem — the CommNet ground station of Kourou, added by Real Solar System, is taken

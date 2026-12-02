@@ -1,8 +1,8 @@
 # Checking the tracking station
 
-Part of [No More Workarounds](../../../README.md), [Map Filter Fix](README.md). The tracking station shows the same
-vessel filters, in its top bar. Its filters are clicked with both buttons of the mouse. Do they still respond? Played
-without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Map Filter Fix](README.md). The tracking station shows the
+same vessel filters, in its top bar. Its filters are clicked with both buttons of the mouse. Do they still respond?
+Played without this fix, then with it.
 
 ## The install
 

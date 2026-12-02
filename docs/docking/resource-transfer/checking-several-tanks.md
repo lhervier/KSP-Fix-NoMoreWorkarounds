@@ -1,8 +1,8 @@
 # Checking several tanks
 
-Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). A transfer between more than two
-tanks: one tank sending to two, then two tanks sending to one. Does every tank stop when the transfer ends, and none
-before? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#docking), [Resource Transfer Fix](README.md). A transfer between more
+than two tanks: one tank sending to two, then two tanks sending to one. Does every tank stop when the transfer ends, and
+none before? Played without this fix, then with it.
 
 ## The install
 

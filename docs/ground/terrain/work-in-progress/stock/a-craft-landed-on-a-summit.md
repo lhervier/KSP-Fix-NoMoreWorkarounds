@@ -1,7 +1,7 @@
 # A craft landed on a summit
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
-the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#work-in-progress): one
+point of the work in progress, on stock.
 
 **Status: planned — seen in game, read in the code, no fix written.**
 

@@ -1,6 +1,6 @@
 # Checking the culprit: the crane held on rails
 
-Part of [No More Workarounds](../../../README.md), [Robotics Load Shift Fix](README.md). The crane of [Why it
+Part of [No More Workarounds](../../../README.md#robotics), [Robotics Load Shift Fix](README.md). The crane of [Why it
 matters](README.md#why-it-matters), without its wheels, is saved at rest, then the save is loaded again while the vessel
 is kept on rails: how deep are its tanks in the ground before physics starts, without this fix and with it? Two
 diagnostic mods take the readings, and the part action window of the piston gives the last one.

@@ -1,6 +1,6 @@
 # A lone wheel on the runway
 
-Part of [No More Workarounds](../../../../README.md), [Suspension Colliders](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md#wheels), [Suspension Colliders](../README.md#checking-the-culprit):
 [a suspension carries colliders with it](../a-suspension-carries-colliders-with-it.md).
 
 If a suspension carried a collider into the ground at every extension, a wheel lying alone on its side, resting on

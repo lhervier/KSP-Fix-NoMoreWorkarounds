@@ -1,7 +1,7 @@
 # The other stock statics
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#work-in-progress): one point of
-the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#work-in-progress): one
+point of the work in progress, on stock.
 
 **Status: planned.**
 

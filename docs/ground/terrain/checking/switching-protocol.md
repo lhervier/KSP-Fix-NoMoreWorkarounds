@@ -1,6 +1,6 @@
 # The protocol: switching to a craft far away
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [Checking the culprit:
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked), for [Checking the culprit:
 switching to a craft far away](switching.md): how a craft you switch to is read, without driving anywhere, by [KSP Diag
 - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are in [its
 window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md). [KSP Diag - Terrain

@@ -1,7 +1,7 @@
 # Mods that look for a scatter holder under its sphere
 
-Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#work-in-progress): one point of
-the work in progress, on other mods.
+Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#work-in-progress): one
+point of the work in progress, on other mods.
 
 **Status: planned — with the scatter fix on, as by default; six mods read, the others unknown.** The
 scatter fix, on by default, hangs each holder of terrain scatter in use from its quad, outside the body's hierarchy,

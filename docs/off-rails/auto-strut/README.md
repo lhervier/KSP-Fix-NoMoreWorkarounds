@@ -1,12 +1,8 @@
 # Auto Strut Fix
 
-[← No More Workarounds](../../../README.md)
+[← No More Workarounds: Off-rails](../../../README.md#off-rails)
 
 **⚠️ Work in progress.** This is an active investigation, not a finished mod. The figures, the code and the conclusions on this page can still change, and several questions are still open — they are listed in [Work in progress](#work-in-progress).
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one short source file. It is built and
-measured on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players
-run. Here is what it fixes:
 
 > **When KSP rebuilds the autostruts of a vessel while the vessel is bent, the new autostruts hold it
 > bent.** A part breaking off in the middle of a rollover is enough: the rover lands back on its wheels
@@ -140,11 +136,6 @@ by hand:
   on an autostrutted base, and look for parts that move after the change.
 - **Robotic parts.** An autostrut that goes through a robotic part is left as stock builds it, as
   KSP Community Fixes does: such a craft behaves as on stock.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

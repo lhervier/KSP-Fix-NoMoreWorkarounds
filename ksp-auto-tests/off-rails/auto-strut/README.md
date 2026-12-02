@@ -1,7 +1,8 @@
 # Measurement files
 
-Part of [No More Workarounds](../../../README.md), [Auto Strut Fix](../../../docs/off-rails/auto-strut/README.md): what
-the protocols use and produce (their saves, the script that plays them, and what each series wrote).
+Part of [No More Workarounds](../../../README.md#off-rails),
+[Auto Strut Fix](../../../docs/off-rails/auto-strut/README.md): what the protocols use and produce (their saves, the
+script that plays them, and what each series wrote).
 
 ## The rollover protocol
 

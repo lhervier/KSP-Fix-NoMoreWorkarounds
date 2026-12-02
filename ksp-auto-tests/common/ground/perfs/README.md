@@ -1,6 +1,6 @@
 # What this fix costs: the runs
 
-Part of [No More Workarounds](../../../../README.md), [Ground](../../../../docs/ground/README.md),
+Part of [No More Workarounds](../../../../README.md#common-the-services), [Ground](../../../../docs/ground/README.md),
 [the runs of what the fixes share](../README.md).
 
 The logs this mod's performance figures are read from. The figures themselves, and what they say, are

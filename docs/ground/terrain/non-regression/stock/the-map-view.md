@@ -1,6 +1,6 @@
 # The map view
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: nothing to test, read in the code — the map view changes nothing in the ground this fix

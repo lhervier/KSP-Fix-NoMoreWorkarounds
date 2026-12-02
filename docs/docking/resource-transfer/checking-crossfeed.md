@@ -1,8 +1,8 @@
 # Checking transfers that obey crossfeed
 
-Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). In a game whose transfers obey
-crossfeed, the crossfeed of a docking port between a tanker and a ship is closed, then opened again. Do the transfer
-buttons leave the windows and come back, and do they work once back? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#docking), [Resource Transfer Fix](README.md). In a game whose transfers
+obey crossfeed, the crossfeed of a docking port between a tanker and a ship is closed, then opened again. Do the
+transfer buttons leave the windows and come back, and do they work once back? Played without this fix, then with it.
 
 ## The install
 

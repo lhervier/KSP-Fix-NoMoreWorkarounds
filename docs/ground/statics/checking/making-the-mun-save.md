@@ -1,6 +1,6 @@
 # Making the save on the Mun
 
-Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked), for [the runway
+Part of [No More Workarounds](../../../../README.md#ground), [Statics](../README.md#checked), for [the runway
 protocol](loading-protocol.md): how
 [`runway-mun-kk.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk.sfs.zip) was made,
 two identical craft on the Mun, one on a runway placed by [Kerbal

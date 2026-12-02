@@ -1,8 +1,8 @@
 # Checking the statics: loading the same save
 
-Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked): the measurements that check
-[its culprit](../the-culprit.md), on a craft handed back by a save, on a runway with the ground beside it, on stock and
-with this fix. The install is described in [the checks of the statics](../README.md#checked).
+Part of [No More Workarounds](../../../../README.md#ground), [Statics](../README.md#checked): the measurements that
+check [its culprit](../the-culprit.md), on a craft handed back by a save, on a runway with the ground beside it, on
+stock and with this fix. The install is described in [Statics](../README.md#checked).
 
 Two instruments take the readings:
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) measures the craft, and

@@ -1,14 +1,13 @@
 # Ground
 
-[← No More Workarounds](../../README.md)
+[← No More Workarounds: Ground](../../README.md#ground)
 
 **⚠️ Work in progress.** This is an active investigation, not a finished mod. The figures, the code and the conclusions on these pages can still change, and several questions are still open — each page has its own *Work in progress*.
 
 The fixes of this mod for the ground and for what stands on it, the runways, launchpads and
 buildings, the rocks and the surface features, plus an anchored base and a part lying alone. Each is kept as small
 as possible, a handful of Harmony patches, and has its own folder below: what goes wrong in game, why, how it was
-checked, and what the mod does about it. It is built and measured on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
+checked, and what the mod does about it.
 
 The ground moving is one cause among several of a craft that moves when a scene opens, and this mod removes only that
 one: a lander that hops because its legs are still unfolding will go on hopping. Two other causes have their own fixes:
@@ -98,10 +97,10 @@ mod load with it, Principia works with it, and Tilt'Em and KAS are still to chec
 
 **→ Full chapter: [What the fixes share](../common/README.md)**
 
-## Installing
+## Turning a fix off
 
-Part of [No More Workarounds](../../README.md): installed with it, see [Installing](../../README.md#installing).
 Every fix is on by default, and each can be turned off in [the settings](../common/settings.md). Nothing is written to
 your saves: turning a fix off gives you the stock terrain, statics, scatter or ground anchors back. An anchored base
 is then raised again at its next load, as stock raises it:
 [Removing this mod](../construction/ground-anchor/the-fix.md#removing-this-mod).
+

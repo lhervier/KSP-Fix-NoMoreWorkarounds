@@ -1,8 +1,8 @@
 # Checking the culprit: a rollover
 
-Part of [No More Workarounds](../../../README.md), [Auto Strut Fix](README.md). A rover rolls over, breaks parts off on
-the way, and lands back on its wheels. Does it then stay still, brakes on and hands off the controls, or turn on the
-spot? Played without this fix, then with it in each of its three modes.
+Part of [No More Workarounds](../../../README.md#off-rails), [Auto Strut Fix](README.md). A rover rolls over, breaks
+parts off on the way, and lands back on its wheels. Does it then stay still, brakes on and hands off the controls, or
+turn on the spot? Played without this fix, then with it in each of its three modes.
 
 ## The install
 

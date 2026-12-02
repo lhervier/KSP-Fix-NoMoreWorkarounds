@@ -1,6 +1,6 @@
 # Time warp
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: checked on Kerbin and on the Mun.** On the ground, a craft on the runway through three days of time

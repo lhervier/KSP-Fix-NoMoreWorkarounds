@@ -1,8 +1,8 @@
 # Checking Terminate
 
-Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). A vessel is terminated from the
-tracking station, then the top row of the list is clicked. Does a single click on it select its vessel? Played without
-this fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Tracking Selection Fix](README.md). A vessel is terminated
+from the tracking station, then the top row of the list is clicked. Does a single click on it select its vessel? Played
+without this fix, then with it.
 
 ## The install
 

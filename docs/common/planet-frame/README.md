@@ -1,8 +1,8 @@
 # Planet Frame
 
-Part of [No More Workarounds](../../../README.md), [what the fixes share](../README.md): a service the fixes share, not
-a fix of its own. It has no switch: it runs whenever a fix that needs it does. It works out, in double precision, the
-frame a body's terrain sphere hangs in, and says when a correction is too large to be a rounding.
+Part of [No More Workarounds](../../../README.md#common-the-services), [what the fixes share](../README.md): a service
+the fixes share, not a fix of its own. It has no switch: it runs whenever a fix that needs it does. It works out, in
+double precision, the frame a body's terrain sphere hangs in, and says when a correction is too large to be a rounding.
 
 ## The frame of a body's terrain sphere
 

@@ -1,12 +1,6 @@
 # Map Filter Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one short source file. It is built on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
-Here is what it fixes:
+[← No More Workarounds: Interface](../../../README.md#interface)
 
 > **In the map view, a click at the very top of the screen, on the tab that opens the vessel filters,
 > does not open them: it toggles one of the filters instead, without showing anything.** The tab only
@@ -105,11 +99,6 @@ at 80 %. Each time, the click on the top row turns the planes filter off on stoc
 row with this fix.
 
 **→ Full chapter: [Checking other screen sizes and interface scales](checking-screen-sizes.md)**
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

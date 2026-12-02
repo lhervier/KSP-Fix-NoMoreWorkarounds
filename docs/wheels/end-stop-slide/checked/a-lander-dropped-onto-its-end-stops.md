@@ -1,8 +1,8 @@
 # A lander dropped onto its end-stops
 
-Part of [No More Workarounds](../../../../README.md), [End-Stop Slide](../README.md#checked): [a bottomed wheel hides
-its weight from the tyres](../a-bottomed-wheel-hides-its-weight-from-the-tyres.md), on landing legs rather than on
-wheels.
+Part of [No More Workarounds](../../../../README.md#wheels), [End-Stop Slide](../README.md#checked):
+[a bottomed wheel hides its weight from the tyres](../a-bottomed-wheel-hides-its-weight-from-the-tyres.md), on landing
+legs rather than on wheels.
 
 The LT-1 landing leg is the one stock wheel or leg whose collider sits off its part's centre (0.119 m lower). The game
 leaves that offset out when it works out how far a suspension is compressed: an LT-1 resting on its end-stop reads

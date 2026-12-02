@@ -1,11 +1,12 @@
 # The protocol: the runway and the grass, while the world moves
 
-Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked), for [Checking the statics:
-driving on while the world moves](driving.md): how the runway deck and the grass beside it are read by [KSP Diag -
-Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), at the same two spots, just before and just after
-the game moves its whole world. Nothing is loaded here — from the first line to the last, it is one single flight. The
-columns it fills are in [its window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md).
-The protocol is the same without this fix and with it.
+Part of [No More Workarounds](../../../../README.md#ground), [Statics](../README.md#checked), for
+[Checking the statics: driving on while the world moves](driving.md): how the runway deck and the grass beside it are
+read by [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), at the same two spots, just
+before and just after the game moves its whole world. Nothing is loaded here — from the first line to the last, it is
+one single flight. The columns it fills are in
+[its window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md). The protocol is the same
+without this fix and with it.
 
 It joins two other protocols. [The protocol: driving on while the world moves](../../terrain/checking/driving-protocol.md)
 reads the grass under a rover across a move of the world; its two instruments and the way it tells a

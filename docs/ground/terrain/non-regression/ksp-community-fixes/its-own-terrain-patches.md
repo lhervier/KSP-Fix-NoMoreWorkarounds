@@ -1,6 +1,6 @@
 # KSP Community Fixes: its own terrain patches
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on KSP Community Fixes.
 
 **Status: checked, in the source and in every campaign.** Every campaign on these pages ran with KSP Community Fixes 1.41.1 installed, the base most players run, and every measurement of this fix comes from that install. None of KSP Community Fixes' patches places a terrain quad or a

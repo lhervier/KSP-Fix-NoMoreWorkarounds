@@ -1,9 +1,9 @@
 # Checking parts lying alone: a wheel dropped in EVA construction
 
-Part of [No More Workarounds](../../../../README.md), [parts lying alone](../README.md#checked): the measurements that
-check [their culprit](../the-culprit.md) where a player meets it, a rover wheel taken off a rover in EVA construction
-and dropped on the ground, on Kerbin and on the Mun, on stock, with this mod and `enabled = false` in the `LonePartMass`
-node, and with this fix as installed.
+Part of [No More Workarounds](../../../../README.md#stock-workarounds-squads-own-taken-out),
+[Lone Part Mass](../README.md#checked): the measurements that check [their culprit](../the-culprit.md) where a player
+meets it, a rover wheel taken off a rover in EVA construction and dropped on the ground, on Kerbin and on the Mun, on
+stock, with this mod and `enabled = false` in the `LonePartMass` node, and with this fix as installed.
 
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) takes the readings, on the
 wheel dropped, set as target once it has come to rest. *On rails* is where the wheel was held when it was

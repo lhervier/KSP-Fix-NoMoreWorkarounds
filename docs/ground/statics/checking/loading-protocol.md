@@ -1,12 +1,13 @@
 # The protocol: a runway and the ground beside it
 
-Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked), for [Checking the statics:
-loading the same save](loading.md): how a craft parked on a runway is read, where [the loading
-protocol](../../terrain/checking/loading-protocol.md) tells you not to go, by [KSP Diag - Landed
-Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are in [its
-window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md). [KSP Diag - Terrain
-Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the same moments: [The deck
-and the ground](#the-deck-and-the-ground). The protocol is the same without this fix and with it.
+Part of [No More Workarounds](../../../../README.md#ground), [Statics](../README.md#checked), for
+[Checking the statics: loading the same save](loading.md): how a craft parked on a runway is read, where
+[the loading protocol](../../terrain/checking/loading-protocol.md) tells you not to go, by
+[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are in
+[its window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md).
+[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the
+same moments: [The deck and the ground](#the-deck-and-the-ground). The protocol is the same without this fix and with
+it.
 
 A craft on the runway rests on the runway deck, a structure the game puts in place its own way, not on
 the terrain. One craft there would only say that it comes back at a different height at every loading.

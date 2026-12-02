@@ -1,12 +1,6 @@
 # Robotics Menu Refresh Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: a Harmony postfix. It is built on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it
-fixes:
+[← No More Workarounds: Robotics](../../../README.md#robotics)
 
 > **After a load, the part action window of a robotic part shows controls that do nothing.** A locked hinge or rotation
 > servo, or one whose motor is off, offers a target angle and a traverse rate you can drag without effect; a rotor
@@ -202,14 +196,9 @@ Played by hand, in the install of [Checking the culprit](#checking-the-culprit),
   and the rotor of [A rotor whose motor is off](#a-rotor-whose-motor-is-off), launched with its motor on, shows
   **RPM Limit**. Locks and motors clicked after the load show and hide the controls as without this fix.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Settings
 
 It only acts on the hinges, rotation servos and rotors of the Breaking Ground expansion.
-
-## Settings
 
 Its `RoboticsMenuRefresh` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when
 KSP starts:

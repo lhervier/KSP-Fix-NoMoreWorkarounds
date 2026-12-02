@@ -1,8 +1,8 @@
 # Checking the culprit: coming back to a craft left parked
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked): the measurements that check
-[the culprit](../the-culprit.md) on a craft left parked and come back to, in the middle of a flight, on stock and with
-this fix.
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked): the measurements that
+check [the culprit](../the-culprit.md) on a craft left parked and come back to, in the middle of a flight, on stock and
+with this fix.
 
 Two instruments take the readings:
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) measures the craft, and

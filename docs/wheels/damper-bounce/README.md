@@ -1,7 +1,7 @@
 # Damper Bounce
 
-Part of [No More Workarounds](../../../README.md), [the wheels](../README.md): a fix of how a suspension's damper is
-sized. Here is what it fixes:
+Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md): a fix of how a suspension's damper
+is sized.
 
 > **In KSP, heavy rovers on light wheel mounts, and landing legs set down alone, bounce off the ground.** A heavy
 > rover on Eve hops until its wheels break, a base lowered onto its wheels by its hinges is kicked up as they touch,
@@ -64,7 +64,7 @@ before the bound comes back.
 Each case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
 without and with this fix. They were played with the Ground fixes, Auto Strut Fix and
 [Physics Easing Fix](../../stock-workarounds/physics-easing/README.md), without Parking Brake, which this fix is not
-compatible with ([Installing](../README.md#installing)): without this fix, then with its default settings, then again
+compatible with ([Parking Brake](../README.md#other-fixes-and-parking-brake)): without this fix, then with its default settings, then again
 with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node in its `settings.cfg`), which shows that
 this fix does the work. The cases that the player's setting cures on its own are in
 [Fixed Tuning](../fixed-tuning/README.md#checking-the-culprit).

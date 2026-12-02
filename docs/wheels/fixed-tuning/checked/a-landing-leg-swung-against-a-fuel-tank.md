@@ -1,6 +1,6 @@
 # A landing leg swung against a fuel tank
 
-Part of [No More Workarounds](../../../../README.md), [Fixed Tuning](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../README.md#checking-the-culprit):
 [a damper too strong for a light vessel](../a-damper-too-strong-for-a-light-vessel.md), met on the
 side of another vessel.
 

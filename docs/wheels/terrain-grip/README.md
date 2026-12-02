@@ -1,11 +1,6 @@
 # Terrain Grip Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code, the grips it gives each terrain and the
-conclusions on this page can still change.
-
-Here is what it fixes:
+[← No More Workarounds: Wheels](../../../README.md#wheels)
 
 > **In KSP, every terrain is ice.** A rocket standing on its landing legs slides down a gentle grassy slope of Kerbin,
 > brakes on. A rover braked on the Mun keeps sliding down a slope a car would park on, and takes ages to stop.
@@ -141,15 +136,11 @@ With the fix, the rocket no longer moves on the grass, and still slides on the i
 - The grips of the materials are a first guess, to be tried in game.
 - The RSS pack is written from the configurations of RSS, not yet tried in game.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Settings
 
 The fix changes nothing on a body no configuration pack names. Two packs come with it, both installed:
 `Wheels/TerrainGripStock` for the stock bodies and `Wheels/TerrainGripRSS` for those of Real Solar System, each
 naming nothing the other does.
-## Settings
 
 Its `TerrainGrip` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when
 KSP starts:

@@ -1,7 +1,7 @@
 # Suspension Colliders
 
-Part of [No More Workarounds](../../../README.md), [the wheels](../README.md): a fix of what a wheel's suspension
-moves as it goes up and down. Here is what it fixes:
+Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md): a fix of what a wheel's suspension
+moves as it goes up and down.
 
 > **In KSP, a wheel lying alone on its side, on its tyre and its bracket, can hop on its own suspension without
 > end.**

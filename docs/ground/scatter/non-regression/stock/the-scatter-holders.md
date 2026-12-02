@@ -1,6 +1,6 @@
 # The scatter holders
 
-Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: checked with the scatter fix on, no problem — no holder lost, and every pool works as in

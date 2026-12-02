@@ -1,14 +1,6 @@
 # Physics Easing Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still
-change.
-
-A fix for stock KSP 1.12: a few Harmony patches and a vessel module. It is built on top of [KSP Community
-Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. It is meant as a base under
-other fixes rather than for itself: [the fixes of the wheels](../../wheels/README.md), [Landed Shape
-Fix](../../off-rails/landed-shape/README.md) and [Docking Snap Fix](../../docking/docking-snap/README.md) need it.
+[← No More Workarounds: Stock workarounds](../../../README.md#stock-workarounds-squads-own-taken-out)
 
 > **When physics starts on a vessel standing on the ground or floating, and when two vessels dock, KSP takes the
 > vessel's weight away and brings it back over a few physics steps: the *physics easing*.** This fix keeps the
@@ -220,16 +212,6 @@ with the fix and without:
   a little after physics starts, now under the vessel's full weight; it should stand as without the fix, not bent.
 - **A vessel loaded against a building of the space centre**, or a rover parked on the launch pad: the building should
   take no damage.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
-
-It was made and tested with KSP Community Fixes, [Terrain](../../ground/terrain/README.md) and
-[Auto Strut](../../off-rails/auto-strut/README.md) on. Without KSP Community Fixes and its `PartStartStability` patch, nothing
-replaces what the easing hid at a flight scene load
-([What the easing stood in for](#what-the-easing-stood-in-for)).
 
 ## Settings
 

@@ -1,6 +1,6 @@
 # A heavy rover on Eve
 
-Part of [No More Workarounds](../../../../README.md), [Damper Bounce](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md#wheels), [Damper Bounce](../README.md#checking-the-culprit):
 [a damper too strong for what it moves in a step](../a-damper-too-strong-for-what-it-moves.md), here a heavy
 rover whose wheels hang from light trusses.
 

@@ -1,11 +1,12 @@
 # The protocol: loading the same save
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [Checking the ground:
-loading the same save](loading.md): how the craft that comes back with a save is read, step by step, by [KSP Diag -
-Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are in [its
-window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md). [KSP Diag - Terrain
-Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the same moments: [The
-ground under the craft](#the-ground-under-the-craft). The protocol is the same without this fix and with it.
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked), for
+[Checking the ground: loading the same save](loading.md): how the craft that comes back with a save is read, step by
+step, by [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are in
+[its window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md).
+[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the
+same moments: [The ground under the craft](#the-ground-under-the-craft). The protocol is the same without this fix and
+with it.
 
 ## The save
 

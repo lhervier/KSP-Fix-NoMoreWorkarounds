@@ -1,7 +1,7 @@
-# The runs: the ground anchor
+# The runs: Ground Anchor
 
-Part of [No More Workarounds](../../../README.md),
-[the ground anchor](../../../docs/construction/ground-anchor/README.md): the saves, the scripts and the `KSP.log` of
+Part of [No More Workarounds](../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Ground Anchor](../../../docs/construction/ground-anchor/README.md): the saves, the scripts and the `KSP.log` of
 every session ([filtered](../../common/ground/README.md)), without this fix and with it. The scripts are in
 [`automation/`](automation).
 

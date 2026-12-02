@@ -1,7 +1,7 @@
 # This mod's safeguard
 
-Part of [No More Workarounds](../../../README.md), [Planet Frame](README.md#the-safeguard): one non-regression test, on
-stock and on Real Solar System.
+Part of [No More Workarounds](../../../README.md#common-the-services), [Planet Frame](README.md#the-safeguard): one
+non-regression test, on stock and on Real Solar System.
 
 **Status: checked on Kerbin, the Mun, Minmus and Gilly, and on the Moon, Earth, Venus, Mars and Mercury of
 Real Solar System — the safeguard never refused a correction. The largest one was 3.9 float steps on stock,

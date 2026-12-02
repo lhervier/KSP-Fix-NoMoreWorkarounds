@@ -1,6 +1,6 @@
 # A bottomed wheel hides its weight from the tyres
 
-Part of [No More Workarounds](../../../README.md), [End-Stop Slide](README.md#the-culprits): a culprit that makes
+Part of [No More Workarounds](../../../README.md#wheels), [End-Stop Slide](README.md#the-culprits): a culprit that makes
 vessels slide.
 
 KSP's tyres are not Unity's: wheels, legs and landing gear go through Vehicle Physics Pro (VPP), a vehicle physics

@@ -1,6 +1,6 @@
 # Measurement files
 
-Part of [No More Workarounds](../../../README.md),
+Part of [No More Workarounds](../../../README.md#docking),
 [Resource Transfer Fix](../../../docs/docking/resource-transfer/README.md): what the protocols use and produce (their
 saves, the script that plays them, and what each series wrote).
 

@@ -1,7 +1,7 @@
-# The runs: the ROCs
+# The runs: Rocs
 
-Part of [No More Workarounds](../../../README.md), [Ground](../../../docs/ground/README.md),
-[the ROCs](../../../docs/ground/rocs/README.md): the saves and the `KSP.log` of every session
+Part of [No More Workarounds](../../../README.md#ground), [Ground](../../../docs/ground/README.md),
+[Rocs](../../../docs/ground/rocs/README.md): the saves and the `KSP.log` of every session
 ([filtered](../../common/ground/README.md)), with this mod and its fix of the surface features turned off, and with this
 mod as installed. The script is the ground's, in [`../terrain/automation/`](../terrain/automation).
 

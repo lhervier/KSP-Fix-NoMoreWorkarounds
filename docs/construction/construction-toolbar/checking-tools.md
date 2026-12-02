@@ -1,8 +1,9 @@
 # Checking the construction tools
 
-Part of [No More Workarounds](../../../README.md), [Construction Toolbar Fix](README.md). In EVA construction mode, the
-Move tool is clicked, then the pointer rests on the top of the Place tool and clicks there; then the Rotate tool, and
-the middle of the Place tool. Does each tool take its click? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Construction Toolbar Fix](README.md). In EVA construction mode, the Move tool is clicked, then the pointer rests on the
+top of the Place tool and clicks there; then the Rotate tool, and the middle of the Place tool. Does each tool take its
+click? Played without this fix, then with it.
 
 ## The install
 

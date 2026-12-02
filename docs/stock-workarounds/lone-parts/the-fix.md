@@ -1,7 +1,8 @@
 # The fix: parts lying alone
 
-Part of [No More Workarounds](../../../README.md), [parts lying alone](README.md#the-fix): what this fix does to the
-extra mass of a part lying alone, why for every part, and what it leaves alone.
+Part of [No More Workarounds](../../../README.md#stock-workarounds-squads-own-taken-out),
+[Lone Part Mass](README.md#the-fix): what this fix does to the extra mass of a part lying alone, why for every part,
+and what it leaves alone.
 
 Stock makes a part lying alone much heavier for 3 seconds every time it goes off rails, which made its pops
 smaller on the moving ground, and throws the parts with a suspension

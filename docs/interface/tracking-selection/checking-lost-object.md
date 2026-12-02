@@ -1,8 +1,8 @@
 # Checking an object lost
 
-Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). The game loses an untracked
-asteroid while the tracking station is open, nothing selected: an object destroyed, which rebuilds the list. Then the
-top row is clicked. Does a single click on it select its vessel? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Tracking Selection Fix](README.md). The game loses an
+untracked asteroid while the tracking station is open, nothing selected: an object destroyed, which rebuilds the list.
+Then the top row is clicked. Does a single click on it select its vessel? Played without this fix, then with it.
 
 ## The install
 

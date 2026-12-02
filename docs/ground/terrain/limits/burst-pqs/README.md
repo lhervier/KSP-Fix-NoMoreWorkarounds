@@ -1,7 +1,7 @@
 # BurstPQS
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#limits-and-solutions): what this
-fix makes worse with BurstPQS, or would break without a support of its own, and the solution to each.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#limits-and-solutions): what
+this fix makes worse with BurstPQS, or would break without a support of its own, and the solution to each.
 
 [BurstPQS](https://github.com/Phantomical/BurstPQS) builds the terrain in place of stock, in Burst-compiled
 jobs, and places it in double precision on its own. It requires Kopernicus. Every campaign of this fix was

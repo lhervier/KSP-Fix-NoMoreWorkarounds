@@ -1,11 +1,6 @@
 # Docking Wheel Jump Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still
-change.
-
-A fix for stock KSP 1.12: one Harmony patch, in one source file. Here is what it fixes:
+[← No More Workarounds: Docking](../../../README.md#docking)
 
 > **In KSP, a vessel standing on its landing legs jumps when it docks to another vessel.** It rises on its legs the
 > moment the docking completes, then settles back.
@@ -133,10 +128,6 @@ collider.suspensionSpring = joint;
 - **Undocking.** The game rebuilds the wheels at an undocking too; no jump has been seen there, with or without this
   fix: undock a landed vessel, and watch its height.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 ## Settings
 
 Its `DockingWheelJump` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when

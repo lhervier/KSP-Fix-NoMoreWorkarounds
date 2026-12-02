@@ -1,6 +1,6 @@
 # Checking KSP Community Fixes with the altimeter moved
 
-Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). KSP Community Fixes'
+Part of [No More Workarounds](../../../README.md#interface), [Brakes Button Fix](README.md). KSP Community Fixes'
 `AltimeterHorizontalPosition` moves the altimeter, the three buttons with it, and hides and shows them around the map
 view. The protocols of [the three buttons](checking-buttons.md) and of [the IVA and map views](checking-views.md) are
 played with the altimeter moved. Do the buttons respond wherever they show? Played without this fix, then with it.

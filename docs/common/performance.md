@@ -1,7 +1,7 @@
 # Performance
 
-Part of [No More Workarounds](../../README.md), [what the fixes share](README.md#performance): what the fix costs,
-measured against stock — the ground and the scatter measured, the statics not yet.
+Part of [No More Workarounds](../../README.md#common-the-services), [what the fixes share](README.md#performance): what
+the fix costs, measured against stock — the ground and the scatter measured, the statics not yet.
 
 Now that the cause is known and fixed, what does the fix cost? The vertex part replaces a computation
 that stock runs for every vertex of every terrain quad it builds, so it sits on a path the game uses

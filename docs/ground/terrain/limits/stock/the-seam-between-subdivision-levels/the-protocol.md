@@ -1,12 +1,14 @@
 # The protocol: the seam between subdivision levels
 
-Part of [No More Workarounds](../../../../../../README.md), [the ground](../../../README.md#limits-and-solutions), for
+Part of [No More Workarounds](../../../../../../README.md#ground),
+[Terrain](../../../README.md#limits-and-solutions), for
 [The seam between subdivision levels](../the-seam-between-subdivision-levels.md): a craft on the launchpad, reverted to
-launch until the seam can be seen, then two screenshots, with [KSP Diag - Terrain
-Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) drawing the seam. What the drawing and the window of that mod
-mean is in [its page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md). The protocol
-is the same without this fix and with it, on two installs: Real Solar System, whose Earth is the largest body a player
-is likely to land on, and stock KSP.
+launch until the seam can be seen, then two screenshots, with
+[KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) drawing the seam. What the drawing and the
+window of that mod mean is in
+[its page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md). The protocol is the same
+without this fix and with it, on two installs: Real Solar System, whose Earth is the largest body a player is likely to
+land on, and stock KSP.
 
 ## Before you start
 

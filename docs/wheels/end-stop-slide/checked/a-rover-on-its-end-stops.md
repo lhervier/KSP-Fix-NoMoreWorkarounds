@@ -1,6 +1,6 @@
 # A rover on its end-stops
 
-Part of [No More Workarounds](../../../../README.md), [End-Stop Slide](../README.md#checked):
+Part of [No More Workarounds](../../../../README.md#wheels), [End-Stop Slide](../README.md#checked):
 [a bottomed wheel hides its weight from the tyres](../a-bottomed-wheel-hides-its-weight-from-the-tyres.md).
 
 [KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension) shows, among others, the share of the

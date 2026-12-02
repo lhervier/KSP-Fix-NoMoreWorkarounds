@@ -1,6 +1,6 @@
 # A three-wheel rover parked across a slope
 
-Part of [No More Workarounds](../../../../README.md), [Checked](../README.md#checked):
+Part of [No More Workarounds](../../../../README.md#wheels), [Checked](../README.md#checked):
 [the second culprit](../a-tyre-has-no-static-grip.md), a tyre has no static grip.
 
 ## The save

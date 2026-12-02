@@ -1,7 +1,7 @@
 # The ocean
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
-the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#work-in-progress): one
+point of the work in progress, on stock.
 
 **Status: planned.** Read in the logs of Earth in Real Solar System, this fix corrected terrain quads
 only, never the ocean, which fits its check on `surfaceRelativeQuads`; the value of that flag on the

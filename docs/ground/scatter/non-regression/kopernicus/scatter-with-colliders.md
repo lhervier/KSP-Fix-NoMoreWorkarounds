@@ -1,6 +1,6 @@
 # Kopernicus: scatter with colliders
 
-Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#non-regression-tests): one
 non-regression test, on Kopernicus.
 
 **Status: checked, no problem — the terrain fix alone narrows a stock gap a little, and does not close

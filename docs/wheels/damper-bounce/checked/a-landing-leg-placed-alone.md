@@ -1,6 +1,6 @@
 # A landing leg placed alone
 
-Part of [No More Workarounds](../../../../README.md), [Damper Bounce](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md#wheels), [Damper Bounce](../README.md#checking-the-culprit):
 [a damper too strong for what it moves in a step](../a-damper-too-strong-for-what-it-moves.md), here a part set for
 another vessel.
 

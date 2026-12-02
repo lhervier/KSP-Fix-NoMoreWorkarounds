@@ -1,6 +1,6 @@
 # Kopernicus: the terrain
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on Kopernicus.
 
 **Status: checked, no problem — the ground is as stable under Kopernicus as without it.** Kopernicus

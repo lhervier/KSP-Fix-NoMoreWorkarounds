@@ -1,6 +1,6 @@
 # Real Solar System: the ground workaround
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on Real Solar System.
 
 **Status: checked on the Moon and on Earth — with this fix, Real Solar System's ground workaround has

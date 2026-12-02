@@ -1,10 +1,10 @@
 # The protocol: a launch pad of Making History
 
-Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked), for [Checking the culprit:
-launching from a launch pad of Making History](launch-pad.md): how the deck of a launch pad of the Making History
-expansion is read under a craft launched from it, by [KSP Diag - Terrain
-Height](https://github.com/lhervier/KSP-Diag-TerrainHeight). The columns it fills are in [its
-window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md). The protocol is the same
+Part of [No More Workarounds](../../../../README.md#ground), [Statics](../README.md#checked), for
+[Checking the culprit: launching from a launch pad of Making History](launch-pad.md): how the deck of a launch pad of
+the Making History expansion is read under a craft launched from it, by
+[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight). The columns it fills are in
+[its window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md). The protocol is the same
 without this fix and with it.
 
 The Desert Launch Site, one of the launch sites the Making History expansion adds on Kerbin, is a deck on

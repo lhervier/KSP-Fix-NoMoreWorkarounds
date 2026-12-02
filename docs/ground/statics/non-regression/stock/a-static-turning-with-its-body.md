@@ -1,6 +1,6 @@
 # A static turning with its body
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: cannot happen on stock, in Real Solar System or with Outer Planets Mod.**

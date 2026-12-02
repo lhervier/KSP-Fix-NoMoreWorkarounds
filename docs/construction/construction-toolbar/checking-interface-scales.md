@@ -1,11 +1,11 @@
 # Checking other screen sizes and interface scales
 
-Part of [No More Workarounds](../../../README.md), [Construction Toolbar Fix](README.md). The size of the window, the
-interface scale and the time display's own scale change the size and the place of the time display, of its drawer and of
-the construction mode. The three protocols, [the construction tools](checking-tools.md), [the warp-to-morning
-drawer](checking-drawer.md) and [the construction mode with the next alarm](checking-alarm.md), are played again in six
-configurations. Do the tools, the drawer and the list of parts still respond? Played without this fix, then with it, in
-each.
+Part of [No More Workarounds](../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Construction Toolbar Fix](README.md). The size of the window, the interface scale and the time display's own scale
+change the size and the place of the time display, of its drawer and of the construction mode. The three protocols,
+[the construction tools](checking-tools.md), [the warp-to-morning drawer](checking-drawer.md) and
+[the construction mode with the next alarm](checking-alarm.md), are played again in six configurations. Do the tools,
+the drawer and the list of parts still respond? Played without this fix, then with it, in each.
 
 ## The install
 

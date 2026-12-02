@@ -1,7 +1,7 @@
 # Scene changes and time warp, with Jeb on the scatter
 
-Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#work-in-progress): one point of
-the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#work-in-progress): one
+point of the work in progress, on stock.
 
 **Status: planned.**
 

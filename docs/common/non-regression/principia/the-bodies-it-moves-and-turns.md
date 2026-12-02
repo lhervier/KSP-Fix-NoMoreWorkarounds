@@ -1,7 +1,7 @@
 # Principia: the bodies it moves and turns
 
-Part of [No More Workarounds](../../../../README.md), [what the fixes share](../../README.md#non-regression-tests): one
-non-regression test, on Principia.
+Part of [No More Workarounds](../../../../README.md#common-the-services),
+[what the fixes share](../../README.md#non-regression-tests): one non-regression test, on Principia.
 
 **Status: checked, no problem.** [Principia](https://github.com/mockingbirdnest/Principia) replaces KSP's
 orbital mechanics, and to do so it takes over the two values this fix places the terrain from: the

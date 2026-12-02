@@ -1,6 +1,6 @@
 # Parallax: loading a craft on its ground
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on Parallax.
 
 **Status: checked on Kerbin and Minmus — with Parallax installed, a craft loaded again and again

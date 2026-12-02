@@ -1,6 +1,6 @@
 # The fix: the statics
 
-Part of [No More Workarounds](../../../README.md), [the statics](README.md#the-fix): what the patches do for the
+Part of [No More Workarounds](../../../README.md#ground), [Statics](README.md#the-fix): what the patches do for the
 statics, where they do it, and what they leave alone.
 
 A static cannot be given a precise position while it hangs from its terrain sphere

@@ -1,8 +1,8 @@
 # Fixed Tuning
 
-Part of [No More Workarounds](../../../README.md), [the wheels](../README.md): the player sets each suspension, and
-nothing changes that setting behind the player's back. A change of how suspensions are set, which changes how you play
-with them. Here is what it fixes:
+Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md): the player sets each suspension,
+and nothing changes that setting behind the player's back. A change of how suspensions are set, which changes how you
+play with them.
 
 > **In KSP, suspensions throw light vessels off the ground, and push vessels up when something else carries them.** A
 > light probe leaves the runway on its own legs, a light rover that stands still on Kerbin bounces on and on on Eve, a
@@ -81,7 +81,7 @@ make, and its damper throws it sideways.
 Each case has its page: the save or craft it starts from, how to play it by hand, the script that plays it, and what
 it shows without and with this fix. They were played with the Ground fixes, Auto Strut Fix and
 [Physics Easing Fix](../../stock-workarounds/physics-easing/README.md), without Parking Brake, which this fix is not
-compatible with ([Installing](../README.md#installing)): without this fix, then with its default settings, then again
+compatible with ([Parking Brake](../README.md#other-fixes-and-parking-brake)): without this fix, then with its default settings, then again
 with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node in its `settings.cfg`): the player's
 setting cures them on its own. The bench of a rover docked to a base standing on the ground is in
 [Work in progress](#work-in-progress).

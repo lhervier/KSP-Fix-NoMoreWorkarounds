@@ -1,6 +1,6 @@
 # The lights of the KSC
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: checked on Kerbin.** In flight, the KSC out of its sphere, the lights of the runway and the

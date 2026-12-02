@@ -1,10 +1,10 @@
 # Checking KSP Community Fixes with the altimeter moved
 
-Part of [No More Workarounds](../../../README.md), [Map Filter Fix](README.md). When the altimeter is not at its stock
-place, KSP Community Fixes' `AltimeterHorizontalPosition` hides the panel of the vessel filters outside the map view,
-and shows it again in the map view. In the map view, the tab of the filters is clicked on the top row of pixels, before
-and after leaving the map view and coming back. Does the tab open the row, and do the filters still respond? Played
-without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Map Filter Fix](README.md). When the altimeter is not at
+its stock place, KSP Community Fixes' `AltimeterHorizontalPosition` hides the panel of the vessel filters outside the
+map view, and shows it again in the map view. In the map view, the tab of the filters is clicked on the top row of
+pixels, before and after leaving the map view and coming back. Does the tab open the row, and do the filters still
+respond? Played without this fix, then with it.
 
 ## The install
 

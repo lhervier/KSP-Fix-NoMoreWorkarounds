@@ -1,12 +1,6 @@
 # Robotics Travel Snap Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: a few Harmony patches, in one source file. It is built on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it
-fixes:
+[← No More Workarounds: Robotics](../../../README.md#robotics)
 
 > **A robotic part that was moving when you saved, or when you started a time warp, snaps when the game resumes.** A
 > piston rushes to its target extension at full force, a hinge or a rotation servo catches up at several times its
@@ -237,14 +231,9 @@ without it.
   cannot be checked this way: on stock, the motor of a piston turned off from its part action window starts again by
   itself.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Settings
 
 It only acts on the pistons, hinges and rotation servos of the Breaking Ground expansion.
-
-## Settings
 
 Its `RoboticsTravelSnap` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when
 KSP starts:

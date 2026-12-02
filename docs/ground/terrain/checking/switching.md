@@ -1,7 +1,7 @@
 # Checking the culprit: switching to a craft far away
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked): the measurements that check
-[the culprit](../the-culprit.md) on a craft switched to from two kilometres away, on stock and with this fix.
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked): the measurements that
+check [the culprit](../the-culprit.md) on a craft switched to from two kilometres away, on stock and with this fix.
 
 Two instruments take the readings:
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) measures the craft, and

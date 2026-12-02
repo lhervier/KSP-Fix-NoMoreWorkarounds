@@ -1,8 +1,9 @@
 # Checking parts lying alone: on the runway
 
-Part of [No More Workarounds](../../../../README.md), [parts lying alone](../README.md#checked): the measurements that
-check [their culprit](../the-culprit.md) on a static, parts left alone on the runway of the KSC, the same save loaded
-ten times on stock, with this mod and `enabled = false` in the `LonePartMass` node, and with this fix as installed.
+Part of [No More Workarounds](../../../../README.md#stock-workarounds-squads-own-taken-out),
+[Lone Part Mass](../README.md#checked): the measurements that check [their culprit](../the-culprit.md) on a static,
+parts left alone on the runway of the KSC, the same save loaded ten times on stock, with this mod and `enabled = false`
+in the `LonePartMass` node, and with this fix as installed.
 
 A part dropped on the runway lies on a static, not on the terrain, and stock makes it heavier there as
 anywhere else. The runway moves at every load on stock, as the ground does

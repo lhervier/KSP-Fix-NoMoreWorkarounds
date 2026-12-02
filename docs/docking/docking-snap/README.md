@@ -1,12 +1,6 @@
 # Docking Snap Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still
-change.
-
-A fix for stock KSP 1.12: a few Harmony patches and a part module on every docking port. It is built on top of [KSP
-Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
+[← No More Workarounds: Docking](../../../README.md#docking)
 
 > **When two vessels dock, KSP snaps one of them into line with the other at once.** A large vessel resting on the
 > ground, a base on its anchor docked by a robotic arm for instance, swings around its root: its far end goes into the
@@ -89,10 +83,7 @@ with the fix and without:
   which already docks the ports where they stand, but the ports then show no **Align ports** switch, and the gap the
   capture left stays.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Works best with
 
 **Keep [Physics Easing](../../stock-workarounds/physics-easing/README.md) on.** After a docking, the game takes the weight of
 the docked vessel away and brings it back over a few physics steps, to soften its snap: with nothing moved, this

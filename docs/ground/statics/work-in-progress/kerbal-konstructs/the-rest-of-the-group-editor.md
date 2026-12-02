@@ -1,7 +1,7 @@
 # Kerbal Konstructs: the rest of the group editor
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#work-in-progress): one point of
-the work in progress, on Kerbal Konstructs.
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#work-in-progress): one
+point of the work in progress, on Kerbal Konstructs.
 
 **Status: planned.** Moving a group with the gizmo of the group editor, in flight beside a craft, is
 checked, and needs a patch of this fix: [The group editor](../../limits/kerbal-konstructs/the-group-editor.md).

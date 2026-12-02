@@ -1,12 +1,6 @@
 # Map Icon Circling Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one event handler, in one source file, no Harmony. It is built on
-top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is
-what it fixes:
+[← No More Workarounds: Interface](../../../README.md#interface)
 
 > **In time warp, the map icon of a landed vessel circles around its place.** Fly or orbit with one vessel, open the
 > map view centred on the body where another vessel is landed, and warp fast: the icon of the landed vessel leaves its
@@ -162,11 +156,6 @@ it by hand, with the fix and without:
   fix, nothing should move.
 - **Planet packs with faster orbits** (Real Solar System): the shift reaches 10 km at a lower warp rate; the fix
   should behave the same.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

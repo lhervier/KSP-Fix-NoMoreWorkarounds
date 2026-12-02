@@ -1,7 +1,7 @@
 # A vessel starts again at rest, weightless, and on suspensions of nothing
 
-Part of [No More Workarounds](../../../../README.md), [the culprits](../README.md#the-culprits): what a vessel loses of
-its motion, its weight and its suspensions when physics starts.
+Part of [No More Workarounds](../../../../README.md#off-rails), [the culprits](../README.md#the-culprits): what a vessel
+loses of its motion, its weight and its suspensions when physics starts.
 
 **At rest.** Every part of a landed vessel starts with no velocity, so a load swinging under a crane hangs still:
 

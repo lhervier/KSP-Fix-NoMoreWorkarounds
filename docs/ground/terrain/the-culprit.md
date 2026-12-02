@@ -1,7 +1,7 @@
 # The culprit: the ground
 
-Part of [No More Workarounds](../../../README.md), [the ground](README.md#the-culprit): the stock code that places the
-ground, and why it places it somewhere else at every load.
+Part of [No More Workarounds](../../../README.md#ground), [Terrain](README.md#the-culprit): the stock code that
+places the ground, and why it places it somewhere else at every load.
 
 Here it is straight away.
 

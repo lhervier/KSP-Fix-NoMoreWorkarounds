@@ -1,8 +1,9 @@
 # Checking parts lying alone: loading the same save
 
-Part of [No More Workarounds](../../../../README.md), [parts lying alone](../README.md#checked): the measurements that
-check [their culprit](../the-culprit.md), parts left alone on the Mun around a crane, the same save loaded ten times in
-each of four installs: with and without this mod's ground, with and without stock's extra mass.
+Part of [No More Workarounds](../../../../README.md#stock-workarounds-squads-own-taken-out),
+[Lone Part Mass](../README.md#checked): the measurements that check [their culprit](../the-culprit.md), parts left
+alone on the Mun around a crane, the same save loaded ten times in each of four installs: with and without this mod's
+ground, with and without stock's extra mass.
 
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) takes the readings, on its
 target. *On rails* is the distance from the centre of the body to the part where the load puts it, before

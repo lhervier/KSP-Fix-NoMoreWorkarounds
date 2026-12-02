@@ -7,6 +7,14 @@ A pack of fixes for stock KSP 1.12, on top of [KSP Community Fixes](https://gith
 the bugs players keep working around, fixed one by one, each with its own switch in
 `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`.
 
+**A tribute to KSP Community Fixes.** This mod is not a competitor to
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): it is built on it, and every test on
+these pages is played with it installed. Its patches are at the disposal of its team. But this mod allows itself what
+a base every player installs cannot: it can break other mods, it costs some performance, and some of its fixes change
+the gameplay, as told below. If it finds a fair number of players, the whole set of fixes will be offered to KSP
+Community Fixes. As it is, sending them would only fill its issues, and with KSP 1.13 on its way, its team has other
+work to do.
+
 **How this was made.** The investigation and the code were written with Claude, Anthropic's AI assistant.
 Everything here was reviewed and validated by a human — me — who very much enjoyed learning along the way how KSP
 builds its ground, holds the parts of a craft together and sets its suspensions. I am saying so up front, because
@@ -121,8 +129,8 @@ a documentation of the bugs of KSP, and of their causes.
 
 ### It is open to KSP Community Fixes
 
-These fixes are at the disposal of the [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
-team, and some are already proposed there: the twist limit of rebuilt autostruts
+A few of these fixes are already proposed to
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): the twist limit of rebuilt autostruts
 ([pull request #465](https://github.com/KSPModdingLibs/KSPCommunityFixes/pull/465)), the rotation of docking ports
 ([pull request #467](https://github.com/KSPModdingLibs/KSPCommunityFixes/pull/467)), the moving ground
 ([issue #440](https://github.com/KSPModdingLibs/KSPCommunityFixes/issues/440)). When KSP Community Fixes takes a fix,
@@ -269,7 +277,7 @@ Each fix was a mod of its own before: **remove every `GameData/KSPFix...` folder
 `KSPFixTerrainPrecision`, `KSPFixConstructionGround` or `KSPFixAutoStrut`), or their patches would be applied twice.
 
 **Not compatible with [Parking Brake](https://github.com/jarosm/KSP-ParkingBrake)**: remove it from `GameData`. The
-[wheels](docs/wheels/README.md#installing) say why.
+[wheels](docs/wheels/README.md#other-fixes-and-parking-brake) say why.
 
 ## Settings
 

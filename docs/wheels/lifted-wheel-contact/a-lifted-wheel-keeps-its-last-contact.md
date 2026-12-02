@@ -1,7 +1,7 @@
 # A lifted wheel keeps its last contact
 
-Part of [No More Workarounds](../../../README.md), [Lifted Wheel Contact](README.md#the-culprits): why a wheel that
-leaves the ground can make its vessel lose its landed state at every physics step.
+Part of [No More Workarounds](../../../README.md#wheels), [Lifted Wheel Contact](README.md#the-culprits): why a wheel
+that leaves the ground can make its vessel lose its landed state at every physics step.
 
 KSP decides whether a vessel is landed in two places, at two different moments of a frame, from the contacts of its
 parts with the ground. A wheel tells its part's contact by its tyre; every other collider of a part, a wheel's

@@ -1,7 +1,7 @@
 # Third culprit: the LT-05 leg answers a second late
 
-Part of [No More Workarounds](../../../README.md), [the culprits](README.md#the-culprits): a culprit without whose fix
-the second culprit's static grip would make small probes swing.
+Part of [No More Workarounds](../../../README.md#wheels), [the culprits](README.md#the-culprits): a culprit without
+whose fix the second culprit's static grip would make small probes swing.
 
 A real tyre answers a slide at once. VPP's answers with a lag that each wheel sets: about a tenth of a second for every
 wheel and leg of KSP, but one, the LT-05 miniature landing leg, which answers a second late. Physically, that means

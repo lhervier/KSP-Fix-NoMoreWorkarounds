@@ -1,7 +1,8 @@
 # The fix: autostruts set up on the original layout
 
-Part of [No More Workarounds](../../../README.md), [Auto Strut Fix](README.md). How this fix makes every autostrut built
-in flight hold the vessel's original shape, why it does it that way by default, and the other ways it offers.
+Part of [No More Workarounds](../../../README.md#off-rails), [Auto Strut Fix](README.md). How this fix makes every
+autostrut built in flight hold the vessel's original shape, why it does it that way by default, and the other ways it
+offers.
 
 ## Three modes
 

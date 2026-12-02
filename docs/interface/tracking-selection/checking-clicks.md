@@ -1,8 +1,8 @@
 # Checking the clicks that already worked
 
-Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). A row is clicked, clicked again,
-and another one double-clicked. Do they still do what they do on stock: select, leave selected, fly? Played without this
-fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Tracking Selection Fix](README.md). A row is clicked,
+clicked again, and another one double-clicked. Do they still do what they do on stock: select, leave selected, fly?
+Played without this fix, then with it.
 
 ## The install
 

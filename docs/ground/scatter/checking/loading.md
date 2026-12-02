@@ -1,8 +1,8 @@
 # Checking the scatter: loading the same save
 
-Part of [No More Workarounds](../../../../README.md), [the scatter](../README.md#checked): the measurements that check
-[its culprit](../the-culprit.md), around a craft handed back by a save, on stock, with this mod as installed, and with
-its scatter fix turned off.
+Part of [No More Workarounds](../../../../README.md#ground), [Scatter](../README.md#checked): the measurements that
+check [its culprit](../the-culprit.md), around a craft handed back by a save, on stock, with this mod as installed, and
+with its scatter fix turned off.
 
 [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) measures the terrain scatter against
 the ground. Its page carries its method; the protocol is

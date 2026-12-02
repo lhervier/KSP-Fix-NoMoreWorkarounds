@@ -1,7 +1,7 @@
 # The fix: the scatter
 
-Part of [No More Workarounds](../../../README.md), [the scatter](README.md#the-fix): what the patches do for the terrain
-scatter, where they do it, what they leave alone, and when to turn them off.
+Part of [No More Workarounds](../../../README.md#ground), [Scatter](README.md#the-fix): what the patches do for the
+terrain scatter, where they do it, what they leave alone, and when to turn them off.
 
 The objects of a quad's scatter hang from a holder that is placed and drawn from a 600 km float, and
 that does not share the correction the terrain fix gives the quad

@@ -1,7 +1,7 @@
 # Mods that look for a static under its sphere
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#work-in-progress): one point of
-the work in progress, on other mods.
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#work-in-progress): one
+point of the work in progress, on other mods.
 
 **Status: planned — two mods read and patched, one read with nothing to patch, the others unknown.** To place a static in double, this fix takes
 it out of its terrain sphere ([The fix: the statics](../../the-fix.md)). That changes

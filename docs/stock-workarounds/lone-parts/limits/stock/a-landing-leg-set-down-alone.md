@@ -1,7 +1,7 @@
 # A landing leg set down alone
 
-Part of [No More Workarounds](../../../../../README.md), [parts lying alone](../../README.md#limits-and-solutions): one
-limit, on stock.
+Part of [No More Workarounds](../../../../../README.md#stock-workarounds-squads-own-taken-out),
+[Lone Part Mass](../../README.md#limits-and-solutions): one limit, on stock.
 
 **Status: solved by [Damper Bounce](../../../../wheels/damper-bounce/README.md) — played on Kerbin
 and on Minmus.**

@@ -1,8 +1,8 @@
 # Construction Ground Fix
 
-[← No More Workarounds](../../../README.md)
+[← No More Workarounds: Construction](../../../README.md#construction-eva-construction-and-the-ground-anchor)
 
-A fix for stock KSP 1.12 that stops an engineer in EVA Construction Mode from moving a part into
+This fix stops an engineer in EVA Construction Mode from moving a part into
 the ground. Nothing in the game refuses it, and the damage only shows up on the next reload, when KSP
 tries to put the vessel back above the surface.
 
@@ -224,6 +224,8 @@ pose rather than from the live, bent structure. Nothing is decided until the tes
 
 ## Settings
 
+It only acts in EVA Construction Mode.
+
 Its `ConstructionGround` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when
 KSP starts:
 
@@ -245,13 +247,6 @@ ground stopped the part.
 
 Earlier versions had a settings window in the application launcher, and a *Ground offset* setting to stop a part
 some distance above the ground. Both are gone: a part now always stops right at the contact.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
-
-It only acts in EVA Construction Mode.
 
 ## Requirements
 

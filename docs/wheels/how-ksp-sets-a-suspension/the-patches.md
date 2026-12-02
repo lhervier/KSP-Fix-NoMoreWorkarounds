@@ -1,7 +1,7 @@
 # The patches
 
-Part of [No More Workarounds](../../../README.md), [How KSP sets a suspension](README.md): the patches of KSP 1.12.5 on
-[the base model](the-base-model.md), each with its consequences.
+Part of [No More Workarounds](../../../README.md#wheels), [How KSP sets a suspension](README.md): the patches of KSP
+1.12.5 on [the base model](the-base-model.md), each with its consequences.
 
 KSP got several corrections for the cases where its base model was not enough. Squad did not comment on them: why they
 are there is worked out from what they do.

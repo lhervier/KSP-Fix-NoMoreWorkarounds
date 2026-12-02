@@ -1,7 +1,7 @@
 # A damper too strong for what it moves in a step
 
-Part of [No More Workarounds](../../../README.md), [Damper Bounce](README.md#the-culprits): a culprit that the player's
-setting leaves in place.
+Part of [No More Workarounds](../../../README.md#wheels), [Damper Bounce](README.md#the-culprits): a culprit that the
+player's setting leaves in place.
 
 With the player's setting ([Fixed Tuning](../fixed-tuning/README.md)), a suspension's damper is sized for the mass it
 was set to carry: 2 ζ √(k m), ζ the damping ratio, k the spring, m that mass. It is right for that mass, once the whole

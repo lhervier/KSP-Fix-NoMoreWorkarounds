@@ -1,7 +1,7 @@
 # Parallax: loading a craft on the Mun
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
-the work in progress, on Parallax.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#work-in-progress): one
+point of the work in progress, on Parallax.
 
 **Status: planned — the save of the Mun has to be made again with Parallax installed.** The Mun was
 played with the other worlds of

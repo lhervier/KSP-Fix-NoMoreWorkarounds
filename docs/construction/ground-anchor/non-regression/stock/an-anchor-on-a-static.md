@@ -1,7 +1,7 @@
 # An anchor on a static
 
-Part of [No More Workarounds](../../../../../README.md), [the ground anchor](../../README.md#non-regression-tests): one
-non-regression test, on stock.
+Part of [No More Workarounds](../../../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Ground Anchor](../../README.md#non-regression-tests): one non-regression test, on stock.
 
 **Status: checked on Kerbin, on the runway of the KSC and on the runway of the Desert Airfield.** An anchor
 placed alone, and an anchor with a battery on it, on each runway: with this fix, both stay within 0.15 mm

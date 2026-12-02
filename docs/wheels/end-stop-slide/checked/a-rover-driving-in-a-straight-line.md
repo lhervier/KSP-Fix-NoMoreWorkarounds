@@ -1,6 +1,6 @@
 # A rover driving in a straight line
 
-Part of [No More Workarounds](../../../../README.md), [End-Stop Slide](../README.md#checked):
+Part of [No More Workarounds](../../../../README.md#wheels), [End-Stop Slide](../README.md#checked):
 a rover set off from standstill on flat ground, throttle held, its steering let go. Not a culprit: a check that
 the fix does not make a rover turn on its own.
 

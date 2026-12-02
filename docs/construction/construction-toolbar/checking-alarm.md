@@ -1,9 +1,10 @@
 # Checking the construction mode with the next alarm
 
-Part of [No More Workarounds](../../../README.md), [Construction Toolbar Fix](README.md). In EVA construction mode, the
-alarm clock button shows the next alarm above the time display. The Move tool is clicked, then the top of the Place
-tool, and the pointer rests on the first row of the list of parts; the next alarm is hidden again, and the two tools
-clicked again. Do the tools and the list stay out from under the time display? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Construction Toolbar Fix](README.md). In EVA construction mode, the alarm clock button shows the next alarm above the
+time display. The Move tool is clicked, then the top of the Place tool, and the pointer rests on the first row of the
+list of parts; the next alarm is hidden again, and the two tools clicked again. Do the tools and the list stay out from
+under the time display? Played without this fix, then with it.
 
 ## The install
 

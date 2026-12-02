@@ -1,8 +1,8 @@
 # Checking the culprit: a tank of liquid fuel only
 
-Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). With a tanker's window pinned,
-the window of a tank holding liquid fuel only is opened, then the window of a tank of liquid fuel and oxidizer. Does In
-under the oxidizer of the latter move any oxidizer? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#docking), [Resource Transfer Fix](README.md). With a tanker's window
+pinned, the window of a tank holding liquid fuel only is opened, then the window of a tank of liquid fuel and oxidizer.
+Does In under the oxidizer of the latter move any oxidizer? Played without this fix, then with it.
 
 ## The install
 

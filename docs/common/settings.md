@@ -1,6 +1,6 @@
 # Settings
 
-Part of [No More Workarounds](../../README.md), [what the fixes share](README.md).
+Part of [No More Workarounds](../../README.md#common-the-services), [what the fixes share](README.md).
 
 The fixes of the ground, the ground anchor and the parts lying alone each have their node in
 `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read when KSP starts (see

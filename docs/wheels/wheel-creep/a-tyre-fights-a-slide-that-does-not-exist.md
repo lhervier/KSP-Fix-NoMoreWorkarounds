@@ -1,7 +1,7 @@
 # First culprit: a tyre fights a slide that does not exist
 
-Part of [No More Workarounds](../../../README.md), [the culprits](README.md#the-culprits): a culprit that makes vessels
-creep.
+Part of [No More Workarounds](../../../README.md#wheels), [the culprits](README.md#the-culprits): a culprit that makes
+vessels creep.
 
 To know whether a tyre slides, VPP reads the velocity of the wheel's body. On a vessel made of several parts, that
 velocity lies: it holds a velocity that moves nothing.

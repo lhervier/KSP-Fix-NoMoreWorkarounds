@@ -1,7 +1,7 @@
 # End-Stop Slide
 
-Part of [No More Workarounds](../../../README.md), [the wheels](../README.md): a fix of what the tyres read when a wheel
-rests on the end of its travel. Here is what it fixes:
+Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md): a fix of what the tyres read when
+a wheel rests on the end of its travel.
 
 > **In KSP, a rover whose wheels rest on their end-stops slides: sideways on flat ground, and down a slope, brakes
 > on.**
@@ -208,7 +208,7 @@ prefix and a postfix of `ModuleWheelDamage.FixedUpdate` show it to the damage mo
 Each case has its page: the save or craft it starts from, how to play it by hand, the script that plays it, and what
 it shows without and with this fix. They were played with the Ground fixes, Auto Strut Fix and
 [Physics Easing Fix](../../stock-workarounds/physics-easing/README.md), without Parking Brake, which this fix is not
-compatible with ([Installing](../README.md#installing)): without this fix, then with its default settings, then again
+compatible with ([Parking Brake](../README.md#other-fixes-and-parking-brake)): without this fix, then with its default settings, then again
 with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node in its `settings.cfg`), and with Fixed
 Tuning and this fix (`enabled = false` in the `DamperBounce` node). This fix hides the game's sliders: where a case needs soft springs, its
 save or craft holds them twice, the game's sliders at their lowest for the game without this fix, and the setting this

@@ -1,7 +1,7 @@
 # Kopernicus: the flag fix
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#limits-and-solutions): one limit,
-on Kopernicus.
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#limits-and-solutions): one
+limit, on Kopernicus.
 
 **Status: checked, a problem this fix patches — where this fix moves the KSC, Kopernicus' flag fix would
 not find it and would throw; the patch keeps it from running there, where the statics fix keeps the

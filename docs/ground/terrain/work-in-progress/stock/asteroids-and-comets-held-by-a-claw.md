@@ -1,7 +1,7 @@
 # Asteroids and comets held by a claw
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
-the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#work-in-progress): one
+point of the work in progress, on stock.
 
 **Status: planned.**
 

@@ -1,7 +1,7 @@
 # Tilt'Em: a tilted body
 
-Part of [No More Workarounds](../../../../README.md), [what the fixes share](../../README.md#work-in-progress): one
-point of the work in progress, on Tilt'Em.
+Part of [No More Workarounds](../../../../README.md#common-the-services),
+[what the fixes share](../../README.md#work-in-progress): one point of the work in progress, on Tilt'Em.
 
 **Status: planned — read in the source, not measured.** [Tilt'Em Continued](https://github.com/ballisticfox/TiltEm-Continued)
 gives the planets an axial tilt. To do so it rewrites the rotation of every body, one of the two values

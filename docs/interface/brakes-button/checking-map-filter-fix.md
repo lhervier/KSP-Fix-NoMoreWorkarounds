@@ -1,6 +1,6 @@
 # Checking Map Filter Fix
 
-Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md).
+Part of [No More Workarounds](../../../README.md#interface), [Brakes Button Fix](README.md).
 [Map Filter Fix](../map-filter/README.md) fixes the tab of the map view's vessel
 filters, at the top of the screen, which the altimeter's open drawer reaches over in the map view. Both mods
 change what takes clicks at the top of the screen. The protocols of [the three buttons](checking-buttons.md)

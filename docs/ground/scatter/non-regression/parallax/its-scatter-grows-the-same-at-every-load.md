@@ -1,6 +1,6 @@
 # Parallax: its scatter grows the same at every load
 
-Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#non-regression-tests): one
 non-regression test, on Parallax.
 
 **Status: checked on Eve — with the ground of stock KSP, an object of the scatter of Parallax here and

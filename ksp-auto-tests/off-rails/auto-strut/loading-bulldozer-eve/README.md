@@ -1,9 +1,9 @@
 # Loading a save: a heavy rover on Eve (work in progress)
 
-Part of [No More Workarounds](../../../../README.md), [Auto Strut Fix](../../../../docs/off-rails/auto-strut/README.md),
-[its measurement files](../README.md): a save where the autostruts of a rover come out bent as soon as it is loaded,
-with no crash and no part lost. It is a work in progress: one rover, one place, measured by hand, not yet a checked
-campaign.
+Part of [No More Workarounds](../../../../README.md#off-rails),
+[Auto Strut Fix](../../../../docs/off-rails/auto-strut/README.md), [its measurement files](../README.md): a save where
+the autostruts of a rover come out bent as soon as it is loaded, with no crash and no part lost. It is a work in
+progress: one rover, one place, measured by hand, not yet a checked campaign.
 
 ## The save
 

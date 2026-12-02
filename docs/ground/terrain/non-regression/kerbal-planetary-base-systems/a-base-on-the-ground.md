@@ -1,6 +1,6 @@
 # Kerbal Planetary Base Systems: a base on the ground
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on Kerbal Planetary Base Systems.
 
 **Status: checked on Kerbin, and read in the source — a base stands on the ground as a stock craft does,

@@ -1,6 +1,6 @@
 # A rover lowered onto its wheels on Eve
 
-Part of [No More Workarounds](../../../../README.md), [Damper Bounce](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md#wheels), [Damper Bounce](../README.md#checking-the-culprit):
 [a damper too strong for what it moves in a step](../a-damper-too-strong-for-what-it-moves.md), here a
 heavy rover on light wheel mounts. It needs the hinges and the KAL-1000 controller of Breaking Ground.
 

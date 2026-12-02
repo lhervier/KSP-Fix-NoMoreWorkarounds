@@ -1,9 +1,9 @@
 # Checking a kerbal on EVA
 
-Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). A kerbal on EVA keeps the three
-buttons right of the altimeter, and its lights button toggles the kerbal's lamp. The protocol of [the three
-buttons](checking-buttons.md) is played again with the kerbal as the active vessel. Does each button respond wherever it
-shows, and does the lamp follow the lights button? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#interface), [Brakes Button Fix](README.md). A kerbal on EVA keeps the
+three buttons right of the altimeter, and its lights button toggles the kerbal's lamp. The protocol of
+[the three buttons](checking-buttons.md) is played again with the kerbal as the active vessel. Does each button respond
+wherever it shows, and does the lamp follow the lights button? Played without this fix, then with it.
 
 ## The install
 

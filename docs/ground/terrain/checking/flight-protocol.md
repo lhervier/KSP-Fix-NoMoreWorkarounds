@@ -1,11 +1,11 @@
 # The protocol: the quads of the highest level, in flight
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [Checking the ground: in
-flight](flight.md): a rocket launched from the launchpad and left to fly until it falls back, with a *Log* of [KSP Diag
-- Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) about once a second. The two files the *Log* button
-writes, and what their columns hold, are in [its
-page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md#the-log-button). The protocol is
-the same without this fix and with it.
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked), for
+[Checking the ground: in flight](flight.md): a rocket launched from the launchpad and left to fly until it falls back,
+with a *Log* of [KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) about once a second. The
+two files the *Log* button writes, and what their columns hold, are in
+[its page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md#the-log-button). The
+protocol is the same without this fix and with it.
 
 On the ground, the terrain under a craft is built once and stays. In flight, it is built all the time:
 as the craft goes, quads of the highest level are built ahead of it and dropped behind it, while the

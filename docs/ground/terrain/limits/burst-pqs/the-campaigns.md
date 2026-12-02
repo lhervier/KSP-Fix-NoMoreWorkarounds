@@ -1,7 +1,7 @@
 # BurstPQS: the campaigns
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#limits-and-solutions): one limit,
-on BurstPQS.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#limits-and-solutions): one
+limit, on BurstPQS.
 
 **Status: checked, nothing worse with this fix.** Every scripted campaign of this fix,
 played with BurstPQS 1.0.30 (with Kopernicus 252, KSPTextureLoader and KSPBurst with its compiler), each in

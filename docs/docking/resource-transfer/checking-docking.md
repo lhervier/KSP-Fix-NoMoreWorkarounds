@@ -1,9 +1,9 @@
 # Checking vessels docked in flight
 
-Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). Two rovers, a "tanker" and a
-"ship", are undocked, then docked again by driving one into the other, and liquid fuel is moved from the tanker to the
-ship. Does the transfer run, and does the tanker stop once the ship's tank is full? Played without this fix, then with
-it.
+Part of [No More Workarounds](../../../README.md#docking), [Resource Transfer Fix](README.md). Two rovers, a "tanker"
+and a "ship", are undocked, then docked again by driving one into the other, and liquid fuel is moved from the tanker to
+the ship. Does the transfer run, and does the tanker stop once the ship's tank is full? Played without this fix, then
+with it.
 
 ## The install
 

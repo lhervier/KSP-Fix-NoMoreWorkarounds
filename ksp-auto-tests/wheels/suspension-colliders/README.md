@@ -1,6 +1,6 @@
 # The runs: Suspension Colliders
 
-Part of [No More Workarounds](../../../README.md),
+Part of [No More Workarounds](../../../README.md#wheels),
 [Suspension Colliders](../../../docs/wheels/suspension-colliders/README.md): the script, its output and the `KSP.log` of
 every session ([filtered](../../common/ground/README.md)), on stock, with this mod and every fix turned off but Lone
 Part Mass, with this mod and this fix turned off, and with this mod as installed. The script is in

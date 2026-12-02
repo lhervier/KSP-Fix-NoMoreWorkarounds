@@ -1,6 +1,6 @@
 # The map view
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
 **Status: nothing to test, read in the code — the markers of the launch sites follow their statics

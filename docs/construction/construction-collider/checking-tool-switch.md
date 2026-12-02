@@ -1,9 +1,9 @@
 # Checking a leg switched between tools
 
-Part of [No More Workarounds](../../../README.md), [Construction Collider Fix](README.md). A small stand rests on three
-legs. In EVA construction mode, one leg is selected with one tool, the other tool is picked while it is still selected,
-and the leg is released; then time warps for a moment. Does the leg still hold the stand up? Played without this fix,
-then with it.
+Part of [No More Workarounds](../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Construction Collider Fix](README.md). A small stand rests on three legs. In EVA construction mode, one leg is selected
+with one tool, the other tool is picked while it is still selected, and the leg is released; then time warps for a
+moment. Does the leg still hold the stand up? Played without this fix, then with it.
 
 ## The install
 

@@ -1,6 +1,6 @@
 # Parallax: coming back to a craft on its ground
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on Parallax.
 
 **Status: checked on Kerbin — with Parallax installed, a craft left parked comes back as it does without

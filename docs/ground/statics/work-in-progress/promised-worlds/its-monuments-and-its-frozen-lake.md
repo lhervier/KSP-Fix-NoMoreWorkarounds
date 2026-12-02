@@ -1,7 +1,7 @@
 # Promised Worlds: its monuments and its frozen lake
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#work-in-progress): one point of
-the work in progress, on Promised Worlds.
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#work-in-progress): one
+point of the work in progress, on Promised Worlds.
 
 **Status: planned — read in its configs, not played.** [Promised Worlds](https://github.com/PromisedWorlds/PromisedWorlds)
 places its statics with the `City2` node of [Kopernicus](https://github.com/Kopernicus/Kopernicus), which

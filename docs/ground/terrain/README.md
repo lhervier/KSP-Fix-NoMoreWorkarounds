@@ -1,8 +1,8 @@
-# The ground
+# Terrain
 
-Part of [No More Workarounds](../../../README.md), [the ground](../README.md): the terrain quads a craft stands on, and
-every vertex inside them. Where the rounding strikes them in the stock code, how this fix takes it away, how that is
-checked, what keeps working, what it makes worse, and what is still to check.
+Part of [No More Workarounds](../../../README.md#ground), [Ground](../README.md): the terrain quads a craft stands
+on, and every vertex inside them. Where the rounding strikes them in the stock code, how this fix takes it away, how
+that is checked, what keeps working, what it makes worse, and what is still to check.
 
 > **The ground KSP builds under a craft is never built at the same height twice.** Load a save, come back
 > to a craft left parked, switch to a craft far away, drive a few hundred metres: each time the ground is

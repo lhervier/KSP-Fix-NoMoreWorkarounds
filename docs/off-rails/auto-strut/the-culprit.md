@@ -1,8 +1,9 @@
 # The culprit: autostruts rebuilt on a bent vessel
 
-Part of [No More Workarounds](../../../README.md), [Auto Strut Fix](README.md). What happens in the stock code, in KSP
-1.12.5, when a vessel's autostruts are rebuilt while the vessel is bent, and what stops the patch of [KSP Community
-Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) for this kind of trouble from covering this case.
+Part of [No More Workarounds](../../../README.md#off-rails), [Auto Strut Fix](README.md). What happens in the stock
+code, in KSP 1.12.5, when a vessel's autostruts are rebuilt while the vessel is bent, and what stops the patch of
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) for this kind of trouble from covering this
+case.
 
 ## When KSP rebuilds the autostruts
 

@@ -1,12 +1,6 @@
 # Construction Buttons Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: four Harmony postfixes, in two source files. It is built on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it
-fixes:
+[← No More Workarounds: Construction](../../../README.md#construction-eva-construction-and-the-ground-anchor)
 
 > **In EVA construction mode, two buttons do not show the mode in use.** The snap button shows fine moves when the
 > mode opens, and again after every pause, while parts move and turn by steps. The coordinate space button reads
@@ -188,11 +182,6 @@ it by hand, with the fix and without:
 - **The snap setting changed elsewhere in flight.** The `Editor_toggleAngleSnap` key goes through `SnapButton`, which
   sets the icon itself; a mod that changes `GameSettings.VAB_USE_ANGLE_SNAP` directly would leave the icon behind
   until the next opening of the construction mode or the next pause.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

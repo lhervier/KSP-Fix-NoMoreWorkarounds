@@ -1,10 +1,10 @@
 # The protocol: the scatter, while the world moves
 
-Part of [No More Workarounds](../../../../README.md), [the scatter](../README.md#checked), for [Checking the scatter:
-driving on while the world moves](driving.md): how the scatter around a rover that keeps driving is read by [KSP Diag -
-Scatter](https://github.com/lhervier/KSP-Diag-Scatter), just before and just after the game moves its whole world. What
-each reading is, and what a record holds, are in [its
-page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md). The protocol is the same on
+Part of [No More Workarounds](../../../../README.md#ground), [Scatter](../README.md#checked), for
+[Checking the scatter: driving on while the world moves](driving.md): how the scatter around a rover that keeps driving
+is read by [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter), just before and just after the game moves
+its whole world. What each reading is, and what a record holds, are in
+[its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md). The protocol is the same on
 stock, with this mod, and with its scatter fix turned off.
 
 KSP keeps the craft you fly near the centre of Unity's world. Every 500 m it drives, the game moves the

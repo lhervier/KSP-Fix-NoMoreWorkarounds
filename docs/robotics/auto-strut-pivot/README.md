@@ -1,12 +1,6 @@
 # Auto Strut Pivot Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony postfix, in one source file. It is checked on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run, and it does not
-need it. Here is what it fixes:
+[← No More Workarounds: Robotics](../../../README.md#robotics)
 
 > **A robotic part set to autostrut to the heaviest part can lock up.** A piston, a hinge or a rotation servo no longer
 > moves: its target changes, the part stays where it is. It often starts after a docking: the docked vessel brings the
@@ -164,14 +158,9 @@ it by hand, with the fix and without:
 - **Other robotic parts set to *Heaviest part*, nothing heavy beyond their pivot**: with the fix, their autostrut should
   go where it goes on stock (shown by the autostrut display).
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Settings
 
 It only acts on the robotic parts of the Breaking Ground expansion.
-
-## Settings
 
 Its `AutoStrutPivot` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when
 KSP starts:

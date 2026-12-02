@@ -1,9 +1,6 @@
 # Wheels
 
-[← No More Workarounds](../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on these pages can still
-change.
+[← No More Workarounds: Wheels](../../README.md#wheels)
 
 The fixes of this mod for suspensions, those of landing legs, wheels and landing gear alike, plus a
 change of how suspensions are set, which changes how you play with them. Each has its own folder below: what goes
@@ -87,10 +84,7 @@ its graph of each suspension's compression at every physics step:
 - [Fixed Tuning](fixed-tuning/README.md#work-in-progress): the spring and the damping ratio the player sets are those
   the suspension follows.
 
-## Installing
-
-Part of [No More Workarounds](../../README.md): installed with it, see [Installing](../../README.md#installing). Each
-fix is on by default, and turned off in its node of the settings.
+## Other fixes, and Parking Brake
 
 The fixes of the suspensions rely on two others, on by default: [Lone Part Mass](../stock-workarounds/lone-parts/README.md),
 which removes the 4 t, or 20 t below 0.8 g, that `ModuleCargoPart.MakePartSettle` gives a part placed alone for its
@@ -107,3 +101,4 @@ rover, and the vessel may land on its side. With [End-Stop Slide](end-stop-slide
 on its end-stops rocks from one long side to the other at every step, and creeps down a slope. Parking Brake works
 around vessels that will not stay still; these fixes, with Physics Easing, which holds a vessel still as it loads,
 are meant to make it unnecessary.
+

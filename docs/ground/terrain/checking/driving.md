@@ -1,9 +1,9 @@
 # Checking the ground: driving on while the world moves
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked): the measurements that check
-[its culprit](../the-culprit.md), under a rover that keeps driving on the grass while the game moves its whole world, on
-stock and with this fix, on Kerbin and on Earth in Real Solar System. The install and the instruments are described in
-[the checks of the ground](../README.md#checked).
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked): the measurements that
+check [its culprit](../the-culprit.md), under a rover that keeps driving on the grass while the game moves its whole
+world, on stock and with this fix, on Kerbin and on Earth in Real Solar System. The install and the instruments are
+described in [Terrain](../README.md#checked).
 
 Every 500 m the craft you fly travels, KSP moves the floating origin back onto it, and with it the
 terrain sphere: the translation of the frame the ground is converted through

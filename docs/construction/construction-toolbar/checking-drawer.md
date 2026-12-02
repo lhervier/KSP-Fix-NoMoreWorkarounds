@@ -1,8 +1,9 @@
 # Checking the warp-to-morning drawer
 
-Part of [No More Workarounds](../../../README.md), [Construction Toolbar Fix](README.md). Out of the construction mode,
-the pointer rests below the time display, then on its date, then goes to the sunrise button of its drawer and clicks it.
-Does the drawer still open from the time display, and only from there? Played without this fix, then with it.
+Part of [No More Workarounds](../../../README.md#construction-eva-construction-and-the-ground-anchor),
+[Construction Toolbar Fix](README.md). Out of the construction mode, the pointer rests below the time display, then on
+its date, then goes to the sunrise button of its drawer and clicks it. Does the drawer still open from the time display,
+and only from there? Played without this fix, then with it.
 
 ## The install
 

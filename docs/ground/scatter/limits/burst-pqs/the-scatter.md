@@ -1,7 +1,7 @@
 # BurstPQS: the scatter
 
-Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#limits-and-solutions): one limit,
-on BurstPQS.
+Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#limits-and-solutions): one
+limit, on BurstPQS.
 
 **Status: checked, a problem this mod fixes, the scatter fix on by default.** BurstPQS lets stock spawn the scatter,
 and stock still places each scatter holder through the sphere, rounded at planet scale. The ground no longer

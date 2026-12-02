@@ -1,7 +1,7 @@
 # Second culprit: a tyre has no static grip
 
-Part of [No More Workarounds](../../../README.md), [the culprits](README.md#the-culprits): a culprit that makes vessels
-turn.
+Part of [No More Workarounds](../../../README.md#wheels), [the culprits](README.md#the-culprits): a culprit that makes
+vessels turn.
 
 A real tyre at rest holds without sliding, up to the limit of its grip. VPP's only holds while it slides: it has no
 memory of the way travelled.

@@ -1,11 +1,6 @@
 # Construction Panel Hover Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one source file. It is built on top of [KSP
-Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it fixes:
+[← No More Workarounds: Construction](../../../README.md#construction-eva-construction-and-the-ground-anchor)
 
 > **In EVA construction mode, a part in hand can stay red everywhere after the mouse went over a part action window
 > or the construction panel.** If the part was touching another part at that moment, it stays red when the mouse
@@ -149,11 +144,6 @@ it by hand, with the fix and without:
 - **A part pushed into the ground.** A part held low enough to touch the ground, hidden over the panel, then brought
   back over flat ground: on stock it stays red; with the fix, it should be placeable.
 - **Time warp with a part in hand** should change nothing, with the fix or without.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

@@ -1,7 +1,7 @@
 # Kerbal Konstructs: the group editor
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#limits-and-solutions): one limit,
-on Kerbal Konstructs.
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#limits-and-solutions): one
+limit, on Kerbal Konstructs.
 
 **Status: checked, a problem this fix patches — moved with the gizmo of its group editor, in flight beside
 a craft, a group stays where it is let go, and is saved there. Without the patch, it would be sent

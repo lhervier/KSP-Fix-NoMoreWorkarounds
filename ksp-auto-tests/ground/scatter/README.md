@@ -1,7 +1,7 @@
-# The runs: the scatter
+# The runs: Scatter
 
-Part of [No More Workarounds](../../../README.md), [Ground](../../../docs/ground/README.md),
-[the scatter](../../../docs/ground/scatter/README.md): the saves, the scripts and the `KSP.log` of every session
+Part of [No More Workarounds](../../../README.md#ground), [Ground](../../../docs/ground/README.md),
+[Scatter](../../../docs/ground/scatter/README.md): the saves, the scripts and the `KSP.log` of every session
 ([filtered](../../common/ground/README.md)), without this fix and with it. The scripts are in
 [`automation/`](automation).
 

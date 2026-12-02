@@ -1,8 +1,8 @@
 # Checking the ROCs: loading the same save
 
-Part of [No More Workarounds](../../../../README.md), [the ROCs](../README.md#checked): the measurements that check
-[their culprit](../the-culprit.md), on a kerbal standing on a surface feature, handed back by a save, with this fix as
-installed and with its fix of the surface features turned off.
+Part of [No More Workarounds](../../../../README.md#ground), [Rocs](../README.md#checked): the measurements that
+check [their culprit](../the-culprit.md), on a kerbal standing on a surface feature, handed back by a save, with this
+fix as installed and with its fix of the surface features turned off.
 
 The features cannot be read directly by any instrument, so a kerbal is stood on one: since the feature
 carries a collider, wherever it is placed at load is where the kerbal comes to rest.

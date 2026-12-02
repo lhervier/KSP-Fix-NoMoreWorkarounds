@@ -1,13 +1,6 @@
 # Construction Toolbar Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, each putting one component on the
-flight interface, each in one source file. It is built on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
-Here is what it fixes:
+[← No More Workarounds: Construction](../../../README.md#construction-eva-construction-and-the-ground-anchor)
 
 > **In EVA construction mode, a click on the Place tool, the first of the tools at the top left of the screen,
 > warps time to the next morning.** The pointer resting on the top of the tool slides down the warp-to-morning
@@ -184,11 +177,6 @@ What a player would see if this fix broke something, and how to try it by hand, 
 - **Other mods that change the top left of the screen.** A mod that moves or rescales the time display, or the
   construction mode, could change what lies under the tools. With such a mod installed, play the three protocols
   by hand.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

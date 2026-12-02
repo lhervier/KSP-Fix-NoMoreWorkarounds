@@ -1,11 +1,6 @@
 # Construction Collider Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one source file. It is built on top of [KSP
-Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it fixes:
+[← No More Workarounds: Construction](../../../README.md#construction-eva-construction-and-the-ground-anchor)
 
 > **In EVA construction mode, a part switched between the Move and Rotate tools while selected no longer collides
 > with anything once released.** Its colliders stay triggers: whatever rests on it sinks through it, the ground
@@ -135,11 +130,6 @@ What a player would see if this fix broke something, and how to try it by hand, 
   player moves it. Detach a part of the stand with the Place tool, carry it through the pod, then attach it again.
 - **Other mods that change EVA construction mode.** A mod that records or restores the colliders of the selected
   part itself could do it twice. With such a mod installed, play the protocol by hand.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

@@ -1,6 +1,6 @@
 # A lone wheel resting on the Mun
 
-Part of [No More Workarounds](../../../../README.md), [Lifted Wheel Contact](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md#wheels), [Lifted Wheel Contact](../README.md#checking-the-culprit):
 [a lifted wheel keeps its last contact](../a-lifted-wheel-keeps-its-last-contact.md).
 
 If a wheel kept its last contact, a wheel lying alone on the ground, resting on its bracket with its tyre in the air,

@@ -1,6 +1,6 @@
 # What the fixes share
 
-Part of [No More Workarounds](../../README.md): what holds for every fix of this mod at once — what
+Part of [No More Workarounds](../../README.md#common-the-services): what holds for every fix of this mod at once — what
 they cost, how to set them, and the tests that cover them all.
 
 ## Performance

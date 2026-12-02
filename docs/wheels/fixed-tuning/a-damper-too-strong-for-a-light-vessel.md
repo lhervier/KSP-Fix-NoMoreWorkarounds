@@ -1,6 +1,6 @@
 # A damper too strong for a light vessel
 
-Part of [No More Workarounds](../../../README.md), [Fixed Tuning](README.md#the-culprits): a culprit in KSP's own
+Part of [No More Workarounds](../../../README.md#wheels), [Fixed Tuning](README.md#the-culprits): a culprit in KSP's own
 setting of a suspension, which the player's setting replaces.
 
 KSP works a suspension's damper out from its spring alone ([the base model](../how-ksp-sets-a-suspension/the-base-model.md)).

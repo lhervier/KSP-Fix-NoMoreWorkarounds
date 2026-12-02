@@ -1,8 +1,8 @@
 # Checking the scatter: driving on while the world moves
 
-Part of [No More Workarounds](../../../../README.md), [the scatter](../README.md#checked): the measurements that check
-[its culprit](../the-culprit.md), around a rover that keeps driving while the game moves its whole world, on stock, with
-this mod as installed, and with its scatter fix turned off.
+Part of [No More Workarounds](../../../../README.md#ground), [Scatter](../README.md#checked): the measurements that
+check [its culprit](../the-culprit.md), around a rover that keeps driving while the game moves its whole world, on
+stock, with this mod as installed, and with its scatter fix turned off.
 
 [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) measures the terrain scatter against
 the ground: for every quad carrying scatter around the craft, the height of its holders and of the matrices

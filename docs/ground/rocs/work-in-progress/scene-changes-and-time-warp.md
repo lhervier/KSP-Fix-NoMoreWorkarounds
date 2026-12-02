@@ -1,7 +1,7 @@
 # Scene changes and time warp, with Jeb on a ROC
 
-Part of [No More Workarounds](../../../../README.md), [the ROCs](../README.md#work-in-progress): one point of the work
-in progress, on stock.
+Part of [No More Workarounds](../../../../README.md#ground), [Rocs](../README.md#work-in-progress): one point of the
+work in progress, on stock.
 
 **Status: planned.**
 

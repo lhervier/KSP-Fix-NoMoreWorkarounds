@@ -1,8 +1,8 @@
-# The scatter
+# Scatter
 
-Part of [No More Workarounds](../../../README.md), [the ground](../README.md): the rocks, and around the KSC the grass
-and the trees, that stock grows on the terrain. Where the rounding strikes them in the stock code, how this fix takes it
-away, how that is checked, what keeps working, what it makes worse, and what is still to check.
+Part of [No More Workarounds](../../../README.md#ground), [Ground](../README.md): the rocks, and around the KSC the
+grass and the trees, that stock grows on the terrain. Where the rounding strikes them in the stock code, how this fix
+takes it away, how that is checked, what keeps working, what it makes worse, and what is still to check.
 
 > **Fix the ground, and the rocks, the grass and the trees no longer go up and down with it.** On stock,
 > they are never placed quite on the ground, but they move with it: the ground and the scatter are drawn

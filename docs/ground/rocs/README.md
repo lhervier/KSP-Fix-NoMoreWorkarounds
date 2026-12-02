@@ -1,6 +1,6 @@
-# The ROCs
+# Rocs
 
-Part of [No More Workarounds](../../../README.md), [the ground](../README.md): Breaking Ground's surface features
+Part of [No More Workarounds](../../../README.md#ground), [Ground](../README.md): Breaking Ground's surface features
 (ROCs), the objects studied in EVA or with the robotic arms. Where the rounding strikes them in the stock code, how this
 fix takes it away, how that is checked, and what is still to check.
 

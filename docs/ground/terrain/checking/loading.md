@@ -1,8 +1,8 @@
 # Checking the ground: loading the same save
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked): the measurements that check
-[its culprit](../the-culprit.md), on a craft handed back by a save, on bare ground, on stock and with this fix. The
-install is described in [the checks of the ground](../README.md#checked).
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked): the measurements that
+check [its culprit](../the-culprit.md), on a craft handed back by a save, on bare ground, on stock and with this fix.
+The install is described in [Terrain](../README.md#checked).
 
 Two instruments take the readings:
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) measures the craft, and

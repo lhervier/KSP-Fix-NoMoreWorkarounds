@@ -1,12 +1,6 @@
 # Robotics Servo Lock Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony prefix, in one source file. It is checked on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run, and it does not
-need it. Here is what it fixes:
+[← No More Workarounds: Robotics](../../../README.md#robotics)
 
 > **A hinge that stands still can refuse to lock.** Near 90°, a G-00 or G-11 hinge that does not move at all, as far
 > as the eye can tell, is still taken for a moving one: the *Locked* switch of its part action window does nothing, the
@@ -291,14 +285,9 @@ it by hand, with the fix and without:
 - **Robotic parts of other mods** whose main axis is X: they get the same reading; their lock and their angle should
   behave as a stock hinge's.
 
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
+## Settings
 
 It only acts on the robotic parts of the Breaking Ground expansion.
-
-## Settings
 
 Its `RoboticsServoLock` node in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, read once, when
 KSP starts:

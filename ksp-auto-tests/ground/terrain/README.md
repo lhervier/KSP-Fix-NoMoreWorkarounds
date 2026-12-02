@@ -1,7 +1,7 @@
-# The runs: the ground
+# The runs: Terrain
 
-Part of [No More Workarounds](../../../README.md), [Ground](../../../docs/ground/README.md),
-[the ground](../../../docs/ground/terrain/README.md): the saves, the scripts and the `KSP.log` of every session
+Part of [No More Workarounds](../../../README.md#ground), [Ground](../../../docs/ground/README.md),
+[Terrain](../../../docs/ground/terrain/README.md): the saves, the scripts and the `KSP.log` of every session
 ([filtered](../../common/ground/README.md)), without this fix and with it. The scripts are in
 [`automation/`](automation).
 

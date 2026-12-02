@@ -1,7 +1,7 @@
 # The seam between subdivision levels
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#limits-and-solutions): one limit,
-on stock.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#limits-and-solutions): one
+limit, on stock.
 
 **Status: checked on Earth under Real Solar System and on Kerbin, a stock crack this fix widens, with no
 solution yet — this fix does not open the seam, but the crack gets wider, visual only.** Where a quad of the highest subdivision level meets a

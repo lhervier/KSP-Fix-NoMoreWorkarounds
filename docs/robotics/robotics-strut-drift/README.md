@@ -1,12 +1,6 @@
 # Robotics Strut Drift Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, each in its own source file. It is built on
-top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is
-what it fixes:
+[← No More Workarounds: Robotics](../../../README.md#robotics)
 
 > **A strut across robotic parts comes loose a little more at each load.** A strut ties together two arms built of
 > hinges; each time the game is saved and loaded, its end hooks a bit further from the part it was attached to, until
@@ -149,11 +143,6 @@ it by hand, with the fix and without:
   on stock.
 - **A strut placed in EVA construction** on a vessel bent by its load, even without robotic parts: its end should stay
   on its target from one load to the next.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

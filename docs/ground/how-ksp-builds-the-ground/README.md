@@ -1,8 +1,8 @@
 # How KSP builds the ground
 
-Part of [No More Workarounds](../../../README.md), [the ground](../README.md): how KSP 1.12.5 builds the ground under a
-craft, and places what stands on it — the runways and buildings, the rocks, the grass and the trees, Breaking Ground's
-surface features — and why none of it comes back at the same height twice. This page describes the stock game.
+Part of [No More Workarounds](../../../README.md#ground), [Ground](../README.md): how KSP 1.12.5 builds the ground
+under a craft, and places what stands on it — the runways and buildings, the rocks, the grass and the trees, Breaking
+Ground's surface features — and why none of it comes back at the same height twice. This page describes the stock game.
 
 ## When KSP builds the ground again
 

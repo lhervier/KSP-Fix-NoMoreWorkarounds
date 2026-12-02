@@ -1,12 +1,6 @@
 # Construction Laser Fix
 
-[← No More Workarounds](../../../README.md)
-
-**⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
-
-A fix for stock KSP 1.12, kept as small as possible: one Harmony transpiler, in one source file. It is built on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it
-fixes:
+[← No More Workarounds: Construction](../../../README.md#construction-eva-construction-and-the-ground-anchor)
 
 > **In a game that is not in English, an engineer never welds in EVA construction mode.** When it attaches a part
 > to a vessel, the part is attached, but the engineer does not turn to it, does not lower its visor and does not
@@ -111,11 +105,6 @@ it by hand, with the fix and without:
   stock. A mod trait declared in a `.cfg` only, without a class of its own, is now compared by its name instead of
   its title: a mod that asks for it by name finds it, even when its title differs.
 - **Mods that read `TypeName` themselves** are not changed: they still get the translated title.
-
-## Installing
-
-Part of [No More Workarounds](../../../README.md): installed with it, see [Installing](../../../README.md#installing).
-On by default; its node of the settings turns it off ([Settings](#settings)).
 
 ## Settings
 

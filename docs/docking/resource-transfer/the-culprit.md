@@ -1,8 +1,8 @@
 # The culprit: two mistakes in the way windows pair their transfers
 
-Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). How the part action windows of
-KSP 1.12.5 move a resource from tank to tank, and the two places where they go wrong: when a transfer stops, and how its
-controls are paired.
+Part of [No More Workarounds](../../../README.md#docking), [Resource Transfer Fix](README.md). How the part action
+windows of KSP 1.12.5 move a resource from tank to tank, and the two places where they go wrong: when a transfer stops,
+and how its controls are paired.
 
 ## The transfer controls
 

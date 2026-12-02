@@ -1,7 +1,7 @@
 # KSP Community Fixes: its own ground fix
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
-the work in progress, on KSP Community Fixes.
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#work-in-progress): one
+point of the work in progress, on KSP Community Fixes.
 
 **Status: planned — announced, not released.** The author of BurstPQS, also a maintainer of KSP Community
 Fixes, placed the terrain in double precision in BurstPQS to try out a fix for the moving ground, and plans

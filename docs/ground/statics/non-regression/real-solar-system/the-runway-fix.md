@@ -1,6 +1,6 @@
 # Real Solar System: the runway fix
 
-Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Statics](../../README.md#non-regression-tests): one
 non-regression test, on Real Solar System.
 
 **Status: checked on Earth — with this fix, the runway of the KSC stands at the same height at every load,

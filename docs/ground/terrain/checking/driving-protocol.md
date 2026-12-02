@@ -1,11 +1,11 @@
 # The protocol: driving on while the world moves
 
-Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [Checking the ground:
-driving on while the world moves](driving.md): how the ground under a rover that keeps driving is read by [KSP Diag -
-Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), just before and just after the game moves its whole
-world. Nothing is loaded here — from the first line to the last, it is one single flight. The columns it fills are in
-[its window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md). The protocol is the same
-without this fix and with it.
+Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked), for
+[Checking the ground: driving on while the world moves](driving.md): how the ground under a rover that keeps driving is
+read by [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), just before and just after the
+game moves its whole world. Nothing is loaded here — from the first line to the last, it is one single flight. The
+columns it fills are in [its window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md).
+The protocol is the same without this fix and with it.
 
 KSP keeps the craft you fly near the centre of Unity's world. Every 500 m it drives, the game moves the
 whole world back under it, the ground included: this is called the *floating origin*, and

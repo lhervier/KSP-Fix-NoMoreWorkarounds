@@ -1,6 +1,6 @@
 # The runs: Lifted Wheel Contact
 
-Part of [No More Workarounds](../../../README.md),
+Part of [No More Workarounds](../../../README.md#wheels),
 [Lifted Wheel Contact](../../../docs/wheels/lifted-wheel-contact/README.md): the script, its output and the `KSP.log` of
 every session ([filtered](../../common/ground/README.md)), on stock, with this mod and this fix turned off, and with
 this mod as installed. The script is in [`automation/`](automation).

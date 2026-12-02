@@ -1,6 +1,6 @@
 # Real Solar System: coming back to a craft left parked, on the Moon
 
-Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#non-regression-tests): one
 non-regression test, on Real Solar System.
 
 **Status: checked on the Moon — a craft left parked comes back to the same ground, as on Kerbin.** Over six

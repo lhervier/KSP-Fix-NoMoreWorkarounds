@@ -1,6 +1,6 @@
 # Checking other interface scales
 
-Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). The interface scale and the
+Part of [No More Workarounds](../../../README.md#interface), [Brakes Button Fix](README.md). The interface scale and the
 altimeter's own scale change the size and the place of the altimeter and of the three buttons. The protocol of [the
 three buttons](checking-buttons.md) is played at an interface scale of 150 %, then with the altimeter alone at 80 %. Do
 the buttons respond wherever they show? Played without this fix, then with it, in each.
