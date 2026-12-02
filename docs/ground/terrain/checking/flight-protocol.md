@@ -1,11 +1,11 @@
 # The protocol: the quads of the highest level, in flight
 
-Part of [Terrain Precision Fix](../../README.md), [the ground](../README.md#checked), for [Checking the ground: in flight](flight.md):
-a rocket launched from the launchpad and left to fly until it falls back, with a *Log* of
-[KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) about once a second. The
-two files the *Log* button writes, and what their columns hold, are in
-[its page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md#the-log-button).
-The protocol is the same without this mod and with it.
+Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [Checking the ground: in
+flight](flight.md): a rocket launched from the launchpad and left to fly until it falls back, with a *Log* of [KSP Diag
+- Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) about once a second. The two files the *Log* button
+writes, and what their columns hold, are in [its
+page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md#the-log-button). The protocol is
+the same without this fix and with it.
 
 On the ground, the terrain under a craft is built once and stays. In flight, it is built all the time:
 as the craft goes, quads of the highest level are built ahead of it and dropped behind it, while the
@@ -66,7 +66,7 @@ again, which starts a new pair at its first *Log*.
 ## Reading the two files
 
 The figures of [Checking the ground: in flight](flight.md) were computed by
-[`docs/ground/diag/automation/analyse-flight.py`](../../../../ksp-auto-tests/ground/terrain/automation/analyse-flight.py), which needs nothing but
+[`ksp-auto-tests/ground/terrain/automation/analyse-flight.py`](../../../../ksp-auto-tests/ground/terrain/automation/analyse-flight.py), which needs nothing but
 Python 3:
 
 ```
@@ -94,12 +94,12 @@ the same can be done by hand for a few quads.
 
 ## Played by a script
 
-[`docs/ground/diag/automation/run-flight.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-flight.py) plays the steps above. It drives
+[`ksp-auto-tests/ground/terrain/automation/run-flight.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-flight.py) plays the steps above. It drives
 KSP through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), a mod that answers requests sent
 to it over HTTP, from the computer KSP runs on only; and it needs nothing but Python 3 — no AI, no
 package to install. Anyone can read it top to bottom: it follows the steps above in the same order.
 
-1. Install KSP-Util-MCPServer next to KSP Diag - Terrain Quads — and this mod, for the flight with it — copy
+1. Install KSP-Util-MCPServer next to KSP Diag - Terrain Quads — and this fix, for the flight with it — copy
    [`Quad-Rocket.craft`](../../../../ksp-auto-tests/ground/terrain/checking/flight/Quad-Rocket.craft) into the `Ships/VAB`
    folder of a sandbox game, start KSP and wait for the main menu.
 2. Run `python run-flight.py --folder <your sandbox game> --craft VAB/Quad-Rocket.craft --out flight --quit`.

@@ -1,22 +1,18 @@
-# Suspension Bounce Fix
+# Wheels
+
+[← No More Workarounds](../../README.md)
 
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on these pages can still
 change.
 
-A mod for stock KSP 1.12: several fixes for suspensions, those of landing legs, wheels and landing gear alike, plus a
+The fixes of this mod for suspensions, those of landing legs, wheels and landing gear alike, plus a
 change of how suspensions are set, which changes how you play with them. Each has its own folder below: what goes
 wrong in game, why, how it was checked, and what the mod does about it.
 
 Two other faults move a vessel standing on its wheels, outside its suspensions, and have their own fixes:
-[Wheel Creep Fix](https://github.com/lhervier/KSP-Fix-WheelCreep) for a parked vessel that creeps and a rover that
-turns on itself as it comes to rest, and [Docking Wheel Jump Fix](https://github.com/lhervier/KSP-Fix-DockingWheelJump)
+[Wheel Creep Fix](wheel-creep/README.md) for a parked vessel that creeps and a rover that
+turns on itself as it comes to rest, and [Docking Wheel Jump Fix](../docking/docking-wheel-jump/README.md)
 for a landed vessel that jumps at a docking.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI assistant.
-Everything here was reviewed and validated by a human — me. I am saying so up front, because contributions made with
-an AI deserve a closer look than others, and because some people would rather stop reading here. That look should be
-quick: the stock code involved is named and quoted on these pages, each fix's code is quoted and explained in its own
-folder, and the player's setting, which replaces the game's, is explained in [Fixed Tuning](fixed-tuning/README.md).
 
 ## How KSP sets a suspension
 

@@ -1,6 +1,7 @@
 # Kerbal Konstructs: the ground it flattens
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#work-in-progress): one point of the work in progress, on Kerbal Konstructs.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
+the work in progress, on Kerbal Konstructs.
 
 **Status: planned — read in the source, not measured.** [Kerbal Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs)
 flattens the ground to seat its statics. A fix that quietly undid those edits would be exactly the kind
@@ -18,6 +19,6 @@ The safeguard would not catch a decal going wrong, since the quads would still b
 steps of where they belong.
 
 *To test:* [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) reading the
-ground inside a flattened area and just outside it, over several loads, with and without this mod. If
-this mod undid the flattening, the ground inside would come back at the height of the ground outside,
+ground inside a flattened area and just outside it, over several loads, with and without this fix. If
+this fix undid the flattening, the ground inside would come back at the height of the ground outside,
 and a static would stand on a step.

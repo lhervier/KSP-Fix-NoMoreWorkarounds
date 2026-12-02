@@ -2,7 +2,7 @@
 
 What is left to do, and only that.
 
-## The fixes of the ground (Terrain Precision Fix)
+## The fixes of the ground
 
 Everything already measured is in [the ground's README](docs/ground/README.md) and its pages, one folder per
 fixed object (`docs/ground/terrain`, `statics`, `scatter`, `rocs`, `docs/construction/ground-anchor`,

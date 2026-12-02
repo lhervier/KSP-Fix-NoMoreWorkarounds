@@ -9,11 +9,11 @@ moves as it goes up and down. Here is what it fixes:
 <table>
 <tr>
 <td width="50%"><img src="imgs/wheel-bouncing.gif" alt="A TR-2L lying alone on the runway with this fix turned off: it hops on its suspension, whose compression cycles"></td>
-<td width="50%"><img src="imgs/runway-fix.jpg" alt="The same with this mod: no compression, it went no higher than where it was loaded"></td>
+<td width="50%"><img src="imgs/runway-fix.jpg" alt="The same with this fix: no compression, it went no higher than where it was loaded"></td>
 </tr>
 <tr>
-<td valign="top"><em>With this mod, <code>enabled = false</code> in the <code>SuspensionColliders</code> node.</em></td>
-<td valign="top"><em>With this mod and its default settings.</em></td>
+<td valign="top"><em>With this fix, <code>enabled = false</code> in the <code>SuspensionColliders</code> node.</em></td>
+<td valign="top"><em>With this fix and its default settings.</em></td>
 </tr>
 </table>
 
@@ -52,14 +52,14 @@ stock wheels and legs carry one.
 ## Checking the culprit
 
 The case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-on stock, with this mod and this fix turned off, and with this mod. It was played with KSP's terrain detail on *High*
+on stock, with this fix and this fix turned off, and with this fix. It was played with KSP's terrain detail on *High*
 (*Settings*, *Graphics*): loaded at another detail, its save puts the parts on a ground a little off.
 
 ### A lone wheel on the runway
 
 Two TR-2L wheels lying alone on the runway, each made the active vessel in turn, read for 30 seconds by KSP Diag -
 Suspension and KSP Diag - Landed Vessel. With this fix turned off, the suspension cycles and the wheel hops, up to
-52 to 54 mm above where it was loaded. With this mod, it rests on its bracket and never goes up.
+52 to 54 mm above where it was loaded. With this fix, it rests on its bracket and never goes up.
 
 **→ Full chapter: [A lone wheel on the runway](checked/a-lone-wheel-on-the-runway.md)**
 
@@ -73,7 +73,7 @@ already could.
 
 The `SuspensionColliders` node of the mod's `settings.cfg` file turns this fix off.
 
-### In the mod's code
+### In the fix's code
 
 The fix is in [Src/Wheels/SuspensionColliders/SuspensionColliders.cs](../../../Src/Wheels/SuspensionColliders/SuspensionColliders.cs):
 a postfix of `ModuleWheelSuspension.OnWheelSetup`, which runs once when the wheel is built. It first puts the
@@ -110,9 +110,9 @@ Some colliders are left where they are:
   is whole), for the same reason;
 - **the colliders the game already switched off** (`suspensionColliderName`);
 - **a collider on the suspension's transform itself, or on an object that is also drawn**: moving it would freeze
-  the drawing. The mod writes a warning for it in `KSP.log`.
+  the drawing. The fix writes a warning for it in `KSP.log`.
 
-The mod writes, once for each kind of part, the colliders it moved:
+The fix writes, once for each kind of part, the colliders it moved:
 
 ```
 [NMW/SuspensionColliders] wheelMed: obj_bracketCollider no longer moved by SuspensionPivot
@@ -134,12 +134,12 @@ The mod writes, once for each kind of part, the colliders it moved:
 ## Checked
 
 The case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-on stock, with this mod and this fix turned off, and with this mod.
+on stock, with this fix and this fix turned off, and with this fix.
 
 ### A lone wheel on the runway
 
 Two TR-2L wheels lying alone on the runway, each read for 30 seconds, six times in each install: with this fix turned
-off, a top vertical speed of 342 to 345 mm/s, the wheel up to 52 to 54 mm above where it was loaded; with this mod,
+off, a top vertical speed of 342 to 345 mm/s, the wheel up to 52 to 54 mm above where it was loaded; with this fix,
 3.2 mm/s at most, never above it.
 
 **→ Full chapter: [A lone wheel on the runway](checked/a-lone-wheel-on-the-runway.md)**

@@ -1,6 +1,7 @@
 # The fix: the ground
 
-Part of [Terrain Precision Fix](../README.md), [the ground](README.md#the-fix): what the patches do for the ground, where they do it, and what they leave alone.
+Part of [No More Workarounds](../../../README.md), [the ground](README.md#the-fix): what the patches do for the ground,
+where they do it, and what they leave alone.
 
 ## Two ways out, one taken
 
@@ -30,7 +31,7 @@ relative to the body every time the ground is built. It was set aside, for reaso
   stock readings above show.
 
 **Doing the arithmetic in double** removes the error instead of freezing it, at the place where the
-precision is actually lost. That is what this mod does.
+precision is actually lost. That is what this fix does.
 
 ## Doing the arithmetic in double
 

@@ -1,9 +1,8 @@
 # The culprit: autostruts rebuilt on a bent vessel
 
-Part of [Auto Strut Fix](README.md). What happens in the stock code, in KSP 1.12.5, when a vessel's
-autostruts are rebuilt while the vessel is bent, and what stops the patch of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) for this kind of trouble from
-covering this case.
+Part of [No More Workarounds](../../../README.md), [Auto Strut Fix](README.md). What happens in the stock code, in KSP
+1.12.5, when a vessel's autostruts are rebuilt while the vessel is bent, and what stops the patch of [KSP Community
+Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) for this kind of trouble from covering this case.
 
 ## When KSP rebuilds the autostruts
 
@@ -60,14 +59,14 @@ Reloading builds every joint again on the same shape, and the rover stops.
 ### What AutoStrutDrift does
 
 KSP Community Fixes has a patch for autostruts rebuilt after a change to the vessel, `AutoStrutDrift`: a
-postfix of `Part.SecureAutoStrut`, like this mod. It moves the anchors of the new joint to the vessel's
+postfix of `Part.SecureAutoStrut`, like this fix. It moves the anchors of the new joint to the vessel's
 original layout, then turns the joint's target, `targetRotation`, by the difference between the rotation the
 part has at that instant and the one the original layout gives it. The joint was set up on the bent pose;
 its target says how far to turn from there to get back to the original one.
 
 That is a sound way to do it. Nothing is wrong in its computation: the target it works out is the one that
 brings the part back to the original layout, on all three axes, for a joint that is free to turn on all
-three axes towards its target. The two twist limit modes of this mod show it in game (see
+three axes towards its target. The two twist limit modes of this fix show it in game (see
 [Three ways out](#three-ways-out)).
 
 ### What stops it: the twist limit of stock joints
@@ -104,19 +103,19 @@ was built, tuned and flown with joints whose twist is held by the limit.
 ### Three ways out
 
 - **Fix the lower limit of every joint**, in `PartJoint.SetJointLimits`: the stock code then does what it
-  seems to mean, `AutoStrutDrift` works, and every joint of every craft twists as much as it bends. This mod
+  seems to mean, `AutoStrutDrift` works, and every joint of every craft twists as much as it bends. This fix
   does it by default, in its `TwistLimit` mode (see
-  [Checking the culprit: a rollover](checking-the-culprit-rollover.md#with-this-mod)).
+  [Checking the culprit: a rollover](checking-the-culprit-rollover.md#with-this-fix)).
 - **Fix it for the autostruts `AutoStrutDrift` rebuilds only**: `AutoStrutDrift` works, the other joints stay
-  as they are, and those autostruts twist as much as they bend. This mod can play it, in its
+  as they are, and those autostruts twist as much as they bend. This fix can play it, in its
   `TwistLimitKSPCF` mode (see
-  [Checking the culprit: a rollover](checking-the-culprit-rollover.md#with-this-mod)).
+  [Checking the culprit: a rollover](checking-the-culprit-rollover.md#with-this-fix)).
 - **Set the rebuilt autostrut up on the original pose**, so that its target needs no turning at all: the
-  joint stays exactly as stock makes it, limit included. That is what this mod does in its
+  joint stays exactly as stock makes it, limit included. That is what this fix does in its
   `OriginalPose` mode (see [The fix](the-fix.md)).
 
 In both twist limit modes, with `AutoStrutDrift` on, the rovers of the rollover protocol no longer turn.
 Which of these ways belongs in KSP Community Fixes is for its maintainers to judge, and the three modes of
-this mod are there to let them try each in game. By default it takes the first, and leaves `AutoStrutDrift`
+this fix are there to let them try each in game. By default it takes the first, and leaves `AutoStrutDrift`
 on; in `OriginalPose` mode, since it then rewrites everything `AutoStrutDrift` sets up, it turns
 `AutoStrutDrift` off (see [The fix](the-fix.md#with-ksp-community-fixes)).

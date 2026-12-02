@@ -1,14 +1,15 @@
 # Destroyed buildings
 
-Part of [Terrain Precision Fix](../../../README.md), [the statics](../../README.md#non-regression-tests): one non-regression test, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+non-regression test, on stock.
 
-**Status: checked on Kerbin.** The VAB, brought down in flight while this mod has the KSC out of its terrain
+**Status: checked on Kerbin.** The VAB, brought down in flight while this fix has the KSC out of its terrain
 sphere, collapses, shows as destroyed at the space centre, stays in ruins in the next flights, and stands
-again once repaired, as without this mod. Through it all, the launchpad and the runway stay within 0.22 mm;
-without this mod, they move by 71 and 87 mm.
+again once repaired, as without this fix. Through it all, the launchpad and the runway stay within 0.22 mm;
+without this fix, they move by 71 and 87 mm.
 
 *Why.* KSP finds a destructible building of the KSC by its path from the `SpaceCenter` object of the KSC down
-to it (`HierarchyUtil.CompileID`), and saves its state under that path. This mod changes the parent of the
+to it (`HierarchyUtil.CompileID`), and saves its state under that path. This fix changes the parent of the
 KSC in flight, not what hangs below it ([The fix: the statics](../../the-fix.md)). The test checks
 that nothing else depends on where the KSC hangs: a building hit while the KSC is out of its sphere, its
 collapse cut short by the KSC going back under it, and its state carried to the space centre, through a
@@ -44,20 +45,21 @@ At each arrival, once the craft has settled,
 spot. A screenshot looks towards the VAB: from the
 launchpad, 650 m to the west, or from the runway, 1 km to the south-east.
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Terrain Height, and this mod
-with its defaults at `logLevel = Debug`. Then the same without this mod.
+KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Terrain Height, and this fix
+with its defaults at `logLevel = Debug`. Then the same without this fix.
 
 *Played by a script.* [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) plays the test through
-[`docs/statics/diag/automation/run-destroyed-buildings.py`](../../../../../ksp-auto-tests/ground/statics/automation/run-destroyed-buildings.py), the two
+[`ksp-auto-tests/ground/statics/automation/run-destroyed-buildings.py`](../../../../../ksp-auto-tests/ground/statics/automation/run-destroyed-buildings.py), the two
 rockets in the `Ships/VAB` folder of the game and the rover in its `Ships/SPH` folder: it starts and sets up the career itself from the main
 menu, closes the guide of a new career wherever it shows, and takes a screenshot of the table of Diag
 Terrain Height at the end. Every step is one a player can take: the test plays just as well by hand.
 
 ## The result
 
-*The log lines quoted on this page come from runs of an earlier version of this mod, when its log prefix was `[TerrainPrecisionFix]`; it is now `[KSPFixTerrainPrecision]`.*
+*The log lines quoted on this page come from runs of an earlier version of this fix, when its log prefix was
+`[TerrainPrecisionFix]`; it is now `[NMW/Statics]`.*
 
-The VAB collapses at the first drop, with this mod as without it. In the log with this mod, the KSC is out
+The VAB collapses at the first drop, with this fix as without it. In the log with this fix, the KSC is out
 of its sphere when the dropper hits it, and goes back under it for *Revert to Launch*, while the VAB is
 still collapsing. Stripped of the rest:
 
@@ -88,13 +90,13 @@ The height of the facility under the craft above the ground KSP computes, lowest
 arrivals: three on the launchpad
 (the dropper at its launch and after the revert, the rocket from the repaired VAB), two on the runway (the rover, then its quickload):
 
-| | without this mod | with this mod |
+| | without this fix | with this fix |
 |---|---|---|
 | launchpad | 4 947.449 to 5 018.284 mm (70.835 mm) | 4 954.455 to 4 954.469 mm (0.014 mm) |
 | runway | 4 096.945 to 4 183.538 mm (86.593 mm) | 4 063.862 to 4 064.077 mm (0.215 mm) |
 
-The logs with this mod show no error that the logs without it do not show.
+The logs with this fix show no error that the logs without it do not show.
 
 The logs, what the script printed, every line of Diag Terrain Height and a screenshot of its table, for both
 sessions, are in
-[`docs/statics/diag/non-regression/stock/destroyed-buildings/`](../../../../../ksp-auto-tests/ground/statics/README.md#the-destroyed-buildings-protocol).
+[`ksp-auto-tests/ground/statics/non-regression/stock/destroyed-buildings/`](../../../../../ksp-auto-tests/ground/statics/README.md#the-destroyed-buildings-protocol).

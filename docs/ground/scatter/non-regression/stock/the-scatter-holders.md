@@ -1,6 +1,7 @@
 # The scatter holders
 
-Part of [Terrain Precision Fix](../../../README.md), [the scatter](../../README.md#non-regression-tests): one non-regression test, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#non-regression-tests): one
+non-regression test, on stock.
 
 **Status: checked with the scatter fix on, no problem — no holder lost, and every pool works as in
 stock, over a flight and across scene switches.** The scatter fix, on by default, hangs each holder of
@@ -13,7 +14,7 @@ Both series are played on stock and with this mod as installed, its scatter fix 
 [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run:
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, the instrument, and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol. *On stock* means that
-install without this mod.
+install without this fix.
 
 ## What stock does with the holders
 
@@ -70,7 +71,7 @@ It is taken during a flight, where the terrain keeps building quads ahead of the
 those behind it: the save [`ref-mune-5km.sfs.zip`](../../../../../ksp-auto-tests/ground/scatter/checking/flight/ref-mune-5km.sfs.zip),
 a Mk1 command pod in a circular equatorial orbit 5 km over the Mun, loaded once, one record 30 s into the
 flight, then every two minutes, and one after the pod crashed into the relief, about 617 s into the flight.
-Once on stock, once with this mod ([The protocol](#the-protocol)). The records are in
+Once on stock, once with this fix ([The protocol](#the-protocol)). The records are in
 [`mun-5km-stock-holders.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-stock-holders.log.gz) and
 [`mun-5km-fix-holders.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-fix-holders.log.gz), six each,
 with what the script printed beside them
@@ -79,7 +80,7 @@ with what the script printed beside them
 recorded ([`mun-5km-stock-lines.json`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-stock-lines.json),
 [`mun-5km-fix-lines.json`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-fix-lines.json)).
 
-| record | in use, on stock | free, on stock | broken rules, on stock | in use, with this mod | free, with this mod | broken rules, with this mod |
+| record | in use, on stock | free, on stock | broken rules, on stock | in use, with this fix | free, with this fix | broken rules, with this fix |
 |---|---|---|---|---|---|---|
 | 1, 30 s | 352 | 32 | 0 | 352 | 32 | 0 |
 | 2, 150 s | 176 | 208 | 0 | 168 | 216 | 0 |
@@ -88,11 +89,11 @@ recorded ([`mun-5km-stock-lines.json`](../../../../../ksp-auto-tests/ground/scat
 | 5, 510 s | 152 | 232 | 0 | 152 | 232 | 0 |
 | 6, after the crash | 568 | 40 | 0 | 568 | 40 | 0 |
 
-**No holder is lost.** With this mod, every holder handed back hangs in its pool's container, without a
+**No holder is lost.** With this fix, every holder handed back hangs in its pool's container, without a
 quad, and every holder in use stands on a live quad of the Mun, at every record, the one after the crash
 included.
 
-**The pool works as in stock.** It holds as many holders on stock as with this mod, 384 until the crash
+**The pool works as in stock.** It holds as many holders on stock as with this fix, 384 until the crash
 and 608 after it, as stock makes new ones when it has none free left, and those go through the fix as
 well. Where the counts in use differ by 8, at records 2 to 4, the two pods passed over neighbouring quads,
 their clocks a second apart: the two flights do not take their records over the very same ground.
@@ -103,7 +104,7 @@ The quads of the most detailed level are shared by every body, and leaving a bod
 off. This series checks that its holders go back to their pools before stock destroys them, and that
 none travels on a quad to the next body.
 
-The same install, on stock and with this mod, one session each, following [the protocol](#the-protocol):
+The same install, on stock and with this fix, one session each, following [the protocol](#the-protocol):
 `reference-mune.sfs` loaded from the Space Center, back to the Space Center, then `reference-kerbin.sfs`,
 with a record in each of the three scenes. The records are in
 [`scenes-stock-holders.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/scenes-stock-holders.log.gz) and

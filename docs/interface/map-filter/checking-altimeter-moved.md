@@ -1,10 +1,10 @@
 # Checking KSP Community Fixes with the altimeter moved
 
-Part of [Map Filter Fix](README.md). When the altimeter is not at its stock place, KSP Community Fixes'
-`AltimeterHorizontalPosition` hides the panel of the vessel filters outside the map view, and shows it
-again in the map view. In the map view, the tab of the filters is clicked on the top row of pixels, before
-and after leaving the map view and coming back. Does the tab open the row, and do the filters still
-respond? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Map Filter Fix](README.md). When the altimeter is not at its stock
+place, KSP Community Fixes' `AltimeterHorizontalPosition` hides the panel of the vessel filters outside the map view,
+and shows it again in the map view. In the map view, the tab of the filters is clicked on the top row of pixels, before
+and after leaving the map view and coming back. Does the tab open the row, and do the filters still respond? Played
+without this fix, then with it.
 
 ## The install
 
@@ -85,7 +85,7 @@ After Probes and Ships:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -104,30 +104,30 @@ changes. The filters of the open row respond as on stock.
 <p class="thumbs"><a href="imgs/checking-altimeter-moved/fix/1-click-top-edge.jpg"><img src="imgs/checking-altimeter-moved/fix/1-click-top-edge.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/fix/2-row-open.jpg"><img src="imgs/checking-altimeter-moved/fix/2-row-open.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/fix/3-map-view-again.jpg"><img src="imgs/checking-altimeter-moved/fix/3-map-view-again.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/fix/4-click-top-edge-again.jpg"><img src="imgs/checking-altimeter-moved/fix/4-click-top-edge-again.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/fix/5-row-open.jpg"><img src="imgs/checking-altimeter-moved/fix/5-row-open.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/fix/6-probes-then-ships.jpg"><img src="imgs/checking-altimeter-moved/fix/6-probes-then-ships.jpg" width="96"></a></p>
 
 <details>
-<summary>The six screenshots, with this mod</summary>
+<summary>The six screenshots, with this fix</summary>
 
 After the click on the top row:
 
-![After the click on the top row, with this mod](imgs/checking-altimeter-moved/fix/1-click-top-edge.jpg)
+![After the click on the top row, with this fix](imgs/checking-altimeter-moved/fix/1-click-top-edge.jpg)
 
 At step 2, no click:
 
-![At step 2, with this mod](imgs/checking-altimeter-moved/fix/2-row-open.jpg)
+![At step 2, with this fix](imgs/checking-altimeter-moved/fix/2-row-open.jpg)
 
 Back in the map view:
 
-![Back in the map view, with this mod](imgs/checking-altimeter-moved/fix/3-map-view-again.jpg)
+![Back in the map view, with this fix](imgs/checking-altimeter-moved/fix/3-map-view-again.jpg)
 
 After the second click on the top row:
 
-![After the second click on the top row, with this mod](imgs/checking-altimeter-moved/fix/4-click-top-edge-again.jpg)
+![After the second click on the top row, with this fix](imgs/checking-altimeter-moved/fix/4-click-top-edge-again.jpg)
 
 At step 5, no click:
 
-![At step 5, with this mod](imgs/checking-altimeter-moved/fix/5-row-open.jpg)
+![At step 5, with this fix](imgs/checking-altimeter-moved/fix/5-row-open.jpg)
 
 After Probes and Ships:
 
-![After Probes and Ships, with this mod](imgs/checking-altimeter-moved/fix/6-probes-then-ships.jpg)
+![After Probes and Ships, with this fix](imgs/checking-altimeter-moved/fix/6-probes-then-ships.jpg)
 
 </details>

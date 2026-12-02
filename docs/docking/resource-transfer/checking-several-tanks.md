@@ -1,14 +1,14 @@
 # Checking several tanks
 
-Part of [Resource Transfer Fix](README.md). A transfer between more than two tanks: one tank sending to
-two, then two tanks sending to one. Does every tank stop when the transfer ends, and none before? Played
-without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). A transfer between more than two
+tanks: one tank sending to two, then two tanks sending to one. Does every tank stop when the transfer ends, and none
+before? Played without this fix, then with it.
 
 ## The install
 
 The same as for [filling a tank](checking-the-culprit-filling.md#the-install): KSP 1.12.5 with KSP
 Community Fixes 1.41.1, in French (*Sortie* is Out, *Entrée* is In, *Ergol liquide* is liquid fuel), with
-Resource Transfer Fix 0.1.0 at `Debug` for *With this mod*, and
+Resource Transfer Fix at `Debug` for *With this fix*, and
 [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer) in both: its letters
 mark the windows, and its badge on each transfer row gives the letters of the windows the row is paired
 with, followed by `· Out` or `· In` while it sends or takes.
@@ -71,7 +71,7 @@ Ten seconds later:
 
 </details>
 
-## One tank to several: with this mod
+## One tank to several: with this fix
 
 Read off the screenshots below:
 
@@ -87,23 +87,23 @@ The same amounts moved; the three tanks stopped together when the FL-T400 ran dr
 <p class="thumbs"><a href="imgs/checking-several-tanks/one-to-several/fix/1-before.jpg"><img src="imgs/checking-several-tanks/one-to-several/fix/1-before.jpg" width="96"></a> <a href="imgs/checking-several-tanks/one-to-several/fix/2-sending.jpg"><img src="imgs/checking-several-tanks/one-to-several/fix/2-sending.jpg" width="96"></a> <a href="imgs/checking-several-tanks/one-to-several/fix/3-tanker-empty.jpg"><img src="imgs/checking-several-tanks/one-to-several/fix/3-tanker-empty.jpg" width="96"></a> <a href="imgs/checking-several-tanks/one-to-several/fix/4-ten-seconds-later.jpg"><img src="imgs/checking-several-tanks/one-to-several/fix/4-ten-seconds-later.jpg" width="96"></a></p>
 
 <details>
-<summary>The four screenshots, with this mod</summary>
+<summary>The four screenshots, with this fix</summary>
 
 Before Out:
 
-![Before Out, with this mod](imgs/checking-several-tanks/one-to-several/fix/1-before.jpg)
+![Before Out, with this fix](imgs/checking-several-tanks/one-to-several/fix/1-before.jpg)
 
 One second after Out:
 
-![One second after Out, with this mod](imgs/checking-several-tanks/one-to-several/fix/2-sending.jpg)
+![One second after Out, with this fix](imgs/checking-several-tanks/one-to-several/fix/2-sending.jpg)
 
 The FL-T400 empty:
 
-![The FL-T400 empty, with this mod](imgs/checking-several-tanks/one-to-several/fix/3-tanker-empty.jpg)
+![The FL-T400 empty, with this fix](imgs/checking-several-tanks/one-to-several/fix/3-tanker-empty.jpg)
 
 Ten seconds later:
 
-![Ten seconds later, with this mod](imgs/checking-several-tanks/one-to-several/fix/4-ten-seconds-later.jpg)
+![Ten seconds later, with this fix](imgs/checking-several-tanks/one-to-several/fix/4-ten-seconds-later.jpg)
 
 </details>
 
@@ -119,7 +119,7 @@ goes back to `None` once empty, the two others never do.
 [KSPDiagResourceTransfer] #50664 A LiquidFuel: Out → None
 ```
 
-With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/fix/KSP.log.gz)), the two others go back to `None` on the frame after:
+With this fix ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/fix/KSP.log.gz)), the two others go back to `None` on the frame after:
 
 ```
 [KSPDiagResourceTransfer] #48452 A LiquidFuel: None → Out
@@ -130,14 +130,14 @@ With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/fix
 [KSPDiagResourceTransfer] #50725 C LiquidFuel: In → None
 ```
 
-The mod writes one line for this, for the fuselage:
+The fix writes one line for this, for the fuselage:
 
 ```
 [KSPFixResourceTransfer] [DEBUG] Stopped the LiquidFuel transfer into MK1Fuselage 649418893: no tank sends to it any more
 ```
 
 Once the fuselage is back to `None`, the FL-T200 has no target left that is busy, and stock stops it in
-the same update: the mod has nothing to do for it.
+the same update: the fix has nothing to do for it.
 
 ## Several tanks to one: the protocol
 
@@ -191,7 +191,7 @@ Ten seconds later:
 
 </details>
 
-## Several tanks to one: with this mod
+## Several tanks to one: with this fix
 
 Read off the screenshots below:
 
@@ -207,23 +207,23 @@ The same amounts moved; the three tanks stopped together when the FL-T200 was fu
 <p class="thumbs"><a href="imgs/checking-several-tanks/several-to-one/fix/1-before.jpg"><img src="imgs/checking-several-tanks/several-to-one/fix/1-before.jpg" width="96"></a> <a href="imgs/checking-several-tanks/several-to-one/fix/2-taking.jpg"><img src="imgs/checking-several-tanks/several-to-one/fix/2-taking.jpg" width="96"></a> <a href="imgs/checking-several-tanks/several-to-one/fix/3-tank-full.jpg"><img src="imgs/checking-several-tanks/several-to-one/fix/3-tank-full.jpg" width="96"></a> <a href="imgs/checking-several-tanks/several-to-one/fix/4-ten-seconds-later.jpg"><img src="imgs/checking-several-tanks/several-to-one/fix/4-ten-seconds-later.jpg" width="96"></a></p>
 
 <details>
-<summary>The four screenshots, with this mod</summary>
+<summary>The four screenshots, with this fix</summary>
 
 Before In:
 
-![Before In, with this mod](imgs/checking-several-tanks/several-to-one/fix/1-before.jpg)
+![Before In, with this fix](imgs/checking-several-tanks/several-to-one/fix/1-before.jpg)
 
 One second after In:
 
-![One second after In, with this mod](imgs/checking-several-tanks/several-to-one/fix/2-taking.jpg)
+![One second after In, with this fix](imgs/checking-several-tanks/several-to-one/fix/2-taking.jpg)
 
 The FL-T200 full:
 
-![The FL-T200 full, with this mod](imgs/checking-several-tanks/several-to-one/fix/3-tank-full.jpg)
+![The FL-T200 full, with this fix](imgs/checking-several-tanks/several-to-one/fix/3-tank-full.jpg)
 
 Ten seconds later:
 
-![Ten seconds later, with this mod](imgs/checking-several-tanks/several-to-one/fix/4-ten-seconds-later.jpg)
+![Ten seconds later, with this fix](imgs/checking-several-tanks/several-to-one/fix/4-ten-seconds-later.jpg)
 
 </details>
 
@@ -238,7 +238,7 @@ The journal of KSP Diag - Resource Transfer, on stock: only the FL-T200 (C) goes
 [KSPDiagResourceTransfer] #56897 C LiquidFuel: In → None
 ```
 
-With this mod, the three on the same frame:
+With this fix, the three on the same frame:
 
 ```
 [KSPDiagResourceTransfer] #54053 A LiquidFuel: None → Out
@@ -249,7 +249,7 @@ With this mod, the three on the same frame:
 [KSPDiagResourceTransfer] #57145 C LiquidFuel: In → None
 ```
 
-And the mod says it stopped the two that were sending:
+And the fix says it stopped the two that were sending:
 
 ```
 [KSPFixResourceTransfer] [DEBUG] Stopped the LiquidFuel transfer out of MK1Fuselage 649418893: no tank takes from it any more
@@ -259,5 +259,5 @@ And the mod says it stopped the two that were sending:
 ## What the measurements say
 
 With several tanks on either side, stock stops only the tank that ran dry or filled up, and leaves the
-others on Stop. With this mod, every tank of the transfer stops on the frame it ends or the one after, and
+others on Stop. With this fix, every tank of the transfer stops on the frame it ends or the one after, and
 the amounts moved are those of stock: none stopped early.

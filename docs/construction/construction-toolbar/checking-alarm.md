@@ -1,14 +1,14 @@
 # Checking the construction mode with the next alarm
 
-Part of [Construction Toolbar Fix](README.md). In EVA construction mode, the alarm clock button shows the
-next alarm above the time display. The Move tool is clicked, then the top of the Place tool, and the pointer
-rests on the first row of the list of parts; the next alarm is hidden again, and the two tools clicked again. Do
-the tools and the list stay out from under the time display? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Construction Toolbar Fix](README.md). In EVA construction mode, the
+alarm clock button shows the next alarm above the time display. The Move tool is clicked, then the top of the Place
+tool, and the pointer rests on the first row of the list of parts; the next alarm is hidden again, and the two tools
+clicked again. Do the tools and the list stay out from under the time display? Played without this fix, then with it.
 
 ## The install
 
 KSP 1.12.5 with KSP Community Fixes 1.41.1, in French, in a 1280 × 720 window, interface at 100 %, with
-Construction Toolbar Fix 0.1.0 at `Debug` for *With this mod*.
+Construction Toolbar Fix at `Debug` for *With this fix*.
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) is installed in both, to play the
 protocol by script.
 
@@ -34,7 +34,7 @@ clicks with the mouse tools of KSP-Util-MCPServer, and finds what it clicks by m
 screen first and reading what lies under it. It finds the alarm clock button, the tools and the first row of the
 list again after the next alarm shows, where they are then. Between two steps, the pointer rests in the middle
 of the screen for two seconds, long enough for the drawer to close. It ends with the checks of this protocol,
-each printed PASS or FAIL, and exits with 1 when one fails: without this mod, the checks marked (fix) fail.
+each printed PASS or FAIL, and exits with 1 when one fails: without this fix, the checks marked (fix) fail.
 
 A screenshot follows each step, the pointer resting, but for the steps where it stays on a point: screenshots do
 not show the mouse cursor, so it is drawn where it was. The images below are the top left of the screen, zoomed
@@ -94,7 +94,7 @@ After the clicks on the Move tool, then on the top of the Place tool:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -109,7 +109,7 @@ Read off the screenshots below:
 | 7. Clicks on the Move tool, then on the top of the Place tool | **Place** | the first row and the tools |
 
 The whole construction mode moves down with the time display, its bottom left in place, and back up
-when the next alarm is hidden. The mod's log says so:
+when the next alarm is hidden. The fix's log says so:
 
 ```
 [KSPFixConstructionToolbar] [DEBUG] Construction mode's block EVA Construction Mode follows the time display
@@ -120,34 +120,34 @@ when the next alarm is hidden. The mod's log says so:
 <p class="thumbs"><a href="imgs/checking-alarm/fix/0-construction-mode.jpg"><img src="imgs/checking-alarm/fix/0-construction-mode.jpg" width="96"></a> <a href="imgs/checking-alarm/fix/1-click-alarm.jpg"><img src="imgs/checking-alarm/fix/1-click-alarm.jpg" width="96"></a> <a href="imgs/checking-alarm/fix/2-click-move.jpg"><img src="imgs/checking-alarm/fix/2-click-move.jpg" width="96"></a> <a href="imgs/checking-alarm/fix/3-click-place-top.jpg"><img src="imgs/checking-alarm/fix/3-click-place-top.jpg" width="96"></a> <a href="imgs/checking-alarm/fix/4-pointer-first-header.jpg"><img src="imgs/checking-alarm/fix/4-pointer-first-header.jpg" width="96"></a> <a href="imgs/checking-alarm/fix/5-click-alarm-again.jpg"><img src="imgs/checking-alarm/fix/5-click-alarm-again.jpg" width="96"></a> <a href="imgs/checking-alarm/fix/6-click-place-top-alarm-hidden.jpg"><img src="imgs/checking-alarm/fix/6-click-place-top-alarm-hidden.jpg" width="96"></a></p>
 
 <details>
-<summary>The seven screenshots, with this mod</summary>
+<summary>The seven screenshots, with this fix</summary>
 
 The construction mode open:
 
-![The construction mode open, with this mod](imgs/checking-alarm/fix/0-construction-mode.jpg)
+![The construction mode open, with this fix](imgs/checking-alarm/fix/0-construction-mode.jpg)
 
 After the click on the alarm clock button:
 
-![After the click on the alarm clock button, with this mod](imgs/checking-alarm/fix/1-click-alarm.jpg)
+![After the click on the alarm clock button, with this fix](imgs/checking-alarm/fix/1-click-alarm.jpg)
 
 After the click on the middle of the Move tool:
 
-![After the click on the middle of the Move tool, with this mod](imgs/checking-alarm/fix/2-click-move.jpg)
+![After the click on the middle of the Move tool, with this fix](imgs/checking-alarm/fix/2-click-move.jpg)
 
 After the click on the top of the Place tool:
 
-![After the click on the top of the Place tool, with this mod](imgs/checking-alarm/fix/3-click-place-top.jpg)
+![After the click on the top of the Place tool, with this fix](imgs/checking-alarm/fix/3-click-place-top.jpg)
 
 The pointer on the first row of the list:
 
-![The pointer on the first row of the list, with this mod](imgs/checking-alarm/fix/4-pointer-first-header.jpg)
+![The pointer on the first row of the list, with this fix](imgs/checking-alarm/fix/4-pointer-first-header.jpg)
 
 After the click on the alarm clock button again:
 
-![After the click on the alarm clock button again, with this mod](imgs/checking-alarm/fix/5-click-alarm-again.jpg)
+![After the click on the alarm clock button again, with this fix](imgs/checking-alarm/fix/5-click-alarm-again.jpg)
 
 After the clicks on the Move tool, then on the top of the Place tool:
 
-![After the clicks on the Move tool, then on the top of the Place tool, with this mod](imgs/checking-alarm/fix/6-click-place-top-alarm-hidden.jpg)
+![After the clicks on the Move tool, then on the top of the Place tool, with this fix](imgs/checking-alarm/fix/6-click-place-top-alarm-hidden.jpg)
 
 </details>

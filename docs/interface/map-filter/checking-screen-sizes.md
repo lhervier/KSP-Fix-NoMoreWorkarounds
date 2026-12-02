@@ -1,14 +1,14 @@
 # Checking other screen sizes and interface scales
 
-Part of [Map Filter Fix](README.md). The [map view protocol](checking-map-view.md#the-protocol) is
-played again at other screen sizes and interface scales: the tab of the vessel filters is clicked on the
-top row of pixels of the screen, then the filters of the open row are clicked. Does the tab open the row,
-and do the filters still respond? Played without this mod, then with it, in each configuration.
+Part of [No More Workarounds](../../../README.md), [Map Filter Fix](README.md). The [map view
+protocol](checking-map-view.md#the-protocol) is played again at other screen sizes and interface scales: the tab of the
+vessel filters is clicked on the top row of pixels of the screen, then the filters of the open row are clicked. Does the
+tab open the row, and do the filters still respond? Played without this fix, then with it, in each configuration.
 
 ## The install
 
-KSP 1.12.5 with KSP Community Fixes 1.41.1, in French, with Map Filter Fix 0.1.0 at `Debug` for *With this
-mod*. KSPCF's altimeter is at its stock place. Three configurations, each set in KSP's `settings.cfg`
+KSP 1.12.5 with KSP Community Fixes 1.41.1, in French, with Map Filter Fix at `Debug` for *With this
+fix*. KSPCF's altimeter is at its stock place. Three configurations, each set in KSP's `settings.cfg`
 before starting the game (`SCREEN_RESOLUTION_WIDTH`, `SCREEN_RESOLUTION_HEIGHT`, and `UI_SCALE`, the
 interface scale of the game's settings):
 
@@ -98,7 +98,7 @@ After the click on the tab:
 
 </details>
 
-### With this mod
+### With this fix
 
 Read off the screenshots below:
 
@@ -111,7 +111,7 @@ Read off the screenshots below:
 | 6. Click on the tab | folded | — |
 
 The click on the top row opens the row, and no filter changes. The filters of the open row respond to both
-buttons of the mouse, as on stock, and the tab folds the row. The mod's log follows the row, one line each
+buttons of the mouse, as on stock, and the tab folds the row. The fix's log follows the row, one line each
 time it settles folded or starts to move:
 
 ```
@@ -122,27 +122,27 @@ time it settles folded or starts to move:
 <p class="thumbs"><a href="imgs/checking-screen-sizes/1920x1080-100/fix/1-click-top-edge.jpg"><img src="imgs/checking-screen-sizes/1920x1080-100/fix/1-click-top-edge.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1920x1080-100/fix/2-row-open.jpg"><img src="imgs/checking-screen-sizes/1920x1080-100/fix/2-row-open.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1920x1080-100/fix/3-probes-clicked.jpg"><img src="imgs/checking-screen-sizes/1920x1080-100/fix/3-probes-clicked.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1920x1080-100/fix/4-ships-right-clicked.jpg"><img src="imgs/checking-screen-sizes/1920x1080-100/fix/4-ships-right-clicked.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1920x1080-100/fix/5-row-folded.jpg"><img src="imgs/checking-screen-sizes/1920x1080-100/fix/5-row-folded.jpg" width="96"></a></p>
 
 <details>
-<summary>The five screenshots, with this mod, at 1920 × 1080, 100 %</summary>
+<summary>The five screenshots, with this fix, at 1920 × 1080, 100 %</summary>
 
 After the click on the top row:
 
-![After the click on the top row, with this mod, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/1-click-top-edge.jpg)
+![After the click on the top row, with this fix, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/1-click-top-edge.jpg)
 
 At step 3, no click:
 
-![At step 3, no click, with this mod, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/2-row-open.jpg)
+![At step 3, no click, with this fix, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/2-row-open.jpg)
 
 After the click on Probes:
 
-![After the click on Probes, with this mod, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/3-probes-clicked.jpg)
+![After the click on Probes, with this fix, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/3-probes-clicked.jpg)
 
 After the right-click on Ships:
 
-![After the right-click on Ships, with this mod, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/4-ships-right-clicked.jpg)
+![After the right-click on Ships, with this fix, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/4-ships-right-clicked.jpg)
 
 After the click on the tab:
 
-![After the click on the tab, with this mod, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/5-row-folded.jpg)
+![After the click on the tab, with this fix, 1920 × 1080, interface at 100 %](imgs/checking-screen-sizes/1920x1080-100/fix/5-row-folded.jpg)
 
 </details>
 
@@ -191,7 +191,7 @@ After the click on the tab:
 
 </details>
 
-### With this mod
+### With this fix
 
 Read off the screenshots below:
 
@@ -204,7 +204,7 @@ Read off the screenshots below:
 | 6. Click on the tab | folded | — |
 
 The click on the top row opens the row, and no filter changes. The filters of the open row respond to both
-buttons of the mouse, as on stock, and the tab folds the row. The mod's log follows the row, one line each
+buttons of the mouse, as on stock, and the tab folds the row. The fix's log follows the row, one line each
 time it settles folded or starts to move:
 
 ```
@@ -215,27 +215,27 @@ time it settles folded or starts to move:
 <p class="thumbs"><a href="imgs/checking-screen-sizes/1920x1080-150/fix/1-click-top-edge.jpg"><img src="imgs/checking-screen-sizes/1920x1080-150/fix/1-click-top-edge.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1920x1080-150/fix/2-row-open.jpg"><img src="imgs/checking-screen-sizes/1920x1080-150/fix/2-row-open.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1920x1080-150/fix/3-probes-clicked.jpg"><img src="imgs/checking-screen-sizes/1920x1080-150/fix/3-probes-clicked.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1920x1080-150/fix/4-ships-right-clicked.jpg"><img src="imgs/checking-screen-sizes/1920x1080-150/fix/4-ships-right-clicked.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1920x1080-150/fix/5-row-folded.jpg"><img src="imgs/checking-screen-sizes/1920x1080-150/fix/5-row-folded.jpg" width="96"></a></p>
 
 <details>
-<summary>The five screenshots, with this mod, at 1920 × 1080, 150 %</summary>
+<summary>The five screenshots, with this fix, at 1920 × 1080, 150 %</summary>
 
 After the click on the top row:
 
-![After the click on the top row, with this mod, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/1-click-top-edge.jpg)
+![After the click on the top row, with this fix, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/1-click-top-edge.jpg)
 
 At step 3, no click:
 
-![At step 3, no click, with this mod, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/2-row-open.jpg)
+![At step 3, no click, with this fix, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/2-row-open.jpg)
 
 After the click on Probes:
 
-![After the click on Probes, with this mod, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/3-probes-clicked.jpg)
+![After the click on Probes, with this fix, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/3-probes-clicked.jpg)
 
 After the right-click on Ships:
 
-![After the right-click on Ships, with this mod, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/4-ships-right-clicked.jpg)
+![After the right-click on Ships, with this fix, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/4-ships-right-clicked.jpg)
 
 After the click on the tab:
 
-![After the click on the tab, with this mod, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/5-row-folded.jpg)
+![After the click on the tab, with this fix, 1920 × 1080, interface at 150 %](imgs/checking-screen-sizes/1920x1080-150/fix/5-row-folded.jpg)
 
 </details>
 
@@ -284,7 +284,7 @@ After the click on the tab:
 
 </details>
 
-### With this mod
+### With this fix
 
 Read off the screenshots below:
 
@@ -297,7 +297,7 @@ Read off the screenshots below:
 | 6. Click on the tab | folded | — |
 
 The click on the top row opens the row, and no filter changes. The filters of the open row respond to both
-buttons of the mouse, as on stock, and the tab folds the row. The mod's log follows the row, one line each
+buttons of the mouse, as on stock, and the tab folds the row. The fix's log follows the row, one line each
 time it settles folded or starts to move:
 
 ```
@@ -308,26 +308,26 @@ time it settles folded or starts to move:
 <p class="thumbs"><a href="imgs/checking-screen-sizes/1280x720-80/fix/1-click-top-edge.jpg"><img src="imgs/checking-screen-sizes/1280x720-80/fix/1-click-top-edge.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1280x720-80/fix/2-row-open.jpg"><img src="imgs/checking-screen-sizes/1280x720-80/fix/2-row-open.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1280x720-80/fix/3-probes-clicked.jpg"><img src="imgs/checking-screen-sizes/1280x720-80/fix/3-probes-clicked.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1280x720-80/fix/4-ships-right-clicked.jpg"><img src="imgs/checking-screen-sizes/1280x720-80/fix/4-ships-right-clicked.jpg" width="96"></a> <a href="imgs/checking-screen-sizes/1280x720-80/fix/5-row-folded.jpg"><img src="imgs/checking-screen-sizes/1280x720-80/fix/5-row-folded.jpg" width="96"></a></p>
 
 <details>
-<summary>The five screenshots, with this mod, at 1280 × 720, 80 %</summary>
+<summary>The five screenshots, with this fix, at 1280 × 720, 80 %</summary>
 
 After the click on the top row:
 
-![After the click on the top row, with this mod, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/1-click-top-edge.jpg)
+![After the click on the top row, with this fix, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/1-click-top-edge.jpg)
 
 At step 3, no click:
 
-![At step 3, no click, with this mod, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/2-row-open.jpg)
+![At step 3, no click, with this fix, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/2-row-open.jpg)
 
 After the click on Probes:
 
-![After the click on Probes, with this mod, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/3-probes-clicked.jpg)
+![After the click on Probes, with this fix, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/3-probes-clicked.jpg)
 
 After the right-click on Ships:
 
-![After the right-click on Ships, with this mod, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/4-ships-right-clicked.jpg)
+![After the right-click on Ships, with this fix, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/4-ships-right-clicked.jpg)
 
 After the click on the tab:
 
-![After the click on the tab, with this mod, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/5-row-folded.jpg)
+![After the click on the tab, with this fix, 1280 × 720, interface at 80 %](imgs/checking-screen-sizes/1280x720-80/fix/5-row-folded.jpg)
 
 </details>

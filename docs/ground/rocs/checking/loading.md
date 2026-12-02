@@ -1,6 +1,8 @@
 # Checking the ROCs: loading the same save
 
-Part of [Terrain Precision Fix](../../README.md), [the ROCs](../README.md#checked): the measurements that check [their culprit](../the-culprit.md), on a kerbal standing on a surface feature, handed back by a save, with this mod as installed and with its fix of the surface features turned off.
+Part of [No More Workarounds](../../../../README.md), [the ROCs](../README.md#checked): the measurements that check
+[their culprit](../the-culprit.md), on a kerbal standing on a surface feature, handed back by a save, with this fix as
+installed and with its fix of the surface features turned off.
 
 The features cannot be read directly by any instrument, so a kerbal is stood on one: since the feature
 carries a collider, wherever it is placed at load is where the kerbal comes to rest.
@@ -41,7 +43,7 @@ line appears in either session: every load below is the stone's alone.
 *Settled* and *Moved*, read off the screenshots below. *On rails* reads 202,138,106.103 mm on every line
 of both.
 
-| load | ROC fix off, *Settled* | *Moved* | with this mod, *Settled* | *Moved* |
+| load | ROC fix off, *Settled* | *Moved* | with this fix, *Settled* | *Moved* |
 |---|---|---|---|---|
 | 1 | 202,138,103.795 mm | −2.308 mm | 202,138,096.670 mm | −9.433 mm |
 | 2 | 202,138,094.946 mm | −11.157 mm | 202,138,096.671 mm | −9.432 mm |
@@ -53,7 +55,7 @@ of both.
 
 <p class="thumbs">
 <a href="../imgs/checking/loading/landed-vessel/00-mune-rocs-fix-off.jpg"><img src="../imgs/checking/loading/landed-vessel/00-mune-rocs-fix-off.jpg" alt="With this mod and its fix of the surface features turned off, Jebediah Kerman on a Mun stone, six loads of the same save" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/10-mune-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/10-mune-fix.jpg" alt="With this mod, Jebediah Kerman on a Mun stone, six loads of the same save" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/10-mune-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/10-mune-fix.jpg" alt="With this fix, Jebediah Kerman on a Mun stone, six loads of the same save" width="96"></a>
 </p>
 
 <details>
@@ -61,7 +63,7 @@ of both.
 
 ![With this mod and its fix of the surface features turned off, Jebediah Kerman on a Mun stone, six loads of the same save](../imgs/checking/loading/landed-vessel/00-mune-rocs-fix-off.jpg)
 
-![With this mod, Jebediah Kerman on a Mun stone, six loads of the same save](../imgs/checking/loading/landed-vessel/10-mune-fix.jpg)
+![With this fix, Jebediah Kerman on a Mun stone, six loads of the same save](../imgs/checking/loading/landed-vessel/10-mune-fix.jpg)
 
 </details>
 
@@ -70,13 +72,13 @@ sixth *Record*, it keeps showing that same sixth loading.
 
 ## What the measurements say
 
-**With the ground held still, the stone still moves from load to load; with this mod as installed, it no
+**With the ground held still, the stone still moves from load to load; with this fix as installed, it no
 longer does.** With the fix of the surface features off, the kerbal settles at three heights 10 mm apart
 over six loads: the stone comes back where the rounding of its holder puts it, and the ground under it,
-corrected, does not. With this mod as installed, the holder hangs from the quad of the ground, and the
+corrected, does not. With this fix as installed, the holder hangs from the quad of the ground, and the
 kerbal settles within 0.008 mm, load after load.
 
-*Moved* is the same on every load with this mod, 9.4 mm down: the save was made without the fix of the
+*Moved* is the same on every load with this fix, 9.4 mm down: the save was made without the fix of the
 surface features, with the stone where its holder was drawn then, and the kerbal comes to rest on the stone where it now stands.
 
 The saves, the logs and what the script printed are in

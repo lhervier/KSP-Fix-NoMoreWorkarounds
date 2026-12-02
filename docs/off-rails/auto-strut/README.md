@@ -1,24 +1,16 @@
 # Auto Strut Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Work in progress.** This is an active investigation, not a finished mod. The figures, the code and the conclusions on this page can still change, and several questions are still open — they are listed in [Work in progress](#work-in-progress).
 
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one short source file. It is a
-mod of its own, built and measured on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
-Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one short source file. It is built and
+measured on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players
+run. Here is what it fixes:
 
 > **When KSP rebuilds the autostruts of a vessel while the vessel is bent, the new autostruts hold it
 > bent.** A part breaking off in the middle of a rollover is enough: the rover lands back on its wheels
 > and, brakes on and hands off the controls, keeps turning on the spot until the save is reloaded.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me — who very much enjoyed
-learning along the way how KSP holds the parts of a craft together. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look is what this page is built for: every figure on it is read on the game's
-screen or in this mod's log, the protocol that produces them is played by a public script on a stock
-install, the stock code quoted here is a handful of lines anyone can check, and the fix is one short file
-you can read in one sitting.
 
 ## Why bent autostruts matter
 
@@ -41,7 +33,7 @@ is then built again, on the same shape.
 
 ![The rover turning on the spot, brakes on](imgs/why-bent-autostruts-matter/4-turning-on-the-spot.gif)
 
-*KSP 1.12.5 without this mod, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes).
+*KSP 1.12.5 without this fix, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes).
 The [rollover protocol](checking-the-culprit-rollover.md#the-protocol): the rover drives away at full
 throttle, steers hard at 15 m/s, rolls over and loses parts on the way. Then, once it has landed on its
 wheels, brakes on and no control touched: one frame every 9.4 seconds, the camera fixed, over one full
@@ -72,21 +64,21 @@ the three ways out.
 
 ## The fix: autostruts set up on the original layout
 
-The mod has three modes, one or the other, set by `mode` in [Settings](#settings). Nothing is saved in any
-of them; removing the mod gives the stock behaviour back at the next load.
+The fix has three modes, one or the other, set by `mode` in [Settings](#settings). Nothing is saved in any
+of them; turning the fix off gives the stock behaviour back at the next load.
 
 **→ Full chapter: [The fix](the-fix.md)**
 
 ### `OriginalPose`
 
 **How it works.** This mode turns `AutoStrutDrift` of KSP Community Fixes off, and does its job in its
-place. For each autostrut KSP builds in flight, this mod puts the part, for that instant only, where the
+place. For each autostrut KSP builds in flight, this fix puts the part, for that instant only, where the
 vessel's original layout places it relative to the strut's anchor, sets the joint up again so that it
 takes that pose as its own, and puts the part back where it was. The joint then brings the part back to
 the vessel's own shape, in agreement with the part's other joints.
 
-**Why `AutoStrutDrift` is off.** It does the same job on the same autostruts, and this mod rewrites
-everything it sets up, so the mod takes it off when the main menu shows, before any flight. Both say so in
+**Why `AutoStrutDrift` is off.** It does the same job on the same autostruts, and this fix rewrites
+everything it sets up, so the fix takes it off when the main menu shows, before any flight. Both say so in
 `KSP.log`.
 
 **Why use it.** The stock joint stays exactly as it is, limits and springs included: giving its twist a
@@ -97,7 +89,7 @@ It is also the only mode that works without KSP Community Fixes.
 
 ### `TwistLimitKSPCF`
 
-The other way: the mod gives the twist of the autostruts `AutoStrutDrift` handles a proper range, and leaves
+The other way: the fix gives the twist of the autostruts `AutoStrutDrift` handles a proper range, and leaves
 `AutoStrutDrift` on, which then brings the parts back by itself. Those autostruts then twist as easily as
 they bend. This mode is there to show that `AutoStrutDrift` works once the limit lets it, and for the
 maintainers of KSP Community Fixes to try it in game.
@@ -120,26 +112,26 @@ vessel then twists as easily as it bends.
 A rover with its wheels autostrutted to its cabin is rolled over until it lands back on its wheels with
 two parts broken off, three times, then watched for thirty seconds, brakes on and nothing touched, on the
 heading shown by the navball. On stock, `AutoStrutDrift` of KSP Community Fixes included, all three turned
-on the spot, by 9° to 126°; with this mod, in any of its three modes, none moved. The mod's log shows the
+on the spot, by 9° to 126°; with this fix, in any of its three modes, none moved. The fix's log shows the
 wheels a few degrees away from the original layout when their autostruts were rebuilt during the rollover.
 
 **→ Full chapter: [Checking the culprit: a rollover](checking-the-culprit-rollover.md)**
 
 ## Work in progress
 
-KSP rebuilds autostruts in many more situations than a crash. Each one below is a place where this mod
+KSP rebuilds autostruts in many more situations than a crash. Each one below is a place where this fix
 changes what stock does, and so where it could break something. What you would see, and how to check it
 by hand:
 
 - **Loading a save, launching a craft.** Autostruts are built when a vessel goes off rails, while it
   settles onto its wheels or legs. A rover that turns on its own, or a craft that twists, right after a
   load or a launch, and stops after the next load, would be the same trouble. Load a wheeled craft on
-  uneven ground a few times, without this mod and with it, and watch its heading with the brakes on.
+  uneven ground a few times, without this fix and with it, and watch its heading with the brakes on.
   A first case, measured by hand: a heavy rover parked on Eve that slides with its brakes on right after a
-  load, and stays put with this mod ([save and steps](../../../ksp-auto-tests/off-rails/auto-strut/loading-bulldozer-eve/README.md)).
+  load, and stays put with this fix ([save and steps](../../../ksp-auto-tests/off-rails/auto-strut/loading-bulldozer-eve/README.md)).
 - **Large stations.** A big station that starts to sway after a load, until it breaks apart, and is fine
   after the next load, may come from the same joints. Load an autostrutted station a few times, without
-  this mod and with it, with SAS off and on.
+  this fix and with it, with SAS off and on.
 - **Docking and undocking.** Both rebuild the autostruts of both vessels. Dock and undock two
   autostrutted vessels, and look for one that keeps turning or flexing once they are apart or together.
 - **Decoupling.** A stage that separates rebuilds the autostruts of both halves. Decouple a stage from a

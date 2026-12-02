@@ -1,10 +1,10 @@
 # Checking the altimeter's drawer
 
-Part of [Brakes Button Fix](README.md). The pointer at the top of the screen, over the altimeter, opens a
-drawer under it with two buttons, *Recover* and *Space Center*; open, the drawer reaches over the left of
-the brakes button. The covered part of the brakes button is clicked, then its middle, then the drawer is
-opened again and *Space Center* clicked. Does the drawer still open, does what it covers keep the click, and
-do its buttons respond? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). The pointer at the top of the screen,
+over the altimeter, opens a drawer under it with two buttons, *Recover* and *Space Center*; open, the drawer reaches
+over the left of the brakes button. The covered part of the brakes button is clicked, then its middle, then the drawer
+is opened again and *Space Center* clicked. Does the drawer still open, does what it covers keep the click, and do its
+buttons respond? Played without this fix, then with it.
 
 ## The install
 
@@ -69,7 +69,7 @@ After the click on Space Center:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -81,31 +81,31 @@ Read off the screenshots below:
 | 4. Pointer at the top again, click on *Space Center* | — | the space centre opens |
 
 As on stock: the drawer opens, the part of the brakes button it covers stays the drawer's, and its button
-responds. The mod's log has no line saying a click went through the frame while the drawer was open.
+responds. The fix's log has no line saying a click went through the frame while the drawer was open.
 
 <p class="thumbs"><a href="imgs/checking-drawer/fix/0-flight.jpg"><img src="imgs/checking-drawer/fix/0-flight.jpg" width="96"></a> <a href="imgs/checking-drawer/fix/1-drawer-open.jpg"><img src="imgs/checking-drawer/fix/1-drawer-open.jpg" width="96"></a> <a href="imgs/checking-drawer/fix/2-click-covered-lower-left.jpg"><img src="imgs/checking-drawer/fix/2-click-covered-lower-left.jpg" width="96"></a> <a href="imgs/checking-drawer/fix/3-click-brakes-middle.jpg"><img src="imgs/checking-drawer/fix/3-click-brakes-middle.jpg" width="96"></a> <a href="imgs/checking-drawer/fix/4-space-center.jpg"><img src="imgs/checking-drawer/fix/4-space-center.jpg" width="96"></a></p>
 
 <details>
-<summary>The five screenshots, with this mod</summary>
+<summary>The five screenshots, with this fix</summary>
 
 At the start:
 
-![At the start, with this mod](imgs/checking-drawer/fix/0-flight.jpg)
+![At the start, with this fix](imgs/checking-drawer/fix/0-flight.jpg)
 
 The pointer at the top of the screen, over the altimeter:
 
-![The pointer at the top of the screen, over the altimeter, with this mod](imgs/checking-drawer/fix/1-drawer-open.jpg)
+![The pointer at the top of the screen, over the altimeter, with this fix](imgs/checking-drawer/fix/1-drawer-open.jpg)
 
 After the click on the lower left of the brakes button, the drawer open:
 
-![After the click on the lower left of the brakes button, the drawer open, with this mod](imgs/checking-drawer/fix/2-click-covered-lower-left.jpg)
+![After the click on the lower left of the brakes button, the drawer open, with this fix](imgs/checking-drawer/fix/2-click-covered-lower-left.jpg)
 
 After the click on the middle of the brakes button:
 
-![After the click on the middle of the brakes button, with this mod](imgs/checking-drawer/fix/3-click-brakes-middle.jpg)
+![After the click on the middle of the brakes button, with this fix](imgs/checking-drawer/fix/3-click-brakes-middle.jpg)
 
 After the click on Space Center:
 
-![After the click on Space Center, with this mod](imgs/checking-drawer/fix/4-space-center.jpg)
+![After the click on Space Center, with this fix](imgs/checking-drawer/fix/4-space-center.jpg)
 
 </details>

@@ -1,9 +1,10 @@
 # The runs: Suspension Colliders
 
-Part of [No More Workarounds](../../../README.md), [Suspension Colliders](../../../docs/wheels/suspension-colliders/README.md):
-the script, its output and the `KSP.log` of every session ([filtered](../../common/ground/README.md)), on stock, with
-this mod and every fix turned off but Lone Part Mass, with this mod and this fix turned off, and with this mod as
-installed. The script is in [`automation/`](automation).
+Part of [No More Workarounds](../../../README.md),
+[Suspension Colliders](../../../docs/wheels/suspension-colliders/README.md): the script, its output and the `KSP.log` of
+every session ([filtered](../../common/ground/README.md)), on stock, with this mod and every fix turned off but Lone
+Part Mass, with this mod and this fix turned off, and with this mod as installed. The script is in
+[`automation/`](automation).
 
 KSP 1.12.5 on Windows, played in French, `GameData` holding Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 KSP-Util-MCPServer, KSP Diag - Suspension, KSP Diag - Landed Vessel, and this mod or not. Each configuration is a

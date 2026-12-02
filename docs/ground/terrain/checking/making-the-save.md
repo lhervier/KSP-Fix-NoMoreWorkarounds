@@ -1,8 +1,9 @@
 # Making the save
 
-Part of [Terrain Precision Fix](../../README.md), [the ground](../README.md#checked), for [the loading protocol](loading-protocol.md): how to
-make a save of your own to play it on. The saves it was played on are in
-[`diag`](../../../../ksp-auto-tests/ground/terrain/README.md#the-loading-protocol); you only need this page to make another.
+Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [the loading
+protocol](loading-protocol.md): how to make a save of your own to play it on. The saves it was played on are in
+[`diag`](../../../../ksp-auto-tests/ground/terrain/README.md#the-loading-protocol); you only need this page to make
+another.
 
 **Two parts at least.** KSP treats a craft made of a single part apart: at every loading, it sets it back
 onto the ground itself, and the reading then mixes that move with the ground's. A capsule on a small

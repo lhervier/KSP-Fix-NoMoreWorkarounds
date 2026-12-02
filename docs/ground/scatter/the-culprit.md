@@ -1,6 +1,7 @@
 # The culprit: the scatter
 
-Part of [Terrain Precision Fix](../README.md), [the scatter](README.md#the-culprit): the stock code that places the terrain scatter on the ground, and why it draws it somewhere else at every load.
+Part of [No More Workarounds](../../../README.md), [the scatter](README.md#the-culprit): the stock code that places the
+terrain scatter on the ground, and why it draws it somewhere else at every load.
 
 Here it is straight away.
 

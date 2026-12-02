@@ -1,6 +1,6 @@
 # Performance
 
-Part of [Suspension Bounce Fix](../../wheels/README.md), [Vessel Bodies](README.md): what the mod costs, measured against the
+Part of [No More Workarounds](../../../README.md), [Vessel Bodies](README.md): what the mod costs, measured against the
 game's own wheels.
 
 The mod works at every physics step, on every wheel of every vessel in flight: it bounds each damper, reads each
@@ -109,8 +109,9 @@ one than that of the campaigns below: Intel Core i7-4790K, NVIDIA GeForce GTX 10
 French. The game's wheels alone cost there about four times what they did on the other desktop (about 1 000 µs per
 physics step on the crane at rest, against 250): no figure of this section compares with those below. `GameData`
 holding Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP-Util-MCPServer,
-[Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision),
-[KSP-Fix-AutoStrut](https://github.com/lhervier/KSP-Fix-AutoStrut) and this mod, `measureCost = true`, in three
+the [Ground](../../ground/README.md) fixes,
+[Auto Strut Fix](../../off-rails/auto-strut/README.md) and the [Wheels](../../wheels/README.md) fixes, `measureCost =
+true`, in three
 configurations:
 
 - **This mod**: its default settings.
@@ -166,8 +167,8 @@ Microseconds per physics step, range over the three runs of each run's mean:
 
 ## The campaign
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and KSP-Util-MCPServer, nothing else: no Terrain
-Precision Fix, no KSP Diag - Suspension, which do their own work at every step. My desktop, KSP **full screen** at
+KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and KSP-Util-MCPServer, nothing else: no fix of the
+ground, no KSP Diag - Suspension, which do their own work at every step. My desktop, KSP **full screen** at
 1280×720 (`FULLSCREEN = True`), vertical sync off (`SYNC_VBL = 0`), no frame limit. Each run is a fresh KSP playing
 all the scenarios by script, which checks that KSP's window is in front of every other at the start and at the stop
 of each measure.
@@ -249,15 +250,15 @@ physics step, and the frames show no difference.
 ## Keeping the cost low
 
 Two of the fixes take the vessel as one rigid body: the dampers, to know the mass the vessel sets in motion at each
-wheel ([Damper Bounce](../../wheels/damper-bounce/README.md#in-the-mods-code)), and the end-stops,
+wheel ([Damper Bounce](../../wheels/damper-bounce/README.md#in-the-fixs-code)), and the end-stops,
 to hold the wheels at the end of their travel
-([End-Stop Slide](../../wheels/end-stop-slide/README.md#in-the-mods-code)). Both need every
+([End-Stop Slide](../../wheels/end-stop-slide/README.md#in-the-fixs-code)). Both need every
 rigidbody of the vessel: a vessel at rest pays for it at every physics step, and a crane has a hundred of them. Each
 call into Unity to read a rigidbody costs, so the mod makes as few as it can.
 
 ### What is read, and when
 
-All in `VesselBodies` ([Src/VesselBodies/VesselBodies.cs](../../../Src/Common/VesselBodies/VesselBodies.cs)):
+All in `VesselBodies` ([Src/Common/VesselBodies/VesselBodies.cs](../../../Src/Common/VesselBodies/VesselBodies.cs)):
 
 - **Once per vessel and per physics step, for both fixes**: whichever asks first reads the vessel, the other uses that
   read. A shift of the floating origin within the step, which moves every part, has the vessel read again.
@@ -287,10 +288,11 @@ before, its inertia one step later.
 
 The same five scenarios as above, played by [`run-cost.py`](../../../ksp-auto-tests/common/vessel-bodies/run-cost.py) with the mod's own
 measure. `GameData` holding Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP-Util-MCPServer,
-[Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision),
-[KSP-Fix-AutoStrut](https://github.com/lhervier/KSP-Fix-AutoStrut),
+the [Ground](../../ground/README.md) fixes,
+[Auto Strut Fix](../../off-rails/auto-strut/README.md),
 [Parking Brake](https://github.com/jarosm/KSP-ParkingBrake) 0.4.4 (the saves load with it on, and the script lets it
-go), and this mod, in three configurations: the version before the shared read, the version with it, and the version
+go), and the [Wheels](../../wheels/README.md) fixes, in three configurations: the version before the shared read, the
+version with it, and the version
 with it and its fixes off. The same desktop and display settings as [the campaign](#the-campaign), KSP full
 screen, its window in front at every check. Three runs per configuration, a fresh KSP each, taken in turn; the data are
 in [`perfs/shared-read/`](../../../ksp-auto-tests/common/vessel-bodies/perfs/shared-read/).

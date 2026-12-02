@@ -1,9 +1,9 @@
 # Checking other interface scales
 
-Part of [Brakes Button Fix](README.md). The interface scale and the altimeter's own scale change the size and
-the place of the altimeter and of the three buttons. The protocol of [the three buttons](checking-buttons.md) is
-played at an interface scale of 150 %, then with the altimeter alone at 80 %. Do the buttons respond wherever
-they show? Played without this mod, then with it, in each.
+Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). The interface scale and the
+altimeter's own scale change the size and the place of the altimeter and of the three buttons. The protocol of [the
+three buttons](checking-buttons.md) is played at an interface scale of 150 %, then with the altimeter alone at 80 %. Do
+the buttons respond wherever they show? Played without this fix, then with it, in each.
 
 ## The install
 
@@ -31,7 +31,7 @@ size: the system's pointer does not follow the interface scale. A button that is
 Read off the screenshots below. For each step, the brakes button when the pointer rests on it, or which
 buttons are on after the click:
 
-| Step | 150 %, stock | 150 %, this mod | Altimeter 80 %, stock | Altimeter 80 %, this mod |
+| Step | 150 %, stock | 150 %, this fix | Altimeter 80 %, stock | Altimeter 80 %, this fix |
 |---|---|---|---|---|
 | 1. Pointer on the lower left of the brakes button | not lit, no tooltip | **lit, tooltip** | not lit, no tooltip | **lit, tooltip** |
 | 2. Pointer on its middle | lit, tooltip | lit, tooltip | lit, tooltip | lit, tooltip |
@@ -41,7 +41,7 @@ buttons are on after the click:
 | 6. Click on the lower left of the lights button | brakes, lights | brakes, lights | brakes, lights | brakes, lights |
 | 7. Click on the lower left of the gear button | all three | all three | all three | all three |
 
-At both scales, on stock, the lower left of the brakes button does not respond; with this mod, it does, and the
+At both scales, on stock, the lower left of the brakes button does not respond; with this fix, it does, and the
 two other buttons respond as on stock.
 
 ## Interface at 150 %
@@ -88,39 +88,39 @@ After the click on the lower left of the gear button:
 <p class="thumbs"><a href="imgs/checking-interface-scales/interface-150/fix/0-flight.jpg"><img src="imgs/checking-interface-scales/interface-150/fix/0-flight.jpg" width="96"></a> <a href="imgs/checking-interface-scales/interface-150/fix/1-pointer-lower-left.jpg"><img src="imgs/checking-interface-scales/interface-150/fix/1-pointer-lower-left.jpg" width="96"></a> <a href="imgs/checking-interface-scales/interface-150/fix/2-pointer-middle.jpg"><img src="imgs/checking-interface-scales/interface-150/fix/2-pointer-middle.jpg" width="96"></a> <a href="imgs/checking-interface-scales/interface-150/fix/3-click-brakes-lower-left.jpg"><img src="imgs/checking-interface-scales/interface-150/fix/3-click-brakes-lower-left.jpg" width="96"></a> <a href="imgs/checking-interface-scales/interface-150/fix/4-click-brakes-middle.jpg"><img src="imgs/checking-interface-scales/interface-150/fix/4-click-brakes-middle.jpg" width="96"></a> <a href="imgs/checking-interface-scales/interface-150/fix/5-click-brakes-lower-left-again.jpg"><img src="imgs/checking-interface-scales/interface-150/fix/5-click-brakes-lower-left-again.jpg" width="96"></a> <a href="imgs/checking-interface-scales/interface-150/fix/6-click-lights-lower-left.jpg"><img src="imgs/checking-interface-scales/interface-150/fix/6-click-lights-lower-left.jpg" width="96"></a> <a href="imgs/checking-interface-scales/interface-150/fix/7-click-gear-lower-left.jpg"><img src="imgs/checking-interface-scales/interface-150/fix/7-click-gear-lower-left.jpg" width="96"></a></p>
 
 <details>
-<summary>The eight screenshots, at 150 %, with this mod</summary>
+<summary>The eight screenshots, at 150 %, with this fix</summary>
 
 At the start:
 
-![At the start, at 150 %, with this mod](imgs/checking-interface-scales/interface-150/fix/0-flight.jpg)
+![At the start, at 150 %, with this fix](imgs/checking-interface-scales/interface-150/fix/0-flight.jpg)
 
 The pointer on the lower left of the brakes button:
 
-![The pointer on the lower left of the brakes button, at 150 %, with this mod](imgs/checking-interface-scales/interface-150/fix/1-pointer-lower-left.jpg)
+![The pointer on the lower left of the brakes button, at 150 %, with this fix](imgs/checking-interface-scales/interface-150/fix/1-pointer-lower-left.jpg)
 
 The pointer on the middle of the brakes button:
 
-![The pointer on the middle of the brakes button, at 150 %, with this mod](imgs/checking-interface-scales/interface-150/fix/2-pointer-middle.jpg)
+![The pointer on the middle of the brakes button, at 150 %, with this fix](imgs/checking-interface-scales/interface-150/fix/2-pointer-middle.jpg)
 
 After the click on the lower left of the brakes button:
 
-![After the click on the lower left of the brakes button, at 150 %, with this mod](imgs/checking-interface-scales/interface-150/fix/3-click-brakes-lower-left.jpg)
+![After the click on the lower left of the brakes button, at 150 %, with this fix](imgs/checking-interface-scales/interface-150/fix/3-click-brakes-lower-left.jpg)
 
 After the click on its middle:
 
-![After the click on its middle, at 150 %, with this mod](imgs/checking-interface-scales/interface-150/fix/4-click-brakes-middle.jpg)
+![After the click on its middle, at 150 %, with this fix](imgs/checking-interface-scales/interface-150/fix/4-click-brakes-middle.jpg)
 
 After the second click on its lower left:
 
-![After the second click on its lower left, at 150 %, with this mod](imgs/checking-interface-scales/interface-150/fix/5-click-brakes-lower-left-again.jpg)
+![After the second click on its lower left, at 150 %, with this fix](imgs/checking-interface-scales/interface-150/fix/5-click-brakes-lower-left-again.jpg)
 
 After the click on the lower left of the lights button:
 
-![After the click on the lower left of the lights button, at 150 %, with this mod](imgs/checking-interface-scales/interface-150/fix/6-click-lights-lower-left.jpg)
+![After the click on the lower left of the lights button, at 150 %, with this fix](imgs/checking-interface-scales/interface-150/fix/6-click-lights-lower-left.jpg)
 
 After the click on the lower left of the gear button:
 
-![After the click on the lower left of the gear button, at 150 %, with this mod](imgs/checking-interface-scales/interface-150/fix/7-click-gear-lower-left.jpg)
+![After the click on the lower left of the gear button, at 150 %, with this fix](imgs/checking-interface-scales/interface-150/fix/7-click-gear-lower-left.jpg)
 
 </details>
 
@@ -168,38 +168,38 @@ After the click on the lower left of the gear button:
 <p class="thumbs"><a href="imgs/checking-interface-scales/altimeter-80/fix/0-flight.jpg"><img src="imgs/checking-interface-scales/altimeter-80/fix/0-flight.jpg" width="96"></a> <a href="imgs/checking-interface-scales/altimeter-80/fix/1-pointer-lower-left.jpg"><img src="imgs/checking-interface-scales/altimeter-80/fix/1-pointer-lower-left.jpg" width="96"></a> <a href="imgs/checking-interface-scales/altimeter-80/fix/2-pointer-middle.jpg"><img src="imgs/checking-interface-scales/altimeter-80/fix/2-pointer-middle.jpg" width="96"></a> <a href="imgs/checking-interface-scales/altimeter-80/fix/3-click-brakes-lower-left.jpg"><img src="imgs/checking-interface-scales/altimeter-80/fix/3-click-brakes-lower-left.jpg" width="96"></a> <a href="imgs/checking-interface-scales/altimeter-80/fix/4-click-brakes-middle.jpg"><img src="imgs/checking-interface-scales/altimeter-80/fix/4-click-brakes-middle.jpg" width="96"></a> <a href="imgs/checking-interface-scales/altimeter-80/fix/5-click-brakes-lower-left-again.jpg"><img src="imgs/checking-interface-scales/altimeter-80/fix/5-click-brakes-lower-left-again.jpg" width="96"></a> <a href="imgs/checking-interface-scales/altimeter-80/fix/6-click-lights-lower-left.jpg"><img src="imgs/checking-interface-scales/altimeter-80/fix/6-click-lights-lower-left.jpg" width="96"></a> <a href="imgs/checking-interface-scales/altimeter-80/fix/7-click-gear-lower-left.jpg"><img src="imgs/checking-interface-scales/altimeter-80/fix/7-click-gear-lower-left.jpg" width="96"></a></p>
 
 <details>
-<summary>The eight screenshots, with the altimeter at 80 %, with this mod</summary>
+<summary>The eight screenshots, with the altimeter at 80 %, with this fix</summary>
 
 At the start:
 
-![At the start, with the altimeter at 80 %, with this mod](imgs/checking-interface-scales/altimeter-80/fix/0-flight.jpg)
+![At the start, with the altimeter at 80 %, with this fix](imgs/checking-interface-scales/altimeter-80/fix/0-flight.jpg)
 
 The pointer on the lower left of the brakes button:
 
-![The pointer on the lower left of the brakes button, with the altimeter at 80 %, with this mod](imgs/checking-interface-scales/altimeter-80/fix/1-pointer-lower-left.jpg)
+![The pointer on the lower left of the brakes button, with the altimeter at 80 %, with this fix](imgs/checking-interface-scales/altimeter-80/fix/1-pointer-lower-left.jpg)
 
 The pointer on the middle of the brakes button:
 
-![The pointer on the middle of the brakes button, with the altimeter at 80 %, with this mod](imgs/checking-interface-scales/altimeter-80/fix/2-pointer-middle.jpg)
+![The pointer on the middle of the brakes button, with the altimeter at 80 %, with this fix](imgs/checking-interface-scales/altimeter-80/fix/2-pointer-middle.jpg)
 
 After the click on the lower left of the brakes button:
 
-![After the click on the lower left of the brakes button, with the altimeter at 80 %, with this mod](imgs/checking-interface-scales/altimeter-80/fix/3-click-brakes-lower-left.jpg)
+![After the click on the lower left of the brakes button, with the altimeter at 80 %, with this fix](imgs/checking-interface-scales/altimeter-80/fix/3-click-brakes-lower-left.jpg)
 
 After the click on its middle:
 
-![After the click on its middle, with the altimeter at 80 %, with this mod](imgs/checking-interface-scales/altimeter-80/fix/4-click-brakes-middle.jpg)
+![After the click on its middle, with the altimeter at 80 %, with this fix](imgs/checking-interface-scales/altimeter-80/fix/4-click-brakes-middle.jpg)
 
 After the second click on its lower left:
 
-![After the second click on its lower left, with the altimeter at 80 %, with this mod](imgs/checking-interface-scales/altimeter-80/fix/5-click-brakes-lower-left-again.jpg)
+![After the second click on its lower left, with the altimeter at 80 %, with this fix](imgs/checking-interface-scales/altimeter-80/fix/5-click-brakes-lower-left-again.jpg)
 
 After the click on the lower left of the lights button:
 
-![After the click on the lower left of the lights button, with the altimeter at 80 %, with this mod](imgs/checking-interface-scales/altimeter-80/fix/6-click-lights-lower-left.jpg)
+![After the click on the lower left of the lights button, with the altimeter at 80 %, with this fix](imgs/checking-interface-scales/altimeter-80/fix/6-click-lights-lower-left.jpg)
 
 After the click on the lower left of the gear button:
 
-![After the click on the lower left of the gear button, with the altimeter at 80 %, with this mod](imgs/checking-interface-scales/altimeter-80/fix/7-click-gear-lower-left.jpg)
+![After the click on the lower left of the gear button, with the altimeter at 80 %, with this fix](imgs/checking-interface-scales/altimeter-80/fix/7-click-gear-lower-left.jpg)
 
 </details>

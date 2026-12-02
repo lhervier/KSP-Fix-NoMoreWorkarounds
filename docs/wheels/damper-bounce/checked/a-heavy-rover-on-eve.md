@@ -1,13 +1,13 @@
 # A heavy rover on Eve
 
-Part of [Suspension Bounce Fix](../../README.md), [Damper Bounce](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md), [Damper Bounce](../README.md#checking-the-culprit):
 [a damper too strong for what it moves in a step](../a-damper-too-strong-for-what-it-moves.md), here a heavy
 rover whose wheels hang from light trusses.
 
 ## The saves
 
 Two saves of the same rover, at rest on Eve: a Mk2 lander can, three ore tanks, six TR-2L wheels each at the end of a
-truss, 26 parts. Its suspensions were never set: without this mod, the game sets them; with it, the mod sets them as
+truss, 26 parts. Its suspensions were never set: without this fix, the game sets them; with it, the fix sets them as
 the save loads, from the rover's mass shared equally among its wheels
 ([Suspensions never set](../../fixed-tuning/README.md#suspensions-never-set)). Copy the saves into the folder of a
 sandbox game, under `saves`.
@@ -24,17 +24,17 @@ Load a save from the quickload menu (Alt+F9 by default), and watch the rover.
 
 <table>
 <tr>
-<td width="50%"><img src="../imgs/bulldozer-stock-eve.gif" alt="The bulldozer loaded on Eve, without this mod"></td>
-<td width="50%"><img src="../imgs/bulldozer-modded-eve.gif" alt="The bulldozer loaded on Eve, with this mod"></td>
+<td width="50%"><img src="../imgs/bulldozer-stock-eve.gif" alt="The bulldozer loaded on Eve, without this fix"></td>
+<td width="50%"><img src="../imgs/bulldozer-modded-eve.gif" alt="The bulldozer loaded on Eve, with this fix"></td>
 </tr>
 <tr>
 <td valign="top"><em>KSP 1.12.5, KSP Community Fixes and KSP-Mod-Bulldozer: the bulldozer.</em></td>
-<td valign="top"><em>KSP 1.12.5, KSP Community Fixes, KSP-Mod-Bulldozer and this mod: the bulldozer.</em></td>
+<td valign="top"><em>KSP 1.12.5, KSP Community Fixes, KSP-Mod-Bulldozer and this fix: the bulldozer.</em></td>
 </tr>
 </table>
 
-Without this mod, the rover hops on its wheels as soon as physics starts, and its wheels break as they come down.
-With this mod, it stays on its wheels.
+Without this fix, the rover hops on its wheels as soon as physics starts, and its wheels break as they come down.
+With this fix, it stays on its wheels.
 
 ## By script
 
@@ -46,15 +46,15 @@ With this mod, it stays on its wheels.
     python check.py bulldozer-eve --folder <your sandbox game> --ksp <your KSP folder> --trials 3 --label stock
 
 Played three times in each configuration, KSP 1.12.5, KSP Community Fixes,
-[Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision),
-[KSP-Fix-AutoStrut](https://github.com/lhervier/KSP-Fix-AutoStrut) and
-[Physics Easing Fix](https://github.com/lhervier/KSP-Fix-PhysicsEasing), without
-[Parking Brake](https://github.com/jarosm/KSP-ParkingBrake), which this mod is not compatible with, and, for the
-bulldozer, KSP-Mod-Bulldozer: without this mod; with it and its default settings; and with Fixed Tuning alone,
+the [Ground](../../../ground/README.md) fixes,
+[Auto Strut Fix](../../../off-rails/auto-strut/README.md) and
+[Physics Easing Fix](../../../stock-workarounds/physics-easing/README.md), without
+[Parking Brake](https://github.com/jarosm/KSP-ParkingBrake), which this fix is not compatible with, and, for the
+bulldozer, KSP-Mod-Bulldozer: without this fix; with it and its default settings; and with Fixed Tuning alone,
 `enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node in the mod's `settings.cfg`. Physics Easing Fix holds the rover still
 as it loads, and lets it go once its wheels hold it.
 
-| | Without this mod | Fixed Tuning alone | This mod |
+| | Without this fix | Fixed Tuning alone | This fix |
 |---|---|---|---|
 | **Heavy rover**: top speed over the ground | 2.6 to 4.5 m/s | 1.7 to 2.8 m/s | 0.01 m/s |
 | Time with no wheel on the ground | 14 to 17 % | 3 to 9 % | 0 |
@@ -67,4 +67,4 @@ as it loads, and lets it go once its wheels hold it.
 | Speed over the last 10 s | up to 0.15, 59 and 9.2 mm/s | up to 0.41, 2.0 and 1.8 m/s | up to 0.5 mm/s |
 | `KSP.log` | `Hit Eve … at 25.1 to 168.5 m.s and damaged wheel.`, 3 trials out of 3 | `Hit Eve … at 101.3 to 104.8 m.s and damaged wheel.`, 1 trial out of 3 | nothing |
 
-Without this mod, both are let go at rest on their wheels, and hop all the same.
+Without this fix, both are let go at rest on their wheels, and hop all the same.

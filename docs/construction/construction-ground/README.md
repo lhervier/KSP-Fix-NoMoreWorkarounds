@@ -1,15 +1,16 @@
 # Construction Ground Fix
 
-A Kerbal Space Program mod that stops an engineer in EVA Construction Mode from moving a part into
+[← No More Workarounds](../../../README.md)
+
+A fix for stock KSP 1.12 that stops an engineer in EVA Construction Mode from moving a part into
 the ground. Nothing in the game refuses it, and the damage only shows up on the next reload, when KSP
 tries to put the vessel back above the surface.
 
-It works on its own, and is best paired with
-[TerrainPrecisionFix](https://github.com/lhervier/KSP-Fix-TerrainPrecision): see
-[Works best with TerrainPrecisionFix](#works-best-with-terrainprecisionfix).
+It works on its own, and best with two other fixes of this mod, on by default: see [Works best with Terrain and Ground
+Anchor](#works-best-with-terrain-and-ground-anchor).
 
-EVA Construction Mode has other stock bugs, which this mod does not fix. Parts that pass through the ground
-after a change of tool are fixed by [Construction Collider Fix](https://github.com/lhervier/KSP-Fix-ConstructionCollider): see
+EVA Construction Mode has other stock bugs, which this fix leaves alone. Parts that pass through the ground
+after a change of tool are fixed by [Construction Collider Fix](../construction-collider/README.md): see
 [Parts that pass through the ground after a change of tool](#parts-that-pass-through-the-ground-after-a-change-of-tool).
 Parts that come back slightly moved or turned after a reload, and a few smaller defects, are listed with the test
 planned for each in [Work in progress](#work-in-progress).
@@ -74,11 +75,11 @@ mid-air, and the whole structure hangs several meters above Minmus.
 
 ## The fix
 
-This mod attacks the problem at the source: rather than repairing the vessel on reload, it makes the
+This fix attacks the problem at the source: rather than repairing the vessel on reload, it makes the
 invalid placement impossible in the first place. Step 4 above simply cannot happen — the part refuses
 to go below the surface, so the reloaded structure is exactly the one that was built.
 
-While EVA Construction Mode is on, the mod watches every part being moved or rotated with the gizmos of
+While EVA Construction Mode is on, the fix watches every part being moved or rotated with the gizmos of
 the Move and Rotate tools and **truncates** the requested move: the part travels up to the real ground
 contact, and stops there. A kerbal stops it the same way.
 
@@ -94,40 +95,39 @@ it touches the ground or a kerbal (it turns red).
 - The move is truncated rather than refused, so a part always ends up in contact with the ground
   instead of anywhere above it.
 
-## Works best with TerrainPrecisionFix
+## Works best with Terrain and Ground Anchor
 
-This mod stops a part at the ground it touches while it is being placed. It does that on its own,
-with or without any other mod. But two stock behaviours, which have nothing to do with placing parts,
-can still move what you built at the next load, and this mod cannot do anything about them.
-[TerrainPrecisionFix](https://github.com/lhervier/KSP-Fix-TerrainPrecision) fixes both.
+This fix stops a part at the ground it touches while it is being placed. It does that on its own, with or without any
+other fix. But two stock behaviours, which have nothing to do with placing parts, can still move what you built at the
+next load, and this fix cannot do anything about them. Two other fixes of this mod take them away.
 
-**The ground does not come back at the same height.** KSP builds the ground again at every load, and
-every time it lands at a slightly different height. A part this mod stopped right on the surface can
-then come back slightly buried or slightly above it, and a large base can be strained at the first
-physics frame. TerrainPrecisionFix rebuilds the ground at the very same height every time, so a part
-stays where it was placed.
+**The ground does not come back at the same height.** KSP builds the ground again at every load, and every time it lands
+at a slightly different height. A part this fix stopped right on the surface can then come back slightly buried or
+slightly above it, and a large base can be strained at the first physics frame.
+[Terrain](../../ground/terrain/README.md) rebuilds the ground at the very same height every time, so a part stays where
+it was placed.
 
-→ [Why the moving ground matters](https://github.com/lhervier/KSP-Fix-TerrainPrecision/blob/main/docs/how-ksp-builds-the-ground/README.md#why-the-moving-ground-matters)
+→ [Why the moving ground matters](../../ground/how-ksp-builds-the-ground/README.md#why-the-moving-ground-matters)
 
 **An anchored base is lifted at load.** KSP raises a vessel built on a ground anchor when it loads it,
 and the anchor, riveted to the ground, holds it there: the anchor's spikes come out of the ground, and
 a base can end up hanging in the air. This happens however carefully the parts were placed.
-TerrainPrecisionFix loads an anchored base where it was saved.
+[Ground Anchor](../ground-anchor/README.md) loads an anchored base where it was saved.
 
-→ [The ground anchor](https://github.com/lhervier/KSP-Fix-TerrainPrecision/blob/main/docs/ground-anchor/README.md)
+→ [The ground anchor](../ground-anchor/README.md)
 
-Earlier versions of this mod kept anchored bases in place themselves, with a *Keep anchored bases in
-place* setting. That job is now TerrainPrecisionFix's, and the setting is gone.
+Earlier versions of this fix kept anchored bases in place themselves, with a *Keep anchored bases in place* setting.
+That job is now Ground Anchor's, and the setting is gone.
 
 ## Parts that pass through the ground after a change of tool
 
 A part placed against the ground (the "legs" of a girder structure) can pass through it as soon as the structure
 presses on it, until the game is saved and reloaded. It happens to a part selected with the Rotate tool, then moved
 with the Move tool without being deselected in between, or the other way round: switching tools records its
-colliders while they are triggers, and the part is released as a trigger, colliding with nothing. This mod is not
+colliders while they are triggers, and the part is released as a trigger, colliding with nothing. This fix is not
 involved: it stops the part at the ground whether its colliders are triggers or not.
 
-[Construction Collider Fix](https://github.com/lhervier/KSP-Fix-ConstructionCollider) fixes it, and shows it on a stand whose leg is switched between
+[Construction Collider Fix](../construction-collider/README.md) fixes it, and shows it on a stand whose leg is switched between
 tools: without that fix, the stand falls over the leg; with it, the leg holds.
 
 ## Work in progress
@@ -138,8 +138,8 @@ a reload.
 
 Reading the game's code for EVA Construction Mode (KSP 1.12) points to the stock bugs below. **None of
 them has been measured in game yet**: each one is a suspicion, given with the test that should confirm or
-rule it out. This mod does not fix any of them today. All tests are played in a sandbox save, by hand,
-first **without this mod**, since they are about stock behaviour, then with it, to check that it changes
+rule it out. This fix does not fix any of them today. All tests are played in a sandbox save, by hand,
+first **without this fix**, since they are about stock behaviour, then with it, to check that it changes
 nothing.
 
 ### 1. An edited part comes back slightly moved or turned after a reload
@@ -217,7 +217,7 @@ moves, the suspicion is confirmed. Control run: the same click in *Local* mode.
 - **Changing tool or closing EVA Construction Mode in the middle of a drag** could leave the part where it
   was dragged on screen while the save keeps its previous pose.
 
-### What this mod could do about it
+### What this fix could do about it
 
 The first bug could be worked around from here: compute the edited part's stored pose from its parent's stored
 pose rather than from the live, bent structure. Nothing is decided until the tests above have been played.

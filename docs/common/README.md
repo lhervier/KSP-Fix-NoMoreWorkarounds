@@ -1,6 +1,6 @@
 # What the fixes share
 
-Part of [Terrain Precision Fix](../ground/README.md): what holds for every fix of this mod at once — what
+Part of [No More Workarounds](../../README.md): what holds for every fix of this mod at once — what
 they cost, how to set them, and the tests that cover them all.
 
 ## Performance
@@ -18,7 +18,7 @@ yet.
 
 ## Settings
 
-Each fix of Terrain Precision Fix has its node in `settings.cfg`, with `enabled`, on by default, and `logLevel`.
+Each fix of this mod has its node in `settings.cfg`, with `enabled`, on by default, and `logLevel`.
 
 **→ Full chapter: [Settings](settings.md)**
 

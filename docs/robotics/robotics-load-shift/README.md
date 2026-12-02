@@ -1,10 +1,12 @@
 # Robotics Load Shift Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one source file. It is a mod of its own,
-built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players
-run, and it completes its `RoboticsDrift` patch. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one source file. It is built on top of [KSP
+Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run, and it completes its
+`RoboticsDrift` patch. Here is what it fixes:
 
 > **On load, a robotic part can move while its vessel is still on rails.** A piston stretched by its load, a hinge
 > bent under an arm, springs back towards its target before physics starts. KSP Community Fixes' `RoboticsDrift`,
@@ -15,15 +17,9 @@ run, and it completes its `RoboticsDrift` patch. Here is what it fixes:
 It keeps the moving part of every robotic part still while its vessel loads, as the rest of the vessel is. It removes
 that motion, not every hop of a heavily loaded vessel at load: see [Limits](#limits).
 
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-is one postfix you can read in a minute.
-
 ## Why it matters
 
-To be honest, this mod changes something only in edge cases, and they mostly show up the same way: a rover or a
+To be honest, this fix changes something only in edge cases, and they mostly show up the same way: a rover or a
 base, standing on the ground, that is pushed into it or thrown up when it loads. Most vessels with robotic parts
 will load exactly as they do without it.
 
@@ -32,11 +28,11 @@ never exactly at its target: its motor is a spring, and the load bends it, by as
 usually millimetres. Between two heavy masses, though, the physics engine holds the light robotic part much more
 loosely than it is asked to: the spring it ends up with is much softer than its settings say, and the robotic part
 stays centimetres away from its target. The game saves it there, bent, and the saved game is right. It is that gap
-that the robotic part closes while its vessel loads, and that this mod keeps.
+that the robotic part closes while its vessel loads, and that this fix keeps.
 
 **An example: a crane holding a tanker.** On this crane, of about 14 t, a tanker of about 19.5 t hangs from a 1P4
 piston, a part of 48 kg, unlocked, with its motor at full power. Its part action window shows the gap: a target
-extension of 0.07 m, a current extension of 0.19 m. Without this mod, the piston closes these 12 cm while the vessel
+extension of 0.07 m, a current extension of 0.19 m. Without this fix, the piston closes these 12 cm while the vessel
 is still on rails, and the crane, carried along, comes back with its wheels 12 cm in the ground before physics
 starts. With it, the piston loads at the extension its window shows.
 
@@ -96,19 +92,19 @@ packed vessel is placed from these new positions.
 ## Checking the culprit
 
 The crane, without its wheels, is saved at rest, then loaded again held on rails by [KSP Diag - On
-Rails](https://github.com/lhervier/KSP-Diag-OnRails). Without this mod, its tanks stand about 61.5 mm deeper in
+Rails](https://github.com/lhervier/KSP-Diag-OnRails). Without this fix, its tanks stand about 61.5 mm deeper in
 the ground than with it: the 0.06 m gap its piston showed before saving.
 
 **→ Full chapter: [Checking the culprit: the crane held on rails](checking-the-culprit-crane.md)**
 
 ## The fix
 
-One patch, with its switch in [Settings](#settings), on by default. Nothing is saved; removing the mod gives the
+One patch, with its switch in [Settings](#settings), on by default. Nothing is saved; turning the fix off gives the
 behaviour without it back at once.
 
 - **`RoboticsLoadShift`.** A postfix of `BaseServo.OnStartBeforePartAttachJoint` turns the moving part back to
   kinematic when its part is packed. `Part.Unpack` frees it with the rest of the part when physics starts, as it does
-  without the mod. Every robotic part goes through this method: pistons, hinges, rotation servos and rotors.
+  without the fix. Every robotic part goes through this method: pistons, hinges, rotation servos and rotors.
 
 A robotic part started while its vessel is not packed is left to the stock code. If the stock method is missing,
 nothing is patched, with an error in `KSP.log`.
@@ -121,7 +117,7 @@ when the game was saved: physics starts from it, as if the vessel had never been
 
 ## Limits
 
-**This mod removes the shift, not every hop at load.** Two other stock behaviours can make a heavily loaded vessel
+**This fix removes the shift, not every hop at load.** Two other stock behaviours can make a heavily loaded vessel
 hop when it loads, with or without it:
 
 - **A saved vessel keeps the shape it was built with, not the shape its joints were bent into.** `ProtoPartSnapshot`
@@ -136,19 +132,19 @@ Setting the load down before saving avoids all three.
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
 - **A hinge bent by its load.** Hold a heavy part at the end of an arm on an unlocked hinge, on the ground, with the
-  root of the vessel on the hinge's moving side, then save and load. Without the mod, the rest of the vessel should
-  be rotated by the bend when it loads; with the mod, nothing should move.
+  root of the vessel on the hinge's moving side, then save and load. Without the fix, the rest of the vessel should
+  be rotated by the bend when it loads; with the fix, nothing should move.
 - **A rotation servo or a rotor under load**, the same way.
 - **A robotic part moving when the game is saved.** Save while a piston extends, and load: it should go on
-  extending to its target, with the mod as without.
-- **A vessel that comes within the physics range** with a loaded robotic part: it should not jump, with the mod.
-- **A locked robotic part** should behave as without the mod.
+  extending to its target, with the fix as without.
+- **A vessel that comes within the physics range** with a loaded robotic part: it should not jump, with the fix.
+- **A locked robotic part** should behave as without the fix.
 - **A robotic part placed in EVA construction mode**, and **a vessel with robotic parts that docks**, should behave as
-  without the mod.
+  without the fix.
 
 ## Installing
 
@@ -175,5 +171,5 @@ RoboticsLoadShift
 ```
 
 - With `enabled = false`, nothing is patched: a loaded robotic part springs back while its vessel
-  loads, as without the mod.
+  loads, as without the fix.
 - At `Debug`, the fix writes one line per robotic part kept still, each time its vessel loads.

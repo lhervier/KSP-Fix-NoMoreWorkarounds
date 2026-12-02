@@ -10,13 +10,13 @@ touches the ground. Here is what it fixes:
 <table>
 <tr>
 <td width="33%"><img src="imgs/tracking-station-stock.jpg" alt="The tracking station after the save is played on stock: both wheels on a sub-orbital trajectory"></td>
-<td width="33%"><img src="imgs/tracking-station-no-fix.jpg" alt="The same with this mod, this fix turned off: both wheels on a sub-orbital trajectory"></td>
-<td width="33%"><img src="imgs/tracking-station-fix.jpg" alt="The same with this mod: both wheels landed on the Mun"></td>
+<td width="33%"><img src="imgs/tracking-station-no-fix.jpg" alt="The same with this fix, this fix turned off: both wheels on a sub-orbital trajectory"></td>
+<td width="33%"><img src="imgs/tracking-station-fix.jpg" alt="The same with this fix: both wheels landed on the Mun"></td>
 </tr>
 <tr>
 <td valign="top"><em>On stock.</em></td>
-<td valign="top"><em>With this mod, <code>enabled = false</code> in the <code>LiftedWheelContact</code> node.</em></td>
-<td valign="top"><em>With this mod and its default settings.</em></td>
+<td valign="top"><em>With this fix, <code>enabled = false</code> in the <code>LiftedWheelContact</code> node.</em></td>
+<td valign="top"><em>With this fix and its default settings.</em></td>
 </tr>
 </table>
 
@@ -55,7 +55,7 @@ and is SUB_ORBITAL, or FLYING in an atmosphere, until the end of the frame.
 ## Checking the culprit
 
 The case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-on stock, with this mod and this fix turned off, and with this mod. It was played with KSP's terrain detail on *High*
+on stock, with this fix and this fix turned off, and with this fix. It was played with KSP's terrain detail on *High*
 (*Settings*, *Graphics*): loaded at another detail, its save puts the parts on a ground a little off.
 
 ### A lone wheel resting on the Mun
@@ -63,8 +63,8 @@ on stock, with this mod and this fix turned off, and with this mod. It was playe
 The save of six parts lying alone on the Mun, two of them TR-2L wheels, loaded and left to run for 30 seconds before
 the tracking station saves it and lists it. On stock, the wheels are thrown up as the save loads, bounce, and land
 on their brackets: five times out of six they are saved on a sub-orbital trajectory, four of them while the game
-holds them landed. With this mod and this fix turned off, they rest on their brackets, their tyres in the air:
-six out of six. With this mod, none: they are landed on the Mun.
+holds them landed. With this fix and this fix turned off, they rest on their brackets, their tyres in the air:
+six out of six. With this fix, none: they are landed on the Mun.
 
 **→ Full chapter: [A lone wheel resting on the Mun](checked/a-lone-wheel-resting-on-the-mun.md)**
 
@@ -77,7 +77,7 @@ ground, and the vessel its situation.
 
 The `LiftedWheelContact` node of the mod's `settings.cfg` file turns this fix off.
 
-### In the mod's code
+### In the fix's code
 
 The fix is in [Src/Wheels/LiftedWheelContact/LiftedWheelContact.cs](../../../Src/Wheels/LiftedWheelContact/LiftedWheelContact.cs):
 a prefix of `ModuleWheelBase.LandingDetectionUpdate`, which runs at each physics step of each wheel, before it reads
@@ -116,12 +116,12 @@ slip, which a wheel in the air now reads as zero instead of the slip of its last
 ## Checked
 
 The case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-on stock, with this mod and this fix turned off, and with this mod.
+on stock, with this fix and this fix turned off, and with this fix.
 
 ### A lone wheel resting on the Mun
 
 Two TR-2L wheels lying alone on the Mun, saved by the tracking station after 30 seconds, three times in each install:
 on a sub-orbital trajectory five times out of six on stock, six out of six with this fix turned off, never with this
-mod.
+fix.
 
 **→ Full chapter: [A lone wheel resting on the Mun](checked/a-lone-wheel-resting-on-the-mun.md)**

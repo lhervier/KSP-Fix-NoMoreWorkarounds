@@ -1,9 +1,9 @@
 # The protocol: the scatter, load after load
 
-Part of [Terrain Precision Fix](../../README.md), [the scatter](../README.md#checked), for [Checking the scatter: loading the same save](loading.md): how the scatter around a landed craft is
-read by [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter), load after load. What each
-reading is, and what a record holds line by line, are in
-[its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md). The
+Part of [No More Workarounds](../../../../README.md), [the scatter](../README.md#checked), for [Checking the scatter:
+loading the same save](loading.md): how the scatter around a landed craft is read by [KSP Diag -
+Scatter](https://github.com/lhervier/KSP-Diag-Scatter), load after load. What each reading is, and what a record holds
+line by line, are in [its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md). The
 protocol is the same on stock, with this mod, and with its scatter fix turned off.
 
 ## The saves

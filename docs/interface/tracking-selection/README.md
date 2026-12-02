@@ -1,23 +1,17 @@
 # Tracking Selection Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, in two short source files. It is a
-mod of its own, built on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
-Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, in two short source files. It is built on top
+of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what
+it fixes:
 
 > **In the tracking station, after a vessel is terminated or recovered, or a filter changes the list, the top
 > row of the list looks selected while nothing is, and a click on it does nothing.** And when a filter hides
 > the selected vessel, that vessel stays selected: *Fly* and *Terminate* act on a vessel the list no longer
 > shows, while another row looks selected.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named on this page, every check
-below is read on screenshots of the game, taken by a public script that plays its protocol, and the fix is
-two short files you can read in a few minutes.
 
 ## Why it matters
 
@@ -28,7 +22,7 @@ many times it is clicked. Below, two vessels, Capsule selected, then terminated:
 
 <img src="imgs/why-it-matters/terminate-1-capsule-selected.jpg" width="400" alt="Capsule selected: its row dark, the Fly and Terminate buttons lit, ringed"> <img src="imgs/why-it-matters/terminate-2-capsule-terminated.jpg" width="400" alt="After Terminate: Puceron alone, its row dark, the buttons grey, ringed">
 
-*KSP 1.12.5 without this mod, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
+*KSP 1.12.5 without this fix, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
 in French, in a 1280 × 720 window, in the tracking station of
 [tracking-selection-two.sfs](../../../ksp-auto-tests/interface/tracking-selection/tracking-selection-two.sfs), a sandbox game with two vessels around Kerbin:
 Capsule, a ship, and Puceron, a probe. Capsule clicked, then terminated. Rings drawn on the screenshots.*
@@ -80,10 +74,10 @@ Each row of the list is a `Toggle` (`TrackingStationWidget.toggle`), and the row
 
 ## The fix
 
-Two patches, each with its own switch in [Settings](#settings), on by default. Nothing is saved; removing the
-mod gives the stock behaviour back at once.
+Two patches, each with its own switch in [Settings](#settings), on by default. Nothing is saved; turning the
+fix off gives the stock behaviour back at once.
 
-- **`releaseRemovedRows`.** After `TrackingStationWidget.Terminate`, the mod sets the removed row's
+- **`releaseRemovedRows`.** After `TrackingStationWidget.Terminate`, the fix sets the removed row's
   `toggle.group` to null. When Unity destroys the row, `Toggle.OnDestroy` has no group to check, and the new
   list keeps no row on when no vessel is selected, as it does when the tracking station opens. A click on any
   row then selects its vessel. The group still never lets its lit row go off: a click on the selected row
@@ -97,7 +91,7 @@ mod gives the stock behaviour back at once.
   vessel of a row that is on but not selected; the top row would still look selected while nothing is.
 
 - **`deselectHiddenVessel`.** Before `SpaceTracking.ConstructUIList`, when `MapViewFiltering.CheckAgainstFilter`
-  says the filters hide the selected vessel, the mod calls `SpaceTracking.SetVessel(null, true)`, as *End
+  says the filters hide the selected vessel, the fix calls `SpaceTracking.SetVessel(null, true)`, as *End
   Track* does for a vessel that leaves the list but stays in the game. *Fly*, *Recover* and *Terminate* go
   grey until a vessel of the list is clicked. A vessel selected by its icon while the list does not show it
   (an untracked object) is left alone, as long as the filters do not hide it.
@@ -106,7 +100,7 @@ mod gives the stock behaviour back at once.
 
 The list shows Capsule on top, then Puceron and three other vessels, none selected. Puceron is clicked,
 terminated, then the top row is clicked. On stock, the top row, Capsule, comes back dark with nothing selected,
-and the click changes nothing; with this mod, no row is dark, and the click selects Capsule.
+and the click changes nothing; with this fix, no row is dark, and the click selects Capsule.
 
 **→ Full chapter: [Checking Terminate](checking-terminate.md)**
 
@@ -114,7 +108,7 @@ and the click changes nothing; with this mod, no row is dark, and the click sele
 
 The list shows Capsule on top and, among the vessels below, a rover on the runway, none selected. The rover is
 clicked, recovered, then the top row is clicked. On stock, the top row comes back dark with nothing selected, and
-the click changes nothing; with this mod, the click selects Capsule.
+the click changes nothing; with this fix, the click selects Capsule.
 
 **→ Full chapter: [Checking Recover](checking-recover.md)**
 
@@ -122,7 +116,7 @@ the click changes nothing; with this mod, the click selects Capsule.
 
 The list shows Capsule on top and a tracked asteroid at the bottom, none selected. The asteroid is clicked, its
 tracking ended, then the top row is clicked. On stock, the top row comes back dark with nothing selected, and the
-click changes nothing; with this mod, the click selects Capsule.
+click changes nothing; with this fix, the click selects Capsule.
 
 **→ Full chapter: [Checking End Track](checking-end-track.md)**
 
@@ -130,7 +124,7 @@ click changes nothing; with this mod, the click selects Capsule.
 
 The list shows Capsule on top, none selected. An untracked asteroid, which has no row, is lost while the tracking
 station is open; then the top row is clicked. On stock, the top row turns dark by itself, and the click changes
-nothing; with this mod, it stays light, and the click selects Capsule.
+nothing; with this fix, it stays light, and the click selects Capsule.
 
 **→ Full chapter: [Checking an object lost](checking-lost-object.md)**
 
@@ -138,13 +132,13 @@ nothing; with this mod, it stays light, and the click selects Capsule.
 
 The list shows Capsule, the only ship, on top, and below it Quad-Rocket, a station, none selected. Quad-Rocket is
 clicked, ships alone are shown, the top row is clicked, then *Fly*. On stock, Quad-Rocket stays selected and the
-flight opens on it; with this mod, it is deselected, the click selects Capsule, and the flight opens on Capsule.
+flight opens on it; with this fix, it is deselected, the click selects Capsule, and the flight opens on Capsule.
 
 **→ Full chapter: [Checking a filter](checking-filter.md)**
 
 ## Checked: the clicks that already worked
 
-A row is clicked, clicked again, and another one double-clicked. On stock as with this mod, the click selects
+A row is clicked, clicked again, and another one double-clicked. On stock as with this fix, the click selects
 the vessel, the second click leaves it selected, and the double click flies the other vessel.
 
 **→ Full chapter: [Checking the clicks that already worked](checking-clicks.md)**
@@ -152,24 +146,24 @@ the vessel, the second click leaves it selected, and the double click flies the 
 ## Checked: Tracking Station Evolved
 
 Tracking Station Evolved hides the station's list and shows its own rows, which pass clicks on to the hidden ones.
-Without this mod, the defect shows there too, on Capsule's row, after each trigger above; with it, every protocol
+Without this fix, the defect shows there too, on Capsule's row, after each trigger above; with it, every protocol
 passes.
 
 **→ Full chapter: [Checking Tracking Station Evolved](checking-tracking-station-evolved.md)**
 
 ## Work in progress
 
-What a player would see if this mod broke something, and how to try it by hand, with the mod and without:
+What a player would see if this fix broke something, and how to try it by hand, with the fix and without:
 
-- **A list longer than the screen.** The rows of a long list scroll. If the mod broke them, a row scrolled
+- **A list longer than the screen.** The rows of a long list scroll. If the fix broke them, a row scrolled
   into view would not respond to a click, or two rows would look selected. With some fifteen tracked vessels,
   terminate one, scroll down, click a row near the bottom, then one near the top.
 - **Missions of Making History.** The tracking station of a mission switches between its tracked objects and
-  its mission objectives, and rebuilds the list on its own. If the mod broke them, a row would not respond
+  its mission objectives, and rebuilds the list on its own. If the fix broke them, a row would not respond
   after switching tabs. Play a mission with several vessels, open the tracking station, switch to the
   objectives and back, terminate a vessel, then click the top row.
 - **An asteroid found while the tracking station is open.** Finding one rebuilds the list as losing one does.
-  If the mod broke it, the new asteroid's row or the top row would not respond. In a new sandbox game, open the
+  If the fix broke it, the new asteroid's row or the top row would not respond. In a new sandbox game, open the
   tracking station at once and wait, nothing selected, until the game logs `[AsteroidSpawner]: New object found`,
   then click the top row.
 - **Other mods that add to the tracking station.** Besides

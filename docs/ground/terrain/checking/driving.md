@@ -1,8 +1,8 @@
 # Checking the ground: driving on while the world moves
 
-Part of [Terrain Precision Fix](../../README.md), [the ground](../README.md#checked): the measurements that check [its culprit](../the-culprit.md), under a rover that keeps driving on the
-grass while the game moves its whole world, on stock and with this mod, on Kerbin and on Earth in Real
-Solar System. The install and the instruments are described in
+Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked): the measurements that check
+[its culprit](../the-culprit.md), under a rover that keeps driving on the grass while the game moves its whole world, on
+stock and with this fix, on Kerbin and on Earth in Real Solar System. The install and the instruments are described in
 [the checks of the ground](../README.md#checked).
 
 Every 500 m the craft you fly travels, KSP moves the floating origin back onto it, and with it the
@@ -14,7 +14,7 @@ metres after it, and the same few metres farther on with no shift, which measure
 do on their own. A shift counts when the first change is at least three times the second. It is
 [the driving protocol](driving-protocol.md), on its two saves, played by its script,
 [`run-driving.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-driving.py):
-one run of three shifts on each body, without this mod and with it.
+one run of three shifts on each body, without this fix and with it.
 
 **→ Full chapter: [The protocol: driving on while the world moves](driving-protocol.md)**
 
@@ -36,20 +36,20 @@ computes for that spot — in millimetres:
 | 3 | −437.069 | −461.733 | −456.077 | **−24.665** | +5.656 | yes |
 
 <p class="thumbs">
-<a href="../imgs/checking/driving/diag3-stock.png"><img src="../imgs/checking/driving/diag3-stock.png" alt="One run on Kerbin without this mod, read by Diag FloatingOrigin: nine lines, three shifts" width="96"></a>
-<a href="../imgs/checking/driving/diag2-stock.png"><img src="../imgs/checking/driving/diag2-stock.png" alt="One run on Kerbin without this mod, read by Diag TerrainHeight: nine lines, three shifts" width="96"></a>
+<a href="../imgs/checking/driving/diag3-stock.png"><img src="../imgs/checking/driving/diag3-stock.png" alt="One run on Kerbin without this fix, read by Diag FloatingOrigin: nine lines, three shifts" width="96"></a>
+<a href="../imgs/checking/driving/diag2-stock.png"><img src="../imgs/checking/driving/diag2-stock.png" alt="One run on Kerbin without this fix, read by Diag TerrainHeight: nine lines, three shifts" width="96"></a>
 </p>
 
 <details>
 <summary>The 2 screenshots</summary>
 
-![One run on Kerbin without this mod, read by Diag FloatingOrigin: nine lines, three shifts](../imgs/checking/driving/diag3-stock.png)
+![One run on Kerbin without this fix, read by Diag FloatingOrigin: nine lines, three shifts](../imgs/checking/driving/diag3-stock.png)
 
-![One run on Kerbin without this mod, read by Diag TerrainHeight: nine lines, three shifts](../imgs/checking/driving/diag2-stock.png)
+![One run on Kerbin without this fix, read by Diag TerrainHeight: nine lines, three shifts](../imgs/checking/driving/diag2-stock.png)
 
 </details>
 
-**With this mod**, in that same install, on that same save, with this mod as the only difference. The
+**With this fix**, in that same install, on that same save, with this fix as the only difference. The
 session is logged in [`driving-diag2-fix.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/driving/driving-diag2-fix.log.gz); what the
 script printed is in [`driving-diag2-fix-script.txt`](../../../../ksp-auto-tests/ground/terrain/checking/driving/driving-diag2-fix-script.txt), and
 every line it recorded in [`driving-diag2-fix-lines.json`](../../../../ksp-auto-tests/ground/terrain/checking/driving/driving-diag2-fix-lines.json).
@@ -65,21 +65,21 @@ centimetres, on each line taken just after a shift, and none on each line taken 
 | 3 | −517.280 | −514.190 | −511.705 | +3.089 | +2.485 |
 
 <p class="thumbs">
-<a href="../imgs/checking/driving/diag3-fix.jpg"><img src="../imgs/checking/driving/diag3-fix.jpg" alt="One run on Kerbin with this mod, read by Diag FloatingOrigin: nine lines, three shifts" width="96"></a>
-<a href="../imgs/checking/driving/diag2-fix.jpg"><img src="../imgs/checking/driving/diag2-fix.jpg" alt="One run on Kerbin with this mod, read by Diag TerrainHeight: nine lines, three shifts" width="96"></a>
+<a href="../imgs/checking/driving/diag3-fix.jpg"><img src="../imgs/checking/driving/diag3-fix.jpg" alt="One run on Kerbin with this fix, read by Diag FloatingOrigin: nine lines, three shifts" width="96"></a>
+<a href="../imgs/checking/driving/diag2-fix.jpg"><img src="../imgs/checking/driving/diag2-fix.jpg" alt="One run on Kerbin with this fix, read by Diag TerrainHeight: nine lines, three shifts" width="96"></a>
 </p>
 
 <details>
 <summary>The 2 screenshots</summary>
 
-![One run on Kerbin with this mod, read by Diag FloatingOrigin: nine lines, three shifts](../imgs/checking/driving/diag3-fix.jpg)
+![One run on Kerbin with this fix, read by Diag FloatingOrigin: nine lines, three shifts](../imgs/checking/driving/diag3-fix.jpg)
 
-![One run on Kerbin with this mod, read by Diag TerrainHeight: nine lines, three shifts](../imgs/checking/driving/diag2-fix.jpg)
+![One run on Kerbin with this fix, read by Diag TerrainHeight: nine lines, three shifts](../imgs/checking/driving/diag2-fix.jpg)
 
 </details>
 
 The third shift is read at a spot about a kilometre and a half south of the runway that reads far below
-the computed height, with this mod as on stock; see [What the measurements say](#what-the-measurements-say).
+the computed height, with this fix as on stock; see [What the measurements say](#what-the-measurements-say).
 
 ## On Earth
 
@@ -101,20 +101,20 @@ to 1.4 m apart. In *Difference*, in millimetres:
 | 3 | −507.817 | −276.286 | −194.253 | +231.530 | +82.033 | no, 2.8 times |
 
 <p class="thumbs">
-<a href="../imgs/checking/driving/earth-diag3-stock.png"><img src="../imgs/checking/driving/earth-diag3-stock.png" alt="One run on Earth without this mod, read by Diag FloatingOrigin: nine lines, three shifts" width="96"></a>
-<a href="../imgs/checking/driving/earth-diag2-stock.png"><img src="../imgs/checking/driving/earth-diag2-stock.png" alt="One run on Earth without this mod, read by Diag TerrainHeight: nine lines, three shifts" width="96"></a>
+<a href="../imgs/checking/driving/earth-diag3-stock.png"><img src="../imgs/checking/driving/earth-diag3-stock.png" alt="One run on Earth without this fix, read by Diag FloatingOrigin: nine lines, three shifts" width="96"></a>
+<a href="../imgs/checking/driving/earth-diag2-stock.png"><img src="../imgs/checking/driving/earth-diag2-stock.png" alt="One run on Earth without this fix, read by Diag TerrainHeight: nine lines, three shifts" width="96"></a>
 </p>
 
 <details>
 <summary>The 2 screenshots</summary>
 
-![One run on Earth without this mod, read by Diag FloatingOrigin: nine lines, three shifts](../imgs/checking/driving/earth-diag3-stock.png)
+![One run on Earth without this fix, read by Diag FloatingOrigin: nine lines, three shifts](../imgs/checking/driving/earth-diag3-stock.png)
 
-![One run on Earth without this mod, read by Diag TerrainHeight: nine lines, three shifts](../imgs/checking/driving/earth-diag2-stock.png)
+![One run on Earth without this fix, read by Diag TerrainHeight: nine lines, three shifts](../imgs/checking/driving/earth-diag2-stock.png)
 
 </details>
 
-**With this mod**, in that same install, on that same save. The session is logged in
+**With this fix**, in that same install, on that same save. The session is logged in
 [`driving-earth-rss-diag2-fix.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/driving/driving-earth-rss-diag2-fix.log.gz); what the
 script printed is in [`driving-earth-rss-diag2-fix-script.txt`](../../../../ksp-auto-tests/ground/terrain/checking/driving/driving-earth-rss-diag2-fix-script.txt),
 and every line it recorded in [`driving-earth-rss-diag2-fix-lines.json`](../../../../ksp-auto-tests/ground/terrain/checking/driving/driving-earth-rss-diag2-fix-lines.json).
@@ -129,22 +129,22 @@ makes as the scene opens on Earth. In *Difference*, in millimetres:
 | 3 | −18.674 | +28.258 | +64.241 | +46.933 | +35.983 |
 
 <p class="thumbs">
-<a href="../imgs/checking/driving/earth-diag3-fix.jpg"><img src="../imgs/checking/driving/earth-diag3-fix.jpg" alt="One run on Earth with this mod, read by Diag FloatingOrigin: nine lines, three shifts" width="96"></a>
-<a href="../imgs/checking/driving/earth-diag2-fix.jpg"><img src="../imgs/checking/driving/earth-diag2-fix.jpg" alt="One run on Earth with this mod, read by Diag TerrainHeight: nine lines, three shifts" width="96"></a>
+<a href="../imgs/checking/driving/earth-diag3-fix.jpg"><img src="../imgs/checking/driving/earth-diag3-fix.jpg" alt="One run on Earth with this fix, read by Diag FloatingOrigin: nine lines, three shifts" width="96"></a>
+<a href="../imgs/checking/driving/earth-diag2-fix.jpg"><img src="../imgs/checking/driving/earth-diag2-fix.jpg" alt="One run on Earth with this fix, read by Diag TerrainHeight: nine lines, three shifts" width="96"></a>
 </p>
 
 <details>
 <summary>The 2 screenshots</summary>
 
-![One run on Earth with this mod, read by Diag FloatingOrigin: nine lines, three shifts](../imgs/checking/driving/earth-diag3-fix.jpg)
+![One run on Earth with this fix, read by Diag FloatingOrigin: nine lines, three shifts](../imgs/checking/driving/earth-diag3-fix.jpg)
 
-![One run on Earth with this mod, read by Diag TerrainHeight: nine lines, three shifts](../imgs/checking/driving/earth-diag2-fix.jpg)
+![One run on Earth with this fix, read by Diag TerrainHeight: nine lines, three shifts](../imgs/checking/driving/earth-diag2-fix.jpg)
 
 </details>
 
 None of the three shifts counts: each changes *Difference* about as much as the same few metres do with
 no shift, or less. On that slope, the height KSP computes changes between the lines of a shift by up to
-90 mm, with this mod as on stock.
+90 mm, with this fix as on stock.
 
 ## What the measurements say
 
@@ -158,20 +158,20 @@ seen to jump at the two shifts where the ground rose under it, by 156 and 150 mm
 ([`driving-earth-rss-stock-1.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/driving/driving-earth-rss-stock-1.log.gz),
 [`driving-earth-rss-stock-2.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/driving/driving-earth-rss-stock-2.log.gz)).
 
-**With this mod, a shift moves nothing.** On Kerbin, on the flat grass, *Difference* changes by 0.18 and
+**With this fix, a shift moves nothing.** On Kerbin, on the flat grass, *Difference* changes by 0.18 and
 0.49 mm across the two shifts, against 26.6 mm on stock at the second; on Earth, by 8 to 52 mm, against
 32 to 54 mm over the same few metres with no shift, on a slope: no shift stands out from what the few
-metres do. The logs show this mod placing the quads again at every shift, a burst of 140 to 152 quads
+metres do. The logs show this fix placing the quads again at every shift, a burst of 140 to 152 quads
 within the same second on Kerbin, 184 to 188 on Earth, which stock would have placed somewhere else.
 
-**On flat grass, the ground with this mod reads 1.5 to 2.4 mm below the height KSP computes**, where on
+**On flat grass, the ground with this fix reads 1.5 to 2.4 mm below the height KSP computes**, where on
 stock it reads anywhere from 16 mm below it to 10 mm above it. That remainder is geometry, not a
 rounding: the collision mesh is made of flat triangles, which miss what the ground does between two
 vertices
 ([KSP Diag - Terrain Height explains why a correct reading is not zero](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/this-mods-demonstration.md#why-a-correct-reading-is-not-zero)).
 
 **One spot on Kerbin, about a kilometre and a half south of the runway, reads far below the computed
-height**, on stock (−437 to −462 mm) and with this mod (−512 to −517 mm), and a few metres change the
-reading there by 2.5 mm with this mod, 5.7 mm on stock, with no shift. The computed height is flat
+height**, on stock (−437 to −462 mm) and with this fix (−512 to −517 mm), and a few metres change the
+reading there by 2.5 mm with this fix, 5.7 mm on stock, with no shift. The computed height is flat
 there, to a few thousandths of a millimetre. Where that comes from is not established yet; it is not a
 shift of the origin.

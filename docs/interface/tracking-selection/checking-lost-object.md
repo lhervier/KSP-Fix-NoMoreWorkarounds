@@ -1,6 +1,8 @@
 # Checking an object lost
 
-Part of [Tracking Selection Fix](README.md). The game loses an untracked asteroid while the tracking station is open, nothing selected: an object destroyed, which rebuilds the list. Then the top row is clicked. Does a single click on it select its vessel? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). The game loses an untracked
+asteroid while the tracking station is open, nothing selected: an object destroyed, which rebuilds the list. Then the
+top row is clicked. Does a single click on it select its vessel? Played without this fix, then with it.
 
 ## The install
 
@@ -63,7 +65,7 @@ After the click on the top row:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -73,7 +75,7 @@ Read off the screenshots below:
 | 2. The object lost | none | none | none |
 | 3. Click on the top row | Capsule | Centrage : Capsule | Terminate, Fly |
 
-No row turns dark, and the click on the top row selects Capsule. The log of the mod shows the rows of the list rebuilt right after the line of the game:
+No row turns dark, and the click on the top row selects Capsule. The log of the fix shows the rows of the list rebuilt right after the line of the game:
 
 ```
 [AsteroidSpawner]: Ast. XCX-633 has been untracked for too long and is now lost.
@@ -83,18 +85,18 @@ No row turns dark, and the click on the top row selects Capsule. The log of the 
 <p class="thumbs"><a href="imgs/checking-lost-object/fix/1-tracking-station.jpg"><img src="imgs/checking-lost-object/fix/1-tracking-station.jpg" width="96"></a> <a href="imgs/checking-lost-object/fix/2-object-lost.jpg"><img src="imgs/checking-lost-object/fix/2-object-lost.jpg" width="96"></a> <a href="imgs/checking-lost-object/fix/3-top-row-clicked.jpg"><img src="imgs/checking-lost-object/fix/3-top-row-clicked.jpg" width="96"></a></p>
 
 <details>
-<summary>The 3 screenshots, with this mod</summary>
+<summary>The 3 screenshots, with this fix</summary>
 
 The tracking station:
 
-![The tracking station, with this mod](imgs/checking-lost-object/fix/1-tracking-station.jpg)
+![The tracking station, with this fix](imgs/checking-lost-object/fix/1-tracking-station.jpg)
 
 After the object lost:
 
-![After the object lost, with this mod](imgs/checking-lost-object/fix/2-object-lost.jpg)
+![After the object lost, with this fix](imgs/checking-lost-object/fix/2-object-lost.jpg)
 
 After the click on the top row:
 
-![After the click on the top row, with this mod](imgs/checking-lost-object/fix/3-top-row-clicked.jpg)
+![After the click on the top row, with this fix](imgs/checking-lost-object/fix/3-top-row-clicked.jpg)
 
 </details>

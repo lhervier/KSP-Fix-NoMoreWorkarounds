@@ -1,10 +1,12 @@
 # Robotics Tip Gap Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: one Harmony transpiler, in one source file. It is a mod of its
-own, built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players
-run. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: one Harmony transpiler, in one source file. It is built on top of
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it
+fixes:
 
 > **A part at the tip of a robotic part can hang away from it.** A docking port at the end of a piston catches a
 > vessel; when the piston lifts it, the port moves away from the piston's tip, as if held by a spring, and a gap opens
@@ -12,18 +14,12 @@ run. Here is what it fixes:
 
 <img src="imgs/tip-gap.gif" width="640" alt="The tip of a crane's piston and its docking port, docked to a tanker it lifts: the mouse highlights the tanker's port, the crane's port, then the piston, whose rod ends well above the crane's port">
 
-*KSP 1.12 with KSP Community Fixes, Terrain Precision Fix and Robotics Load Shift Fix, without this mod, the protocol
+*KSP 1.12 with KSP Community Fixes, the Ground fixes and Robotics Load Shift Fix, without this fix, the protocol
 of [Checking the culprit](#checking-the-culprit), the tanker lifted; the mouse goes over the tanker's port, the crane's
 port, then the piston, to highlight each.*
 
 The attachment between the two parts pivots around the wrong point, beside the robotic part instead of at their attach
-node: see [The culprit](#the-culprit). This mod puts that point back on the node.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-removes two assignments from one stock method, in one source file you can read in a few minutes.
+node: see [The culprit](#the-culprit). This fix puts that point back on the node.
 
 ## Why it matters
 
@@ -71,8 +67,8 @@ joint takes becomes, at the end of that long lever, a shift of the tip part alon
 ## Checking the culprit
 
 KSP 1.12.5 with the Breaking Ground expansion, [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
-1.41.1, [Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision) and
-[Robotics Load Shift Fix](https://github.com/lhervier/KSP-Fix-RoboticsLoadShift). The last two are what lets the
+1.41.1, the [Ground](../../ground/README.md) fixes and
+[Robotics Load Shift Fix](../robotics-load-shift/README.md). The last two are what lets the
 save load as it was made: without them, the crane, landed on the Mun with its arm carrying the piston, jumps when the
 save loads. Copy [tip-gap.sfs](../../../ksp-auto-tests/robotics/robotics-tip-gap/tip-gap.sfs) into the folder of a sandbox game and load it. Two vessels are
 landed on the Mun, side by side:
@@ -100,15 +96,15 @@ Then, by hand:
    hanging from the crane's port. The gap only opens under that load.
 4. Point the mouse at each part in turn, the tanker's port, the crane's port, the piston: the game highlights it.
 
-| Without this mod | With this mod |
+| Without this fix | With this fix |
 |---|---|
-| <img src="imgs/tip-gap.gif" width="400" alt="The tip of the crane's piston and its docking port, the tanker lifted, without this mod: the mouse highlights the tanker's port, the crane's port, then the piston, whose rod ends well above the crane's port"> | <img src="imgs/tip-gap-modded.gif" width="400" alt="The same, with this mod: the mouse highlights the tanker's port, the crane's port, then the piston, whose rod ends in the crane's port"> |
+| <img src="imgs/tip-gap.gif" width="400" alt="The tip of the crane's piston and its docking port, the tanker lifted, without this fix: the mouse highlights the tanker's port, the crane's port, then the piston, whose rod ends well above the crane's port"> | <img src="imgs/tip-gap-modded.gif" width="400" alt="The same, with this fix: the mouse highlights the tanker's port, the crane's port, then the piston, whose rod ends in the crane's port"> |
 
 *After step 4: the tanker lifted, target extension 0.65; same save, same steps.*
 
-- **Without this mod:** with the tanker hanging from it, the crane's port no longer sits at the tip of the piston: it is
+- **Without this fix:** with the tanker hanging from it, the crane's port no longer sits at the tip of the piston: it is
   shifted down, and the piston's rod ends well above it.
-- **With this mod:** the port stays at the tip of the piston.
+- **With this fix:** the port stays at the tip of the piston.
 
 <!-- Possibly Diag PartFlex to show the stretch of the joint at the node. -->
 
@@ -123,7 +119,7 @@ With `enabled = false` in the `RoboticsTipGap` node, the same line gives the sto
 
 ## The fix
 
-One transpiler, with its switch in [Settings](#settings), on by default. Nothing is saved; removing the mod gives the
+One transpiler, with its switch in [Settings](#settings), on by default. Nothing is saved; turning the fix off gives the
 stock behaviour back at once.
 
 - **`RoboticsTipGap`.** A transpiler on `PartJoint.SetupJoint` removes the two assignments that replace the frame
@@ -137,13 +133,13 @@ patched, with an error in `KSP.log`.
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
-- **A hinge or a rotation servo attached by its moving side**, carrying a load: with the mod, the part it carries
+- **A hinge or a rotation servo attached by its moving side**, carrying a load: with the fix, the part it carries
   should stay at its tip, as with a piston.
 - **A part surface-attached to the moving side of a robotic part**, when the robotic part hangs from it: same.
-- **Docking and undocking a few times** with a port at the tip of a piston: with the mod, the port should dock and
+- **Docking and undocking a few times** with a port at the tip of a piston: with the fix, the port should dock and
   undock as on stock, and stay at the tip each time.
 
 ## Installing

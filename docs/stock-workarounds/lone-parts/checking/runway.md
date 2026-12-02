@@ -1,10 +1,12 @@
 # Checking parts lying alone: on the runway
 
-Part of [Terrain Precision Fix](../../../ground/README.md), [parts lying alone](../README.md#checked): the measurements that check [their culprit](../the-culprit.md) on a static, parts left alone on the runway of the KSC, the same save loaded ten times on stock, with this mod and `enabled = false` in the `LonePartMass` node, and with this mod as installed.
+Part of [No More Workarounds](../../../../README.md), [parts lying alone](../README.md#checked): the measurements that
+check [their culprit](../the-culprit.md) on a static, parts left alone on the runway of the KSC, the same save loaded
+ten times on stock, with this mod and `enabled = false` in the `LonePartMass` node, and with this fix as installed.
 
 A part dropped on the runway lies on a static, not on the terrain, and stock makes it heavier there as
 anywhere else. The runway moves at every load on stock, as the ground does
-([the statics](../../../ground/statics/README.md)); this mod places it where it was. The readings, the install and the
+([the statics](../../../ground/statics/README.md)); this fix places it where it was. The readings, the install and the
 script are those of [Loading the same save](loading.md).
 
 ## The protocol
@@ -21,12 +23,12 @@ OX-STAT photovoltaic panels, two Z-400 batteries and two TR-2L rover wheels. The
 
 ![Bill Kerman on the runway, the rover, and the parts lying around it](../imgs/checking/runway/fix-scene.jpg)
 
-*The save loaded with this mod as installed, 5.5 seconds in.*
+*The save loaded with this fix as installed, 5.5 seconds in.*
 
 The campaign is played by [`run-lone-parts.py`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/run-lone-parts.py). In
 each install, the log of the session, what the script printed and every line it recorded are in
-[`docs/lone-parts/diag/checking/runway/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/). The line of the fix, once for
-each part at each load, is written at the `Debug` level: with this mod as installed, `logLevel = Info` in the
+[`ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/). The line of the fix, once for
+each part at each load, is written at the `Debug` level: with this fix as installed, `logLevel = Info` in the
 `LonePartMass` node, the log has only `Lone part mass fix installed`.
 
 ## On stock
@@ -106,44 +108,44 @@ The batteries never go above where they start; the panels go 107 mm up and fall 
 same to the tenth of a millimetre. The wheels are still thrown 13 to 14 m up, at every load but one each.
 
 <p class="thumbs">
-<a href="../imgs/checking/runway/no-lone-part-mass-load01.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load01.jpg" alt="Load 1 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load02.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load02.jpg" alt="Load 2 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load03.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load03.jpg" alt="Load 3 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load04.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load04.jpg" alt="Load 4 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load05.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load05.jpg" alt="Load 5 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load06.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load06.jpg" alt="Load 6 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load07.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load07.jpg" alt="Load 7 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load08.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load08.jpg" alt="Load 8 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load09.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load09.jpg" alt="Load 9 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/no-lone-part-mass-load10.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load10.jpg" alt="Load 10 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load01.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load01.jpg" alt="Load 1 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load02.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load02.jpg" alt="Load 2 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load03.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load03.jpg" alt="Load 3 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load04.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load04.jpg" alt="Load 4 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load05.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load05.jpg" alt="Load 5 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load06.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load06.jpg" alt="Load 6 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load07.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load07.jpg" alt="Load 7 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load08.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load08.jpg" alt="Load 8 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load09.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load09.jpg" alt="Load 9 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/no-lone-part-mass-load10.jpg"><img src="../imgs/checking/runway/no-lone-part-mass-load10.jpg" alt="Load 10 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
 </p>
 
 <details>
 <summary>The 10 screenshots</summary>
 
-![Load 1 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load01.jpg)
+![Load 1 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load01.jpg)
 
-![Load 2 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load02.jpg)
+![Load 2 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load02.jpg)
 
-![Load 3 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load03.jpg)
+![Load 3 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load03.jpg)
 
-![Load 4 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load04.jpg)
+![Load 4 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load04.jpg)
 
-![Load 5 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load05.jpg)
+![Load 5 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load05.jpg)
 
-![Load 6 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load06.jpg)
+![Load 6 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load06.jpg)
 
-![Load 7 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load07.jpg)
+![Load 7 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load07.jpg)
 
-![Load 8 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load08.jpg)
+![Load 8 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load08.jpg)
 
-![Load 9 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load09.jpg)
+![Load 9 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load09.jpg)
 
-![Load 10 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load10.jpg)
+![Load 10 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/runway/no-lone-part-mass-load10.jpg)
 
 </details>
 
-## This mod as installed
+## This fix as installed
 
 | load | panel 1 | panel 2 | battery 1 | battery 2 | wheel 1 | wheel 2 |
 |---|---|---|---|---|---|---|
@@ -160,57 +162,57 @@ same to the tenth of a millimetre. The wheels are still thrown 13 to 14 m up, at
 
 The batteries never go above where they start, and the panels go 103 or 107 mm up at every load and fall back
 (107 mm with `enabled = false` in the `LonePartMass` node). The wheels never go up, and none is thrown; they drop 41 to
-42 mm at every load (*Moved*): the save was written before this mod held the colliders under a wheel's
+42 mm at every load (*Moved*): the save was written before this fix held the colliders under a wheel's
 suspension where the suspension is at its highest (the `SuspensionColliders` node), and the bracket of the
 TR-2L, moved by the suspension then, held the wheel up. Saved again once at rest, they no longer move (below).
 Battery 2 ends 20 to 192 mm lower at every load, and still 72 to 126 mm with the save written at rest: it rests
 on an edge of its base.
 
 <p class="thumbs">
-<a href="../imgs/checking/runway/fix-load01.jpg"><img src="../imgs/checking/runway/fix-load01.jpg" alt="Load 1 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load02.jpg"><img src="../imgs/checking/runway/fix-load02.jpg" alt="Load 2 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load03.jpg"><img src="../imgs/checking/runway/fix-load03.jpg" alt="Load 3 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load04.jpg"><img src="../imgs/checking/runway/fix-load04.jpg" alt="Load 4 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load05.jpg"><img src="../imgs/checking/runway/fix-load05.jpg" alt="Load 5 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load06.jpg"><img src="../imgs/checking/runway/fix-load06.jpg" alt="Load 6 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load07.jpg"><img src="../imgs/checking/runway/fix-load07.jpg" alt="Load 7 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load08.jpg"><img src="../imgs/checking/runway/fix-load08.jpg" alt="Load 8 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load09.jpg"><img src="../imgs/checking/runway/fix-load09.jpg" alt="Load 9 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load10.jpg"><img src="../imgs/checking/runway/fix-load10.jpg" alt="Load 10 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load01.jpg"><img src="../imgs/checking/runway/fix-load01.jpg" alt="Load 1 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load02.jpg"><img src="../imgs/checking/runway/fix-load02.jpg" alt="Load 2 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load03.jpg"><img src="../imgs/checking/runway/fix-load03.jpg" alt="Load 3 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load04.jpg"><img src="../imgs/checking/runway/fix-load04.jpg" alt="Load 4 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load05.jpg"><img src="../imgs/checking/runway/fix-load05.jpg" alt="Load 5 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load06.jpg"><img src="../imgs/checking/runway/fix-load06.jpg" alt="Load 6 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load07.jpg"><img src="../imgs/checking/runway/fix-load07.jpg" alt="Load 7 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load08.jpg"><img src="../imgs/checking/runway/fix-load08.jpg" alt="Load 8 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load09.jpg"><img src="../imgs/checking/runway/fix-load09.jpg" alt="Load 9 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/runway/fix-load10.jpg"><img src="../imgs/checking/runway/fix-load10.jpg" alt="Load 10 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
 </p>
 
 <details>
 <summary>The 10 screenshots</summary>
 
-![Load 1 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load01.jpg)
+![Load 1 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load01.jpg)
 
-![Load 2 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load02.jpg)
+![Load 2 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load02.jpg)
 
-![Load 3 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load03.jpg)
+![Load 3 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load03.jpg)
 
-![Load 4 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load04.jpg)
+![Load 4 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load04.jpg)
 
-![Load 5 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load05.jpg)
+![Load 5 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load05.jpg)
 
-![Load 6 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load06.jpg)
+![Load 6 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load06.jpg)
 
-![Load 7 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load07.jpg)
+![Load 7 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load07.jpg)
 
-![Load 8 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load08.jpg)
+![Load 8 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load08.jpg)
 
-![Load 9 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load09.jpg)
+![Load 9 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load09.jpg)
 
-![Load 10 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load10.jpg)
+![Load 10 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load10.jpg)
 
 </details>
 
-![The same scene 5.5 seconds into a load, on stock and with this mod](../imgs/checking/runway/stock-fix-scenes.jpg)
+![The same scene 5.5 seconds into a load, on stock and with this fix](../imgs/checking/runway/stock-fix-scenes.jpg)
 
-*5.5 seconds into the second load: on stock, left; with this mod as installed, right.*
+*5.5 seconds into the second load: on stock, left; with this fix as installed, right.*
 
 ### Saved again once at rest
 
-A save written with this mod: the save above loaded with this mod as installed, every vessel left to come to
+A save written with this fix: the save above loaded with this fix as installed, every vessel left to come to
 rest (below 5 mm/s for 5 seconds, after 15 seconds at least), saved as `lone-parts-runway-settled`, then the
 same ten loads from it, by [`run-all.py --settled`](../../../../ksp-auto-tests/run-all.py) as well. *Moved*, in millimetres:
 
@@ -236,8 +238,8 @@ up and fall back. Battery 2 still ends lower.
 
 - **On this mod's runway, the extra mass changes nothing for the parts without a suspension.** The batteries
   and the panels read the same with it and without it, at every load.
-- **It throws the wheels**, on the runway as on the ground, and this mod takes it away.
+- **It throws the wheels**, on the runway as on the ground, and this fix takes it away.
 - **The panels' 107 mm are not the extra mass**: they read the same with it and without it, and on stock
-  as well, where the moving runway adds to them or takes from them; nor a save written before this mod, since
+  as well, where the moving runway adds to them or takes from them; nor a save written before this fix, since
   they read the same from a save written with it.
-- **A wheel saved before this mod drops once, onto the runway**: 41 mm at the first load, then it stays.
+- **A wheel saved before this fix drops once, onto the runway**: 41 mm at the first load, then it stays.

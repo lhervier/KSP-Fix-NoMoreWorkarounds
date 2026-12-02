@@ -1,21 +1,15 @@
 # Construction Collider Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one source file. It is a mod of its own,
-built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players
-run. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one source file. It is built on top of [KSP
+Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it fixes:
 
 > **In EVA construction mode, a part switched between the Move and Rotate tools while selected no longer collides
 > with anything once released.** Its colliders stay triggers: whatever rests on it sinks through it, the ground
 > included, and so does a structure standing on it, until the game is loaded again.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, every check
-below is read on screenshots of the game, taken by a public script that plays its protocol and checks its outcome,
-and the fix is one source file you can read in a few minutes.
 
 ## Why it matters
 
@@ -46,7 +40,7 @@ and only its upper part is left above it:
 
 <img src="imgs/why-it-matters/40-punch.jpg" width="640" alt="Bill against the base of the stand, the front foot cut by the ground plane">
 
-*KSP 1.12.5 without this mod, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
+*KSP 1.12.5 without this fix, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
 1.41.1, on Minmus. Between the first and the last screenshots: the construction mode opened, the front foot selected
 with the Move tool, the Rotate tool picked, the construction mode closed, then the engineer walked into the base of
 the stand.*
@@ -80,11 +74,11 @@ puts the colliders back before they are recorded.
 
 ## The fix
 
-One patch, with its switch in [Settings](#settings), on by default. Nothing is saved; removing the mod gives the
+One patch, with its switch in [Settings](#settings), on by default. Nothing is saved; turning the fix off gives the
 stock behaviour back at once.
 
 - **`ConstructionCollider`.** Before `EVAConstructionModeEditor.FetchColliders` records the colliders of the selected
-  part, the mod calls `ToggleCollidersTrigger(false)`, which puts the colliders of the previous recording back as
+  part, the fix calls `ToggleCollidersTrigger(false)`, which puts the colliders of the previous recording back as
   they were. A tool switch then records them as they really are, and the release puts them back. When the stock
   code already put them back, as it does when the selection changes, the call changes nothing.
 
@@ -100,7 +94,7 @@ records colliders that are still triggers, whichever way it got there.
 
 A stand rests on three legs. One leg is selected with the Rotate tool then switched to the Move tool, or the other way
 round, then released; a third gesture selects a leg with the Rotate tool alone. Time then warps for a moment. On
-stock, the switched leg no longer holds and the stand falls over; with this mod, it stands.
+stock, the switched leg no longer holds and the stand falls over; with this fix, it stands.
 
 **→ Full chapter: [Checking a leg switched between tools](checking-tool-switch.md)**
 
@@ -116,7 +110,7 @@ python run-colliders.py --folder <your sandbox game> --out out
 ```
 
 It takes a couple of minutes, takes the screenshots the page shows, and ends with a list of checks, each printed
-PASS or FAIL, then exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this mod promises: they
+PASS or FAIL, then exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this fix promises: they
 fail without it. The others hold on stock too.
 
 ```
@@ -134,7 +128,7 @@ PASS rotate      after the warp, the pod leans less than 2 degrees
 
 ## Work in progress
 
-What a player would see if this mod broke something, and how to try it by hand, with the mod and without:
+What a player would see if this fix broke something, and how to try it by hand, with the fix and without:
 
 - **A part carried with the Place tool.** The fix also runs when a part is detached from a vessel or picked up from
   the ground. If it broke something there, the carried part would collide with the vessel and push it while the

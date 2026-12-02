@@ -1,6 +1,8 @@
 # Checking the clicks that already worked
 
-Part of [Tracking Selection Fix](README.md). A row is clicked, clicked again, and another one double-clicked. Do they still do what they do on stock: select, leave selected, fly? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). A row is clicked, clicked again,
+and another one double-clicked. Do they still do what they do on stock: select, leave selected, fly? Played without this
+fix, then with it.
 
 ## The install
 
@@ -62,7 +64,7 @@ After the double click on Puceron:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -78,22 +80,22 @@ The same as on stock: the second click leaves Capsule selected, and the double c
 <p class="thumbs"><a href="imgs/checking-clicks/fix/1-tracking-station.jpg"><img src="imgs/checking-clicks/fix/1-tracking-station.jpg" width="96"></a> <a href="imgs/checking-clicks/fix/2-capsule-clicked.jpg"><img src="imgs/checking-clicks/fix/2-capsule-clicked.jpg" width="96"></a> <a href="imgs/checking-clicks/fix/3-capsule-clicked-again.jpg"><img src="imgs/checking-clicks/fix/3-capsule-clicked-again.jpg" width="96"></a> <a href="imgs/checking-clicks/fix/4-puceron-double-clicked.jpg"><img src="imgs/checking-clicks/fix/4-puceron-double-clicked.jpg" width="96"></a></p>
 
 <details>
-<summary>The 4 screenshots, with this mod</summary>
+<summary>The 4 screenshots, with this fix</summary>
 
 The tracking station:
 
-![The tracking station, with this mod](imgs/checking-clicks/fix/1-tracking-station.jpg)
+![The tracking station, with this fix](imgs/checking-clicks/fix/1-tracking-station.jpg)
 
 After the click on Capsule:
 
-![After the click on Capsule, with this mod](imgs/checking-clicks/fix/2-capsule-clicked.jpg)
+![After the click on Capsule, with this fix](imgs/checking-clicks/fix/2-capsule-clicked.jpg)
 
 After the second click on Capsule:
 
-![After the second click on Capsule, with this mod](imgs/checking-clicks/fix/3-capsule-clicked-again.jpg)
+![After the second click on Capsule, with this fix](imgs/checking-clicks/fix/3-capsule-clicked-again.jpg)
 
 After the double click on Puceron:
 
-![After the double click on Puceron, with this mod](imgs/checking-clicks/fix/4-puceron-double-clicked.jpg)
+![After the double click on Puceron, with this fix](imgs/checking-clicks/fix/4-puceron-double-clicked.jpg)
 
 </details>

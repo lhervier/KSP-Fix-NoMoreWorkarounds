@@ -1,6 +1,6 @@
 # A landing leg swung against a fuel tank
 
-Part of [Suspension Bounce Fix](../../README.md), [Fixed Tuning](../README.md#checking-the-culprit):
+Part of [No More Workarounds](../../../../README.md), [Fixed Tuning](../README.md#checking-the-culprit):
 [a damper too strong for a light vessel](../a-damper-too-strong-for-a-light-vessel.md), met on the
 side of another vessel.
 
@@ -16,7 +16,7 @@ together by a pair of Clamp-O-Tron Jr. docking ports:
 - `SuspensionBounceCulprit3 Probe`, about 400 kg: a probe core, batteries and an F-12 rotation servo, with an LT-2
   landing leg fixed on the servo, lying horizontal, its foot a little away from the FL-T400.
 
-The leg's suspension was never set: without this mod, the game sets it; with it, the mod does, in flight
+The leg's suspension was never set: without this fix, the game sets it; with it, the fix does, in flight
 ([Suspensions never set](../README.md#suspensions-never-set)). Copy the save into the folder of a sandbox game, under
 `saves`.
 
@@ -29,14 +29,14 @@ The leg's suspension was never set: without this mod, the game sets it; with it,
    servo turns the other way): the servo swings the leg until its foot meets the side of the FL-T400, almost
    parallel to it.
 
-<img src="../imgs/culprit3-modded.gif" alt="A landing leg swung against a fuel tank, with this mod" width="50%">
+<img src="../imgs/culprit3-modded.gif" alt="A landing leg swung against a fuel tank, with this fix" width="50%">
 
-*KSP 1.12.5, KSP Community Fixes and this mod: the same save as the GIF without this mod in
+*KSP 1.12.5, KSP Community Fixes and this fix: the same save as the GIF without this fix in
 [A damper too strong for a light vessel](../a-damper-too-strong-for-a-light-vessel.md).*
 
-Without this mod, the light vessel is thrown sideways the moment the foot touches, much harder than the swing of the
+Without this fix, the light vessel is thrown sideways the moment the foot touches, much harder than the swing of the
 leg can explain; not at every try, but a few tries are enough, and it can be thrown hard enough to break apart. With
-this mod, it is pushed aside and comes to rest, undamaged. The GIF with this mod was filmed with an earlier build.
+this fix, it is pushed aside and comes to rest, undamaged. The GIF with this fix was filmed with an earlier build.
 
 It is not perfect: the suspension still takes the side of the tank for ground, and compresses against it where a real
 leg would just knock against the tank. Its ray, nearly parallel to the curved side, can meet it already deep inside
@@ -54,15 +54,15 @@ row, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer
 It prints, for each trial, the top speed of the light vessel over the ground, as the navball shows it, and its parts
 before and after.
 
-Played without [Parking Brake](https://github.com/jarosm/KSP-ParkingBrake), which this mod is not compatible with,
+Played without [Parking Brake](https://github.com/jarosm/KSP-ParkingBrake), which this fix is not compatible with,
 KSP 1.12.5, KSP Community Fixes, Breaking Ground,
-[Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision),
-[KSP-Fix-AutoStrut](https://github.com/lhervier/KSP-Fix-AutoStrut) and
-[Physics Easing Fix](https://github.com/lhervier/KSP-Fix-PhysicsEasing): ten times in a row without this mod; twenty
-times with this mod and its default settings; and twenty times with Fixed Tuning alone, `enabled = false` in the `DamperBounce` node and
+the [Ground](../../../ground/README.md) fixes,
+[Auto Strut Fix](../../../off-rails/auto-strut/README.md) and
+[Physics Easing Fix](../../../stock-workarounds/physics-easing/README.md): ten times in a row without this fix; twenty
+times with this fix and its default settings; and twenty times with Fixed Tuning alone, `enabled = false` in the `DamperBounce` node and
 `enabled = false` in the `EndStopSlide` node in the mod's `settings.cfg`:
 
-| | Without this mod | Fixed Tuning alone | This mod |
+| | Without this fix | Fixed Tuning alone | This fix |
 |---|---|---|---|
 | Broke apart | 3 of 10 | 0 of 20 | 0 of 20 |
 | Top speed over the ground: median | 2.1 m/s | 2.3 m/s | 2.3 m/s |
@@ -70,4 +70,4 @@ times with this mod and its default settings; and twenty times with Fixed Tuning
 
 Fixed Tuning alone gives the same as the whole mod: the mod's other fixes change nothing here. Played earlier with KSP
 1.12.5, KSP Community Fixes and Breaking Ground only, the light vessel broke apart seven times out of ten without this
-mod.
+fix.

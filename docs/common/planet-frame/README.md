@@ -1,8 +1,8 @@
 # Planet Frame
 
-Part of [Terrain Precision Fix](../../ground/README.md): a service the fixes share, not a fix of its own. It has no switch: it
-runs whenever a fix that needs it does. It works out, in double precision, the frame a body's terrain sphere hangs in,
-and says when a correction is too large to be a rounding.
+Part of [No More Workarounds](../../../README.md), [what the fixes share](../README.md): a service the fixes share, not
+a fix of its own. It has no switch: it runs whenever a fix that needs it does. It works out, in double precision, the
+frame a body's terrain sphere hangs in, and says when a correction is too large to be a rounding.
 
 ## The frame of a body's terrain sphere
 
@@ -25,9 +25,10 @@ stock worlds and five bodies of Real Solar System, it never refused a correction
 
 **→ Full chapter: [This mod's safeguard](safeguard.md)**
 
-## In the mod's code
+## In the code
 
-The service is `PlanetFrame`, in [Src/PlanetFrame.cs](../../../Src/Common/PlanetFrame/PlanetFrame.cs):
+The service is `PlanetFrame`, in
+[Src/Common/PlanetFrame/PlanetFrame.cs](../../../Src/Common/PlanetFrame/PlanetFrame.cs):
 
 - `BodyOf` gives the body a terrain sphere belongs to, remembered between calls, since the quads of one sphere are
   built in bursts;

@@ -1,6 +1,8 @@
 # The culprit: parts lying alone
 
-Part of [Terrain Precision Fix](../../ground/README.md), [parts lying alone](README.md#the-culprit): why a part lying alone on the ground pops out of it, the extra mass stock gives it in answer, and why that mass throws the parts with a suspension.
+Part of [No More Workarounds](../../../README.md), [parts lying alone](README.md#the-culprit): why a part lying alone on
+the ground pops out of it, the extra mass stock gives it in answer, and why that mass throws the parts with a
+suspension.
 
 Stock does not say why it makes a part lying alone heavier. What follows is our reading of it: a story we
 cannot prove, but every step of which is in stock's code or in our measurements.
@@ -101,7 +103,7 @@ the five landing gears, and the rover wheels M1, S2, TR-2L and the Making Histor
 ## With the ground fixed
 
 On stock's ground, the extra mass is a trade: fewer pops for the parts without a suspension, wheels and
-legs thrown into the air. This mod changes the terms of that trade.
+legs thrown into the air. This fix changes the terms of that trade.
 
 - **The parts without a suspension no longer need it.** With the ground fixed, a part alone starts where it
   was, at every load, and nothing pushes it out: it settles the same way with the extra mass and without it.
@@ -109,7 +111,7 @@ legs thrown into the air. This mod changes the terms of that trade.
   the ground: it presses their spring on any ground, moving or not, and the wheels are thrown as high on
   this mod's ground as on stock's.
 
-The extra mass now only does harm, which is why this mod takes it away: see
+The extra mass now only does harm, which is why this fix takes it away: see
 [The fix: parts lying alone](the-fix.md). With both, the ground fixed and the extra mass gone, the parts
 without a suspension stay where they are, and a wheel or a leg lying alone only presses its spring under its
 own mass.

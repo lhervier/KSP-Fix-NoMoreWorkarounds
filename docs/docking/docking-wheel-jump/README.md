@@ -1,5 +1,7 @@
 # Docking Wheel Jump Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still
 change.
 
@@ -10,41 +12,36 @@ A fix for stock KSP 1.12: one Harmony patch, in one source file. Here is what it
 
 The cause: at a docking, and at an undocking, the game rebuilds the wheel of every wheel and leg of both vessels. The
 rebuilt wheel starts with no spring and with its rest point at half its travel, and the wheel library brings that rest
-point back slowly: for some twenty physics steps, each leg pushes the vessel up. This mod gives the rebuilt wheel its
+point back slowly: for some twenty physics steps, each leg pushes the vessel up. This fix gives the rebuilt wheel its
 spring, its damper and its rest point back right away.
 
-Three other things move a landed vessel at a docking, which this mod does not change:
+Three other things move a landed vessel at a docking, which this fix does not change:
 
 - **The docking ports' pull.** Before the docking, the ports pull the two vessels together, and a vessel standing on
   its wheels slides towards the other on its tyres, then springs back once docked:
-  [Wheel Creep Fix](https://github.com/lhervier/KSP-Fix-WheelCreep) gives the tyres the static grip that holds it.
+  [Wheel Creep Fix](../../wheels/wheel-creep/README.md) gives the tyres the static grip that holds it.
 - **The springs sized for the whole vessel.** After the docking, the game sizes each wheel's spring from the weight of
   the whole docked vessel, a base anchored to the ground included, and a rover docked to such a base stays raised:
-  [Suspension Bounce Fix](https://github.com/lhervier/KSP-Fix-SuspensionBounce) lets the player set the springs, which
+  [Fixed Tuning](../../wheels/fixed-tuning/README.md) lets the player set the springs, which
   nothing changes afterwards.
 - **The docking's own alignment.** As the ports dock, the game moves one of the two vessels so that its port sits
   exactly on the other's, closing the few centimetres and the small angle the ports still had between them. A vessel
   standing on the ground is moved with it, and can be pushed into the ground:
-  [Docking Snap Fix](https://github.com/lhervier/KSP-Fix-DockingSnap) docks the two vessels where they stand, and lets
+  [Docking Snap Fix](../docking-snap/README.md) docks the two vessels where they stand, and lets
   the player close the gap between the ports afterwards.
 
 None of these three is needed to see the jump. They move the landed vessel too, which makes the jump harder to read,
-but it is large enough to show anyway. The save below plays it with Suspension Bounce Fix and with the ports' pull set
+but it is large enough to show anyway. The save below plays it with Fixed Tuning, Damper Bounce and End-Stop Slide on,
+and with the ports' pull set
 to 0, so that, besides the jump, only the docking's own alignment moves the lander.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI assistant.
-Everything here was reviewed and validated by a human — me. I am saying so up front, because contributions made with
-an AI deserve a closer look than others, and because some people would rather stop reading here. That look should be
-quick: the stock code involved is named and quoted on this page, and the fix is a single file of about a hundred
-lines.
 
 ## Seeing it
 
-| `enabled = false` in the `DockingWheelJump` node | This mod |
+| `enabled = false` in the `DockingWheelJump` node | This fix |
 |---|---|
 | ![The lander docked by the piston, the fix off](imgs/docking.gif) | ![The lander docked by the piston, the fix on](imgs/docking-modded.gif) |
 
-*The save and the steps below, filmed with this mod installed: on the left with `enabled = false` in the `DockingWheelJump` node, on the
+*The save and the steps below, filmed with this fix installed: on the left with `enabled = false` in the `DockingWheelJump` node, on the
 right as it comes.*
 
 The save [diag/DockingWheelJumpMinmus.sfs](../../../ksp-auto-tests/docking/docking-wheel-jump/DockingWheelJumpMinmus.sfs) holds a lander, an empty Kerbodyne S3-3600
@@ -54,11 +51,11 @@ ports' acquire force is set to 0 in the save: nothing pulls the lander towards t
 two ports together. It needs the Breaking Ground (the piston) and Making History (the FL-TX1800) expansions.
 
 The install: KSP 1.12.5, KSP Community Fixes, and
-[Suspension Bounce Fix](https://github.com/lhervier/KSP-Fix-SuspensionBounce), which keeps the legs' springs as they
+[Fixed Tuning](../../wheels/fixed-tuning/README.md), which keeps the legs' springs as they
 were set: without it, the game sizes them anew from the weight of the base after the docking, and the lander stays
 raised (see the opening of this page).
-[Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision) and
-[AutoStrut Fix](https://github.com/lhervier/KSP-Fix-AutoStrut) were installed too.
+the [Ground](../../ground/README.md) fixes and
+[AutoStrut Fix](../../off-rails/auto-strut/README.md) were installed too.
 
 1. Copy the save into the folder of a sandbox game, and load it.
 2. Wait a few seconds, until the lander stands still on its legs.
@@ -74,7 +71,7 @@ docking on:
   leaves the game's handlers as they are: the lander rises on its legs at the docking, then settles back. The legs
   read 34 % of their travel at the first step, then extend to between 12 and 22 % within a
   second.
-- **With this mod**: the lander does not rise. The legs stay at 31 to 34 % of their travel, and `KSP.log` has, at
+- **With this fix**: the lander does not rise. The legs stay at 31 to 34 % of their travel, and `KSP.log` has, at
   the docking, one line per leg:
 
   ```
@@ -112,7 +109,7 @@ if (Mathf.Abs(suspensionSpring.targetPosition - currentSpring.targetPosition) > 
 }
 ```
 
-## In the code of the mod
+## In the code of the fix
 
 Everything is in [DockingWheelReset.cs](../../../Src/Docking/DockingWheelJump/DockingWheelReset.cs). A postfix of both handlers, on each wheel
 whose spring they set to zero, writes back the spring and the damper the suspension had (`ModuleWheelSuspension`'s
@@ -134,7 +131,7 @@ collider.suspensionSpring = joint;
   few steps, then as much as before. Dock a rover standing on other wheels, with the fix off then on, and watch its
   height.
 - **Undocking.** The game rebuilds the wheels at an undocking too; no jump has been seen there, with or without this
-  mod: undock a landed vessel, and watch its height.
+  fix: undock a landed vessel, and watch its height.
 
 ## Installing
 

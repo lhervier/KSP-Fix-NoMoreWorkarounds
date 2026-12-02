@@ -1,6 +1,7 @@
 # Damper Bounce
 
-Part of [Suspension Bounce Fix](../README.md): a fix of how a suspension's damper is sized. Here is what it fixes:
+Part of [No More Workarounds](../../../README.md), [the wheels](../README.md): a fix of how a suspension's damper is
+sized. Here is what it fixes:
 
 > **In KSP, heavy rovers on light wheel mounts, and landing legs set down alone, bounce off the ground.** A heavy
 > rover on Eve hops until its wheels break, a base lowered onto its wheels by its hinges is kicked up as they touch,
@@ -8,7 +9,7 @@ Part of [Suspension Bounce Fix](../README.md): a fix of how a suspension's dampe
 
 ![A heavy rover loaded on Eve](imgs/bulldozer-stock-eve.gif)
 
-*KSP 1.12.5, KSP Community Fixes and KSP-Mod-Bulldozer, without this mod: the bulldozer of
+*KSP 1.12.5, KSP Community Fixes and KSP-Mod-Bulldozer, without this fix: the bulldozer of
 [A heavy rover on Eve](checked/a-heavy-rover-on-eve.md), 14 t on six TR-2L wheels, set down on Eve, saved, and loaded
 there. The other cases are shown in
 [A damper too strong for what it moves in a step](a-damper-too-strong-for-what-it-moves.md).*
@@ -61,9 +62,9 @@ before the bound comes back.
 ## Checking the culprit
 
 Each case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-without and with this mod. They were played with Terrain Precision Fix, KSP-Fix-AutoStrut and
-[Physics Easing Fix](https://github.com/lhervier/KSP-Fix-PhysicsEasing), without Parking Brake, which this mod is not
-compatible with ([Installing](../README.md#installing)): without this mod, then with its default settings, then again
+without and with this fix. They were played with the Ground fixes, Auto Strut Fix and
+[Physics Easing Fix](../../stock-workarounds/physics-easing/README.md), without Parking Brake, which this fix is not
+compatible with ([Installing](../README.md#installing)): without this fix, then with its default settings, then again
 with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node in its `settings.cfg`), which shows that
 this fix does the work. The cases that the player's setting cures on its own are in
 [Fixed Tuning](../fixed-tuning/README.md#checking-the-culprit).
@@ -73,31 +74,31 @@ another detail, a save puts its vessel on a ground a little off.
 
 ### A landing leg placed alone
 
-An LT-1 landing leg taken off a lander and set down alone, foot down, in EVA construction on Kerbin, with Terrain
-Precision Fix and Physics Easing Fix: without this mod, it is thrown into the air about one time in two; with Fixed
-Tuning alone, it still is; with this mod, it tips over onto its side and comes to rest, ten times out of ten.
+An LT-1 landing leg taken off a lander and set down alone, foot down, in EVA construction on Kerbin, with the Ground
+fixes and Physics Easing Fix: without this fix, it is thrown into the air about one time in two; with Fixed
+Tuning alone, it still is; with this fix, it tips over onto its side and comes to rest, ten times out of ten.
 
 **→ Full chapter: [A landing leg placed alone](checked/a-landing-leg-placed-alone.md)**
 
 ### A heavy rover on Eve
 
 A rover of 14 t on six TR-2L wheels at the end of trusses, and the same with a blade of 3.5 t in place of one of its
-three ore tanks, loaded on Eve: without this mod, and with Fixed Tuning alone, it hops and breaks its wheels; with this
-mod, it stays on its wheels.
+three ore tanks, loaded on Eve: without this fix, and with Fixed Tuning alone, it hops and breaks its wheels; with this
+fix, it stays on its wheels.
 
 **→ Full chapter: [A heavy rover on Eve](checked/a-heavy-rover-on-eve.md)**
 
 ### A rover lowered onto its wheels on Eve
 
-A base of 5 t on six TR-2L wheels, lowered onto them by its hinges on Eve: without this mod, its wheels kick it up
+A base of 5 t on six TR-2L wheels, lowered onto them by its hinges on Eve: without this fix, its wheels kick it up
 as they touch, unless its springs are set by hand; with Fixed Tuning alone, it is still moving at the end of two
-trials out of three; with this mod, it settles.
+trials out of three; with this fix, it settles.
 
 **→ Full chapter: [A rover lowered onto its wheels on Eve](checked/a-rover-lowered-onto-its-wheels-on-eve.md)**
 
 ## The fix
 
-The mod bounds the damper of every suspension, at every physics step, its wheel on the ground or in the air, twice
+The fix bounds the damper of every suspension, at every physics step, its wheel on the ground or in the air, twice
 over:
 
 - **For the vessel.** The damper may take off at most half the speed of the mass it slows in a step: c ≤ m / (2 dt),
@@ -109,7 +110,7 @@ over:
   only raise it. No more than half: a damper that stopped the leg in one step would already be on the edge, and the
   margin covers joints that give.
 - **For the leg itself.** Within a step, the damper moves the leg and the part it is attached to. KSP applies the
-  braking worked out from the speed at the start of the step for the whole step; the mod sizes it from the speed at
+  braking worked out from the speed at the start of the step for the whole step; the fix sizes it from the speed at
   the end of the step instead: c / (1 + c × dt / m), c the suspension's damper, dt the step, m the leg and its parent.
   Such a damper can stop them, never send them back, however strong c is. Far from that edge, it is c, give or take a
   few percent.
@@ -126,9 +127,9 @@ stays as above.
 The `DamperBounce` setting of the mod's `settings.cfg` file turns this fix off. **This fix is not supported with
 `enabled = false` in the `FixedTuning` node.**
 
-### In the mod's code
+### In the fix's code
 
-Everything is in [Src/DamperBounce/DamperBounce.cs](../../../Src/Wheels/DamperBounce/DamperBounce.cs). On the ground, a postfix of
+Everything is in [Src/Wheels/DamperBounce/DamperBounce.cs](../../../Src/Wheels/DamperBounce/DamperBounce.cs). On the ground, a postfix of
 `ModuleWheelSuspension.SuspensionSpringUpdate`, which KSP calls at every step where the wheel touches something
 (`SuspensionSpringUpdatePostfix`): the share is the vessel's mass shared between the wheels on the ground, counted
 once per vessel and per step (`Count`) in the read of the wheels' contacts that both fixes share
@@ -158,11 +159,12 @@ float share = (float)vessel.totalMass / Mathf.Max(count.All, 1);
 Apply(__instance, wheel, share, StockDamper(__instance), true);
 ```
 
-With the player's setting, a prefix in [Src/FixedTuning/FixedTuning.cs](../../../Src/Wheels/FixedTuning/FixedTuning.cs) skips `SuspensionSpringUpdate`
+With the player's setting, a prefix in
+[Src/Wheels/FixedTuning/FixedTuning.cs](../../../Src/Wheels/FixedTuning/FixedTuning.cs) skips `SuspensionSpringUpdate`
 for a suspension that has a setting, but the postfix above still runs: Harmony runs the postfixes of a method whose
 prefix skips it. The damper it starts from is then the one `FixedTuning` writes at each step in the module's `damper`
-field, worked out backwards from the bound for the leg (`FixedTuning.Damper`, `share` the mass the suspension was set
-to carry, `ImplicitCeiling` 0.9):
+field, worked out backwards from the bound for the leg (`FixedTuning.Damper`, `share` the mass the suspension was set to
+carry, `ImplicitCeiling` 0.9):
 
 ```csharp
 double aimed = 2.0 * damping * Math.Sqrt(Math.Max(spring, 0f) * Math.Max(share, 0f));
@@ -199,10 +201,10 @@ if (movedMass > 0f)
 bool isLimited = damper > limit;
 ```
 
-The mod only writes on the wheel what it changes, and once more at the step where it stops changing it: KSP itself only
+The fix only writes on the wheel what it changes, and once more at the step where it stops changing it: KSP itself only
 writes a damper that differs from the wheel's by more than 1.05
 ([rounding and the write threshold](../how-ksp-sets-a-suspension/the-patches.md#rounding-and-the-write-threshold)),
-and would otherwise keep the mod's:
+and would otherwise keep the fix's:
 
 ```csharp
 if (isLimited || wasLimited)
@@ -212,7 +214,7 @@ if (isLimited || wasLimited)
 ```
 
 In the air, a bounded suspension stays marked as such, so that at the next contact, if KSP's damper no longer needs
-bounding, the mod writes it on the wheel in place of its own:
+bounding, the fix writes it on the wheel in place of its own:
 
 ```csharp
 else if (offGround)
@@ -223,7 +225,7 @@ else if (offGround)
 }
 ```
 
-With `logLevel = Debug` in the settings, the mod writes a line each time a suspension's damper starts or stops being
+With `logLevel = Debug` in the settings, the fix writes a line each time a suspension's damper starts or stops being
 bounded: [A landing leg placed alone](checked/a-landing-leg-placed-alone.md) quotes one.
 
 ### Limits
@@ -239,7 +241,7 @@ bounded: [A landing leg placed alone](checked/a-landing-leg-placed-alone.md) quo
   the graph of [KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension), which draws each
   suspension's compression at every physics step, watch the suspensions settle: the rover of
   [A heavy rover on Eve](checked/a-heavy-rover-on-eve.md) loaded on Eve, a capsule on landing legs dropped from a
-  few tens of centimetres, and a landing leg placed alone, each with this mod, then with `enabled = false` in the `DamperBounce` node in
+  few tens of centimetres, and a landing leg placed alone, each with this fix, then with `enabled = false` in the `DamperBounce` node in
   its `settings.cfg`. With the bound right, each swing of the compression is smaller than the one before it.
 - **Other parts with a suspension.** The fix applies to every part with `ModuleWheelSuspension`: landing legs, wheels
   and landing gear. It has been played with LT-05, LT-1 and LT-2 legs, and RoveMax S2 and TR-2L wheels only.

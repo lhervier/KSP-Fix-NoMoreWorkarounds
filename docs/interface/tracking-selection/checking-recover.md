@@ -1,6 +1,8 @@
 # Checking Recover
 
-Part of [Tracking Selection Fix](README.md). A vessel is recovered from the tracking station, then the top row of the list is clicked. Does a single click on it select its vessel? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). A vessel is recovered from the
+tracking station, then the top row of the list is clicked. Does a single click on it select its vessel? Played without
+this fix, then with it.
 
 ## The install
 
@@ -63,7 +65,7 @@ After the click on the top row:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -79,22 +81,22 @@ No row comes back dark after *Recover*, and the click on the top row selects Cap
 <p class="thumbs"><a href="imgs/checking-recover/fix/1-tracking-station.jpg"><img src="imgs/checking-recover/fix/1-tracking-station.jpg" width="96"></a> <a href="imgs/checking-recover/fix/2-rover-clicked.jpg"><img src="imgs/checking-recover/fix/2-rover-clicked.jpg" width="96"></a> <a href="imgs/checking-recover/fix/3-recovered.jpg"><img src="imgs/checking-recover/fix/3-recovered.jpg" width="96"></a> <a href="imgs/checking-recover/fix/4-top-row-clicked.jpg"><img src="imgs/checking-recover/fix/4-top-row-clicked.jpg" width="96"></a></p>
 
 <details>
-<summary>The 4 screenshots, with this mod</summary>
+<summary>The 4 screenshots, with this fix</summary>
 
 The tracking station:
 
-![The tracking station, with this mod](imgs/checking-recover/fix/1-tracking-station.jpg)
+![The tracking station, with this fix](imgs/checking-recover/fix/1-tracking-station.jpg)
 
 After the click on Rover:
 
-![After the click on Rover, with this mod](imgs/checking-recover/fix/2-rover-clicked.jpg)
+![After the click on Rover, with this fix](imgs/checking-recover/fix/2-rover-clicked.jpg)
 
 After Recover:
 
-![After Recover, with this mod](imgs/checking-recover/fix/3-recovered.jpg)
+![After Recover, with this fix](imgs/checking-recover/fix/3-recovered.jpg)
 
 After the click on the top row:
 
-![After the click on the top row, with this mod](imgs/checking-recover/fix/4-top-row-clicked.jpg)
+![After the click on the top row, with this fix](imgs/checking-recover/fix/4-top-row-clicked.jpg)
 
 </details>

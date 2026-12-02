@@ -1,12 +1,13 @@
 # A craft landed on a summit
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#work-in-progress): one point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
+the work in progress, on stock.
 
 **Status: planned — seen in game, read in the code, no fix written.**
 
 *Why.* A rover saved on a summit of Eve appears above the ground at every load, and falls back onto its
 wheels once physics starts. A light rover takes it; a heavy base, full tanks or fragile legs may not, and
-it happens at every load. This mod does not change it: it comes from stock, with or without it.
+it happens at every load. This fix does not change it: it comes from stock, with or without it.
 
 *Read in the code.* When it loads a landed craft, `Vessel.Load` raises it to the height the terrain
 should have at its latitude and longitude, and never lowers it:
@@ -33,13 +34,13 @@ setting has changed, the subdivision levels saved with each landed craft no long
 current ones, which is exactly when stock already trusts that position. What the raise may still protect:
 a terrain changed without the levels changing, such as a planet pack updated between two sessions, which
 would leave the craft inside the new ground. Keeping the raise beyond a few metres below the computed
-height would cover that, at the price of a threshold to choose. Not written yet: this mod touches the
+height would cover that, at the price of a threshold to choose. Not written yet: this fix touches the
 raise only for a craft holding a ground anchor (see [the ground anchor](../../../../construction/ground-anchor/README.md)).
 
-*The test.* Without this mod, then with it: a craft of several parts saved on a summit of Eve, and on a
+*The test.* Without this fix, then with it: a craft of several parts saved on a summit of Eve, and on a
 summit of the Mun, recorded from its first load by
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel): its altitude on rails
 against its saved altitude, its fall, and any `Moving Vessel` line of `KSP.log`; then six loads.
 
 *What should happen.* Without the change: on rails at the computed height, a fall of several metres at
-every load, the same with this mod. With it: on rails at its saved altitude, no fall.
+every load, the same with this fix. With it: on rails at its saved altitude, no fall.

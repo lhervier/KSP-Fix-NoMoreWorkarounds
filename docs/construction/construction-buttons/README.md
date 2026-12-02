@@ -1,21 +1,17 @@
 # Construction Buttons Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: four Harmony postfixes, in two source files. It is a mod of its
-own, built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
-players run. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: four Harmony postfixes, in two source files. It is built on top of
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it
+fixes:
 
 > **In EVA construction mode, two buttons do not show the mode in use.** The snap button shows fine moves when the
 > mode opens, and again after every pause, while parts move and turn by steps. The coordinate space button reads
 > *Absolute*, in English whatever the language of the game, until its first click, even when the Rotate tool turns
 > the part in local space.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, every check
-below is read on screenshots of the game, and the fix is two short source files you can read in a few minutes.
 
 ## Why it matters
 
@@ -63,7 +59,7 @@ label reads *Local*, and the game confirms *Rotation : Locale*.
 
 <img src="imgs/why-it-matters/coord-rotate-click-2.jpg" width="640" alt="After a second click: it reads Local, the rings back as before the first click, the message Rotation : Locale over the gizmo">
 
-*KSP 1.12.5 without this mod, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
+*KSP 1.12.5 without this fix, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
 1.41.1, in French, in a 1280 × 720 window, interface at 100 %, west of the space centre, KSP started fresh. The
 Vehicle Assembly Building opened from the space centre, then left, and the save below loaded. The construction mode
 opened with the Place tool, then the snap button clicked twice, the game paused and resumed. Then the
@@ -116,7 +112,8 @@ the Rotate tool's.
 
 ## The fixes
 
-Two fixes, each with its switch in [Settings](#settings), both on by default. Nothing is saved; removing the mod gives
+Two fixes, each with its switch in [Settings](#settings), both on by default. Nothing is saved; turning the fix off
+gives
 the stock behaviour back at once.
 
 - **`snapIcon`.** When the construction mode opens (`EVAConstructionModeEditor.OnConstructionMode`), and at the end
@@ -142,11 +139,11 @@ construction mode records the new tool: the tool it would read is the one being 
 KSP 1.12.5 in French with KSP Community Fixes 1.41.1, the save above loaded, the construction mode opened with the
 Place tool, then the game paused and resumed, as in [Why it matters](#why-it-matters).
 
-- **Without the mod:** the circle when the mode opens, and again after the pause, as shown above.
-- **With the mod:** the hexagon when the mode opens, and still after the pause. Clicks on the button switch the icon
+- **Without the fix:** the circle when the mode opens, and again after the pause, as shown above.
+- **With the fix:** the hexagon when the mode opens, and still after the pause. Clicks on the button switch the icon
   at each click, and a pause after a click keeps the icon of the setting.
 
-| | With this mod |
+| | With this fix |
 |---|---|
 | Construction mode opened | <img src="imgs/checked/snap-open.jpg" width="320" alt="Close-up of the snap button: a hexagon"> |
 | Paused, then resumed | <img src="imgs/checked/snap-unpaused.jpg" width="320" alt="Close-up of the snap button: a hexagon"> |
@@ -156,18 +153,18 @@ Place tool, then the game paused and resumed, as in [Why it matters](#why-it-mat
 The same game, KSP started fresh, the turned nose cone selected with the Move tool, then the Rotate tool picked and
 the button clicked.
 
-- **Without the mod:** *Absolute* with both tools, as shown above.
-- **With the mod:** *Absolu* with the Move tool, *Local* with the Rotate tool, the rings tilted with the cone; a
+- **Without the fix:** *Absolute* with both tools, as shown above.
+- **With the fix:** *Absolu* with the Move tool, *Local* with the Rotate tool, the rings tilted with the cone; a
   click reads *Absolu*, the rings turned to the world's axes. Back to the Move tool, the label reads the Move tool's
   own space again, and each tool keeps its own space from then on.
 
-<img src="imgs/checked/coord-move.jpg" width="640" alt="With this mod, the Move tool on the nose cone: the button reads Absolu">
+<img src="imgs/checked/coord-move.jpg" width="640" alt="With this fix, the Move tool on the nose cone: the button reads Absolu">
 
-<img src="imgs/checked/coord-rotate.jpg" width="640" alt="With this mod, the Rotate tool on the nose cone: the button reads Local, the rings tilted with the cone">
+<img src="imgs/checked/coord-rotate.jpg" width="640" alt="With this fix, the Rotate tool on the nose cone: the button reads Local, the rings tilted with the cone">
 
-<img src="imgs/checked/coord-rotate-click.jpg" width="640" alt="With this mod, after a click on the button: it reads Absolu, the rings turned, the message Rotation : Absolue over the gizmo">
+<img src="imgs/checked/coord-rotate-click.jpg" width="640" alt="With this fix, after a click on the button: it reads Absolu, the rings turned, the message Rotation : Absolue over the gizmo">
 
-At `Debug`, the mod writes one line each time it sets a button; for the gestures above, after its startup lines:
+At `Debug`, the fix writes one line each time it sets a button; for the gestures above, after its startup lines:
 
 ```
 [KSPFixConstructionButtons] Version 0.1.0.0, snapIcon True, coordSpaceLabel True, log level Debug
@@ -181,8 +178,8 @@ At `Debug`, the mod writes one line each time it sets a button; for the gestures
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
 - **A part that can be neither moved nor turned.** The button still shows, with no gizmo; its label is left as it
   was, and a click does nothing, as on stock. Select such a part with the Move tool, then the Rotate tool.
@@ -209,7 +206,7 @@ KSP starts:
 // coordSpaceLabel: Makes the coordinate space button of the EVA construction mode read, translated, the space the
 // move or rotate gizmo actually uses. On stock, it reads "Absolute", in English in every language, until the first
 // click, even when the rotate gizmo turns the part in Local space.
-// At Debug, one line each time the mod sets a button.
+// At Debug, one line each time the fix sets a button.
 ConstructionButtons
 {
     enabled = true

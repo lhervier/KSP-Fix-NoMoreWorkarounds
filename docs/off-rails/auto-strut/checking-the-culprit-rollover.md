@@ -1,15 +1,15 @@
 # Checking the culprit: a rollover
 
-Part of [Auto Strut Fix](README.md). A rover rolls over, breaks parts off on the way, and lands back on
-its wheels. Does it then stay still, brakes on and hands off the controls, or turn on the spot? Played
-without this mod, then with it in each of its three modes.
+Part of [No More Workarounds](../../../README.md), [Auto Strut Fix](README.md). A rover rolls over, breaks parts off on
+the way, and lands back on its wheels. Does it then stay still, brakes on and hands off the controls, or turn on the
+spot? Played without this fix, then with it in each of its three modes.
 
 ## The install
 
 KSP 1.12.5 with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) 1.41.1 (and the
 Harmony and ModuleManager it needs), the base most players run. *On stock* below means this install, with
-KSP Community Fixes as it ships: its `AutoStrutDrift` patch on. *With this mod* means this install with
-Auto Strut Fix 0.1.0, its log level set to `Debug` in `PluginData/settings.cfg`, in one of its three modes
+KSP Community Fixes as it ships: its `AutoStrutDrift` patch on. *With this fix* means this install with
+Auto Strut Fix, its log level set to `Debug` in `PluginData/settings.cfg`, in one of its three modes
 (see [The fix](the-fix.md#three-modes)): `OriginalPose`, which turns `AutoStrutDrift` off,
 `TwistLimitKSPCF` and `TwistLimit` (the default), which leave it on. [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) is installed
 too, to play the protocol by script.
@@ -34,11 +34,11 @@ it takes a screenshot at each reading. Started from the main menu with the save 
 `<game>`: `python run-rollover.py --folder <game> --runs 3 --out out`. The heading readings below are the
 ones the navball shows on the screenshots; the mission clock in their top left corner shows the time
 between them. What the script printed, for each series: [on stock](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/stock/runs.json),
-[with this mod](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/fix/runs.json),
+[with this fix](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/fix/runs.json),
 [in `TwistLimitKSPCF` mode](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/twist-limit-kspcf/runs.json),
 [in `TwistLimit` mode](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/twist-limit/runs.json); the KSP logs:
 [on stock](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/stock/KSP.log.gz),
-[with this mod](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/fix/KSP.log.gz),
+[with this fix](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/fix/KSP.log.gz),
 [in `TwistLimitKSPCF` mode](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/twist-limit-kspcf/KSP.log.gz),
 [in `TwistLimit` mode](../../../ksp-auto-tests/off-rails/auto-strut/checking-the-culprit-rollover/twist-limit/KSP.log.gz).
 
@@ -59,15 +59,15 @@ All three turned on the spot, brakes on and nothing touched, at very different r
 its wheels, brakes on and no control touched, one frame every 9.4 seconds, the camera fixed, over one full
 turn.*
 
-## With this mod
+## With this fix
 
 The same install, one series in each of the three modes, set by `mode` in `PluginData/settings.cfg`:
 
-- `OriginalPose`: the mod sets each new autostrut up on the original layout and turns
+- `OriginalPose`: the fix sets each new autostrut up on the original layout and turns
   `AutoStrutDrift` off. Try 2 did not end on the rover's wheels and was dropped; tries 1, 3 and 4 count.
-- `TwistLimitKSPCF`: the mod fixes the lower twist limit of the autostruts `AutoStrutDrift` handles, and
+- `TwistLimitKSPCF`: the fix fixes the lower twist limit of the autostruts `AutoStrutDrift` handles, and
   leaves it on to bring the parts back by itself. The first three tries count.
-- `TwistLimit`, the default: the mod fixes the lower twist limit of every part joint KSP sets up, attach
+- `TwistLimit`, the default: the fix fixes the lower twist limit of every part joint KSP sets up, attach
   joints and every autostrut included, and leaves `AutoStrutDrift` on. Tries 1 and 4 did not end on the
   rover's wheels and were dropped; tries 2, 3 and 5 count.
 
@@ -88,16 +88,17 @@ mode: the one degree of `OriginalPose` try 3 is the navball rounding to the degr
 
 ![A rover standing still after its rollover, brakes on](imgs/checking-the-culprit-rollover/fix/standing-still.gif)
 
-*With this mod, any mode: a rover played through the same protocol, outside the tries of this page, once it
+*With this fix, any mode: a rover played through the same protocol, outside the tries of this page, once it
 has landed on its wheels with two parts lost, brakes on and no control touched, one frame every 9.4 seconds,
 the camera fixed, as on stock. Over the time the rover on stock took for one full turn, the heading stays at
 346°. Recorded in `OriginalPose` mode; in the two other modes, the tries above show the same.*
 
 ### What the log says, in OriginalPose mode
 
-*The log lines quoted on this page come from runs of an earlier version of this mod, when its log prefix was `[AutoStrutFix]`; it is now `[KSPFixAutoStrut]`.*
+*The log lines quoted on this page come from runs of an earlier version of this fix, when its log prefix was
+`[AutoStrutFix]`; it is now `[NMW/AutoStrut]`.*
 
-By the time the main menu shows, KSP Community Fixes has applied `AutoStrutDrift`, and this mod has taken
+By the time the main menu shows, KSP Community Fixes has applied `AutoStrutDrift`, and this fix has taken
 it off again:
 
 ```
@@ -105,7 +106,7 @@ it off again:
 [AutoStrutFix] Mode OriginalPose: AutoStrutDrift of KSP Community Fixes turned off
 ```
 
-At the `Debug` level, the mod then writes a line for every autostrut KSP builds in flight. Each try writes
+At the `Debug` level, the fix then writes a line for every autostrut KSP builds in flight. Each try writes
 eight of them while the save loads, four wheels twice over (KSP first struts each wheel to another wheel,
 then, a second later, to the cabin), all with the wheels on the original layout:
 
@@ -129,7 +130,7 @@ away from the original layout.
 
 ### What the log says, in TwistLimitKSPCF mode
 
-KSP Community Fixes applies `AutoStrutDrift`, and this mod leaves it on:
+KSP Community Fixes applies `AutoStrutDrift`, and this fix leaves it on:
 
 ```
 [KSPCommunityFixes] Patch AutoStrutDrift applied.
@@ -151,7 +152,7 @@ away from the original layout.
 
 ### What the log says, in TwistLimit mode
 
-The mod fixes the twist limit of every part joint when KSP starts, then leaves `AutoStrutDrift` on:
+The fix fixes the twist limit of every part joint when KSP starts, then leaves `AutoStrutDrift` on:
 
 ```
 [AutoStrutFix] Twist limit of every part joint fixed
@@ -175,10 +176,10 @@ away from the original layout.
 ## What the measurements say
 
 On stock, `AutoStrutDrift` of KSP Community Fixes included, every rover that lost parts in its rollover and
-landed on its wheels turned on the spot, brakes on: by 9° to 126° in thirty seconds. With this mod, in any of
+landed on its wheels turned on the spot, brakes on: by 9° to 126° in thirty seconds. With this fix, in any of
 its three modes, none did. The autostruts of the wheels were rebuilt in the middle of the rollover, with the
 wheels up to a few degrees and a dozen centimetres away from the vessel's original layout. Stock builds the
 new joints on that bent shape, and `AutoStrutDrift` cannot turn them back on the twist (see
-[The culprit](the-culprit.md)). In `OriginalPose` mode, this mod builds them on the original shape; in the
+[The culprit](the-culprit.md)). In `OriginalPose` mode, this fix builds them on the original shape; in the
 two twist limit modes, it gives their twist a proper range, for those autostruts or for every joint, and
 `AutoStrutDrift` alone then brings the wheels back: its computation works, once the twist limit lets it.

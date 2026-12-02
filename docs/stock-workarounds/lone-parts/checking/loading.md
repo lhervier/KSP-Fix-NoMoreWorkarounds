@@ -1,6 +1,8 @@
 # Checking parts lying alone: loading the same save
 
-Part of [Terrain Precision Fix](../../../ground/README.md), [parts lying alone](../README.md#checked): the measurements that check [their culprit](../the-culprit.md), parts left alone on the Mun around a crane, the same save loaded ten times in each of four installs: with and without this mod's ground, with and without stock's extra mass.
+Part of [No More Workarounds](../../../../README.md), [parts lying alone](../README.md#checked): the measurements that
+check [their culprit](../the-culprit.md), parts left alone on the Mun around a crane, the same save loaded ten times in
+each of four installs: with and without this mod's ground, with and without stock's extra mass.
 
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) takes the readings, on its
 target. *On rails* is the distance from the centre of the body to the part where the load puts it, before
@@ -13,7 +15,7 @@ This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingL
 the base most players run, so the campaign on this page is run in an install that has it: KSP 1.12.5 with
 Harmony, ModuleManager, KSP Community Fixes 1.41.1, the instrument, and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol — and this
-mod, or not. The game is played in French: the parts are named in French in the window.
+fix, or not. The game is played in French: the parts are named in French in the window.
 
 ## The protocol
 
@@ -29,22 +31,22 @@ there. Then, by hand, ten times:
 
 ![Récas on the Mun, the crane, the truck, and the six parts lying alone around them](../imgs/checking/loading/fix-scene.jpg)
 
-*The save loaded with this mod as installed, 5.5 seconds in: the crane on the left, the truck on the right,
+*The save loaded with this fix as installed, 5.5 seconds in: the crane on the left, the truck on the right,
 Récas between them, the parts lying around.*
 
 Four installs, ten loads each, from the same save:
 
 | Install | The ground | Stock's extra mass |
 |---|---|---|
-| **on stock**: without this mod | stock's | on |
-| **this mod, `enabled = false` in the `Terrain` node** | stock's | turned off by this mod |
-| **this mod, `enabled = false` in the `LonePartMass` node** | this mod's | on |
-| **this mod as installed** | this mod's | turned off by this mod |
+| **on stock**: without this fix | stock's | on |
+| **this mod, `enabled = false` in the `Terrain` node** | stock's | turned off by this fix |
+| **this mod, `enabled = false` in the `LonePartMass` node** | this fix's | on |
+| **this fix as installed** | this fix's | turned off by this fix |
 
 The campaign is played by [`run-lone-parts.py`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/run-lone-parts.py), which
 does what the protocol asks, and takes a screenshot of the table after each load and one of the scene 5.5
 seconds into each load. In each install, the log of the session, what the script printed and every line it
-recorded are in [`docs/lone-parts/diag/checking/loading/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/). With this
+recorded are in [`ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/). With this
 mod and `LonePartMass` on, the log says, for each part at each load:
 
 ```
@@ -52,7 +54,7 @@ mod and `LonePartMass` on, the log says, for each part at each load:
 ```
 
 60 such lines in the install with `enabled = false` in the `Terrain` node, where it is on, none on stock or with it
-off. The line is written at the `Debug` level: with this mod as installed, `logLevel = Info` in the
+off. The line is written at the `Debug` level: with this fix as installed, `logLevel = Info` in the
 `LonePartMass` node, its log has only `Lone part mass fix installed`.
 
 ## On stock
@@ -137,46 +139,46 @@ batteries by 60 to 69 mm in the median, against 26 on stock; the solar panels by
 strut by 41 mm, against 19. The wheels pop out like the others, by 11 to 57 mm, and are no longer thrown.
 
 <p class="thumbs">
-<a href="../imgs/checking/loading/no-terrain-load01.jpg"><img src="../imgs/checking/loading/no-terrain-load01.jpg" alt="Load 1 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-terrain-load02.jpg"><img src="../imgs/checking/loading/no-terrain-load02.jpg" alt="Load 2 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-terrain-load03.jpg"><img src="../imgs/checking/loading/no-terrain-load03.jpg" alt="Load 3 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-terrain-load04.jpg"><img src="../imgs/checking/loading/no-terrain-load04.jpg" alt="Load 4 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-terrain-load05.jpg"><img src="../imgs/checking/loading/no-terrain-load05.jpg" alt="Load 5 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-terrain-load06.jpg"><img src="../imgs/checking/loading/no-terrain-load06.jpg" alt="Load 6 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-terrain-load07.jpg"><img src="../imgs/checking/loading/no-terrain-load07.jpg" alt="Load 7 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-terrain-load08.jpg"><img src="../imgs/checking/loading/no-terrain-load08.jpg" alt="Load 8 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-terrain-load09.jpg"><img src="../imgs/checking/loading/no-terrain-load09.jpg" alt="Load 9 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-terrain-load10.jpg"><img src="../imgs/checking/loading/no-terrain-load10.jpg" alt="Load 10 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load01.jpg"><img src="../imgs/checking/loading/no-terrain-load01.jpg" alt="Load 1 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load02.jpg"><img src="../imgs/checking/loading/no-terrain-load02.jpg" alt="Load 2 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load03.jpg"><img src="../imgs/checking/loading/no-terrain-load03.jpg" alt="Load 3 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load04.jpg"><img src="../imgs/checking/loading/no-terrain-load04.jpg" alt="Load 4 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load05.jpg"><img src="../imgs/checking/loading/no-terrain-load05.jpg" alt="Load 5 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load06.jpg"><img src="../imgs/checking/loading/no-terrain-load06.jpg" alt="Load 6 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load07.jpg"><img src="../imgs/checking/loading/no-terrain-load07.jpg" alt="Load 7 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load08.jpg"><img src="../imgs/checking/loading/no-terrain-load08.jpg" alt="Load 8 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load09.jpg"><img src="../imgs/checking/loading/no-terrain-load09.jpg" alt="Load 9 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-terrain-load10.jpg"><img src="../imgs/checking/loading/no-terrain-load10.jpg" alt="Load 10 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part" width="96"></a>
 </p>
 
 <details>
 <summary>The 10 screenshots</summary>
 
-![Load 1 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load01.jpg)
+![Load 1 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load01.jpg)
 
-![Load 2 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load02.jpg)
+![Load 2 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load02.jpg)
 
-![Load 3 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load03.jpg)
+![Load 3 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load03.jpg)
 
-![Load 4 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load04.jpg)
+![Load 4 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load04.jpg)
 
-![Load 5 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load05.jpg)
+![Load 5 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load05.jpg)
 
-![Load 6 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load06.jpg)
+![Load 6 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load06.jpg)
 
-![Load 7 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load07.jpg)
+![Load 7 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load07.jpg)
 
-![Load 8 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load08.jpg)
+![Load 8 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load08.jpg)
 
-![Load 9 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load09.jpg)
+![Load 9 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load09.jpg)
 
-![Load 10 with this mod and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load10.jpg)
+![Load 10 with this fix and the Terrain fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-terrain-load10.jpg)
 
 </details>
 
 ## This mod, `enabled = false` in the `LonePartMass` node
 
-This mod's ground, with stock's extra mass:
+This fix's ground, with stock's extra mass:
 
 | load | wheel 1 | wheel 2 | battery 1 | battery 2 | solar panels | strut |
 |---|---|---|---|---|---|---|
@@ -196,46 +198,46 @@ comes back where it was, and they start where they were. The solar panels and th
 it; the batteries go 3.6 and 4.8 mm up. The wheels are still thrown at every load, by 0.9 to 5.6 m.
 
 <p class="thumbs">
-<a href="../imgs/checking/loading/no-lone-part-mass-load01.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load01.jpg" alt="Load 1 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-lone-part-mass-load02.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load02.jpg" alt="Load 2 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-lone-part-mass-load03.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load03.jpg" alt="Load 3 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-lone-part-mass-load04.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load04.jpg" alt="Load 4 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-lone-part-mass-load05.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load05.jpg" alt="Load 5 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-lone-part-mass-load06.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load06.jpg" alt="Load 6 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-lone-part-mass-load07.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load07.jpg" alt="Load 7 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-lone-part-mass-load08.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load08.jpg" alt="Load 8 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-lone-part-mass-load09.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load09.jpg" alt="Load 9 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/no-lone-part-mass-load10.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load10.jpg" alt="Load 10 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load01.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load01.jpg" alt="Load 1 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load02.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load02.jpg" alt="Load 2 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load03.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load03.jpg" alt="Load 3 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load04.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load04.jpg" alt="Load 4 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load05.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load05.jpg" alt="Load 5 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load06.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load06.jpg" alt="Load 6 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load07.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load07.jpg" alt="Load 7 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load08.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load08.jpg" alt="Load 8 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load09.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load09.jpg" alt="Load 9 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/no-lone-part-mass-load10.jpg"><img src="../imgs/checking/loading/no-lone-part-mass-load10.jpg" alt="Load 10 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part" width="96"></a>
 </p>
 
 <details>
 <summary>The 10 screenshots</summary>
 
-![Load 1 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load01.jpg)
+![Load 1 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load01.jpg)
 
-![Load 2 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load02.jpg)
+![Load 2 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load02.jpg)
 
-![Load 3 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load03.jpg)
+![Load 3 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load03.jpg)
 
-![Load 4 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load04.jpg)
+![Load 4 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load04.jpg)
 
-![Load 5 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load05.jpg)
+![Load 5 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load05.jpg)
 
-![Load 6 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load06.jpg)
+![Load 6 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load06.jpg)
 
-![Load 7 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load07.jpg)
+![Load 7 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load07.jpg)
 
-![Load 8 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load08.jpg)
+![Load 8 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load08.jpg)
 
-![Load 9 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load09.jpg)
+![Load 9 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load09.jpg)
 
-![Load 10 with this mod and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load10.jpg)
+![Load 10 with this fix and the LonePartMass fix off, read by Diag LandedVessel: one line per part](../imgs/checking/loading/no-lone-part-mass-load10.jpg)
 
 </details>
 
-## This mod as installed
+## This fix as installed
 
-This mod's ground, without stock's extra mass:
+This fix's ground, without stock's extra mass:
 
 | load | wheel 1 | wheel 2 | battery 1 | battery 2 | solar panels | strut |
 |---|---|---|---|---|---|---|
@@ -252,55 +254,55 @@ This mod's ground, without stock's extra mass:
 
 Every part reads the same at every load. The wheels, the solar panels and the strut never go above where
 they start; the batteries go 4.3 and 6.4 mm up, and no part is thrown. The wheels drop instead, 80 to 82 mm
-at every load (*Moved*): the save was written before this mod held the colliders under a wheel's suspension
+at every load (*Moved*): the save was written before this fix held the colliders under a wheel's suspension
 where the suspension is at its highest (the `SuspensionColliders` node), and the bracket of the TR-2L, moved
 by the suspension then, held the wheel up. Saved again once at rest, they no longer move (below).
 
 <p class="thumbs">
-<a href="../imgs/checking/loading/fix-load01.jpg"><img src="../imgs/checking/loading/fix-load01.jpg" alt="Load 1 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/fix-load02.jpg"><img src="../imgs/checking/loading/fix-load02.jpg" alt="Load 2 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/fix-load03.jpg"><img src="../imgs/checking/loading/fix-load03.jpg" alt="Load 3 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/fix-load04.jpg"><img src="../imgs/checking/loading/fix-load04.jpg" alt="Load 4 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/fix-load05.jpg"><img src="../imgs/checking/loading/fix-load05.jpg" alt="Load 5 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/fix-load06.jpg"><img src="../imgs/checking/loading/fix-load06.jpg" alt="Load 6 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/fix-load07.jpg"><img src="../imgs/checking/loading/fix-load07.jpg" alt="Load 7 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/fix-load08.jpg"><img src="../imgs/checking/loading/fix-load08.jpg" alt="Load 8 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/fix-load09.jpg"><img src="../imgs/checking/loading/fix-load09.jpg" alt="Load 9 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/loading/fix-load10.jpg"><img src="../imgs/checking/loading/fix-load10.jpg" alt="Load 10 with this mod as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load01.jpg"><img src="../imgs/checking/loading/fix-load01.jpg" alt="Load 1 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load02.jpg"><img src="../imgs/checking/loading/fix-load02.jpg" alt="Load 2 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load03.jpg"><img src="../imgs/checking/loading/fix-load03.jpg" alt="Load 3 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load04.jpg"><img src="../imgs/checking/loading/fix-load04.jpg" alt="Load 4 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load05.jpg"><img src="../imgs/checking/loading/fix-load05.jpg" alt="Load 5 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load06.jpg"><img src="../imgs/checking/loading/fix-load06.jpg" alt="Load 6 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load07.jpg"><img src="../imgs/checking/loading/fix-load07.jpg" alt="Load 7 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load08.jpg"><img src="../imgs/checking/loading/fix-load08.jpg" alt="Load 8 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load09.jpg"><img src="../imgs/checking/loading/fix-load09.jpg" alt="Load 9 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
+<a href="../imgs/checking/loading/fix-load10.jpg"><img src="../imgs/checking/loading/fix-load10.jpg" alt="Load 10 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
 </p>
 
 <details>
 <summary>The 10 screenshots</summary>
 
-![Load 1 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load01.jpg)
+![Load 1 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load01.jpg)
 
-![Load 2 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load02.jpg)
+![Load 2 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load02.jpg)
 
-![Load 3 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load03.jpg)
+![Load 3 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load03.jpg)
 
-![Load 4 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load04.jpg)
+![Load 4 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load04.jpg)
 
-![Load 5 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load05.jpg)
+![Load 5 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load05.jpg)
 
-![Load 6 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load06.jpg)
+![Load 6 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load06.jpg)
 
-![Load 7 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load07.jpg)
+![Load 7 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load07.jpg)
 
-![Load 8 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load08.jpg)
+![Load 8 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load08.jpg)
 
-![Load 9 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load09.jpg)
+![Load 9 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load09.jpg)
 
-![Load 10 with this mod as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load10.jpg)
+![Load 10 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/loading/fix-load10.jpg)
 
 </details>
 
-![The same scene 5.5 seconds into a load, on stock and with this mod](../imgs/checking/loading/stock-fix-scenes.jpg)
+![The same scene 5.5 seconds into a load, on stock and with this fix](../imgs/checking/loading/stock-fix-scenes.jpg)
 
-*5.5 seconds into the second load: on stock, left; with this mod as installed, right.*
+*5.5 seconds into the second load: on stock, left; with this fix as installed, right.*
 
 ### Saved again once at rest
 
-A save written with this mod: the save above loaded with this mod as installed, every vessel left to come to
+A save written with this fix: the save above loaded with this fix as installed, every vessel left to come to
 rest (below 5 mm/s for 5 seconds, after 15 seconds at least), saved as `lone-parts-mun-settled`, then the same
 ten loads from it, by [`run-all.py --settled`](../../../../ksp-auto-tests/run-all.py) as well. *Moved*, in millimetres:
 
@@ -331,5 +333,5 @@ wheels, and at 4.2 and 6.1 mm for the batteries, as above.
   and settle the same way, with or without it: a few millimetres at most, the same at every load.
 - **It throws the parts with a suspension, on either ground.** With it, the wheels go up by metres at
   every load, as high on this mod's ground as on stock's; without it, they settle as the other parts do.
-- **A wheel saved before this mod drops once, onto the ground.** Its bracket no longer holds it up: the
+- **A wheel saved before this fix drops once, onto the ground.** Its bracket no longer holds it up: the
   TR-2L ends 81 mm lower at the first load. Saved again, it stays where it is.

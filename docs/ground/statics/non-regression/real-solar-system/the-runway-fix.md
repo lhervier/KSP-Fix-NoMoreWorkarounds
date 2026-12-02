@@ -1,13 +1,14 @@
 # Real Solar System: the runway fix
 
-Part of [Terrain Precision Fix](../../../README.md), [the statics](../../README.md#non-regression-tests): one non-regression test, on Real Solar System.
+Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+non-regression test, on Real Solar System.
 
-**Status: checked on Earth — with this mod, the runway of the KSC stands at the same height at every load,
+**Status: checked on Earth — with this fix, the runway of the KSC stands at the same height at every load,
 with no step on it, and the runway no longer moves when the floating origin does; so neither half of Real
 Solar System's runway fix has anything left to correct for this defect. With the runway fix as released,
-this mod also removes what it cannot: the runway at another height at each load, and the step the game
+this fix also removes what it cannot: the runway at another height at each load, and the step the game
 still draws between its sections.** The runway is a static, placed
-like the buildings of the KSC ([The culprit: the statics](../../the-culprit.md)), and this mod
+like the buildings of the KSC ([The culprit: the statics](../../the-culprit.md)), and this fix
 places it in double while a craft is near ([The fix: the statics](../../the-fix.md)).
 
 ## What Real Solar System does
@@ -79,19 +80,19 @@ When a step stops the rover at the edge, it goes round by the grass: south down 
 on the grass past the edge, then north up the bank of `Section4`, which rises from the grass with no step,
 and on to the same spot 10 m past the edge. In the sessions below, no step stopped it.
 
-That is played without this mod, then with it at its defaults with `logLevel = Debug`, then with Real
-Solar System as released, without this mod and with it: one launch, six loads, and a taxi along the
+That is played without this fix, then with it at its defaults with `logLevel = Debug`, then with Real
+Solar System as released, without this fix and with it: one launch, six loads, and a taxi along the
 runway (`--launches 1 --reloads 6 --taxi 1500`).
 
 *Played by a script.* [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) plays the test through
-[`docs/statics/diag/automation/run-runway-fix.py`](../../../../../ksp-auto-tests/ground/statics/automation/run-runway-fix.py), the rover in the
+[`ksp-auto-tests/ground/statics/automation/run-runway-fix.py`](../../../../../ksp-auto-tests/ground/statics/automation/run-runway-fix.py), the rover in the
 `Ships/SPH` folder of the game: it starts the game itself from the main menu, and takes a screenshot of
 the table of Diag Terrain Height every four loads. Every step is one a player can take: the test plays
 just as well by hand.
 
 ## Seeing it
 
-### Without the runway fix, without this mod
+### Without the runway fix, without this fix
 
 The runway is never at the same height twice, and the grass beside it does not follow. Over the thirty
 loads, as Diag Terrain Height reads them:
@@ -107,7 +108,7 @@ others, it stands 0.5 to 3.2 mm lower: no step.
 
 ![The table of Diag Terrain Height after four loads](../../imgs/non-regression/real-solar-system/the-runway-fix/20-without-runway-fix-table.jpg)
 
-*Without the runway fix, without this mod: the table of Diag Terrain Height after the first four loads of
+*Without the runway fix, without this fix: the table of Diag Terrain Height after the first four loads of
 the first launch, three lines a load: the grass, before the edge, past it.*
 
 ![The rover astride the edge, nose up](../../imgs/non-regression/real-solar-system/the-runway-fix/21-without-runway-fix-step.jpg)
@@ -123,7 +124,7 @@ the first launch, three lines a load: the grass, before the edge, past it.*
 
 *The same session, another launch: a load with the step, the runway at its highest of the thirty loads.*
 
-### Without the runway fix, with this mod
+### Without the runway fix, with this fix
 
 The runway stands at the same height at every load, and so does the grass:
 
@@ -136,9 +137,9 @@ The runway stands at the same height at every load, and so does the grass:
 Past the edge, the runway stands 3.1 or 3.2 mm lower than before it at every load: the slope of the deck
 over 18 m, with no step.
 
-![The table of Diag Terrain Height after four loads, with this mod](../../imgs/non-regression/real-solar-system/the-runway-fix/30-with-this-mod-table.jpg)
+![The table of Diag Terrain Height after four loads, with this fix](../../imgs/non-regression/real-solar-system/the-runway-fix/30-with-this-mod-table.jpg)
 
-*Without the runway fix, with this mod: the table of Diag Terrain Height after the first four loads of the
+*Without the runway fix, with this fix: the table of Diag Terrain Height after the first four loads of the
 first launch.*
 
 ![The rover astride the edge, level](../../imgs/non-regression/real-solar-system/the-runway-fix/31-with-this-mod-astride.jpg)
@@ -153,55 +154,55 @@ sections back in line. One launch, six loads:
 
 | | the runway, 8 m before the edge | 10 m past it |
 |---|---|---|
-| without this mod | +3 715.454 to +4 096.876 mm, a spread of 381.422 mm | +3 712.287 to +4 093.738 mm, a spread of 381.450 mm |
-| with this mod | +3 777.968 to +3 778.238 mm, a spread of 0.271 mm | +3 774.860 to +3 775.161 mm, a spread of 0.301 mm |
+| without this fix | +3 715.454 to +4 096.876 mm, a spread of 381.422 mm | +3 712.287 to +4 093.738 mm, a spread of 381.450 mm |
+| with this fix | +3 777.968 to +3 778.238 mm, a spread of 0.271 mm | +3 774.860 to +3 775.161 mm, a spread of 0.301 mm |
 
-Without this mod, the runway stands at another height at each load, in one piece: the two readings move
-together, 3.1 mm apart at every load. With this mod, it stands where it stood at every load without the
+Without this fix, the runway stands at another height at each load, in one piece: the two readings move
+together, 3.1 mm apart at every load. With this fix, it stands where it stood at every load without the
 runway fix, within 0.4 mm.
 
 **The step the game still draws.** The colliders are off, but the decks the game draws are still
-rounded one by one: without this mod, the step stays in sight at the edge, and the wheels sink into the
-higher deck without meeting it. With this mod, the two decks meet flush. Seen from beside, the rover
+rounded one by one: without this fix, the step stays in sight at the edge, and the wheels sink into the
+higher deck without meeting it. With this fix, the two decks meet flush. Seen from beside, the rover
 astride the edge, at the first load, the edge under it three times as large:
 
-![Real Solar System as released, without this mod: the edge under the rover](../../imgs/non-regression/real-solar-system/the-runway-fix/12-as-released-edge-stock.jpg)
+![Real Solar System as released, without this fix: the edge under the rover](../../imgs/non-regression/real-solar-system/the-runway-fix/12-as-released-edge-stock.jpg)
 
-*Real Solar System as released, without this mod: the rover astride the edge between `End09` and
+*Real Solar System as released, without this fix: the rover astride the edge between `End09` and
 `Section4`, at the first load; the sections' colliders off, in pale blue.*
 
-![Real Solar System as released, with this mod: the edge under the rover](../../imgs/non-regression/real-solar-system/the-runway-fix/12-as-released-edge-with-this-mod.jpg)
+![Real Solar System as released, with this fix: the edge under the rover](../../imgs/non-regression/real-solar-system/the-runway-fix/12-as-released-edge-with-this-mod.jpg)
 
-*Real Solar System as released, with this mod: the same.*
+*Real Solar System as released, with this fix: the same.*
 
 <p class="thumbs">
-<a href="../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-stock.jpg"><img src="../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-stock.jpg" alt="Without this mod, the edge at each of the six loads" width="96"></a>
-<a href="../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-with-this-mod.jpg"><img src="../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-with-this-mod.jpg" alt="With this mod, the edge at each of the six loads" width="96"></a>
+<a href="../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-stock.jpg"><img src="../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-stock.jpg" alt="Without this fix, the edge at each of the six loads" width="96"></a>
+<a href="../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-with-this-mod.jpg"><img src="../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-with-this-mod.jpg" alt="With this fix, the edge at each of the six loads" width="96"></a>
 </p>
 
 <details>
 <summary>The edge at each of the six loads</summary>
 
-![Without this mod, the edge at each of the six loads](../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-stock.jpg)
+![Without this fix, the edge at each of the six loads](../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-stock.jpg)
 
-*Without this mod, loads 1 to 6, from top to bottom.*
+*Without this fix, loads 1 to 6, from top to bottom.*
 
-![With this mod, the edge at each of the six loads](../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-with-this-mod.jpg)
+![With this fix, the edge at each of the six loads](../../imgs/non-regression/real-solar-system/the-runway-fix/13-as-released-edge-six-loads-with-this-mod.jpg)
 
-*With this mod, loads 1 to 6, from top to bottom.*
+*With this fix, loads 1 to 6, from top to bottom.*
 
 </details>
 
 **Taxiing along the runway.** The rover alone in the game, before the witness is parked, taxied
 1,500 m east along the runway at 8 m/s, then 80 m south onto the grass, read at each stop, without this
-mod and with it. The runway fix raises the distance at which the floating origin moves to 2,700 m on the
+fix and with it. The runway fix raises the distance at which the floating origin moves to 2,700 m on the
 runway, and, by its source, gives it back only when the craft stops being landed or goes on rails: on the
 grass too, 1.5 km from where it started, the rover is still under it. In both sessions, the rover stayed
 on its wheels, and `KSP.log` holds no error from Real Solar System.
 
 ## What the results show
 
-**Without this mod, the runway is not where it is drawn, and not in the same place twice.** Without the
+**Without this fix, the runway is not where it is drawn, and not in the same place twice.** Without the
 runway fix, it stands more than a metre higher at one load than at another, and a step of 116.5 mm lies
 between two of its sections at most loads; the grass beside it moves too, but not with it. As released,
 with only `runway_collider` left, there is no step to climb, but the runway is still where the physics
@@ -209,22 +210,22 @@ rounded it, at another height at each load, and the game still draws the decks o
 line: a craft rests with its wheels sunk into the deck. The runway fix removes the step a wheel meets, the
 only part of the defect it can reach.
 
-**With this mod, the runway is where it is drawn, in one piece.** The KSC and everything under it are
+**With this fix, the runway is where it is drawn, in one piece.** The KSC and everything under it are
 placed in double while a craft is near, so what the game draws and what the physics touches come from
 the same position, and the sections line up. For this defect, the half of the runway fix that turns the
 sections' colliders off has nothing left to correct. It may have other uses, outside the scope of this
 fix.
 
-**The hold on the floating origin: with this mod, a move of the origin moves nothing.** A rover alone by
+**The hold on the floating origin: with this fix, a move of the origin moves nothing.** A rover alone by
 the runway, Real Solar System built without its runway fix, reads a spot on the deck and a spot on the
 grass beside it just before and just after each move of the origin, two moves a run, with the protocol
-of the runway and the grass while the world moves of KSP Diag - Terrain Height. Without this mod, the
+of the runway and the grass while the world moves of KSP Diag - Terrain Height. Without this fix, the
 deck moves by −231.84 and +33.84 mm, together with the grass: what the runway fix holds the origin
-against. With this mod, the deck moves by 0.034 mm at most, and the grass by 0.119 mm, within the spread
+against. With this fix, the deck moves by 0.034 mm at most, and the grass by 0.119 mm, within the spread
 of the lines taken at the same spot. The readings are in
 [Checking the statics: driving on while the world moves](../../checking/driving.md#by-the-runway-of-the-ksc-at-cape-canaveral).
 For this defect, the hold has nothing left to correct either.
 
 The logs, what the script printed, every line of Diag Terrain Height and the screenshots of its table, for
 every session, are in
-[`docs/statics/diag/non-regression/real-solar-system/the-runway-fix/`](../../../../../ksp-auto-tests/ground/statics/README.md#on-real-solar-system).
+[`ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/`](../../../../../ksp-auto-tests/ground/statics/README.md#on-real-solar-system).

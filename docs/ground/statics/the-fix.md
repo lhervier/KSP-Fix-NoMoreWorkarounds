@@ -1,9 +1,10 @@
 # The fix: the statics
 
-Part of [Terrain Precision Fix](../README.md), [the statics](README.md#the-fix): what the patches do for the statics, where they do it, and what they leave alone.
+Part of [No More Workarounds](../../../README.md), [the statics](README.md#the-fix): what the patches do for the
+statics, where they do it, and what they leave alone.
 
 A static cannot be given a precise position while it hangs from its terrain sphere
-([The culprit: the statics](the-culprit.md)). So this mod takes it out of the sphere, with
+([The culprit: the statics](the-culprit.md)). So this fix takes it out of the sphere, with
 code of its own run at every frame in flight, not with a patch, and gives it its world position in
 double, in the same frame as the quads ([The fix: the ground](../terrain/the-fix.md#doing-the-arithmetic-in-double)):
 `body.rotation * planetRelativePosition + body.position`, and for its orientation, the rotation of the
@@ -60,12 +61,12 @@ installs its patches, with the name of its patch in the code.
 
 ## How the fix works
 
-The base of the fix is not a patch: it is code of this mod, run at every frame. The patches of the
+The base of the fix is not a patch: it is code of this fix, run at every frame. The patches of the
 methods of [The stock methods involved](#the-stock-methods-involved) only come around it.
 
 ### At every frame: taking the statics out, putting them back
 
-At every frame, from the `Update` of its addon, this mod goes through every static it knows of
+At every frame, from the `Update` of its addon, this fix goes through every static it knows of
 (`StaticsFix.Update`). In flight — from the moment the flight scene is ready until a scene change is
 asked for — it:
 
@@ -157,15 +158,15 @@ feet would end above the ground or inside it by as much.
 ## Other mods that look for a static under its sphere
 
 Taking a static out of its sphere changes the hierarchy of Unity objects, and a mod may look for a
-static where stock puts it. Two of the most installed ones do, in flight, once each, and this mod
+static where stock puts it. Two of the most installed ones do, in flight, once each, and this fix
 patches both: the group editor of [Kerbal Konstructs](limits/kerbal-konstructs/the-group-editor.md),
 and the flag fix of [Kopernicus](limits/kopernicus/the-flag-fix.md) — which is not needed
-where this mod moves the KSC: placed in double, the KSC keeps its flags steady, and the patch keeps the
+where this fix moves the KSC: placed in double, the KSC keeps its flags steady, and the patch keeps the
 flag fix from running there.
 Each patch is described in [Limits and solutions](README.md#limits-and-solutions), along with the small change
 in that mod's own code that would make the patch unnecessary, given as a diff of its source. Each leaves
 the original code path untouched as long as the static is under its sphere, so it changes nothing
-without this mod's statics fix; if the code of the mod is not the one the patch expects, the statics fix
+without this mod's statics fix; if the code of the fix is not the one the patch expects, the statics fix
 stays off.
 
 ## Safeguards

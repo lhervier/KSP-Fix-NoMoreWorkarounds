@@ -1,6 +1,7 @@
 # What this fix costs: the runs
 
-Part of [Terrain Precision Fix](../../../../docs/ground/README.md), [the runs of what the fixes share](../README.md).
+Part of [No More Workarounds](../../../../README.md), [Ground](../../../../docs/ground/README.md),
+[the runs of what the fixes share](../README.md).
 
 The logs this mod's performance figures are read from. The figures themselves, and what they say, are
 in [Performance](../../../../docs/common/performance.md).
@@ -66,7 +67,7 @@ it; it also recorded, at both, that KSP's window was in front of the others, in 
 | this mod | 2 | 30.000 s | 100.08 s | 6 654 | [csv](runs/profiler/mun-05km-fix-2.csv) | [log](runs/profiler/mun-05km-fix-2.log.gz) |
 | this mod | 3 | 30.016 s | 100.12 s | 6 749 | [csv](runs/profiler/mun-05km-fix-3.csv) | [log](runs/profiler/mun-05km-fix-3.log.gz) |
 
-*The log lines quoted on this page come from runs of earlier versions of these mods, when their log prefixes were `[TerrainPrecisionFix]` and `[StockQuadCache]`; they are now `[KSPFixTerrainPrecision]` and `[KSPFixStockQuadCache]`.*
+*The log lines quoted on this page come from runs of earlier versions of these mods, when the prefix of the ground fixes was `[TerrainPrecisionFix]`; it is now `[NMW/Terrain]` and `[NMW/Statics]`.*
 
 Every run's frame count is under the profiler's 10 000 ceiling, so each capture ended on *Stop*, and
 matches 70 seconds at its mean frame rate. Each `KSP.log` says which mods were loaded, in its
@@ -79,8 +80,8 @@ precision`.
 
 What [the scatter fix](../../../../docs/ground/scatter/the-fix.md) costs, read in [Performance: the scatter fix](../../../../docs/common/performance.md#the-scatter-fix), timed by
 the procedure of [What a frame pays](#what-a-frame-pays), in the same session of runs: in each of its
-three rounds, right after the run of this mod, a run of this mod with the scatter fix. The scatter fix
-was then a mod of its own, Rock Precision Fix 0.1.0, installed next to this mod: the same two patches.
+three rounds, right after the run of this mod, a run of this mod with the scatter fix. The lines of
+the scatter fix in these logs are tagged `[RockPrecisionFix]`, its log prefix then.
 The runs of this mod alone are the ones of [What a frame pays](#what-a-frame-pays), read against these.
 
 | configuration | run | captured from | to | frames captured | CSV | `KSP.log` |

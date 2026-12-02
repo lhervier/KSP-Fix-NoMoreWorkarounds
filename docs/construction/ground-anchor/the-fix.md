@@ -1,12 +1,13 @@
 # The fix: the ground anchor
 
-Part of [Terrain Precision Fix](../../ground/README.md), [the ground anchor](README.md#the-fix): what this mod does to the ground anchor and to the loading of an anchored vessel, what it leaves alone, and what removing it does.
+Part of [No More Workarounds](../../../README.md), [the ground anchor](README.md#the-fix): what this fix does to the
+ground anchor and to the loading of an anchored vessel, what it leaves alone, and what removing it does.
 
 Two stock behaviours raise an anchored vessel when it is loaded, and the anchor holds it where they left
 it; a third moves it by under a millimetre ([The culprit: the ground anchor](the-culprit.md)).
-This mod fixes each one on its own, with its own setting, all three on by default: `GroundAnchor`'s `model`,
+This fix fixes each one on its own, with its own setting, all three on by default: `GroundAnchor`'s `model`,
 `GroundAnchor`'s `load` and `GroundAnchor`'s `rivet`. All three are in
-[`Src/GroundAnchorFix.cs`](../../../Src/Construction/GroundAnchor/GroundAnchorFix.cs), and all three touch the stock ground anchor only.
+[`Src/Construction/GroundAnchor/GroundAnchorFix.cs`](../../../Src/Construction/GroundAnchor/GroundAnchorFix.cs), and all three touch the stock ground anchor only.
 
 ## The anchor's model
 
@@ -80,20 +81,20 @@ below that height. But a craft on wheels or legs is never raised, its origin bei
 ground; and a craft that is raised falls back when physics starts. Only the anchor, riveted where the
 load left it, keeps the error. So only a vessel holding a stock ground anchor is loaded without it; the
 rest of the fleet is raised as stock raises it. Where the collider is above the computed height,
-`Math.Max` raises nothing, on stock as with this mod.
+`Math.Max` raises nothing, on stock as with this fix.
 
 ## A base already in the air
 
 A base that stock raised into the air and that was saved there stays there. Its saved altitude is in the
-air, this mod loads it there, and, being made of several parts, it no longer goes through the pass of
-`CheckGroundCollision` that would set it down. This mod does not bring it back down, at any frame rate:
+air, this fix loads it there, and, being made of several parts, it no longer goes through the pass of
+`CheckGroundCollision` that would set it down. This fix does not bring it back down, at any frame rate:
 without [the rivet](#the-rivet), a slow game would let it sink a little at every load.
 
 ## Removing this mod
 
-An anchor placed with this mod rests with its origin on the ground. Loaded without this mod, stock raises
+An anchor placed with this fix rests with its origin on the ground. Loaded without this fix, stock raises
 it as it raises any anchor. An anchor alone is put back 20.8 mm above the ground at every load. A base
-is raised to the height KSP computes at its first load without this mod, and stays there: its save
+is raised to the height KSP computes at its first load without this fix, and stays there: its save
 already holds the subdivision levels that make the game skip the pass. That is the situation
 [the second load with the model fix alone](checking/anchoring.md#the-anchor-with-a-battery)
 shows: the base 27.4 cm above the ground, `GroundAnchor`'s `load` being the setting that prevents it.

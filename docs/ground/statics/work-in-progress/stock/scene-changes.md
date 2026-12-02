@@ -1,6 +1,7 @@
 # Scene changes, with a capsule on the runway
 
-Part of [Terrain Precision Fix](../../../README.md), [the statics](../../README.md#work-in-progress): one point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#work-in-progress): one point of
+the work in progress, on stock.
 
 **Status: planned.**
 
@@ -13,7 +14,7 @@ been watched through the same scene changes.
 a capsule on the runway instead of a craft on the launchpad, read by
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) and
 [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) after each way of leaving
-the flight and coming back, on stock and with this mod.
+the flight and coming back, on stock and with this fix.
 
-*What should happen.* With this mod, the deck of the runway should come back where it was after every scene
+*What should happen.* With this fix, the deck of the runway should come back where it was after every scene
 change, as the launchpad does.

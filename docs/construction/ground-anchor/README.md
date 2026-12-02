@@ -1,8 +1,8 @@
 # The ground anchor
 
-Part of [Terrain Precision Fix](../../ground/README.md): the stock ground anchor, and the base it holds. Unlike the
+Part of [No More Workarounds](../../../README.md): the stock ground anchor, and the base it holds. Unlike the
 ground, the statics and the scatter, its culprit is not a rounding: two stock behaviours raise an anchored
-base when it is loaded. How this mod takes them away, how that is checked, and what keeps working.
+base when it is loaded. How this fix takes them away, how that is checked, and what keeps working.
 
 > **A ground anchor can never be left on the ground.** At its next load, its collider, which stops 2 cm
 > above its bottom, puts it back a little in the air. And KSP puts a landed vessel back at the height it
@@ -43,12 +43,12 @@ fix of [the ground](../../ground/terrain/README.md). The settings are in [Settin
 
 - **Anchoring a base**, an anchor placed on Kerbin, alone then with a battery on it, saved and loaded
   twice: on stock, the anchor comes back 4.1 cm higher than placed, and the base 26.3 cm above the ground at
-  its second load; with this mod, both within 0.08 mm.
+  its second load; with this fix, both within 0.08 mm.
 
   **→ Full chapter: [Checking the culprit: anchoring a base](checking/anchoring.md)**
 
 - **Below 50 frames per second**, at 30: a base held in the air sinks at every load, 7.1 mm over eleven
-  loads on stock and 8.5 mm with this mod and its third setting off; with this mod as installed, not at all.
+  loads on stock and 8.5 mm with this fix and its third setting off; with this fix as installed, not at all.
 
   **→ Full chapter: [Checking the culprit: anchoring a base, below 50 frames per second](checking/anchoring.md#below-50-frames-per-second)**
 
@@ -57,9 +57,9 @@ The saves, the scripts and the `KSP.log` of every session, both ways, are in
 
 ## Non-regression tests
 
-What works without this mod still works with it. Unless a page says otherwise, each test is played in KSP
-1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and this mod, plus the instrument and the
-mods it names. A base saved without this mod and loaded with it is in
+What works without this fix still works with it. Unless a page says otherwise, each test is played in KSP
+1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and this fix, plus the instrument and the
+mods it names. A base saved without this fix and loaded with it is in
 [existing saves](../../common/existing-saves.md); and removing this mod raises an anchored base again at its
 next load, as stock raises it: [Removing this mod](the-fix.md#removing-this-mod).
 
@@ -67,7 +67,7 @@ next load, as stock raises it: [Removing this mod](the-fix.md#removing-this-mod)
 
 **An anchor on a static: checked on Kerbin, on a runway of each kind of static.** An anchor stays put only
 if what it stands on comes back too. On the runways of the KSC and the Desert Airfield, an anchor and an
-anchored base stay within 0.15 mm of the runway, once 1.6 mm; without this mod, up to 116 mm away.
+anchored base stay within 0.15 mm of the runway, once 1.6 mm; without this fix, up to 116 mm away.
 
 **→ Full chapter: [An anchor on a static](non-regression/stock/an-anchor-on-a-static.md)**
 

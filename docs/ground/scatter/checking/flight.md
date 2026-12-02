@@ -1,6 +1,7 @@
 # Checking the scatter: in flight
 
-Part of [Terrain Precision Fix](../../README.md), [the scatter](../README.md#checked): the measurements that check [its culprit](../the-culprit.md), along a flight over the Mun, on stock and with this mod.
+Part of [No More Workarounds](../../../../README.md), [the scatter](../README.md#checked): the measurements that check
+[its culprit](../the-culprit.md), along a flight over the Mun, on stock and with this fix.
 
 [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) measures the terrain scatter against
 the ground: for every quad carrying scatter, the height of its holders and of the matrices they are drawn
@@ -39,7 +40,7 @@ Flown the same way, both flights passed over the same ground, and their records 
 quads next to each other where the two clocks were a second apart. The pod is 5 km up, so every quad is at
 least that far from the world origin, where single precision coordinates step by about half a millimetre.
 
-| record | quads with scatter, on stock | *up* of the holders' matrices, on stock | largest *across*, on stock | largest gap between a holder's centre and its quad's, on stock | *up*, *across* and gap, with this mod |
+| record | quads with scatter, on stock | *up* of the holders' matrices, on stock | largest *across*, on stock | largest gap between a holder's centre and its quad's, on stock | *up*, *across* and gap, with this fix |
 |---|---|---|---|---|---|
 | 1, 30 s | 352 | −8.0 to +20.3 mm | 21.5 mm | 9.7 mm | 0.000 mm, 352 holders |
 | 2, 150 s | 176 | −6.9 to +21.9 mm | 11.0 mm | 9.7 mm | 0.000 mm, 176 holders |
@@ -57,14 +58,14 @@ only 5 of them stand at 0. Unlike after a load, where each holder's centre stand
 the micrometre, here the centres themselves stand apart by up to 14 mm: as the pod flies, stock places the
 quads again, and leaves their holders where they were first placed.
 
-**With this mod**, at every record, every holder, 1,616 in all, stands at the height of its
+**With this fix**, at every record, every holder, 1,616 in all, stands at the height of its
 quad's centre, to the micrometre, and its matrix too, neither shifted from it, up or across: 0.000 mm.
 Those built minutes into the flight and those still there after the crash alike.
 
 ## What the measurements say
 
-**Along a flight, stock draws the scatter off its quads, and this mod draws it on them.** On stock,
+**Along a flight, stock draws the scatter off its quads, and this fix draws it on them.** On stock,
 no holder is drawn on its quad, by up to 21.9 mm over the Mun, and the gap is there from the first record
-to the last. With this mod, every holder of the flight is drawn exactly on its quad, those built
+to the last. With this fix, every holder of the flight is drawn exactly on its quad, those built
 minutes into the flight and those left after the crash alike: along a flight, the scatter is drawn on its
 quads just as after a load.

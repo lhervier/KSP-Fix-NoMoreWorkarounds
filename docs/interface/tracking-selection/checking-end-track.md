@@ -1,6 +1,8 @@
 # Checking End Track
 
-Part of [Tracking Selection Fix](README.md). The tracking of an asteroid is ended from the tracking station, then the top row of the list is clicked. Does a single click on it select its vessel? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). The tracking of an asteroid is
+ended from the tracking station, then the top row of the list is clicked. Does a single click on it select its vessel?
+Played without this fix, then with it.
 
 ## The install
 
@@ -63,7 +65,7 @@ After the click on the top row:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -79,22 +81,22 @@ The asteroid leaves the list. No row comes back dark, and the click on the top r
 <p class="thumbs"><a href="imgs/checking-end-track/fix/1-tracking-station.jpg"><img src="imgs/checking-end-track/fix/1-tracking-station.jpg" width="96"></a> <a href="imgs/checking-end-track/fix/2-asteroid-clicked.jpg"><img src="imgs/checking-end-track/fix/2-asteroid-clicked.jpg" width="96"></a> <a href="imgs/checking-end-track/fix/3-tracking-ended.jpg"><img src="imgs/checking-end-track/fix/3-tracking-ended.jpg" width="96"></a> <a href="imgs/checking-end-track/fix/4-top-row-clicked.jpg"><img src="imgs/checking-end-track/fix/4-top-row-clicked.jpg" width="96"></a></p>
 
 <details>
-<summary>The 4 screenshots, with this mod</summary>
+<summary>The 4 screenshots, with this fix</summary>
 
 The tracking station:
 
-![The tracking station, with this mod](imgs/checking-end-track/fix/1-tracking-station.jpg)
+![The tracking station, with this fix](imgs/checking-end-track/fix/1-tracking-station.jpg)
 
 After the click on Ast. JCX-422:
 
-![After the click on Ast. JCX-422, with this mod](imgs/checking-end-track/fix/2-asteroid-clicked.jpg)
+![After the click on Ast. JCX-422, with this fix](imgs/checking-end-track/fix/2-asteroid-clicked.jpg)
 
 After End Track:
 
-![After End Track, with this mod](imgs/checking-end-track/fix/3-tracking-ended.jpg)
+![After End Track, with this fix](imgs/checking-end-track/fix/3-tracking-ended.jpg)
 
 After the click on the top row:
 
-![After the click on the top row, with this mod](imgs/checking-end-track/fix/4-top-row-clicked.jpg)
+![After the click on the top row, with this fix](imgs/checking-end-track/fix/4-top-row-clicked.jpg)
 
 </details>

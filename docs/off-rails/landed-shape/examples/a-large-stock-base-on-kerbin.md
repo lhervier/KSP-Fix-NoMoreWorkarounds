@@ -1,12 +1,12 @@
 # A large stock base on Kerbin
 
-Part of [Landed Shape Fix](../README.md), [two examples](../README.md#two-examples): a heavy vessel that loses
-its shape.
+Part of [No More Workarounds](../../../../README.md), [two examples](../README.md#two-examples): a heavy vessel that
+loses its shape.
 
 This base, its modules carried on docking ports, stands on the grass west of the space centre, far enough from it for
 the ground to be no longer flat: on the flattened ground around the space centre, the defect would hardly show.
-Without this mod, every time physics starts on it, at a load or at the end of a time warp, the whole base is shaken,
-and the modules on their docking ports swing for several seconds before they come to rest. With this mod, the base
+Without this fix, every time physics starts on it, at a load or at the end of a time warp, the whole base is shaken,
+and the modules on their docking ports swing for several seconds before they come to rest. With this fix, the base
 stays still.
 
 <img src="../imgs/00-base-kerbin.jpg" width="640" alt="A large stock base standing on the grass west of the space centre: solar panels, orange tanks, a habitation module, black radiators, trusses">

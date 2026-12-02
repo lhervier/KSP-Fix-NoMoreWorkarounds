@@ -1,8 +1,8 @@
 # The culprit: two mistakes in the way windows pair their transfers
 
-Part of [Resource Transfer Fix](README.md). How the part action windows of KSP 1.12.5 move a resource
-from tank to tank, and the two places where they go wrong: when a transfer stops, and how its controls
-are paired.
+Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). How the part action windows of
+KSP 1.12.5 move a resource from tank to tank, and the two places where they go wrong: when a transfer stops, and how its
+controls are paired.
 
 ## The transfer controls
 
@@ -99,7 +99,7 @@ changed:
  }
 ```
 
-This mod does not change `UpdateItem` itself: it stops the control after it, which comes to the same
+This fix does not change `UpdateItem` itself: it stops the control after it, which comes to the same
 ([The fix](the-fix.md), `stopIdleTransfers`).
 
 ## How controls are paired
@@ -208,7 +208,7 @@ list holds. A click is handled in the frame it happens in: `UIPartActionControll
 
    `transfers`: A's oxidizer control, until the next frame empties it.
 
-*KSP 1.12.5 without this mod, with KSP Community Fixes, in French (Sortie is Out, Entrée is In, Ergol
+*KSP 1.12.5 without this fix, with KSP Community Fixes, in French (Sortie is Out, Entrée is In, Ergol
 liquide is liquid fuel, Oxydant oxidizer), with
 [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer): its letters mark the
 windows, A for the tanker's, B for the fuselage's, C for the FL-T200's, and its badge on each transfer row
@@ -257,5 +257,5 @@ targets of the other windows' controls; on stock, its new controls are paired wi
 there. Paired with them, a destroyed target left in place would have the other window's control built
 again, which would leave a destroyed target in turn, and so on, on every frame.
 
-This mod does not change `SetupResourceTransfer` itself: it pairs the control just before it, which comes
+This fix does not change `SetupResourceTransfer` itself: it pairs the control just before it, which comes
 to the same ([The fix](the-fix.md), `linkAllTransfers`).

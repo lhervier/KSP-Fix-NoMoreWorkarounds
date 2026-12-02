@@ -1,14 +1,15 @@
 # Checking vessels docked in flight
 
-Part of [Resource Transfer Fix](README.md). Two rovers, a "tanker" and a "ship", are undocked, then
-docked again by driving one into the other, and liquid fuel is moved from the tanker to the ship. Does the
-transfer run, and does the tanker stop once the ship's tank is full? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). Two rovers, a "tanker" and a
+"ship", are undocked, then docked again by driving one into the other, and liquid fuel is moved from the tanker to the
+ship. Does the transfer run, and does the tanker stop once the ship's tank is full? Played without this fix, then with
+it.
 
 ## The install
 
 The same as for [filling a tank](checking-the-culprit-filling.md#the-install): KSP 1.12.5 with KSP
 Community Fixes 1.41.1, in French (*Sortie* is Out, *Entrée* is In, *Ergol liquide* is liquid fuel,
-*Oxydant* oxidizer, *Désamarrer* Undock), with Resource Transfer Fix 0.1.0 at `Debug` for *With this mod*,
+*Oxydant* oxidizer, *Désamarrer* Undock), with Resource Transfer Fix at `Debug` for *With this fix*,
 and [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer) in both.
 
 ## The protocol
@@ -66,7 +67,7 @@ The ship's tank full:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -80,19 +81,19 @@ The same amounts move; the tanker stops with the ship's tank.
 <p class="thumbs"><a href="imgs/checking-docking/fix/1-undocked.jpg"><img src="imgs/checking-docking/fix/1-undocked.jpg" width="96"></a> <a href="imgs/checking-docking/fix/2-docked-again.jpg"><img src="imgs/checking-docking/fix/2-docked-again.jpg" width="96"></a> <a href="imgs/checking-docking/fix/3-tank-full.jpg"><img src="imgs/checking-docking/fix/3-tank-full.jpg" width="96"></a></p>
 
 <details>
-<summary>The three screenshots, with this mod</summary>
+<summary>The three screenshots, with this fix</summary>
 
 The tanker, in the middle, backed away from the ship:
 
-![Undocked, with this mod](imgs/checking-docking/fix/1-undocked.jpg)
+![Undocked, with this fix](imgs/checking-docking/fix/1-undocked.jpg)
 
 Docked again, both windows open:
 
-![Docked again, with this mod](imgs/checking-docking/fix/2-docked-again.jpg)
+![Docked again, with this fix](imgs/checking-docking/fix/2-docked-again.jpg)
 
 The ship's tank full:
 
-![The ship's tank full, with this mod](imgs/checking-docking/fix/3-tank-full.jpg)
+![The ship's tank full, with this fix](imgs/checking-docking/fix/3-tank-full.jpg)
 
 </details>
 
@@ -114,7 +115,7 @@ docked rovers, their controls are created paired, and only the ship's stops:
 [KSPDiagResourceTransfer] #49961 C LiquidFuel: In → None
 ```
 
-With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/docking/fix/KSP.log.gz)), the same until the end, where both stop:
+With this fix ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/docking/fix/KSP.log.gz)), the same until the end, where both stop:
 
 ```
 [KSPDiagResourceTransfer] #35123 B LiquidFuel: None → Out
@@ -123,7 +124,7 @@ With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/doc
 [KSPDiagResourceTransfer] #36717 C LiquidFuel: In → None
 ```
 
-The mod adds no pairing here, and writes one line, when the ship's tank is full:
+The fix adds no pairing here, and writes one line, when the ship's tank is full:
 
 ```
 [KSPFixResourceTransfer] [DEBUG] Stopped the LiquidFuel transfer out of fuelTankSmall 3809551786: no tank takes from it any more
@@ -132,4 +133,4 @@ The mod adds no pairing here, and writes one line, when the ship's tank is full:
 ## What the measurements say
 
 Two vessels docked in flight pair their transfer controls as the parts of one vessel do, on stock as with
-this mod. The mod changes nothing in that; it only stops the tanker once the ship's tank is full.
+this fix. The fix changes nothing in that; it only stops the tanker once the ship's tank is full.

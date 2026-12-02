@@ -1,12 +1,13 @@
 # The seam between subdivision levels
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#limits-and-solutions): one limit, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#limits-and-solutions): one limit,
+on stock.
 
-**Status: checked on Earth under Real Solar System and on Kerbin, a stock crack this mod widens, with no
-solution yet — this mod does not open the seam, but the crack gets wider, visual only.** Where a quad of the highest subdivision level meets a
+**Status: checked on Earth under Real Solar System and on Kerbin, a stock crack this fix widens, with no
+solution yet — this fix does not open the seam, but the crack gets wider, visual only.** Where a quad of the highest subdivision level meets a
 coarser one, the vertices the two are supposed to share are already apart in stock, by up to two and a
 half metres on Earth and a third of a metre on Kerbin, and the crack along the seam can be seen. This
-mod corrects the finer side only, and the gap gets wider: for the median of the largest gap of a load,
+fix corrects the finer side only, and the gap gets wider: for the median of the largest gap of a load,
 about 1.9 m instead of 1.3 m on Earth, about 225 mm instead of 157 mm on Kerbin. Visual only, since the
 coarser quads have no collider. A fix of its own could close it, the crack stock leaves as well as the wider one (see
 [A possible solution](#a-possible-solution)).
@@ -55,7 +56,7 @@ The first line takes the vertex from the centre of the body to the world, throug
 terrain sphere: its result depends on `vertRel` and on that matrix, not on the quad's `Transform`. The
 second line expresses that world position relative to the quad's own `Transform`, as rounded. Read
 alone, this says that two quads built in the same frame of the sphere put a vertex they share on the
-same point. [The measurements](#measured-without-this-mod) say they do not: the vertices are apart at
+same point. [The measurements](#measured-without-this-fix) say they do not: the vertices are apart at
 every load.
 
 Part of the gap comes before those two lines, from `vertRel` itself. Its direction from the centre of
@@ -81,7 +82,7 @@ where it was: [KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-
 ([at every load](https://github.com/lhervier/KSP-Diag-FloatingOrigin/blob/main/docs/what-the-measurements-show-loading.md),
 [during a flight](https://github.com/lhervier/KSP-Diag-FloatingOrigin/blob/main/docs/what-the-measurements-show-rotating-frame.md)).
 
-### Measured without this mod
+### Measured without this fix
 
 The two cases of [the protocol](the-seam-between-subdivision-levels/the-protocol.md), played by its
 script, `run-revert.py`, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), with
@@ -214,11 +215,11 @@ screenshot.
 
 **Load 12, the finer quad 1.26 m above**, the camera 37.0 km from the craft:
 
-![Without this mod, on Earth, load 12: grassland under a blue sky, the yellow line standing in the middle, a thin dark line running from its foot down to the right](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-stock-largest-gap.jpg)
+![Without this fix, on Earth, load 12: grassland under a blue sky, the yellow line standing in the middle, a thin dark line running from its foot down to the right](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-stock-largest-gap.jpg)
 
 ![The same place, the same camera, with the triangles: a red area on the left, a green band on the right, meeting along the dark line](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-stock-seams.jpg)
 
-*Without this mod, on Real Solar System as released: the craft on the launchpad at Cape Canaveral, load
+*Without this fix, on Real Solar System as released: the craft on the launchpad at Cape Canaveral, load
 12, the camera beyond the seam and looking back towards the craft; KSP Diag - Terrain Quads drawing the
 yellow line only, then the triangles of the coarser quad in red and of the finer one in green.*
 
@@ -239,11 +240,11 @@ quads of level 10 and 20 quads of level 9, 448 shared vertices. In millimetres:
 
 **Load 7, the finer quad 131 mm above**, the camera 8.4 km from the craft:
 
-![Without this mod, on Kerbin, load 7: green hills, the yellow line standing in the middle](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-stock-largest-gap.jpg)
+![Without this fix, on Kerbin, load 7: green hills, the yellow line standing in the middle](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-stock-largest-gap.jpg)
 
 ![The same place, the same camera, with the triangles: a green band on the left, a red one on the right, meeting at the foot of the line](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-stock-seams.jpg)
 
-*Without this mod, on stock KSP: the craft on the launchpad at the Space Center, load 7, the same way.*
+*Without this fix, on stock KSP: the craft on the launchpad at the Space Center, load 7, the same way.*
 
 **The seam is open.** On Earth, over seventy-nine loads, the largest gap of a load went from 0.76 m to
 2.82 m, and the mean over all shared vertices from 0.28 m to 2.08 m. On Kerbin, over seven loads, the
@@ -282,14 +283,14 @@ The coarser quads cannot be corrected the same way: they hang from the terrain s
 the centre of the body, and Unity would store any precise position given to them as a 600 km float
 again (see [Only where a craft can stand](../../the-fix.md#only-where-a-craft-can-stand)).
 
-How much wider the seam gets is measured in [The seam with this mod](#the-seam-with-this-mod).
+How much wider the seam gets is measured in [The seam with this fix](#the-seam-with-this-fix).
 
-## The seam with this mod
+## The seam with this fix
 
-The same measurement as without this mod, with this mod installed: the two cases of
+The same measurement as without this fix, with this fix installed: the two cases of
 [the protocol](the-seam-between-subdivision-levels/the-protocol.md), played by its script,
 `run-revert.py`, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), in the installs of
-[Measured without this mod](#measured-without-this-mod), this mod added; the craft is `Diag3-Rocket`. The
+[Measured without this fix](#measured-without-this-fix), this fix added; the craft is `Diag3-Rocket`. The
 script reverts to launch until the first load where the finer quad is above the coarser one at the
 largest gap, on land, with a step of at least 0.5 m on Earth and 50 mm on Kerbin, and takes two
 screenshots there, at the size of the window, 1280 × 720, the camera some 50 m beyond the foot of the
@@ -316,11 +317,11 @@ metres:
 
 **Load 9, the finer quad 1.51 m above**, the camera 33.3 km from the craft:
 
-![With this mod, on Earth, load 9: grassland under a blue sky, the yellow line standing in the middle](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-fix-largest-gap.jpg)
+![With this fix, on Earth, load 9: grassland under a blue sky, the yellow line standing in the middle](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-fix-largest-gap.jpg)
 
 ![The same place, the same camera, with the triangles of the two quads drawn](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-fix-seams.jpg)
 
-*With this mod, on Real Solar System as released: the craft on the launchpad at Cape Canaveral, load 9,
+*With this fix, on Real Solar System as released: the craft on the launchpad at Cape Canaveral, load 9,
 the camera beyond the seam and looking back towards the craft; KSP Diag - Terrain Quads drawing the yellow
 line only, then the triangles of the coarser quad in red and of the finer one in green.*
 
@@ -342,24 +343,24 @@ line only, then the triangles of the coarser quad in red and of the finer one in
 
 **Load 10, the finer quad 193 mm above**, the camera 8.4 km from the craft:
 
-![With this mod, on Kerbin, load 10: a beach between the sea and green hills, the yellow line standing in the middle](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-fix-largest-gap.jpg)
+![With this fix, on Kerbin, load 10: a beach between the sea and green hills, the yellow line standing in the middle](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-fix-largest-gap.jpg)
 
 ![The same place, the same camera, with the triangles of the two quads drawn](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-fix-seams.jpg)
 
-*With this mod, on stock KSP: the craft on the launchpad at the Space Center, load 10, the same way.*
+*With this fix, on stock KSP: the craft on the launchpad at the Space Center, load 10, the same way.*
 
-Next to the same measurements without this mod ([Measured without this mod](#measured-without-this-mod)):
+Next to the same measurements without this fix ([Measured without this fix](#measured-without-this-fix)):
 
 | | Loads | Gap, max | Median of the gap max | Gap, mean | Finer quad above |
 |---|---:|---|---:|---|---:|
-| Earth, without this mod | 79 | 0.76 to 2.82 m | about 1.3 m | 0.28 to 2.08 m | 24 of 79 |
-| Earth, with this mod | 9 | 1.57 to 3.92 m | about 1.9 m | 0.61 to 2.68 m | 4 of 9 |
-| Kerbin, without this mod | 7 | 118 to 312 mm | about 157 mm | 46 to 225 mm | 1 of 7 |
-| Kerbin, with this mod | 10 | 161 to 395 mm | about 225 mm | 52 to 291 mm | 1 of 10 |
+| Earth, without this fix | 79 | 0.76 to 2.82 m | about 1.3 m | 0.28 to 2.08 m | 24 of 79 |
+| Earth, with this fix | 9 | 1.57 to 3.92 m | about 1.9 m | 0.61 to 2.68 m | 4 of 9 |
+| Kerbin, without this fix | 7 | 118 to 312 mm | about 157 mm | 46 to 225 mm | 1 of 7 |
+| Kerbin, with this fix | 10 | 161 to 395 mm | about 225 mm | 52 to 291 mm | 1 of 10 |
 
-The ranges overlap: a load with this mod can leave a smaller gap than a load without it, but on the
+The ranges overlap: a load with this fix can leave a smaller gap than a load without it, but on the
 whole the seam is wider, on both bodies. Where the finer quad was above, on land, the screenshot shows
-a crack at the foot of the yellow line: on Earth without this mod, clearly at one load of the eight such
+a crack at the foot of the yellow line: on Earth without this fix, clearly at one load of the eight such
 loads among 79, for a step of 1.26 m, and less clearly at the others; with it, clearly at the first such
 load, for 1.51 m; on Kerbin, clearly at the first such load both times, for 131 and 193 mm.
 
@@ -369,16 +370,16 @@ The seam runs along the edge of the zone of the highest level, which follows the
 always some distance away from the camera, never under the craft. On Earth under Real Solar System,
 where it is largest, that distance is large.
 
-On a launch from Cape Canaveral with this mod, on Real Solar System as released plus MechJeb (the
+On a launch from Cape Canaveral with this fix, on Real Solar System as released plus MechJeb (the
 session is [`launch-earth-rss-fix.log.gz`](../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/launch-earth-rss-fix.log.gz), at
 `logLevel = Debug`), the quads of the highest level placed around the launchpad were 180, 14 wide by
 16 long, each about 5 km across: the edge of the corrected zone ran 25 to 35 km from the pad. Seen from
 high above the craft, a gap of a metre or two that far away is a fraction of a pixel, even in a
 screenshot of 7680 × 4320 with the stock field of view of 60°, and nothing shows in this one:
 
-[![With this mod, on Real Solar System: a rocket on the launchpad at Cape Canaveral, seen from high above](../../imgs/limits/stock/the-seam-between-subdivision-levels/launchpad-earth-fix-small.jpg)](../../imgs/limits/stock/the-seam-between-subdivision-levels/launchpad-earth-fix-8k.jpg)
+[![With this fix, on Real Solar System: a rocket on the launchpad at Cape Canaveral, seen from high above](../../imgs/limits/stock/the-seam-between-subdivision-levels/launchpad-earth-fix-small.jpg)](../../imgs/limits/stock/the-seam-between-subdivision-levels/launchpad-earth-fix-8k.jpg)
 
-*With this mod, on Real Solar System as released: a small rocket on the launchpad at Cape Canaveral,
+*With this fix, on Real Solar System as released: a small rocket on the launchpad at Cape Canaveral,
 the camera zoomed out, screenshot taken at 7680 × 4320 (`SCREENSHOT_SUPERSIZE = 4` in `settings.cfg`,
 on a 1920 × 1080 window). Click it for the full resolution.*
 
@@ -386,12 +387,12 @@ The camera can be brought close to the seam, though: pulled back from the craft 
 just beyond it, and turned back towards the craft. From there, the gap shows as a thin dark line along
 the seam, where the terrain is open and what lies behind it shows through; best when the finer quad,
 the one further from the camera, is the higher. In stock, the two screenshots of load 12 in
-[Measured without this mod](#measured-without-this-mod) show it, the camera 37.0 km from the craft.
+[Measured without this fix](#measured-without-this-fix) show it, the camera 37.0 km from the craft.
 
-It takes looking for: without this mod, of the eight loads among 79 where the finer quad was above, on
+It takes looking for: without this fix, of the eight loads among 79 where the finer quad was above, on
 land, the crack showed clearly at that one only, for a step of 1.26 m, and as a dashed or dotted line at
 most others;
-with this mod, wider, it shows more readily (see [The seam with this mod](#the-seam-with-this-mod)).
+with this fix, wider, it shows more readily (see [The seam with this fix](#the-seam-with-this-fix)).
 
 ## A possible solution
 
@@ -454,7 +455,7 @@ but only by millimetres: either will do.
 
 **One fix more.** This would be a fix of its own, as [the scatter fix](../../../scatter/the-fix.md)
 is for the rocks. It closes the seam whatever its size, so it would close the crack stock already leaves
-as well as the wider one this mod leaves, and it reads nothing this mod does not already rely on.
+as well as the wider one this fix leaves, and it reads nothing this fix does not already rely on.
 
 **To check, if this solution is taken:**
 

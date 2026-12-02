@@ -1,13 +1,14 @@
 # Checking a leg switched between tools
 
-Part of [Construction Collider Fix](README.md). A small stand rests on three legs. In EVA construction mode, one
-leg is selected with one tool, the other tool is picked while it is still selected, and the leg is released; then
-time warps for a moment. Does the leg still hold the stand up? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Construction Collider Fix](README.md). A small stand rests on three
+legs. In EVA construction mode, one leg is selected with one tool, the other tool is picked while it is still selected,
+and the leg is released; then time warps for a moment. Does the leg still hold the stand up? Played without this fix,
+then with it.
 
 ## The install
 
 KSP 1.12.5 with KSP Community Fixes 1.41.1, in French, in a 1280 × 720 window, interface at 100 %, with
-Construction Collider Fix 0.1.0 at `Debug` for *With this mod*.
+Construction Collider Fix at `Debug` for *With this fix*.
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) is installed in both, to play the
 protocol by script.
 
@@ -43,7 +44,7 @@ KSP-Util-MCPServer. Python 3 only, nothing to install: start KSP with KSP-Util-M
 sandbox game, then run `python run-colliders.py --folder <your sandbox game> --out out`. It picks the tools as the
 construction mode's buttons do, and clicks the leg with the mouse, as a player does, at a point where the game sees
 the mouse over the leg. It ends with its checks, each printed PASS or FAIL, and exits with 1 when one fails: without
-this mod, the checks marked (fix) fail.
+this fix, the checks marked (fix) fail.
 
 A screenshot is taken once the save is loaded, then after the warp, from the north and from the east, the interface
 hidden.
@@ -90,7 +91,7 @@ Rotate alone, after the warp, from the north and from the east:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -100,7 +101,7 @@ Read off the screenshots below:
 | Move, then Rotate | **standing on its three legs** |
 | Rotate alone | standing on its three legs |
 
-Every leg holds. The mod's log says when it put a leg's collider back, once for each switch between tools, and
+Every leg holds. The fix's log says when it put a leg's collider back, once for each switch between tools, and
 not for the control:
 
 ```
@@ -112,24 +113,24 @@ not for the control:
 <p class="thumbs"><a href="imgs/checking-tool-switch/fix/rotate-move/1-released-from-north.jpg"><img src="imgs/checking-tool-switch/fix/rotate-move/1-released-from-north.jpg" width="96"></a> <a href="imgs/checking-tool-switch/fix/rotate-move/2-released-from-east.jpg"><img src="imgs/checking-tool-switch/fix/rotate-move/2-released-from-east.jpg" width="96"></a> <a href="imgs/checking-tool-switch/fix/move-rotate/1-released-from-north.jpg"><img src="imgs/checking-tool-switch/fix/move-rotate/1-released-from-north.jpg" width="96"></a> <a href="imgs/checking-tool-switch/fix/move-rotate/2-released-from-east.jpg"><img src="imgs/checking-tool-switch/fix/move-rotate/2-released-from-east.jpg" width="96"></a> <a href="imgs/checking-tool-switch/fix/rotate/1-released-from-north.jpg"><img src="imgs/checking-tool-switch/fix/rotate/1-released-from-north.jpg" width="96"></a> <a href="imgs/checking-tool-switch/fix/rotate/2-released-from-east.jpg"><img src="imgs/checking-tool-switch/fix/rotate/2-released-from-east.jpg" width="96"></a></p>
 
 <details>
-<summary>The screenshots, with this mod</summary>
+<summary>The screenshots, with this fix</summary>
 
 Rotate, then Move, after the warp, from the north and from the east:
 
-![Rotate then Move, from the north, with this mod](imgs/checking-tool-switch/fix/rotate-move/1-released-from-north.jpg)
+![Rotate then Move, from the north, with this fix](imgs/checking-tool-switch/fix/rotate-move/1-released-from-north.jpg)
 
-![Rotate then Move, from the east, with this mod](imgs/checking-tool-switch/fix/rotate-move/2-released-from-east.jpg)
+![Rotate then Move, from the east, with this fix](imgs/checking-tool-switch/fix/rotate-move/2-released-from-east.jpg)
 
 Move, then Rotate, after the warp, from the north and from the east:
 
-![Move then Rotate, from the north, with this mod](imgs/checking-tool-switch/fix/move-rotate/1-released-from-north.jpg)
+![Move then Rotate, from the north, with this fix](imgs/checking-tool-switch/fix/move-rotate/1-released-from-north.jpg)
 
-![Move then Rotate, from the east, with this mod](imgs/checking-tool-switch/fix/move-rotate/2-released-from-east.jpg)
+![Move then Rotate, from the east, with this fix](imgs/checking-tool-switch/fix/move-rotate/2-released-from-east.jpg)
 
 Rotate alone, after the warp, from the north and from the east:
 
-![Rotate alone, from the north, with this mod](imgs/checking-tool-switch/fix/rotate/1-released-from-north.jpg)
+![Rotate alone, from the north, with this fix](imgs/checking-tool-switch/fix/rotate/1-released-from-north.jpg)
 
-![Rotate alone, from the east, with this mod](imgs/checking-tool-switch/fix/rotate/2-released-from-east.jpg)
+![Rotate alone, from the east, with this fix](imgs/checking-tool-switch/fix/rotate/2-released-from-east.jpg)
 
 </details>

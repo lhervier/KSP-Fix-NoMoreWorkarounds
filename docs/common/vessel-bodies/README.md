@@ -1,9 +1,9 @@
 # Vessel Bodies
 
-Part of [Suspension Bounce Fix](../../wheels/README.md): a service the fixes share, not a fix of its own. It has no switch: it
-runs whenever a fix that needs it does. It reads a vessel as one rigid body, and the contact of each of its wheels
-with the ground, once per vessel and per physics step, and holds contacts of the vessel within their limits for the
-fixes that hand it some.
+Part of [No More Workarounds](../../../README.md), [what the fixes share](../README.md): a service the fixes share, not
+a fix of its own. It has no switch: it runs whenever a fix that needs it does. It reads a vessel as one rigid body, and
+the contact of each of its wheels with the ground, once per vessel and per physics step, and holds contacts of the
+vessel within their limits for the fixes that hand it some.
 
 ## One read per vessel and per step
 
@@ -159,11 +159,11 @@ dearest case found, a crane of 112 parts resting on its end-stops, about 0.14 ms
 
 **→ Full chapter: [Performance](performance.md)**
 
-## In the mod's code
+## In the code
 
-The read is `VesselBodies.Of`, in [Src/VesselBodies/VesselBodies.cs](../../../Src/Common/VesselBodies/VesselBodies.cs): it reads the vessel at the first
+The read is `VesselBodies.Of`, in [Src/Common/VesselBodies/VesselBodies.cs](../../../Src/Common/VesselBodies/VesselBodies.cs): it reads the vessel at the first
 call of a step, and hands the same read to every later call of that step. The vessel's inertia is worked out from it
-once per step too, in [Src/VesselBodies/VesselInertia.cs](../../../Src/Common/VesselBodies/VesselInertia.cs), and the mass at a contact is
+once per step too, in [Src/Common/VesselBodies/VesselInertia.cs](../../../Src/Common/VesselBodies/VesselInertia.cs), and the mass at a contact is
 `VesselInertia.EffectiveMass`:
 
 ```csharp
@@ -184,11 +184,12 @@ inverted, the vessel only resists being pushed, not being turned.
 ### `WheelContacts`
 
 The read of the wheels' contacts is `WheelContacts.Of`, in
-[Src/VesselBodies/WheelContacts.cs](../../../Src/Common/VesselBodies/WheelContacts.cs), installed by whichever fix needs it. A postfix
-of `VehicleBase.CalculateSuspensionTravel`, where the game has just read a wheel's contact, follows every wheel the
-game updates (`WheelContacts.Wheel`). The read forgets the wheels the game no longer updates, then reads the contact of
-each wheel of the vessel from PhysX (`WheelContacts.Read`, which the suspension window and Level also use for the
-compression they show), and moves on the travel left for a wheel coming towards its end-stop (`Predict`):
+[Src/Common/VesselBodies/WheelContacts.cs](../../../Src/Common/VesselBodies/WheelContacts.cs), installed by whichever
+fix needs it. A postfix of `VehicleBase.CalculateSuspensionTravel`, where the game has just read a wheel's contact,
+follows every wheel the game updates (`WheelContacts.Wheel`). The read forgets the wheels the game no longer updates,
+then reads the contact of each wheel of the vessel from PhysX (`WheelContacts.Read`, which the suspension window and
+Level also use for the compression they show), and moves on the travel left for a wheel coming towards its end-stop
+(`Predict`):
 
 ```csharp
 float upright = Mathf.Max(0.5f, Vector3.Dot(w.hit.normal, w.axis));
@@ -220,14 +221,15 @@ return reported + along * (spring.spring * w.step + spring.damper * (w.step - w.
 
 ### `ContactSolver`
 
-The solver is `ContactSolver`, in [Src/VesselBodies/ContactSolver.cs](../../../Src/Common/VesselBodies/ContactSolver.cs). A fix
-hands it each contact as a `ContactSolver.Contact`: the rigidbody (`body`), the point (`point`), the direction the force
-pushes along (`axis`), the vector a velocity is projected on to give how fast the contact opens (`rate`), and what it
-may close in the step (`gap`); the solver writes the force back (`held`). Once per vessel and per step, the fix gets
-the vessel's `ContactSolver.Balance` from `ContactSolver.Begin`, then either leaves the vessel alone for the step
-(`ContactSolver.Idle`) or hands it all its contacts, those that touch, the forces it knows of (`ContactSolver.KnownForce`:
-over the last step, `force`, and over the coming one, `coming`) and the mean normal of the contacts
-(`ContactSolver.Solve`).
+The solver is `ContactSolver`, in
+[Src/Common/VesselBodies/ContactSolver.cs](../../../Src/Common/VesselBodies/ContactSolver.cs). A fix hands it each
+contact as a `ContactSolver.Contact`: the rigidbody (`body`), the point (`point`), the direction the force pushes along
+(`axis`), the vector a velocity is projected on to give how fast the contact opens (`rate`), and what it may close in
+the step (`gap`); the solver writes the force back (`held`). Once per vessel and per step, the fix gets the vessel's
+`ContactSolver.Balance` from `ContactSolver.Begin`, then either leaves the vessel alone for the step
+(`ContactSolver.Idle`) or hands it all its contacts, those that touch, the forces it knows of
+(`ContactSolver.KnownForce`: over the last step, `force`, and over the coming one, `coming`) and the mean normal of the
+contacts (`ContactSolver.Solve`).
 
 What KSP gives each part for the coming step is recorded in a prefix of `FlightIntegrator.Integrate(Part)`
 (`IntegratePrefix`): the vessel's acceleration (`vessel.precalc.integrationAccel`, gravity included), and the forces

@@ -1,6 +1,7 @@
 # Kopernicus: a body from a planet pack
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#work-in-progress): one point of the work in progress, on Kopernicus.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
+the work in progress, on Kopernicus.
 
 **Status: planned — nothing has been measured on one.** On a stock body Kopernicus rebuilds a terrain that
 already exists; for a planet pack it does more. Each added body is built by cloning the terrain sphere of
@@ -13,7 +14,7 @@ the log.
 *To test:* the campaign of
 [KSP Diag - Landed Vessel](../../checking/loading.md#the-craft-over-six-loads),
 run on such a body. A
-single landing already answers half of it: with this mod installed, the log carries either
+single landing already answers half of it: with this fix installed, the log carries either
 `<body>: terrain placed in double precision` or the safeguard's warning.
 
 **Which body to run it on.** [Outer Planets Mod](https://github.com/Poodmund/Outer-Planets-Mod) covers

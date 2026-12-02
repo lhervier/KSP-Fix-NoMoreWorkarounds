@@ -1,28 +1,24 @@
 # Physics Easing Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still
 change.
 
-A fix for stock KSP 1.12: a few Harmony patches and a vessel module. It is a mod of its own, built on top of
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. It is meant as
-a base under other fixes rather than for itself: [Suspension Bounce Fix](https://github.com/lhervier/KSP-Fix-SuspensionBounce),
-[Landed Shape Fix](https://github.com/lhervier/KSP-Fix-LandedShape) and
-[Docking Snap Fix](https://github.com/lhervier/KSP-Fix-DockingSnap) need it.
+A fix for stock KSP 1.12: a few Harmony patches and a vessel module. It is built on top of [KSP Community
+Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. It is meant as a base under
+other fixes rather than for itself: [the fixes of the wheels](../../wheels/README.md), [Landed Shape
+Fix](../../off-rails/landed-shape/README.md) and [Docking Snap Fix](../../docking/docking-snap/README.md) need it.
 
 > **When physics starts on a vessel standing on the ground or floating, and when two vessels dock, KSP takes the
-> vessel's weight away and brings it back over a few physics steps: the *physics easing*.** This mod keeps the
+> vessel's weight away and brings it back over a few physics steps: the *physics easing*.** This fix keeps the
 > vessel's full weight instead, and holds a vessel on wheels or landing legs still until they hold it as physics
 > starts on it.
 
 **Why the easing was there.** It fixes nothing: it softens whatever goes wrong as physics starts on a vessel, and
 keeps the game from reacting to it. Each of those causes now has a fix of its own, in
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), in this mod or in the fixes next to it:
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), in this fix or in the fixes next to it:
 see [What the easing stood in for](#what-the-easing-stood-in-for).
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI assistant. Everything
-here was reviewed and validated by a human — me. I am saying so up front, because contributions made with an AI
-deserve a closer look than others, and because some people would rather stop reading here. The stock code involved
-is named and quoted in these pages; the vessel module is the part that deserves the closest look.
 
 ## Why it matters
 
@@ -71,13 +67,13 @@ easing itself as it is.
 | What the easing softened or held back | What fixes it |
 |---|---|
 | Joints set up after the rigidbodies at a part's creation | KSP Community Fixes (`PartStartStability`) |
-| The ground rebuilt at another height at each load | [Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision) |
-| Wheels built a physics step late, tyres starting from nothing | This mod: the vessel is held until its wheels hold it |
-| A landed vessel loaded in its built shape, its suspensions set again | [Landed Shape Fix](https://github.com/lhervier/KSP-Fix-LandedShape) |
-| A vessel on the launch pad taken as launched | This mod: the held vessel's orbit is given the velocity of a vessel at rest |
-| The snap of one vessel into line with the other at a docking | [Docking Snap Fix](https://github.com/lhervier/KSP-Fix-DockingSnap) |
+| The ground rebuilt at another height at each load | the [Ground](../../ground/README.md) fixes |
+| Wheels built a physics step late, tyres starting from nothing | This fix: the vessel is held until its wheels hold it |
+| A landed vessel loaded in its built shape, its suspensions set again | [Landed Shape Fix](../../off-rails/landed-shape/README.md) |
+| A vessel on the launch pad taken as launched | This fix: the held vessel's orbit is given the velocity of a vessel at rest |
+| The snap of one vessel into line with the other at a docking | [Docking Snap Fix](../../docking/docking-snap/README.md) |
 
-With those, the easing only gets in the way, as [Why it matters](#why-it-matters) shows: this mod removes it. It keeps
+With those, the easing only gets in the way, as [Why it matters](#why-it-matters) shows: this fix removes it. It keeps
 one thing the easing did: the controls of the active vessel stay locked while the vessel is held, as they were while
 it was eased in.
 
@@ -140,7 +136,7 @@ wheel.tireForce.y = Mathf.Lerp(wheel.lastTireForce.y, wheel.tireForce.y, tireFor
 ### Two events for other mods
 
 While a vessel is held, its rigidbodies are kinematic: a velocity or a force another mod gives them is lost. So the
-mod fires two `GameEvents`, with the vessel:
+fix fires two `GameEvents`, with the vessel:
 
 - **`onPhysicsEasingHold`** as it holds the vessel, once its rigidbodies are kinematic, from the game's
   `onVesselGoOffRails`.
@@ -148,9 +144,9 @@ mod fires two `GameEvents`, with the vessel:
   rigidbodies are free again; and if the vessel goes back on the rails while held. It is not fired for a vessel
   destroyed while held: its own vessel modules go with it.
 
-Both are registered when KSP starts, and are found by name: a mod needs neither a reference to this one nor this one
-installed. [Landed Shape Fix](https://github.com/lhervier/KSP-Fix-LandedShape) gives the parts their saved velocities
-as the vessel is let go.
+Both are registered when KSP starts, and are found by name: a mod needs neither a reference to No More Workarounds nor
+No More Workarounds installed. [Landed Shape Fix](../../off-rails/landed-shape/README.md) gives the parts their saved
+velocities as the vessel is let go.
 
 The game does not say in which order it calls the handlers of `onVesselGoOffRails`: in its own handler, a mod cannot
 tell yet whether the vessel will be held. It can from the next physics step on, as Landed Shape Fix does.
@@ -158,7 +154,7 @@ tell yet whether the vessel will be held. It can from the next physics step on, 
 ```csharp
 public class MyVesselModule : VesselModule
 {
-    // Null when Physics Easing Fix is not installed.
+    // Null when No More Workarounds is not installed.
     private EventData<Vessel> onHold;
     private EventData<Vessel> onLetGo;
 
@@ -201,17 +197,17 @@ public class MyVesselModule : VesselModule
 ## Limits and solutions
 
 - **A vessel just docked is not held.** The game's snap of one vessel into line with the other as they dock is left
-  as it is: [Docking Snap Fix](https://github.com/lhervier/KSP-Fix-DockingSnap) docks the vessels where they stand
+  as it is: [Docking Snap Fix](../../docking/docking-snap/README.md) docks the vessels where they stand
   instead.
 - **The buildings of the space centre are no longer invulnerable for 2 s** as the active vessel starts, as they are
   during the easing.
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it was not checked with yet, and how to try it by hand,
-with the mod and without:
+What a player would see if this fix broke something, or what it was not checked with yet, and how to try it by hand,
+with the fix and without:
 
-- **A splashed vessel**, a boat or a seaplane on its floats: it should load and float as without the mod, without a
+- **A splashed vessel**, a boat or a seaplane on its floats: it should load and float as without the fix, without a
   jump.
 - **A vessel waiting on the launch pad or the runway**, saved and loaded: it should still be waiting there, not
   counted as launched.
@@ -219,9 +215,9 @@ with the mod and without:
 - **A vessel on stock LT-05 landing legs**: their tyres catch up slowly, and the vessel should be held a little longer,
   then stand still.
 - **A docking**, between two vessels on the ground or in orbit, with Docking Snap Fix and without: the vessels should
-  dock as without the mod, a vessel on wheels or legs without a bounce.
+  dock as without the fix, a vessel on wheels or legs without a bounce.
 - **A large vessel held together by autostruts**, saved on the ground and loaded: the game builds its autostruts again
-  a little after physics starts, now under the vessel's full weight; it should stand as without the mod, not bent.
+  a little after physics starts, now under the vessel's full weight; it should stand as without the fix, not bent.
 - **A vessel loaded against a building of the space centre**, or a rover parked on the launch pad: the building should
   take no damage.
 

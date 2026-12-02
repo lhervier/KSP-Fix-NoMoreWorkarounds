@@ -1,15 +1,16 @@
 # Breaking Ground's deployed experiments
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#work-in-progress): one point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
+the work in progress, on stock.
 
 **Status: planned — read in the code, not measured.**
 
 ## Why it is a question
 
-A deployed experiment rests on the ground this mod corrects, and is put back onto it far more often than
-a craft. Seen in a play save with this mod, around a base on Minmus: when time warp stops, the deployed
+A deployed experiment rests on the ground this fix corrects, and is put back onto it far more often than
+a craft. Seen in a play save with this fix, around a base on Minmus: when time warp stops, the deployed
 experiments jump, a message says each part cannot be deployed because it is not on the surface, and they
-fall back to the ground. If this mod caused that, the player would see it on every warp.
+fall back to the ground. If this fix caused that, the player would see it on every warp.
 
 ## What is already known
 
@@ -26,8 +27,8 @@ fall back to the ground. If this mod caused that, the player would see it on eve
   [<experiment>]: ground contact! - error. Moving Vessel  up X.XXXm
   ```
 
-  This is where this mod plays a part: that move puts the lowest point of the part on the ground
-  collider, which this mod keeps in the same place at every build. The experiment then comes back to the
+  This is where this fix plays a part: that move puts the lowest point of the part on the ground
+  collider, which this fix keeps in the same place at every build. The experiment then comes back to the
   same spot after each warp. On stock, it follows the rounding of the ground, which on Minmus is a few
   millimetres.
 - **It is let go when it goes on rails, and riveted again seconds later.** `ModuleGroundPart.OnPartPack`
@@ -52,7 +53,7 @@ fall back to the ground. If this mod caused that, the player would see it on eve
 - **The science does not depend on it.** A deployed experiment works out its situation once, when it
   starts (`DeployedScienceExperiment.Start`), and never again: a part left unriveted keeps producing
   science.
-- **None of this goes through the code this mod changes.** The release and rivet are `ModuleGroundPart`'s
+- **None of this goes through the code this fix changes.** The release and rivet are `ModuleGroundPart`'s
   own. This mod's [rivet fix](../../../../construction/ground-anchor/the-fix.md#the-rivet) patches
   `ModuleGroundPart.OnPartUnpack` too, but acts on the stock ground anchor only, and its fix of the
   anchor's collider and of the load clamp touch nothing else either.
@@ -63,7 +64,7 @@ fall back to the ground. If this mod caused that, the player would see it on eve
 small craft, the craft flown. Warp on rails for a few seconds, stop, and watch for 30 seconds; then warp
 again, stop, and start warping again within 3 seconds. Note the messages on screen, and the
 `Moving Vessel`, `riveting to the ground` and `cannot deploy unless on the ground` lines of `KSP.log`.
-Play it without this mod, then with it.
+Play it without this fix, then with it.
 
-*What should happen.* The same jumps and messages with and without this mod; with it, every `Moving
+*What should happen.* The same jumps and messages with and without this fix; with it, every `Moving
 Vessel` line of an experiment within a few millimetres of the same value from one warp to the next.

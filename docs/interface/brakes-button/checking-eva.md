@@ -1,14 +1,14 @@
 # Checking a kerbal on EVA
 
-Part of [Brakes Button Fix](README.md). A kerbal on EVA keeps the three buttons right of the altimeter, and
-its lights button toggles the kerbal's lamp. The protocol of [the three buttons](checking-buttons.md) is played
-again with the kerbal as the active vessel. Does each button respond wherever it shows, and does the lamp
-follow the lights button? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). A kerbal on EVA keeps the three
+buttons right of the altimeter, and its lights button toggles the kerbal's lamp. The protocol of [the three
+buttons](checking-buttons.md) is played again with the kerbal as the active vessel. Does each button respond wherever it
+shows, and does the lamp follow the lights button? Played without this fix, then with it.
 
 ## The install
 
 KSP 1.12.5 with KSP Community Fixes 1.41.1, in French, in a 1280 × 720 window, interface at 100 %, with
-Brakes Button Fix 0.1.0 at `Debug` for *With this mod*. KSPCF's altimeter is at its default place.
+Brakes Button Fix at `Debug` for *With this fix*. KSPCF's altimeter is at its default place.
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) is installed in both, to play the
 protocol by script.
 
@@ -107,7 +107,7 @@ After the click on the lower left of the gear button:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -122,7 +122,7 @@ Read off the screenshots below:
 | 8. Click on the lower left of the gear button | on | on | on |
 
 The lower left of the brakes button responds as its middle does, the two other buttons as on stock, and the
-lamp follows the lights button. The mod's log says that the pointer went through the frame at step 2 and at
+lamp follows the lights button. The fix's log says that the pointer went through the frame at step 2 and at
 both clicks on the lower left:
 
 ```
@@ -132,46 +132,46 @@ both clicks on the lower left:
 <p class="thumbs"><a href="imgs/checking-eva/fix/0-flight.jpg"><img src="imgs/checking-eva/fix/0-flight.jpg" width="96"></a> <a href="imgs/checking-eva/fix/0-kerbal.jpg"><img src="imgs/checking-eva/fix/0-kerbal.jpg" width="96"></a> <a href="imgs/checking-eva/fix/1-pointer-lower-left.jpg"><img src="imgs/checking-eva/fix/1-pointer-lower-left.jpg" width="96"></a> <a href="imgs/checking-eva/fix/2-pointer-middle.jpg"><img src="imgs/checking-eva/fix/2-pointer-middle.jpg" width="96"></a> <a href="imgs/checking-eva/fix/3-click-brakes-lower-left.jpg"><img src="imgs/checking-eva/fix/3-click-brakes-lower-left.jpg" width="96"></a> <a href="imgs/checking-eva/fix/4-click-brakes-middle.jpg"><img src="imgs/checking-eva/fix/4-click-brakes-middle.jpg" width="96"></a> <a href="imgs/checking-eva/fix/5-click-brakes-lower-left-again.jpg"><img src="imgs/checking-eva/fix/5-click-brakes-lower-left-again.jpg" width="96"></a> <a href="imgs/checking-eva/fix/6-click-lights-lower-left.jpg"><img src="imgs/checking-eva/fix/6-click-lights-lower-left.jpg" width="96"></a> <a href="imgs/checking-eva/fix/6-kerbal.jpg"><img src="imgs/checking-eva/fix/6-kerbal.jpg" width="96"></a> <a href="imgs/checking-eva/fix/7-click-gear-lower-left.jpg"><img src="imgs/checking-eva/fix/7-click-gear-lower-left.jpg" width="96"></a></p>
 
 <details>
-<summary>The ten screenshots, with this mod</summary>
+<summary>The ten screenshots, with this fix</summary>
 
 At the start:
 
-![At the start, with this mod](imgs/checking-eva/fix/0-flight.jpg)
+![At the start, with this fix](imgs/checking-eva/fix/0-flight.jpg)
 
 The kerbal and the capsule at the start:
 
-![The kerbal and the capsule at the start, with this mod](imgs/checking-eva/fix/0-kerbal.jpg)
+![The kerbal and the capsule at the start, with this fix](imgs/checking-eva/fix/0-kerbal.jpg)
 
 The pointer on the lower left of the brakes button:
 
-![The pointer on the lower left of the brakes button, with this mod](imgs/checking-eva/fix/1-pointer-lower-left.jpg)
+![The pointer on the lower left of the brakes button, with this fix](imgs/checking-eva/fix/1-pointer-lower-left.jpg)
 
 The pointer on the middle of the brakes button:
 
-![The pointer on the middle of the brakes button, with this mod](imgs/checking-eva/fix/2-pointer-middle.jpg)
+![The pointer on the middle of the brakes button, with this fix](imgs/checking-eva/fix/2-pointer-middle.jpg)
 
 After the click on the lower left of the brakes button:
 
-![After the click on the lower left of the brakes button, with this mod](imgs/checking-eva/fix/3-click-brakes-lower-left.jpg)
+![After the click on the lower left of the brakes button, with this fix](imgs/checking-eva/fix/3-click-brakes-lower-left.jpg)
 
 After the click on its middle:
 
-![After the click on its middle, with this mod](imgs/checking-eva/fix/4-click-brakes-middle.jpg)
+![After the click on its middle, with this fix](imgs/checking-eva/fix/4-click-brakes-middle.jpg)
 
 After the second click on its lower left:
 
-![After the second click on its lower left, with this mod](imgs/checking-eva/fix/5-click-brakes-lower-left-again.jpg)
+![After the second click on its lower left, with this fix](imgs/checking-eva/fix/5-click-brakes-lower-left-again.jpg)
 
 After the click on the lower left of the lights button:
 
-![After the click on the lower left of the lights button, with this mod](imgs/checking-eva/fix/6-click-lights-lower-left.jpg)
+![After the click on the lower left of the lights button, with this fix](imgs/checking-eva/fix/6-click-lights-lower-left.jpg)
 
 The kerbal and the capsule after the click on the lights button:
 
-![The kerbal and the capsule after the click on the lights button, with this mod](imgs/checking-eva/fix/6-kerbal.jpg)
+![The kerbal and the capsule after the click on the lights button, with this fix](imgs/checking-eva/fix/6-kerbal.jpg)
 
 After the click on the lower left of the gear button:
 
-![After the click on the lower left of the gear button, with this mod](imgs/checking-eva/fix/7-click-gear-lower-left.jpg)
+![After the click on the lower left of the gear button, with this fix](imgs/checking-eva/fix/7-click-gear-lower-left.jpg)
 
 </details>

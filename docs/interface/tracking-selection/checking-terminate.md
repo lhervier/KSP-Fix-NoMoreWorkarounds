@@ -1,13 +1,15 @@
 # Checking Terminate
 
-Part of [Tracking Selection Fix](README.md). A vessel is terminated from the tracking station, then the top row of the list is clicked. Does a single click on it select its vessel? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). A vessel is terminated from the
+tracking station, then the top row of the list is clicked. Does a single click on it select its vessel? Played without
+this fix, then with it.
 
 ## The install
 
 KSP 1.12.5, in French, in a 1280 × 720 window, with Harmony, ModuleManager,
 [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) 1.41.1, and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) for the script that plays the protocol.
-Then this mod, at `logLevel = Debug`.
+Then this fix, at `logLevel = Debug`.
 
 ## The protocol
 
@@ -66,7 +68,7 @@ After the click on the top row:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -77,7 +79,7 @@ Read off the screenshots below:
 | 3. Terminate | none | Centrage : Kerbin | none |
 | 4. Click on the top row | Capsule | Centrage : Capsule | Terminate, Fly |
 
-No row comes back dark after *Terminate*, and the click on the top row selects Capsule. The log of the mod shows the old rows leaving the list's toggle group, Puceron's first, a vessel no longer in the game:
+No row comes back dark after *Terminate*, and the click on the top row selects Capsule. The log of the fix shows the old rows leaving the list's toggle group, Puceron's first, a vessel no longer in the game:
 
 ```
 [KSPFixTrackingSelection] [DEBUG] Row of Ast. JCX-422 removed from the list, out of its toggle group
@@ -90,22 +92,22 @@ No row comes back dark after *Terminate*, and the click on the top row selects C
 <p class="thumbs"><a href="imgs/checking-terminate/fix/1-tracking-station.jpg"><img src="imgs/checking-terminate/fix/1-tracking-station.jpg" width="96"></a> <a href="imgs/checking-terminate/fix/2-puceron-clicked.jpg"><img src="imgs/checking-terminate/fix/2-puceron-clicked.jpg" width="96"></a> <a href="imgs/checking-terminate/fix/3-terminated.jpg"><img src="imgs/checking-terminate/fix/3-terminated.jpg" width="96"></a> <a href="imgs/checking-terminate/fix/4-top-row-clicked.jpg"><img src="imgs/checking-terminate/fix/4-top-row-clicked.jpg" width="96"></a></p>
 
 <details>
-<summary>The 4 screenshots, with this mod</summary>
+<summary>The 4 screenshots, with this fix</summary>
 
 The tracking station:
 
-![The tracking station, with this mod](imgs/checking-terminate/fix/1-tracking-station.jpg)
+![The tracking station, with this fix](imgs/checking-terminate/fix/1-tracking-station.jpg)
 
 After the click on Puceron:
 
-![After the click on Puceron, with this mod](imgs/checking-terminate/fix/2-puceron-clicked.jpg)
+![After the click on Puceron, with this fix](imgs/checking-terminate/fix/2-puceron-clicked.jpg)
 
 After Terminate:
 
-![After Terminate, with this mod](imgs/checking-terminate/fix/3-terminated.jpg)
+![After Terminate, with this fix](imgs/checking-terminate/fix/3-terminated.jpg)
 
 After the click on the top row:
 
-![After the click on the top row, with this mod](imgs/checking-terminate/fix/4-top-row-clicked.jpg)
+![After the click on the top row, with this fix](imgs/checking-terminate/fix/4-top-row-clicked.jpg)
 
 </details>

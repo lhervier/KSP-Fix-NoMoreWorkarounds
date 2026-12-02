@@ -1,9 +1,11 @@
 # Construction Toolbar Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
 A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, each putting one component on the
-flight interface, each in one source file. It is a mod of its own, built on top of
+flight interface, each in one source file. It is built on top of
 [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
 Here is what it fixes:
 
@@ -14,13 +16,6 @@ Here is what it fixes:
 > **With the next alarm shown above the time display, the time display covers the top of the construction
 > mode.** The alarm clock button slides the time display down, over the first row of the list of parts and the
 > top of the tools, which stay where they are.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named on this page, every check
-below is read on screenshots of the game, taken by a public script that plays its protocol and checks its
-outcome, and the fix is two source files you can read in a few minutes.
 
 ## Why it matters
 
@@ -48,7 +43,7 @@ brought there opens the drawer, which comes down further still.
 
 <img src="imgs/why-it-matters/next-alarm-drawer.jpg" width="640" alt="The next alarm shown, the pointer on the first row of the list: the drawer open over it">
 
-*KSP 1.12.5 without this mod, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
+*KSP 1.12.5 without this fix, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
 1.41.1, in French, in a 1280 × 720 window, interface at 100 %, an engineer on EVA next to a small capsule on the
 launch pad, at night. Screenshots do not show the mouse cursor: it is drawn where it was. All but the first are
 cropped from the top left of the screen and zoomed. First, the next alarm hidden, the construction mode is opened
@@ -86,15 +81,15 @@ of `EVAConstructionModeController`) is not told: the time display, drawn after i
 ## The fixes
 
 Two patches, each with its own switch in [Settings](#settings), both on by default. Nothing is saved; removing
-the mod gives the stock behaviour back at once.
+the fix gives the stock behaviour back at once.
 
 - **`closedDrawerLetsPointerThrough`.** After `UIHoverSlidePanel.Start`, for the time display's controller
-  only, the mod puts a component on the drawer's mask that implements `ICanvasRaycastFilter`. Before an image
+  only, the fix puts a component on the drawer's mask that implements `ICanvasRaycastFilter`. Before an image
   takes the pointer, Unity asks every such filter on the image and on its parents (`Graphic.Raycast`), so the
   one component answers for the mask, the drawer and its sunrise button. It turns the pointer down only while
   the drawer is closed, resting at its normal position (`MoveToState` ends a slide there exactly). Open, or
   sliding, the drawer takes the pointer as on stock.
-- **`constructionModeBelowAlarm`.** After `EVAConstructionModeController.Start`, the mod puts a component on the
+- **`constructionModeBelowAlarm`.** After `EVAConstructionModeController.Start`, the fix puts a component on the
   construction mode's block that follows `FlightUIModeController.NextAlarmShowing`. With the next alarm shown,
   it moves both states of the block's transition, `In` and `Out`, down by as much as the time display moves,
   and shrinks the block by as much: the block stretches over the screen's height, its pivot at its top, so its
@@ -110,14 +105,14 @@ list of parts, the kerbal's own inventory.
 
 In construction mode, the Move tool is clicked, then the top of the Place tool, then the Rotate tool and the
 middle of the Place tool. On stock, both clicks on the Place tool are lost, the first one warping to the morning;
-with this mod, both select it, and time does not warp.
+with this fix, both select it, and time does not warp.
 
 **→ Full chapter: [Checking the construction tools](checking-tools.md)**
 
 ## Checked: the warp-to-morning drawer
 
 Out of construction mode, the pointer rests below the time display, then goes from the date to the sunrise
-button and clicks it. On stock, the drawer opens from below the time display; with this mod, only from the time
+button and clicks it. On stock, the drawer opens from below the time display; with this fix, only from the time
 display, and its button still warps to the morning.
 
 **→ Full chapter: [Checking the warp-to-morning drawer](checking-drawer.md)**
@@ -125,7 +120,7 @@ display, and its button still warps to the morning.
 ## Checked: the construction mode with the next alarm
 
 In construction mode, the next alarm is shown, the tools clicked and the first row of the list hovered, then the
-next alarm hidden and the tools clicked again. On stock, the time display covers them; with this mod, the whole
+next alarm hidden and the tools clicked again. On stock, the time display covers them; with this fix, the whole
 construction mode moves down and back up with it.
 
 **→ Full chapter: [Checking the construction mode with the next alarm](checking-alarm.md)**
@@ -134,15 +129,15 @@ construction mode moves down and back up with it.
 
 The three protocols are played again at 1280 × 720 with the interface at 80 % and 150 %, then with the time
 display alone at 80 % and 150 %, and at 1920 × 1080 with the interface at 100 % and 150 %. On stock, the defects
-show in each, the time display at 150 % also taking the clicks on the Move and Rotate tools; with this mod, every
+show in each, the time display at 150 % also taking the clicks on the Move and Rotate tools; with this fix, every
 tool responds.
 
 **→ Full chapter: [Checking other screen sizes and interface scales](checking-interface-scales.md)**
 
 ## Checked: the tracking station
 
-In the tracking station, the warp-to-morning button is always shown, without a drawer, and this mod puts nothing
-there. It is clicked with nothing selected, then with the kerbal selected. On stock as with this mod, it is
+In the tracking station, the warp-to-morning button is always shown, without a drawer, and this fix puts nothing
+there. It is clicked with nothing selected, then with the kerbal selected. On stock as with this fix, it is
 greyed until a vessel is selected, then warps to the morning.
 
 **→ Full chapter: [Checking the tracking station](checking-station.md)**
@@ -160,7 +155,7 @@ python run-tools.py --folder <your sandbox game> --out out
 ```
 
 It takes a few minutes, takes the screenshots the pages show, and ends with a list of checks, each printed PASS
-or FAIL, then exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this mod promises: they
+or FAIL, then exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this fix promises: they
 fail without it. The others hold on stock too.
 
 ```
@@ -184,7 +179,7 @@ PASS station the kerbal selected, the click on the tracking station's warp-to-mo
 
 ## Work in progress
 
-What a player would see if this mod broke something, and how to try it by hand, with the mod and without:
+What a player would see if this fix broke something, and how to try it by hand, with the fix and without:
 
 - **Other mods that change the top left of the screen.** A mod that moves or rescales the time display, or the
   construction mode, could change what lies under the tools. With such a mod installed, play the three protocols

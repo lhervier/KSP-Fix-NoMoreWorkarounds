@@ -1,6 +1,7 @@
 # BurstPQS: the scatter
 
-Part of [Terrain Precision Fix](../../../README.md), [the scatter](../../README.md#limits-and-solutions): one limit, on BurstPQS.
+Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#limits-and-solutions): one limit,
+on BurstPQS.
 
 **Status: checked, a problem this mod fixes, the scatter fix on by default.** BurstPQS lets stock spawn the scatter,
 and stock still places each scatter holder through the sphere, rounded at planet scale. The ground no longer
@@ -12,7 +13,7 @@ read by KSP Diag - Scatter, in millimetres.
 much the height of each measured vertex above the ground changes from one load to the next, median over the
 vertices:
 
-| | stock (published) | this mod, scatter fix off (published) | this mod (published) | BurstPQS | BurstPQS + this mod, before its BurstPQS support (BurstPQS 1.0.27) | BurstPQS + this mod |
+| | stock (published) | this fix, scatter fix off (published) | this fix (published) | BurstPQS | BurstPQS + this fix, before its BurstPQS support (BurstPQS 1.0.27) | BurstPQS + this fix |
 |---|---|---|---|---|---|---|
 | Kerbin | 61 | 178 | 0.034 | 190 | 137 | **0.071** |
 | Mun | 31 | 23 | 0.008 | 25 | 20 | **0.009** |
@@ -20,10 +21,10 @@ vertices:
 
 [The scatter, while the world moves](../../checking/driving-protocol.md), six loads,
 one move each: the ground holds, and with BurstPQS alone every holder jumps against it, the measured vertices
-by −31.5 to +23.7. With this mod before its BurstPQS support, by −23.3 to +21.9; with it now, by −0.49 to
+by −31.5 to +23.7. With this fix before its BurstPQS support, by −23.3 to +21.9; with it now, by −0.49 to
 +0.69, every holder at 0.00 from its quad. [In flight](../../checking/flight-protocol.md),
 from a 5 km orbit of the Mun: with BurstPQS alone, every holder is off its quad at every reading, by up to
-46 mm; with this mod before its BurstPQS support, 204 holders out of 1 152 were off at 30 s, none from 150 s
+46 mm; with this fix before its BurstPQS support, 204 holders out of 1 152 were off at 30 s, none from 150 s
 on; with it now, none at any reading, from 30 s on.
 
 **Why this mod's scatter fix first missed them**: it hung a holder from its quad only when the quad sat in

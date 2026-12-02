@@ -29,8 +29,8 @@ With [KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension) an
    where the save put it (*Moved*), and the highest it went above that (*Highest*).
 
 Play it with this mod and this fix alone turned off (`enabled = false` in the `SuspensionColliders` node of the mod's
-`settings.cfg`, in `GameData/KSPFixNoMoreWorkarounds/PluginData`, KSP started again), then with this mod and its
-default settings. The stock suspension is read twice more, for comparison: on stock, and with this mod with every
+`settings.cfg`, in `GameData/KSPFixNoMoreWorkarounds/PluginData`, KSP started again), then with this fix and its
+default settings. The stock suspension is read twice more, for comparison: on stock, and with this fix with every
 fix turned off but Lone Part Mass, the fix of the parts lying alone (below).
 
 ## The script
@@ -52,31 +52,31 @@ share of the steps the tyre touches it. It never saves the game, and never quits
 
 Played six times in each install, three for each wheel, in a single session of KSP each: KSP 1.12.5 played in
 French, Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP-Util-MCPServer, KSP Diag - Suspension, KSP Diag -
-Landed Vessel, and this mod or not. Over the 30 seconds recorded:
+Landed Vessel, and this fix or not. Over the 30 seconds recorded:
 
 | Install | Top vertical speed | Tyre on the ground | Compression | *Highest* | *Moved* |
 |---|---|---|---|---|---|
-| **on stock**: without this mod | 48 to 158 mm/s | all the steps | 0.33 to 0.48 | 13.5 to 16.1 m | −95 to −8 mm |
-| **this mod, every fix off but Lone Part Mass** | 43 to 53 mm/s | all the steps | 0.41 to 0.52 | 10 to 47 mm | −46 to +31 mm |
+| **on stock**: without this fix | 48 to 158 mm/s | all the steps | 0.33 to 0.48 | 13.5 to 16.1 m | −95 to −8 mm |
+| **this fix, every fix off but Lone Part Mass** | 43 to 53 mm/s | all the steps | 0.41 to 0.52 | 10 to 47 mm | −46 to +31 mm |
 | **this mod, `enabled = false` in the `SuspensionColliders` node** | 342 to 345 mm/s | 86 to 87 % | −0.04 to 0.29 | 52 to 54 mm | +18 to +52 mm |
-| **this mod as installed** | 1.8 to 3.2 mm/s | none | | 0 | −42 to −41 mm |
+| **this fix as installed** | 1.8 to 3.2 mm/s | none | | 0 | −42 to −41 mm |
 
 <table>
 <tr>
 <td width="50%"><img src="../imgs/runway-no-suspension-colliders.jpg" alt="The wheel with this fix turned off: its compression cycles, it went 52 mm up"></td>
-<td width="50%"><img src="../imgs/runway-fix.jpg" alt="The wheel with this mod: no compression, it went no higher than where it was loaded"></td>
+<td width="50%"><img src="../imgs/runway-fix.jpg" alt="The wheel with this fix: no compression, it went no higher than where it was loaded"></td>
 </tr>
 <tr>
-<td valign="top"><em>This mod, <code>enabled = false</code> in the <code>SuspensionColliders</code> node.</em></td>
-<td valign="top"><em>This mod as installed.</em></td>
+<td valign="top"><em>This fix, <code>enabled = false</code> in the <code>SuspensionColliders</code> node.</em></td>
+<td valign="top"><em>This fix as installed.</em></td>
 </tr>
 <tr>
 <td width="50%"><img src="../imgs/runway-stock.jpg" alt="The wheel on stock: thrown at the load, it rests on its tyre"></td>
-<td width="50%"><img src="../imgs/runway-lone-part-mass-only.jpg" alt="The wheel with this mod, every fix off but Lone Part Mass: it rests on its tyre"></td>
+<td width="50%"><img src="../imgs/runway-lone-part-mass-only.jpg" alt="The wheel with this fix, every fix off but Lone Part Mass: it rests on its tyre"></td>
 </tr>
 <tr>
 <td valign="top"><em>On stock.</em></td>
-<td valign="top"><em>This mod, every fix off but Lone Part Mass.</em></td>
+<td valign="top"><em>This fix, every fix off but Lone Part Mass.</em></td>
 </tr>
 </table>
 
@@ -88,7 +88,7 @@ second, from fully extended to a third of its travel, and the wheel hops: its ty
 other cycle, and the wheel goes up to 52 to 54 mm above where it was loaded. The other fixes of the wheels are on, among them
 [Fixed Tuning](../../fixed-tuning/README.md), whose spring for a wheel lying alone is stiffer than the game's.
 
-**With this mod**, the wheel settles at once onto its bracket, its tyre off the ground: the suspension never
+**With this fix**, the wheel settles at once onto its bracket, its tyre off the ground: the suspension never
 compresses. It ends 41 to 42 mm lower than the save put it, and stays there: the save was written before this fix,
 with the bracket held lower by the suspension.
 
@@ -120,11 +120,11 @@ The same script on the save of parts lying alone on the Mun,
 |---|---|---|---|
 | **on stock** | 0.47 to 1.68 m/s | 7 to 44 % | −740 to +821 mm |
 | **this mod, `enabled = false` in the `SuspensionColliders` node** | 8 to 10 mm/s | all the steps | −9 to −8 mm |
-| **this mod as installed** | 0.6 to 0.8 mm/s | none | −82 to −79 mm |
+| **this fix as installed** | 0.6 to 0.8 mm/s | none | −82 to −79 mm |
 
 At a sixth of Kerbin's gravity, the wheel's suspension does not cycle with this fix turned off: the wheel rests on
 its tyre. On stock, the wheels are thrown at the load by the extra mass of a part lying alone, and still tumble 15
-to 45 seconds later. With this mod, they settle onto their brackets, 79 to 82 mm lower than the save put them.
+to 45 seconds later. With this fix, they settle onto their brackets, 79 to 82 mm lower than the save put them.
 
 The script's output: [on stock](../../../../ksp-auto-tests/wheels/suspension-colliders/checked/lone-wheel-mun/stock-script.txt),
 [with this fix turned off](../../../../ksp-auto-tests/wheels/suspension-colliders/checked/lone-wheel-mun/no-suspension-colliders-script.txt),

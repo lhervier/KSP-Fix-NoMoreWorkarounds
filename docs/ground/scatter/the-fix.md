@@ -1,14 +1,16 @@
 # The fix: the scatter
 
-Part of [Terrain Precision Fix](../README.md), [the scatter](README.md#the-fix): what the patches do for the terrain scatter, where they do it, what they leave alone, and when to turn them off.
+Part of [No More Workarounds](../../../README.md), [the scatter](README.md#the-fix): what the patches do for the terrain
+scatter, where they do it, what they leave alone, and when to turn them off.
 
 The objects of a quad's scatter hang from a holder that is placed and drawn from a 600 km float, and
 that does not share the correction the terrain fix gives the quad
-([The culprit: the scatter](the-culprit.md)). So this mod hangs each holder from its own quad.
+([The culprit: the scatter](the-culprit.md)). So this fix hangs each holder from its own quad.
 
-The scatter fix is **on by default**. `enabled = false` in the `Scatter` node of the settings turns it off; it is installed
-when KSP starts, whether the terrain fix is on or not. It is two Harmony patches, in
-[`Src/ScatterFix.cs`](../../../Src/Ground/Scatter/ScatterFix.cs). Why it is on, and when to turn it off, is in [On by default: when to turn it off](#on-by-default-when-to-turn-it-off)
+The scatter fix is **on by default**. `enabled = false` in the `Scatter` node of the settings turns it off; it is
+installed when KSP starts, whether the terrain fix is on or not. It is two Harmony patches, in
+[`Src/Ground/Scatter/ScatterFix.cs`](../../../Src/Ground/Scatter/ScatterFix.cs). Why it is on, and when to turn it off,
+is in [On by default: when to turn it off](#on-by-default-when-to-turn-it-off)
 
 ## Hanging each holder from its quad
 
@@ -138,7 +140,7 @@ where stock puts them. Its cost in time does not show in the measurement (see
 **Turning it off is one line.** If a mod misbehaves around rocks, grass or trees — scatter missing, drawn
 twice, or an error naming a scatter holder — open `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`,
 set `enabled = false` in the `Scatter` node, and start KSP again: the holders then stay where stock puts them, and the rest of
-this mod works as before. `KSP.log` says it: *Scatter fix turned off in the settings*. The scatter is then
+this fix works as before. `KSP.log` says it: *Scatter fix turned off in the settings*. The scatter is then
 back to what the terrain fix alone leaves, a few centimetres off the ground and jumping as you drive.
 
 It is meant to go with the terrain fix, and has only been measured with it: on its own, it would keep the

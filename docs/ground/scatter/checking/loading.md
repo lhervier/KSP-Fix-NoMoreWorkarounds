@@ -1,7 +1,8 @@
 # Checking the scatter: loading the same save
 
-Part of [Terrain Precision Fix](../../README.md), [the scatter](../README.md#checked): the measurements that check [its culprit](../the-culprit.md), around a craft handed back by a save, on stock,
-with this mod as installed, and with its scatter fix turned off.
+Part of [No More Workarounds](../../../../README.md), [the scatter](../README.md#checked): the measurements that check
+[its culprit](../the-culprit.md), around a craft handed back by a save, on stock, with this mod as installed, and with
+its scatter fix turned off.
 
 [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) measures the terrain scatter against
 the ground. Its page carries its method; the protocol is
@@ -42,7 +43,7 @@ its model.
 
 **Kerbin**
 
-| | on stock | scatter fix off | with this mod |
+| | on stock | scatter fix off | with this fix |
 |---|---|---|---|
 | centre of the nearest quad, range | 133.7 mm | 0.001 mm | 0.002 mm |
 | matrix of each quad against its centre | *up* and *across* 0.000 mm everywhere | the same | the same |
@@ -54,7 +55,7 @@ its model.
 
 **The Mun**
 
-| | on stock | scatter fix off | with this mod |
+| | on stock | scatter fix off | with this fix |
 |---|---|---|---|
 | centre of the nearest quad, range | 29.3 mm | 0.002 mm | 0.002 mm |
 | matrix of each quad against its centre | *up* and *across* 0.000 mm everywhere | the same | the same |
@@ -83,14 +84,14 @@ on their quads', the offset of their matrices is never 0, and once it is taken o
 than 8.0 mm on Kerbin, 0.53 mm on the Mun. The ground is fixed, the holders are not, and now all of what
 moves the objects is the holders.
 
-**With this mod**, on all 118 holders of Kerbin and 128 of the Mun, at every one of the twelve
+**With this fix**, on all 118 holders of Kerbin and 128 of the Mun, at every one of the twelve
 loads, the centre of the holder and the matrix it is drawn with stand at the height of its quad's centre,
 to the micrometre, and neither is shifted from it, up or across. Every measured vertex of the nearest quad
 comes back at the same height against the ground at every load: within 0.034 mm for half of them on Kerbin,
 0.132 mm at most, and within 0.008 mm on the Mun. A vertex's height above the ground with the scatter fix
 off, minus its
 holder's *up*, is where that vertex would stand without the holder's offset: averaged over the twelve
-loads, vertex by vertex, it agrees with the height measured with this mod to 0.53 mm (median),
+loads, vertex by vertex, it agrees with the height measured with this fix to 0.53 mm (median),
 1.9 mm at most, on Kerbin, and to 0.06 mm (median), 0.21 mm at most, on the Mun.
 
 **How much the objects move is a draw.** The *up* of a holder changes at every load, and the range of a
@@ -103,7 +104,7 @@ their matrices is 19 mm on average (root mean square) on stock and 61 mm with th
 
 **How deep the scatter is sunk.** Stock scatter is sunk into the ground on purpose: on the nearest quad,
 the lowest vertex of each object's model sits between 20 and 38 cm below the ground on average on Kerbin,
-and about 2 m on the Mun, depending on the load; 316.8 mm and 1,979.8 mm at every load with this mod. What a
+and about 2 m on the Mun, depending on the load; 316.8 mm and 1,979.8 mm at every load with this fix. What a
 shift of a few centimetres changes in play, with and without a mod that gives the scatter
 colliders, is in [On by default: when to turn it off](../the-fix.md#on-by-default-when-to-turn-it-off)
 
@@ -114,5 +115,5 @@ stock, the holders of the scatter stand on their quads but are not drawn there, 
 61 mm apart against the ground for half of their vertices on Kerbin; with the scatter fix off, the ground no
 longer moves
 but the holders do, and that range grows to 178 mm — a limit of the terrain fix,
-[The scatter](../limits/stock/the-scatter.md). With this mod as installed, every holder is drawn exactly on its quad, and no vertex moves by more than 0.132 mm: reload the same save as many times as you
+[The scatter](../limits/stock/the-scatter.md). With this fix as installed, every holder is drawn exactly on its quad, and no vertex moves by more than 0.132 mm: reload the same save as many times as you
 like, and the scatter comes back at the same place, on ground that is in the same place.

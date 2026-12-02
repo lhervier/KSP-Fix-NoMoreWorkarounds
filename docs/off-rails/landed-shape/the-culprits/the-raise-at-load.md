@@ -1,7 +1,7 @@
 # A landed vessel is raised to the height the terrain is computed at
 
-Part of [Landed Shape Fix](../README.md), [the culprits](../README.md#the-culprits): a raise at every load,
-and the reason this mod goes with Terrain Precision Fix.
+Part of [No More Workarounds](../../../../README.md), [the culprits](../README.md#the-culprits): a raise at every load,
+and the reason this fix goes with [Terrain](../../../ground/terrain/README.md).
 
 At every load, `Vessel.getCorrectedLandedAltitude` raises the vessel's root up to the height the terrain should have
 at its latitude and longitude, and never lowers it:
@@ -24,7 +24,7 @@ the same height from one load to the next, so a vessel saved resting on it could
 probably did not see that the ground itself moved, and raised such vessels up to the height the ground was supposed
 to have.
 
-This is also why this mod makes no sense without
-[Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision): it removes the raise and loads a
-vessel exactly where it was saved, which is only right if the ground is rebuilt where it was, as Terrain Precision
-Fix makes it.
+This is also why this fix makes no sense without
+the [Ground](../../../ground/README.md) fixes: it removes the raise and loads a
+vessel exactly where it was saved, which is only right if the ground is rebuilt where it was, as the Ground fixes makes
+it.

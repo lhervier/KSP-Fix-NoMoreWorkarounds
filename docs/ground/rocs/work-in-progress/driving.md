@@ -1,6 +1,7 @@
 # Driving on while the world moves, by a ROC
 
-Part of [Terrain Precision Fix](../../README.md), [the ROCs](../README.md#work-in-progress): one point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../README.md), [the ROCs](../README.md#work-in-progress): one point of the work
+in progress, on stock.
 
 **Status: planned.**
 
@@ -11,8 +12,8 @@ fix alone, the ground no longer jumps at that move, but the holders still do, as
 
 *The test.* A rover alone, driven to stop by a surface feature just short of 500 m from where it
 started, then crept on until the origin moves, filmed before and after the move: with this mod and
-`enabled = false` in the `Rocs` node, then with this mod as installed. No other craft may stand landed nearby: while one is
+`enabled = false` in the `Rocs` node, then with this fix as installed. No other craft may stand landed nearby: while one is
 loaded, KSP does not move the origin.
 
 *What should happen.* With the fix of the surface features off, the feature jumps against the ground at the
-move, by a few centimetres; with this mod as installed, nothing jumps.
+move, by a few centimetres; with this fix as installed, nothing jumps.

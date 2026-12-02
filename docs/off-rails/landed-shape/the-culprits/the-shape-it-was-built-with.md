@@ -1,7 +1,7 @@
 # A vessel is saved in the shape it was built with
 
-Part of [Landed Shape Fix](../README.md), [the culprits](../README.md#the-culprits): the shape its weight gave a
-vessel is lost at every save and every time warp.
+Part of [No More Workarounds](../../../../README.md), [the culprits](../README.md#the-culprits): the shape its weight
+gave a vessel is lost at every save and every time warp.
 
 The game saves each part at its construction pose (`Part.orgPos`, `Part.orgRot`), never where its load bent it to:
 
@@ -32,6 +32,6 @@ up to half a metre inside the ground.
 
 <img src="../imgs/40-base-kerbin-warp-stock.gif" width="640" alt="The large stock base on Kerbin at the end of a time warp: the whole base is shaken, its modules swing on their docking ports">
 
-*KSP 1.12.5 and KSP Community Fixes, without this mod, on Kerbin: the base loaded from its save and time warped to
+*KSP 1.12.5 and KSP Community Fixes, without this fix, on Kerbin: the base loaded from its save and time warped to
 mid-morning; once at rest, time warp at ×5 for about 3 s, then back to normal time. The recording starts at the end
 of the time warp.*

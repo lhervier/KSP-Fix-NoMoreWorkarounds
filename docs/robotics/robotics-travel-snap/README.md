@@ -1,10 +1,12 @@
 # Robotics Travel Snap Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: a few Harmony patches, in one source file. It is a mod of its own,
-built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
-Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: a few Harmony patches, in one source file. It is built on top of
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it
+fixes:
 
 > **A robotic part that was moving when you saved, or when you started a time warp, snaps when the game resumes.** A
 > piston rushes to its target extension at full force, a hinge or a rotation servo catches up at several times its
@@ -12,18 +14,12 @@ Here is what it fixes:
 
 <img src="imgs/load-stock.gif" width="640" alt="A piston carrying a full fuel tank on Minmus, saved while extending, then reloaded: the piston shoots out, the whole vessel leaves the ground and the surface speed on the navball rises">
 
-*KSP 1.12.5 with the Breaking Ground expansion and KSP Community Fixes 1.41.1, without this mod, the protocol of
+*KSP 1.12.5 with the Breaking Ground expansion and KSP Community Fixes 1.41.1, without this fix, the protocol of
 [Saving while a piston moves](#saving-while-a-piston-moves), steps 1 to 3.*
 
 A piston, a hinge or a rotation servo moves towards its target through an intermediate target that the game moves at
 the part's traverse speed. The game neither saves that intermediate target nor stops it while the vessel is on rails:
-see [The culprit](#the-culprit). This mod saves it, and keeps it still while the vessel is on rails.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-is one source file of a few patches, each a few lines long.
+see [The culprit](#the-culprit). This fix saves it, and keeps it still while the vessel is on rails.
 
 ## Why it matters
 
@@ -39,9 +35,9 @@ part snaps towards where the game thinks it should be by now, and the vessel jol
 Each jolt is small; together with the others a vessel takes when it is loaded or comes off rails, it is what makes
 robotic vessels unstable.
 
-This mod alone does not make loading smooth. It removes one of the causes, and is meant to be used with the other
-fixes for the same moment, such as [Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision) and
-[Robotics Load Shift Fix](https://github.com/lhervier/KSP-Fix-RoboticsLoadShift): it is their effects put together that
+This fix alone does not make loading smooth. It removes one of the causes, and is meant to be used with the other
+fixes for the same moment, such as [Terrain](../../ground/terrain/README.md) and
+[Robotics Load Shift Fix](../robotics-load-shift/README.md): it is their effects put together that
 make a vessel come back as it was left.
 
 ## The culprit
@@ -82,7 +78,7 @@ the moving part and its intermediate target. How far that is depends on how long
 
 - **After a load**, the vessel stays on rails for a fraction of a second, until it is put in physics. The
   intermediate target only covers that much travel. And in stock KSP, the moving part of a servo is not held with the
-  rest of the vessel during that time (the fault [Robotics Load Shift Fix](https://github.com/lhervier/KSP-Fix-RoboticsLoadShift)
+  rest of the vessel during that time (the fault [Robotics Load Shift Fix](../robotics-load-shift/README.md)
   fixes): it can follow its target part of the way. A hinge or a rotation servo loaded while turning then makes up for
   a few degrees, at a few times its speed, or for nothing at all. For a piston, this changes nothing: its intermediate
   target is already at the end of its travel.
@@ -119,18 +115,18 @@ on the ground; on it, a battery, a probe core and a 1P4 piston, standing up, ret
 2. After about 10 seconds, save the game: **Alt+F5** (quicksave as), or **F5**.
 3. Load that save: from the pause menu (**Load…**), or **F9** for the quicksave.
 
-| Without this mod | With this mod |
+| Without this fix | With this fix |
 |---|---|
-| <img src="imgs/load-stock.gif" width="400" alt="The piston, saved while extending, reloaded without this mod: it shoots out, the whole vessel leaves the ground and the surface speed on the navball rises"> | <img src="imgs/load-fixed.gif" width="400" alt="The same save, reloaded with this mod: the piston goes on extending slowly, the vessel stays on the ground"> |
+| <img src="imgs/load-stock.gif" width="400" alt="The piston, saved while extending, reloaded without this fix: it shoots out, the whole vessel leaves the ground and the surface speed on the navball rises"> | <img src="imgs/load-fixed.gif" width="400" alt="The same save, reloaded with this fix: the piston goes on extending slowly, the vessel stays on the ground"> |
 
 *Steps 1 to 3; same save, same steps.*
 
-- **Without this mod:** the piston rushes to the end of its travel in about two seconds, and the whole vessel jumps
+- **Without this fix:** the piston rushes to the end of its travel in about two seconds, and the whole vessel jumps
   off the ground.
-- **With this mod:** the piston goes on extending at 0.05 m/s, from where it was saved.
+- **With this fix:** the piston goes on extending at 0.05 m/s, from where it was saved.
 
-A save made without this mod does not hold the intermediate target: with this mod, step 3 on such a save still snaps
-the piston. Make the save of step 2 with the mod installed.
+A save made without this fix does not hold the intermediate target: with this fix, step 3 on such a save still snaps
+the piston. Make the save of step 2 with the fix installed.
 
 ### Time warp while a hinge turns
 
@@ -141,15 +137,15 @@ probe core; on them, a G-11 hinge, straight, its traverse speed set to 20°/s; o
 2. At once, start a time warp at **5×** (press **.** once).
 3. After a few seconds, go back to normal time (press **,**).
 
-| Without this mod | With this mod |
+| Without this fix | With this fix |
 |---|---|
-| <img src="imgs/warp-stock.gif" width="400" alt="The hinge, put in time warp while turning, back to normal time without this mod: it swings to 60 degrees at once, the whole vessel is thrown off the ground and lands on its side"> | <img src="imgs/warp-fixed.gif" width="400" alt="The same, with this mod: the hinge stops during the time warp, then goes on turning slowly"> |
+| <img src="imgs/warp-stock.gif" width="400" alt="The hinge, put in time warp while turning, back to normal time without this fix: it swings to 60 degrees at once, the whole vessel is thrown off the ground and lands on its side"> | <img src="imgs/warp-fixed.gif" width="400" alt="The same, with this fix: the hinge stops during the time warp, then goes on turning slowly"> |
 
 *Steps 1 to 3; same save, same steps.*
 
-- **Without this mod:** the hinge was frozen during the time warp, but it swings to 60° at once when normal time comes
+- **Without this fix:** the hinge was frozen during the time warp, but it swings to 60° at once when normal time comes
   back: the whole vessel is thrown off the ground, and can land on its side.
-- **With this mod:** the hinge stopped during the time warp, and goes on turning at 20°/s when normal time comes back.
+- **With this fix:** the hinge stopped during the time warp, and goes on turning at 20°/s when normal time comes back.
 
 ### Time warp while a rotation servo turns
 
@@ -163,15 +159,15 @@ axis, so that turning the servo swings it round.
 2. At once, start a time warp at **5×** (press **.** once).
 3. After a few seconds, go back to normal time (press **,**).
 
-| Without this mod | With this mod |
+| Without this fix | With this fix |
 |---|---|
-| <img src="imgs/rotation-stock.gif" width="400" alt="The rotation servo, put in time warp while turning, back to normal time without this mod: it swings the leaning tank round at once and the vessel tips, its base off the ground on one side"> | <img src="imgs/rotation-fixed.gif" width="400" alt="The same, with this mod: the rotation servo stops during the time warp, then goes on turning slowly"> |
+| <img src="imgs/rotation-stock.gif" width="400" alt="The rotation servo, put in time warp while turning, back to normal time without this fix: it swings the leaning tank round at once and the vessel tips, its base off the ground on one side"> | <img src="imgs/rotation-fixed.gif" width="400" alt="The same, with this fix: the rotation servo stops during the time warp, then goes on turning slowly"> |
 
 *Steps 1 to 3; same save, same steps.*
 
-- **Without this mod:** the servo was frozen during the time warp, but it swings the tank round at once when normal
+- **Without this fix:** the servo was frozen during the time warp, but it swings the tank round at once when normal
   time comes back, and the vessel tips over on its base.
-- **With this mod:** the servo stopped during the time warp, and goes on turning at 20°/s when normal time comes back.
+- **With this fix:** the servo stopped during the time warp, and goes on turning at 20°/s when normal time comes back.
 
 At `Debug` (see [Settings](#settings)), `KSP.log` gets one line each time a loaded servo is given back its saved
 intermediate target:
@@ -194,7 +190,7 @@ Three patches, with their switch in [Settings](#settings), on by default.
   their traverse speed to zero for the time of the call, when the part is packed, and put it back. The intermediate
   target does not move, and the servo's joint still gets its target from it.
 
-KSP ignores a value it does not know in a module's node: a save made with this mod loads without it, with the stock
+KSP ignores a value it does not know in a module's node: a save made with this fix loads without it, with the stock
 behaviour, and a save made without it loads with it, with only the third patch at work.
 
 **Why not restart the intermediate target from the moving part, as the hinge and the rotation servo do.** The moving
@@ -204,39 +200,39 @@ the moving part drops that lag: the motor lets go of the load for a moment, and 
 **Why not skip `OnFixedUpdate` while the part is packed.** The same call sets the target of the servo's joint, for the
 three of them: without it, a packed servo's joint would keep the target it had when the part was created.
 
-With [Robotics Load Shift Fix](https://github.com/lhervier/KSP-Fix-RoboticsLoadShift), which keeps the moving part
+With [Robotics Load Shift Fix](../robotics-load-shift/README.md), which keeps the moving part
 of a robotic part still while its vessel is on rails after a load, a servo resumes exactly where it was saved. Without
-it, this mod works as well: the moving part may drift a little towards its target while the vessel loads.
+it, this fix works as well: the moving part may drift a little towards its target while the vessel loads.
 
 ## Checked
 
-Played by hand, in the install and with the saves of [Checking the culprit](#checking-the-culprit), with this mod and
+Played by hand, in the install and with the saves of [Checking the culprit](#checking-the-culprit), with this fix and
 without it.
 
 - **A piston in time warp.** [travel-snap-piston.sfs](../../../ksp-auto-tests/robotics/robotics-travel-snap/travel-snap-piston.sfs): set **Target extension** to
-  **2.4**, start a time warp at **5×** at once, go back to normal time after a few seconds. Without this mod, the
+  **2.4**, start a time warp at **5×** at once, go back to normal time after a few seconds. Without this fix, the
   piston was frozen during the time warp, and its rod shoots out at many times its traverse speed when normal time
   comes back, to catch up with all the travel its intermediate target covered meanwhile; the longer the time warp, the
-  farther. With this mod, it stops during the time warp, and goes on extending at 0.05 m/s.
+  farther. With this fix, it stops during the time warp, and goes on extending at 0.05 m/s.
 - **A servo already moving at full speed when the time warp starts.**
   [travel-snap-hinge.sfs](../../../ksp-auto-tests/robotics/robotics-travel-snap/travel-snap-hinge.sfs): set **Target angle** to **60**, wait a second or two, start a
-  time warp at **5×**, go back to normal time after a few seconds. With this mod, the hinge stops during the time warp,
+  time warp at **5×**, go back to normal time after a few seconds. With this fix, the hinge stops during the time warp,
   and goes on turning at 20°/s at once when normal time comes back, without a jolt.
 - **A locked servo, saved and loaded.** [travel-snap-rotation.sfs](../../../ksp-auto-tests/robotics/robotics-travel-snap/travel-snap-rotation.sfs), whose G-11 hinge
-  is locked at 45°: save the game and load it. With this mod, the hinge stays locked at 45°: a locked servo keeps its
-  lock angle, and the mod does not give it back an intermediate target.
+  is locked at 45°: save the game and load it. With this fix, the hinge stays locked at 45°: a locked servo keeps its
+  lock angle, and the fix does not give it back an intermediate target.
 - **A robotic controller (KAL-1000) playing a sequence.** [travel-snap-kal.sfs](../../../ksp-auto-tests/robotics/robotics-travel-snap/travel-snap-kal.sfs): the
   vessel of [Saving while a piston moves](#saving-while-a-piston-moves), its piston's traverse speed set to 0.5 m/s,
   with a KAL-1000 whose only track drives the piston's **Target extension** from 0 to 2.4 over a sequence of 24 seconds.
   Open the KAL-1000 editor from its part action window and play the sequence; after a few seconds, save the game and
   load it, or start a time warp at **5×** and go back to normal time. The controller keeps playing while the vessel is
-  still frozen, a fraction of a second after a load or after the time warp. Without this mod, the piston's
+  still frozen, a fraction of a second after a load or after the time warp. Without this fix, the piston's
   intermediate target follows it meanwhile, and the motor catches up at once, at full force: the vessel jolts. With
-  this mod, the intermediate target waits, then the piston catches up with the sequence at its own traverse speed, and
+  this fix, the intermediate target waits, then the piston catches up with the sequence at its own traverse speed, and
   follows it again; the vessel barely moves.
 - **A servo whose motor is off, saved and loaded.** [travel-snap-hinge.sfs](../../../ksp-auto-tests/robotics/robotics-travel-snap/travel-snap-hinge.sfs): set
   **Target angle** to **60**, and after a second, turn the hinge's **Motor** off in its part action window; save the
-  game and load it. With this mod, as without it: the motor stays off, and the mod leaves the hinge alone. On both, the
+  game and load it. With this fix, as without it: the motor stays off, and the fix leaves the hinge alone. On both, the
   hinge held its load before the save and gives way under it after the load, a stock behaviour of its own. A piston
   cannot be checked this way: on stock, the motor of a piston turned off from its part action window starts again by
   itself.

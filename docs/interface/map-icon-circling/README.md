@@ -1,10 +1,12 @@
 # Map Icon Circling Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: one event handler, in one source file, no Harmony. It is a mod of
-its own, built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
-players run. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: one event handler, in one source file, no Harmony. It is built on
+top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is
+what it fixes:
 
 > **In time warp, the map icon of a landed vessel circles around its place.** Fly or orbit with one vessel, open the
 > map view centred on the body where another vessel is landed, and warp fast: the icon of the landed vessel leaves its
@@ -12,18 +14,12 @@ players run. Here is what it fixes:
 
 <img src="imgs/circling.gif" width="640" alt="The map view centred on the Mun, the landed capsule PoseB labelled on its surface; as the time warp rises to 10,000x, its icon jumps around its place, off the surface and past the edge of the Mun">
 
-*KSP 1.12 with KSP Community Fixes, without this mod: a capsule in a 30 km orbit of the Mun, the active vessel, and
+*KSP 1.12 with KSP Community Fixes, without this fix: a capsule in a 30 km orbit of the Mun, the active vessel, and
 another one, PoseB, landed on it; the map view centred on the Mun, the time warp raised step by step from 1× to
 10,000×, then lowered to 1,000×.*
 
 After each long jump of the floating origin, the game recomputes the position of a landed vessel from a point it has
-not moved: see [The culprit](#the-culprit). This mod moves that point first.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-is one short method, in one source file you can read in a few minutes.
+not moved: see [The culprit](#the-culprit). This fix moves that point first.
 
 ## Why it matters
 
@@ -98,12 +94,12 @@ Then, by hand:
    the screen, the icon of PoseB on its face.
 2. Raise the time warp step by step (**.**), up to 10,000×, watching the icon of PoseB.
 
-- **Without this mod:** up to 100×, the icon stays at its place. From 1,000×, it leaves it and circles around it; at
+- **Without this fix:** up to 100×, the icon stays at its place. From 1,000×, it leaves it and circles around it; at
   10,000×, the circle is so wide that the icon goes past the edge of the Mun (see the capture at the top of this
   page).
-- **With this mod:** the icon stays at its place, whatever the warp.
+- **With this fix:** the icon stays at its place, whatever the warp.
 
-<!-- A capture with this mod, side by side with the stock one, to record. -->
+<!-- A capture with this fix, side by side with the stock one, to record. -->
 
 **By script.** [run-circling.py](../../../ksp-auto-tests/interface/map-icon-circling/automation/run-circling.py) plays the same steps through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), and reads what the player sees: where the icon
@@ -117,8 +113,8 @@ python run-circling.py --folder <your sandbox game> --out out
 ```
 
 It takes about twenty seconds, takes a screenshot at each rate, and prints a list of checks, each PASS or FAIL, then
-exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this mod promises: they fail without it.
-In a 1280 × 720 window, without this mod:
+exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this fix promises: they fail without it.
+In a 1280 × 720 window, without this fix:
 
 ```
 PASS PoseB is landed and not loaded
@@ -142,10 +138,10 @@ PASS (fix) at 10000x, the icon of PoseB stays at its place (0 px at most)
 
 ## The fix
 
-One event handler, with its switch in [Settings](#settings), on by default. Nothing is saved; removing the mod gives
+One event handler, with its switch in [Settings](#settings), on by default. Nothing is saved; turning the fix off gives
 the stock behaviour back at once.
 
-- **`MapIconCircling`.** In flight, the mod listens to `GameEvents.onFloatingOriginShift`, which the stock
+- **`MapIconCircling`.** In flight, the fix listens to `GameEvents.onFloatingOriginShift`, which the stock
   `setOffset` and the one of KSP Community Fixes both fire last. For a shift longer than `CoMRecalcOffsetMaxSqr`, it
   moves `worldSurfacePos` of each landed vessel that is packed and not loaded by the shift the vessel itself was moved
   by, then calls `CalculatePhysicsStats` again: `CoMD` is computed with the same formula as the game, from the right
@@ -156,15 +152,15 @@ moves `CoMD` itself, which is right. The cost is one loop over the vessels, only
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
-- **Switching to the landed vessel after a high time warp**: with the mod, it should load at its place and stay
+- **Switching to the landed vessel after a high time warp**: with the fix, it should load at its place and stay
   still, as on stock.
 - **Flying the active vessel down to the landed one after a high time warp**: same, when it loads.
 - **The map centred on the landed vessel itself**: on stock, the body should circle instead of the icon; with the
-  mod, nothing should move.
-- **Planet packs with faster orbits** (Real Solar System): the shift reaches 10 km at a lower warp rate; the mod
+  fix, nothing should move.
+- **Planet packs with faster orbits** (Real Solar System): the shift reaches 10 km at a lower warp rate; the fix
   should behave the same.
 
 ## Installing
@@ -189,5 +185,5 @@ MapIconCircling
 }
 ```
 
-- With `enabled = false`, the mod does nothing: landed vessels keep the stock behaviour.
+- With `enabled = false`, the fix does nothing: landed vessels keep the stock behaviour.
 - At `Debug`, the fix writes one line every 1000 corrections, with the vessel and the length of the shift.

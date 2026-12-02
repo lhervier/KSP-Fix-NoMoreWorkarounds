@@ -1,21 +1,16 @@
 # Construction Panel Hover Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one source file. It is a mod of its own,
-built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players
-run. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, in one source file. It is built on top of [KSP
+Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it fixes:
 
 > **In EVA construction mode, a part in hand can stay red everywhere after the mouse went over a part action window
 > or the construction panel.** If the part was touching another part at that moment, it stays red when the mouse
 > comes back, even far from anything, and cannot be placed any more. Touching the same part again, then moving away,
 > makes it placeable again.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-is one source file you can read in a few minutes.
 
 ## Why it matters
 
@@ -83,7 +78,7 @@ Then, by hand:
 6. Leave the window by its bottom edge, away from the rover, move the mouse over bare grass, and click.
 
 At step 6, leaving the window through the frame would make the jetpack touch it again, then leave it: that clears
-the problem, as in [Getting out of it without this mod](#getting-out-of-it-without-this-mod).
+the problem, as in [Getting out of it without this fix](#getting-out-of-it-without-this-fix).
 
 <img src="imgs/00-bill-in-ecm.jpg" width="640" alt="Bill on EVA next to the rover, his part action window open with the jetpack circled in its inventory, the construction mode button circled in the toolbar">
 
@@ -103,10 +98,10 @@ his inventory.*
 *Step 6, on stock: the jetpack on bare grass, away from everything.*
 
 - **On stock:** the jetpack is still red on bare grass, and the click does not place it.
-- **With this mod:** back on the grass, the jetpack is no longer red, and the click places it. In the frame, it is
+- **With this fix:** back on the grass, the jetpack is no longer red, and the click places it. In the frame, it is
   still red, as on stock.
 
-## Getting out of it without this mod
+## Getting out of it without this fix
 
 Move the red part back against the part it was touching when it was hidden, then straight to where it should go,
 without passing over a window or the panel: it can be placed again.
@@ -121,7 +116,7 @@ without passing over a window or the panel: it can be placed again.
 
 ## The fix
 
-One patch, with its switch in [Settings](#settings), on by default. Nothing is saved; removing the mod gives the
+One patch, with its switch in [Settings](#settings), on by default. Nothing is saved; turning the fix off gives the
 stock behaviour back at once.
 
 - **`ConstructionPanelHover`.** A prefix and a postfix of `UIPartActionControllerInventory.UpdateSelectedPartVisibility`
@@ -138,22 +133,22 @@ to the physics engine, which reports every real contact again once the part is s
 
 **Why only when the part is hidden or shown.** It is the only moment found where a contact goes stale on stock. A
 collider deactivated by something else while the held part touches it (a mod that switches colliders off, for
-instance) would leave the same stale entry; this mod does not cover it.
+instance) would leave the same stale entry; this fix does not cover it.
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
 - **The construction panel instead of a part action window.** As in [Checking the culprit](#checking-the-culprit),
   but with the jetpack taken from the construction panel, and the mouse slid onto the panel at step 5. The rover must
   touch the edge of the panel on screen, so that the jetpack is still in the frame when the mouse reaches the panel.
-  On stock, the jetpack should stay red the same way; with the mod, it should be placeable on the grass.
+  On stock, the jetpack should stay red the same way; with the fix, it should be placeable on the grass.
 - **A part detached from a vessel.** As in [Checking the culprit](#checking-the-culprit), but with a part of the
   rover, detached with the Place tool, instead of the jetpack. Same results expected.
 - **A part pushed into the ground.** A part held low enough to touch the ground, hidden over the panel, then brought
-  back over flat ground: on stock it stays red; with the mod, it should be placeable.
-- **Time warp with a part in hand** should change nothing, with the mod or without.
+  back over flat ground: on stock it stays red; with the fix, it should be placeable.
+- **Time warp with a part in hand** should change nothing, with the fix or without.
 
 ## Installing
 

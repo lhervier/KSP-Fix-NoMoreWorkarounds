@@ -1,12 +1,12 @@
 # The protocol: a runway and the ground beside it
 
-Part of [Terrain Precision Fix](../../README.md), [the statics](../README.md#checked), for [Checking the statics: loading the same save](loading.md): how a craft parked on
-a runway is read, where [the loading protocol](../../terrain/checking/loading-protocol.md) tells you not to go, by
-[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills
-are in [its window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md).
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside,
-records at the same moments: [The deck and the ground](#the-deck-and-the-ground).
-The protocol is the same without this mod and with it.
+Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked), for [Checking the statics:
+loading the same save](loading.md): how a craft parked on a runway is read, where [the loading
+protocol](../../terrain/checking/loading-protocol.md) tells you not to go, by [KSP Diag - Landed
+Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are in [its
+window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md). [KSP Diag - Terrain
+Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the same moments: [The deck
+and the ground](#the-deck-and-the-ground). The protocol is the same without this fix and with it.
 
 A craft on the runway rests on the runway deck, a structure the game puts in place its own way, not on
 the terrain. One craft there would only say that it comes back at a different height at every loading.
@@ -41,11 +41,11 @@ slide.
 [`runway-mun-kk.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk.sfs.zip) holds the same two
 craft on the Mun, beside a runway placed there by
 [Kerbal Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs) 1.12.3, the mod players use to add
-bases of their own. The runway is the one of the KSC, which the mod offers as a model.
+bases of their own. The runway is the one of the KSC, which the fix offers as a model.
 
 The save alone does not hold the runway: Kerbal Konstructs keeps it in two files of its own. Install
 Kerbal Konstructs and what it requires, copy the `GameData` folder of
-[`docs/statics/diag/checking/loading/runway-mun-kk/`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk/GameData/KerbalKonstructs/NewInstances/)
+[`ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk/`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk/GameData/KerbalKonstructs/NewInstances/)
 into the folder of KSP so that it merges with the `GameData` there, then unzip and load the save as
 above. It holds:
 
@@ -100,13 +100,13 @@ reads under the target when one is set, as Diag LandedVessel does: keep the save
 
 ## Played by a script
 
-[`docs/statics/diag/automation/run-runway.py`](../../../../ksp-auto-tests/ground/statics/automation/run-runway.py) plays the protocol above, step
+[`ksp-auto-tests/ground/statics/automation/run-runway.py`](../../../../ksp-auto-tests/ground/statics/automation/run-runway.py) plays the protocol above, step
 for step, and takes the screenshots. It drives KSP through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), a mod that answers requests sent to it over
 HTTP, from the computer KSP runs on only; and it needs nothing but Python 3 — no AI, no package to
 install. Anyone can read it top to bottom: it follows the three steps above in the same order.
 
-1. Install KSP-Util-MCPServer next to both instruments — and this mod, for the series with it: the script
+1. Install KSP-Util-MCPServer next to both instruments — and this fix, for the series with it: the script
    records in both windows at the same moment. Unzip
    [the save](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-kerbin.sfs.zip) into a sandbox game, start KSP
    and wait for the main menu.

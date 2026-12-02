@@ -1,6 +1,7 @@
 # A tall part on a steep slope
 
-Part of [Terrain Precision Fix](../../../ground/README.md), [parts lying alone](../README.md#work-in-progress): one point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../README.md), [parts lying alone](../README.md#work-in-progress): one point of
+the work in progress, on stock.
 
 **Status: on hold — read in the code; a first try found no part that both stands on the slope and is tall
 enough to be sunk.**
@@ -24,9 +25,9 @@ went no further.
 
 *The test still to play.* On the Mun, a part that fits in an inventory, at least 3 m tall, standing on a
 slope of 20° or more without tipping over or sliding; save, reload ten times. With this mod and
-`enabled = false` in the `LonePartMass` node, then with this mod as installed. None of the stock parts that fit in an
+`enabled = false` in the `LonePartMass` node, then with this fix as installed. None of the stock parts that fit in an
 inventory is an obvious candidate: the long ones are tubes, tanks and engines, which roll or tip over on a
 slope.
 
-*What should happen.* No more sliding or popping with this mod as installed than with
+*What should happen.* No more sliding or popping with this fix as installed than with
 `enabled = false` in the `LonePartMass` node.

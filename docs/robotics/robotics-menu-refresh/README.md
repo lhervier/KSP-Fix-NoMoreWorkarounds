@@ -1,8 +1,10 @@
 # Robotics Menu Refresh Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: a Harmony postfix. It is a mod of its own, built on top of
+A fix for stock KSP 1.12, kept as small as possible: a Harmony postfix. It is built on top of
 [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it
 fixes:
 
@@ -13,23 +15,17 @@ fixes:
 
 <img src="imgs/hinge-stock.gif" width="640" alt="A locked G-11 hinge on Minmus, just loaded: its part action window shows Target Angle and Traverse Rate; the target angle is dragged to 0 and back without the hinge moving; the hinge is unlocked and locked again, and both fields disappear">
 
-*KSP 1.12.5 with the Breaking Ground expansion and KSP Community Fixes 1.41.1, without this mod, the protocol of
+*KSP 1.12.5 with the Breaking Ground expansion and KSP Community Fixes 1.41.1, without this fix, the protocol of
 [A locked hinge](#a-locked-hinge). The game is in French: « Angle cible » is Target Angle, « Verrouillé » is Locked.
 Circled in red, on every animation of this page: the controls in question, and the lock and motor switches.*
 
 The game does mean to hide these controls: it hides them as soon as the lock or the motor is clicked. It just fails to
 do it once when the part starts, because of the order in which the part sets its window up: see
-[The culprit](#the-culprit). This mod does it once more, when the part has started.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix is
-a short postfix that calls back a method of the game.
+[The culprit](#the-culprit). This fix does it once more, when the part has started.
 
 ## Why it matters
 
-It only touches the part action window: the part behaves the same with this mod and without it. But a control that is
+It only touches the part action window: the part behaves the same with this fix and without it. But a control that is
 there and does nothing is confusing. A player who opens the window of a locked hinge sees a target angle, drags it,
 sees nothing move, and wonders whether the hinge is stuck, whether the lock works, or whether a mod broke something.
 Then the same window, a few clicks later, shows the same hinge, in the same state, without that control.
@@ -99,15 +95,15 @@ its motor on; on the hinge, a full FL-T400 fuel tank.
 2. Drag **Target Angle**: the hinge does not move.
 3. Click **Locked** twice, to unlock the hinge and lock it again.
 
-| Without this mod | With this mod |
+| Without this fix | With this fix |
 |---|---|
-| <img src="imgs/hinge-stock.gif" width="400" alt="Without this mod: the locked hinge's window shows Target Angle and Traverse Rate after the load, and hides them once it is unlocked and locked again"> | <img src="imgs/hinge-fixed.gif" width="400" alt="With this mod: the locked hinge's window has no Target Angle after the load; unlocked, it shows Target Angle and Traverse Rate; locked again, it hides them"> |
+| <img src="imgs/hinge-stock.gif" width="400" alt="Without this fix: the locked hinge's window shows Target Angle and Traverse Rate after the load, and hides them once it is unlocked and locked again"> | <img src="imgs/hinge-fixed.gif" width="400" alt="With this fix: the locked hinge's window has no Target Angle after the load; unlocked, it shows Target Angle and Traverse Rate; locked again, it hides them"> |
 
-*Without this mod, steps 1 to 3; with this mod, steps 1 and 3, since there is no target angle to drag. Same save.*
+*Without this fix, steps 1 to 3; with this fix, steps 1 and 3, since there is no target angle to drag. Same save.*
 
-- **Without this mod:** **Target Angle** and **Traverse Rate** are there after the load, though the hinge is locked.
+- **Without this fix:** **Target Angle** and **Traverse Rate** are there after the load, though the hinge is locked.
   After step 3, the hinge is locked as before, and they are gone.
-- **With this mod:** they are not there after the load. Unlocked, the hinge shows them; locked again, it hides them.
+- **With this fix:** they are not there after the load. Unlocked, the hinge shows them; locked again, it hides them.
 
 ### A rotor whose motor is off
 
@@ -118,15 +114,15 @@ driven by an R121 turboshaft whose **Motor** is turned off.
 2. Drag **RPM Limit**.
 3. Click **Motor** twice, to turn it on and off again.
 
-| Without this mod | With this mod |
+| Without this fix | With this fix |
 |---|---|
-| <img src="imgs/rotor-stock.gif" width="400" alt="Without this mod: the rotor's window shows RPM Limit after the load though its motor is off; it is dragged to 150 and back; the motor is turned on and off again, and RPM Limit disappears"> | <img src="imgs/rotor-fixed.gif" width="400" alt="With this mod: the rotor's window has no RPM Limit after the load; the motor is turned on, RPM Limit appears; turned off again, it disappears"> |
+| <img src="imgs/rotor-stock.gif" width="400" alt="Without this fix: the rotor's window shows RPM Limit after the load though its motor is off; it is dragged to 150 and back; the motor is turned on and off again, and RPM Limit disappears"> | <img src="imgs/rotor-fixed.gif" width="400" alt="With this fix: the rotor's window has no RPM Limit after the load; the motor is turned on, RPM Limit appears; turned off again, it disappears"> |
 
-*Without this mod, steps 1 to 3; with this mod, steps 1 and 3, since there is no RPM limit to drag. Same save.*
+*Without this fix, steps 1 to 3; with this fix, steps 1 and 3, since there is no RPM limit to drag. Same save.*
 
-- **Without this mod:** **RPM Limit** is there after the load, though the motor is off. After step 3, the motor is off
+- **Without this fix:** **RPM Limit** is there after the load, though the motor is off. After step 3, the motor is off
   as before, and it is gone.
-- **With this mod:** it is not there after the load. With the motor on, the rotor shows it; off again, it hides it.
+- **With this fix:** it is not there after the load. With the motor on, the rotor shows it; off again, it hides it.
 
 ### By script
 
@@ -140,7 +136,7 @@ python run-menu-refresh.py --folder <your sandbox game> --out out
 ```
 
 It takes under a minute, takes a screenshot of each window as loaded, and prints a list of checks, each PASS or FAIL,
-then exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this mod promises: without it, they fail
+then exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this fix promises: without it, they fail
 and the others pass. With it:
 
 ```
@@ -185,26 +181,26 @@ At `Debug` (see [Settings](#settings)), `KSP.log` gets one line for each part wh
 
 ## Checked
 
-Played by hand, in the install of [Checking the culprit](#checking-the-culprit), with this mod and without it.
+Played by hand, in the install of [Checking the culprit](#checking-the-culprit), with this fix and without it.
 
 - **A locked rotation servo.** [menu-refresh-rotation.sfs](../../../ksp-auto-tests/robotics/robotics-menu-refresh/menu-refresh-rotation.sfs): the vessel of
   [A locked hinge](#a-locked-hinge), its F-12 rotation servo locked too. Load the save and open the window of the F-12.
-  Without this mod, **Target Angle** and **Traverse Rate** are there; with this mod, they are not.
+  Without this fix, **Target Angle** and **Traverse Rate** are there; with this fix, they are not.
 - **A hinge whose motor is off.** [menu-refresh-motor-off.sfs](../../../ksp-auto-tests/robotics/robotics-menu-refresh/menu-refresh-motor-off.sfs): a vessel landed on
   Minmus, the same X200-16, battery and probe core; on them, a G-11 hinge, unlocked, its **Target Angle** at 60° and its
   **Motor** off; on the hinge, a full FL-T400 fuel tank, which the hinge lets sag. Load the save and open the window of
-  the G-11. Without this mod, **Target Angle** and **Traverse Rate** are there; with this mod, they are not. With this
-  mod, turn the **Motor** on: both appear, and the hinge goes back to 60°.
+  the G-11. Without this fix, **Target Angle** and **Traverse Rate** are there; with this fix, they are not. With this
+  fix, turn the **Motor** on: both appear, and the hinge goes back to 60°.
 - **A locked piston.** The piston was never affected. [menu-refresh-piston.sfs](../../../ksp-auto-tests/robotics/robotics-menu-refresh/menu-refresh-piston.sfs): a
   vessel landed on Minmus, the same X200-16, battery and probe core; on them, a 1P4 piston, locked, retracted; on the
   piston, a full FL-T400 fuel tank. Load the save and open the window of the 1P4: it has no **Target Extension**, with
-  this mod and without it.
+  this fix and without it.
 - **A launch.** The rotor of [A rotor whose motor is off](#a-rotor-whose-motor-is-off), its motor turned off in the
-  editor, launched to the runway. With this mod, **RPM Limit** is not in its window.
-- **Servos that should show their controls.** With this mod, the unlocked F-12 rotation servo of
+  editor, launched to the runway. With this fix, **RPM Limit** is not in its window.
+- **Servos that should show their controls.** With this fix, the unlocked F-12 rotation servo of
   [menu-refresh-hinge.sfs](../../../ksp-auto-tests/robotics/robotics-menu-refresh/menu-refresh-hinge.sfs), its motor on, still shows **Target Angle** after the load,
   and the rotor of [A rotor whose motor is off](#a-rotor-whose-motor-is-off), launched with its motor on, shows
-  **RPM Limit**. Locks and motors clicked after the load show and hide the controls as without this mod.
+  **RPM Limit**. Locks and motors clicked after the load show and hide the controls as without this fix.
 
 ## Installing
 

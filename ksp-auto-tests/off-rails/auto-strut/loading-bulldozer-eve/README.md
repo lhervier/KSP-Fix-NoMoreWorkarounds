@@ -1,7 +1,9 @@
 # Loading a save: a heavy rover on Eve (work in progress)
 
-A save where the autostruts of a rover come out bent as soon as it is loaded, with no crash and no part lost.
-It is a work in progress: one rover, one place, measured by hand, not yet a checked campaign.
+Part of [No More Workarounds](../../../../README.md), [Auto Strut Fix](../../../../docs/off-rails/auto-strut/README.md),
+[its measurement files](../README.md): a save where the autostruts of a rover come out bent as soon as it is loaded,
+with no crash and no part lost. It is a work in progress: one rover, one place, measured by hand, not yet a checked
+campaign.
 
 ## The save
 
@@ -11,8 +13,8 @@ Eve, brakes on. Its wheels have the friction and damper set by hand. It needs th
 
 ## What you see
 
-Without this mod, right after the load, the parked rover slides down the slope with its brakes on, at a steady
-2 cm/s or so, and never stops. With its brakes released, it turns on itself from the start. With this mod, in
+Without this fix, right after the load, the parked rover slides down the slope with its brakes on, at a steady
+2 cm/s or so, and never stops. With its brakes released, it turns on itself from the start. With this fix, in
 either of its modes, it stays where it is, brakes on.
 
 ## How to check it

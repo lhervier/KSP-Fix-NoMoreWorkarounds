@@ -1,7 +1,7 @@
 # The runs
 
-Part of [Terrain Precision Fix](../../../docs/ground/README.md): the saves, the scripts and the `KSP.log` of every
-session, without this mod and with it, in a `diag` folder in the folder of each fix:
+Part of [No More Workarounds](../../../README.md), [Ground](../../../docs/ground/README.md): the saves, the scripts and
+the `KSP.log` of every session, without this mod and with it, in the folder of each fix under `ksp-auto-tests/`:
 
 - [the ground](../../ground/terrain/README.md), read in [the ground](../../../docs/ground/terrain/README.md);
 - [the statics](../../ground/statics/README.md), read in [the statics](../../../docs/ground/statics/README.md);
@@ -15,9 +15,9 @@ session, without this mod and with it, in a `diag` folder in the folder of each 
 
 Each page has its folder at the same path as the page under `docs`: the logs, saves and crafts of
 [An anchor on a static](../../../docs/construction/ground-anchor/non-regression/stock/an-anchor-on-a-static.md) are in
-[`docs/ground-anchor/diag/non-regression/stock/an-anchor-on-a-static/`](../../construction/ground-anchor/non-regression/stock/an-anchor-on-a-static),
+[`ksp-auto-tests/construction/ground-anchor/non-regression/stock/an-anchor-on-a-static/`](../../construction/ground-anchor/non-regression/stock/an-anchor-on-a-static),
 and its screenshots in
-[`docs/ground-anchor/imgs/non-regression/stock/an-anchor-on-a-static/`](../../../docs/construction/ground-anchor/imgs/non-regression/stock/an-anchor-on-a-static).
+[`docs/construction/ground-anchor/imgs/non-regression/stock/an-anchor-on-a-static/`](../../../docs/construction/ground-anchor/imgs/non-regression/stock/an-anchor-on-a-static).
 A file that several pages use is in the folder of the page that measures with it. The scripts that play
 the protocols are in the `automation/` folder of each fix.
 

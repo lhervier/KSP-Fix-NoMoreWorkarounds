@@ -1,10 +1,11 @@
 # The protocol: a launch pad of Making History
 
-Part of [Terrain Precision Fix](../../README.md), [the statics](../README.md#checked), for [Checking the culprit: launching from a launch pad of Making History](launch-pad.md):
-how the deck of a launch pad of the Making History expansion is read under a craft launched from it, by
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight). The columns it fills
-are in [its window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md).
-The protocol is the same without this mod and with it.
+Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked), for [Checking the culprit:
+launching from a launch pad of Making History](launch-pad.md): how the deck of a launch pad of the Making History
+expansion is read under a craft launched from it, by [KSP Diag - Terrain
+Height](https://github.com/lhervier/KSP-Diag-TerrainHeight). The columns it fills are in [its
+window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md). The protocol is the same
+without this fix and with it.
 
 The Desert Launch Site, one of the launch sites the Making History expansion adds on Kerbin, is a deck on
 four legs. The game sets it on the ground when a craft is launched from it, and only once in a session of
@@ -41,13 +42,13 @@ One launch says nothing on its own: it is the series that is worth reading, not 
 
 ## Played by a script
 
-[`docs/statics/diag/automation/run-launch-pad.py`](../../../../ksp-auto-tests/ground/statics/automation/run-launch-pad.py) plays the protocol above,
+[`ksp-auto-tests/ground/statics/automation/run-launch-pad.py`](../../../../ksp-auto-tests/ground/statics/automation/run-launch-pad.py) plays the protocol above,
 step for step, and takes the screenshots. It drives KSP through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), a mod that answers requests sent to it over
 HTTP, from the computer KSP runs on only; and it needs nothing but Python 3 — no AI, no package to
 install. Anyone can read it top to bottom: it follows the four steps above in the same order.
 
-1. Install KSP-Util-MCPServer next to Diag TerrainHeight — and this mod, for the series with it — in a KSP
+1. Install KSP-Util-MCPServer next to Diag TerrainHeight — and this fix, for the series with it — in a KSP
    that has the Making History expansion. Copy
    [the craft](../../../../ksp-auto-tests/ground/statics/checking/launch-pad/Capsule.craft) into the `Ships/VAB` folder of
    a sandbox game. Make sure KSP is not running: the script starts it and quits it for each launch.

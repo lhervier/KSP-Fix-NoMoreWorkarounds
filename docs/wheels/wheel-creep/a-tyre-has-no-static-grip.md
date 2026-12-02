@@ -1,6 +1,6 @@
 # Second culprit: a tyre has no static grip
 
-Part of [Wheel Creep Fix](README.md), [the culprits](README.md#the-culprits): a culprit that makes vessels
+Part of [No More Workarounds](../../../README.md), [the culprits](README.md#the-culprits): a culprit that makes vessels
 turn.
 
 A real tyre at rest holds without sliding, up to the limit of its grip. VPP's only holds while it slides: it has no
@@ -33,7 +33,8 @@ pivots on itself, by about a degree a second, while its centre has almost no spe
 
 ![The rover of Eve, brakes released in its hollow](imgs/rover-eve.gif)
 
-*KSP 1.12.5, KSP Community Fixes, Terrain Precision Fix, KSP-Fix-AutoStrut and Suspension Bounce Fix, without this mod:
+*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide,
+without this fix:
 the rover of 10 t of the save [diag/WheelCreepRoverEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepRoverEve.sfs), brakes released at the
 bottom of its hollow. The camera follows the rover, seen from above, without turning with it.*
 
@@ -44,7 +45,7 @@ front and at the back, and the tyre only resists in proportion to that speed.
 
 ## Seeing it
 
-With the save [diag/WheelCreepRoverEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepRoverEve.sfs), without this mod:
+With the save [diag/WheelCreepRoverEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepRoverEve.sfs), without this fix:
 
 1. Load the save, wait 5 s brakes on, then release the brakes.
 2. Follow the rover's heading on the navball for 25 s: 71° at the start, 80° at the end.
@@ -73,29 +74,29 @@ wheel.externalTireForce = impulseForce + wheel.localSurfaceForce;
 
 No term holds the way travelled: at zero speed, the stopping force is zero.
 
-## What the mod changes
+## What the fix changes
 
-The mod gives the tyre the memory it lacks: one spring per wheel, towards an anchor point. The setting
-`staticGrip = false` of the file `settings.cfg` turns this part of the mod off.
+The fix gives the tyre the memory it lacks: one spring per wheel, towards an anchor point. The setting
+`staticGrip = false` of the file `settings.cfg` turns this part of the fix off.
 
 ### The anchor
 
-When a wheel's contact all but stops, the mod sets an anchor where it is. As long as it stays all but at rest, the mod
+When a wheel's contact all but stops, the fix sets an anchor where it is. As long as it stays all but at rest, the fix
 adds up the way the contact travels from the anchor, and adds to the force VPP asks of the tyre a spring that pulls it
 back there: the mass carried by the wheel, divided by the square of 0.15 s. The spring holds sideways, always; along
 the wheel, only while it brakes, since a free wheel must be able to roll.
 
 "All but at rest": a slide under 5 cm/s, the anchor in full; above, it fades, and is gone at 10 cm/s. For a free
 wheel, only the sideways slide counts, not the rolling. Like VPP's surface force, the anchor also fades when the
-contact passes 0.5 m/s, and is gone at 1 m/s. A contact that slides fast is left to VPP, as without the mod: a
+contact passes 0.5 m/s, and is gone at 1 m/s. A contact that slides fast is left to VPP, as without the fix: a
 landing, a skid, a turn are no forces that last.
 
 ### The tyre stays the judge
 
 The anchor has no limit of its own: the tyre's grip caps what it passes on. When the tyre does not pass on all the
-force the anchor asks for, the mod moves the anchor closer so that it only asks for what the tyre passed on: the tyre
+force the anchor asks for, the fix moves the anchor closer so that it only asks for what the tyre passed on: the tyre
 skids, and grips again where it stops. A reaction wheel stronger than the grip therefore still turns the rover, as
-without the mod. A gap of less than 2 % between the force asked and the force passed on is only the rounding of VPP's
+without the fix. A gap of less than 2 % between the force asked and the force passed on is only the rounding of VPP's
 tyre computation: the anchor is not moved for so little, otherwise it would only ever shrink, and the vessel would
 creep.
 
@@ -104,7 +105,7 @@ creep.
 The anchor's spring goes through the smoothing VPP applies to the tyre force: it acts with the wheel's lag. On the
 LT-05 leg, which answers a second late, it would make a small probe swing on itself without end (see the
 [third culprit](a-leg-answers-a-second-late.md#regression-without-this-fix-the-little-probe-that-swings)). With
-`staticGrip = true` and `tyreRespondsInTime = false`, the mod installs the anchor all the same, and says so in
+`staticGrip = true` and `tyreRespondsInTime = false`, the fix installs the anchor all the same, and says so in
 `KSP.log` when the game starts.
 
 ### It needs the first culprit fixed
@@ -113,7 +114,7 @@ The way travelled is read in the contact's velocity that VPP reads. With the pha
 [first culprit](a-tyre-fights-a-slide-that-does-not-exist.md), each anchor would add up its wheel's, a slide that does
 not exist: the wheels would pull against each other, until their tyres ran out of grip. Measured with Unity's
 velocity: a rover parked on the Mun slides at 7.4 mm/s; the Mun crane, sideways, at 0.25 mm/s. With
-`staticGrip = true` and `tyreReadsPoses = false`, the mod installs the anchor all the same, and says so in `KSP.log`
+`staticGrip = true` and `tyreReadsPoses = false`, the fix installs the anchor all the same, and says so in `KSP.log`
 when the game starts.
 
 ### What you get
@@ -122,18 +123,18 @@ The rover of Eve, brakes released, only turns by 0.5° in 25 s instead of 8.6°,
 half degree is normal: it comes from the curvature of the ground, which the wheels follow as they climb and come down
 the hollow.
 
-![The rover of Eve, brakes released in its hollow, with this mod](imgs/rover-eve-modded.gif)
+![The rover of Eve, brakes released in its hollow, with this fix](imgs/rover-eve-modded.gif)
 
-*As above, with this mod: the same save, brakes released at the bottom of the hollow, same camera.*
+*As above, with this fix: the same save, brakes released at the bottom of the hollow, same camera.*
 
 Parked brakes on, Parking Brake released, the heavy rovers no longer move at all: in a minute, the one of Eve still
 turned by 0.12° with only the first culprit fixed, it no longer turns; the one of the Mun drifts at 0.0004 mm/s
 instead of 0.004. The crane, whose tanker swings, settles as without the anchor, a little more slowly: 0.002 mm/s
 after a minute and a half. At the wheel, nothing changes.
 
-## In the mod's code
+## In the fix's code
 
-Everything is in [Src/TyreStaticGrip.cs](../../../Src/Wheels/WheelCreep/TyreStaticGrip.cs).
+Everything is in [Src/Wheels/WheelCreep/TyreStaticGrip.cs](../../../Src/Wheels/WheelCreep/TyreStaticGrip.cs).
 
 A postfix of `VehicleBase.CalculateLocalFrame`, once VPP has worked out the force it asks of the tyre, moves the
 anchor on and adds its spring:

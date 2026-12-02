@@ -1,8 +1,8 @@
 # Checking the ground: loading the same save
 
-Part of [Terrain Precision Fix](../../README.md), [the ground](../README.md#checked): the measurements that check [its culprit](../the-culprit.md), on a craft handed back by a save, on bare ground, on
-stock and with this mod. The install is described in
-[the checks of the ground](../README.md#checked).
+Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked): the measurements that check
+[its culprit](../the-culprit.md), on a craft handed back by a save, on bare ground, on stock and with this fix. The
+install is described in [the checks of the ground](../README.md#checked).
 
 Two instruments take the readings:
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) measures the craft, and
@@ -28,7 +28,7 @@ craft never changes, the spot never changes, and nothing is touched between two 
 KSP Diag - Landed Vessel measures the distance from a landed capsule to the centre of the body,
 twice per load: as the save hands the capsule back (*On rails*), and once it has settled on the ground
 (*Settled*). How, and why those two readings, is in
-[This mod's demonstration](https://github.com/lhervier/KSP-Diag-LandedVessel#this-mods-demonstration).
+[This fix's demonstration](https://github.com/lhervier/KSP-Diag-LandedVessel#this-mods-demonstration).
 
 **On stock.** On each of the four stock worlds and on the Moon and Earth, a capsule sitting on a small
 flat fuel tank: two parts, because KSP sets a craft of a single part back onto the ground itself at
@@ -50,28 +50,28 @@ loading.
 | 6 | +27.332 mm | −1.118 mm | −2.330 mm | +0.037 mm | +60.189 mm | +126.724 mm *(moved up)* |
 
 <p class="thumbs">
-<a href="../imgs/checking/loading/landed-vessel/00-kerbin-stock.png"><img src="../imgs/checking/loading/landed-vessel/00-kerbin-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on Kerbin" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/10-mune-stock.png"><img src="../imgs/checking/loading/landed-vessel/10-mune-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on the Mun" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/20-minmus-stock.png"><img src="../imgs/checking/loading/landed-vessel/20-minmus-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on Minmus" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/30-gilly-stock.png"><img src="../imgs/checking/loading/landed-vessel/30-gilly-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on Gilly" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/40-moon-stock.png"><img src="../imgs/checking/loading/landed-vessel/40-moon-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on the Moon" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/50-earth-stock.png"><img src="../imgs/checking/loading/landed-vessel/50-earth-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on Earth" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/00-kerbin-stock.png"><img src="../imgs/checking/loading/landed-vessel/00-kerbin-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on Kerbin" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/10-mune-stock.png"><img src="../imgs/checking/loading/landed-vessel/10-mune-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on the Mun" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/20-minmus-stock.png"><img src="../imgs/checking/loading/landed-vessel/20-minmus-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on Minmus" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/30-gilly-stock.png"><img src="../imgs/checking/loading/landed-vessel/30-gilly-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on Gilly" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/40-moon-stock.png"><img src="../imgs/checking/loading/landed-vessel/40-moon-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on the Moon" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/50-earth-stock.png"><img src="../imgs/checking/loading/landed-vessel/50-earth-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on Earth" width="96"></a>
 </p>
 
 <details>
 <summary>The 6 screenshots</summary>
 
-![Without this mod, the capsule on its tank, six loads of the same save, on Kerbin](../imgs/checking/loading/landed-vessel/00-kerbin-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on Kerbin](../imgs/checking/loading/landed-vessel/00-kerbin-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on the Mun](../imgs/checking/loading/landed-vessel/10-mune-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on the Mun](../imgs/checking/loading/landed-vessel/10-mune-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on Minmus](../imgs/checking/loading/landed-vessel/20-minmus-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on Minmus](../imgs/checking/loading/landed-vessel/20-minmus-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on Gilly](../imgs/checking/loading/landed-vessel/30-gilly-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on Gilly](../imgs/checking/loading/landed-vessel/30-gilly-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on the Moon](../imgs/checking/loading/landed-vessel/40-moon-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on the Moon](../imgs/checking/loading/landed-vessel/40-moon-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on Earth](../imgs/checking/loading/landed-vessel/50-earth-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on Earth](../imgs/checking/loading/landed-vessel/50-earth-stock.png)
 
 </details>
 
@@ -101,13 +101,13 @@ physics engine. *Settled* is read all the same, as a player gets it. The Moon se
 `reload-moon-rss-resave.sfs`, the Earth series `reload-earth-rss-resave.sfs`, both in
 [`diag`](../../../../ksp-auto-tests/ground/terrain/README.md#the-loading-protocol).
 
-**With this mod.** The same test, in the same installs, on the same six worlds, with the same craft and
+**With this fix.** The same test, in the same installs, on the same six worlds, with the same craft and
 the same saves, loaded six times per series. As before, the bottom line of each screenshot is the
 loading in progress, and is not counted.
 
 The six series, read off the screenshots below:
 
-| series | spread of *Settled*, without this mod | spread of *Settled*, with this mod |
+| series | spread of *Settled*, without this fix | spread of *Settled*, with this fix |
 |---|---|---|
 | Kerbin | 43.7 mm | 0.010 mm |
 | Mun | 18.2 mm | 0.060 mm |
@@ -117,38 +117,38 @@ The six series, read off the screenshots below:
 | Earth | 292.4 mm | 0.189 mm |
 
 <p class="thumbs">
-<a href="../imgs/checking/loading/landed-vessel/00-kerbin-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/00-kerbin-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on Kerbin" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/10-mune-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/10-mune-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on the Mun" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/20-minmus-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/20-minmus-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on Minmus" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/30-gilly-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/30-gilly-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on Gilly" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/40-moon-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/40-moon-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on the Moon" width="96"></a>
-<a href="../imgs/checking/loading/landed-vessel/50-earth-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/50-earth-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on Earth" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/00-kerbin-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/00-kerbin-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on Kerbin" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/10-mune-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/10-mune-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on the Mun" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/20-minmus-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/20-minmus-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on Minmus" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/30-gilly-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/30-gilly-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on Gilly" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/40-moon-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/40-moon-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on the Moon" width="96"></a>
+<a href="../imgs/checking/loading/landed-vessel/50-earth-fix.jpg"><img src="../imgs/checking/loading/landed-vessel/50-earth-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on Earth" width="96"></a>
 </p>
 
 <details>
 <summary>The 6 screenshots</summary>
 
-![With this mod, the capsule on its tank, six loads of the same save, on Kerbin](../imgs/checking/loading/landed-vessel/00-kerbin-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on Kerbin](../imgs/checking/loading/landed-vessel/00-kerbin-fix.jpg)
 
-![With this mod, the capsule on its tank, six loads of the same save, on the Mun](../imgs/checking/loading/landed-vessel/10-mune-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on the Mun](../imgs/checking/loading/landed-vessel/10-mune-fix.jpg)
 
-![With this mod, the capsule on its tank, six loads of the same save, on Minmus](../imgs/checking/loading/landed-vessel/20-minmus-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on Minmus](../imgs/checking/loading/landed-vessel/20-minmus-fix.jpg)
 
-![With this mod, the capsule on its tank, six loads of the same save, on Gilly](../imgs/checking/loading/landed-vessel/30-gilly-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on Gilly](../imgs/checking/loading/landed-vessel/30-gilly-fix.jpg)
 
-![With this mod, the capsule on its tank, six loads of the same save, on the Moon](../imgs/checking/loading/landed-vessel/40-moon-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on the Moon](../imgs/checking/loading/landed-vessel/40-moon-fix.jpg)
 
 *Real Solar System's own workaround ran at every load and never had to move the craft: no `Moving Vessel` line — see [Real Solar System's own workaround](../non-regression/real-solar-system/the-ground-workaround.md).*
 
-![With this mod, the capsule on its tank, six loads of the same save, on Earth](../imgs/checking/loading/landed-vessel/50-earth-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on Earth](../imgs/checking/loading/landed-vessel/50-earth-fix.jpg)
 
 *The craft is in prelaunch, where stock runs the same pass at every load, and it never had to move the craft: no `Moving Vessel` line — see [Real Solar System's own workaround](../non-regression/real-solar-system/the-ground-workaround.md).*
 
 </details>
 
-With this mod, no load of the Moon or Earth series has a `Moving Vessel` line.
+With this fix, no load of the Moon or Earth series has a `Moving Vessel` line.
 
-The spots of the saves on the Moon and Earth, and what this mod corrected there, are in
+The spots of the saves on the Moon and Earth, and what this fix corrected there, are in
 [the non-regression tests on Real Solar System](../README.md#real-solar-system).
 
 ## The ground, over six loads
@@ -156,7 +156,7 @@ The spots of the saves on the Moon and Earth, and what this mod corrected there,
 KSP Diag - Terrain Height measures the ground, with no craft in the reading at all: the collision
 surface a ray pointed straight down hits, against the height KSP computes for that same spot. The second
 never moves; the first is what your landing legs touch. *Difference* is the first minus the second. How
-both are read is in [This mod's demonstration](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/this-mods-demonstration.md).
+both are read is in [This fix's demonstration](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/this-mods-demonstration.md).
 
 **On stock.** The same sessions, read at the same moments under the capsule on its tank. The craft
 only marks the spot the ray is fired at. In each screenshot, the bottom line is the loading in
@@ -176,28 +176,28 @@ progress, still live, and is not counted.
 | *the same, for the height KSP computes* | *0.000 mm* | *0.136 mm* | *0.000 mm* | *0.008 mm* | *4.985 mm* | *0.697 mm* |
 
 <p class="thumbs">
-<a href="../imgs/checking/loading/terrain-height/00-kerbin-stock.png"><img src="../imgs/checking/loading/terrain-height/00-kerbin-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on Kerbin" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/10-mune-stock.png"><img src="../imgs/checking/loading/terrain-height/10-mune-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on the Mun" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/20-minmus-stock.png"><img src="../imgs/checking/loading/terrain-height/20-minmus-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on Minmus" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/30-gilly-stock.png"><img src="../imgs/checking/loading/terrain-height/30-gilly-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on Gilly" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/40-moon-stock.png"><img src="../imgs/checking/loading/terrain-height/40-moon-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on the Moon" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/50-earth-stock.png"><img src="../imgs/checking/loading/terrain-height/50-earth-stock.png" alt="Without this mod, the capsule on its tank, six loads of the same save, on Earth" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/00-kerbin-stock.png"><img src="../imgs/checking/loading/terrain-height/00-kerbin-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on Kerbin" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/10-mune-stock.png"><img src="../imgs/checking/loading/terrain-height/10-mune-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on the Mun" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/20-minmus-stock.png"><img src="../imgs/checking/loading/terrain-height/20-minmus-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on Minmus" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/30-gilly-stock.png"><img src="../imgs/checking/loading/terrain-height/30-gilly-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on Gilly" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/40-moon-stock.png"><img src="../imgs/checking/loading/terrain-height/40-moon-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on the Moon" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/50-earth-stock.png"><img src="../imgs/checking/loading/terrain-height/50-earth-stock.png" alt="Without this fix, the capsule on its tank, six loads of the same save, on Earth" width="96"></a>
 </p>
 
 <details>
 <summary>The 6 screenshots</summary>
 
-![Without this mod, the capsule on its tank, six loads of the same save, on Kerbin](../imgs/checking/loading/terrain-height/00-kerbin-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on Kerbin](../imgs/checking/loading/terrain-height/00-kerbin-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on the Mun](../imgs/checking/loading/terrain-height/10-mune-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on the Mun](../imgs/checking/loading/terrain-height/10-mune-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on Minmus](../imgs/checking/loading/terrain-height/20-minmus-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on Minmus](../imgs/checking/loading/terrain-height/20-minmus-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on Gilly](../imgs/checking/loading/terrain-height/30-gilly-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on Gilly](../imgs/checking/loading/terrain-height/30-gilly-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on the Moon](../imgs/checking/loading/terrain-height/40-moon-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on the Moon](../imgs/checking/loading/terrain-height/40-moon-stock.png)
 
-![Without this mod, the capsule on its tank, six loads of the same save, on Earth](../imgs/checking/loading/terrain-height/50-earth-stock.png)
+![Without this fix, the capsule on its tank, six loads of the same save, on Earth](../imgs/checking/loading/terrain-height/50-earth-stock.png)
 
 </details>
 
@@ -211,14 +211,14 @@ rest a little to one side each time; the height KSP computes follows the spot re
 its spread there. On Earth, nearly all of it comes from the first load, where the craft was pushed out
 the same way: the five others stay within 0.06 mm.
 
-**With this mod.** The same installs, the same saves, on the same spots, loaded six times; this mod
+**With this fix.** The same installs, the same saves, on the same spots, loaded six times; this fix
 is the only difference.
 
 As before, the bottom line of each screenshot is the loading in progress, and is not counted.
 
 Read off the screenshots below:
 
-| series | *Difference*, without this mod | *Difference*, with this mod | spread, without | spread, with |
+| series | *Difference*, without this fix | *Difference*, with this fix | spread, without | spread, with |
 |---|---|---|---|---|
 | Kerbin | +14.647 to +58.264 mm | −2.186 to −2.182 mm | 43.6 mm | 0.004 mm |
 | Mun | −43.858 to −25.814 mm | −40.976 to −40.964 mm | 18.0 mm | 0.012 mm |
@@ -228,30 +228,30 @@ Read off the screenshots below:
 | Earth | −43.698 to +248.589 mm | +121.669 to +121.952 mm | 292.3 mm | 0.283 mm |
 
 <p class="thumbs">
-<a href="../imgs/checking/loading/terrain-height/00-kerbin-fix.jpg"><img src="../imgs/checking/loading/terrain-height/00-kerbin-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on Kerbin" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/10-mune-fix.jpg"><img src="../imgs/checking/loading/terrain-height/10-mune-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on the Mun" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/20-minmus-fix.jpg"><img src="../imgs/checking/loading/terrain-height/20-minmus-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on Minmus" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/30-gilly-fix.jpg"><img src="../imgs/checking/loading/terrain-height/30-gilly-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on Gilly" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/40-moon-fix.jpg"><img src="../imgs/checking/loading/terrain-height/40-moon-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on the Moon" width="96"></a>
-<a href="../imgs/checking/loading/terrain-height/50-earth-fix.jpg"><img src="../imgs/checking/loading/terrain-height/50-earth-fix.jpg" alt="With this mod, the capsule on its tank, six loads of the same save, on Earth" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/00-kerbin-fix.jpg"><img src="../imgs/checking/loading/terrain-height/00-kerbin-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on Kerbin" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/10-mune-fix.jpg"><img src="../imgs/checking/loading/terrain-height/10-mune-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on the Mun" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/20-minmus-fix.jpg"><img src="../imgs/checking/loading/terrain-height/20-minmus-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on Minmus" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/30-gilly-fix.jpg"><img src="../imgs/checking/loading/terrain-height/30-gilly-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on Gilly" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/40-moon-fix.jpg"><img src="../imgs/checking/loading/terrain-height/40-moon-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on the Moon" width="96"></a>
+<a href="../imgs/checking/loading/terrain-height/50-earth-fix.jpg"><img src="../imgs/checking/loading/terrain-height/50-earth-fix.jpg" alt="With this fix, the capsule on its tank, six loads of the same save, on Earth" width="96"></a>
 </p>
 
 <details>
 <summary>The 6 screenshots</summary>
 
-![With this mod, the capsule on its tank, six loads of the same save, on Kerbin](../imgs/checking/loading/terrain-height/00-kerbin-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on Kerbin](../imgs/checking/loading/terrain-height/00-kerbin-fix.jpg)
 
-![With this mod, the capsule on its tank, six loads of the same save, on the Mun](../imgs/checking/loading/terrain-height/10-mune-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on the Mun](../imgs/checking/loading/terrain-height/10-mune-fix.jpg)
 
-![With this mod, the capsule on its tank, six loads of the same save, on Minmus](../imgs/checking/loading/terrain-height/20-minmus-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on Minmus](../imgs/checking/loading/terrain-height/20-minmus-fix.jpg)
 
-![With this mod, the capsule on its tank, six loads of the same save, on Gilly](../imgs/checking/loading/terrain-height/30-gilly-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on Gilly](../imgs/checking/loading/terrain-height/30-gilly-fix.jpg)
 
-![With this mod, the capsule on its tank, six loads of the same save, on the Moon](../imgs/checking/loading/terrain-height/40-moon-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on the Moon](../imgs/checking/loading/terrain-height/40-moon-fix.jpg)
 
 *Real Solar System's own workaround ran at every load and never had to move the craft: no `Moving Vessel` line — see [Real Solar System's own workaround](../non-regression/real-solar-system/the-ground-workaround.md).*
 
-![With this mod, the capsule on its tank, six loads of the same save, on Earth](../imgs/checking/loading/terrain-height/50-earth-fix.jpg)
+![With this fix, the capsule on its tank, six loads of the same save, on Earth](../imgs/checking/loading/terrain-height/50-earth-fix.jpg)
 
 *The craft is in prelaunch, where stock runs the same pass at every load, and it never had to move the craft: no `Moving Vessel` line — see [Real Solar System's own workaround](../non-regression/real-solar-system/the-ground-workaround.md).*
 
@@ -272,7 +272,7 @@ yet the height KSP computes held still while the collision surface wandered: by 
 centimetres on Kerbin, nearly thirty on Earth in Real Solar System. The ground itself is not built in the same
 place twice.
 
-**With this mod, both stop moving.** On Kerbin, the craft's spread goes from several centimetres to a
+**With this fix, both stop moving.** On Kerbin, the craft's spread goes from several centimetres to a
 hundredth of a millimetre; on the other stock worlds too, what is left stays in the hundredths of a
 millimetre, 0.060 mm at worst, and on the Moon and Earth of Real Solar System within a few tenths, at
 most 0.3 % of a float step there — far below the float step at any of these distances. *On rails* is
@@ -286,18 +286,18 @@ Three things to read in its column, *Difference*:
   thousandths of a millimetre. That is the fix, and that is all of it.
 - **It does not get smaller, and it is not supposed to.** It stops at a value the stock draws are
   scattered around. On the Mun, Minmus, Gilly and Earth, the fixed reading falls inside the range of the
-  six loadings without this mod. On Kerbin and on the Moon it falls just outside, 16.8 and 17.2 mm below
+  six loadings without this fix. On Kerbin and on the Moon it falls just outside, 16.8 and 17.2 mm below
   the lowest of the six — about a quarter of a float step or less.
   Six draws are few for a spread that wide, and a seventh could as well have landed under the fixed
   value. Put the loading on the Mun that landed on −25.814 next to a fixed −40.970 and the fix looks
-  like it made things worse; it did not, that line was luck. This mod does not choose a better number
+  like it made things worse; it did not, that line was luck. This fix does not choose a better number
   for that patch of ground; it stops drawing a new one at every loading.
 - **What is left is no longer the ground, and it stays.** *Ground KSP computes* is what says the same
   spot was read every time: 64,785.079 mm on all six Kerbin lines, `0.000` on the Minmus flats, within
   a thousandth of a millimetre on the Mun and on Gilly. Where the ground is not perfectly level, that
   column can wander a little by itself, because a craft settling a hair to one side asks for the height
-  of a slightly different point — 0.136 mm on the Mun without this mod; on Real Solar System, without
-  this mod, a craft pushed out of the ground lands elsewhere, and the column follows. What remains of the
+  of a slightly different point — 0.136 mm on the Mun without this fix; on Real Solar System, without
+  this fix, a craft pushed out of the ground lands elsewhere, and the column follows. What remains of the
   spread is the craft, not the terrain. What remains of *Difference* itself is geometry: the collision mesh is made of flat
   triangles, and they miss what the ground does between two corners —
   [KSP Diag - Terrain Height explains why a correct reading is not zero](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/this-mods-demonstration.md#why-a-correct-reading-is-not-zero).

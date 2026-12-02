@@ -1,7 +1,8 @@
 # Measurement files
 
-What the protocols of [Resource Transfer Fix](../../../docs/docking/resource-transfer/README.md) use and produce: their saves, the script that
-plays them, and what each series wrote.
+Part of [No More Workarounds](../../../README.md),
+[Resource Transfer Fix](../../../docs/docking/resource-transfer/README.md): what the protocols use and produce (their
+saves, the script that plays them, and what each series wrote).
 
 ## The protocols
 
@@ -26,7 +27,7 @@ with B9PartSwitch. One script plays them all.
   for ModuleManager that *in-flight switch* needs, with B9PartSwitch, to copy into `GameData` as it is.
 - [automation/run-transfers.py](automation/run-transfers.py): the script that plays them through
   [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer). Python 3 only, nothing to install.
-- `stock/` and `fix/`: for each series, on stock and with this mod, `runs.json` (what the script printed)
+- `stock/` and `fix/`: for each series, on stock and with this fix, `runs.json` (what the script printed)
   and `KSP.log`, which also holds the reading of
   [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer), installed in both.
   The protocols of the first three pages were played in one session per series. The screenshots are in

@@ -1,12 +1,11 @@
 # The protocol: switching to a craft far away
 
-Part of [Terrain Precision Fix](../../README.md), [the ground](../README.md#checked), for [Checking the culprit: switching to a craft far away](switching.md): how a craft
-you switch to is read, without driving anywhere, by
-[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are
-in [its window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md).
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside,
-records at the same moments: [The ground under the capsule](#the-ground-under-the-capsule).
-The protocol is the same without this mod and with it.
+Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [Checking the culprit:
+switching to a craft far away](switching.md): how a craft you switch to is read, without driving anywhere, by [KSP Diag
+- Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are in [its
+window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md). [KSP Diag - Terrain
+Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the same moments: [The
+ground under the capsule](#the-ground-under-the-capsule). The protocol is the same without this fix and with it.
 
 Two craft are landed about two kilometres apart. You load the save while flying one of them, then
 jump to the other with the game's own *switch vessel* key, and the window follows that other craft
@@ -15,7 +14,7 @@ throughout.
 ## The save
 
 [`switch-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/terrain/checking/switching/switch-kerbin.sfs.zip), a sandbox game of
-KSP 1.12.5, made without this mod. Copy it into the folder of a sandbox game and load it from that
+KSP 1.12.5, made without this fix. Copy it into the folder of a sandbox game and load it from that
 game. It holds two craft, landed on the flat grass west of the KSC, 1.97 km apart on a north–south
 line:
 
@@ -63,13 +62,13 @@ switch. A capsule that slides moves the spot its ray is fired at.
 
 ## Played by a script
 
-[`docs/ground/diag/automation/run-switching.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-switching.py) plays the protocol above,
+[`ksp-auto-tests/ground/terrain/automation/run-switching.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-switching.py) plays the protocol above,
 step for step, and takes the screenshots. It drives KSP through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), a mod that answers requests sent to it over
 HTTP, from the computer KSP runs on only; and it needs nothing but Python 3 — no AI, no package to
 install. Anyone can read it top to bottom: it follows the three steps above in the same order.
 
-1. Install KSP-Util-MCPServer next to both instruments — and this mod, for the series with it — unzip
+1. Install KSP-Util-MCPServer next to both instruments — and this fix, for the series with it — unzip
    [the save](../../../../ksp-auto-tests/ground/terrain/checking/switching/switch-kerbin.sfs.zip) into a sandbox game, start
    KSP and wait for the main menu.
 2. Run `python run-switching.py --folder <your sandbox game> --rounds 6 --out screenshots`.

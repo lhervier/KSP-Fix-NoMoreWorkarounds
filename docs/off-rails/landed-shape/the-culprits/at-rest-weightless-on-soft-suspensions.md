@@ -1,7 +1,7 @@
 # A vessel starts again at rest, weightless, and on suspensions of nothing
 
-Part of [Landed Shape Fix](../README.md), [the culprits](../README.md#the-culprits): what a vessel loses of its
-motion, its weight and its suspensions when physics starts.
+Part of [No More Workarounds](../../../../README.md), [the culprits](../README.md#the-culprits): what a vessel loses of
+its motion, its weight and its suspensions when physics starts.
 
 **At rest.** Every part of a landed vessel starts with no velocity, so a load swinging under a crane hangs still:
 
@@ -37,8 +37,8 @@ if (HighLogic.LoadedSceneIsFlight && baseSetup && !base.part.packed && wheel != 
     SuspensionSpringUpdate(vesselMass);
 ```
 
-This mod gives the parts back their velocities and the suspensions back their state. The weight eased in is left to
-[Physics Easing Fix](https://github.com/lhervier/KSP-Fix-PhysicsEasing), which gives a landed vessel its full weight
+This fix gives the parts back their velocities and the suspensions back their state. The weight eased in is left to
+[Physics Easing Fix](../../../stock-workarounds/physics-easing/README.md), which gives a landed vessel its full weight
 at once and holds a vessel on wheels still until they hold it: see [the fixes](../the-fixes.md).
 
 [A small lander on Minmus](../examples/a-small-lander-on-minmus.md) shows it: no part of it has to be moved, and it
@@ -46,7 +46,7 @@ still leaves the ground at every load and every time warp exit.
 
 <img src="../imgs/20-lander-minmus-warp-stock.gif" width="640" alt="The lander on Minmus at rest, time warp at x5 for a few seconds, then back to normal time: the lander jumps and lands back">
 
-*KSP 1.12.5 and KSP Community Fixes, without this mod, on Minmus: the
-[SuspensionBounceLegMinmus.sfs](https://github.com/lhervier/KSP-Fix-SuspensionBounce/blob/main/diag/SuspensionBounceLegMinmus.sfs)
+*KSP 1.12.5 and KSP Community Fixes, without this fix, on Minmus: the
+[SuspensionBounceLegMinmus.sfs](../../../../ksp-auto-tests/off-rails/landed-shape/saves/SuspensionBounceLegMinmus.sfs)
 save loaded, saved again once the lander was at rest and loaded again; once at rest, time warp at ×5 for about 3 s,
 then back to normal time. The recording starts at the end of the time warp.*

@@ -1,16 +1,16 @@
 # Checking a tank's contents switched in flight
 
-Part of [Resource Transfer Fix](README.md). With the windows of a tanker and of an empty tank open and
-paired, the empty tank's contents are switched in flight with B9PartSwitch, from liquid fuel and oxidizer to
-liquid fuel only, and In is pressed for its liquid fuel. Are the two tanks still paired, and does the
-transfer run? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). With the windows of a tanker and
+of an empty tank open and paired, the empty tank's contents are switched in flight with B9PartSwitch, from liquid fuel
+and oxidizer to liquid fuel only, and In is pressed for its liquid fuel. Are the two tanks still paired, and does the
+transfer run? Played without this fix, then with it.
 
 ## The install
 
 The same as for [filling a tank](checking-the-culprit-filling.md#the-install): KSP 1.12.5 with KSP
 Community Fixes 1.41.1, in French (*Sortie* is Out, *Entrée* is In, *Ergol liquide* is liquid fuel,
-*Oxydant* oxidizer, *Sélectionner Tank* B9PartSwitch's Select Tank), with Resource Transfer Fix 0.1.0 at
-`Debug` for *With this mod*, and [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer)
+*Oxydant* oxidizer, *Sélectionner Tank* B9PartSwitch's Select Tank), with Resource Transfer Fix at
+`Debug` for *With this fix*, and [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer)
 in both. Plus, in both:
 
 - [B9PartSwitch](https://github.com/KSPModStewards/B9PartSwitch) 2.21.0.4;
@@ -79,7 +79,7 @@ Thirty seconds later:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -96,23 +96,23 @@ FL-T400 is out of it, both tanks show In and Out again.
 <p class="thumbs"><a href="imgs/checking-in-flight-switch/fix/1-before.jpg"><img src="imgs/checking-in-flight-switch/fix/1-before.jpg" width="96"></a> <a href="imgs/checking-in-flight-switch/fix/2-switched.jpg"><img src="imgs/checking-in-flight-switch/fix/2-switched.jpg" width="96"></a> <a href="imgs/checking-in-flight-switch/fix/3-five-seconds-later.jpg"><img src="imgs/checking-in-flight-switch/fix/3-five-seconds-later.jpg" width="96"></a> <a href="imgs/checking-in-flight-switch/fix/4-end.jpg"><img src="imgs/checking-in-flight-switch/fix/4-end.jpg" width="96"></a></p>
 
 <details>
-<summary>The four screenshots, with this mod</summary>
+<summary>The four screenshots, with this fix</summary>
 
 Both windows open:
 
-![Both windows open, with this mod](imgs/checking-in-flight-switch/fix/1-before.jpg)
+![Both windows open, with this fix](imgs/checking-in-flight-switch/fix/1-before.jpg)
 
 The FL-T200 switched to LiquidFuel:
 
-![The FL-T200 switched, with this mod](imgs/checking-in-flight-switch/fix/2-switched.jpg)
+![The FL-T200 switched, with this fix](imgs/checking-in-flight-switch/fix/2-switched.jpg)
 
 Five seconds after In:
 
-![Five seconds after In, with this mod](imgs/checking-in-flight-switch/fix/3-five-seconds-later.jpg)
+![Five seconds after In, with this fix](imgs/checking-in-flight-switch/fix/3-five-seconds-later.jpg)
 
 The FL-T400 out of liquid fuel:
 
-![The FL-T400 out of liquid fuel, with this mod](imgs/checking-in-flight-switch/fix/4-end.jpg)
+![The FL-T400 out of liquid fuel, with this fix](imgs/checking-in-flight-switch/fix/4-end.jpg)
 
 </details>
 
@@ -139,7 +139,7 @@ nothing either. Pressing In changes no state:
 [KSPDiagResourceTransfer] #29085 A LiquidFuel: destroyed
 ```
 
-With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/in-flight-switch/fix/KSP.log.gz)), the same controls are built again, on the
+With this fix ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/in-flight-switch/fix/KSP.log.gz)), the same controls are built again, on the
 same frames, but each new one is paired with the other window, and the transfer runs until the FL-T400 is
 out of liquid fuel:
 
@@ -157,7 +157,7 @@ out of liquid fuel:
 [KSPDiagResourceTransfer] #33249 B LiquidFuel: In → None
 ```
 
-The mod's lines: it pairs the FL-T200's new control, then, when the FL-T400's is built again, drops the
+The fix's lines: it pairs the FL-T200's new control, then, when the FL-T400's is built again, drops the
 destroyed control from the FL-T200's pairs and pairs the two:
 
 ```
@@ -169,4 +169,4 @@ destroyed control from the FL-T200's pairs and pairs the two:
 ## What the measurements say
 
 Switching a tank's contents in flight builds the transfer controls of the open windows again, and stock
-leaves them unpaired: In and Out do nothing. With this mod, they come back paired, and the transfer runs.
+leaves them unpaired: In and Out do nothing. With this fix, they come back paired, and the transfer runs.

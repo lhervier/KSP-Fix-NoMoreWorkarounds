@@ -1,15 +1,15 @@
 # Checking other resources
 
-Part of [Resource Transfer Fix](README.md). Liquid fuel, monopropellant, xenon and ore, each moved from a
-"tanker" to a "ship" across two docking ports. Does each transfer run, and does the tanker stop once the
-ship's tank is full? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). Liquid fuel, monopropellant,
+xenon and ore, each moved from a "tanker" to a "ship" across two docking ports. Does each transfer run, and does the
+tanker stop once the ship's tank is full? Played without this fix, then with it.
 
 ## The install
 
 The same as for [filling a tank](checking-the-culprit-filling.md#the-install): KSP 1.12.5 with KSP
 Community Fixes 1.41.1, in French (*Sortie* is Out, *Entrée* is In, *Ergol liquide* is liquid fuel,
-*Monergol* monopropellant, *Xénon* xenon, *Minerai* ore), with Resource Transfer Fix 0.1.0 at `Debug` for
-*With this mod*, and [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer)
+*Monergol* monopropellant, *Xénon* xenon, *Minerai* ore), with Resource Transfer Fix at `Debug` for
+*With this fix*, and [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer)
 in both.
 
 ## The protocol
@@ -75,7 +75,7 @@ Ore:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -91,23 +91,23 @@ The same amounts moved, and every tanker stopped with the ship's tank.
 <p class="thumbs"><a href="imgs/checking-other-resources/fix/1-LiquidFuel.jpg"><img src="imgs/checking-other-resources/fix/1-LiquidFuel.jpg" width="96"></a> <a href="imgs/checking-other-resources/fix/2-MonoPropellant.jpg"><img src="imgs/checking-other-resources/fix/2-MonoPropellant.jpg" width="96"></a> <a href="imgs/checking-other-resources/fix/3-XenonGas.jpg"><img src="imgs/checking-other-resources/fix/3-XenonGas.jpg" width="96"></a> <a href="imgs/checking-other-resources/fix/4-Ore.jpg"><img src="imgs/checking-other-resources/fix/4-Ore.jpg" width="96"></a></p>
 
 <details>
-<summary>The four screenshots, with this mod</summary>
+<summary>The four screenshots, with this fix</summary>
 
 Liquid fuel:
 
-![Liquid fuel, with this mod](imgs/checking-other-resources/fix/1-LiquidFuel.jpg)
+![Liquid fuel, with this fix](imgs/checking-other-resources/fix/1-LiquidFuel.jpg)
 
 Monopropellant:
 
-![Monopropellant, with this mod](imgs/checking-other-resources/fix/2-MonoPropellant.jpg)
+![Monopropellant, with this fix](imgs/checking-other-resources/fix/2-MonoPropellant.jpg)
 
 Xenon:
 
-![Xenon, with this mod](imgs/checking-other-resources/fix/3-XenonGas.jpg)
+![Xenon, with this fix](imgs/checking-other-resources/fix/3-XenonGas.jpg)
 
 Ore:
 
-![Ore, with this mod](imgs/checking-other-resources/fix/4-Ore.jpg)
+![Ore, with this fix](imgs/checking-other-resources/fix/4-Ore.jpg)
 
 </details>
 
@@ -132,7 +132,7 @@ The journal of KSP Diag - Resource Transfer, on stock
 [KSPDiagResourceTransfer] #49398 H Ore: In → None
 ```
 
-With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/other-resources/fix/KSP.log.gz)), both tanks on the same frame:
+With this fix ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/other-resources/fix/KSP.log.gz)), both tanks on the same frame:
 
 ```
 [KSPDiagResourceTransfer] #34030 A LiquidFuel: None → Out
@@ -153,7 +153,7 @@ With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/oth
 [KSPDiagResourceTransfer] #46142 H Ore: In → None
 ```
 
-And the mod says it stopped each tanker:
+And the fix says it stopped each tanker:
 
 ```
 [KSPFixResourceTransfer] [DEBUG] Stopped the LiquidFuel transfer out of fuelTank 1000009: no tank takes from it any more
@@ -165,5 +165,5 @@ And the mod says it stopped each tanker:
 ## What the measurements say
 
 Monopropellant, xenon and ore go through the same transfer controls as liquid fuel, across docking ports
-as well, and stock leaves the tanker on Stop for each of them. With this mod, the tanker stops with the
+as well, and stock leaves the tanker on Stop for each of them. With this fix, the tanker stops with the
 ship's tank, whatever the resource, and the amounts moved are those of stock.

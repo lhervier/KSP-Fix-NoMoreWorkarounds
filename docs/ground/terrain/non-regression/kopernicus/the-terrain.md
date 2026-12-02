@@ -1,6 +1,7 @@
 # Kopernicus: the terrain
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#non-regression-tests): one non-regression test, on Kopernicus.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+non-regression test, on Kopernicus.
 
 **Status: checked, no problem — the ground is as stable under Kopernicus as without it.** Kopernicus
 rebuilds the terrain of every body it touches, so the frame this fix computes in has to still be the
@@ -19,8 +20,8 @@ collider patch, over the six loads of each install, for the 173 quads present in
 
 | install | spread of a quad's height over six loads, median | at worst |
 |---|---|---|
-| under Kopernicus, without this mod | 116.0 mm | 200.8 mm |
-| under Kopernicus, with this mod | 0.079 mm | 0.265 mm |
+| under Kopernicus, without this fix | 116.0 mm | 200.8 mm |
+| under Kopernicus, with this fix | 0.079 mm | 0.265 mm |
 
 The safeguard never fired, the log reported Kerbin's terrain placed in double precision, and what is
 left is in the tenths of a millimetre — the same order as the campaigns without Kopernicus. On a stock
@@ -35,8 +36,8 @@ a stock body rebuilt by Kopernicus: Real Solar System's Earth is Kerbin, reconfi
 to another radius and another terrain. The protocol is the one of
 [Checking the ground: loading the same save](../../checking/loading.md#the-ground-over-six-loads):
 one save, loaded six times, with and without this fix. Under the craft, the collision surface spreads
-over 292.3 mm without this mod and 0.283 mm with it, and the craft, loaded again and again with this
-mod, never moved.
+over 292.3 mm without this fix and 0.283 mm with it, and the craft, loaded again and again with this
+fix, never moved.
 
 ## Read in the source
 

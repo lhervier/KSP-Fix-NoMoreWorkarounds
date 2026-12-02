@@ -1,21 +1,17 @@
 # Docking Snap Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still
 change.
 
-A fix for stock KSP 1.12: a few Harmony patches and a part module on every docking port. It is a mod of its own,
-built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
+A fix for stock KSP 1.12: a few Harmony patches and a part module on every docking port. It is built on top of [KSP
+Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
 
 > **When two vessels dock, KSP snaps one of them into line with the other at once.** A large vessel resting on the
 > ground, a base on its anchor docked by a robotic arm for instance, swings around its root: its far end goes into the
-> ground and explodes. This mod docks the two vessels where they stand, and lets you close the gap between the ports
+> ground and explodes. This fix docks the two vessels where they stand, and lets you close the gap between the ports
 > afterwards, at the speed you choose, while the physics moves what can move.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI assistant. Everything
-here was reviewed and validated by a human — me. I am saying so up front, because contributions made with an AI
-deserve a closer look than others, and because some people would rather stop reading here. The stock code involved
-is named and quoted in these pages; the part module, which moves the joint between the ports, is the part that
-deserves the closest look.
 
 ## Why it matters
 
@@ -51,7 +47,7 @@ moves the base.
 
 ## The fix
 
-- **Docking in place.** Around `ModuleDockingNode.DockToVessel`, the mod places the two vessels on their geometry with
+- **Docking in place.** Around `ModuleDockingNode.DockToVessel`, the fix places the two vessels on their geometry with
   the ports at the gap the capture left, lets `Part.Couple` build the joints there (the game's own snap, its
   `Vessel.SetRotation` and `Vessel.SetPosition`, skipped), then puts every part back where it stood. Nothing moves; the
   joint between the ports is born at rest on the gap, and the vessel's geometry keeps it, so that a saved and loaded
@@ -78,8 +74,8 @@ moves the base.
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it was not checked with yet, and how to try it by hand,
-with the mod and without:
+What a player would see if this fix broke something, or what it was not checked with yet, and how to try it by hand,
+with the fix and without:
 
 - **Docking in orbit**: the two vessels should dock without a jolt, and the ports align when the switch is turned on.
 - **Two rovers docked on a slope, port to port with no robotic part between them**: they should dock without moving,
@@ -89,7 +85,7 @@ with the mod and without:
   allowed after.
 - **Saving and loading** during the alignment and after it: the vessels should come back where they stood, and the
   alignment go on from where it stopped.
-- **A vessel docking to itself**, two of its ports closing a loop, at launch or later: the mod leaves it to the game,
+- **A vessel docking to itself**, two of its ports closing a loop, at launch or later: the fix leaves it to the game,
   which already docks the ports where they stand, but the ports then show no **Align ports** switch, and the gap the
   capture left stays.
 

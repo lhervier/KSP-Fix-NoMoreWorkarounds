@@ -89,7 +89,7 @@ it.
 
 ## The stock parts concerned
 
-Each stock wheel and landing leg was launched alone on the runway with this mod, whose log names, once for each
+Each stock wheel and landing leg was launched alone on the runway with this fix, whose log names, once for each
 kind of part, the colliders it finds under the suspension's transform (the lines below, from `KSP.log`):
 
 ```

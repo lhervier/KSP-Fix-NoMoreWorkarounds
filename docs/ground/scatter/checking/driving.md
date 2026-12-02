@@ -1,7 +1,8 @@
 # Checking the scatter: driving on while the world moves
 
-Part of [Terrain Precision Fix](../../README.md), [the scatter](../README.md#checked): the measurements that check [its culprit](../the-culprit.md), around a rover that keeps driving while
-the game moves its whole world, on stock, with this mod as installed, and with its scatter fix turned off.
+Part of [No More Workarounds](../../../../README.md), [the scatter](../README.md#checked): the measurements that check
+[its culprit](../the-culprit.md), around a rover that keeps driving while the game moves its whole world, on stock, with
+this mod as installed, and with its scatter fix turned off.
 
 [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) measures the terrain scatter against
 the ground: for every quad carrying scatter around the craft, the height of its holders and of the matrices
@@ -49,7 +50,7 @@ mm everywhere.
 | | 4 | −0.02 | **−42.63 to −42.56** | **−43.25 to −41.49** |
 | | 5 | +0.01 | **−53.82 to −53.71** | **−54.27 to −52.99** |
 | | 6 | +0.00 | **+4.20 to +4.24** | **+3.59 to +4.70** |
-| with this mod | 1 | −0.04 | 0.00 | −0.12 to +0.10 |
+| with this fix | 1 | −0.04 | 0.00 | −0.12 to +0.10 |
 | | 2 | +0.01 | 0.00 | −0.12 to +0.18 |
 | | 3 | −0.04 | 0.00 | −0.12 to +0.15 |
 | | 4 | +0.02 | 0.00 | −0.08 to +0.12 |
@@ -57,7 +58,7 @@ mm everywhere.
 | | 6 | +0.01 | 0.00 | −0.10 to +0.14 |
 
 The rover is 500 m from the origin of the world, where a reading has a precision of a little over a
-tenth of a millimetre: the spread of the last column on stock and with this mod is that, and
+tenth of a millimetre: the spread of the last column on stock and with this fix is that, and
 nothing more.
 
 **On stock**, the ground jumps at the move, by up to 49.5 mm, and the scatter jumps with it: every holder
@@ -69,7 +70,7 @@ at once, by
 the same amount, from 4 to 54 mm depending on the load. The terrain fix took the quad out of that frame;
 the holder is still in it, and draws a new rounding at every move of the world.
 
-**With this mod**, the holders hang from their quads, and nothing jumps: neither the ground nor
+**With this fix**, the holders hang from their quads, and nothing jumps: neither the ground nor
 the scatter.
 
 ## Seen in the game
@@ -101,9 +102,9 @@ in [the protocol](driving-protocol.md#filming-it).
 ## What the measurements say
 
 **While you drive, the terrain fix alone makes the scatter jump against the ground; neither stock nor this
-mod as installed does.** On stock, the ground jumps at every move of the world, and the scatter with it, so
+fix as installed does.** On stock, the ground jumps at every move of the world, and the scatter with it, so
 the scatter
 stays on its ground. With the scatter fix off, the ground no longer jumps, but the scatter still does, by up
 to 54 mm in these
 six moves: a limit of the terrain fix,
-[The scatter](../limits/stock/the-scatter.md). With this mod as installed, neither moves.
+[The scatter](../limits/stock/the-scatter.md). With this fix as installed, neither moves.

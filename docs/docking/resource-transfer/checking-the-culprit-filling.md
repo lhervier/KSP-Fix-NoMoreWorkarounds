@@ -1,14 +1,14 @@
 # Checking the culprit: filling a tank
 
-Part of [Resource Transfer Fix](README.md). A full tank fills an empty one through their part action
-windows. Once the empty tank is full, does the full one go back to its In and Out buttons, or keep showing
-Stop? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). A full tank fills an empty one
+through their part action windows. Once the empty tank is full, does the full one go back to its In and Out buttons, or
+keep showing Stop? Played without this fix, then with it.
 
 ## The install
 
 KSP 1.12.5 with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) 1.41.1 (and the
 Harmony and ModuleManager it needs), the base most players run, in French. *On stock* below means this
-install. *With this mod* means this install with Resource Transfer Fix 0.1.0, both its patches on and its
+install. *With this fix* means this install with Resource Transfer Fix, both its patches on and its
 log level set to `Debug` in `PluginData/settings.cfg`.
 [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer) is installed in both,
 to see how the windows pair their transfer controls: a letter above each window, and on each transfer row a
@@ -81,7 +81,7 @@ Ten seconds later:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -97,29 +97,29 @@ The transfer ran as on stock, and the FL-T400 went back to In and Out with the F
 <p class="thumbs"><a href="imgs/checking-the-culprit-filling/fix/1-before.jpg"><img src="imgs/checking-the-culprit-filling/fix/1-before.jpg" width="96"></a> <a href="imgs/checking-the-culprit-filling/fix/2-filling.jpg"><img src="imgs/checking-the-culprit-filling/fix/2-filling.jpg" width="96"></a> <a href="imgs/checking-the-culprit-filling/fix/3-tank-full.jpg"><img src="imgs/checking-the-culprit-filling/fix/3-tank-full.jpg" width="96"></a> <a href="imgs/checking-the-culprit-filling/fix/4-ten-seconds-later.jpg"><img src="imgs/checking-the-culprit-filling/fix/4-ten-seconds-later.jpg" width="96"></a></p>
 
 <details>
-<summary>The four screenshots, with this mod</summary>
+<summary>The four screenshots, with this fix</summary>
 
 Before In:
 
-![Before In, with this mod](imgs/checking-the-culprit-filling/fix/1-before.jpg)
+![Before In, with this fix](imgs/checking-the-culprit-filling/fix/1-before.jpg)
 
 One second after In:
 
-![One second after In, with this mod](imgs/checking-the-culprit-filling/fix/2-filling.jpg)
+![One second after In, with this fix](imgs/checking-the-culprit-filling/fix/2-filling.jpg)
 
 The FL-T200 full:
 
-![The FL-T200 full, with this mod](imgs/checking-the-culprit-filling/fix/3-tank-full.jpg)
+![The FL-T200 full, with this fix](imgs/checking-the-culprit-filling/fix/3-tank-full.jpg)
 
 Ten seconds later:
 
-![Ten seconds later, with this mod](imgs/checking-the-culprit-filling/fix/4-ten-seconds-later.jpg)
+![Ten seconds later, with this fix](imgs/checking-the-culprit-filling/fix/4-ten-seconds-later.jpg)
 
 </details>
 
 ### What the log says
 
-[`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/fix/KSP.log.gz) holds one line of the mod for this protocol, written when the FL-T200
+[`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/fix/KSP.log.gz) holds one line of the fix for this protocol, written when the FL-T200
 became full:
 
 ```
@@ -141,7 +141,7 @@ never does.
 [KSPDiagResourceTransfer] #42884 B LiquidFuel: In → None
 ```
 
-With this mod, both go back to `None` on the same frame:
+With this fix, both go back to `None` on the same frame:
 
 ```
 [KSPDiagResourceTransfer] #39390 A LiquidFuel: None → Out
@@ -153,5 +153,5 @@ With this mod, both go back to `None` on the same frame:
 ## What the measurements say
 
 On stock, a tank that has filled another one keeps showing Stop for as long as it is not empty, here with
-half its liquid fuel left. With this mod, it shows In and Out again as soon as the tank it filled is full.
+half its liquid fuel left. With this fix, it shows In and Out again as soon as the tank it filled is full.
 The transfer itself, the amounts moved and the buttons of the tank that was filled are the same in both.

@@ -1,8 +1,9 @@
 # Kerbal Konstructs: a launch from its launch sites
 
-Part of [Terrain Precision Fix](../../../README.md), [the statics](../../README.md#work-in-progress): one point of the work in progress, on Kerbal Konstructs.
+Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#work-in-progress): one point of
+the work in progress, on Kerbal Konstructs.
 
-**Status: planned.** Kerbal Konstructs adds launch sites of its own, statics that this mod takes out of
+**Status: planned.** Kerbal Konstructs adds launch sites of its own, statics that this fix takes out of
 their sphere in flight like the KSC. A craft launched from one is placed on a spawn point that hangs
 from it.
 

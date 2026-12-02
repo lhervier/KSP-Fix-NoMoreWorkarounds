@@ -1,21 +1,16 @@
 # Construction Warp Fall Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, in one source file. It is a mod of its own,
-built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players
-run. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: two Harmony patches, in one source file. It is built on top of [KSP
+Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is what it fixes:
 
 > **In EVA construction mode, warping time with a part in hand makes the physicsless parts fall off.** The lights,
 > batteries, small struts, antennas and other parts that have no physics of their own, on every vessel nearby, drop
 > through their vessel to the ground when the warp ends, and stay there once the part is released. Reloading the game
 > puts them back.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-is one source file you can read in a few minutes.
 
 ## Why it matters
 
@@ -104,11 +99,11 @@ Then, by hand:
 - **On stock:** as soon as time is back to normal, the physicsless parts of both rovers fall: the batteries drop to
   the ground under the frame, and solar panels go missing from the roofs: they explode, with
   `solarPanels5 Exploded!!` in `KSP.log`. Releasing the ladder leaves everything where it fell.
-- **With this mod:** nothing moves, nothing explodes; both rovers keep all their parts.
+- **With this fix:** nothing moves, nothing explodes; both rovers keep all their parts.
 
 ## The fix
 
-Two patches, with their switches in [Settings](#settings), both on by default. Nothing is saved; removing the mod
+Two patches, with their switches in [Settings](#settings), both on by default. Nothing is saved; turning the fix off
 gives the stock behaviour back at once.
 
 - **`physicslessPartsStayStill`.** A prefix and a postfix of `Part.OnCurrentMousePartChanged` record each
@@ -131,19 +126,19 @@ panel closes first: the panel is closed, nothing is held, and the parts still fa
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
 - **A part taken from an inventory.** As in [Checking the culprit](#checking-the-culprit), but with a part picked
   from a kerbal's or a container's inventory instead of one detached from a vessel. On stock, the physicsless parts
-  should fall the same way; with the mod, none should move, nor when the part is put back.
+  should fall the same way; with the fix, none should move, nor when the part is put back.
 - **A panel closed with a detached part in hand.** Detach a part from a vessel with the Place tool, make it too heavy
   to drop (a kerbal who helped lift it walks away), and close the panel. Then warp time, with nothing in hand. On
-  stock, the physicsless parts fall; with the mod, none moves. With `orphanRigidbodiesRemoved`, a physicsless part
+  stock, the physicsless parts fall; with the fix, none moves. With `orphanRigidbodiesRemoved`, a physicsless part
   pushed against its own vessel should bump into it again, as before the construction mode was opened.
 - **A vessel that comes within the physics range.** Pick a part with the Place tool far from a loaded vessel, then
   walk to it, part in hand, until it comes off rails. On stock, its physicsless parts should fall the same way; with
-  the mod, none should move.
+  the fix, none should move.
 - **Wheels moved or rotated in EVA construction mode** should drive and brake as on stock.
 
 ## Installing

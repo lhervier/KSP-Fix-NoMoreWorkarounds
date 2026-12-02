@@ -1,6 +1,7 @@
 # Crafts spawned by a contract
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#work-in-progress): one point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
+the work in progress, on stock.
 
 **Status: planned — read in the code, not measured.**
 
@@ -34,14 +35,14 @@ jump when the player reaches them.
 
 The computed height and the ground built from it only meet at the vertices of the terrain mesh: between
 them, the gap reaches several metres on rough ground. The jumps seen would then be stock's own, and
-nothing this mod removes, nor makes worse: what it corrects is the rounding of the ground, a few
+nothing this fix removes, nor makes worse: what it corrects is the rounding of the ground, a few
 centimetres on Kerbin. This is still to be shown in game.
 
 *The test.* In a career save, take each contract with its craft on the ground of the Mun and of Kerbin,
 and save before going near. Reach the craft, with
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) recording it from its first
 load, and note every `Moving Vessel` line of `KSP.log`; then save and load six times. Play it without this
-mod and with it.
+fix and with it.
 
-*What should happen.* The craft should come to rest the same way with and without this mod at its first
+*What should happen.* The craft should come to rest the same way with and without this fix at its first
 load, and, with it, stay within a millimetre over the next loads.

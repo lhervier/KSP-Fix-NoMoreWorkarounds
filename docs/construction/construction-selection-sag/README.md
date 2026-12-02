@@ -1,9 +1,11 @@
 # Construction Selection Sag Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
 A fix for stock KSP 1.12, kept as small as possible: one add-on, in one source file, with no patch to the game's code.
-It is a mod of its own, built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
+It is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
 the base most players run. Here is what it fixes:
 
 > **In EVA construction mode, a vessel sags onto the part selected with the Move or Rotate tool.** If that part bears
@@ -14,12 +16,6 @@ the base most players run. Here is what it fixes:
 
 *Stock KSP 1.12 with KSP Community Fixes. A girder frame stands on the runway; Bill, on EVA, selects the girder at
 its near end with the Move tool, then warps time.*
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-is one source file you can read in a few minutes.
 
 ## Why it matters
 
@@ -82,17 +78,17 @@ Then, by hand:
 
 *Step 5, on stock: the girder released.*
 
-<img src="imgs/40-released-fix.jpg" width="640" alt="With this mod, the girder released: the frame still raised on the short girder, as it was when the save loaded">
+<img src="imgs/40-released-fix.jpg" width="640" alt="With this fix, the girder released: the frame still raised on the short girder, as it was when the save loaded">
 
-*Step 5, with this mod: the girder released.*
+*Step 5, with this fix: the girder released.*
 
 - **On stock:** back to normal time, the frame has dropped onto the selected girder: it lies flat, and the girder is
   sunk into the runway. Releasing the girder does not lift the frame again.
-- **With this mod:** the frame stays raised on the short girder, before and after the girder is released.
+- **With this fix:** the frame stays raised on the short girder, before and after the girder is released.
 
 ## The fix
 
-One add-on, with its switch in [Settings](#settings), on by default. Nothing is saved; removing the mod gives the
+One add-on, with its switch in [Settings](#settings), on by default. Nothing is saved; turning the fix off gives the
 stock behaviour back at once.
 
 - **`ConstructionSelectionSag`.** While a part of a landed vessel is selected with the Move or Rotate tool, every `Rigidbody`
@@ -102,7 +98,7 @@ stock behaviour back at once.
 - **On rails.** A vessel held that way may have no ground contact left: the selected part was its only support, or
   the player lifted all its wheels off the ground. The stock code then sees it as flying, and a flying vessel put on
   rails by a time warp follows its orbit, down through the terrain, where `Vessel.CheckKill` destroys it ("crashed
-  through terrain"). When the held vessel goes on rails, the mod marks it as landed, as it is held in place. It is
+  through terrain"). When the held vessel goes on rails, the fix marks it as landed, as it is held in place. It is
   still held when the warp ends.
 - **The shape after a warp.** On rails, the stock code puts every part back where it was built: the vessel loses its
   flex, and a big base visibly changes shape. Held, it keeps that shape when the warp ends, and settles only once let
@@ -119,11 +115,11 @@ Letting it go and holding it again when the warp ends leaves one physics step in
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
 - **On the Mun or Minmus.** The same as [Checking the culprit](#checking-the-culprit) under low gravity.
-- **A part dragged into the ground.** Without [Construction Ground Fix](https://github.com/lhervier/KSP-Fix-ConstructionGround),
+- **A part dragged into the ground.** Without [Construction Ground Fix](../construction-ground/README.md),
   a part dragged into the ground while the vessel is held turns solid there when released: the vessel may jump when
   it is let go. With it, the part stops at the ground.
 - **All wheels lifted, then a save during the warp.** The vessel is saved as landed while it hangs in the air; after
@@ -154,6 +150,6 @@ ConstructionSelectionSag
 }
 ```
 
-- With `enabled = false`, the mod does nothing: the vessel sags as on stock.
+- With `enabled = false`, the fix does nothing: the vessel sags as on stock.
 - At `Debug`, the fix writes one line each time a vessel is held or let go, and one when a held vessel goes on rails
   with no ground contact.

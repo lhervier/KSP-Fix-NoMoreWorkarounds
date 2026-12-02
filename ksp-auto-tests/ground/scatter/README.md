@@ -1,6 +1,9 @@
 # The runs: the scatter
 
-Part of [Terrain Precision Fix](../../../docs/ground/README.md), [the scatter](../../../docs/ground/scatter/README.md): the saves, the scripts and the `KSP.log` of every session ([filtered](../../common/ground/README.md)), without this mod and with it. The scripts are in [`automation/`](automation).
+Part of [No More Workarounds](../../../README.md), [Ground](../../../docs/ground/README.md),
+[the scatter](../../../docs/ground/scatter/README.md): the saves, the scripts and the `KSP.log` of every session
+([filtered](../../common/ground/README.md)), without this fix and with it. The scripts are in
+[`automation/`](automation).
 
 ## The scatter
 
@@ -14,10 +17,10 @@ logged, copied out of `KSP.log`, in the folder of the page that reads them. They
 What a record holds, line by line, is in
 [the instrument's page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#the-log).
 
-*The log lines quoted on this page come from runs of an earlier version of this mod, when its log prefix was `[TerrainPrecisionFix]`; it is now `[KSPFixTerrainPrecision]`.*
+*The log lines quoted on this page come from runs of an earlier version of this fix, when its log prefix was `[TerrainPrecisionFix]`; it is now `[NMW/Scatter]`.*
 
-**The objects** — after a load, while the world moves, and over a flight — were read with Terrain
-Precision Fix 0.3.0 at `logLevel = Debug`, each series played by its script through
+**The objects** — after a load, while the world moves, and over a flight — were read with this mod at
+`logLevel = Debug`, each series played by its script through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), in three configurations named in the files:
 `stock`, without this mod; `fix`, with this mod as installed, its scatter fix on; and `fix-no-scatter`,
 with `enabled = false` in the `Scatter` node, the terrain fix alone. The records were copied out of `KSP.log` by
@@ -31,10 +34,9 @@ its first record, as in:
 [TerrainPrecisionFix] Mun: scatter drawn from its terrain quads (first holder was -7.51 mm off)
 ```
 
-**The holder pools and the colliders** were read earlier, in three configurations: on stock, with Terrain
-Precision Fix 0.1.0 alone (`tpf` in the names of the files), and with the scatter fix as well (`both`),
-when it was a mod of its own, Rock Precision Fix 0.1.0, installed next to it: the same two patches, whose
-lines in these logs are tagged `[RockPrecisionFix]`.
+**The holder pools and the colliders** were read earlier, in three configurations: on stock, with this mod without
+its scatter fix (`tpf` in the names of the files), and with the scatter fix as well (`both`), whose lines
+in these logs are tagged `[RockPrecisionFix]`, its log prefix then.
 
 The protocols are [the scatter, load after load](../../../docs/ground/scatter/checking/loading-protocol.md),
 [the scatter, while the world moves](../../../docs/ground/scatter/checking/driving-protocol.md)
@@ -186,7 +188,7 @@ pod crashed.
 | `stock` | [`mun-5km-stock-holders.log.gz`](non-regression/stock/the-scatter-holders/mun-5km-stock-holders.log.gz) | [`mun-5km-stock-script.txt`](non-regression/stock/the-scatter-holders/mun-5km-stock-script.txt) | [`mun-5km-stock-lines.json`](non-regression/stock/the-scatter-holders/mun-5km-stock-lines.json) |
 | `fix` | [`mun-5km-fix-holders.log.gz`](non-regression/stock/the-scatter-holders/mun-5km-fix-holders.log.gz) | [`mun-5km-fix-script.txt`](non-regression/stock/the-scatter-holders/mun-5km-fix-script.txt) | [`mun-5km-fix-lines.json`](non-regression/stock/the-scatter-holders/mun-5km-fix-lines.json) |
 
-With this mod, it wrote to `KSP.log` that it had acted on the Mun before the first record:
+With this fix, it wrote to `KSP.log` that it had acted on the Mun before the first record:
 
 ```
 [TerrainPrecisionFix] Mun: terrain placed in double precision (first quad corrected by 3.32 mm)
@@ -215,7 +217,7 @@ The same install, `stock` and `fix`, by [`run-scatter-holders.py`](automation/ru
 | `stock` | [`scenes-stock-holders.log.gz`](non-regression/stock/the-scatter-holders/scenes-stock-holders.log.gz) | [`scenes-stock-script.txt`](non-regression/stock/the-scatter-holders/scenes-stock-script.txt) | [`scenes-stock-lines.json`](non-regression/stock/the-scatter-holders/scenes-stock-lines.json) |
 | `fix` | [`scenes-fix-holders.log.gz`](non-regression/stock/the-scatter-holders/scenes-fix-holders.log.gz) | [`scenes-fix-script.txt`](non-regression/stock/the-scatter-holders/scenes-fix-script.txt) | [`scenes-fix-lines.json`](non-regression/stock/the-scatter-holders/scenes-fix-lines.json) |
 
-With this mod, it wrote to `KSP.log` that it had acted on each body before its first record:
+With this fix, it wrote to `KSP.log` that it had acted on each body before its first record:
 
 ```
 [TerrainPrecisionFix] Kerbin: terrain placed in double precision (first quad corrected by 11.32 mm)
@@ -273,7 +275,7 @@ The same nearest quad throughout, carrying the same six objects with a collider 
 
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) with its stock textures and what it
-requires, Deferred, and this mod at `logLevel = Debug`, or not: each session is here twice,
+requires, Deferred, and this fix at `logLevel = Debug`, or not: each session is here twice,
 `-without-this-mod` and `-fix`. Read in
 [the non-regression tests on Parallax](../../../docs/ground/scatter/README.md#parallax).
 
@@ -287,7 +289,7 @@ On Parallax Continued 1.0.5, with both instruments and
   [`a-craft-on-one-of-its-rocks/`](non-regression/parallax/a-craft-on-one-of-its-rocks/), each with its `KSP.log`
   (`.log.gz`), what the script printed (`-script.txt`) and every line it recorded (`-lines.json`); the
   screenshots of the tables in
-  [`docs/scatter/imgs/non-regression/parallax/a-craft-on-one-of-its-rocks/`](../../../docs/ground/scatter/imgs/non-regression/parallax/a-craft-on-one-of-its-rocks).
+  [`docs/ground/scatter/imgs/non-regression/parallax/a-craft-on-one-of-its-rocks/`](../../../docs/ground/scatter/imgs/non-regression/parallax/a-craft-on-one-of-its-rocks).
 
 On Parallax Continued 1.0.4 rebuilt to orient its objects as 1.0.5 does, with
 [KSP Diag - Colliders](https://github.com/lhervier/KSP-Diag-Colliders) and
@@ -296,6 +298,6 @@ On Parallax Continued 1.0.4 rebuilt to orient its objects as 1.0.5 does, with
 - [`rocks-eve-jeb.sfs.zip`](non-regression/parallax/its-scatter-grows-the-same-at-every-load/rocks-eve-jeb.sfs.zip) —
   Jebediah Kerman on EVA on the ground of Eve, among rocks and plants.
 - [`the-same-objects/`](non-regression/parallax/its-scatter-grows-the-same-at-every-load/the-same-objects/) — that
-  save loaded again at once, twelve times, without this mod (`without-this-mod/`) and with it
+  save loaded again at once, twelve times, without this fix (`without-this-mod/`) and with it
   (`with-this-mod/`): the line of KSP Diag - Floating Origin at each load (`readings.json`), the output
   of the script and the `KSP.log` of the session.

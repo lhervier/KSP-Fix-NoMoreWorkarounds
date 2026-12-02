@@ -1,7 +1,7 @@
 # The scatter
 
-Part of [Terrain Precision Fix](../README.md): the rocks, and around the KSC the grass and the trees,
-that stock grows on the terrain. Where the rounding strikes them in the stock code, how this mod takes it
+Part of [No More Workarounds](../../../README.md), [the ground](../README.md): the rocks, and around the KSC the grass
+and the trees, that stock grows on the terrain. Where the rounding strikes them in the stock code, how this fix takes it
 away, how that is checked, what keeps working, what it makes worse, and what is still to check.
 
 > **Fix the ground, and the rocks, the grass and the trees no longer go up and down with it.** On stock,
@@ -69,7 +69,7 @@ which plays the protocols.
   **→ Full chapter: [Checking the scatter: driving on while the world moves](checking/driving.md)**
 
 - **In flight**, a pod in orbit 5 km over the Mun, read every two minutes until it crashes into the relief:
-  on stock, no holder of the scatter is drawn on its quad, by up to 21.9 mm; with this mod, every holder is
+  on stock, no holder of the scatter is drawn on its quad, by up to 21.9 mm; with this fix, every holder is
   drawn exactly on its quad, along the whole flight.
 
   **→ Full chapter: [Checking the scatter: in flight](checking/flight.md)**
@@ -83,9 +83,9 @@ The saves, the scripts and the readings of every session are in
 
 ## Non-regression tests
 
-What works without this mod still works with it, one mod at a time: played in game with this mod, and
+What works without this fix still works with it, one mod at a time: played in game with this fix, and
 compared with the game without it where the two have to be told apart. Unless a page says otherwise, each
-test is played in KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and this mod, plus
+test is played in KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and this fix, plus
 the instrument and the mods it names. Two tests cover every fix at once:
 [existing saves](../../common/existing-saves.md), told in [what the fixes share](../../common/README.md), and
 [this mod's safeguard](../../common/planet-frame/safeguard.md), told with [Planet Frame](../../common/planet-frame/README.md).
@@ -111,24 +111,24 @@ over six loads, −71.3 to +59.9 mm without this mod, −58.6 to +54.5 mm with i
 ### Parallax
 
 [Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) adds a scatter of its own objects,
-rocks and trees a craft can hit, standing right on the ground this mod places, and hangs them from the
+rocks and trees a craft can hit, standing right on the ground this fix places, and hangs them from the
 terrain quads. What it does with the ground is in [the ground](../terrain/README.md#parallax).
 
 **A craft on one of its rocks: checked on the Mun.** A capsule resting on one of its rocks stays on it, load
-after load, an hour of time warp before each, and after a restart of KSP: within 30 mm without this mod,
+after load, an hour of time warp before each, and after a restart of KSP: within 30 mm without this fix,
 within 3 mm with it.
 
 **→ Full chapter: [Parallax: a craft on one of its rocks](non-regression/parallax/a-craft-on-one-of-its-rocks.md)**
 
 **Its scatter grows the same at every load: checked on Eve.** Parallax decides where its objects grow from
 the mesh of the terrain, which stock builds a little differently at every load: a plant showed at 3 loads
-out of 12 without this mod, and at none with it.
+out of 12 without this fix, and at none with it.
 
 **→ Full chapter: [Parallax: its scatter grows the same at every load](non-regression/parallax/its-scatter-grows-the-same-at-every-load.md)**
 
 ## Limits and solutions
 
-What this mod makes worse, or would break without a patch of its own, with the solution to each.
+What this fix makes worse, or would break without a patch of its own, with the solution to each.
 
 ### Stock
 

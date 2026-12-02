@@ -1,6 +1,7 @@
 # Scene changes and time warp, with Jeb on the scatter
 
-Part of [Terrain Precision Fix](../../../README.md), [the scatter](../../README.md#work-in-progress): one point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#work-in-progress): one point of
+the work in progress, on stock.
 
 **Status: planned.**
 
@@ -17,7 +18,7 @@ kerbal standing on it would show it moving.
 [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter): the sequence of
 [Scene changes](../../../statics/non-regression/stock/scene-changes.md#the-test), then time warp on the
 ground and a pass in time warp on rails as in [Time warp](../../../statics/non-regression/stock/time-warp.md),
-on stock and with this mod.
+on stock and with this fix.
 
-*What should happen.* With this mod, the rock should come back where it was, and Jeb on it, after every
+*What should happen.* With this fix, the rock should come back where it was, and Jeb on it, after every
 scene change and every time warp.

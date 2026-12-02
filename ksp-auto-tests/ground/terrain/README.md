@@ -1,11 +1,14 @@
 # The runs: the ground
 
-Part of [Terrain Precision Fix](../../../docs/ground/README.md), [the ground](../../../docs/ground/terrain/README.md): the saves, the scripts and the `KSP.log` of every session ([filtered](../../common/ground/README.md)), without this mod and with it. The scripts are in [`automation/`](automation).
+Part of [No More Workarounds](../../../README.md), [Ground](../../../docs/ground/README.md),
+[the ground](../../../docs/ground/terrain/README.md): the saves, the scripts and the `KSP.log` of every session
+([filtered](../../common/ground/README.md)), without this fix and with it. The scripts are in
+[`automation/`](automation).
 
 ## The loading protocol
 
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, both instruments and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), without this mod and with it:
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), without this fix and with it:
 [the loading protocol](../../../docs/ground/terrain/checking/loading-protocol.md), each save loaded six
 times by its script, [`run-loading.py`](automation/run-loading.py). On Real Solar System, the same,
 plus Real Solar System 20.1.3.0 and what it requires (Kopernicus 248, Modular Flight Integrator,
@@ -23,20 +26,20 @@ The saves, a capsule on a small flat fuel tank, made by
   flats of Minmus;
 - [`reload-gilly-2parts.sfs.zip`](checking/loading/reload-gilly-2parts.sfs.zip) — on Gilly;
 - [`reload-moon-rss-resave.sfs.zip`](checking/loading/reload-moon-rss-resave.sfs.zip) — on flat
-  ground on the Moon, made with this mod; it loads only on Real Solar System;
+  ground on the Moon, made with this fix; it loads only on Real Solar System;
 - [`reload-earth-rss-resave.sfs.zip`](checking/loading/reload-earth-rss-resave.sfs.zip) — on the
-  grass about 1.4 km west of the KSC on Earth, made with this mod; it loads only on Real Solar System.
+  grass about 1.4 km west of the KSC on Earth, made with this fix; it loads only on Real Solar System.
 
 Unzip a save into the folder of a sandbox game and load it from that game.
 
 - [`loading-stock.log.gz`](checking/loading/loading-stock.log.gz) and
   [`loading-fix.log.gz`](checking/loading/loading-fix.log.gz) — the `KSP.log` of the session the
   four saves of the stock worlds were played in, one after the other, together with a lone capsule on
-  the same spots, a series no longer published; without this mod, then with it.
+  the same spots, a series no longer published; without this fix, then with it.
 - [`loading-rss-stock.log.gz`](checking/loading/loading-rss-stock.log.gz) and
   [`loading-rss-fix.log.gz`](checking/loading/loading-rss-fix.log.gz) — the same on Real Solar
   System, the Moon then Earth.
-- for each save, without this mod (`-stock`) and with it (`-fix`), what the script printed
+- for each save, without this fix (`-stock`) and with it (`-fix`), what the script printed
   (`-script.txt`), and every line it recorded, in both instruments (`-lines.json`):
   - `kerbin-2parts`: [`reload-kerbin-2parts-stock-script.txt`](checking/loading/reload-kerbin-2parts-stock-script.txt),
     [`reload-kerbin-2parts-stock-lines.json`](checking/loading/reload-kerbin-2parts-stock-lines.json),
@@ -73,11 +76,11 @@ west of the KSC and a rover 1.97 km to the south of it. Read in
 [Switching to a craft far away](../../../docs/ground/terrain/checking/switching.md).
 
 - [`switching-stock.log.gz`](checking/switching/switching-stock.log.gz) — the `KSP.log` of the
-  session without this mod; what the script printed in
+  session without this fix; what the script printed in
   [`switching-stock-script.txt`](checking/switching/switching-stock-script.txt), and every
   line it recorded, in both instruments, in
   [`switching-stock-lines.json`](checking/switching/switching-stock-lines.json).
-- [`switching-fix.log.gz`](checking/switching/switching-fix.log.gz) — the same with this mod; what
+- [`switching-fix.log.gz`](checking/switching/switching-fix.log.gz) — the same with this fix; what
   the script printed in [`switching-fix-script.txt`](checking/switching/switching-fix-script.txt),
   and every line it recorded in [`switching-fix-lines.json`](checking/switching/switching-fix-lines.json).
 
@@ -91,24 +94,24 @@ flat grass west of the KSC and a rover 26 m from it. Read in
 [Coming back to a craft left parked](../../../docs/ground/terrain/checking/approach.md).
 
 - [`approach-stock.log.gz`](checking/approach/approach-stock.log.gz) — the `KSP.log` of the
-  session without this mod; what the script printed in
+  session without this fix; what the script printed in
   [`approach-stock-script.txt`](checking/approach/approach-stock-script.txt), and every line
   it recorded, in both instruments, in
   [`approach-stock-lines.json`](checking/approach/approach-stock-lines.json).
-- [`approach-fix.log.gz`](checking/approach/approach-fix.log.gz) — the same with this mod; what
+- [`approach-fix.log.gz`](checking/approach/approach-fix.log.gz) — the same with this fix; what
   the script printed in [`approach-fix-script.txt`](checking/approach/approach-fix-script.txt),
   and every line it recorded in [`approach-fix-lines.json`](checking/approach/approach-fix-lines.json).
 - [`approach-diag1-stock.log.gz`](checking/approach/approach-diag1-stock.log.gz) — the `KSP.log`
-  of an earlier session without this mod, kept for the record: its round trips stayed within range of
+  of an earlier session without this fix, kept for the record: its round trips stayed within range of
   the parked craft, so the game never unloaded it and there was nothing to read.
 
 ## The driving protocol
 
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Terrain Height, KSP Diag
-- Floating Origin and KSP-Util-MCPServer, without this mod and with it, at `logLevel = Debug`: one run of
+- Floating Origin and KSP-Util-MCPServer, without this fix and with it, at `logLevel = Debug`: one run of
 three shifts of [the driving protocol](../../../docs/ground/terrain/checking/driving-protocol.md), played by
 its script, [`run-driving.py`](automation/run-driving.py); on Earth, Real Solar System 20.1.3.0 and what
-it requires as well. Each log with this mod holds one line per quad it placed, with how far it was
+it requires as well. Each log with this fix holds one line per quad it placed, with how far it was
 moved. Read in
 [Checking the ground: driving on while the world moves](../../../docs/ground/terrain/checking/driving.md).
 
@@ -123,7 +126,7 @@ The logs:
 
 - [`driving-stock.log.gz`](checking/driving/driving-stock.log.gz) and
   [`driving-diag2-fix.log.gz`](checking/driving/driving-diag2-fix.log.gz) — on Kerbin, without this
-  mod and with it; what the script printed in
+  fix and with it; what the script printed in
   [`driving-stock-script.txt`](checking/driving/driving-stock-script.txt) and
   [`driving-diag2-fix-script.txt`](checking/driving/driving-diag2-fix-script.txt), and every
   line it recorded in [`driving-stock-lines.json`](checking/driving/driving-stock-lines.json)
@@ -138,24 +141,24 @@ The logs:
   and [`driving-earth-rss-diag2-fix-lines.json`](checking/driving/driving-earth-rss-diag2-fix-lines.json).
 - [`driving-earth-rss-stock-1.log.gz`](checking/driving/driving-earth-rss-stock-1.log.gz) and
   [`driving-earth-rss-stock-2.log.gz`](checking/driving/driving-earth-rss-stock-2.log.gz) — two
-  earlier runs on Earth without this mod, played by hand and watched, where the rover was seen to jump.
+  earlier runs on Earth without this fix, played by hand and watched, where the rover was seen to jump.
 
 ## The protocol of the quads of the highest level, in flight
 
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Terrain Quads, KSP Diag
-- Floating Origin and KSP-Util-MCPServer, without this mod and with it at `logLevel = Debug`: on each body,
+- Floating Origin and KSP-Util-MCPServer, without this fix and with it at `logLevel = Debug`: on each body,
 one flight of [the protocol of the quads of the highest level, in flight](../../../docs/ground/terrain/checking/flight-protocol.md),
 [`Quad-Rocket`](checking/flight/Quad-Rocket.craft) launched from the launchpad, played by its script,
 [`run-flight.py`](automation/run-flight.py), and read by [`analyse-flight.py`](automation/analyse-flight.py).
 Read in [Checking the ground: in flight](../../../docs/ground/terrain/checking/flight.md).
 
-- [`flight-kerbin-stock.log.gz`](checking/flight/flight-kerbin-stock.log.gz) — on Kerbin, from the launchpad of the Space Center, 72 *Logs*, without this mod; what the script printed in
+- [`flight-kerbin-stock.log.gz`](checking/flight/flight-kerbin-stock.log.gz) — on Kerbin, from the launchpad of the Space Center, 72 *Logs*, without this fix; what the script printed in
   [`flight-kerbin-stock-script.txt`](checking/flight/flight-kerbin-stock-script.txt), what each *Log* answered in
   [`flight-kerbin-stock-readings.json`](checking/flight/flight-kerbin-stock-readings.json), the index of the *Logs* in
   [`flight-kerbin-stock-logs.csv`](checking/flight/flight-kerbin-stock-logs.csv) (the quads they wrote, some 40 MB, are not kept: replaying the protocol writes them again), and what `analyse-flight.py` printed in
   [`flight-kerbin-stock-analysis.txt`](checking/flight/flight-kerbin-stock-analysis.txt).
 - [`flight-earth-rss-stock.log.gz`](checking/flight/flight-earth-rss-stock.log.gz) — on Earth, Real Solar System 20.1.3.0 as released and what it requires added, from the
-  launchpad of Cape Canaveral, 55 *Logs*, without this mod; what the script printed in
+  launchpad of Cape Canaveral, 55 *Logs*, without this fix; what the script printed in
   [`flight-earth-rss-stock-script.txt`](checking/flight/flight-earth-rss-stock-script.txt), what each *Log* answered in
   [`flight-earth-rss-stock-readings.json`](checking/flight/flight-earth-rss-stock-readings.json), the index of the *Logs* in
   [`flight-earth-rss-stock-logs.csv`](checking/flight/flight-earth-rss-stock-logs.csv) (the quads they wrote, some 40 MB, are not kept: replaying the protocol writes them again), and what `analyse-flight.py` printed in
@@ -178,20 +181,20 @@ Read in [Checking the ground: in flight](../../../docs/ground/terrain/checking/f
 
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) and KSP-Util-MCPServer, without
-this mod and with it at `logLevel = Debug`: the craft `Diag3-Rocket` on the launchpad, reverted to
+this fix and with it at `logLevel = Debug`: the craft `Diag3-Rocket` on the launchpad, reverted to
 launch by the script of [the protocol of the seam](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels/the-protocol.md),
 [`run-revert.py`](automation/run-revert.py), until the finer quad is above at the largest gap, on land:
 `--min-step 500 --ut 64800` on Earth, `--min-step 50 --ut 3600` on Kerbin. Read in
-[Measured without this mod](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md#measured-without-this-mod) and
-[The seam with this mod](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md#the-seam-with-this-mod).
+[Measured without this fix](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md#measured-without-this-fix) and
+[The seam with this fix](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md#the-seam-with-this-fix).
 
 - [`revert-earth-rss-stock.log.gz`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-stock.log.gz) — on Earth, Real Solar System
-  20.1.3.0 as released and what it requires added, at Cape Canaveral, without this mod, with
+  20.1.3.0 as released and what it requires added, at Cape Canaveral, without this fix, with
   `--candidates 8 --max-reverts 80`: 79 loads, the screenshots taken at 8 of them; what the script
   printed in [`revert-earth-rss-stock-script.txt`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-stock-script.txt),
   and every reading in [`revert-earth-rss-stock-readings.json`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-stock-readings.json).
 - [`revert-kerbin-stock.log.gz`](limits/stock/the-seam-between-subdivision-levels/revert-kerbin-stock.log.gz) — on Kerbin, at the Space Center,
-  without this mod, seven loads; what the script printed in
+  without this fix, seven loads; what the script printed in
   [`revert-kerbin-stock-script.txt`](limits/stock/the-seam-between-subdivision-levels/revert-kerbin-stock-script.txt), and every reading in
   [`revert-kerbin-stock-readings.json`](limits/stock/the-seam-between-subdivision-levels/revert-kerbin-stock-readings.json).
 - [`revert-earth-rss-fix-diag4.log.gz`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-fix-diag4.log.gz) — on Earth, Real Solar
@@ -208,7 +211,7 @@ launch by the script of [the protocol of the seam](../../../docs/ground/terrain/
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [Kopernicus](https://github.com/Kopernicus/Kopernicus) and what it requires (Modular Flight Integrator 1.2.10,
 KSPTextureLoader 1.0.36), both instruments, [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
-and this mod at `logLevel = Debug`, or not: each session is here twice, `-without-this-mod` and `-fix`. Read in
+and this fix at `logLevel = Debug`, or not: each session is here twice, `-without-this-mod` and `-fix`. Read in
 [the non-regression tests on Kopernicus](../../../docs/ground/terrain/README.md#kopernicus).
 
 - The four saves of [the loading protocol](#the-loading-protocol), loaded six times each by
@@ -216,17 +219,17 @@ and this mod at `logLevel = Debug`, or not: each session is here twice, `-withou
   [`a-landed-craft-reloaded-in-flight/`](non-regression/kopernicus/a-landed-craft-reloaded-in-flight/):
   `loading-<body>-*`, what the script printed and every line it recorded, one `KSP.log` per session
   (`loading-without-this-mod.log.gz`, `loading-fix.log.gz`); the screenshots of the tables in
-  [`docs/ground/imgs/non-regression/kopernicus/a-landed-craft-reloaded-in-flight/`](../../../docs/ground/terrain/imgs/non-regression/kopernicus/a-landed-craft-reloaded-in-flight).
+  [`docs/ground/terrain/imgs/non-regression/kopernicus/a-landed-craft-reloaded-in-flight/`](../../../docs/ground/terrain/imgs/non-regression/kopernicus/a-landed-craft-reloaded-in-flight).
 
 ## With Deferred
 
 The install of [On the stock system](../statics/README.md#on-the-stock-system) plus [Deferred](https://github.com/LGhassen/Deferred)
-1.3.5 and [Shabby](https://github.com/KSPModdingLibs/Shabby) 0.4.2, both instruments at once, this mod at
+1.3.5 and [Shabby](https://github.com/KSPModdingLibs/Shabby) 0.4.2, both instruments at once, this fix at
 `logLevel = Debug`, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the
 protocols through the scripts of [`automation/`](automation). Read in
 [Deferred](../../../docs/ground/terrain/non-regression/deferred/drawing-the-ground.md).
 
-- [`automation/run-runway.py`](../statics/automation/run-runway.py) — plays
+- [`ksp-auto-tests/ground/statics/automation/run-runway.py`](../statics/automation/run-runway.py) — plays
   [the runway protocol](../../../docs/ground/statics/checking/loading-protocol.md).
 - [`automation/run-approach.py`](automation/run-approach.py) — plays
   [the approach protocol](../../../docs/ground/terrain/checking/approach-protocol.md).
@@ -244,7 +247,7 @@ protocols through the scripts of [`automation/`](automation). Read in
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [Kerbal Planetary Base Systems](https://github.com/n116-software/KerbalPlanetaryBaseSystems) 1.6.16 with
 Community Category Kit and Community Resource Pack, both instruments and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer); this mod at `logLevel = Debug`, or not: each
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer); this fix at `logLevel = Debug`, or not: each
 session is here twice, `-without-this-mod` and `-fix`. Read in
 [Kerbal Planetary Base Systems: a base on the ground](../../../docs/ground/terrain/non-regression/kerbal-planetary-base-systems/a-base-on-the-ground.md).
 
@@ -259,13 +262,13 @@ session is here twice, `-without-this-mod` and `-fix`. Read in
   [`loading-kpbs-without-this-mod-lines.json`](non-regression/kerbal-planetary-base-systems/a-base-on-the-ground/loading-kpbs-without-this-mod-lines.json)
   and [`loading-kpbs-fix-lines.json`](non-regression/kerbal-planetary-base-systems/a-base-on-the-ground/loading-kpbs-fix-lines.json), and the
   screenshots of the two tables in
-  [`docs/ground/imgs/non-regression/kerbal-planetary-base-systems/a-base-on-the-ground/`](../../../docs/ground/terrain/imgs/non-regression/kerbal-planetary-base-systems/a-base-on-the-ground).
+  [`docs/ground/terrain/imgs/non-regression/kerbal-planetary-base-systems/a-base-on-the-ground/`](../../../docs/ground/terrain/imgs/non-regression/kerbal-planetary-base-systems/a-base-on-the-ground).
 
 ## With Parallax
 
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) with its stock textures and what it
-requires, Deferred, and this mod at `logLevel = Debug`, or not: each session is here twice,
+requires, Deferred, and this fix at `logLevel = Debug`, or not: each session is here twice,
 `-without-this-mod` and `-fix`. Read in
 [the non-regression tests on Parallax](../../../docs/ground/terrain/README.md#parallax).
 
@@ -277,20 +280,20 @@ On Parallax Continued 1.0.5, with both instruments and
   [`loading-a-craft-on-its-ground/`](non-regression/parallax/loading-a-craft-on-its-ground/), what the script printed and every
   line it recorded, one `KSP.log` per session (`loading-without-this-mod.log.gz`, `loading-fix.log.gz`);
   the screenshots of the tables in
-  [`docs/ground/imgs/non-regression/parallax/loading-a-craft-on-its-ground/`](../../../docs/ground/terrain/imgs/non-regression/parallax/loading-a-craft-on-its-ground).
+  [`docs/ground/terrain/imgs/non-regression/parallax/loading-a-craft-on-its-ground/`](../../../docs/ground/terrain/imgs/non-regression/parallax/loading-a-craft-on-its-ground).
 - [`approach-kerbin-tundra.sfs.zip`](non-regression/parallax/coming-back-to-a-craft-on-its-ground/approach-kerbin-tundra.sfs.zip) — the
   two craft of [the approach protocol](#the-approach-protocol) in the tundra of Kerbin, at 72° north.
   Six round trips by `run-approach.py --heading 135`: `approach-*` in
   [`coming-back-to-a-craft-on-its-ground/`](non-regression/parallax/coming-back-to-a-craft-on-its-ground/), with the
   `KSP.log`, what the script printed and every line it recorded; the screenshots of the tables, trip by
   trip, in
-  [`docs/ground/imgs/non-regression/parallax/coming-back-to-a-craft-on-its-ground/`](../../../docs/ground/terrain/imgs/non-regression/parallax/coming-back-to-a-craft-on-its-ground).
+  [`docs/ground/terrain/imgs/non-regression/parallax/coming-back-to-a-craft-on-its-ground/`](../../../docs/ground/terrain/imgs/non-regression/parallax/coming-back-to-a-craft-on-its-ground).
 
 ## On Real Solar System
 
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, plus [Real Solar System](https://github.com/KSP-RO/RealSolarSystem) 20.1.3.0 and what
 it requires (Kopernicus, Modular Flight Integrator, KSPTextureLoader, the RSS textures), as released
-unless said otherwise. This mod ran at `logLevel = Debug`, so each log also holds one line per quad
+unless said otherwise. This fix ran at `logLevel = Debug`, so each log also holds one line per quad
 placed, with how far it was moved. The sessions marked *first safeguard* ran with its first version,
 a fixed metre, and hold the line where it refused part of Earth's terrain.
 
@@ -298,13 +301,13 @@ Two saves are only used by [The ground workaround](../../../docs/ground/terrain/
 next to the two of [The loading protocol](#the-loading-protocol):
 
 - [`reload-moon-rss.sfs.zip`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss.sfs.zip) —
-  a capsule on an empty FL-T100, landed on flat ground on the Moon, made without this mod;
+  a capsule on an empty FL-T100, landed on flat ground on the Moon, made without this fix;
   `reload-moon-rss-resave.sfs` is the same craft, saved again at a later load;
 - [`reload-earth-rss-landed.sfs.zip`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed.sfs.zip) —
   `reload-earth-rss-resave.sfs` with one line changed in the file: the situation of the craft, from
   `PRELAUNCH` to `LANDED`.
 
-Without this mod, played by hand, watching the craft, Real Solar System as released unless said
+Without this fix, played by hand, watching the craft, Real Solar System as released unless said
 otherwise:
 
 - [`reload-moon-rss-stock.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-stock.log.gz) —
@@ -328,11 +331,11 @@ otherwise:
   every line of both instruments in
   [`reload-earth-rss-landed-stock-readings.json`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-stock-readings.json).
 
-With this mod:
+With this fix:
 
 - [`reload-moon-rss-fix.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-fix.log.gz) — Diag LandedVessel, Real Solar System's
   component turned off by an empty assembly named `WorldStabilizer`: one load of
-  `reload-moon-rss.sfs`, the save made without this mod, then that save taken again as
+  `reload-moon-rss.sfs`, the save made without this fix, then that save taken again as
   `reload-moon-rss-resave.sfs` and loaded six times. *First safeguard.*
 - [`reload-moon-rss-fix-vgpe-on.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-fix-vgpe-on.log.gz) — Diag LandedVessel, Real Solar
   System as released: the loads of `reload-moon-rss-resave.sfs`, six of them recorded. *First
@@ -379,21 +382,21 @@ With this mod:
   the two craft of the approach protocol in the Sea of Tranquillity, the rover set for the low gravity of
   the Moon. Six round trips by
   `run-approach.py --save approach-moon-rss --speed 10 --slow-from 150 --home-speed 2`, without this
-  mod, then with it, each in one flight.
+  fix, then with it, each in one flight.
 - [`approach-moon-without-this-mod.log.gz`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-without-this-mod.log.gz) —
-  the `KSP.log` of the session without this mod. Before the six round trips, it also holds the making of
+  the `KSP.log` of the session without this fix. Before the six round trips, it also holds the making of
   the save (its rover's wheels set, the save written), the rover driven about 1.3 km to try its speeds and
   its braking, and the save loaded again before the script loads it. What the script printed in
   [`approach-moon-without-this-mod-script.txt`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-without-this-mod-script.txt),
   and every line it recorded in
   [`approach-moon-without-this-mod-lines.json`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-without-this-mod-lines.json).
 - [`approach-moon-fix.log.gz`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-fix.log.gz) —
-  the same with this mod; what the script printed in
+  the same with this fix; what the script printed in
   [`approach-moon-fix-script.txt`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-fix-script.txt),
   and every line it recorded in
   [`approach-moon-fix-lines.json`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-fix-lines.json).
 - The screenshots of the tables, trip by trip, in
-  [`docs/ground/imgs/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/`](../../../docs/ground/terrain/imgs/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon).
+  [`docs/ground/terrain/imgs/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/`](../../../docs/ground/terrain/imgs/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon).
 
 [The switching protocol](../../../docs/ground/terrain/checking/switching-protocol.md) on the Moon, the switch
 made as the map view's *Switch To* does, with both instruments and
@@ -405,21 +408,21 @@ made as the map view's *Switch To* does, with both instruments and
   target. Six switches by
   `run-switching.py --save switch-moon-rss --rounds 6 --scene-shots`, in each of the three sessions below.
 - [`switch-moon-without-this-mod.log.gz`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-without-this-mod.log.gz) —
-  without this mod; what the script printed in
+  without this fix; what the script printed in
   [`switch-moon-without-this-mod-script.txt`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-without-this-mod-script.txt),
   and every line it recorded in
   [`switch-moon-without-this-mod-lines.json`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-without-this-mod-lines.json).
 - [`switch-moon-fix.log.gz`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix.log.gz) —
-  the same with this mod; what the script printed in
+  the same with this fix; what the script printed in
   [`switch-moon-fix-script.txt`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-script.txt),
   and every line it recorded in
   [`switch-moon-fix-lines.json`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-lines.json).
 - [`switch-moon-fix-workaround-built-out.log.gz`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-workaround-built-out.log.gz) —
-  the same with this mod, Real Solar System built with the change
+  the same with this fix, Real Solar System built with the change
   [`rss-20.1.3-without-its-ground-workaround.diff`](non-regression/real-solar-system/the-ground-workaround/rss-20.1.3-without-its-ground-workaround.diff);
   what the script printed in
   [`switch-moon-fix-workaround-built-out-script.txt`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-workaround-built-out-script.txt),
   and every line it recorded in
   [`switch-moon-fix-workaround-built-out-lines.json`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-workaround-built-out-lines.json).
 - The screenshots of the tables, and of the scene after each switch, in
-  [`docs/ground/imgs/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/`](../../../docs/ground/terrain/imgs/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon).
+  [`docs/ground/terrain/imgs/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/`](../../../docs/ground/terrain/imgs/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon).

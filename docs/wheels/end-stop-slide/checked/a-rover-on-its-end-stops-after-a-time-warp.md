@@ -1,11 +1,11 @@
 # A rover on its end-stops after a time warp
 
-Part of [Suspension Bounce Fix](../../README.md), [End-Stop Slide](../README.md#checked): not a culprit,
+Part of [No More Workarounds](../../../../README.md), [End-Stop Slide](../README.md#checked): not a culprit,
 a check that this fix still holds a rover on its end-stops after the time is warped on rails, as a player does near a
 rover at rest ([After a time warp](../README.md#after-a-time-warp)).
 
 [KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension) shows, among others, the share of the
-vessel's weight its suspensions carry, as the tyres read it: this mod holds the end-stops itself, and adds the force it
+vessel's weight its suspensions carry, as the tyres read it: this fix holds the end-stops itself, and adds the force it
 holds to it.
 
 ## The save
@@ -19,27 +19,27 @@ default).
 ## By hand
 
 Load the save, wait a few seconds, and warp the time on rails for a minute (the `.` key, or *Warp To* from the time
-display). Back to normal time, watch the rover: with this mod, it holds, as it did before the warp.
+display). Back to normal time, watch the rover: with this fix, it holds, as it did before the warp.
 
 ## By script
 
 [diag/automation/check.py](../../../../ksp-auto-tests/wheels/automation/check.py) loads the save through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), waits 3 s, warps the time for 60 s, as *Warp To*
 does, and records KSP Diag - Suspension for 30 s once the game is back to normal time. Its first lines say how to run
-it, and how to choose a configuration of this mod (its `settings.cfg`, KSP started again):
+it, and how to choose a configuration of this fix (its `settings.cfg`, KSP started again):
 
     python check.py end-stops-warp --folder <your sandbox game> --trials 3 --label modded
 
 Played three times in each configuration, KSP 1.12.5, KSP Community Fixes,
-[Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision),
-[KSP-Fix-AutoStrut](https://github.com/lhervier/KSP-Fix-AutoStrut) and
-[Physics Easing Fix](https://github.com/lhervier/KSP-Fix-PhysicsEasing), without
-[Parking Brake](https://github.com/jarosm/KSP-ParkingBrake), which this mod is not compatible with, the springs as
-saved: with this mod's default settings, and with this fix off, `enabled = false` in the `EndStopSlide` node in the mod's `settings.cfg`.
+the [Ground](../../../ground/README.md) fixes,
+[Auto Strut Fix](../../../off-rails/auto-strut/README.md) and
+[Physics Easing Fix](../../../stock-workarounds/physics-easing/README.md), without
+[Parking Brake](https://github.com/jarosm/KSP-ParkingBrake), which this fix is not compatible with, the springs as
+saved: with this fix's default settings, and with this fix off, `enabled = false` in the `EndStopSlide` node in the mod's `settings.cfg`.
 The rover leaves the rails twice in each trial, as the save loads and as the warp ends: Physics Easing Fix holds it
 still each time, and lets it go once its wheels hold it.
 
-| | `enabled = false` in the `EndStopSlide` node | This mod |
+| | `enabled = false` in the `EndStopSlide` node | This fix |
 |---|---|---|
 | Share of the weight the tyres read (median) | 39 % | 99 % |
 | Top speed over the ground | 0.88 m/s | 0.001 m/s |

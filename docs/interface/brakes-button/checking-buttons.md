@@ -1,13 +1,13 @@
 # Checking the three buttons
 
-Part of [Brakes Button Fix](README.md). In flight, the pointer rests on the lower left of the brakes
-button, then on its middle; then each is clicked, and the lights and gear buttons are clicked on their lower
-left. Does each button respond wherever it shows? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). In flight, the pointer rests on the
+lower left of the brakes button, then on its middle; then each is clicked, and the lights and gear buttons are clicked
+on their lower left. Does each button respond wherever it shows? Played without this fix, then with it.
 
 ## The install
 
 KSP 1.12.5 with KSP Community Fixes 1.41.1, in French, in a 1280 × 720 window, interface at 100 %, with
-Brakes Button Fix 0.1.0 at `Debug` for *With this mod*. KSPCF's altimeter is at its default place.
+Brakes Button Fix at `Debug` for *With this fix*. KSPCF's altimeter is at its default place.
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) is installed in both, to play the
 protocol by script.
 
@@ -97,7 +97,7 @@ After the click on the lower left of the gear button:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -112,7 +112,7 @@ Read off the screenshots below:
 | 7. Click on the lower left of the gear button | on | on | on |
 
 The lower left of the brakes button responds as its middle does, and the two other buttons as on stock. The
-mod's log says where it found the frame, and that the pointer went through it at step 1 and at both clicks on
+fix's log says where it found the frame, and that the pointer went through it at step 1 and at both clicks on
 the lower left:
 
 ```
@@ -123,38 +123,38 @@ the lower left:
 <p class="thumbs"><a href="imgs/checking-buttons/fix/0-flight.jpg"><img src="imgs/checking-buttons/fix/0-flight.jpg" width="96"></a> <a href="imgs/checking-buttons/fix/1-pointer-lower-left.jpg"><img src="imgs/checking-buttons/fix/1-pointer-lower-left.jpg" width="96"></a> <a href="imgs/checking-buttons/fix/2-pointer-middle.jpg"><img src="imgs/checking-buttons/fix/2-pointer-middle.jpg" width="96"></a> <a href="imgs/checking-buttons/fix/3-click-brakes-lower-left.jpg"><img src="imgs/checking-buttons/fix/3-click-brakes-lower-left.jpg" width="96"></a> <a href="imgs/checking-buttons/fix/4-click-brakes-middle.jpg"><img src="imgs/checking-buttons/fix/4-click-brakes-middle.jpg" width="96"></a> <a href="imgs/checking-buttons/fix/5-click-brakes-lower-left-again.jpg"><img src="imgs/checking-buttons/fix/5-click-brakes-lower-left-again.jpg" width="96"></a> <a href="imgs/checking-buttons/fix/6-click-lights-lower-left.jpg"><img src="imgs/checking-buttons/fix/6-click-lights-lower-left.jpg" width="96"></a> <a href="imgs/checking-buttons/fix/7-click-gear-lower-left.jpg"><img src="imgs/checking-buttons/fix/7-click-gear-lower-left.jpg" width="96"></a></p>
 
 <details>
-<summary>The eight screenshots, with this mod</summary>
+<summary>The eight screenshots, with this fix</summary>
 
 At the start:
 
-![At the start, with this mod](imgs/checking-buttons/fix/0-flight.jpg)
+![At the start, with this fix](imgs/checking-buttons/fix/0-flight.jpg)
 
 The pointer on the lower left of the brakes button:
 
-![The pointer on the lower left of the brakes button, with this mod](imgs/checking-buttons/fix/1-pointer-lower-left.jpg)
+![The pointer on the lower left of the brakes button, with this fix](imgs/checking-buttons/fix/1-pointer-lower-left.jpg)
 
 The pointer on the middle of the brakes button:
 
-![The pointer on the middle of the brakes button, with this mod](imgs/checking-buttons/fix/2-pointer-middle.jpg)
+![The pointer on the middle of the brakes button, with this fix](imgs/checking-buttons/fix/2-pointer-middle.jpg)
 
 After the click on the lower left of the brakes button:
 
-![After the click on the lower left of the brakes button, with this mod](imgs/checking-buttons/fix/3-click-brakes-lower-left.jpg)
+![After the click on the lower left of the brakes button, with this fix](imgs/checking-buttons/fix/3-click-brakes-lower-left.jpg)
 
 After the click on its middle:
 
-![After the click on its middle, with this mod](imgs/checking-buttons/fix/4-click-brakes-middle.jpg)
+![After the click on its middle, with this fix](imgs/checking-buttons/fix/4-click-brakes-middle.jpg)
 
 After the second click on its lower left:
 
-![After the second click on its lower left, with this mod](imgs/checking-buttons/fix/5-click-brakes-lower-left-again.jpg)
+![After the second click on its lower left, with this fix](imgs/checking-buttons/fix/5-click-brakes-lower-left-again.jpg)
 
 After the click on the lower left of the lights button:
 
-![After the click on the lower left of the lights button, with this mod](imgs/checking-buttons/fix/6-click-lights-lower-left.jpg)
+![After the click on the lower left of the lights button, with this fix](imgs/checking-buttons/fix/6-click-lights-lower-left.jpg)
 
 After the click on the lower left of the gear button:
 
-![After the click on the lower left of the gear button, with this mod](imgs/checking-buttons/fix/7-click-gear-lower-left.jpg)
+![After the click on the lower left of the gear button, with this fix](imgs/checking-buttons/fix/7-click-gear-lower-left.jpg)
 
 </details>

@@ -1,18 +1,18 @@
 # The fix: autostruts set up on the original layout
 
-Part of [Auto Strut Fix](README.md). How this mod makes every autostrut built in flight hold the
-vessel's original shape, why it does it that way by default, and the other ways it offers.
+Part of [No More Workarounds](../../../README.md), [Auto Strut Fix](README.md). How this fix makes every autostrut built
+in flight hold the vessel's original shape, why it does it that way by default, and the other ways it offers.
 
 ## Three modes
 
-The mod has three modes, one or the other, set by `mode` in `PluginData/settings.cfg` and read when KSP
+The fix has three modes, one or the other, set by `mode` in `PluginData/settings.cfg` and read when KSP
 starts:
 
-- **`OriginalPose`.** The mod sets every autostrut up on the vessel's original shape. The stock joint is
+- **`OriginalPose`.** The fix sets every autostrut up on the vessel's original shape. The stock joint is
   left exactly as it is, limits and springs included, and the `AutoStrutDrift` patch of
   [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), which this replaces, is turned
   off.
-- **`TwistLimitKSPCF`.** The mod gives the twist of the autostruts `AutoStrutDrift` handles a proper range,
+- **`TwistLimitKSPCF`.** The fix gives the twist of the autostruts `AutoStrutDrift` handles a proper range,
   and leaves `AutoStrutDrift` on: `AutoStrutDrift` then brings the parts back by itself. This changes the
   game: the twist of those autostruts is then held by a spring, as their bending is, where stock holds it
   firmly (see [The culprit](the-culprit.md#what-fixing-the-limit-would-change)).
@@ -39,8 +39,8 @@ are checked the same way, in [Checking the culprit: a rollover](checking-the-cul
 
 ## How OriginalPose works
 
-The mod is one Harmony postfix on `Part.SecureAutoStrut`, the stock method that builds an autostrut, in
-[`Src/AutoStrutPose.cs`](../../../Src/OffRails/AutoStrut/AutoStrutPose.cs). For each new autostrut:
+The fix is one Harmony postfix on `Part.SecureAutoStrut`, the stock method that builds an autostrut, in
+[`Src/OffRails/AutoStrut/AutoStrutPose.cs`](../../../Src/OffRails/AutoStrut/AutoStrutPose.cs). For each new autostrut:
 
 1. it works out where the vessel's original layout (`Part.orgPos`, `Part.orgRot`) puts the part relative to
    the strut's anchor, the part the strut goes to;
@@ -65,10 +65,10 @@ Like `AutoStrutDrift`, it leaves alone an autostrut that goes through a robotic 
 ## How TwistLimit works
 
 A second postfix, on `PartJoint.SetJointLimits` itself, in
-[`Src/JointTwistLimit.cs`](../../../Src/OffRails/AutoStrut/JointTwistLimit.cs), does the same for every part joint KSP sets up, as
-it sets it up: attach joints, autostruts, robotic parts' autostruts included. A rigid attachment, whose
-motions are all locked, is left as it is. The joints that robotic parts and docking ports set up for their
-own motion have limits of their own, and are not touched.
+[`Src/OffRails/AutoStrut/JointTwistLimit.cs`](../../../Src/OffRails/AutoStrut/JointTwistLimit.cs), does the same for
+every part joint KSP sets up, as it sets it up: attach joints, autostruts, robotic parts' autostruts included. A rigid
+attachment, whose motions are all locked, is left as it is. The joints that robotic parts and docking ports set up for
+their own motion have limits of their own, and are not touched.
 
 ## Why TwistLimit is the default
 
@@ -86,15 +86,15 @@ keeps the stock joint exactly as it is, and is the mode to choose without KSP Co
 - In `OriginalPose` and `TwistLimitKSPCF` modes, an autostrut whose joint does not join the two parts' own
   rigidbodies, as when a robotic part stands in between, is left as stock builds it, as `AutoStrutDrift`
   does.
-- Nothing is saved: joints are built again at every load. Removing the mod gives the stock behaviour back
+- Nothing is saved: joints are built again at every load. Turning the fix off gives the stock behaviour back
   at the next load, `AutoStrutDrift` included.
 
 ## With KSP Community Fixes
 
-In `OriginalPose` mode, `AutoStrutDrift` and this mod would do the same job, on the same autostruts, and
-skip the same ones; `AutoStrutDrift` would run first and this mod would then rewrite everything it set up:
-its anchors, its axes, its target. It has nothing left to do, so the mod takes it off. KSP Community Fixes
-applies its patches once ModuleManager is done; when the main menu shows, before any flight, the mod
+In `OriginalPose` mode, `AutoStrutDrift` and this fix would do the same job, on the same autostruts, and
+skip the same ones; `AutoStrutDrift` would run first and this fix would then rewrite everything it set up:
+its anchors, its axes, its target. It has nothing left to do, so the fix takes it off. KSP Community Fixes
+applies its patches once ModuleManager is done; when the main menu shows, before any flight, the fix
 removes the postfix of `AutoStrutDrift` from `Part.SecureAutoStrut` (it is the only patch KSP Community
 Fixes puts there), and says so in `KSP.log`:
 
@@ -111,5 +111,5 @@ In the two twist limit modes, it leaves it on, and says so too:
 ```
 
 Without KSP Community Fixes, `OriginalPose` works the same: it sets the joint's anchors and target itself.
-The twist limit modes then have nothing to make work, and the mod warns about it in `KSP.log`. The mod is
+The twist limit modes then have nothing to make work, and the fix warns about it in `KSP.log`. The fix is
 built and measured with KSP Community Fixes installed, the base most players run.

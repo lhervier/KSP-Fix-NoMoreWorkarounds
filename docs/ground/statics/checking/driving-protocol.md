@@ -1,11 +1,11 @@
 # The protocol: the runway and the grass, while the world moves
 
-Part of [Terrain Precision Fix](../../README.md), [the statics](../README.md#checked), for [Checking the statics: driving on while the world moves](driving.md): how the runway deck and the
-grass beside it are read by [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight),
-at the same two spots, just before and just after the game moves its whole world. Nothing is loaded
-here — from the first line to the last, it is one single flight. The columns it fills are in
-[its window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md). The
-protocol is the same without this mod and with it.
+Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked), for [Checking the statics:
+driving on while the world moves](driving.md): how the runway deck and the grass beside it are read by [KSP Diag -
+Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), at the same two spots, just before and just after
+the game moves its whole world. Nothing is loaded here — from the first line to the last, it is one single flight. The
+columns it fills are in [its window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md).
+The protocol is the same without this fix and with it.
 
 It joins two other protocols. [The protocol: driving on while the world moves](../../terrain/checking/driving-protocol.md)
 reads the grass under a rover across a move of the world; its two instruments and the way it tells a
@@ -121,13 +121,13 @@ ground each moved on their own.
 
 ## Played by a script
 
-[`docs/statics/diag/automation/run-driving-runway.py`](../../../../ksp-auto-tests/ground/statics/automation/run-driving-runway.py) plays the protocol
+[`ksp-auto-tests/ground/statics/automation/run-driving-runway.py`](../../../../ksp-auto-tests/ground/statics/automation/run-driving-runway.py) plays the protocol
 above, step for step, and takes the screenshots. It drives KSP through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), a mod that answers requests sent to it over
 HTTP, from the computer KSP runs on only; and it needs nothing but Python 3 — no AI, no package to
 install. Anyone can read it top to bottom: it follows the four steps above in the same order.
 
-1. Install KSP-Util-MCPServer next to Diag TerrainHeight and Diag FloatingOrigin — and this mod, for the
+1. Install KSP-Util-MCPServer next to Diag TerrainHeight and Diag FloatingOrigin — and this fix, for the
    series with it — unzip [the save](../../../../ksp-auto-tests/ground/statics/checking/driving/driving-runway-kerbin.sfs.zip)
    into a sandbox game, start KSP and wait for the main menu.
 2. Run `python run-driving-runway.py --folder <your sandbox game> --moves 2 --out screenshots`. On

@@ -1,14 +1,14 @@
 # Checking transfers that obey crossfeed
 
-Part of [Resource Transfer Fix](README.md). In a game whose transfers obey crossfeed, the crossfeed of a
-docking port between a tanker and a ship is closed, then opened again. Do the transfer buttons leave the
-windows and come back, and do they work once back? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). In a game whose transfers obey
+crossfeed, the crossfeed of a docking port between a tanker and a ship is closed, then opened again. Do the transfer
+buttons leave the windows and come back, and do they work once back? Played without this fix, then with it.
 
 ## The install
 
 The same as for [filling a tank](checking-the-culprit-filling.md#the-install): KSP 1.12.5 with KSP
 Community Fixes 1.41.1, in French (*Sortie* is Out, *Entrée* is In, *Ergol liquide* is liquid fuel,
-*Oxydant* oxidizer), with Resource Transfer Fix 0.1.0 at `Debug` for *With this mod*, and
+*Oxydant* oxidizer), with Resource Transfer Fix at `Debug` for *With this fix*, and
 [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer) in both.
 
 ## The protocol
@@ -70,7 +70,7 @@ The FL-T200 full:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -86,23 +86,23 @@ The buttons leave and come back as on stock; the FL-T400 stops with the FL-T200.
 <p class="thumbs"><a href="imgs/checking-crossfeed/fix/1-crossfeed-on.jpg"><img src="imgs/checking-crossfeed/fix/1-crossfeed-on.jpg" width="96"></a> <a href="imgs/checking-crossfeed/fix/2-crossfeed-off.jpg"><img src="imgs/checking-crossfeed/fix/2-crossfeed-off.jpg" width="96"></a> <a href="imgs/checking-crossfeed/fix/3-crossfeed-on-again.jpg"><img src="imgs/checking-crossfeed/fix/3-crossfeed-on-again.jpg" width="96"></a> <a href="imgs/checking-crossfeed/fix/4-tank-full.jpg"><img src="imgs/checking-crossfeed/fix/4-tank-full.jpg" width="96"></a></p>
 
 <details>
-<summary>The four screenshots, with this mod</summary>
+<summary>The four screenshots, with this fix</summary>
 
 Both windows open:
 
-![Both windows open, with this mod](imgs/checking-crossfeed/fix/1-crossfeed-on.jpg)
+![Both windows open, with this fix](imgs/checking-crossfeed/fix/1-crossfeed-on.jpg)
 
 Crossfeed disabled:
 
-![Crossfeed disabled, with this mod](imgs/checking-crossfeed/fix/2-crossfeed-off.jpg)
+![Crossfeed disabled, with this fix](imgs/checking-crossfeed/fix/2-crossfeed-off.jpg)
 
 Crossfeed enabled again:
 
-![Crossfeed enabled again, with this mod](imgs/checking-crossfeed/fix/3-crossfeed-on-again.jpg)
+![Crossfeed enabled again, with this fix](imgs/checking-crossfeed/fix/3-crossfeed-on-again.jpg)
 
 The FL-T200 full:
 
-![The FL-T200 full, with this mod](imgs/checking-crossfeed/fix/4-tank-full.jpg)
+![The FL-T200 full, with this fix](imgs/checking-crossfeed/fix/4-tank-full.jpg)
 
 </details>
 
@@ -131,7 +131,7 @@ they come back together, paired, when it closes:
 [KSPDiagResourceTransfer] #43058 B LiquidFuel: In → None
 ```
 
-With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/crossfeed/fix/KSP.log.gz)), the same until the end, where both stop:
+With this fix ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/crossfeed/fix/KSP.log.gz)), the same until the end, where both stop:
 
 ```
 [KSPDiagResourceTransfer] #40171 A LiquidFuel: None → Out
@@ -140,7 +140,7 @@ With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/cro
 [KSPDiagResourceTransfer] #43467 B LiquidFuel: In → None
 ```
 
-The mod adds no pairing here, and writes one line, when the FL-T200 is full:
+The fix adds no pairing here, and writes one line, when the FL-T200 is full:
 
 ```
 [KSPFixResourceTransfer] [DEBUG] Stopped the LiquidFuel transfer out of fuelTank 1000009: no tank takes from it any more
@@ -149,5 +149,5 @@ The mod adds no pairing here, and writes one line, when the FL-T200 is full:
 ## What the measurements say
 
 With transfers that obey crossfeed, closing the crossfeed of a docking port takes the transfer buttons away
-from both sides, and opening it brings them back paired, on stock as with this mod. The mod changes nothing
+from both sides, and opening it brings them back paired, on stock as with this fix. The fix changes nothing
 in that; it only stops the tanker once the ship's tank is full.

@@ -1,11 +1,12 @@
 # Real Solar System: a CommNet ground station
 
-Part of [Terrain Precision Fix](../../../README.md), [the statics](../../README.md#non-regression-tests): one non-regression test, on Real Solar System.
+Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+non-regression test, on Real Solar System.
 
 **Status: checked, no problem — the CommNet ground station of Kourou, added by Real Solar System, is taken
 out of its sphere when a craft comes within 27.5 km of it and put back without error, and CommNet keeps
 linking the craft to it.** The distance of that link holds still while the craft stands, and goes down by
-the distance the craft drives, across the moment this mod takes the station out.
+the distance the craft drives, across the moment this fix takes the station out.
 
 ## Why
 
@@ -13,10 +14,10 @@ Kopernicus lets a planet pack add statics of its own to a body: a `City2` node i
 `PQS` builds a stock `PQSCity2` under the body's terrain sphere (`Configuration/ModLoader/City2.cs`), the
 kind of static the sites of Making History are. A `City2Extended` node builds a `PQSCity2Extended`, which
 overrides only `OnSetup` and `OnUpdateFinished`, both calling the stock ones first, so the patches of this
-mod on the methods of `PQSCity2` run on it too.
+fix on the methods of `PQSCity2` run on it too.
 
 Real Solar System adds 63 of them to Earth (`RSS_CommNet_Stations.cfg`): its CommNet ground stations, such
-as Woomera, Jiuquan or Kourou, each with `commnetStation = True`. In flight, this mod takes such a static out
+as Woomera, Jiuquan or Kourou, each with `commnetStation = True`. In flight, this fix takes such a static out
 of its sphere as it does the KSC ([The fix: the statics](../../the-fix.md)): when a craft comes within
 27.5 km of it, that is the largest distance at which KSP keeps a craft loaded, 22.5 km, plus 5 km for the
 extent of the largest statics. It puts it back under its sphere beyond 30.25 km, 10 % farther, when the
@@ -40,7 +41,7 @@ here: no player sees it or touches it, and CommNet, the one thing it does for a 
 
 [`station-kourou-rss.sfs.zip`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/a-commnet-ground-station/station-kourou-rss.sfs.zip): a rover on Earth, landed at latitude
 5.23899°, longitude −53.01984°, facing east, 27.83 km due west of the ground station of Kourou (latitude
-5.23938°, longitude −52.768487°), so a little beyond the 27.5 km at which this mod takes the station out.
+5.23938°, longitude −52.768487°), so a little beyond the 27.5 km at which this fix takes the station out.
 
 It was made in four steps: a rover launched from the launch site of Kourou, which
 [KSCSwitcher](https://github.com/KSP-RO/KSCSwitcher) offers with Real Solar System; moved about 28.9 km
@@ -51,21 +52,22 @@ station of Kourou is the only static near the rover.
 ## The protocol
 
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, Kopernicus 248, Modular Flight
-Integrator, KSPTextureLoader, Real Solar System 20.1.3.0 and its textures, and this mod with
+Integrator, KSPTextureLoader, Real Solar System 20.1.3.0 and its textures, and this fix with
 `logLevel = Debug` in its settings, so that `KSP.log` shows each static it takes out of its sphere and puts
 back.
 
 1. Unzip `station-kourou-rss.sfs.zip` into the folder of a game under `saves`, and load it.
 2. Open the part action window of the rover's cabin and read the distance of the first CommNet hop.
 3. Drive the rover due east, a little more than 500 m, to 27.3 km of the station; by hand, or with
-   [`docs/statics/diag/automation/run-station-approach.py`](../../../../../ksp-auto-tests/ground/statics/automation/run-station-approach.py), which
+   [`ksp-auto-tests/ground/statics/automation/run-station-approach.py`](../../../../../ksp-auto-tests/ground/statics/automation/run-station-approach.py), which
    drives it there at 2 m/s through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) and prints
    the length of the first hop before and after.
 4. Stopped, open the part action window again and read the distance; open it once more a little later.
 
 *What should happen.*
 
-*The log lines quoted on this page come from runs of an earlier version of this mod, when its log prefix was `[TerrainPrecisionFix]`; it is now `[KSPFixTerrainPrecision]`.*
+*The log lines quoted on this page come from runs of an earlier version of this fix, when its log prefix was
+`[TerrainPrecisionFix]`; it is now `[NMW/Statics]`.*
 
 - When the save is loaded, `KSP.log` says nothing of the station: at 27.83 km, it stays under its sphere.
 - Somewhere around 27.5 km, `KSP.log` shows it taken out:
@@ -91,7 +93,7 @@ back.
 
 ## The readings
 
-Two sessions with this mod. The distance is the one the part action window of the rover's cabin shows for
+Two sessions with this fix. The distance is the one the part action window of the rover's cabin shows for
 the first hop, rounded to 100 m. The station is under its sphere before the rover crosses 27.5 km, and out
 of it after. Log: [`station-kourou-rss-fix.log.gz`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/a-commnet-ground-station/station-kourou-rss-fix.log.gz).
 
@@ -121,6 +123,6 @@ out on the last leg, corrected by 619.24 mm.
 | After the crossing, after the third leg | out of it | 27.3 km |
 
 *Not covered:* a static added by a planet pack that a player sees or touches, with a real model or
-colliders, where this mod would also have to keep the static in its place: none is known so far; the
+colliders, where this fix would also have to keep the static in its place: none is known so far; the
 station put back beyond 30.25 km while driving away (only seen when the flight scene closes); and the
-CommNet link without this mod, which this test does not need: it checks that this mod breaks nothing.
+CommNet link without this fix, which this test does not need: it checks that this fix breaks nothing.

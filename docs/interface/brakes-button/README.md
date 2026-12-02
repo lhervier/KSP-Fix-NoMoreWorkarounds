@@ -1,22 +1,17 @@
 # Brakes Button Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
 A fix for stock KSP 1.12, kept as small as possible: one Harmony patch, which puts one component on the
-altimeter, in one source file. It is a mod of its own, built on top of
+altimeter, in one source file. It is built on top of
 [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
 Here is what it fixes:
 
 > **In flight, a click on the lower left of the brakes button, right of the altimeter at the top of the
 > screen, does nothing.** The button shows there, but the altimeter's frame, drawn over it and transparent
 > there, takes the click. The button only responds further right.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named on this page, every check
-below is read on screenshots of the game, taken by a public script that plays its protocol, and the fix is
-one source file you can read in a few minutes.
 
 ## Why it matters
 
@@ -41,7 +36,7 @@ in a hurry, the click that should hold the craft still is lost.
 
 <img src="imgs/why-it-matters/click-brakes-middle.jpg" width="640" alt="After a click on the middle of the brakes button: the brakes are on">
 
-*KSP 1.12.5 without this mod, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
+*KSP 1.12.5 without this fix, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
 1.41.1, in French, in a 1280 × 720 window, interface at 100 %, a small capsule on the launch pad. Screenshots
 do not show the mouse cursor: it is drawn where it was. The four close-ups are cropped from the top of the
 screen around the buttons and zoomed. First, the mouse rests on the lower left of the brakes button, a quarter
@@ -58,7 +53,7 @@ frame gets the click first.
 
 <img src="imgs/culprit/frame-over-buttons.jpg" width="640" alt="The altimeter with a red rectangle around its frame, whose right edge crosses the left of the brakes button">
 
-*The same game as in [Why it matters](#why-it-matters), without this mod, the pointer resting in the middle of
+*The same game as in [Why it matters](#why-it-matters), without this fix, the pointer resting in the middle of
 the screen. The red rectangle, drawn on the screenshot, is where the frame lies under the pointer: the pointer
 moved along a row 40 pixels from the top and down a column through the altimeter, with the mouse tools of
 KSP-Util-MCPServer, which list the objects under it, as the [script of the checks](checking-buttons.md)
@@ -83,10 +78,10 @@ drawer; the rectangle is drawn up to it.*
 
 ## The fix: the frame lets clicks through where it does not show
 
-One patch, with its own switch in [Settings](#settings), on by default. Nothing is saved; removing the mod
+One patch, with its own switch in [Settings](#settings), on by default. Nothing is saved; turning the fix off
 gives the stock behaviour back at once.
 
-- **`BrakesButton`.** After `AltimeterSliderButtons.Start`, the mod puts a component on the
+- **`BrakesButton`.** After `AltimeterSliderButtons.Start`, the fix puts a component on the
   frame that implements `ICanvasRaycastFilter`. Before an image takes a click, Unity asks every such filter on
   the image and on its parents (`Graphic.Raycast`), so the one component answers for the whole frame, its
   gauges and its drawer included. It turns a click down at one point only: where a brakes, lights or gear
@@ -94,7 +89,7 @@ gives the stock behaviour back at once.
   else, the frame takes clicks as on stock: over the altimeter, over the parts of the plates the frame covers,
   over the whole drawer while it is open.
 - **What "shows" means.** At that point, every image of the frame is transparent (its alpha, colour included,
-  below one half) or does not reach it. The mod reads the alpha of each sprite the frame draws once, by drawing
+  below one half) or does not reach it. The fix reads the alpha of each sprite the frame draws once, by drawing
   its texture into a render texture and reading it back, and maps the point to the sprite as
   `Image.IsRaycastLocationValid` does for its own test. Text, and images sliced or tiled, are taken as opaque
   over their whole rectangle, as stock takes their clicks.
@@ -114,14 +109,14 @@ to them the clicks on the frame's background, left of the lights and gear plates
 
 In flight, the brakes button is hovered and clicked on its lower left and on its middle, then the lights and
 gear buttons on their lower left. On stock, the lower left of the brakes button neither lights up nor takes
-clicks; with this mod, it does both, and the other buttons respond as on stock.
+clicks; with this fix, it does both, and the other buttons respond as on stock.
 
 **→ Full chapter: [Checking the three buttons](checking-buttons.md)**
 
 ## Checked: the altimeter's drawer
 
 The drawer is opened from the top of the screen, the part of the brakes button it covers is clicked, then its
-middle, then *Space Center*. On stock as with this mod, the drawer opens, the covered part keeps the click, and
+middle, then *Space Center*. On stock as with this fix, the drawer opens, the covered part keeps the click, and
 *Space Center* opens the space centre.
 
 **→ Full chapter: [Checking the altimeter's drawer](checking-drawer.md)**
@@ -129,14 +124,14 @@ middle, then *Space Center*. On stock as with this mod, the drawer opens, the co
 ## Checked: the IVA and map views
 
 The IVA view, then the map view, are entered and left, and the lower left of the brakes button clicked after
-each. On stock, both clicks do nothing; with this mod, both toggle the brakes.
+each. On stock, both clicks do nothing; with this fix, both toggle the brakes.
 
 **→ Full chapter: [Checking the IVA and map views](checking-views.md)**
 
 ## Checked: a kerbal on EVA
 
 On EVA, the lights button toggles the kerbal's lamp. The buttons protocol is played again with a kerbal on EVA
-as the active vessel. On stock, the lower left of the brakes button does not respond; with this mod, it does,
+as the active vessel. On stock, the lower left of the brakes button does not respond; with this fix, it does,
 and on both the lamp follows the lights button.
 
 **→ Full chapter: [Checking a kerbal on EVA](checking-eva.md)**
@@ -144,20 +139,20 @@ and on both the lamp follows the lights button.
 ## Checked: KSP Community Fixes with the altimeter moved
 
 With KSPCF's altimeter moved right, the buttons and views protocols are played again. On stock, the lower left
-of the brakes button still does not respond; with this mod, it does, before and after the views.
+of the brakes button still does not respond; with this fix, it does, before and after the views.
 
 **→ Full chapter: [Checking KSP Community Fixes with the altimeter moved](checking-altimeter-moved.md)**
 
 ## Checked: other interface scales
 
 The buttons protocol is played again with the interface at 150 %, then with the altimeter alone at 80 %. Each
-time, the lower left of the brakes button does not respond on stock, and responds with this mod.
+time, the lower left of the brakes button does not respond on stock, and responds with this fix.
 
 **→ Full chapter: [Checking other interface scales](checking-interface-scales.md)**
 
 ## Checked: Map Filter Fix
 
-[Map Filter Fix](https://github.com/lhervier/KSP-Fix-MapFilter) also changes what takes clicks at the top of
+[Map Filter Fix](../map-filter/README.md) also changes what takes clicks at the top of
 the screen. With both mods, the buttons and drawer protocols, and Map Filter Fix's own map view protocol, give
 the results each mod gives alone.
 
@@ -165,14 +160,14 @@ the results each mod gives alone.
 
 ## Work in progress
 
-What a player would see if this mod broke something, and how to try it by hand, with the mod and without:
+What a player would see if this fix broke something, and how to try it by hand, with the fix and without:
 
-- **Other screen sizes.** Only a 1280 × 720 window was played. If the mod broke there, a click on the plates
+- **Other screen sizes.** Only a 1280 × 720 window was played. If the fix broke there, a click on the plates
   would do nothing, or a click on the altimeter would toggle a button. In full screen at 1920 × 1080, hover and
   click the lower left of the brakes button, then the altimeter's gauge just left of it, then open the drawer
   and click *Recover*.
 - **A mission of Making History that forbids recovery.** The game then moves *Recover* out of the drawer. If
-  the mod broke it, the drawer would not open, or *Space Center* would not respond. In such a mission, open the
+  the fix broke it, the drawer would not open, or *Space Center* would not respond. In such a mission, open the
   drawer and click *Space Center*.
 - **Other mods that change the top of the screen.** A mod that moves, rescales or redraws the altimeter, or
   adds buttons next to it, could change what shows over the plates. With such a mod installed, hover and click

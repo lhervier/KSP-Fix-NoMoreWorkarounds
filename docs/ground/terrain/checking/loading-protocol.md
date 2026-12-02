@@ -1,12 +1,11 @@
 # The protocol: loading the same save
 
-Part of [Terrain Precision Fix](../../README.md), [the ground](../README.md#checked), for [Checking the ground: loading the same save](loading.md): how the craft that
-comes back with a save is read, step by step, by
-[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are
-in [its window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md).
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside,
-records at the same moments: [The ground under the craft](#the-ground-under-the-craft).
-The protocol is the same without this mod and with it.
+Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [Checking the ground:
+loading the same save](loading.md): how the craft that comes back with a save is read, step by step, by [KSP Diag -
+Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). The columns it fills are in [its
+window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md). [KSP Diag - Terrain
+Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the same moments: [The
+ground under the craft](#the-ground-under-the-craft). The protocol is the same without this fix and with it.
 
 ## The save
 
@@ -69,7 +68,7 @@ otherwise was taken somewhere else: a craft that jumped or tipped over came to r
 
 ## Played by a script
 
-[`docs/ground/diag/automation/run-loading.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-loading.py) plays the protocol above, on
+[`ksp-auto-tests/ground/terrain/automation/run-loading.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-loading.py) plays the protocol above, on
 [a save already made](../../../../ksp-auto-tests/ground/terrain/README.md#the-loading-protocol), and takes the screenshots. It drives
 KSP through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), a mod that answers requests
 sent to it over HTTP, from the computer KSP runs on only; and it needs nothing but Python 3 — no AI, no
@@ -83,7 +82,7 @@ Earth, on `reload-moon-rss-resave.sfs` and `reload-earth-rss-resave.sfs`, a caps
 tank; these load only on the install described in
 [the checks of the ground](../README.md#checked).
 
-1. Install KSP-Util-MCPServer next to both instruments — and this mod, for the series with it — copy the
+1. Install KSP-Util-MCPServer next to both instruments — and this fix, for the series with it — copy the
    save into a sandbox game, start KSP and wait for the main menu.
 2. Run `python run-loading.py --folder <your sandbox game> --save reload-kerbin-2parts --loads 6 --out screenshots`.
 

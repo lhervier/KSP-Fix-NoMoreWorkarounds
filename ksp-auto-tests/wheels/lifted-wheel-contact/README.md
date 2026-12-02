@@ -1,8 +1,9 @@
 # The runs: Lifted Wheel Contact
 
-Part of [No More Workarounds](../../../README.md), [Lifted Wheel Contact](../../../docs/wheels/lifted-wheel-contact/README.md):
-the script, its output and the `KSP.log` of every session ([filtered](../../common/ground/README.md)), on stock, with
-this mod and this fix turned off, and with this mod as installed. The script is in [`automation/`](automation).
+Part of [No More Workarounds](../../../README.md),
+[Lifted Wheel Contact](../../../docs/wheels/lifted-wheel-contact/README.md): the script, its output and the `KSP.log` of
+every session ([filtered](../../common/ground/README.md)), on stock, with this mod and this fix turned off, and with
+this mod as installed. The script is in [`automation/`](automation).
 
 KSP 1.12.5 on Windows, played in French, `GameData` holding Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 KSP-Util-MCPServer, and this mod or not. Each configuration is a single session of KSP.

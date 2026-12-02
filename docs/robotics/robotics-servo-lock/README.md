@@ -1,10 +1,12 @@
 # Robotics Servo Lock Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: one Harmony prefix, in one source file. It is a mod of its own,
-checked on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run,
-and it does not need it. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: one Harmony prefix, in one source file. It is checked on top of
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run, and it does not
+need it. Here is what it fixes:
 
 > **A hinge that stands still can refuse to lock.** Near 90°, a G-00 or G-11 hinge that does not move at all, as far
 > as the eye can tell, is still taken for a moving one: the *Locked* switch of its part action window does nothing, the
@@ -12,19 +14,13 @@ and it does not need it. Here is what it fixes:
 
 <img src="imgs/robotics-servo-lock.gif" width="640" alt="A small rover on the runway, the part action window of the G-00 hinge on the front of its cabin open; the target angle is raised from 0 to 90 and the hinge raises a tank upright; current angle 89.9; the Locked switch is clicked several times and stays at No, while the electric charge drawn by the hinge changes from one moment to the next">
 
-*KSP 1.12 with KSP Community Fixes, without this mod, the protocol of [In the part action window](#in-the-part-action-window).
+*KSP 1.12 with KSP Community Fixes, without this fix, the protocol of [In the part action window](#in-the-part-action-window).
 The game is in French in these GIFs: in the part action window, "Angle cible" reads "Target angle", "Angle actuel"
 "Current angle", "Verrouillé : Non" "Locked: No" and "Charge électrique" "Electric charge".*
 
 KSP reads the angle of these two hinges from Euler angles, and near 90° that reading jumps back and forth by a few
-hundredths of a degree while the hinge stands still. See [The culprit](#the-culprit). This mod reads the same angle
+hundredths of a degree while the hinge stands still. See [The culprit](#the-culprit). This fix reads the same angle
 from the hinge's rotation instead.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-is one prefix, in one source file you can read in a few minutes.
 
 ## Why it matters
 
@@ -104,19 +100,19 @@ Copy it into the `Ships\SPH` folder of the game.
    Wait a few seconds, until it stands still.
 3. Click **Locked**.
 
-Without this mod, if *Current angle* reads 90.0 at step 2 and the *Electric charge* line stays at 0, the hinge did
+Without this fix, if *Current angle* reads 90.0 at step 2 and the *Electric charge* line stays at 0, the hinge did
 not go past 90° and will lock: revert to launch and start again. It may take a few launches.
 
-| Without this mod | With this mod |
+| Without this fix | With this fix |
 |---|---|
-| <img src="imgs/robotics-servo-lock.gif" width="400" alt="The rover on the runway, the part action window of the hinge open: the target angle is raised from 0 to 90 and the hinge raises the tank upright; current angle 89.9; Locked is clicked several times and stays at No, the electric charge changes from one moment to the next"> | <img src="imgs/robotics-servo-lock-modded.gif" width="400" alt="The same rover with this mod: the target angle is raised from 0 to 90 and the hinge raises the tank upright; current angle 90.0, electric charge 0; Locked is clicked once and turns to Yes"> |
+| <img src="imgs/robotics-servo-lock.gif" width="400" alt="The rover on the runway, the part action window of the hinge open: the target angle is raised from 0 to 90 and the hinge raises the tank upright; current angle 89.9; Locked is clicked several times and stays at No, the electric charge changes from one moment to the next"> | <img src="imgs/robotics-servo-lock-modded.gif" width="400" alt="The same rover with this fix: the target angle is raised from 0 to 90 and the hinge raises the tank upright; current angle 90.0, electric charge 0; Locked is clicked once and turns to Yes"> |
 
 *Steps 2 and 3; same vessel, same steps. The game is in French: see the translation under the first GIF of this page.*
 
-- **Without this mod:** *Current angle* reads 89.9, nothing moves, and the *Electric charge* line shows the hinge
+- **Without this fix:** *Current angle* reads 89.9, nothing moves, and the *Electric charge* line shows the hinge
   drawing power, a value that changes from one moment to the next. **Locked** stays at *No*; clicked again and again,
   it may end up turning to *Yes*.
-- **With this mod:** *Current angle* reads 90.0, or 90.1, the true angle, no longer folded back below 90, and the
+- **With this fix:** *Current angle* reads 90.0, or 90.1, the true angle, no longer folded back below 90, and the
   *Electric charge* line reads 0. **Locked** turns to *Yes* at the first click.
 
 **By script.** [run-hinge-rover.py](../../../ksp-auto-tests/robotics/robotics-servo-lock/automation/run-hinge-rover.py) plays the same steps through
@@ -130,15 +126,15 @@ python run-hinge-rover.py --folder <your sandbox game> --out out
 
 It plays ten launches, reverting to launch between them. At each, it clicks **Locked** once a second until it turns
 to *Yes*, ten clicks at most, and counts the clicks. It takes a screenshot, prints a line per launch and a list of
-checks, each PASS or FAIL, then exits with 0 when all pass, 1 otherwise. The check marked (fix) is what this mod
+checks, each PASS or FAIL, then exits with 0 when all pass, 1 otherwise. The check marked (fix) is what this fix
 promises.
 
-One run without this mod, one with it. *Current angle* and *Electric charge* as the part action window shows them
+One run without this fix, one with it. *Current angle* and *Electric charge* as the part action window shows them
 once the tank stands still (the largest of six readings over two seconds for the charge: the line reads 0 now and
 then even when the hinge draws power); clicks on **Locked** until it turned to *Yes* ("> 10": still *No* after ten
 clicks):
 
-| Launch | Without this mod: *Current angle* | *Electric charge* | Clicks | With this mod: *Current angle* | *Electric charge* | Clicks |
+| Launch | Without this fix: *Current angle* | *Electric charge* | Clicks | With this fix: *Current angle* | *Electric charge* | Clicks |
 |---|---|---|---|---|---|---|
 | 1 | 90.0 | 0 | 1 | 90.0 | 0 | 1 |
 | 2 | **89.9** | 0 | **> 10** | 90.0 | 0 | 1 |
@@ -151,7 +147,7 @@ clicks):
 | 9 | 90.0 | 0 | 1 | 90.0 | 0 | 1 |
 | 10 | 90.0 | 0 | 1 | 90.0 | 0 | 1 |
 
-Without this mod, four launches out of ten left the hinge past 90°, read 89.9: none of them locked in ten clicks.
+Without this fix, four launches out of ten left the hinge past 90°, read 89.9: none of them locked in ten clicks.
 With it, every launch locked at the first click, and the run ended with:
 
 ```
@@ -177,11 +173,11 @@ game.
 Wait between unlocking and locking: KSP judges the motion of the hinge on its last 20 physics steps, and a hinge
 locked a moment ago has not moved during them.
 
-- **Without this mod:** it depends on the launch. On some, every attempt locks the hinge: the tank pushes it past 90°,
+- **Without this fix:** it depends on the launch. On some, every attempt locks the hinge: the tank pushes it past 90°,
   far enough for its reading to hold still, and its part action window, opened afterwards, reads 89.5. Revert to
   launch and start again. On the others, attempts are refused, most of them, press after press: a message says that
   the robotic part cannot be locked because the servo is moving, and the hinge stays unlocked.
-- **With this mod:** every attempt locks the hinge, on every launch. Its part action window, opened at the end,
+- **With this fix:** every attempt locks the hinge, on every launch. Its part action window, opened at the end,
   shows it locked, at 90.0, or a little past 90 when the tank pushed it there: 90.5 rather than 89.5.
 
 **By script.** [run-hinge-lock.py](../../../ksp-auto-tests/robotics/robotics-servo-lock/automation/run-hinge-lock.py) plays the same steps through
@@ -197,13 +193,13 @@ python run-hinge-lock.py --folder <your sandbox game> --out out
 It plays ten launches, reverting to launch between them. At each, it locks the hinge five times, pressing **1** once
 a second until no message refuses it, ten presses at most, and counts the presses. It takes a screenshot, prints a
 line per attempt and a list of checks, each PASS or FAIL, then exits with 0 when all pass, 1 otherwise. The check
-marked (fix) is what this mod promises.
+marked (fix) is what this fix promises.
 
-One run without this mod, one with it. Presses on **1** until the hinge locked, for each of the five attempts of a
+One run without this fix, one with it. Presses on **1** until the hinge locked, for each of the five attempts of a
 launch ("> 10": still refused after ten presses), and *Current angle* in the part action window opened at the end
 of the tenth launch:
 
-| Launch | Without this mod | With this mod |
+| Launch | Without this fix | With this fix |
 |---|---|---|
 | 1 | 1, 1, 1, 1, 1 | 1, 1, 1, 1, 1 |
 | 2 | 1, 1, 1, 1, 1 | 1, 1, 1, 1, 1 |
@@ -217,11 +213,11 @@ of the tenth launch:
 | 10 | 1, 1, 1, 1, 1 | 1, 1, 1, 1, 1 |
 | *Current angle* at the end | 89.5 | 90.5 |
 
-Without this mod, three launches out of ten showed the problem, with 9 attempts out of their 15 refused at least
+Without this fix, three launches out of ten showed the problem, with 9 attempts out of their 15 refused at least
 once, two of them still refused after ten presses. Each refused press put the message on the screen (the game in
 French: "Impossible de verrouiller la pièce robotisée, le servomoteur est en mouvement."). On the other seven
 launches, every attempt locked; at the end of the tenth, the window reads 89.5: the tank had pushed the hinge past
-90°, far enough for its reading to hold still. With this mod, every attempt of every launch locked at the first press, and the run ended with:
+90°, far enough for its reading to hold still. With this fix, every attempt of every launch locked at the first press, and the run ended with:
 
 ```
 PASS the hinge stands at 90, its window opened at the end (Current angle 90.5)
@@ -231,14 +227,14 @@ PASS (fix) every attempt locks the hinge at the first press (launch 1: 1, 1, 1, 
 
 ### Away from 90°
 
-The hinge locks as on stock, where it stands. With this mod, on the **Hinge-Lock** vessel: with the target angle
+The hinge locks as on stock, where it stands. With this fix, on the **Hinge-Lock** vessel: with the target angle
 set to 45° in the part action window and the hinge locked there, *Current angle* reads 45.1 before and after the lock;
 with the target set to −60°, the window closed and the hinge locked with **1**, the window reopened reads −60.1 and
 *Locked*.
 
 ### In the log
 
-At `Debug` (see [Settings](#settings)), `KSP.log` gets one line for each robotic part the mod reads, the first time it
+At `Debug` (see [Settings](#settings)), `KSP.log` gets one line for each robotic part the fix reads, the first time it
 reads it:
 
 ```
@@ -247,7 +243,7 @@ reads it:
 
 ## The fix
 
-One prefix, with its switch in [Settings](#settings), on by default. Nothing is saved; removing the mod gives the
+One prefix, with its switch in [Settings](#settings), on by default. Nothing is saved; turning the fix off gives the
 stock behaviour back at once.
 
 - **`RoboticsServoLock`.** A prefix on `BaseServo.currentTransformAngle`, for a robotic part whose main axis is X. It reads
@@ -269,28 +265,28 @@ hinge folded back past 90°, or locked by an action group, would still be refuse
 ## Other mods
 
 - **[EasyRobotics](https://github.com/KSPModStewards/EasyRobotics)**, an inverse kinematics controller for the
-  Breaking Ground servos, reads the angle of each hinge through `BaseServo.currentTransformAngle`, the method this mod
+  Breaking Ground servos, reads the angle of each hinge through `BaseServo.currentTransformAngle`, the method this fix
   patches: to rebuild the pose of the arm, to tell when a servo has reached its target (within 1°, and
   `transformRateOfMotion` below 0.2), and to hold a servo where it stands when tracking stops. Its author left a note
-  there: `// we probably want something a bit smarter here, BaseServo.IsMoving() ?`. With this mod, a G-00 or G-11
+  there: `// we probably want something a bit smarter here, BaseServo.IsMoving() ?`. With this fix, a G-00 or G-11
   hinge near 90° reads its true angle, steady and not folded back: EasyRobotics may well work better with it.
 
   Checked with [Hinge-EasyRobotics.craft](../../../ksp-auto-tests/robotics/robotics-servo-lock/Hinge-EasyRobotics.craft), EasyRobotics 1.0.0: the **Hinge-Lock** vessel of
   [With an action group](#with-an-action-group) with a KAL-1000 controller, its chain set to the hinge and the tank,
   constraint *Position*. Launched, **2** pressed, *Forward/Back* set to 2.22 m (the red target on the green effector,
   the hinge at 90°), *Tracking* on in *Continuous* mode, the hinge's window never opened: for a minute, *Status* reads
-  *Locked on target* all along, with this mod and without. EasyRobotics allows a servo four times the rate KSP allows
+  *Locked on target* all along, with this fix and without. EasyRobotics allows a servo four times the rate KSP allows
   before locking, which the jumps at 90° do not reach here: this arm shows no difference, the case of a hinge pushed
   past 90° is still to check (see [Work in progress](#work-in-progress)).
-- **Infernal Robotics Next** has servos of its own, which are not Breaking Ground servos: this mod does not touch them.
+- **Infernal Robotics Next** has servos of its own, which are not Breaking Ground servos: this fix does not touch them.
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
 - **An arm driven by [EasyRobotics](https://github.com/KSPModStewards/EasyRobotics)** whose hinge its load pushes
-  past 90°: without the mod, EasyRobotics reads the folded angle and rebuilds the arm a little off; with it, it should
+  past 90°: without the fix, EasyRobotics reads the folded angle and rebuilds the arm a little off; with it, it should
   read the true angle and lock on its target the same way.
 - **Robotic parts of other mods** whose main axis is X: they get the same reading; their lock and their angle should
   behave as a stock hinge's.

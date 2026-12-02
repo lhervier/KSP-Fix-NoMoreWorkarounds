@@ -1,7 +1,7 @@
 # Checking Map Filter Fix
 
-Part of [Brakes Button Fix](README.md).
-[Map Filter Fix](https://github.com/lhervier/KSP-Fix-MapFilter) fixes the tab of the map view's vessel
+Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md).
+[Map Filter Fix](../map-filter/README.md) fixes the tab of the map view's vessel
 filters, at the top of the screen, which the altimeter's open drawer reaches over in the map view. Both mods
 change what takes clicks at the top of the screen. The protocols of [the three buttons](checking-buttons.md)
 and of [the altimeter's drawer](checking-drawer.md), then Map Filter Fix's own map view protocol, are played
@@ -9,15 +9,15 @@ with both mods. Does each give the result it gives with its own mod alone?
 
 ## The install
 
-The same as for [the three buttons](checking-buttons.md#the-install), with Brakes Button Fix 0.1.0 and Map
-Filter Fix 0.1.0, both at `Debug`.
+The same as for [the three buttons](checking-buttons.md#the-install), with Brakes Button Fix and Map
+Filter Fix, both at `Debug`.
 
 ## The protocols
 
 - [The three buttons](checking-buttons.md#the-protocol) and [the altimeter's drawer](checking-drawer.md#the-protocol),
   with their save, [brakes-button.sfs](../../../ksp-auto-tests/interface/brakes-button/brakes-button.sfs), played by
   [run-buttons.py](../../../ksp-auto-tests/interface/brakes-button/automation/run-buttons.py), with `--protocol buttons`, then `--protocol drawer`.
-- Map Filter Fix's [map view protocol](https://github.com/lhervier/KSP-Fix-MapFilter/blob/main/docs/checking-map-view.md#the-protocol),
+- Map Filter Fix's [map view protocol](../map-filter/checking-map-view.md#the-protocol),
   with its own save, played by its own script, `run-filters.py --protocol map-view`. Its images are the top of
   the screen around the tab; an unchecked filter has a black icon.
 

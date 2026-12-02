@@ -1,12 +1,12 @@
 # A lander dropped onto its end-stops
 
-Part of [Suspension Bounce Fix](../../README.md), [End-Stop Slide](../README.md#checked):
-[a bottomed wheel hides its weight from the tyres](../a-bottomed-wheel-hides-its-weight-from-the-tyres.md), on landing legs rather than
-on wheels.
+Part of [No More Workarounds](../../../../README.md), [End-Stop Slide](../README.md#checked): [a bottomed wheel hides
+its weight from the tyres](../a-bottomed-wheel-hides-its-weight-from-the-tyres.md), on landing legs rather than on
+wheels.
 
 The LT-1 landing leg is the one stock wheel or leg whose collider sits off its part's centre (0.119 m lower). The game
 leaves that offset out when it works out how far a suspension is compressed: an LT-1 resting on its end-stop reads
-0.873 of its travel, never 1. This mod adds the offset back, so that it sees an LT-1 on its end-stop, and so does
+0.873 of its travel, never 1. This fix adds the offset back, so that it sees an LT-1 on its end-stop, and so does
 [KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension): it reads an LT-1 on its end-stop at 1.0,
 and counts it as bottomed out. It also records the game's vertical speed, as the gauge above the navball shows it, at
 every physics step: the fall figures below come from it.
@@ -18,18 +18,18 @@ pod, an OKTO2 probe core, four Z-100 batteries, an FL-T100 tank, empty, and a te
 1.2 t in all, hanging from three launch clamps, on soft springs, so that the lander ends up resting on its end-stops.
 Copy it into `Ships/SPH` of a sandbox game.
 
-The craft holds the soft springs twice. Without this mod, the game uses its own sliders, set by hand at their lowest
-(0.05). This mod hides those sliders and uses its own setting, saved with the craft: the one its suspension window
+The craft holds the soft springs twice. Without this fix, the game uses its own sliders, set by hand at their lowest
+(0.05). This fix hides those sliders and uses its own setting, saved with the craft: the one its suspension window
 makes in the SPH (open it from the toolbar, tick all four legs, keep Kerbin as the body, type a mass of 0.01 t, share
 the weight by the centre of mass, and press *Auto*).
 
 ## By hand
 
-Launch the craft on the runway: nothing to set, with this mod or without it. Wait for it to hang still, and stage:
+Launch the craft on the runway: nothing to set, with this fix or without it. Wait for it to hang still, and stage:
 the clamps let it go, and it falls 4.6 m onto its legs. Then watch it, and the navball's heading.
 
-Without this mod, the legs reach their end-stops, and the lander rests on them; but its feet read none of its weight:
-it slowly turns on itself, and slides. With this mod, it rests on its end-stops and stays still.
+Without this fix, the legs reach their end-stops, and the lander rests on them; but its feet read none of its weight:
+it slowly turns on itself, and slides. With this fix, it rests on its end-stops and stays still.
 
 ## By script
 
@@ -37,7 +37,7 @@ it slowly turns on itself, and slides. With this mod, it rests on its end-stops 
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), the springs as saved, lets it hang for 2 s,
 and stages, KSP Diag - Suspension recording from just before: the fall, the touch and the 3 s after. It then records
 KSP Diag - Suspension for 8 s more, the lander at rest. Its first lines say how to run it, and how to choose a
-configuration of this mod (its `settings.cfg`, KSP started again):
+configuration of this fix (its `settings.cfg`, KSP started again):
 
     python check.py lander-drop --folder <your sandbox game> --trials 3 --label stock
     python check.py lander-drop --folder <your sandbox game> --trials 3 --label modded
@@ -47,16 +47,16 @@ the sandbox game, under the same name, a copy of the craft without this mod's fo
 the rest unchanged.
 
 Played three times in each configuration, KSP 1.12.5, KSP Community Fixes,
-[Terrain Precision Fix](https://github.com/lhervier/KSP-Fix-TerrainPrecision),
-[KSP-Fix-AutoStrut](https://github.com/lhervier/KSP-Fix-AutoStrut) and
-[Physics Easing Fix](https://github.com/lhervier/KSP-Fix-PhysicsEasing), without
-[Parking Brake](https://github.com/jarosm/KSP-ParkingBrake), which this mod is not compatible with, the springs as
-saved: without this mod; with this mod and its default settings; with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and
+the [Ground](../../../ground/README.md) fixes,
+[Auto Strut Fix](../../../off-rails/auto-strut/README.md) and
+[Physics Easing Fix](../../../stock-workarounds/physics-easing/README.md), without
+[Parking Brake](https://github.com/jarosm/KSP-ParkingBrake), which this fix is not compatible with, the springs as
+saved: without this fix; with this fix and its default settings; with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and
 `enabled = false` in the `EndStopSlide` node in the mod's `settings.cfg`); and with Fixed Tuning and this fix (`enabled = false` in the `DamperBounce` node).
 The table gives the range of the three trials. The fall is read from the first recording, from the first physics step
 a leg touches the ground on; the rest from the second, the lander at rest.
 
-| | Without this mod | Fixed Tuning alone | Fixed Tuning and this fix | This mod |
+| | Without this fix | Fixed Tuning alone | Fixed Tuning and this fix | This fix |
 |---|---|---|---|---|
 | **The fall**: speed at the touch | 9.3 m/s | 9.3 m/s | 9.3 m/s | 9.3 m/s |
 | Speed it bounces back up at | 2.8 to 6.2 m/s | 5.6 and 5.8 m/s; 0.34 m/s | 0.12 to 0.34 m/s | 0.12 to 0.33 m/s |

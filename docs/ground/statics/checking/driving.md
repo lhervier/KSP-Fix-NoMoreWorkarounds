@@ -1,9 +1,9 @@
 # Checking the statics: driving on while the world moves
 
-Part of [Terrain Precision Fix](../../README.md), [the statics](../README.md#checked): the measurements that check [its culprit](../the-culprit.md), under a rover by the runway of the
-KSC while the game moves its whole world, on stock and with this mod, on Kerbin and on Earth in Real
-Solar System. The install and the instruments are described in
-[the checks of the statics](../README.md#checked).
+Part of [No More Workarounds](../../../../README.md), [the statics](../README.md#checked): the measurements that check
+[its culprit](../the-culprit.md), under a rover by the runway of the KSC while the game moves its whole world, on stock
+and with this fix, on Kerbin and on Earth in Real Solar System. The install and the instruments are described in [the
+checks of the statics](../README.md#checked).
 
 Every 500 m the craft you fly travels, KSP moves the floating origin back onto it, and with it the
 terrain sphere, which carries the runway of the KSC too. A rover alone by it reads a spot on the grass, G,
@@ -16,10 +16,10 @@ in the same install, played by its script,
 [`run-driving-runway.py`](../../../../ksp-auto-tests/ground/statics/automation/run-driving-runway.py); on Earth, Real Solar System is built without its runway fix, which keeps the floating origin from
 moving at 500 m once a craft has rolled onto the deck
 ([`rss-20.1.3-without-its-runway-fix.diff`](../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/rss-20.1.3-without-its-runway-fix.diff);
-see [Real Solar System: the runway fix](../non-regression/real-solar-system/the-runway-fix.md)). This mod corrects
+see [Real Solar System: the runway fix](../non-regression/real-solar-system/the-runway-fix.md)). This fix corrects
 the terrain and the statics separately, each with its own setting (`Terrain`, `Statics`), so on
 Kerbin the runway is read three ways: on stock, with the terrain fix alone, and with both. On Earth, on
-stock and with this mod as it is installed. Across each move, the mean of the lines after minus the mean
+stock and with this fix as it is installed. Across each move, the mean of the lines after minus the mean
 of the lines before.
 
 **→ Full chapter: [The protocol: the runway and the grass, while the world moves](driving-protocol.md)**
@@ -51,9 +51,9 @@ within a thousandth of a millimetre. In *Difference*, in millimetres:
 
 The first move, Diag FloatingOrigin then Diag TerrainHeight:
 
-![Without this mod, the first move, read by Diag FloatingOrigin](../imgs/checking/driving/stock-move1-diag3.png)
+![Without this fix, the first move, read by Diag FloatingOrigin](../imgs/checking/driving/stock-move1-diag3.png)
 
-![Without this mod, the first move, read by Diag TerrainHeight](../imgs/checking/driving/stock-move1-diag2.png)
+![Without this fix, the first move, read by Diag TerrainHeight](../imgs/checking/driving/stock-move1-diag2.png)
 
 The second move, in [`stock-move2-diag3.png`](../imgs/checking/driving/stock-move2-diag3.png)
 and [`stock-move2-diag2.png`](../imgs/checking/driving/stock-move2-diag2.png).
@@ -76,7 +76,7 @@ P, after the move, it stopped 9.7 m away, and that line is left out: P has one l
 
 ![With the terrain fix alone, the first move, read by Diag TerrainHeight](../imgs/checking/driving/terrain-only-move1-diag2.jpg)
 
-**With both fixes**, this mod as it is installed, the same script as on stock. The session is logged in
+**With both fixes**, this fix as it is installed, the same script as on stock. The session is logged in
 [`driving-runway-diag2-fix.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/driving/driving-runway-diag2-fix.log.gz), what the script
 printed in [`driving-runway-diag2-fix-script.txt`](../../../../ksp-auto-tests/ground/statics/checking/driving/driving-runway-diag2-fix-script.txt) and
 every line it recorded in
@@ -94,7 +94,7 @@ Across each move, in millimetres:
 |---|---|---|---|---|---|
 | on stock | 1 | **−231.864** | **−231.835** | +0.028 | 0.223 |
 | | 2 | **+34.188** | **+33.838** | −0.350 | 0.273 |
-| with this mod | 1 | +0.053 | +0.034 | −0.020 | 0.137 |
+| with this fix | 1 | +0.053 | +0.034 | −0.020 | 0.137 |
 | | 2 | +0.119 | −0.001 | −0.119 | 0.282 |
 
 **On stock**, one run, two moves, logged in
@@ -110,12 +110,12 @@ within two hundredths of a millimetre. In *Difference*, in millimetres:
 | 1 | +178.813, +178.829, +178.917 | −52.899, −53.122 | +4080.191, +4080.188 | +3848.372, +3848.336 |
 | 2 | −127.158, −127.109, −127.126 | −92.807, −93.080 | +3680.736, +3680.735 | +3714.574, +3714.573 |
 
-![On Earth, without this mod, the first move, read by Diag TerrainHeight](../imgs/checking/driving/earth-stock-move1-diag2.png)
+![On Earth, without this fix, the first move, read by Diag TerrainHeight](../imgs/checking/driving/earth-stock-move1-diag2.png)
 
 The other screenshots, read by both instruments, are `earth-stock-move*.png` in
-[`docs/statics/imgs/checking/driving/`](../imgs/checking/driving).
+[`docs/ground/statics/imgs/checking/driving/`](../imgs/checking/driving).
 
-**With this mod**, on the same save. The session is logged in
+**With this fix**, on the same save. The session is logged in
 [`driving-runway-earth-rss-diag2-fix.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/driving/driving-runway-earth-rss-diag2-fix.log.gz),
 what the script printed in
 [`driving-runway-earth-rss-diag2-fix-script.txt`](../../../../ksp-auto-tests/ground/statics/checking/driving/driving-runway-earth-rss-diag2-fix-script.txt)
@@ -123,13 +123,13 @@ and every line it recorded in
 [`driving-runway-earth-rss-diag2-fix-lines.json`](../../../../ksp-auto-tests/ground/statics/checking/driving/driving-runway-earth-rss-diag2-fix-lines.json).
 The rover stopped 13 to 16 cm from each spot, and G stood 475 to 477 m from the origin before each move;
 Diag FloatingOrigin reads a move of 500.0 m, to within three centimetres, on the first line after each. The log shows
-this mod taking the KSC out of its sphere once, as the save loads, and holding it there through both
+this fix taking the KSC out of its sphere once, as the save loads, and holding it there through both
 moves.
 
-![On Earth, with this mod, the first move, read by Diag TerrainHeight](../imgs/checking/driving/earth-fix-move1-diag2.jpg)
+![On Earth, with this fix, the first move, read by Diag TerrainHeight](../imgs/checking/driving/earth-fix-move1-diag2.jpg)
 
 The screenshots of every move by the runway, on Kerbin and on Earth, read by both instruments, are in
-[`docs/statics/imgs/checking/driving/`](../imgs/checking/driving).
+[`docs/ground/statics/imgs/checking/driving/`](../imgs/checking/driving).
 
 ## What the measurements say
 
@@ -144,6 +144,6 @@ move of the origin as it does through a loading.
 
 **On Earth, where a float's step is eight times larger, the same.** On stock, the deck and the grass
 move together, by −231.84 and +33.84 mm: a rover rolling on the runway is no better off than one on the
-grass, which moves by up to 243 mm across a move. With this mod, the deck moves by 0.034 mm at most, and
+grass, which moves by up to 243 mm across a move. With this fix, the deck moves by 0.034 mm at most, and
 the grass by 0.119 mm, within the spread of the lines taken at the same spot, 0.282 mm: the origin
 moves, and nothing under the rover does.

@@ -1,20 +1,21 @@
 # Parallax: loading a craft on the Mun
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#work-in-progress): one point of the work in progress, on Parallax.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#work-in-progress): one point of
+the work in progress, on Parallax.
 
 **Status: planned — the save of the Mun has to be made again with Parallax installed.** The Mun was
 played with the other worlds of
 [Parallax: loading a craft on its ground](../../non-regression/parallax/loading-a-craft-on-its-ground.md),
-and left out of that test: its save was made without Parallax, and the spread it reads with this mod
+and left out of that test: its save was made without Parallax, and the spread it reads with this fix
 comes from a Parallax collider at that spot, not from the ground.
 
-If this mod held the ground less well under Parallax on the Mun, a craft landed there would settle
-somewhere else at every load, as it does without this mod.
+If this fix held the ground less well under Parallax on the Mun, a craft landed there would settle
+somewhere else at every load, as it does without this fix.
 
 **What is known.** KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) 1.0.5 with its stock textures and what
 it requires, [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel),
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and this mod with its
+[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and this fix with its
 defaults. [The loading protocol](../../checking/loading-protocol.md), played by its script,
 [`run-loading.py`](../../../../../ksp-auto-tests/ground/terrain/automation/run-loading.py), on
 [`reload-mune-2parts.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/checking/loading/reload-mune-2parts.sfs.zip), six loads:
@@ -27,12 +28,12 @@ defaults. [The loading protocol](../../checking/loading-protocol.md), played by 
 
 With the colliders off, the capsule comes back as it does without Parallax, on the same ground. So the
 spread comes from a collider of Parallax at that spot, and the test, played on that
-save, reads that collider, not the ground this mod places.
+save, reads that collider, not the ground this fix places.
 
 *To test:* make the save of the Mun again with Parallax installed, as in
 [Making the save](../../checking/making-the-save.md), on a spot where
 [KSP Diag - Colliders](https://github.com/lhervier/KSP-Diag-Colliders) shows no collider of Parallax near the
-tank, then play the loading protocol on it, with Parallax's colliders on: six loads without this mod, then
+tank, then play the loading protocol on it, with Parallax's colliders on: six loads without this fix, then
 six with it. By hand: load that save, watch the capsule as it goes off rails (it should not move), and
-reload it a few times while reading *Settled* in KSP Diag - Landed Vessel. With this mod, it should come
+reload it a few times while reading *Settled* in KSP Diag - Landed Vessel. With this fix, it should come
 back within a few hundredths of a millimetre, as without Parallax.

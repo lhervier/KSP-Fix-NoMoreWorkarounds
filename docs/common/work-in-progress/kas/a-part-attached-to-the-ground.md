@@ -1,6 +1,7 @@
 # KAS: a part attached to the ground
 
-Part of [Terrain Precision Fix](../../../ground/README.md), [what the fixes share](../../README.md#work-in-progress): one point of the work in progress, on KAS.
+Part of [No More Workarounds](../../../../README.md), [what the fixes share](../../README.md#work-in-progress): one
+point of the work in progress, on KAS.
 
 **Status: planned — read in the source, not played.** [Kerbal Attachment System](https://github.com/ihsoft/KAS)
 links parts and crafts with joints of its own, and some of its parts hold on to the ground. KAS has no

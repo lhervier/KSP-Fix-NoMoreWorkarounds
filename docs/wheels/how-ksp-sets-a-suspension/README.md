@@ -1,8 +1,8 @@
 # How KSP sets a suspension
 
-Part of [Suspension Bounce Fix](../README.md): how KSP 1.12.5 sets the spring and the damper of a suspension, for
-landing legs, wheels and landing gear alike. These pages describe the stock game: a simple base model, then the
-patches it got for the cases where it was not enough.
+Part of [No More Workarounds](../../../README.md), [the wheels](../README.md): how KSP 1.12.5 sets the spring and the
+damper of a suspension, for landing legs, wheels and landing gear alike. These pages describe the stock game: a simple
+base model, then the patches it got for the cases where it was not enough.
 
 ## The base model
 

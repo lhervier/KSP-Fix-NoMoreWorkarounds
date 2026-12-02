@@ -1,7 +1,7 @@
 # A damper too strong for a light vessel
 
-Part of [Suspension Bounce Fix](../README.md), [Fixed Tuning](README.md#the-culprits): a culprit in KSP's own setting
-of a suspension, which the player's setting replaces.
+Part of [No More Workarounds](../../../README.md), [Fixed Tuning](README.md#the-culprits): a culprit in KSP's own
+setting of a suspension, which the player's setting replaces.
 
 KSP works a suspension's damper out from its spring alone ([the base model](../how-ksp-sets-a-suspension/the-base-model.md)).
 `ModuleWheelSuspension.SuspensionSpringUpdate` turns the weight a wheel carries, `sprungMassGravity`, into a spring,
@@ -32,7 +32,7 @@ construction meets it too; the player's setting alone does not settle that one
 
 <img src="imgs/small-probe.gif" alt="A light probe launched on the runway" width="50%">
 
-*KSP 1.12.5 and KSP Community Fixes, without this mod: the probe of
+*KSP 1.12.5 and KSP Community Fixes, without this fix: the probe of
 [A light probe on the runway](checked/a-light-probe-on-the-runway.md), launched from the SPH onto the runway.*
 
 A heavy world makes this culprit worse. On Kerbin, a vessel of a few hundred kilograms stays just short of the edge
@@ -46,7 +46,7 @@ motion once more.
 
 <img src="imgs/minirover-stock-eve.gif" alt="A light rover loaded on Eve, in stock" width="50%">
 
-*KSP 1.12.5 and KSP Community Fixes, without this mod: a rover of a quarter of a ton on four RoveMax S2 wheels, set
+*KSP 1.12.5 and KSP Community Fixes, without this fix: a rover of a quarter of a ton on four RoveMax S2 wheels, set
 down on Eve, saved, and loaded there ([A light rover on Eve](checked/a-light-rover-on-eve.md)).*
 
 A light vessel can meet this culprit against another vessel too. A suspension reads how far it has sunk along a ray
@@ -58,7 +58,7 @@ vessel this light turns it into a push that throws the vessel sideways, often ha
 
 <img src="imgs/culprit3-stock.gif" alt="A landing leg swung against a fuel tank, in stock" width="50%">
 
-*KSP 1.12.5, KSP Community Fixes and Breaking Ground, without this mod: a vessel of 400 kg on the runway swings an
+*KSP 1.12.5, KSP Community Fixes and Breaking Ground, without this fix: a vessel of 400 kg on the runway swings an
 LT-2 landing leg on an F-12 rotation servo against the side of an FL-T400 tank
 ([A landing leg swung against a fuel tank](checked/a-landing-leg-swung-against-a-fuel-tank.md)).*
 

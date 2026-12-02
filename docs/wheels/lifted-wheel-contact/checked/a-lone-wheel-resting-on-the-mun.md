@@ -14,7 +14,7 @@ into the folder of a sandbox game, under `saves`, and load it from the quickload
 Kerman on EVA on the Mun, next to a crane and a truck, and around them six parts lying alone, each a craft of a
 single part: two TR-2L rover wheels, two Z-400 batteries, SP-W 3x2 solar panels and a cubic octagonal strut. The
 save is the one of [Checking parts lying alone: loading the same save](../../../stock-workarounds/lone-parts/checking/loading.md),
-which tells how it was made. It was made without this mod: the wheels were saved where stock's bracket held them.
+which tells how it was made. It was made without this fix: the wheels were saved where stock's bracket held them.
 
 ## By hand
 
@@ -29,7 +29,7 @@ and `landed` beside it, the game's landed flag at the moment of the save.
 
 Play it on stock, then with this mod and this fix alone turned off (`enabled = false` in the `LiftedWheelContact`
 node of the mod's `settings.cfg`, in `GameData/KSPFixNoMoreWorkarounds/PluginData`, KSP started again), then with
-this mod and its default settings.
+this fix and its default settings.
 
 ## The script
 
@@ -46,25 +46,25 @@ lying alone, the `sit` and `landed` of the save the tracking station lists. It n
 ## What it shows
 
 Played three times in each install, in a single session of KSP each: KSP 1.12.5 played in French, Harmony,
-ModuleManager, KSP Community Fixes 1.41.1, KSP-Util-MCPServer, and this mod or not. The batteries, the solar panels
+ModuleManager, KSP Community Fixes 1.41.1, KSP-Util-MCPServer, and this fix or not. The batteries, the solar panels
 and the strut are `LANDED` every time, in every install; the two wheels:
 
 | Install | Wheels saved `SUB_ORBITAL` | of which with `landed = True` |
 |---|---|---|
-| **on stock**: without this mod | 5 out of 6 | 4 |
+| **on stock**: without this fix | 5 out of 6 | 4 |
 | **this mod, `enabled = false` in the `LiftedWheelContact` node** | 6 out of 6 | 6 |
-| **this mod as installed** | 0 out of 6 | |
+| **this fix as installed** | 0 out of 6 | |
 
 <table>
 <tr>
 <td width="33%"><img src="../imgs/tracking-station-stock.jpg" alt="The tracking station on stock: both wheels on a sub-orbital trajectory"></td>
-<td width="33%"><img src="../imgs/tracking-station-no-fix.jpg" alt="The tracking station with this mod, this fix turned off: both wheels on a sub-orbital trajectory"></td>
-<td width="33%"><img src="../imgs/tracking-station-fix.jpg" alt="The tracking station with this mod: both wheels landed on the Mun"></td>
+<td width="33%"><img src="../imgs/tracking-station-no-fix.jpg" alt="The tracking station with this fix, this fix turned off: both wheels on a sub-orbital trajectory"></td>
+<td width="33%"><img src="../imgs/tracking-station-fix.jpg" alt="The tracking station with this fix: both wheels landed on the Mun"></td>
 </tr>
 <tr>
 <td valign="top"><em>On stock: <em>Sur une trajectoire suborbitale</em> (On sub-orbital trajectory) for both wheels.</em></td>
-<td valign="top"><em>This mod, this fix turned off: the same.</em></td>
-<td valign="top"><em>This mod as installed: <em>posé à La Mune</em> (Landed at the Mun) for both wheels.</em></td>
+<td valign="top"><em>This fix, this fix turned off: the same.</em></td>
+<td valign="top"><em>This fix as installed: <em>posé à La Mune</em> (Landed at the Mun) for both wheels.</em></td>
 </tr>
 </table>
 
@@ -76,11 +76,11 @@ lying alone for its first seconds ([Lone Part Mass](../../../stock-workarounds/l
 on their brackets with their tyres lifted between bounces: once out of six, the save caught a wheel in the air
 (`landed = False`), and once a wheel saved `LANDED`.
 
-**With this fix turned off**, this mod does not throw the wheels, and holds their brackets still in their parts
+**With this fix turned off**, this fix does not throw the wheels, and holds their brackets still in their parts
 ([Suspension Colliders](../../suspension-colliders/README.md)): both wheels settle onto their brackets, their tyres a
 few centimetres off the ground, and stay there. They are saved `SUB_ORBITAL` every time, landed every time.
 
-**With this mod**, they lie in the same place, and are saved landed on the Mun every time.
+**With this fix**, they lie in the same place, and are saved landed on the Mun every time.
 
 The script's output and the `KSP.log` of each session (filtered: the loading of the game's assets taken out):
 

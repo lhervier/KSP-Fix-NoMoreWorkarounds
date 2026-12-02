@@ -1,13 +1,13 @@
 # The protocol: coming back to a craft left parked
 
-Part of [Terrain Precision Fix](../../README.md), [the ground](../README.md#checked), for [Checking the culprit: coming back to a craft left parked](approach.md): how a
-craft loaded into a scene already running is read, step by step, by
-[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). Nothing is loaded here —
-from the first line to the last, it is one single flight. The columns it fills are in
-[its window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md).
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside,
-records at the same moments: [The ground under the parked craft](#the-ground-under-the-parked-craft).
-The protocol is the same without this mod and with it.
+Part of [No More Workarounds](../../../../README.md), [the ground](../README.md#checked), for [Checking the culprit:
+coming back to a craft left parked](approach.md): how a craft loaded into a scene already running is read, step by step,
+by [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel). Nothing is loaded here — from the
+first line to the last, it is one single flight. The columns it fills are in [its
+window](https://github.com/lhervier/KSP-Diag-LandedVessel/blob/main/docs/the-window.md). [KSP Diag - Terrain
+Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), installed alongside, records at the same moments: [The
+ground under the parked craft](#the-ground-under-the-parked-craft). The protocol is the same without this fix and with
+it.
 
 A craft is parked on bare ground. A rover drives far enough for the game to unload it, then comes
 back, and the window follows the parked craft throughout.
@@ -116,13 +116,13 @@ few hundredths of a millimetre.
 
 ## Played by a script
 
-[`docs/ground/diag/automation/run-approach.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-approach.py) plays the protocol above,
+[`ksp-auto-tests/ground/terrain/automation/run-approach.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-approach.py) plays the protocol above,
 round trip after round trip, and takes the screenshots. It drives KSP through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), a mod that answers requests sent to it over
 HTTP, from the computer KSP runs on only; and it needs nothing but Python 3 — no AI, no package to
 install. Anyone can read it top to bottom: it follows the steps above in the same order.
 
-1. Install KSP-Util-MCPServer next to both instruments — and this mod, for the series with it: the script
+1. Install KSP-Util-MCPServer next to both instruments — and this fix, for the series with it: the script
    records in both windows at the same moment, and waits on the reading of KSP Diag - Terrain Height to
    know the parked craft has settled. Unzip
    [the save](../../../../ksp-auto-tests/ground/terrain/checking/approach/approach-kerbin.sfs.zip) into a sandbox game, start

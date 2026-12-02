@@ -1,6 +1,8 @@
 # Checking a filter
 
-Part of [Tracking Selection Fix](README.md). A filter of the tracking station hides the selected vessel; then the top row is clicked, and *Fly*. Which vessel flies? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Tracking Selection Fix](README.md). A filter of the tracking station
+hides the selected vessel; then the top row is clicked, and *Fly*. Which vessel flies? Played without this fix, then
+with it.
 
 ## The install
 
@@ -70,7 +72,7 @@ After Fly:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -82,7 +84,7 @@ Read off the screenshots below:
 | 4. Click on the top row | Capsule | Centrage : Capsule | Terminate, Fly |
 | 5. *Fly* | — | — | the altimeter reads 99 999 m: Capsule |
 
-Quad-Rocket is deselected when the filter hides it, and the click on the top row selects Capsule, which *Fly* flies. The log of the mod says so:
+Quad-Rocket is deselected when the filter hides it, and the click on the top row selects Capsule, which *Fly* flies. The log of the fix says so:
 
 ```
 [KSPFixTrackingSelection] [DEBUG] Quad-Rocket is selected but the filters hide it: deselected
@@ -91,26 +93,26 @@ Quad-Rocket is deselected when the filter hides it, and the click on the top row
 <p class="thumbs"><a href="imgs/checking-filter/fix/1-tracking-station.jpg"><img src="imgs/checking-filter/fix/1-tracking-station.jpg" width="96"></a> <a href="imgs/checking-filter/fix/2-quad-rocket-clicked.jpg"><img src="imgs/checking-filter/fix/2-quad-rocket-clicked.jpg" width="96"></a> <a href="imgs/checking-filter/fix/3-ships-right-clicked.jpg"><img src="imgs/checking-filter/fix/3-ships-right-clicked.jpg" width="96"></a> <a href="imgs/checking-filter/fix/4-top-row-clicked.jpg"><img src="imgs/checking-filter/fix/4-top-row-clicked.jpg" width="96"></a> <a href="imgs/checking-filter/fix/5-fly-clicked.jpg"><img src="imgs/checking-filter/fix/5-fly-clicked.jpg" width="96"></a></p>
 
 <details>
-<summary>The 5 screenshots, with this mod</summary>
+<summary>The 5 screenshots, with this fix</summary>
 
 The tracking station:
 
-![The tracking station, with this mod](imgs/checking-filter/fix/1-tracking-station.jpg)
+![The tracking station, with this fix](imgs/checking-filter/fix/1-tracking-station.jpg)
 
 After the click on Quad-Rocket:
 
-![After the click on Quad-Rocket, with this mod](imgs/checking-filter/fix/2-quad-rocket-clicked.jpg)
+![After the click on Quad-Rocket, with this fix](imgs/checking-filter/fix/2-quad-rocket-clicked.jpg)
 
 After the right-click on Ships:
 
-![After the right-click on Ships, with this mod](imgs/checking-filter/fix/3-ships-right-clicked.jpg)
+![After the right-click on Ships, with this fix](imgs/checking-filter/fix/3-ships-right-clicked.jpg)
 
 After the click on the top row:
 
-![After the click on the top row, with this mod](imgs/checking-filter/fix/4-top-row-clicked.jpg)
+![After the click on the top row, with this fix](imgs/checking-filter/fix/4-top-row-clicked.jpg)
 
 After Fly:
 
-![After Fly, with this mod](imgs/checking-filter/fix/5-fly-clicked.jpg)
+![After Fly, with this fix](imgs/checking-filter/fix/5-fly-clicked.jpg)
 
 </details>

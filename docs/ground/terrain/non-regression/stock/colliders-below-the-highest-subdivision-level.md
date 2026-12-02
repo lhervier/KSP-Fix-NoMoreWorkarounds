@@ -1,11 +1,12 @@
 # Colliders below the highest subdivision level
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#non-regression-tests): one non-regression test, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+non-regression test, on stock.
 
-**Status: not a regression, and not corrected either — on stock, no such collider exists.** This mod
+**Status: not a regression, and not corrected either — on stock, no such collider exists.** This fix
 only corrects the quads of the highest subdivision level. A quad of a lower level that had a collider
 would be left exactly as stock builds it: a craft resting on it would jump at every load, as it does
-without this mod.
+without this fix.
 
 ## Where colliders are
 
@@ -21,7 +22,7 @@ if (quad.subdivision < minLevel)
     return;
 ```
 
-With an offset of 0, only the highest level has colliders, and those are the quads this mod corrects.
+With an offset of 0, only the highest level has colliders, and those are the quads this fix corrects.
 
 ## The offset on every stock body
 
@@ -87,5 +88,5 @@ below it, without any collider. A landed craft that the fast one passes within 2
 rails: `OrbitPhysicsManager.LateUpdate` only compares its distance with the `unpack` range of its
 situation. It could find no ground under it.
 
-If it is real, it is a stock bug, the same with this mod and without it, and outside what this mod
+If it is real, it is a stock bug, the same with this fix and without it, and outside what this fix
 fixes.

@@ -1,6 +1,7 @@
 # The scatter fix without the terrain fix
 
-Part of [Terrain Precision Fix](../../../README.md), [the scatter](../../README.md#work-in-progress): one point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the scatter](../../README.md#work-in-progress): one point of
+the work in progress, on stock.
 
 **Status: planned.** The scatter fix, on by default, is installed whether the terrain fix is on or not ([The fix: the scatter](../../the-fix.md)), but it has only been measured with it
 ([Checking the scatter: loading the same save](../../checking/loading.md)).

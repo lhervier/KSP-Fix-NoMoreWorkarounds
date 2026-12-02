@@ -1,8 +1,9 @@
 # KSP Community Fixes: its own terrain patches
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#non-regression-tests): one non-regression test, on KSP Community Fixes.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#non-regression-tests): one
+non-regression test, on KSP Community Fixes.
 
-**Status: checked, in the source and in every campaign.** Every campaign on these pages ran with KSP Community Fixes 1.41.1 installed, the base most players run, and every measurement of this mod comes from that install. None of KSP Community Fixes' patches places a terrain quad or a
+**Status: checked, in the source and in every campaign.** Every campaign on these pages ran with KSP Community Fixes 1.41.1 installed, the base most players run, and every measurement of this fix comes from that install. None of KSP Community Fixes' patches places a terrain quad or a
 terrain vertex. The ones that touch the terrain — `PQSUpdateNoMemoryAlloc`, `PQSCoroutineLeak`,
 `PQSOnlyStartOnce`, `ScatterDistribution`, and in `MinorPerfTweaks` the lookup of the `PQSCache` from
 `PQS.StartSphere` — patch how the terrain spheres start and update and how scatter is distributed; none of them patches `PQS.BuildVertexSurfaceRelative`, `PQ.SetupQuad`,

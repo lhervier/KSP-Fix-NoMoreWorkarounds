@@ -1,6 +1,9 @@
 # The runs: the ROCs
 
-Part of [Terrain Precision Fix](../../../docs/ground/README.md), [the ROCs](../../../docs/ground/rocs/README.md): the saves and the `KSP.log` of every session ([filtered](../../common/ground/README.md)), with this mod and its fix of the surface features turned off, and with this mod as installed. The script is the ground's, in [`../ground/automation/`](../terrain/automation).
+Part of [No More Workarounds](../../../README.md), [Ground](../../../docs/ground/README.md),
+[the ROCs](../../../docs/ground/rocs/README.md): the saves and the `KSP.log` of every session
+([filtered](../../common/ground/README.md)), with this mod and its fix of the surface features turned off, and with this
+mod as installed. The script is the ground's, in [`../terrain/automation/`](../terrain/automation).
 
 ## Loading the same save
 
@@ -20,6 +23,6 @@ it from that game.
   [`roc-mune-jeb-rocs-fix-off-script.txt`](checking/loading/roc-mune-jeb-rocs-fix-off-script.txt), and
   every line it recorded in
   [`roc-mune-jeb-rocs-fix-off-lines.json`](checking/loading/roc-mune-jeb-rocs-fix-off-lines.json).
-- [`loading-fix.log.gz`](checking/loading/loading-fix.log.gz) — the same with this mod as installed; what the
+- [`loading-fix.log.gz`](checking/loading/loading-fix.log.gz) — the same with this fix as installed; what the
   script printed in [`roc-mune-jeb-fix-script.txt`](checking/loading/roc-mune-jeb-fix-script.txt), and every
   line it recorded in [`roc-mune-jeb-fix-lines.json`](checking/loading/roc-mune-jeb-fix-lines.json).

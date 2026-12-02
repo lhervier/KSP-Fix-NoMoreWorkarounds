@@ -1,6 +1,7 @@
 # The absolute value of the lowest point
 
-Part of [Terrain Precision Fix](../../../../ground/README.md), [the ground anchor](../../README.md#work-in-progress): one point of the work in progress, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the ground anchor](../../README.md#work-in-progress): one
+point of the work in progress, on stock.
 
 **Status: planned — seen on another part, read in the code; nothing changed yet.**
 
@@ -12,7 +13,7 @@ put back 4.2 cm higher than it was placed ([The anchor's model](../../the-culpri
 
 The anchor is not the only part it moves. In
 [Checking parts lying alone: on the runway](../../../../stock-workarounds/lone-parts/checking/runway.md), two OX-STAT photovoltaic
-panels lying alone on the runway go 107 mm up and fall back at every load, with this mod as installed and
+panels lying alone on the runway go 107 mm up and fall back at every load, with this fix as installed and
 with `enabled = false` in the `LonePartMass` node alike. `KSP.log` names the pass each time, 20 lines in each of the two
 sessions, one per panel and per load
 ([`runway-fix.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/runway-fix.log.gz)):
@@ -30,7 +31,7 @@ moved whatever the distance.
 
 ## What is already known
 
-- **The lift is set by the part, not by the ground.** With this mod, the line reads `up 0.107m` 39 times
+- **The lift is set by the part, not by the ground.** With this fix, the line reads `up 0.107m` 39 times
   out of 40 and `up 0.108m` once, over the two sessions: the runway comes back where it was, and the lift is
   the same at every load. On stock, the same line reads from `up 0.101m` to `up 0.135m`, 18 times out of 20
   ([`runway-stock.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/runway-stock.log.gz)): the runway moving at

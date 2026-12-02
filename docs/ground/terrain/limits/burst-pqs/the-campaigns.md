@@ -1,8 +1,9 @@
 # BurstPQS: the campaigns
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#limits-and-solutions): one limit, on BurstPQS.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#limits-and-solutions): one limit,
+on BurstPQS.
 
-**Status: checked, nothing worse with this mod.** Every scripted campaign of this mod,
+**Status: checked, nothing worse with this fix.** Every scripted campaign of this fix,
 played with BurstPQS 1.0.30 (with Kopernicus 252, KSPTextureLoader and KSPBurst with its compiler), each in
 two installs: **BurstPQS** (KSP, KSP Community Fixes, BurstPQS and what it requires) and **BurstPQS with this
 mod, as it installs**: its terrain fix steps back by itself on the bodies BurstPQS builds, and corrects the
@@ -14,7 +15,7 @@ repetitions of the protocol, in millimetres.
 
 ## What BurstPQS does
 
-BurstPQS replaces `PQS.BuildQuad`: on a body it builds, the vertex placement this mod patches is never
+BurstPQS replaces `PQS.BuildQuad`: on a body it builds, the vertex placement this fix patches is never
 called. It works out the vertices in double precision, and while the world turns with the body, places the
 quads in double from the body's own position and rotation, again at every update of their positions; it
 keeps `PQ.PrecisePosition` up to date with that position, and places a quad taken back from its cache before
@@ -27,7 +28,7 @@ no code for `PQSCity` or `PQSCity2`, and lets stock spawn the scatter.
 [The loading protocol](../../checking/loading-protocol.md), six loads, ground under the craft read by
 KSP Diag - Terrain Height:
 
-| | KSP + KSPCF | BurstPQS | BurstPQS + this mod |
+| | KSP + KSPCF | BurstPQS | BurstPQS + this fix |
 |---|---|---|---|
 | Kerbin | 75.2 | 0.007 | 0.007 |
 | Mun | 34.4 | 0.030 | 0.008 |
@@ -38,13 +39,13 @@ On these four saves, the ground BurstPQS builds lies within 0.05 mm of the groun
 builds on KSP alone, with the same Kopernicus: two codes, written apart, place the same ground.
 
 [The approach protocol](../../checking/approach.md), six trips: ground under the craft 21.6 to
-25.0 on KSP + KSPCF, 0.028 at most with BurstPQS, 0.007 with this mod.
-[The switching protocol](../../checking/switching.md), six rounds: 143.2, then 0.003 (0.005 with this mod).
+25.0 on KSP + KSPCF, 0.028 at most with BurstPQS, 0.007 with this fix.
+[The switching protocol](../../checking/switching.md), six rounds: 143.2, then 0.003 (0.005 with this fix).
 [The driving protocol](../../checking/driving-protocol.md), on the grass: at a move of the world,
 *Difference* changes by +51.4 and −48.8 on KSP + KSPCF, by +0.26 and +0.47 with BurstPQS (+0.22, +0.46
-with this mod). [The flight protocol](../../checking/flight-protocol.md), the step between cousins
+with this fix). [The flight protocol](../../checking/flight-protocol.md), the step between cousins
 one at least built in flight, median / 90th percentile / largest: 0.069 / 0.231 / 1.032 with BurstPQS
-(0.070 / 0.225 / 0.997 with this mod), against 4.520 / 16.930 / 22.454 on stock in the published series.
+(0.070 / 0.225 / 0.997 with this fix), against 4.520 / 16.930 / 22.454 on stock in the published series.
 The seams protocol found no step of 50 mm or more between two subdivision levels in 300 reverts, the
 largest 1.0 mm.
 
@@ -53,8 +54,8 @@ the same quads; `KSP.log` says `<body>: terrain placed by BurstPQS` for each.
 
 ## The statics
 
-BurstPQS does not touch them. Without this mod they keep the stock rounding, and since the ground no
-longer moves, they now move **against** it; with this mod, they hold.
+BurstPQS does not touch them. Without this fix they keep the stock rounding, and since the ground no
+longer moves, they now move **against** it; with this fix, they hold.
 
 **→ Full chapter: [BurstPQS: the campaigns, the statics](../../../statics/non-regression/burst-pqs/the-campaigns.md)**
 

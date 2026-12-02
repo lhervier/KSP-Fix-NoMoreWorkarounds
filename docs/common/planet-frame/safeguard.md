@@ -1,6 +1,7 @@
 # This mod's safeguard
 
-Part of [Terrain Precision Fix](../../ground/README.md), [Planet Frame](README.md#the-safeguard): one non-regression test, on stock and on Real Solar System.
+Part of [No More Workarounds](../../../README.md), [Planet Frame](README.md#the-safeguard): one non-regression test, on
+stock and on Real Solar System.
 
 **Status: checked on Kerbin, the Mun, Minmus and Gilly, and on the Moon, Earth, Venus, Mars and Mercury of
 Real Solar System — the safeguard never refused a correction. The largest one was 3.9 float steps on stock,
@@ -69,7 +70,8 @@ For a static, the line ends with *the statics concerned are left where stock pla
 
 ## A limit that does not grow: the first version
 
-*The line quoted in this chapter was logged by an earlier version of this mod, when its log prefix was `[TerrainPrecisionFix]`; it is now `[KSPFixTerrainPrecision]`.*
+*The line quoted in this chapter was logged by an earlier version of this mod, when its log prefix was
+`[TerrainPrecisionFix]`; it is now `[NMW/Terrain]`.*
 
 The first version of the safeguard was a fixed metre, set against roundings of a few centimetres on
 Kerbin. On Earth, a correction of two float steps already exceeds it. In the sessions marked *first

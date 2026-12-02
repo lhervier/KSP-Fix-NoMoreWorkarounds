@@ -1,8 +1,9 @@
 # BurstPQS: the bodies it leaves to stock
 
-Part of [Terrain Precision Fix](../../../README.md), [the ground](../../README.md#limits-and-solutions): one limit, on BurstPQS.
+Part of [No More Workarounds](../../../../../README.md), [the ground](../../README.md#limits-and-solutions): one limit,
+on BurstPQS.
 
-**Status: checked, a limit this mod handles by itself, until the next Real Solar System.** BurstPQS builds a body only if every terrain mod of that body has a
+**Status: checked, a limit this fix handles by itself, until the next Real Solar System.** BurstPQS builds a body only if every terrain mod of that body has a
 Burst version; otherwise it gives the whole body back to stock, and says so in `KSP.log`:
 `[BurstPQS] BatchPQS not supported for surface <body>. Falling back to regular PQS`. On stock KSP, every body
 is built by BurstPQS. On Real Solar System, **the Earth, the Moon and Mars are not**: two terrain mods of Real
@@ -20,7 +21,7 @@ the craft, spread in millimetres, with BurstPQS 1.0.30 and Kopernicus 252, two s
 the save of [This mod's safeguard](../../../../common/planet-frame/safeguard.md), in Utopia Planitia, and the terrain fix off,
 played with BurstPQS 1.0.27 and Kopernicus 248:
 
-| | BurstPQS | BurstPQS + this mod, terrain fix off (1.0.27) | BurstPQS + this mod | this mod alone |
+| | BurstPQS | BurstPQS + this fix, terrain fix off (1.0.27) | BurstPQS + this fix | this fix alone |
 |---|---|---|---|---|
 | Earth | 438 and 546 | 1 080 | **0.40 and 0.46** | 0.3 (published) |
 | Moon | 126 and 194 | 272 | **0.24 and 0.19** | 0.1 (published) |
@@ -29,15 +30,15 @@ played with BurstPQS 1.0.27 and Kopernicus 248:
 With the terrain fix on, the log says `Earth: terrain placed in double precision`, and the same for the Moon
 and Mars: the ground holds as without BurstPQS. With it off, the same bodies show the stock defects in flight (cousins built in flight:
 70.6 / 274.1 / 461.5 mm, median / 90th percentile / largest, BurstPQS 1.0.27) and under a rover at a move of
-the world. With this mod as it installs: [the flight protocol](../../README.md#checked), 0.45 / 1.05 / 2.15
+the world. With this fix as it installs: [the flight protocol](../../README.md#checked), 0.45 / 1.05 / 2.15
 (BurstPQS 1.0.27; 0.38 / 0.83 / 2.14 with this mod on KSP alone, published); on the runway of Cape Canaveral,
 the grass next to it moves by −0.06 at a move of the world (BurstPQS 1.0.30), against +191.9 with BurstPQS
 alone and +226 with the terrain fix off (1.0.27). The
 steps between subdivision levels, a metre or more on the Earth, are those of
 [the seam between subdivision levels](../stock/the-seam-between-subdivision-levels.md),
-with or without this mod. The statics fix holds there all the same (see [the campaigns](the-campaigns.md)).
+with or without this fix. The statics fix holds there all the same (see [the campaigns](the-campaigns.md)).
 
-**What it means for this mod**: turning the terrain fix off everywhere, because BurstPQS is installed, would
+**What it means for this fix**: turning the terrain fix off everywhere, because BurstPQS is installed, would
 leave the Earth and the Moon of Real Solar System uncorrected. It has to be turned off only on the bodies
 BurstPQS builds, and kept on the bodies it leaves to stock. **It now does so by itself**: `KSP.log` says
 `Earth: terrain given back to stock by BurstPQS`, then `Earth: terrain placed in double precision`, and the
@@ -74,6 +75,6 @@ nothing left to stock.
   master branch still caps Kopernicus at 251, while BurstPQS 1.0.30 requires 252 or later: the two install
   together only once Real Solar System accepts Kopernicus 252.
 - **Look at the darker quads with Kopernicus 252**, which no longer ships the mask that caused them (see
-  [Darker quads: not from this mod](README.md#darker-quads-not-from-this-mod),
+  [Darker quads: not from this fix](README.md#darker-quads-not-from-this-fix),
   [BurstPQS issue #14](https://github.com/Phantomical/BurstPQS/issues/14)). With both, dropping this mod's
   terrain fix, to depend on BurstPQS for the ground, can be considered.

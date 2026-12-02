@@ -1,9 +1,9 @@
 # Checking KSP Community Fixes with the altimeter moved
 
-Part of [Brakes Button Fix](README.md). KSP Community Fixes' `AltimeterHorizontalPosition` moves the
-altimeter, the three buttons with it, and hides and shows them around the map view. The protocols of
-[the three buttons](checking-buttons.md) and of [the IVA and map views](checking-views.md) are played with the
-altimeter moved. Do the buttons respond wherever they show? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). KSP Community Fixes'
+`AltimeterHorizontalPosition` moves the altimeter, the three buttons with it, and hides and shows them around the map
+view. The protocols of [the three buttons](checking-buttons.md) and of [the IVA and map views](checking-views.md) are
+played with the altimeter moved. Do the buttons respond wherever they show? Played without this fix, then with it.
 
 ## The install
 
@@ -111,7 +111,7 @@ Back in the flight view, after the second click:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -137,65 +137,65 @@ The lower left of the brakes button responds, before and after the views.
 <p class="thumbs"><a href="imgs/checking-altimeter-moved/buttons/fix/0-flight.jpg"><img src="imgs/checking-altimeter-moved/buttons/fix/0-flight.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/buttons/fix/1-pointer-lower-left.jpg"><img src="imgs/checking-altimeter-moved/buttons/fix/1-pointer-lower-left.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/buttons/fix/2-pointer-middle.jpg"><img src="imgs/checking-altimeter-moved/buttons/fix/2-pointer-middle.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/buttons/fix/3-click-brakes-lower-left.jpg"><img src="imgs/checking-altimeter-moved/buttons/fix/3-click-brakes-lower-left.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/buttons/fix/4-click-brakes-middle.jpg"><img src="imgs/checking-altimeter-moved/buttons/fix/4-click-brakes-middle.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/buttons/fix/5-click-brakes-lower-left-again.jpg"><img src="imgs/checking-altimeter-moved/buttons/fix/5-click-brakes-lower-left-again.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/buttons/fix/6-click-lights-lower-left.jpg"><img src="imgs/checking-altimeter-moved/buttons/fix/6-click-lights-lower-left.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/buttons/fix/7-click-gear-lower-left.jpg"><img src="imgs/checking-altimeter-moved/buttons/fix/7-click-gear-lower-left.jpg" width="96"></a></p>
 
 <details>
-<summary>The eight screenshots, the three buttons with this mod</summary>
+<summary>The eight screenshots, the three buttons with this fix</summary>
 
 At the start:
 
-![At the start, the three buttons with this mod](imgs/checking-altimeter-moved/buttons/fix/0-flight.jpg)
+![At the start, the three buttons with this fix](imgs/checking-altimeter-moved/buttons/fix/0-flight.jpg)
 
 The pointer on the lower left of the brakes button:
 
-![The pointer on the lower left of the brakes button, the three buttons with this mod](imgs/checking-altimeter-moved/buttons/fix/1-pointer-lower-left.jpg)
+![The pointer on the lower left of the brakes button, the three buttons with this fix](imgs/checking-altimeter-moved/buttons/fix/1-pointer-lower-left.jpg)
 
 The pointer on the middle of the brakes button:
 
-![The pointer on the middle of the brakes button, the three buttons with this mod](imgs/checking-altimeter-moved/buttons/fix/2-pointer-middle.jpg)
+![The pointer on the middle of the brakes button, the three buttons with this fix](imgs/checking-altimeter-moved/buttons/fix/2-pointer-middle.jpg)
 
 After the click on the lower left of the brakes button:
 
-![After the click on the lower left of the brakes button, the three buttons with this mod](imgs/checking-altimeter-moved/buttons/fix/3-click-brakes-lower-left.jpg)
+![After the click on the lower left of the brakes button, the three buttons with this fix](imgs/checking-altimeter-moved/buttons/fix/3-click-brakes-lower-left.jpg)
 
 After the click on its middle:
 
-![After the click on its middle, the three buttons with this mod](imgs/checking-altimeter-moved/buttons/fix/4-click-brakes-middle.jpg)
+![After the click on its middle, the three buttons with this fix](imgs/checking-altimeter-moved/buttons/fix/4-click-brakes-middle.jpg)
 
 After the second click on its lower left:
 
-![After the second click on its lower left, the three buttons with this mod](imgs/checking-altimeter-moved/buttons/fix/5-click-brakes-lower-left-again.jpg)
+![After the second click on its lower left, the three buttons with this fix](imgs/checking-altimeter-moved/buttons/fix/5-click-brakes-lower-left-again.jpg)
 
 After the click on the lower left of the lights button:
 
-![After the click on the lower left of the lights button, the three buttons with this mod](imgs/checking-altimeter-moved/buttons/fix/6-click-lights-lower-left.jpg)
+![After the click on the lower left of the lights button, the three buttons with this fix](imgs/checking-altimeter-moved/buttons/fix/6-click-lights-lower-left.jpg)
 
 After the click on the lower left of the gear button:
 
-![After the click on the lower left of the gear button, the three buttons with this mod](imgs/checking-altimeter-moved/buttons/fix/7-click-gear-lower-left.jpg)
+![After the click on the lower left of the gear button, the three buttons with this fix](imgs/checking-altimeter-moved/buttons/fix/7-click-gear-lower-left.jpg)
 
 </details>
 
 <p class="thumbs"><a href="imgs/checking-altimeter-moved/views/fix/0-flight.jpg"><img src="imgs/checking-altimeter-moved/views/fix/0-flight.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/views/fix/1-iva-view.jpg"><img src="imgs/checking-altimeter-moved/views/fix/1-iva-view.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/views/fix/2-click-after-iva.jpg"><img src="imgs/checking-altimeter-moved/views/fix/2-click-after-iva.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/views/fix/3-map-view.jpg"><img src="imgs/checking-altimeter-moved/views/fix/3-map-view.jpg" width="96"></a> <a href="imgs/checking-altimeter-moved/views/fix/4-click-after-map-view.jpg"><img src="imgs/checking-altimeter-moved/views/fix/4-click-after-map-view.jpg" width="96"></a></p>
 
 <details>
-<summary>The five screenshots, the views with this mod</summary>
+<summary>The five screenshots, the views with this fix</summary>
 
 At the start:
 
-![At the start, the views with this mod](imgs/checking-altimeter-moved/views/fix/0-flight.jpg)
+![At the start, the views with this fix](imgs/checking-altimeter-moved/views/fix/0-flight.jpg)
 
 In the IVA view:
 
-![In the IVA view, the views with this mod](imgs/checking-altimeter-moved/views/fix/1-iva-view.jpg)
+![In the IVA view, the views with this fix](imgs/checking-altimeter-moved/views/fix/1-iva-view.jpg)
 
 Back in the flight view, after the click on the lower left of the brakes button:
 
-![Back in the flight view, after the click on the lower left of the brakes button, the views with this mod](imgs/checking-altimeter-moved/views/fix/2-click-after-iva.jpg)
+![Back in the flight view, after the click on the lower left of the brakes button, the views with this fix](imgs/checking-altimeter-moved/views/fix/2-click-after-iva.jpg)
 
 In the map view:
 
-![In the map view, the views with this mod](imgs/checking-altimeter-moved/views/fix/3-map-view.jpg)
+![In the map view, the views with this fix](imgs/checking-altimeter-moved/views/fix/3-map-view.jpg)
 
 Back in the flight view, after the second click:
 
-![Back in the flight view, after the second click, the views with this mod](imgs/checking-altimeter-moved/views/fix/4-click-after-map-view.jpg)
+![Back in the flight view, after the second click, the views with this fix](imgs/checking-altimeter-moved/views/fix/4-click-after-map-view.jpg)
 
 </details>

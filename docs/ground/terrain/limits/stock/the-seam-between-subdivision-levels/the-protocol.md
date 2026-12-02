@@ -1,12 +1,12 @@
 # The protocol: the seam between subdivision levels
 
-Part of [Terrain Precision Fix](../../../../README.md), [the ground](../../../README.md#limits-and-solutions), for [The seam between subdivision levels](../the-seam-between-subdivision-levels.md): a craft on the
-launchpad, reverted to launch until the seam can be seen, then two screenshots, with
-[KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) drawing the seam. What the
-drawing and the window of that mod mean is in
-[its page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md). The
-protocol is the same without this mod and with it, on two installs: Real Solar System, whose Earth is
-the largest body a player is likely to land on, and stock KSP.
+Part of [No More Workarounds](../../../../../../README.md), [the ground](../../../README.md#limits-and-solutions), for
+[The seam between subdivision levels](../the-seam-between-subdivision-levels.md): a craft on the launchpad, reverted to
+launch until the seam can be seen, then two screenshots, with [KSP Diag - Terrain
+Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) drawing the seam. What the drawing and the window of that mod
+mean is in [its page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md). The protocol
+is the same without this fix and with it, on two installs: Real Solar System, whose Earth is the largest body a player
+is likely to land on, and stock KSP.
 
 ## Before you start
 
@@ -38,7 +38,7 @@ The camera of a flight turns around the craft, and the seam is far from it. The 
 seam from close is to pull the camera back beyond it and look back towards the craft: the coarser quad
 is then the nearer one, and the opening shows best when the finer quad is **above** the coarser one.
 The window of KSP Diag - Terrain Quads says which it is for the largest gap. This is a reading of the
-screenshots taken without this mod, and only a hint: a line can show with the finer quad below, clearly
+screenshots taken without this fix, and only a hint: a line can show with the finer quad below, clearly
 when the camera stands close, and a crack can show elsewhere along the seam.
 
 The gap changes from one load to the next, and so does its direction: reloading until the window says
@@ -50,7 +50,7 @@ count from the first revert.
 
 1. Revert to Launch. Wait until the figures in the window of KSP Diag - Terrain Quads stop changing, a
    second or two after the reload: the seams are all built by then. Press *Log* to keep that reading,
-   which the mod writes to a file of its own.
+   which the fix writes to a file of its own.
 2. If the window says the finer quad is **below** the coarser one, go back to step 1. If the largest gap
    is under the sea, go back to step 1 too: the surface of the sea is drawn over the terrain and hides
    the seam.
@@ -69,19 +69,19 @@ count from the first revert.
 6. If no dark line shows, go back to step 1: the finer quad above, on land, makes a crack likely, not
    certain.
 
-**Count on many loads.** On Earth without this mod, 79 loads gave 8 where the finer quad was above, on
+**Count on many loads.** On Earth without this fix, 79 loads gave 8 where the finer quad was above, on
 land, and the crack showed clearly at one of them only; at the others, it was a dashed or dotted line,
 or barely anything.
 
 ## Played by a script
 
-[`docs/ground/diag/automation/run-revert.py`](../../../../../../ksp-auto-tests/ground/terrain/automation/run-revert.py) plays the steps above and
+[`ksp-auto-tests/ground/terrain/automation/run-revert.py`](../../../../../../ksp-auto-tests/ground/terrain/automation/run-revert.py) plays the steps above and
 takes the two screenshots. It drives KSP through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
 a mod that answers requests sent to it over HTTP, from the computer KSP runs on only; and it needs
 nothing but Python 3 — no AI, no package to install. Anyone can read it top to bottom: it follows the
 steps above in the same order.
 
-1. Install KSP-Util-MCPServer next to KSP Diag - Terrain Quads — and this mod, for the series with it — put
+1. Install KSP-Util-MCPServer next to KSP Diag - Terrain Quads — and this fix, for the series with it — put
    a craft in the `Ships/VAB` folder of a sandbox game, start KSP and wait for the main menu.
 2. Run `python run-revert.py --folder <your sandbox game> --craft VAB/<craft>.craft --min-step 50 --ut 3600 --out screenshots --quit`.
    On Real Solar System, `--min-step 500 --ut 64800 --candidates 8 --max-reverts 80`: the screenshots

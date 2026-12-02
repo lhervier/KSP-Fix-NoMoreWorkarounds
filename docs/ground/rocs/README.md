@@ -1,8 +1,8 @@
 # The ROCs
 
-Part of [Terrain Precision Fix](../README.md): Breaking Ground's surface features (ROCs), the objects
-studied in EVA or with the robotic arms. Where the rounding strikes them in the stock code, how this mod
-takes it away, how that is checked, and what is still to check.
+Part of [No More Workarounds](../../../README.md), [the ground](../README.md): Breaking Ground's surface features
+(ROCs), the objects studied in EVA or with the robotic arms. Where the rounding strikes them in the stock code, how this
+fix takes it away, how that is checked, and what is still to check.
 
 > **Fix the ground, and Breaking Ground's surface features no longer come back at the same height as the
 > ground.** On stock, they are never placed quite on the ground, but they move with it. Fix the ground
@@ -44,7 +44,7 @@ off, `enabled = false` in the `Rocs` node ([Settings](../../common/settings.md))
 
 ## Checked
 
-Measured with this mod and its fix of the surface features turned off, then with this mod as installed,
+Measured with this mod and its fix of the surface features turned off, then with this fix as installed,
 in an install with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): KSP 1.12.5
 with the Breaking Ground expansion, Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel), and
@@ -52,7 +52,7 @@ with the Breaking Ground expansion, Harmony, ModuleManager, KSP Community Fixes 
 
 - **Loading the same save**, six times, Jebediah Kerman standing on a Mun stone: with the fix of the
   surface features off, the kerbal settles over a range of 10.04 mm, the ground under the stone held
-  still; with this mod as installed, 0.008 mm.
+  still; with this fix as installed, 0.008 mm.
 
   **→ Full chapter: [Checking the ROCs: loading the same save](checking/loading.md)**
 

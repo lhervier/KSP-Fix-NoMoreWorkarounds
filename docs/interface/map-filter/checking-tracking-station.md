@@ -1,8 +1,8 @@
 # Checking the tracking station
 
-Part of [Map Filter Fix](README.md). The tracking station shows the same vessel filters, in its top bar.
-Its filters are clicked with both buttons of the mouse. Do they still respond? Played without this mod,
-then with it.
+Part of [No More Workarounds](../../../README.md), [Map Filter Fix](README.md). The tracking station shows the same
+vessel filters, in its top bar. Its filters are clicked with both buttons of the mouse. Do they still respond? Played
+without this fix, then with it.
 
 ## The install
 
@@ -60,7 +60,7 @@ After the right-click on Ships:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below, the same as on stock:
 
@@ -70,7 +70,7 @@ Read off the screenshots below, the same as on stock:
 | 2. Click on *Probes* | Probes | Slop-Rover, Slop-Rover Atterrisseur, Capsule |
 | 3. Right-click on *Ships* | every one but Ships | Capsule |
 
-The mod leaves these filters alone, since they do not fold. Its log says so when the tracking station
+The fix leaves these filters alone, since they do not fold. Its log says so when the tracking station
 opens:
 
 ```
@@ -80,18 +80,18 @@ opens:
 <p class="thumbs"><a href="imgs/checking-tracking-station/fix/1-tracking-station.jpg"><img src="imgs/checking-tracking-station/fix/1-tracking-station.jpg" width="96"></a> <a href="imgs/checking-tracking-station/fix/2-probes-clicked.jpg"><img src="imgs/checking-tracking-station/fix/2-probes-clicked.jpg" width="96"></a> <a href="imgs/checking-tracking-station/fix/3-ships-right-clicked.jpg"><img src="imgs/checking-tracking-station/fix/3-ships-right-clicked.jpg" width="96"></a></p>
 
 <details>
-<summary>The three screenshots, with this mod</summary>
+<summary>The three screenshots, with this fix</summary>
 
 The tracking station:
 
-![The tracking station, with this mod](imgs/checking-tracking-station/fix/1-tracking-station.jpg)
+![The tracking station, with this fix](imgs/checking-tracking-station/fix/1-tracking-station.jpg)
 
 After the click on Probes:
 
-![After the click on Probes, with this mod](imgs/checking-tracking-station/fix/2-probes-clicked.jpg)
+![After the click on Probes, with this fix](imgs/checking-tracking-station/fix/2-probes-clicked.jpg)
 
 After the right-click on Ships:
 
-![After the right-click on Ships, with this mod](imgs/checking-tracking-station/fix/3-ships-right-clicked.jpg)
+![After the right-click on Ships, with this fix](imgs/checking-tracking-station/fix/3-ships-right-clicked.jpg)
 
 </details>

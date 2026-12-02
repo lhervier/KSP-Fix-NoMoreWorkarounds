@@ -1,5 +1,7 @@
 # Terrain Grip Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code, the grips it gives each terrain and the
 conclusions on this page can still change.
 
@@ -15,11 +17,6 @@ stands still. Two minutes, sped up 10 times. Save and protocol: [Checking it](#c
 
 The wheel physics of KSP can give each terrain its own grip, but the game never uses it: a landing leg has the grip of
 metal on ice wherever it stands. And the grip of tyres drops with gravity twice over (see *The causes*).
-
-**How this was made.** This fix was written with the help of Claude, an AI, then read and checked by a human. I say
-so up front because a contribution made with an AI deserves a closer look, and because some will prefer to stop here.
-What there is to check is small: two changes to how the game computes the grip of a wheel, and the physic materials
-of the terrain and of the parts, described below.
 
 ## The causes
 

@@ -1,6 +1,9 @@
 # The runs: parts lying alone
 
-Part of [Terrain Precision Fix](../../../docs/ground/README.md), [parts lying alone](../../../docs/stock-workarounds/lone-parts/README.md): the saves, the scripts and the `KSP.log` of every session ([filtered](../../common/ground/README.md)), on stock, with this mod and one of its settings turned off, and with this mod as installed. The scripts are in [`automation/`](automation).
+Part of [No More Workarounds](../../../README.md),
+[parts lying alone](../../../docs/stock-workarounds/lone-parts/README.md): the saves, the scripts and the `KSP.log` of
+every session ([filtered](../../common/ground/README.md)), on stock, with this mod and one of its settings turned off,
+and with this mod as installed. The scripts are in [`automation/`](automation).
 
 KSP 1.12.5 on Windows, played in French, `GameData` holding Harmony, ModuleManager, KSP Community Fixes
 1.41.1, KSP Diag - Landed Vessel, KSP-Util-MCPServer, and this mod or not. Each configuration is a single
@@ -48,5 +51,5 @@ In [`checking/wheel-drop/`](checking/wheel-drop/), for each body (`kerbin`, `mun
 
 [`landing-leg-kerbin.sfs.zip`](limits/landing-leg/landing-leg-kerbin.sfs.zip) and
 [`landing-leg-minmus.sfs.zip`](limits/landing-leg/landing-leg-minmus.sfs.zip), a leg set down by hand in EVA construction,
-without this mod, with it, and with it and Suspension Bounce Fix. Read in
+without this fix, with it, and with it and Damper Bounce. Read in
 [A landing leg set down alone](../../../docs/stock-workarounds/lone-parts/limits/stock/a-landing-leg-set-down-alone.md).

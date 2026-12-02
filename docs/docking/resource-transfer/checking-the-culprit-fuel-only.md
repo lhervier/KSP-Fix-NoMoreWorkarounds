@@ -1,14 +1,14 @@
 # Checking the culprit: a tank of liquid fuel only
 
-Part of [Resource Transfer Fix](README.md). With a tanker's window pinned, the window of a tank holding
-liquid fuel only is opened, then the window of a tank of liquid fuel and oxidizer. Does In under the
-oxidizer of the latter move any oxidizer? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Resource Transfer Fix](README.md). With a tanker's window pinned,
+the window of a tank holding liquid fuel only is opened, then the window of a tank of liquid fuel and oxidizer. Does In
+under the oxidizer of the latter move any oxidizer? Played without this fix, then with it.
 
 ## The install
 
 The same as for [filling a tank](checking-the-culprit-filling.md#the-install): KSP 1.12.5 with KSP
 Community Fixes 1.41.1, in French (*Sortie* is Out, *Entrée* is In, *Ergol liquide* is liquid fuel,
-*Oxydant* oxidizer), with Resource Transfer Fix 0.1.0 at `Debug` for *With this mod*, and
+*Oxydant* oxidizer), with Resource Transfer Fix at `Debug` for *With this fix*, and
 [KSP Diag - Resource Transfer](https://github.com/lhervier/KSP-Diag-ResourceTransfer) in both: its badges,
 on each transfer row, give the letters of the windows the row is paired with, `—` for none.
 
@@ -64,7 +64,7 @@ Five seconds after In:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -80,25 +80,25 @@ oxidizer, taken from the FL-T400, and the transfer was still running.
 <p class="thumbs"><a href="imgs/checking-the-culprit-fuel-only/fix/1-fuselage.jpg"><img src="imgs/checking-the-culprit-fuel-only/fix/1-fuselage.jpg" width="96"></a> <a href="imgs/checking-the-culprit-fuel-only/fix/2-tank.jpg"><img src="imgs/checking-the-culprit-fuel-only/fix/2-tank.jpg" width="96"></a> <a href="imgs/checking-the-culprit-fuel-only/fix/3-five-seconds-later.jpg"><img src="imgs/checking-the-culprit-fuel-only/fix/3-five-seconds-later.jpg" width="96"></a></p>
 
 <details>
-<summary>The three screenshots, with this mod</summary>
+<summary>The three screenshots, with this fix</summary>
 
 The fuselage's window open:
 
-![The fuselage's window open, with this mod](imgs/checking-the-culprit-fuel-only/fix/1-fuselage.jpg)
+![The fuselage's window open, with this fix](imgs/checking-the-culprit-fuel-only/fix/1-fuselage.jpg)
 
 The FL-T200's window open:
 
-![The FL-T200's window open, with this mod](imgs/checking-the-culprit-fuel-only/fix/2-tank.jpg)
+![The FL-T200's window open, with this fix](imgs/checking-the-culprit-fuel-only/fix/2-tank.jpg)
 
 Five seconds after In:
 
-![Five seconds after In, with this mod](imgs/checking-the-culprit-fuel-only/fix/3-five-seconds-later.jpg)
+![Five seconds after In, with this fix](imgs/checking-the-culprit-fuel-only/fix/3-five-seconds-later.jpg)
 
 </details>
 
 ### What the log says
 
-[`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/fix/KSP.log.gz) holds two lines of the mod for this protocol, written when the FL-T200's
+[`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/fix/KSP.log.gz) holds two lines of the fix for this protocol, written when the FL-T200's
 window opened:
 
 ```
@@ -107,9 +107,9 @@ window opened:
 ```
 
 The second line is the tanker's oxidizer control, created again after the FL-T200's, once the list of
-controls to pair had been emptied: the mod paired it with the FL-T200's oxidizer control, which stock
+controls to pair had been emptied: the fix paired it with the FL-T200's oxidizer control, which stock
 leaves unpaired (see [How controls are paired](the-culprit.md#how-controls-are-paired)). The first is the
-FL-T200's liquid fuel control, which the mod pairs on its creation and stock a moment later, when the
+FL-T200's liquid fuel control, which the fix pairs on its creation and stock a moment later, when the
 window has finished opening.
 
 ### What KSP Diag - Resource Transfer read
@@ -125,7 +125,7 @@ nothing that lasts to the end of a frame:
 [KSPDiagResourceTransfer] #46303 C Oxidizer: created, → —
 ```
 
-With this mod ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/fix/KSP.log.gz)), each is created paired with the other, and In sets them
+With this fix ([`KSP.log`](../../../ksp-auto-tests/docking/resource-transfer/fix/KSP.log.gz)), each is created paired with the other, and In sets them
 sending and taking:
 
 ```
@@ -140,4 +140,4 @@ sending and taking:
 ## What the measurements say
 
 On stock, after the window of a tank of liquid fuel only, In under the oxidizer of the next tank moves
-nothing. With this mod, it moves oxidizer from the tanker as it does liquid fuel.
+nothing. With this fix, it moves oxidizer from the tanker as it does liquid fuel.

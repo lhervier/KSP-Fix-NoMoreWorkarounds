@@ -1,10 +1,12 @@
 # Robotics Loose Lock Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: one Harmony prefix and one add-on, in one source file. It is a
-mod of its own, built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base
-most players run. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: one Harmony prefix and one add-on, in one source file. It is built
+on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run. Here is
+what it fixes:
 
 > **After a time warp, a locked robotic part can stop holding.** A locked piston slides in and out as the vessel
 > moves, through its whole range, while its part action window still says it is locked. It takes a time warp at the
@@ -16,13 +18,7 @@ most players run. Here is what it fixes:
 loaded during a time warp at 10x, then set spinning with its reaction wheel.*
 
 The motor of a robotic part is what holds it locked, and a time warp switches that motor off without switching it
-back on: see [The culprit](#the-culprit). This mod switches it back on when the warp ends.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-is one source file you can read in a few minutes.
+back on: see [The culprit](#the-culprit). This fix switches it back on when the warp ends.
 
 ## Why it matters
 
@@ -39,7 +35,7 @@ Whether the part then moves depends on what else holds it. A piston at the root 
 port beyond it, slides freely; a piston or hinge that autostruts or struts also hold may stay where it is, and show
 nothing until they let go.
 
-Without this mod, unlocking the part brings its motor back: it returns to its target, and can be locked again once it
+Without this fix, unlocking the part brings its motor back: it returns to its target, and can be locked again once it
 is there.
 
 ## The culprit
@@ -90,7 +86,7 @@ Then, by hand:
 
 - **On stock:** as the vessel spins, the piston slides out to its full extension, and stays there. Its part action
   window still says it is locked.
-- **With this mod:** the piston stays retracted. At `Debug` (see [Settings](#settings)), `KSP.log` shows the drive of
+- **With this fix:** the piston stays retracted. At `Debug` (see [Settings](#settings)), `KSP.log` shows the drive of
   the piston zeroed during the warp, then configured again after it.
 
 **By script.** [run-loose-lock.py](../../../ksp-auto-tests/robotics/robotics-loose-lock/automation/run-loose-lock.py) plays the same steps through
@@ -104,7 +100,7 @@ python run-loose-lock.py --folder <your sandbox game> --out out
 ```
 
 It takes about two minutes, takes a screenshot at the end, and prints a list of checks, each PASS or FAIL, then exits
-with 0 when all pass, 1 otherwise. The check marked (fix) is what this mod promises: it fails without it. With it:
+with 0 when all pass, 1 otherwise. The check marked (fix) is what this fix promises: it fails without it. With it:
 
 ```
 PASS Loose Lock is not loaded when the save is
@@ -117,8 +113,8 @@ PASS (fix) the piston stays retracted while the vessel spins (0.00 m at most)
 
 ## The fix
 
-One prefix and one add-on, with their switch in [Settings](#settings), on by default. Nothing is saved; removing the
-mod gives the stock behaviour back at once.
+One prefix and one add-on, with their switch in [Settings](#settings), on by default. Nothing is saved; turning the
+fix off gives the stock behaviour back at once.
 
 - **`RoboticsLooseLock`.** A prefix on the `OnModifyServo` override of the piston, the hinge, the rotation servo
   and the rotor (`ModuleRoboticServoPiston`, `ModuleRoboticServoHinge`, `ModuleRoboticRotationServo`,
@@ -131,7 +127,7 @@ During the warp, nothing changes: the drive stays at zero, as on stock. The vess
 set again, and comes off rails with it. A part destroyed or unloaded during the warp is skipped. If one of the stock
 methods is missing, nothing is patched, with an error in `KSP.log`.
 
-**Why not remove the stock branch.** Its reason is not known: on rails, the parts do not move anyway. The mod keeps it
+**Why not remove the stock branch.** Its reason is not known: on rails, the parts do not move anyway. The fix keeps it
 during the warp and only undoes it afterwards.
 
 **Why check every frame rather than wait for the warp event.** The add-on makes the same test as the stock code,
@@ -140,15 +136,15 @@ test per frame.
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
 - **A hinge**, **a rotation servo** and **a running rotor**, on a vessel that loads during a warp: after it, the hinge
-  and the servo should hold their angle, and the rotor spin at its torque, with the mod.
-- **A robotic part moving when its vessel loads during a warp**: with the mod, it should go on to its target.
+  and the servo should hold their angle, and the rotor spin at its torque, with the fix.
+- **A robotic part moving when its vessel loads during a warp**: with the fix, it should go on to its target.
 - **A robotic part that runs out of electric charge during a warp**, and **a robotic part driven by a KAL-1000
-  controller during a warp**: after the warp, it should hold, with the mod.
-- **Physics warp** (2x to 4x) should change nothing, with the mod or without: the stock branch only applies on rails.
+  controller during a warp**: after the warp, it should hold, with the fix.
+- **Physics warp** (2x to 4x) should change nothing, with the fix or without: the stock branch only applies on rails.
 
 ## Installing
 

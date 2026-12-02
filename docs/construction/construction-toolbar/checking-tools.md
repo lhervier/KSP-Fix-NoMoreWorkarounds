@@ -1,13 +1,13 @@
 # Checking the construction tools
 
-Part of [Construction Toolbar Fix](README.md). In EVA construction mode, the Move tool is clicked, then the
-pointer rests on the top of the Place tool and clicks there; then the Rotate tool, and the middle of the Place
-tool. Does each tool take its click? Played without this mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Construction Toolbar Fix](README.md). In EVA construction mode, the
+Move tool is clicked, then the pointer rests on the top of the Place tool and clicks there; then the Rotate tool, and
+the middle of the Place tool. Does each tool take its click? Played without this fix, then with it.
 
 ## The install
 
 KSP 1.12.5 with KSP Community Fixes 1.41.1, in French, in a 1280 × 720 window, interface at 100 %, with
-Construction Toolbar Fix 0.1.0 at `Debug` for *With this mod*.
+Construction Toolbar Fix at `Debug` for *With this fix*.
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) is installed in both, to play the
 protocol by script.
 
@@ -34,7 +34,7 @@ screen first and reading what lies under it. It finds each tool as the rectangle
 pointer, whatever lies over it. It opens the construction mode as its button in the toolbar does. Between two
 steps, the pointer rests in the middle of the screen for two seconds, long enough for the drawer to close. It
 ends with the checks of this protocol, each printed PASS or FAIL, and exits with 1 when one fails: without this
-mod, the checks marked (fix) fail.
+fix, the checks marked (fix) fail.
 
 A screenshot follows each step, the pointer resting, but for the steps where it stays on a point: screenshots do
 not show the mouse cursor, so it is drawn where it was. The images below are the top left of the screen, zoomed
@@ -88,7 +88,7 @@ After the click on the middle of the Place tool:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -101,7 +101,7 @@ Read off the screenshots below:
 | 5. Click on the middle of the Rotate tool | Rotate | the clock |
 | 6. Click on the middle of the Place tool | **Place** | the clock |
 
-The drawer stays closed, and both clicks on the Place tool select it. The mod's log says where it put
+The drawer stays closed, and both clicks on the Place tool select it. The fix's log says where it put
 its filter:
 
 ```
@@ -111,30 +111,30 @@ its filter:
 <p class="thumbs"><a href="imgs/checking-tools/fix/0-construction-mode.jpg"><img src="imgs/checking-tools/fix/0-construction-mode.jpg" width="96"></a> <a href="imgs/checking-tools/fix/1-click-move.jpg"><img src="imgs/checking-tools/fix/1-click-move.jpg" width="96"></a> <a href="imgs/checking-tools/fix/2-pointer-place-top.jpg"><img src="imgs/checking-tools/fix/2-pointer-place-top.jpg" width="96"></a> <a href="imgs/checking-tools/fix/3-click-place-top.jpg"><img src="imgs/checking-tools/fix/3-click-place-top.jpg" width="96"></a> <a href="imgs/checking-tools/fix/4-click-rotate.jpg"><img src="imgs/checking-tools/fix/4-click-rotate.jpg" width="96"></a> <a href="imgs/checking-tools/fix/5-click-place-middle.jpg"><img src="imgs/checking-tools/fix/5-click-place-middle.jpg" width="96"></a></p>
 
 <details>
-<summary>The six screenshots, with this mod</summary>
+<summary>The six screenshots, with this fix</summary>
 
 The construction mode open:
 
-![The construction mode open, with this mod](imgs/checking-tools/fix/0-construction-mode.jpg)
+![The construction mode open, with this fix](imgs/checking-tools/fix/0-construction-mode.jpg)
 
 After the click on the middle of the Move tool:
 
-![After the click on the middle of the Move tool, with this mod](imgs/checking-tools/fix/1-click-move.jpg)
+![After the click on the middle of the Move tool, with this fix](imgs/checking-tools/fix/1-click-move.jpg)
 
 The pointer on the top of the Place tool:
 
-![The pointer on the top of the Place tool, with this mod](imgs/checking-tools/fix/2-pointer-place-top.jpg)
+![The pointer on the top of the Place tool, with this fix](imgs/checking-tools/fix/2-pointer-place-top.jpg)
 
 After the click there:
 
-![After the click there, with this mod](imgs/checking-tools/fix/3-click-place-top.jpg)
+![After the click there, with this fix](imgs/checking-tools/fix/3-click-place-top.jpg)
 
 After the click on the middle of the Rotate tool:
 
-![After the click on the middle of the Rotate tool, with this mod](imgs/checking-tools/fix/4-click-rotate.jpg)
+![After the click on the middle of the Rotate tool, with this fix](imgs/checking-tools/fix/4-click-rotate.jpg)
 
 After the click on the middle of the Place tool:
 
-![After the click on the middle of the Place tool, with this mod](imgs/checking-tools/fix/5-click-place-middle.jpg)
+![After the click on the middle of the Place tool, with this fix](imgs/checking-tools/fix/5-click-place-middle.jpg)
 
 </details>

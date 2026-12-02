@@ -1,9 +1,9 @@
 # Checking the IVA and map views
 
-Part of [Brakes Button Fix](README.md). The IVA view and the map view hide the altimeter and the three
-buttons, by sliding the top of the interface out of the screen. Each view is entered and left, then the lower
-left of the brakes button is clicked. Does it still respond once back in the flight view? Played without this
-mod, then with it.
+Part of [No More Workarounds](../../../README.md), [Brakes Button Fix](README.md). The IVA view and the map view hide
+the altimeter and the three buttons, by sliding the top of the interface out of the screen. Each view is entered and
+left, then the lower left of the brakes button is clicked. Does it still respond once back in the flight view? Played
+without this fix, then with it.
 
 ## The install
 
@@ -63,7 +63,7 @@ Back in the flight view, after the second click:
 
 </details>
 
-## With this mod
+## With this fix
 
 Read off the screenshots below:
 
@@ -79,26 +79,26 @@ After each view, the lower left of the brakes button responds.
 <p class="thumbs"><a href="imgs/checking-views/fix/0-flight.jpg"><img src="imgs/checking-views/fix/0-flight.jpg" width="96"></a> <a href="imgs/checking-views/fix/1-iva-view.jpg"><img src="imgs/checking-views/fix/1-iva-view.jpg" width="96"></a> <a href="imgs/checking-views/fix/2-click-after-iva.jpg"><img src="imgs/checking-views/fix/2-click-after-iva.jpg" width="96"></a> <a href="imgs/checking-views/fix/3-map-view.jpg"><img src="imgs/checking-views/fix/3-map-view.jpg" width="96"></a> <a href="imgs/checking-views/fix/4-click-after-map-view.jpg"><img src="imgs/checking-views/fix/4-click-after-map-view.jpg" width="96"></a></p>
 
 <details>
-<summary>The five screenshots, with this mod</summary>
+<summary>The five screenshots, with this fix</summary>
 
 At the start:
 
-![At the start, with this mod](imgs/checking-views/fix/0-flight.jpg)
+![At the start, with this fix](imgs/checking-views/fix/0-flight.jpg)
 
 In the IVA view:
 
-![In the IVA view, with this mod](imgs/checking-views/fix/1-iva-view.jpg)
+![In the IVA view, with this fix](imgs/checking-views/fix/1-iva-view.jpg)
 
 Back in the flight view, after the click on the lower left of the brakes button:
 
-![Back in the flight view, after the click on the lower left of the brakes button, with this mod](imgs/checking-views/fix/2-click-after-iva.jpg)
+![Back in the flight view, after the click on the lower left of the brakes button, with this fix](imgs/checking-views/fix/2-click-after-iva.jpg)
 
 In the map view:
 
-![In the map view, with this mod](imgs/checking-views/fix/3-map-view.jpg)
+![In the map view, with this fix](imgs/checking-views/fix/3-map-view.jpg)
 
 Back in the flight view, after the second click:
 
-![Back in the flight view, after the second click, with this mod](imgs/checking-views/fix/4-click-after-map-view.jpg)
+![Back in the flight view, after the second click, with this fix](imgs/checking-views/fix/4-click-after-map-view.jpg)
 
 </details>

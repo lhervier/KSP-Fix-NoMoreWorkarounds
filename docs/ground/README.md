@@ -1,27 +1,20 @@
-# Terrain Precision Fix
+# Ground
+
+[← No More Workarounds](../../README.md)
 
 **⚠️ Work in progress.** This is an active investigation, not a finished mod. The figures, the code and the conclusions on these pages can still change, and several questions are still open — each page has its own *Work in progress*.
 
-A mod for stock KSP 1.12: several fixes for the ground and for what stands on it, the runways, launchpads and
+The fixes of this mod for the ground and for what stands on it, the runways, launchpads and
 buildings, the rocks and the surface features, plus an anchored base and a part lying alone. Each is kept as small
 as possible, a handful of Harmony patches, and has its own folder below: what goes wrong in game, why, how it was
-checked, and what the mod does about it. It is a mod of its own, built and measured on top of
+checked, and what the mod does about it. It is built and measured on top of
 [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run.
 
-The ground moving is one cause among several of a craft that moves when a scene opens, and this mod removes only
-that one: a lander that hops because its legs are still unfolding will go on hopping. Two other causes have their own
-fixes: [Suspension Bounce Fix](https://github.com/lhervier/KSP-Fix-SuspensionBounce) for landing legs and wheels,
-and [Landed Shape Fix](https://github.com/lhervier/KSP-Fix-LandedShape) for a craft that physics had bent to fit the
-ground, and that a load brings back unbent.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me — who very much enjoyed
-learning along the way how KSP builds the ground you land on. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would
-rather stop reading here. That look is what these pages are built for: every figure on them comes from an
-in-game measurement, the instrument behind the headline figures is public and runs on a stock
-install, the stock code quoted here is a handful of lines anyone can check, and the fix is a few short
-files you can read in one sitting.
+The ground moving is one cause among several of a craft that moves when a scene opens, and this mod removes only that
+one: a lander that hops because its legs are still unfolding will go on hopping. Two other causes have their own fixes:
+[the wheels](../wheels/README.md) for landing legs and wheels, and [Landed Shape
+Fix](../off-rails/landed-shape/README.md) for a craft that physics had bent to fit the ground, and that a load brings
+back unbent.
 
 ## How KSP builds the ground
 

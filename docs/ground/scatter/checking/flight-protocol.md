@@ -1,10 +1,10 @@
 # The protocol: the scatter, along a flight
 
-Part of [Terrain Precision Fix](../../README.md), [the scatter](../README.md#checked), for [Checking the scatter: in flight](flight.md):
-how the scatter is read by [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) along a
-flight low over the Mun. What each reading is, and what a record holds, are in
-[its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md). The protocol
-is the same on stock and with this mod.
+Part of [No More Workarounds](../../../../README.md), [the scatter](../README.md#checked), for [Checking the scatter: in
+flight](flight.md): how the scatter is read by [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) along
+a flight low over the Mun. What each reading is, and what a record holds, are in [its
+page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md). The protocol is the same on
+stock and with this fix.
 
 [The protocol load after load](loading-protocol.md) reads scatter
 built right after a load, around a craft that does not move. Over a flight, the world origin follows the

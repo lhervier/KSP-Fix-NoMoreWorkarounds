@@ -1,11 +1,12 @@
 # Kopernicus: the KSC moved by Real Solar System
 
-Part of [Terrain Precision Fix](../../../README.md), [the statics](../../README.md#non-regression-tests): one non-regression test, on Kopernicus.
+Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+non-regression test, on Kopernicus.
 
 **Status: checked, no problem — the KSC is taken out of its sphere where Kopernicus puts it, and put
 back.** Kopernicus can move the KSC to another place on the home body. Real Solar System has it
 do so, to Cape Canaveral, with a `SpaceCenter` node in its configuration of Earth. Kopernicus does it
-through the KSC's own `PQSCity`, before any flight, and this mod places a static from where its
+through the KSC's own `PQSCity`, before any flight, and this fix places a static from where its
 `PQSCity` says it is.
 
 ## Checked on Earth
@@ -19,6 +20,6 @@ The KSC is taken out of its sphere at Cape Canaveral at each of the twelve arriv
 near it, corrected each time by a different amount, from 147 to 1 086 mm, and put back under it before
 every scene change, and when the second craft reaches the Moon. The launchpad comes back to the same
 place every time, within 0.2 mm, and a craft launched from the SPH stands on the runway. The space centre
-opens each time, and every building in it, without an error the session without this mod does not show,
+opens each time, and every building in it, without an error the session without this fix does not show,
 although Kopernicus looks the KSC up under the home body's terrain sphere when it opens (see
 [The flag fix](../../limits/kopernicus/the-flag-fix.md#where-kopernicus-looks-for-the-ksc)).

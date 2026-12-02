@@ -1,6 +1,7 @@
 # KAS: a pylon linked to a craft
 
-Part of [Terrain Precision Fix](../../../../ground/README.md), [parts lying alone](../../README.md#work-in-progress): one point of the work in progress, on KAS.
+Part of [No More Workarounds](../../../../../README.md), [parts lying alone](../../README.md#work-in-progress): one
+point of the work in progress, on KAS.
 
 **Status: planned — read in the source, not played. Expected: no worse, and likely better, than stock.**
 
@@ -13,13 +14,13 @@ anchors anything: the ground anchors of KSP do not replace them, and they do not
 *Why it is a question.* Set down in EVA construction, a pylon is a craft of a single part. Both pylons carry
 `ModuleCargoPart`, and stock makes each of them much heavier for 3 seconds every time it goes off rails, as
 any part lying alone ([The culprit: parts lying alone](../../the-culprit.md#stocks-answer-the-extra-mass)):
-the GP-20 weighs 20 t on the Mun while the craft at the other end of the hose settles. With this mod, it
+the GP-20 weighs 20 t on the Mun while the craft at the other end of the hose settles. With this fix, it
 keeps its own 20 kg.
 
 *Only when the hose does not couple.* The RTS-1 lets the player choose, in its menu, whether the hose
 couples the two ends (`coupleMode = SetViaGUI`, and both pylons have `allowCoupling = true`). Coupled, the
 pylon becomes a part of the craft at the other end: that craft has more than one part, stock never makes it
-heavier, and this mod changes nothing. Only a pylon at the end of a hose that does not couple is a part
+heavier, and this fix changes nothing. Only a pylon at the end of a hose that does not couple is a part
 lying alone.
 
 *Nothing in KAS holds a pylon to the ground.* The current pylons carry only the socket of the hose
@@ -35,8 +36,8 @@ joint.breakForce = Mathf.Max((float)totalMass, PhysicsGlobals.PartRBMassMin) * (
 The factor is 1.05, and the force is set again at every physics step: on the Mun, the anchor of a GP-20
 breaks at about 34 kN while stock makes it weigh 20 t, and at about 34 N once its own mass is back. Stock
 also drops the anchor when the force on it turns by more than 20° in a tenth of a second, or points down.
-Once its 3 seconds are over, a pylon of 20 kg is held the same way with this mod and without it: a rover
-running into it pushes it away, in stock as with this mod.
+Once its 3 seconds are over, a pylon of 20 kg is held the same way with this fix and without it: a rover
+running into it pushes it away, in stock as with this fix.
 
 *What the hose does.* The hose of the RTS-1 is a rope, not a rod: a joint of KAS (`KASJointCableBase`) that
 only limits the distance between its two ends, and leaves them free to turn. Its length is the distance
@@ -53,13 +54,13 @@ further apart at most, which makes a pull of a few tens of newtons, far under th
 
 - **In stock**, a pylon weighing 20 t takes that pull without moving: the hose stays a little taut, and does
   not break. It would only break if the craft moved about a metre away, which a load does not do.
-- **With this mod**, a pylon of 20 kg slides towards the craft as soon as the pull goes past its anchor,
+- **With this fix**, a pylon of 20 kg slides towards the craft as soon as the pull goes past its anchor,
   about 34 N on the Mun: 3 to 4 cm past the length of the hose. It slides only by that much: once the hose
   is slack again, nothing pulls on it. It moves by a few centimetres and stops; it is not dragged.
 
-Neither breaks the link: at worst, with this mod, a pylon of 20 kg comes a few centimetres closer to the
+Neither breaks the link: at worst, with this fix, a pylon of 20 kg comes a few centimetres closer to the
 craft, which is what a player expects of a part that light at the end of a taut hose. And since the ground
-of this mod comes back at the same height at every load, the two ends have less to make up for than in
+of this fix comes back at the same height at every load, the two ends have less to make up for than in
 stock.
 
 *The test.* With KAS installed, on the Mun: a rover carrying an RTS-1, a GP-20 pylon set on the ground a
@@ -68,6 +69,6 @@ the pylon set as target in [KSP Diag - Landed Vessel](https://github.com/lhervie
 Without this mod, with this mod and `enabled = false` in the `LonePartMass` node, then with this mod as installed. Then the
 same with a BGP-400 pylon, and on Kerbin.
 
-*What should happen.* With this mod as installed, the pylon moves by a few centimetres at most, towards
-the craft, and stays linked at every load; without this mod and with `enabled = false` in the `LonePartMass` node, it does not
+*What should happen.* With this fix as installed, the pylon moves by a few centimetres at most, towards
+the craft, and stays linked at every load; without this fix and with `enabled = false` in the `LonePartMass` node, it does not
 move, and stays linked too.

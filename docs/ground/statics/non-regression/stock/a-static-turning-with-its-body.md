@@ -1,22 +1,23 @@
 # A static turning with its body
 
-Part of [Terrain Precision Fix](../../../README.md), [the statics](../../README.md#non-regression-tests): one non-regression test, on stock.
+Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#non-regression-tests): one
+non-regression test, on stock.
 
 **Status: cannot happen on stock, in Real Solar System or with Outer Planets Mod.**
 
 *Why.* Low over a body, KSP turns the world around the craft, and the body stays still in the game's
 world (`OrbitPhysicsManager.checkReferenceFrame`). Above an altitude set for each body, KSP turns the body instead.
-A static under its sphere turns with it on its own; a static this mod has taken out of its sphere does
-not, and this mod has to turn it
+A static under its sphere turns with it on its own; a static this fix has taken out of its sphere does
+not, and this fix has to turn it
 ([Keeping a static out of its sphere in place](../../the-fix.md#keeping-a-static-out-of-its-sphere-in-place)).
 If it failed to, the static would slide over the ground, by some 9 m every second at the Mun's equator.
 
 *When it could be tested.* Two conditions at once: a static out of its sphere, so within 27.5 km of the
-craft, where this mod takes it out, and no farther than 30.25 km, where it puts it back
+craft, where this fix takes it out, and no farther than 30.25 km, where it puts it back
 ([The fix: the statics](../../the-fix.md)); and the craft above the altitude where KSP turns the
 body. A test needs a body that KSP turns from less than 30 km up.
 
-*The readings.* That altitude was read body by body, without this mod, with
+*The readings.* That altitude was read body by body, without this fix, with
 [KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-FloatingOrigin), whose *Frame* column
 says whether KSP turns the world (*Rotating*) or the body (*Inertial*): a craft is put in a circular
 equatorial orbit with `Alt+F12 → Cheats → Set Orbit`, first above the body's relief and the top of its
@@ -37,7 +38,7 @@ then halving the interval down to 500 m. The script
   influence, past which the craft is around their planet.
 
 Real Solar System loads asteroids from farther away than stock, craft by craft (its
-`Harmony/Vessel.cs`); the ranges every other craft gets, which this mod reads, stay as they are.
+`Harmony/Vessel.cs`); the ranges every other craft gets, which this fix reads, stay as they are.
 
 <details>
 <summary>The readings, body by body</summary>
@@ -70,11 +71,11 @@ The gas giants and the Sun, where nothing stands, were not read.
 </details>
 
 *Why that altitude is so high.* It has to be: KSP never turns the terrain quads of the highest level.
-It keeps them out of the sphere, as this mod does with a static, and only ever moves them along
+It keeps them out of the sphere, as this fix does with a static, and only ever moves them along
 (`PQ.FastUpdateSubQuadsPosition`), or places them again without touching how they are turned (`PQ.PreciseUpdateSubQuadsPosition`). Were KSP to turn
 the body while they are there, they would stay as they were while the rest of the body turned, and the
 ground would tear apart. KSP keeps the world turning with the body as long as the craft is low enough
-for them to exist. A body set to turn lower is therefore no way to test this mod: stock breaks first.
+for them to exist. A body set to turn lower is therefore no way to test this fix: stock breaks first.
 Kopernicus can set that altitude for a body; with it installed, this ModuleManager patch makes KSP turn
 the Mun from 5 km up:
 
@@ -94,6 +95,6 @@ the Mun from 5 km up:
 ![The ground of the Mun torn apart between two quads](../../imgs/non-regression/stock/a-static-turning-with-its-body/the-mun-turning-from-5-km.jpg)
 
 *KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, Kopernicus 248 and the patch above,
-KSP Diag - Floating Origin at the top, without this mod: a craft moved from orbit to orbit of the Mun
+KSP Diag - Floating Origin at the top, without this fix: a craft moved from orbit to orbit of the Mun
 with Set Orbit, 8, 5.2 and 5.05 km up for a few seconds each, where KSP turns the Mun, then 4.95 and
 4.8 km up, where it turns the world again; the game paused at 4.8 km.*

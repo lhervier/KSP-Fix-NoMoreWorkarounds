@@ -1,6 +1,7 @@
 # Principia: the bodies it moves and turns
 
-Part of [Terrain Precision Fix](../../../ground/README.md), [what the fixes share](../../README.md#non-regression-tests): one non-regression test, on Principia.
+Part of [No More Workarounds](../../../../README.md), [what the fixes share](../../README.md#non-regression-tests): one
+non-regression test, on Principia.
 
 **Status: checked, no problem.** [Principia](https://github.com/mockingbirdnest/Principia) replaces KSP's
 orbital mechanics, and to do so it takes over the two values this fix places the terrain from: the
@@ -79,4 +80,4 @@ this mod ([Checking the ground: in flight](../../../ground/terrain/checking/flig
 mod, the same median and 90th percentile, and 0.15 mm more at the very largest. Under
 100 m/s, nothing moved either way. The log shows no warning and no error from this mod.
 
-The logs and the readings are in [`docs/common/diag/non-regression/principia/the-bodies-it-moves-and-turns/`](../../../../ksp-auto-tests/common/ground/README.md#with-principia).
+The logs and the readings are in [`ksp-auto-tests/common/ground/non-regression/principia/the-bodies-it-moves-and-turns/`](../../../../ksp-auto-tests/common/ground/README.md#with-principia).

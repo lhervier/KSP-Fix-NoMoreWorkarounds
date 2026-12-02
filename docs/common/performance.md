@@ -1,6 +1,7 @@
 # Performance
 
-Part of [Terrain Precision Fix](../ground/README.md), [what the fixes share](README.md#performance): what the fix costs, measured against stock — the ground and the scatter measured, the statics not yet.
+Part of [No More Workarounds](../../README.md), [what the fixes share](README.md#performance): what the fix costs,
+measured against stock — the ground and the scatter measured, the statics not yet.
 
 Now that the cause is known and fixed, what does the fix cost? The vertex part replaces a computation
 that stock runs for every vertex of every terrain quad it builds, so it sits on a path the game uses
@@ -35,7 +36,7 @@ the first, and splits the saving between them.
 Each configuration keeps its own PQS Bench logs and its own reading of them, in its own repository: the
 stock reference with [the bench](https://github.com/lhervier/KSP-Util-PQSBench/blob/main/perfs/README.md),
 the middle term with [Stock Quad Cache](https://github.com/lhervier/KSP-Fix-StockQuadCache/blob/main/perfs/README.md),
-and this mod's runs in [`docs/common/diag/perfs/`](../../ksp-auto-tests/common/ground/perfs/README.md), along with the profiler runs of all three.
+and this mod's runs in [`ksp-auto-tests/common/ground/perfs/`](../../ksp-auto-tests/common/ground/perfs/README.md), along with the profiler runs of all three.
 
 ## The campaign
 
@@ -206,8 +207,7 @@ the scatter fix does not touch.
 It is timed against this mod as it was then installed by default, the terrain fix and the statics fix,
 since the scatter fix is meant to go with them. In each of the three rounds of the session, right after the run of
 this mod, a run of this mod with the scatter fix, by the same procedure: three more runs, all ended on
-*Stop*, with 6 584 to 6 719 frames each. **The scatter fix was then a mod of its own**, Rock Precision Fix
-0.1.0, installed next to this mod: the same two patches. The runs of this mod alone are the ones of the
+*Stop*, with 6 584 to 6 719 frames each. The runs of this mod alone are the ones of the
 table above. In milliseconds per frame (every row of every run is
 [with the runs](../../ksp-auto-tests/common/ground/perfs/README.md#the-scatter-fix-the-figures)):
 

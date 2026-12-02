@@ -1,8 +1,9 @@
 # Mods that look for a static under its sphere
 
-Part of [Terrain Precision Fix](../../../README.md), [the statics](../../README.md#work-in-progress): one point of the work in progress, on other mods.
+Part of [No More Workarounds](../../../../../README.md), [the statics](../../README.md#work-in-progress): one point of
+the work in progress, on other mods.
 
-**Status: planned — two mods read and patched, one read with nothing to patch, the others unknown.** To place a static in double, this mod takes
+**Status: planned — two mods read and patched, one read with nothing to patch, the others unknown.** To place a static in double, this fix takes
 it out of its terrain sphere ([The fix: the statics](../../the-fix.md)). That changes
 the hierarchy of Unity objects, and any mod that looks for a static where stock puts it — among the
 children of a body's terrain sphere — or reads its `localPosition` as a position relative to the
@@ -13,8 +14,8 @@ is put back before every scene change. A mod that looks for it at the main menu,
 in an editor finds it where stock puts it.
 
 **Read, and patched.** Each of these two mods looks for a static under its sphere once in flight, and
-this mod patches that one place; the patch, and the small change in the mod it stands for, are
-described with the mod:
+this fix patches that one place; the patch, and the small change in the mod it stands for, are
+described with the fix:
 
 - [Kerbal Konstructs](../../limits/kerbal-konstructs/the-group-editor.md), its group editor, when a
   group is moved with its gizmo;

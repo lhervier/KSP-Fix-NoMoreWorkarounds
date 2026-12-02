@@ -1,10 +1,12 @@
 # Auto Strut Pivot Fix
 
+[← No More Workarounds](../../../README.md)
+
 **⚠️ Not finished yet.** This is a new fix, not a finished mod. The code and the conclusions on this page can still change.
 
-A fix for stock KSP 1.12, kept as small as possible: one Harmony postfix, in one source file. It is a mod of its own,
-checked on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run,
-and it does not need it. Here is what it fixes:
+A fix for stock KSP 1.12, kept as small as possible: one Harmony postfix, in one source file. It is checked on top of
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run, and it does not
+need it. Here is what it fixes:
 
 > **A robotic part set to autostrut to the heaviest part can lock up.** A piston, a hinge or a rotation servo no longer
 > moves: its target changes, the part stays where it is. It often starts after a docking: the docked vessel brings the
@@ -12,20 +14,14 @@ and it does not need it. Here is what it fixes:
 
 <img src="imgs/auto-strut-pivot.gif" width="640" alt="A small piston standing on the launch pad between two fuel tanks, its part action window open: it reads unlocked and autostrutted to the heaviest part; the target extension is raised to about 0.2 and back to 0, the current extension stays at 0.00 m and the piston does not move">
 
-*KSP 1.12 with KSP Community Fixes, without this mod, the protocol of [Checking the culprit](#checking-the-culprit).
+*KSP 1.12 with KSP Community Fixes, without this fix, the protocol of [Checking the culprit](#checking-the-culprit).
 The game is in French in these GIFs: in the part action window, "Verrouillé : Non" reads "Locked: No",
 "Étai auto. : Pce la plus lourde" reads "Autostrut: Heaviest Part", "Extension cible" is "Target extension" and
 "Extension actuelle" is "Current extension".*
 
 The autostrut of the robotic part joins both sides of its own pivot: one end on its fixed side, the other on a part
-carried by its moving side. See [The culprit](#the-culprit). This mod looks for the heaviest part on the side the
+carried by its moving side. See [The culprit](#the-culprit). This fix looks for the heaviest part on the side the
 autostrut leaves from instead.
-
-**How this was made.** The investigation and the code were written with Claude, Anthropic's AI
-assistant. Everything here was reviewed and validated by a human — me. I am saying so up front, because
-contributions made with an AI deserve a closer look than others, and because some people would rather
-stop reading here. That look should be quick: the stock code involved is named and quoted on this page, and the fix
-is one postfix, in one source file you can read in a few minutes.
 
 ## Why it matters
 
@@ -102,28 +98,28 @@ a full FL-T200 tank, the heaviest part of the vessel.
    not count.
 3. In the VAB, load **Piston-Heaviest** and launch it. It stands on the launch pad.
 4. In the part action window of the piston, check that **Locked** reads **No**: a locked piston does not move, with or
-   without this mod.
+   without this fix.
 5. Drag **Target extension** slowly up to about **0.2**, and watch **Current extension**.
 
-Without this mod, it can take a few tries: the piston sometimes pushes hard enough to tear the autostrut away, and then
+Without this fix, it can take a few tries: the piston sometimes pushes hard enough to tear the autostrut away, and then
 extends. A long stroke asked at once makes it more likely. If the piston extends, revert to launch and try again.
 
-| Without this mod | With this mod |
+| Without this fix | With this fix |
 |---|---|
-| <img src="imgs/auto-strut-pivot.gif" width="400" alt="The piston on the launch pad, unlocked and autostrutted to the heaviest part: target extension raised to about 0.2 and back, current extension staying at 0.00 m"> | <img src="imgs/auto-strut-pivot-modded.gif" width="400" alt="The same piston with this mod, its part action window showing it unlocked and autostrutted to the heaviest part: the target extension is raised, the current extension follows it and the piston extends, then both go back to 0"> |
+| <img src="imgs/auto-strut-pivot.gif" width="400" alt="The piston on the launch pad, unlocked and autostrutted to the heaviest part: target extension raised to about 0.2 and back, current extension staying at 0.00 m"> | <img src="imgs/auto-strut-pivot-modded.gif" width="400" alt="The same piston with this fix, its part action window showing it unlocked and autostrutted to the heaviest part: the target extension is raised, the current extension follows it and the piston extends, then both go back to 0"> |
 
 *After step 5; same vessel, same steps. The game is in French: see the translation under the first GIF of this page.*
 
-- **Without this mod:** the piston does not move, and **Current extension** stays at 0.00 m. Setting the piston's
+- **Without this fix:** the piston does not move, and **Current extension** stays at 0.00 m. Setting the piston's
   autostrut to anything else than *Heaviest part* frees it: it extends at once.
-- **With this mod:** the piston extends to its target, and lifts the FL-T200.
+- **With this fix:** the piston extends to its target, and lifts the FL-T200.
 
-The display of autostruts, in the Physics screen of the debug menu, shows where the strut goes: without this mod, from
+The display of autostruts, in the Physics screen of the debug menu, shows where the strut goes: without this fix, from
 the piston to the FL-T200, on its rod; with it, from the piston to the probe core, under its base.
 
-| Without this mod | With this mod |
+| Without this fix | With this fix |
 |---|---|
-| <img src="imgs/auto-strut-display.jpg" width="400" alt="The piston on the launch pad with the autostrut display on: an orange line goes up from the piston along its rod into the FL-T200 tank on top"> | <img src="imgs/auto-strut-display-modded.jpg" width="400" alt="The same piston with this mod and the autostrut display on: the orange line now goes down from the piston into the probe core under its base"> |
+| <img src="imgs/auto-strut-display.jpg" width="400" alt="The piston on the launch pad with the autostrut display on: an orange line goes up from the piston along its rod into the FL-T200 tank on top"> | <img src="imgs/auto-strut-display-modded.jpg" width="400" alt="The same piston with this fix and the autostrut display on: the orange line now goes down from the piston into the probe core under its base"> |
 
 *Same vessel on the launch pad, before touching the piston: an autostrut the piston has torn away is still drawn.*
 
@@ -136,7 +132,7 @@ crossed its pivot:
 
 ## The fix
 
-One postfix, with its switch in [Settings](#settings), on by default. Nothing is saved; removing the mod gives the
+One postfix, with its switch in [Settings](#settings), on by default. Nothing is saved; turning the fix off gives the
 stock behaviour back at once.
 
 - **`AutoStrutPivot`.** A postfix on `Part.GetAutoStrutAnchor`, in flight, for an unlocked robotic part set to
@@ -157,15 +153,15 @@ stiffen what the robotic part carries instead of what holds it, which is not wha
 
 ## Work in progress
 
-What a player would see if this mod broke something, or what it should fix but was not checked yet, and how to try
-it by hand, with the mod and without:
+What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
+it by hand, with the fix and without:
 
 - **A robotic part that is not the root**, a hinge carrying a full tank on its moving side, autostrut set to
-  *Heaviest part*: without the mod, the hinge should not move; with it, it should.
+  *Heaviest part*: without the fix, the hinge should not move; with it, it should.
 - **A crane docking with a piston**: a piston holding a docking port, autostrut set to *Heaviest part*, docks to a
-  vessel heavier than the crane. Without the mod, the piston should no longer move the docked vessel; with it, it
+  vessel heavier than the crane. Without the fix, the piston should no longer move the docked vessel; with it, it
   should.
-- **Other robotic parts set to *Heaviest part*, nothing heavy beyond their pivot**: with the mod, their autostrut should
+- **Other robotic parts set to *Heaviest part*, nothing heavy beyond their pivot**: with the fix, their autostrut should
   go where it goes on stock (shown by the autostrut display).
 
 ## Installing

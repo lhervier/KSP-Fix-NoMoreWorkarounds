@@ -1,8 +1,8 @@
 # Fixed Tuning
 
-Part of [Suspension Bounce Fix](../README.md): the player sets each suspension, and nothing changes that setting
-behind the player's back. A change of how suspensions are set, which changes how you play with them. Here is what it
-fixes:
+Part of [No More Workarounds](../../../README.md), [the wheels](../README.md): the player sets each suspension, and
+nothing changes that setting behind the player's back. A change of how suspensions are set, which changes how you play
+with them. Here is what it fixes:
 
 > **In KSP, suspensions throw light vessels off the ground, and push vessels up when something else carries them.** A
 > light probe leaves the runway on its own legs, a light rover that stands still on Kerbin bounces on and on on Eve, a
@@ -79,9 +79,9 @@ make, and its damper throws it sideways.
 ## Checking the culprit
 
 Each case has its page: the save or craft it starts from, how to play it by hand, the script that plays it, and what
-it shows without and with this mod. They were played with Terrain Precision Fix, KSP-Fix-AutoStrut and
-[Physics Easing Fix](https://github.com/lhervier/KSP-Fix-PhysicsEasing), without Parking Brake, which this mod is not
-compatible with ([Installing](../README.md#installing)): without this mod, then with its default settings, then again
+it shows without and with this fix. They were played with the Ground fixes, Auto Strut Fix and
+[Physics Easing Fix](../../stock-workarounds/physics-easing/README.md), without Parking Brake, which this fix is not
+compatible with ([Installing](../README.md#installing)): without this fix, then with its default settings, then again
 with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node in its `settings.cfg`): the player's
 setting cures them on its own. The bench of a rover docked to a base standing on the ground is in
 [Work in progress](#work-in-progress).
@@ -91,21 +91,21 @@ another detail, a save puts its vessel on a ground a little off.
 
 ### A light probe on the runway
 
-A probe of 100 kg on three LT-05 legs, launched on the runway: without this mod, it leaves the runway the moment
+A probe of 100 kg on three LT-05 legs, launched on the runway: without this fix, it leaves the runway the moment
 physics starts, and bounces on and on; with Fixed Tuning, alone or with the mod's other fixes, it settles on its legs.
 
 **→ Full chapter: [A light probe on the runway](checked/a-light-probe-on-the-runway.md)**
 
 ### A light rover on Eve
 
-A rover of a quarter of a ton on four RoveMax S2 wheels, loaded on Eve: without this mod, it bounces and never comes
+A rover of a quarter of a ton on four RoveMax S2 wheels, loaded on Eve: without this fix, it bounces and never comes
 to rest; with Fixed Tuning, alone or with the mod's other fixes, it stays on its wheels.
 
 **→ Full chapter: [A light rover on Eve](checked/a-light-rover-on-eve.md)**
 
 ### A landing leg swung against a fuel tank
 
-A light vessel swings a landing leg on a rotation servo against the side of a fuel tank: without this mod, it is
+A light vessel swings a landing leg on a rotation servo against the side of a fuel tank: without this fix, it is
 thrown sideways, at times hard enough to break apart; with Fixed Tuning, alone or with the mod's other fixes, it is
 pushed aside, undamaged, in twenty trials out of twenty.
 
@@ -145,7 +145,7 @@ air, or its compression and its load on the ground. A toggle on each chooses whi
 With [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) installed, a script drives this window
 through tools: `suspension_tuning_read` reads what it lists and the choices made, `suspension_tuning_auto` and
 `suspension_tuning_level` tick every suspension and press *Auto* or *Level on the ground*, with the window's choices as
-arguments and within its bounds (a compression above 0 and below 100 %). This mod runs the same without the server.
+arguments and within its bounds (a compression above 0 and below 100 %). This fix runs the same without the server.
 
 ### Suspensions never set
 
@@ -153,8 +153,8 @@ A vessel launched from the editor with suspensions never set stops on a question
 &lt;body&gt; and launch*, the body chosen in the window, from the vessel's mass and centre of mass; *Launch as they
 are*; or *Cancel*.
 
-A suspension never set is set at the first physics step the mod sees it: a part placed alone in EVA construction, a
-leg taken out of a container and attached by a Kerbal, a vessel from before the mod was installed, a vessel launched
+A suspension never set is set at the first physics step the fix sees it: a part placed alone in EVA construction, a
+leg taken out of a container and attached by a Kerbal, a vessel from before the fix was installed, a vessel launched
 as it is. It gets the setting predicted from the vessel's mass shared equally among all its suspensions, on the body
 the vessel is at, at the default compression and damping ratio (0.7).
 
@@ -168,17 +168,18 @@ vessel's mass while the window is open, and widens to hold a spring set from the
 
 ### The settings
 
-In the mod's `settings.cfg` file: `enabled = false` in the `FixedTuning` node gives the suspensions back to the game, as without this mod;
+In the mod's `settings.cfg` file: `enabled = false` in the `FixedTuning` node gives the suspensions back to the game, as without this fix;
 the mod's other fixes are not supported then. `FixedTuning`'s `compression` and `FixedTuning`'s `damping` are the compression
 and the damping ratio the window offers by default, and that a suspension never set gets. `FixedTuning`'s `tipMargin` is
 how many times the springs' righting moment must exceed the weight's tipping moment for a prediction made with the
 centre of mass; 0 removes the bound.
 
-### In the mod's code
+### In the fix's code
 
-Everything is in [Src/FixedTuning/FixedTuning.cs](../../../Src/Wheels/FixedTuning/FixedTuning.cs), with the window in
-[Src/FixedTuning/TuningWindow.cs](../../../Src/Wheels/FixedTuning/TuningWindow.cs), the levelling in [Src/FixedTuning/Leveller.cs](../../../Src/Wheels/FixedTuning/Leveller.cs) and the question
-at launch in [Src/FixedTuning/LaunchCheck.cs](../../../Src/Wheels/FixedTuning/LaunchCheck.cs). The setting itself is a part module,
+Everything is in [Src/Wheels/FixedTuning/FixedTuning.cs](../../../Src/Wheels/FixedTuning/FixedTuning.cs), with the
+window in
+[Src/Wheels/FixedTuning/TuningWindow.cs](../../../Src/Wheels/FixedTuning/TuningWindow.cs), the levelling in [Src/Wheels/FixedTuning/Leveller.cs](../../../Src/Wheels/FixedTuning/Leveller.cs) and the question
+at launch in [Src/Wheels/FixedTuning/LaunchCheck.cs](../../../Src/Wheels/FixedTuning/LaunchCheck.cs). The setting itself is a part module,
 `ModuleSuspensionTuning`, which [ModuleManager](https://github.com/sarbian/ModuleManager) adds to every part with a
 `ModuleWheelSuspension`.
 
@@ -226,8 +227,8 @@ if (wheel.wheelCollider.springRate != spring)
     set; the Diag's graph, which draws each suspension's compression at every physics step, overshoots and settles
     as that ratio says, not at all at 1, a little below it.
 - **A rover docked to a base standing on the ground.** A rover docked to a base resting on its own legs or girders,
-  with [Docking Wheel Jump Fix](https://github.com/lhervier/KSP-Fix-DockingWheelJump) and
-  [Wheel Creep Fix](https://github.com/lhervier/KSP-Fix-WheelCreep): without this mod, the rover rises on its wheels
+  with [Docking Wheel Jump Fix](../../docking/docking-wheel-jump/README.md) and
+  [Wheel Creep Fix](../wheel-creep/README.md): without this fix, the rover rises on its wheels
   at the docking and stays there; with it, it should stay where it was.
 - **Typing a value in the part's window.** The spring and the damping ratio shown in the part's window do not take a
   typed value reliably yet: set them from the suspension window.
