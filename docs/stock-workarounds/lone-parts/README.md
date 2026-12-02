@@ -60,18 +60,18 @@ Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 goes above where it starts (*Highest*) and where it ends (*Moved*), and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
 which plays the protocols.
 
+- **A wheel dropped in EVA construction**, five drops on Kerbin and five on the Mun. On stock and with
+  `enabled = false` in the `LonePartMass` node, the wheel is thrown 13 to 15 m up on Kerbin whenever it lands on its tyre, 0.7
+  to 5.3 m on the Mun at every drop; with this fix as installed, never.
+
+  **→ Full chapter: [Checking parts lying alone: a wheel dropped in EVA construction](checking/wheel-drop.md)**
+
 - **Loading the same save**, ten times, six parts lying alone around a crane on the Mun, set down on stock. On
   stock, the wheels are thrown at every load, by 1.2 to 5.9 m, and the other parts pop out of the ground at every
   load but one, by up to 102 mm. With this mod as installed, from the same parts saved again with it, no part goes up
   by more than 2.1 mm, and each ends within a millimetre of where it starts.
 
   **→ Full chapter: [Checking parts lying alone: loading the same save](checking/loading.md)**
-
-- **A wheel dropped in EVA construction**, five drops on Kerbin and five on the Mun. On stock and with
-  `enabled = false` in the `LonePartMass` node, the wheel is thrown 13 to 15 m up on Kerbin whenever it lands on its tyre, 0.7
-  to 5.3 m on the Mun at every drop; with this fix as installed, never.
-
-  **→ Full chapter: [Checking parts lying alone: a wheel dropped in EVA construction](checking/wheel-drop.md)**
 
 - **On the runway**, ten loads, six parts lying alone on the runway of the KSC. On stock, the wheels are thrown
   13 to 16 m up at nearly every load, and the panels pop up by up to 135 mm. With this fix as installed, the wheels
