@@ -53,17 +53,17 @@ raises it, whether the fix of the ground is on or off.
 
 ## Checked
 
-Measured on stock, then with this mod and one of its settings turned off, then with this mod as installed,
-in an install with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): KSP 1.12.5,
+Measured on stock and with this mod as installed, and, for a wheel dropped and on the runway, with
+`enabled = false` in the `LonePartMass` node as well, in an install with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): KSP 1.12.5,
 Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel), which reads how high each part
-goes above where it starts (*Highest*), and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
+goes above where it starts (*Highest*) and where it ends (*Moved*), and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
 which plays the protocols.
 
 - **Loading the same save**, ten times, six parts lying alone around a crane on the Mun, set down on stock. On
-  stock, the wheels are thrown at every load, by 1.2 to 5.9 m, and the other parts pop out of the ground by up to
-  102 mm. With this mod as installed, from the same parts saved again with it, no part is thrown, and each ends
-  within a millimetre of where it starts.
+  stock, the wheels are thrown at every load, by 1.2 to 5.9 m, and the other parts pop out of the ground at every
+  load but one, by up to 102 mm. With this mod as installed, from the same parts saved again with it, no part goes up
+  by more than 2.1 mm, and each ends within a millimetre of where it starts.
 
   **→ Full chapter: [Checking parts lying alone: loading the same save](checking/loading.md)**
 
@@ -73,9 +73,10 @@ which plays the protocols.
 
   **→ Full chapter: [Checking parts lying alone: a wheel dropped in EVA construction](checking/wheel-drop.md)**
 
-- **On the runway**, ten loads, six parts lying alone on the runway of the KSC. With this fix, the batteries
-  and the panels read the same with the extra mass and without it; the wheels are thrown 13 to 14 m up
-  with it, and never go up with this fix as installed.
+- **On the runway**, ten loads, six parts lying alone on the runway of the KSC. On stock, the wheels are thrown
+  13 to 16 m up at nearly every load, and the panels pop up by up to 135 mm. With this fix as installed, the wheels
+  never go up; the panels still go 103 to 107 mm up at every load and fall back, and a battery resting on an edge
+  of its base ends lower.
 
   **→ Full chapter: [Checking parts lying alone: on the runway](checking/runway.md)**
 
