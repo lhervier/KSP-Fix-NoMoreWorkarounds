@@ -1,5 +1,6 @@
 """Plays "The protocol: loading the same save" of "Checking parts lying alone: loading the same save": one save of
-the parts lying alone around the crane, loaded again and again, each part recorded once they have all come to rest.
+the parts lying alone, loaded again and again, each part recorded once they have all come to rest. It also plays the
+protocol of "Checking parts lying alone: on the runway", on lone-parts-runway.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
 Python 3: no AI, no package to install. Start KSP with KSP-Util-MCPServer and KSP Diag - Landed Vessel installed
@@ -28,6 +29,9 @@ def main():
     parser = ksptest.arguments(__doc__.splitlines()[0])
     parser.add_argument("--save", required=True, help="the save loaded, without .sfs")
     parser.add_argument("--loads", type=int, default=10, help="how many loads")
+    parser.add_argument("--still", type=float, default=0.005,
+                        help="the speed under which a part lies still, m/s (0.02 on the runway, where stock's wheels "
+                             "keep creeping on their tyre at a few mm/s)")
     options = parser.parse_args()
     ksptest.connect(options.port)
 
@@ -38,8 +42,9 @@ def main():
         ksptest.call("set_target")
         ksptest.call("landedvessel_clear")
         ksptest.call("landedvessel_show_window", visible=False)
-        # The parts alone, not the crane: on stock it keeps swaying at a few mm/s long after they lie still.
-        ksptest.wait_for_rest(least=15, most=150, ids=loneparts.lone_parts())
+        # The parts alone, not the crane or the rover: on stock the crane keeps swaying at a few mm/s long after they
+        # lie still.
+        ksptest.wait_for_rest(speed=options.still, least=15, most=150, ids=loneparts.lone_parts())
         loneparts.record_parts()
 
     ksptest.finish(options)

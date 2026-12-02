@@ -1,188 +1,142 @@
 # Checking parts lying alone: on the runway
 
 Part of [No More Workarounds](../../../../README.md#stock-workarounds-squads-own-taken-out),
-[Lone Part Mass](../README.md#checked): the measurements that check [their culprit](../the-culprit.md) on a static,
-parts left alone on the runway of the KSC, the same save loaded ten times on stock, then ten times with this mod as
-installed.
+[Lone Part Mass](../README.md#checked): the measurements that check [its culprit](../the-culprit.md) on a static.
+Six parts lie alone on the runway of the KSC, and the same save is loaded ten times on stock, then ten times with
+this mod.
 
-A part dropped on the runway lies on a static, not on the terrain, and stock makes it heavier there as
-anywhere else. The runway moves at every load on stock, as the ground does
-([the statics](../../../ground/statics/README.md)); this fix places it where it was. The readings, the install and the
-script are those of [Loading the same save](loading.md).
+A part dropped on the runway lies on a static, not on the terrain, and stock makes it heavier there as anywhere
+else. The runway comes back at another height at every load on stock, as the ground does
+([the statics](../../../ground/statics/README.md)); this mod puts it back where it was. The readings, the install and
+the script are those of [Loading the same save](loading.md).
+
+## The save
+
+[`lone-parts-runway.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/lone-parts-runway.sfs.zip),
+saved without this mod: Bill Kerman on EVA on the runway of the KSC, next to the rover of
+[`Diag2-Rover.craft`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/Diag2-Rover.craft), and
+around them six parts lying alone, each a craft of a single part, taken off the rover in EVA construction and dropped
+there: two TR-2L rover wheels, standing on their tyre, two Z-400 batteries and two OX-STAT photovoltaic panels. Both
+installs load it.
 
 ## The protocol
 
-Unzip [`lone-parts-runway.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/lone-parts-runway.sfs.zip) into the
-folder of a sandbox game and load it: Bill Kerman on EVA on the runway of the KSC, next to the rover of
-[`Diag2-Rover.craft`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/Diag2-Rover.craft), and around them six parts
-lying alone, each a craft of a single part, taken off the rover in EVA construction and dropped there: two
-OX-STAT photovoltaic panels, two Z-400 batteries and two TR-2L rover wheels. Then, by hand, ten times:
+Unzip the save into the folder of a sandbox game, then, by hand, ten times:
 
-1. load the save, and wait 15 seconds: every part has come to rest;
-2. set each part as target in turn, in the order of the table below, and *Record*;
+1. load the save, and wait until every part lying alone lies still, 15 seconds at least;
+2. set each part as target in turn and *Record*, and look whether each wheel stands on its tyre;
 3. clear the table before the next load.
 
-![Bill Kerman on the runway, the rover, and the parts lying around it](../imgs/checking/runway/fix-scene.jpg)
-
-*The save loaded with this fix as installed, 5.5 seconds in.*
-
-The campaign is played by [`run-lone-parts.py`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/run-lone-parts.py). In
-each install, the log of the session, what the script printed and every line it recorded are in
-[`ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/). The line of the fix, once for
-each part at each load, is written at the `Debug` level: with this fix as installed, `logLevel = Info` in the
-`LonePartMass` node, the log has only `Lone part mass fix installed`.
+Once on stock, without this mod, and once with this mod as installed. On stock, a wheel standing on its tyre never
+quite stops: it keeps creeping on the runway at a few millimetres a second. A part counts as still below 2 cm a
+second.
 
 ## On stock
 
-*Highest*, in millimetres, as recorded:
+*Highest*, in millimetres:
 
-| load | panel 1 | panel 2 | battery 1 | battery 2 | wheel 1 | wheel 2 |
+| load | wheel 1 | wheel 2 | battery 1 | battery 2 | panel 1 | panel 2 |
 |---|---|---|---|---|---|---|
-| 1 | +120.1 | +120.1 | +5.6 | +5.8 | +14,444.5 | +14,408.8 |
-| 2 | +105.0 | +105.0 | +0.0 | +0.0 | +13,453.3 | +13,588.7 |
-| 3 | +101.7 | +101.7 | +0.0 | +0.0 | +13,510.6 | +13,575.8 |
-| 4 | +101.5 | +101.5 | +0.0 | +0.0 | +13,501.6 | +13,439.3 |
-| 5 | +110.4 | +110.4 | +0.0 | +1.0 | +13,455.1 | +13,267.5 |
-| 6 | +128.5 | +128.5 | +13.8 | +10.6 | +14,434.1 | +14,416.0 |
-| 7 | +0.0 | +0.0 | +0.0 | +0.0 | +15,741.3 | +137.2 |
-| 8 | +135.4 | +135.5 | +20.7 | +14.6 | +14,554.8 | +14,254.8 |
-| 9 | +130.1 | +130.1 | +15.3 | +11.6 | +14,475.6 | +14,527.7 |
-| 10 | +125.0 | +124.9 | +10.1 | +8.7 | +14,437.0 | +14,409.4 |
+| 1 | +14,233.8 | +14,398.7 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 2 | +273.9 | +262.0 | +0.0 | +0.7 | +109.0 | +109.0 |
+| 3 | +14,408.9 | +14,226.5 | +0.0 | +0.0 | +103.7 | +103.6 |
+| 4 | +14,032.0 | +13,989.4 | +125.0 | +38.3 | +185.4 | +185.4 |
+| 5 | +13,592.0 | +13,380.1 | +36.6 | +23.2 | +151.2 | +151.1 |
+| 6 | +362.6 | +211.0 | +6.0 | +6.4 | +120.4 | +120.5 |
+| 7 | +415.2 | +295.3 | +33.1 | +21.4 | +147.6 | +147.6 |
+| 8 | +14,932.7 | +14,400.3 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 9 | +15,564.3 | +15,561.5 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 10 | +14,404.3 | +14,448.4 | +0.0 | +0.0 | +0.0 | +0.0 |
 
-The runway comes back at another height at every load, and the panels and the batteries pop out of it at
-most loads, the batteries by up to 21 mm. The wheels are thrown 13 to 16 m up at every load but one.
+*Moved*, in millimetres:
 
-<p class="thumbs">
-<a href="../imgs/checking/runway/stock-load01.jpg"><img src="../imgs/checking/runway/stock-load01.jpg" alt="Load 1 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/stock-load02.jpg"><img src="../imgs/checking/runway/stock-load02.jpg" alt="Load 2 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/stock-load03.jpg"><img src="../imgs/checking/runway/stock-load03.jpg" alt="Load 3 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/stock-load04.jpg"><img src="../imgs/checking/runway/stock-load04.jpg" alt="Load 4 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/stock-load05.jpg"><img src="../imgs/checking/runway/stock-load05.jpg" alt="Load 5 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/stock-load06.jpg"><img src="../imgs/checking/runway/stock-load06.jpg" alt="Load 6 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/stock-load07.jpg"><img src="../imgs/checking/runway/stock-load07.jpg" alt="Load 7 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/stock-load08.jpg"><img src="../imgs/checking/runway/stock-load08.jpg" alt="Load 8 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/stock-load09.jpg"><img src="../imgs/checking/runway/stock-load09.jpg" alt="Load 9 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/stock-load10.jpg"><img src="../imgs/checking/runway/stock-load10.jpg" alt="Load 10 on stock, read by Diag LandedVessel: one line per part" width="96"></a>
-</p>
-
-<details>
-<summary>The 10 screenshots</summary>
-
-![Load 1 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load01.jpg)
-
-![Load 2 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load02.jpg)
-
-![Load 3 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load03.jpg)
-
-![Load 4 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load04.jpg)
-
-![Load 5 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load05.jpg)
-
-![Load 6 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load06.jpg)
-
-![Load 7 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load07.jpg)
-
-![Load 8 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load08.jpg)
-
-![Load 9 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load09.jpg)
-
-![Load 10 on stock, read by Diag LandedVessel: one line per part](../imgs/checking/runway/stock-load10.jpg)
-
-</details>
-
-## This fix as installed
-
-| load | panel 1 | panel 2 | battery 1 | battery 2 | wheel 1 | wheel 2 |
+| load | wheel 1 | wheel 2 | battery 1 | battery 2 | panel 1 | panel 2 |
 |---|---|---|---|---|---|---|
-| 1 | +103.5 | +103.5 | +0.0 | +0.0 | +0.0 | +0.0 |
-| 2 | +107.3 | +107.2 | +0.0 | +0.0 | +0.0 | +0.0 |
-| 3 | +103.5 | +103.3 | +0.0 | +0.0 | +0.0 | +0.0 |
-| 4 | +103.4 | +103.4 | +0.0 | +0.0 | +0.0 | +0.0 |
-| 5 | +107.2 | +107.2 | +0.0 | +0.0 | +0.0 | +0.0 |
-| 6 | +103.4 | +103.4 | +0.0 | +0.0 | +0.0 | +0.0 |
-| 7 | +103.4 | +103.3 | +0.0 | +0.0 | +0.0 | +0.0 |
-| 8 | +103.4 | +103.3 | +0.0 | +0.0 | +0.0 | +0.0 |
-| 9 | +103.4 | +103.4 | +0.0 | +0.0 | +0.0 | +0.0 |
-| 10 | +103.4 | +103.2 | +0.0 | +0.0 | +0.0 | +0.0 |
+| 1 | -32.3 | -39.5 | -31.4 | -242.6 | -23.8 | -23.9 |
+| 2 | +1.4 | +7.7 | -5.6 | -216.7 | +2.0 | +1.9 |
+| 3 | -14.6 | -15.0 | -11.2 | -222.3 | -3.6 | -3.7 |
+| 4 | +67.1 | +66.2 | +70.8 | -140.4 | +78.3 | +78.3 |
+| 5 | +35.4 | +30.8 | +36.6 | -174.6 | +44.2 | +44.1 |
+| 6 | +18.0 | +13.4 | +5.9 | -205.3 | +13.4 | +13.4 |
+| 7 | +46.2 | +46.2 | +33.1 | -178.0 | +40.6 | +40.6 |
+| 8 | -62.7 | -61.9 | -58.8 | -270.0 | -51.2 | -51.3 |
+| 9 | -85.2 | -89.6 | -81.2 | -292.3 | -73.6 | -73.6 |
+| 10 | -31.0 | -40.8 | -33.0 | -244.1 | -25.4 | -25.4 |
 
-The batteries never go above where they start, and the panels go 103 or 107 mm up at every load and fall back.
-The wheels never go up, and none is thrown; they drop 41 to
-42 mm at every load (*Moved*): the save was written before this fix held the colliders under a wheel's
-suspension where the suspension is at its highest (the `SuspensionColliders` node), and the bracket of the
-TR-2L, moved by the suspension then, held the wheel up. Saved again once at rest, they no longer move (below).
-Battery 2 ends 20 to 192 mm lower at every load, and still 72 to 126 mm with the save written at rest: it rests
-on an edge of its base.
+The wheels are thrown at every load: 13.4 to 15.6 m up at seven loads, 0.2 to 0.4 m at the other three, and come
+down on their tyre. The runway comes back at another height at every load, and the parts end that much higher or
+lower, up to 9 cm: in *Moved*, the wheels, battery 1 and the panels read about the same at each load. The batteries
+pop out of the runway at four loads, by up to 125 mm.
 
-<p class="thumbs">
-<a href="../imgs/checking/runway/fix-load01.jpg"><img src="../imgs/checking/runway/fix-load01.jpg" alt="Load 1 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load02.jpg"><img src="../imgs/checking/runway/fix-load02.jpg" alt="Load 2 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load03.jpg"><img src="../imgs/checking/runway/fix-load03.jpg" alt="Load 3 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load04.jpg"><img src="../imgs/checking/runway/fix-load04.jpg" alt="Load 4 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load05.jpg"><img src="../imgs/checking/runway/fix-load05.jpg" alt="Load 5 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load06.jpg"><img src="../imgs/checking/runway/fix-load06.jpg" alt="Load 6 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load07.jpg"><img src="../imgs/checking/runway/fix-load07.jpg" alt="Load 7 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load08.jpg"><img src="../imgs/checking/runway/fix-load08.jpg" alt="Load 8 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load09.jpg"><img src="../imgs/checking/runway/fix-load09.jpg" alt="Load 9 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-<a href="../imgs/checking/runway/fix-load10.jpg"><img src="../imgs/checking/runway/fix-load10.jpg" alt="Load 10 with this fix as installed, read by Diag LandedVessel: one line per part" width="96"></a>
-</p>
+## This mod as installed
 
-<details>
-<summary>The 10 screenshots</summary>
+*Highest*, in millimetres:
 
-![Load 1 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load01.jpg)
-
-![Load 2 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load02.jpg)
-
-![Load 3 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load03.jpg)
-
-![Load 4 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load04.jpg)
-
-![Load 5 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load05.jpg)
-
-![Load 6 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load06.jpg)
-
-![Load 7 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load07.jpg)
-
-![Load 8 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load08.jpg)
-
-![Load 9 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load09.jpg)
-
-![Load 10 with this fix as installed, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-load10.jpg)
-
-</details>
-
-![The same scene 5.5 seconds into a load, on stock and with this fix](../imgs/checking/runway/stock-fix-scenes.jpg)
-
-*5.5 seconds into the second load: on stock, left; with this fix as installed, right.*
-
-### Saved again once at rest
-
-A save written with this fix: the save above loaded with this fix as installed, every vessel left to come to
-rest (below 5 mm/s for 5 seconds, after 15 seconds at least), saved as `lone-parts-runway-settled`, then the
-same ten loads from it, by [`run-all.py --settled`](../../../../ksp-auto-tests/run-all.py) as well. *Moved*, in millimetres:
-
-| load | panel 1 | panel 2 | battery 1 | battery 2 | wheel 1 | wheel 2 |
+| load | wheel 1 | wheel 2 | battery 1 | battery 2 | panel 1 | panel 2 |
 |---|---|---|---|---|---|---|
-| 1 | +0.0 | +0.0 | -0.8 | -75.5 | +0.2 | +0.3 |
-| 2 | +0.0 | +0.5 | +3.2 | -126.3 | +0.1 | +0.2 |
-| 3 | +0.3 | +0.1 | +2.4 | -121.5 | +0.1 | +0.5 |
-| 4 | +0.0 | +0.0 | +2.4 | -126.3 | +0.1 | +0.3 |
-| 5 | +0.0 | +0.0 | +0.3 | -71.9 | -0.1 | +0.1 |
-| 6 | +0.2 | +0.2 | +2.9 | -126.2 | -0.0 | +0.6 |
-| 7 | +0.0 | +0.0 | +2.5 | -113.3 | -0.0 | +0.1 |
-| 8 | +0.2 | +0.1 | +2.5 | -126.3 | -0.1 | +0.2 |
-| 9 | +0.0 | +0.0 | +2.4 | -126.3 | +0.2 | +0.1 |
-| 10 | +0.1 | +0.1 | +2.6 | -126.3 | +0.5 | +0.1 |
+| 1 | +0.0 | +0.0 | +0.0 | +0.0 | +103.4 | +103.3 |
+| 2 | +0.0 | +0.0 | +0.0 | +0.0 | +103.6 | +103.4 |
+| 3 | +0.0 | +0.0 | +0.0 | +0.0 | +103.4 | +103.3 |
+| 4 | +0.0 | +0.0 | +0.0 | +0.0 | +103.4 | +103.3 |
+| 5 | +0.0 | +0.0 | +0.0 | +0.0 | +103.4 | +103.4 |
+| 6 | +0.0 | +0.0 | +0.0 | +0.0 | +103.4 | +103.4 |
+| 7 | +0.0 | +0.0 | +0.0 | +0.0 | +103.5 | +103.4 |
+| 8 | +0.0 | +0.0 | +0.0 | +0.0 | +103.2 | +103.3 |
+| 9 | +0.0 | +0.0 | +0.0 | +0.0 | +95.6 | +95.7 |
+| 10 | +0.0 | +0.0 | +0.0 | +0.0 | +107.2 | +107.1 |
 
-The wheels end within 0.6 mm of where they start, and go no higher (*Highest*); the panels still go 103 or 107 mm
-up and fall back. Battery 2 still ends lower.
+*Moved*, in millimetres:
 
-![Load 10 from the save written at rest, read by Diag LandedVessel: one line per part](../imgs/checking/runway/fix-settled-load10.jpg)
+| load | wheel 1 | wheel 2 | battery 1 | battery 2 | panel 1 | panel 2 |
+|---|---|---|---|---|---|---|
+| 1 | -41.9 | -40.9 | -5.1 | -218.7 | +0.0 | -0.1 |
+| 2 | -41.7 | -40.7 | -2.5 | -84.4 | +0.2 | +0.1 |
+| 3 | -41.9 | -41.0 | -7.5 | -87.6 | +0.1 | -0.0 |
+| 4 | -41.9 | -40.9 | -7.5 | -176.4 | +0.1 | -0.0 |
+| 5 | -42.0 | -41.0 | -4.2 | -88.4 | -0.0 | -0.1 |
+| 6 | -41.8 | -40.9 | -3.4 | -14.4 | +0.1 | +0.1 |
+| 7 | -41.8 | -41.0 | -5.2 | -82.9 | +0.0 | +0.0 |
+| 8 | -41.9 | -41.0 | -7.6 | -213.8 | -0.0 | -0.0 |
+| 9 | -41.9 | -40.9 | -3.5 | -218.6 | +0.1 | -0.0 |
+| 10 | -41.8 | -41.2 | -2.7 | -145.9 | -0.1 | -0.1 |
+
+No wheel is thrown, and no battery goes up. The wheels drop 41 to 42 mm at every load, onto their bracket, their tyre
+off the runway: with this mod, the colliders a wheel's suspension carries stay where the suspension is at its highest
+([Suspension Colliders](../../../wheels/suspension-colliders/README.md)), and the bracket no longer holds the wheel up
+as it did in the save, made without this mod. The panels go 96 to 107 mm up at every load and fall back exactly where they
+started. Its `KSP.log` has `[NMW/Terrain] Terrain fix installed` and `[NMW/LonePartMass] Lone part mass fix
+installed`.
+
+Battery 2 rests on an edge of its base in the save, and ends lower at every load, on stock as with this mod: 140 to
+292 mm on stock, 14 to 219 mm with this mod.
 
 ## What the measurements say
 
-- **On stock, the wheels lying alone are thrown 13 to 16 m up**, at every load but one each.
-- **With this mod, they never go up.**
-- **The panels go about 10 cm up at every load and fall back**, on stock as with this mod, and from a save written
-  with it as well: this protocol does not say why.
-- **A wheel saved before this fix drops once, onto the runway**: 41 mm at the first load, then it stays.
+- **On stock, the wheels lying alone are thrown at every load**, up to 15.6 m.
+- **With this mod, they never go up**: from a save made without this mod, they drop onto their bracket at every
+  load.
+- **With this mod, the runway comes back where it was**: the panels end where they started.
+- **The panels still go about 10 cm up at every load and fall back**, with this mod as on stock: a stock pass
+  that puts a craft back on the ground lifts them, whatever the ground
+  ([Ground Anchor: the absolute value of the lowest point](../../../construction/ground-anchor/work-in-progress/stock/the-absolute-value-of-the-lowest-point.md)).
+
+## Played by a script
+
+The protocol is played by the script of [Loading the same save](loading.md#played-by-a-script), through
+KSP-Util-MCPServer, and needs nothing but Python 3. Start KSP with KSP-Util-MCPServer and KSP Diag - Landed Vessel
+installed, and this mod or not, unzip the save into a sandbox game, wait for the main menu, then run, in
+[`ksp-auto-tests/stock-workarounds/lone-parts/automation/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/):
+
+    python run-loads.py --folder <your sandbox game> --save lone-parts-runway --still 0.02
+
+It prints a raw log: one section per load, one line per reading of the game. Keep it, with the `KSP.log` of the
+session. From them, `extract-loads.py` writes the tables of this page, and `validate-runway.py --install stock` (or
+`fix`) checks what this page says of them, one PASS or FAIL per claim. Each script tells how to run it.
+
+The raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/):
+
+- on stock: [`loads-stock.txt`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/loads-stock.txt),
+  [`loads-stock.log.gz`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/loads-stock.log.gz);
+- this mod as installed: [`loads-fix.txt`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/loads-fix.txt),
+  [`loads-fix.log.gz`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/loads-fix.log.gz).

@@ -70,8 +70,10 @@ TESTS += [
     # Its save is already written with this mod, once at rest: not in SETTLED. Its raw log goes to output.txt.
     ("stock-workarounds", "lone-parts-mun", "stock-workarounds/lone-parts/automation/run-loads.py",
      "--save lone-parts-mun-3 --loads 10 --keep-running"),
-    ("stock-workarounds", "lone-parts-runway", "stock-workarounds/lone-parts/automation/run-lone-parts.py",
-     "--save lone-parts-runway --loads 10 --skip Diag2-Rover " + K),
+    # A single save, made before this mod, for stock and this mod alike: not in SETTLED. Its raw log goes to
+    # output.txt.
+    ("stock-workarounds", "lone-parts-runway", "stock-workarounds/lone-parts/automation/run-loads.py",
+     "--save lone-parts-runway --loads 10 --still 0.02 --keep-running"),
     # Its raw log goes to output.txt.
     ("stock-workarounds", "wheel-drop", "stock-workarounds/lone-parts/automation/run-wheel-drop.py",
      "--save lone-parts-mun-1 --drops 5 --keep-running"),
@@ -128,7 +130,7 @@ NEW_GAME = {"statics-scene-changes", "statics-destroyed-buildings", "statics-fac
 # The loading tests --settled plays a second time, from their save written again once everything in it has come to
 # rest: the first loading measures a game saved before this mod (or before a fix moved a part's colliders), the second
 # one a game saved with it. The other tests start from conditions their save sets on purpose.
-SETTLED = {"lone-parts-runway", "terrain-loading-kerbin", "terrain-loading-mune",
+SETTLED = {"terrain-loading-kerbin", "terrain-loading-mune",
            "terrain-loading-minmus", "terrain-loading-gilly", "rocs-loading"}
 # At rest: every loaded vessel below this surface speed (m/s) for REST_HOLD seconds in a row, read once a second,
 # after REST_MIN seconds at least (the rest of the loading scripts) and REST_MAX at most.

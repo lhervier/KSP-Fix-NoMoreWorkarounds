@@ -1,8 +1,9 @@
-"""What the scripts of "Checking parts lying alone: loading the same save" share, on top of ksptest.py: the parts
-lying alone around the crane, recorded when they play, and their tables when they are extracted.
+"""What the scripts of "Checking parts lying alone" share, on top of ksptest.py: the parts lying alone, recorded when
+they play, and their tables when they are extracted.
 
-The parts: two TR-2L rover wheels, two Z-400 batteries, SP-W 3x2 solar panels and a cubic octagonal strut, each a
-craft of a single part, as KSP Diag - Landed Vessel reads them.
+The parts, each a craft of a single part, as KSP Diag - Landed Vessel reads them: around the crane on the Mun, two
+TR-2L rover wheels, two Z-400 batteries, SP-W 3x2 solar panels and a cubic octagonal strut; on the runway, two TR-2L
+wheels, two Z-400 batteries and two OX-STAT photovoltaic panels.
 """
 import os
 import sys
@@ -13,9 +14,12 @@ import ksptest  # noqa: E402
 # The parts, by their name in the game, as the pages name them, in the order of their columns; "wheel 1",
 # "wheel 2"... in the order of their records.
 LABELS = [("wheelMed", "wheel"), ("ksp.r.largeBatteryPack", "battery"), ("solarPanels1", "solar panels"),
-          ("strutCube", "strut")]
-COUNTED = {"wheel", "battery"}
+          ("strutCube", "strut"), ("solarPanels5", "panel")]
+COUNTED = {"wheel", "battery", "panel"}
+# The parts around the crane, and those on the runway.
 PARTS = ["wheel 1", "wheel 2", "battery 1", "battery 2", "solar panels", "strut"]
+RUNWAY_PARTS = ["wheel 1", "wheel 2", "battery 1", "battery 2", "panel 1", "panel 2"]
+ORDER = PARTS + ["panel 1", "panel 2"]
 
 
 # --- Playing ---------------------------------------------------------------------------------------------------
@@ -88,7 +92,7 @@ def parts(entries):
             seen[label] = seen.get(label, 0) + 1
             label = "%s %d" % (label, seen[label])
         part["label"] = label
-    return sorted(found, key=lambda p: PARTS.index(p["label"]))
+    return sorted(found, key=lambda p: ORDER.index(p["label"]))
 
 
 def parts_table(found, rows):

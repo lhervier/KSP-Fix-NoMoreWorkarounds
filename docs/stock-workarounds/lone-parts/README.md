@@ -73,9 +73,9 @@ which plays the protocols.
   **→ Full chapter: [Checking parts lying alone: loading the same save](checking/loading.md)**
 
 - **On the runway**, ten loads, six parts lying alone on the runway of the KSC. On stock, the wheels are thrown
-  13 to 16 m up at nearly every load, and the panels pop up by up to 135 mm. With this fix as installed, the wheels
-  never go up; the panels still go 103 to 107 mm up at every load and fall back, and a battery resting on an edge
-  of its base ends lower.
+  at every load, up to 15.6 m, and the parts end up to 9 cm higher or lower with the runway. With this mod as
+  installed, no wheel and no battery goes up, and the panels end where they start; they still go about 10 cm up at
+  every load and fall back, lifted by a stock pass that does not depend on the ground.
 
   **→ Full chapter: [Checking parts lying alone: on the runway](checking/runway.md)**
 

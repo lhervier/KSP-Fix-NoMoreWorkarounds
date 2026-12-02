@@ -13,10 +13,9 @@ put back 4.2 cm higher than it was placed ([The anchor's model](../../the-culpri
 
 The anchor is not the only part it moves. In
 [Checking parts lying alone: on the runway](../../../../stock-workarounds/lone-parts/checking/runway.md), two OX-STAT photovoltaic
-panels lying alone on the runway go 107 mm up and fall back at every load, with this fix as installed and
-with `enabled = false` in the `LonePartMass` node alike. `KSP.log` names the pass each time, 20 lines in each of the two
-sessions, one per panel and per load
-([`runway-fix.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/runway-fix.log.gz)):
+panels lying alone on the runway go about 10 cm up and fall back at every load, with this mod as installed.
+`KSP.log` names the pass each time, 20 lines in the session, one per panel and per load
+([`loads-fix.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/loads-fix.log.gz)):
 
 ```
 [Panneaux photovoltaïques OX-STAT]: ground contact! - error. Moving Vessel  up 0.107m
@@ -31,12 +30,12 @@ moved whatever the distance.
 
 ## What is already known
 
-- **The lift is set by the part, not by the ground.** With this fix, the line reads `up 0.107m` 39 times
-  out of 40 and `up 0.108m` once, over the two sessions: the runway comes back where it was, and the lift is
-  the same at every load. On stock, the same line reads from `up 0.101m` to `up 0.135m`, 18 times out of 20
-  ([`runway-stock.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/runway-stock.log.gz)): the runway moving at
-  every load adds to the lift or takes from it, and at the load where it came back lower, the move fell under
-  the 10 cm the pass ignores and the panels were left where they were.
+- **The lift is set by the part, not by the ground.** With this mod, the line reads `up 0.107m` all 20
+  times: the runway comes back where it was, and the lift is the same at every load. On stock, the same line
+  reads from `up 0.104m` to `up 0.186m`, 12 times out of 20
+  ([`loads-stock.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/loads-stock.log.gz)): the runway moving at
+  every load adds to the lift or takes from it, and at the four loads where it came back lower, the move fell
+  under the 10 cm the pass ignores and the panels were left where they were.
 - **It depends on how the part lies.** A part has its origin below its colliders in one position only: a
   panel lying the other way round, or standing, keeps its origin above its lowest point, and the pass leaves
   it alone. None of the six parts lying alone on the Mun, in

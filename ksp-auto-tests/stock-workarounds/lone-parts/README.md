@@ -42,11 +42,11 @@ the film of the README.
 ## On the runway
 
 [`lone-parts-runway.sfs.zip`](checking/runway/lone-parts-runway.sfs.zip), made around the rover of
-[`Diag2-Rover.craft`](checking/runway/Diag2-Rover.craft), loaded ten times per configuration by
-[`run-lone-parts.py`](automation/run-lone-parts.py). Read in
+[`Diag2-Rover.craft`](checking/runway/Diag2-Rover.craft), loaded ten times on stock and ten times with this mod by
+[`run-loads.py`](automation/run-loads.py) (`--still 0.02`), then `extract-loads.py` and `validate-runway.py`. Read in
 [Checking parts lying alone: on the runway](../../../docs/stock-workarounds/lone-parts/checking/runway.md). In
-[`checking/runway/`](checking/runway/), for each configuration (`stock`, `fix`):
-`runway-<configuration>.log.gz`, `-script.txt` and `-lines.json`.
+[`checking/runway/`](checking/runway/): `loads-stock` and `loads-fix`, the raw log (`.txt`) and the `KSP.log`
+(`.log.gz`) of each run.
 
 ## A landing leg set down alone
 

@@ -25,7 +25,8 @@ LOG_LINES = [("Terrain installed", r"\[NMW/Terrain\] Terrain fix installed"),
 def main():
     loads = [(title, loneparts.parts(entries), entries) for title, entries in ksptest.parse_log(sys.argv[1])
              if title and title.startswith("load ")]
-    labels = loneparts.PARTS
+    # The columns: the parts found at any load, in the order of loneparts.ORDER.
+    labels = [label for label in loneparts.ORDER if any(p["label"] == label for _, found, _ in loads for p in found)]
 
     def by_load(value):
         rows = []
