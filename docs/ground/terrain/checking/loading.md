@@ -77,6 +77,8 @@ it left it — and so would *Settled*, *Moved* and *Difference*.
 
 ## On stock
 
+### Kerbin, the Mun, Minmus and Gilly
+
 *Moved*, in millimetres:
 
 | load | Kerbin | Mun | Minmus | Gilly |
@@ -160,7 +162,10 @@ next: the height KSP computes follows the spot read, over 10.5 mm.
 
 ## This mod as installed
 
-The same saves, the same protocol; this mod is the only difference.
+The same saves, the same protocol; this mod is the only difference. KSP moved the craft itself at no load, on
+any of the six worlds, and its `KSP.log` has `[NMW/Terrain] Terrain fix installed`.
+
+### Kerbin, the Mun, Minmus and Gilly
 
 *Moved*, in millimetres:
 
@@ -221,9 +226,6 @@ The same saves, the same protocol; this mod is the only difference.
 | 6 | -113.912 | +121.906 |
 | **lowest to highest** | **0.114** | **0.208** |
 | *the same, for the height KSP computes* | *0.001* | *0.024* |
-
-KSP moved the craft itself at no load, on any of the six worlds. Its `KSP.log` has `[NMW/Terrain] Terrain fix
-installed`.
 
 ## What the measurements say
 
