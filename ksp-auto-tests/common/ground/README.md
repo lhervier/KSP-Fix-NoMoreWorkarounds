@@ -46,9 +46,11 @@ mod at `logLevel = Debug`, or not: each session is here twice, `-without-this-mo
   and [`loading-principia-fix-lines.json`](non-regression/principia/the-bodies-it-moves-and-turns/loading-principia-fix-lines.json).
 - [`flight-principia-without-this-mod.log.gz`](non-regression/principia/the-bodies-it-moves-and-turns/flight-principia-without-this-mod.log.gz) and
   [`flight-principia-fix.log.gz`](non-regression/principia/the-bodies-it-moves-and-turns/flight-principia-fix.log.gz) — one flight each of
-  [the protocol of the quads of the highest level, in flight](../../../docs/ground/terrain/checking/flight-protocol.md),
-  from the launchpad of the Space Center, KSP Diag - Terrain Quads and KSP Diag - Floating Origin; for each,
-  as for the flights of [In flight](../../ground/terrain/README.md#the-protocol-of-the-quads-of-the-highest-level-in-flight), what the
+  [the protocol of Checking the ground: in flight](../../../docs/ground/terrain/checking/flight.md#the-protocol),
+  [`Quad-Rocket`](non-regression/principia/the-bodies-it-moves-and-turns/Quad-Rocket.craft) launched from the
+  launchpad of the Space Center, KSP Diag - Terrain Quads and KSP Diag - Floating Origin, played by
+  [`run-flight.py`](non-regression/principia/the-bodies-it-moves-and-turns/run-flight.py) and read by
+  [`analyse-flight.py`](non-regression/principia/the-bodies-it-moves-and-turns/analyse-flight.py); for each, what the
   script printed, the readings, the index of the *Logs* and the analysis (the quads they wrote, some 50 MB, are not
   kept: replaying the protocol writes them again):
   - without this mod: [`flight-principia-without-this-mod-script.txt`](non-regression/principia/the-bodies-it-moves-and-turns/flight-principia-without-this-mod-script.txt), [`flight-principia-without-this-mod-readings.json`](non-regression/principia/the-bodies-it-moves-and-turns/flight-principia-without-this-mod-readings.json), [`flight-principia-without-this-mod-logs.csv`](non-regression/principia/the-bodies-it-moves-and-turns/flight-principia-without-this-mod-logs.csv) and [`flight-principia-without-this-mod-analysis.txt`](non-regression/principia/the-bodies-it-moves-and-turns/flight-principia-without-this-mod-analysis.txt);

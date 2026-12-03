@@ -1,12 +1,12 @@
-"""Sets up the install of KSPDIR for every page of "Checking the ground": the two sandbox games and the saves the pages
-load, made by hand (no script makes them).
+"""Sets up the install of KSPDIR for every page of "Checking the ground": the two sandbox games, the saves the pages
+load, made by hand (no script makes them), and the craft the flight launches, in Ships/VAB of both games.
 
     python setup.py
 
     terrain         the four stock worlds; its persistent.sfs from terrain-loading-kerbin
     terrain-rss     the Moon and Earth of Real Solar System; its persistent.sfs from terrain-loading-moon
 
-A game already there is kept, its saves written again. It changes nothing but saves/: each page's setup.py puts the
+A game already there is kept, its saves and crafts written again. It changes nothing but saves/: each page's setup.py puts the
 mods of its install. It asks before changing anything (--yes: it does not). Python 3 alone.
 """
 import os

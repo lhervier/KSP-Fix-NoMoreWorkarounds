@@ -114,8 +114,6 @@ SCATTER = "ground/scatter/automation/"
 # The loading of the same save: the group terrain, with its _setup (without --folder).
 TESTS += [
     ("ground", "terrain-driving", TERRAIN + "run-driving.py", "--moves 3 " + K),
-    # Its quads are judged by analyse-flight.py on the CSV files it writes.
-    ("ground", "terrain-flight", TERRAIN + "run-flight.py", "--craft VAB/Quad-Rocket.craft " + K),
     ("ground", "rocs-loading", "common/automation/run-loading.py", "--save roc-mune-jeb --loads 6 " + K),
     ("ground", "statics-runway", STATICS + "run-runway.py", "--loads 6 " + K),
     ("ground", "scatter-loading-kerbin", SCATTER + "run-scatter-loading.py", "--save reference-kerbin --loads 12 " + K),

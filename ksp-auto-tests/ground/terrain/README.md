@@ -8,9 +8,10 @@ The pages revised to the model of the scripts are played from [`automation/`](au
 as installed, and on Real Solar System the same:
 
 - [`_setup/setup.py`](automation/_setup/setup.py) makes the sandbox games `terrain` (the four stock worlds) and
-  `terrain-rss` (the Moon and Earth) in the install of `KSPDIR`, and puts into them the saves made by hand;
-- one folder per page, today [`loading/`](automation/loading), [`approach/`](automation/approach) and
-  [`switching/`](automation/switching), with four
+  `terrain-rss` (the Moon and Earth) in the install of `KSPDIR`, and puts into them the saves made by hand and the
+  craft of the flight;
+- one folder per page, today [`loading/`](automation/loading), [`approach/`](automation/approach),
+  [`switching/`](automation/switching) and [`flight/`](automation/flight), with four
   scripts: `setup.py --install stock|fix|rss-stock|rss-fix` (the installs a page is played in; the mods of
   [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
   [`mods-rss-stock.txt`](automation/mods-rss-stock.txt) or [`mods-rss-fix.txt`](automation/mods-rss-fix.txt), and
@@ -95,39 +96,16 @@ The logs:
   [`driving-earth-rss-stock-2.log.gz`](checking/driving/driving-earth-rss-stock-2.log.gz) — two
   earlier runs on Earth without this fix, played by hand and watched, where the rover was seen to jump.
 
-## The protocol of the quads of the highest level, in flight
+## In flight
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Terrain Quads, KSP Diag
-- Floating Origin and KSP-Util-MCPServer, without this fix and with it at `logLevel = Debug`: on each body,
-one flight of [the protocol of the quads of the highest level, in flight](../../../docs/ground/terrain/checking/flight-protocol.md),
-[`Quad-Rocket`](checking/flight/Quad-Rocket.craft) launched from the launchpad, played by its script,
-[`run-flight.py`](automation/run-flight.py), and read by [`analyse-flight.py`](automation/analyse-flight.py).
-Read in [Checking the ground: in flight](../../../docs/ground/terrain/checking/flight.md).
-
-- [`flight-kerbin-stock.log.gz`](checking/flight/flight-kerbin-stock.log.gz) — on Kerbin, from the launchpad of the Space Center, 72 *Logs*, without this fix; what the script printed in
-  [`flight-kerbin-stock-script.txt`](checking/flight/flight-kerbin-stock-script.txt), what each *Log* answered in
-  [`flight-kerbin-stock-readings.json`](checking/flight/flight-kerbin-stock-readings.json), the index of the *Logs* in
-  [`flight-kerbin-stock-logs.csv`](checking/flight/flight-kerbin-stock-logs.csv) (the quads they wrote, some 40 MB, are not kept: replaying the protocol writes them again), and what `analyse-flight.py` printed in
-  [`flight-kerbin-stock-analysis.txt`](checking/flight/flight-kerbin-stock-analysis.txt).
-- [`flight-earth-rss-stock.log.gz`](checking/flight/flight-earth-rss-stock.log.gz) — on Earth, Real Solar System 20.1.3.0 as released and what it requires added, from the
-  launchpad of Cape Canaveral, 55 *Logs*, without this fix; what the script printed in
-  [`flight-earth-rss-stock-script.txt`](checking/flight/flight-earth-rss-stock-script.txt), what each *Log* answered in
-  [`flight-earth-rss-stock-readings.json`](checking/flight/flight-earth-rss-stock-readings.json), the index of the *Logs* in
-  [`flight-earth-rss-stock-logs.csv`](checking/flight/flight-earth-rss-stock-logs.csv) (the quads they wrote, some 40 MB, are not kept: replaying the protocol writes them again), and what `analyse-flight.py` printed in
-  [`flight-earth-rss-stock-analysis.txt`](checking/flight/flight-earth-rss-stock-analysis.txt).
-- [`flight-kerbin-fix.log.gz`](checking/flight/flight-kerbin-fix.log.gz) — on Kerbin, from the launchpad of the
-  Space Center, 73 *Logs*; what the script printed in [`flight-kerbin-fix-script.txt`](checking/flight/flight-kerbin-fix-script.txt), what each *Log*
-  answered in [`flight-kerbin-fix-readings.json`](checking/flight/flight-kerbin-fix-readings.json), the index of the *Logs* in [`flight-kerbin-fix-logs.csv`](checking/flight/flight-kerbin-fix-logs.csv) (the quads they wrote, some 40 MB,
-  are not kept: replaying the protocol writes them again),
-  and what `analyse-flight.py` printed in
-  [`flight-kerbin-fix-analysis.txt`](checking/flight/flight-kerbin-fix-analysis.txt).
-- [`flight-earth-rss-fix.log.gz`](checking/flight/flight-earth-rss-fix.log.gz) — on Earth, Real Solar System
-  20.1.3.0 as released and what it requires added, from the launchpad of Cape Canaveral, 56 *Logs*; what
-  the script printed in [`flight-earth-rss-fix-script.txt`](checking/flight/flight-earth-rss-fix-script.txt),
-  what each *Log* answered in [`flight-earth-rss-fix-readings.json`](checking/flight/flight-earth-rss-fix-readings.json),
-  the index of the *Logs* in [`flight-earth-rss-fix-logs.csv`](checking/flight/flight-earth-rss-fix-logs.csv)
-  (the quads they wrote, some 40 MB, are not kept: replaying the protocol writes them again), and what `analyse-flight.py` printed in
-  [`flight-earth-rss-fix-analysis.txt`](checking/flight/flight-earth-rss-fix-analysis.txt).
+[`Quad-Rocket.craft`](checking/flight/Quad-Rocket.craft), launched from the Vehicle Assembly Building onto the
+launchpad of the Space Center, and of Cape Canaveral under Real Solar System: one flight from each into the sea, a
+*Log* of KSP Diag - Terrain Quads every second, by [`flight/run.py`](automation/flight/run.py), on stock (`flight-kerbin-stock`,
+`flight-earth-rss-stock`) and with this mod as installed (`flight-kerbin-fix`, `flight-earth-rss-fix`). Read in
+[Checking the ground: in flight](../../../docs/ground/terrain/checking/flight.md), which tells how to play, extract and
+validate them. In [`checking/flight/`](checking/flight/), the raw log of each run (`.txt`), with what
+[`flight/quads.py`](automation/flight/quads.py) read in the files of the *Logs* (the quads they wrote, some 40 MB, are
+not kept: replaying the protocol writes them again), and the `KSP.log` of its session (`.log.gz`).
 
 ## The seam between subdivision levels
 

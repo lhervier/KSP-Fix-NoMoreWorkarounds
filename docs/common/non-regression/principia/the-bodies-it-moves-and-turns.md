@@ -57,10 +57,12 @@ Without Principia, the same saves spread *Settled* over 43.7, 18.2, 7.3 and 2.3 
 On stock, the spread is a draw from load to load: on Gilly, where a float's step is 1.95 mm, the six
 loads of this series happened to fall within 0.28 mm.
 
-**In flight.** [The protocol of the quads of the highest level, in flight](../../../ground/terrain/checking/flight-protocol.md)
-read by KSP Diag - Terrain Quads, with KSP Diag - Floating Origin, played by its script,
-[`run-flight.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-flight.py),
-and read by [`analyse-flight.py`](../../../../ksp-auto-tests/ground/terrain/automation/analyse-flight.py): `Quad-Rocket` launched from the launchpad of the Space Center, one
+**In flight.** [The protocol of Checking the ground: in flight](../../../ground/terrain/checking/flight.md#the-protocol)
+read by KSP Diag - Terrain Quads, with KSP Diag - Floating Origin, played by the script of this page,
+[`run-flight.py`](../../../../ksp-auto-tests/common/ground/non-regression/principia/the-bodies-it-moves-and-turns/run-flight.py),
+and read by [`analyse-flight.py`](../../../../ksp-auto-tests/common/ground/non-regression/principia/the-bodies-it-moves-and-turns/analyse-flight.py):
+[`Quad-Rocket`](../../../../ksp-auto-tests/common/ground/non-regression/principia/the-bodies-it-moves-and-turns/Quad-Rocket.craft)
+launched from the Vehicle Assembly Building onto the launchpad of the Space Center, one
 *Log* about every second until it falls into the sea. Both flights start from the same game, which holds
 no state of Principia yet. Under Principia the rocket goes a little higher and faster than without it:
 84 *Logs* without this mod and 83 with it, up to 1,142 m and 1,126 m, into the sea at 738 m/s and 732 m/s,
@@ -75,9 +77,9 @@ For the quads of level 10, in millimetres, the median, the 90th percentile and t
 | the step between cousins both there from the first *Log*, built as the scene opened | 0.006 / 0.027 / 0.403 | 0.063 / 0.233 / 0.753 |
 | **the step between cousins, one at least built during the flight** | **6.494 / 18.534 / 36.162** | **0.063 / 0.214 / 0.821** |
 
-Without Principia, the last line reads 4.520 / 16.930 / 22.454 on stock and 0.060 / 0.202 / 0.674 with
+Without Principia, the last line reads 6.740 / 19.981 / 33.585 on stock and 0.057 / 0.190 / 0.691 with
 this mod ([Checking the ground: in flight](../../../ground/terrain/checking/flight.md#on-kerbin)): with this
-mod, the same median and 90th percentile, and 0.15 mm more at the very largest. Under
+mod, the median and 90th percentile within 0.03 mm, and 0.13 mm more at the very largest. Under
 100 m/s, nothing moved either way. The log shows no warning and no error from this mod.
 
 The logs and the readings are in [`ksp-auto-tests/common/ground/non-regression/principia/the-bodies-it-moves-and-turns/`](../../../../ksp-auto-tests/common/ground/README.md#with-principia).

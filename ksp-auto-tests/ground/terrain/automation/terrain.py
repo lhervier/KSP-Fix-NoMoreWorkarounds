@@ -54,9 +54,14 @@ SAVES = {
                 "rss-fix": ["terrain-loading-" + s for s in RSS_WORLDS]},
     "approach": {"stock": ["terrain-approach"], "fix": ["terrain-approach"]},
     "switching": {"stock": ["terrain-switching"], "fix": ["terrain-switching"]},
+    # Launched from the Vehicle Assembly Building, not loaded: loaded on the launchpad from a save, the same craft flew
+    # a lower curve than launched, and on Earth hit the coast in three flights out of eight.
+    "flight": {"stock": [], "fix": [], "rss-stock": [], "rss-fix": []},
 }
+# The crafts each page launches, put into Ships/VAB of both games.
+CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
 
-GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES)
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, crafts=CRAFTS)
 
 
 def series_of(save):

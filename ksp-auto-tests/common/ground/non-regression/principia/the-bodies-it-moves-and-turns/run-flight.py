@@ -6,15 +6,15 @@ for the main menu, then run:
 
     python run-flight.py --folder <your sandbox game> --craft VAB/Quad-Rocket.craft --out out
 
-It does what the protocol asks of a player: it launches the craft onto the launchpad, turns on Infinite Fuel
-and Infinite Electricity (Alt+F12, Cheats), turns SAS on and the throttle to full, activates the first stage
-(the engines light, the launch clamps still hold the craft), takes a Log, activates the second stage (the
-craft lifts off), then takes one Log a second and touches nothing else until the craft is no longer flying:
-destroyed, landed or splashed down. Each Log is what the Log button of the mod writes, into its two CSV files;
-the script copies both into --out at the end, with readings.json, what each Log answered. It leaves KSP
-running unless --quit is given.
+It plays the protocol of Checking the ground: in flight, launching the craft rather than loading a save: it
+launches the craft onto the launchpad, turns on Infinite Fuel and Infinite Electricity (Alt+F12, Cheats), turns SAS
+on and the throttle to full, activates the first stage (the engines light, the launch clamps still hold the craft),
+takes a Log, activates the second stage (the craft lifts off), then takes one Log a second and touches nothing else
+until the craft is no longer flying: destroyed, landed or splashed down. Each Log is what the Log button of the mod
+writes, into its two CSV files; the script copies both into --out at the end, with readings.json, what each Log
+answered. It leaves KSP running unless --quit is given.
 
-With --screenshots, it also takes the screenshots of the protocol into --out, the window of KSP Diag -
+With --screenshots, it also takes four screenshots into --out, the window of KSP Diag -
 Floating Origin, which must then be installed, at the top left of the screen, and the one of KSP Diag -
 Terrain Quads at the bottom left. The moments: the craft on the launchpad before the first stage (00-launchpad), the first
 Log, the engines lit and the clamps still holding (10-first-log), the first Log after which the origin of the
@@ -101,7 +101,7 @@ def main():
                         help="how long the flight may last at most, in seconds of real time")
     parser.add_argument("--out", default="out", help="where readings.json and the two CSV files go")
     parser.add_argument("--port", type=int, default=8770, help="the port of KSP-Util-MCPServer")
-    parser.add_argument("--screenshots", action="store_true", help="also take the screenshots of the protocol")
+    parser.add_argument("--screenshots", action="store_true", help="also take four screenshots")
     parser.add_argument("--screen-height", type=int, default=720, help="the height of the game's screen, in pixels")
     parser.add_argument("--quit", action="store_true", help="quit KSP at the end")
     parser.add_argument("--keep-running", action="store_true",

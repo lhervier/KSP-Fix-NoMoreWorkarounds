@@ -1,150 +1,179 @@
 # Checking the ground: in flight
 
 Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked): the measurements that
-check [its culprit](../the-culprit.md), in flight, where the quads of the highest level are built and dropped all the
-time as the craft goes, on stock and with this fix, on Kerbin and on Earth in Real Solar System.
+check [the culprit](../the-culprit.md) in flight, where the quads of the highest level are built and dropped all the
+time as the craft goes. A rocket is launched from the launchpad and flies into the sea, while the quads under it are
+written about once a second: one flight on Kerbin, one on Earth in Real Solar System, on stock, then with this mod.
 
-[KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) reads the quads, and
-[KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-FloatingOrigin), which only reads,
-says when the world moves. Each has its own page, with its method.
+[KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) takes the readings: at each press of
+its *Log* button, it writes, for every quad of the highest level, the distance from the centre of the body to each of
+its vertices, and, in a second file, the craft, its speed and how many times the world moved since the previous *Log*.
+The files and their columns are told in
+[its page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md#the-log-button).
 
-This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
-the base most players run, so every campaign on this page is run in an install that has it: KSP 1.12.5
-with Harmony, ModuleManager, KSP Community Fixes 1.41.1, the two instruments and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which flies the craft — and this fix, or not;
-on Earth, [Real Solar System](https://github.com/KSP-RO/RealSolarSystem) 20.1.3.0 and what it requires
-as well. *On stock*, below, means that install without this fix.
+This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
+players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager,
+KSP Community Fixes 1.41.1, the instrument, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
+which plays the protocol — and this mod, or not; on Earth,
+[Real Solar System](https://github.com/KSP-RO/RealSolarSystem) 20.1.3.0, what it requires, and its textures at 2048.
 
 Each quad is rounded once, when it is built, through the frame of the moment
-([A frame that moves: the floating origin](../../how-ksp-builds-the-ground/README.md#a-frame-that-moves-the-floating-origin)). On the
-ground, the quads under a craft are built together. In flight, they are built one after the other as the
-craft goes, each through the frame of its own moment, while the floating origin moves every 500 m the
-craft travels, and every frame once it goes fast. A rocket, `Quad-Rocket`, is launched from the
-launchpad and left to fly until it falls into the sea, about a minute later; about once a second, the
-*Log* button of Diag TerrainQuads writes, for every quad of the highest level, the distance from the centre
-of the body to each of its vertices. Two quads of the highest level that share an edge should put its
-vertices at the same distance; the step between them is how far apart they are. *Siblings* are two
-quads split from the same quad, at the same moment; *cousins* any other two. It is
-[the protocol of the quads of the highest level, in flight](flight-protocol.md), played by its script,
-[`run-flight.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-flight.py), and read by
-[`analyse-flight.py`](../../../../ksp-auto-tests/ground/terrain/automation/analyse-flight.py): on each body, one flight without this fix, one with it, the same
-craft and the same steps.
+([A frame that moves: the floating origin](../../how-ksp-builds-the-ground/README.md#a-frame-that-moves-the-floating-origin)).
+On the ground, the quads under a craft are built together. In flight, they are built one after the other as the
+craft goes, each through the frame of its own moment, while the floating origin moves every 500 m the craft travels,
+and every frame once it goes fast.
 
-**→ Full chapter: [The protocol: the quads of the highest level, in flight](flight-protocol.md)**
+## The craft
+
+[`Quad-Rocket`](../../../../ksp-auto-tests/ground/terrain/checking/flight/Quad-Rocket.craft): a command pod on two
+fuel tanks and a single engine, with two fins and a parachute that is never opened, held on the launchpad by a launch
+clamp, and built leaning about 49° from the vertical, towards the east, so that it flies a low curve over the sea
+rather than straight up. Copy it into the `Ships/VAB` folder of a sandbox game: on Kerbin, it is launched from the
+launchpad of the Space Center; in Real Solar System, from the one of Cape Canaveral.
+
+Launch it from the Vehicle Assembly Building, not from a save made on the launchpad: loaded from such a save, the
+same craft flew a lower curve, and on Earth hit the coast in three flights out of eight, before any quad was built
+on the way.
+
+## The protocol
+
+1. Launch the craft from the Vehicle Assembly Building onto the launchpad, a kerbal aboard: the pod has no probe
+   core, and empty it can neither throttle up nor steer. Every flight ends in the sea and leaves its kerbal missing,
+   so a game runs out of crew after a few flights. Open the cheats (`Alt+F12`, *Cheats*) and turn on *Infinite
+   Propellant* and *Infinite Electricity*. Turn SAS on (`T`) and the throttle to full (`Z`).
+2. Press the space bar once: the engine lights, and the launch clamp still holds the craft. A second later, press
+   *Log*.
+3. Press the space bar again: the clamp lets go, and the craft lifts off.
+4. From then on, touch nothing but the *Log* button: press it about once a second, by the mission clock, until the
+   craft falls into the sea.
+
+The two files are in `GameData/KSPDiagTerrainQuads/PluginData/`; KSP starts a new pair at the first *Log* after it
+starts.
+
+Where two quads of the highest level share an edge, their vertices along it should be at the same distance from the
+centre of the body; the **step** between them is how far apart they are, in the same *Log*. *Siblings* are two quads
+split from the same quad, at the same moment; *cousins* any other two, split again into those both there from the
+first *Log*, built together as the scene opened, and those of which one at least was built during the flight. For each
+quad, from one *Log* to the next it appears in, **how much it moved** is the largest change of the distance of one of
+its vertices, split by the speed of the craft at the second *Log*, under or over 100 m/s: under it, stock places the
+quads again at each move of the world (`FloatingOrigin.FixedUpdate`).
+
+The files hold no neighbours, only names and distances. Two edges are taken as one shared edge when the distances
+along them rise and fall the same way, to within 20 mm between each pair of vertices, and are apart by the same amount
+all along, to within 1 mm. An edge along which the ground rises and falls by less than a metre in all is left out:
+flat ground would match any other flat ground.
+
+If nothing were wrong, two quads that share an edge would meet there, whenever each was built.
 
 ## On Kerbin
 
-From the launchpad of the Space Center; the highest subdivision level of Kerbin is 10.
+From the launchpad of the Space Center, 599.9 km from the centre of Kerbin, where the step of a float is 62.5 mm; the
+highest subdivision level of Kerbin is 10.
 
-**On stock**, one flight, 72 *Logs* over 71 seconds of game time. The first one on the launchpad, the
-engine lit and the clamp still holding; the craft then rose to 957 m and reached 653 m/s, and the last
-*Log* was taken 30 m above the sea. The world moved 2,365 times: once as the scene opened, none while
-the craft was slower than 100 m/s, then every frame from about 235 m/s on. 356 quads of level 10 were
-written, most of them in several *Logs*. The session is logged in [`flight-kerbin-stock.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-stock.log.gz); what the script printed is in
-[`flight-kerbin-stock-script.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-stock-script.txt), what each *Log* answered in
-[`flight-kerbin-stock-readings.json`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-stock-readings.json), the index of the *Logs* in
-[`flight-kerbin-stock-logs.csv`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-stock-logs.csv) (the quads they wrote, some 40 MB, are not kept: replaying the protocol writes them again), and what
-`analyse-flight.py` printed in [`flight-kerbin-stock-analysis.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-stock-analysis.txt). Of the 9,103 shared edges between cousins, 2,940 have a step of more than 1 mm, 1,882 of more
-than 5 mm, and 1,120 of more than 10 mm.
+**On stock**, 70 *Logs* over 69 seconds of game time: the first on the launchpad, the engine lit and the clamp still
+holding; the craft then rose to 920 m and reached 635 m/s, and the last *Log* was taken 54 m above the sea. The world
+moved once as the scene opened, never while the craft was slower than 100 m/s, then 2,283 times, every frame from
+about 235 m/s on. 336 quads of level 10 were written, most of them in several *Logs*.
 
-**With this fix**, in that same install, with this fix as the only difference, at `logLevel = Debug`.
-The session is logged in [`flight-kerbin-fix.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-fix.log.gz); what
-the script printed is in [`flight-kerbin-fix-script.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-fix-script.txt), what
-each *Log* answered in [`flight-kerbin-fix-readings.json`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-fix-readings.json),
-the index of the *Logs* in [`flight-kerbin-fix-logs.csv`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-fix-logs.csv) (the quads they wrote, some 40 MB,
-are not kept: replaying the protocol writes them again), and what `analyse-flight.py`
-printed in [`flight-kerbin-fix-analysis.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-fix-analysis.txt). 73 *Logs*:
-the same flight to within a few metres, up to 954 m and 654 m/s, the floating origin moved 2,361 times,
-every frame from about 236 m/s on.
+**This mod as installed**, the only difference: 68 *Logs*, up to 855 m and 617 m/s, the world moved 2,171 times,
+every frame from about 237 m/s on; 328 quads of level 10. No two flights follow exactly the same curve: this one went
+65 m less high.
 
 For the quads of level 10, in millimetres, the median, the 90th percentile and the largest value:
 
-| | on stock | with this fix |
+| | on stock | with this mod |
 |---|---|---|
-| the same quad, from one *Log* to the next, over 100 m/s | 0.050 / 0.226 / 0.699 | 0.050 / 0.238 / 0.855 |
-| the step between siblings | 0.007 / 0.033 / 0.418 | 0.061 / 0.220 / 0.783 |
-| the step between cousins both there from the first *Log*, built as the scene opened | 0.006 / 0.027 / 0.403 | 0.062 / 0.231 / 0.774 |
-| **the step between cousins, one at least built during the flight** | **4.520 / 16.930 / 22.454** | **0.060 / 0.202 / 0.674** |
+| the same quad, from one *Log* to the next, over 100 m/s | 0.056 / 0.247 / 0.613 | 0.046 / 0.226 / 0.839 |
+| the step between siblings | 0.012 / 0.051 / 0.455 | 0.060 / 0.225 / 0.819 |
+| the step between cousins both there from the first *Log*, built as the scene opened | 0.013 / 0.057 / 0.389 | 0.069 / 0.218 / 0.908 |
+| **the step between cousins, one at least built during the flight** | **6.740 / 19.981 / 33.585** | **0.057 / 0.190 / 0.691** |
 
-Each line compares 4,023 to 11,451 pairs of *Logs* or shared edges, about as many on stock as with this
-fix; their counts are in the two `analysis.txt` files. Under 100 m/s, the first eleven *Logs*, nothing
-moved either way, to the thousandth of a millimetre: the floating origin did not move in that time.
-
-The log shows this fix placing 1,000 quads in the session, 220 of them during the flight, corrected by
-34 mm in the median and by 93.9 mm at most: 1.5 steps of a float at the radius of Kerbin, against the
-sixteen past which this fix refuses a correction. It refused none, and the log shows no error this fix
-causes.
+Each line compares 3,566 to 10,859 pairs of *Logs* or shared edges, about as many on stock as with this mod. Under
+100 m/s, nothing moved either way, to the thousandth of a millimetre: the world did not move in that time.
 
 ## On Earth
 
-From the launchpad of Cape Canaveral; the highest subdivision level of Earth is 11. The same craft flies
-a lower and shorter curve there than on Kerbin.
+From the launchpad of Cape Canaveral, 6,371.0 km from the centre of Earth, where the step of a float is 500 mm; the
+highest subdivision level of Earth is 11. The same craft flies a lower and shorter curve there than on Kerbin.
 
-**On stock**, one flight, 55 *Logs* over 52 seconds of game time, up to 565 m and 488 m/s, the last
-*Log* taken 30 m above the sea. The world moved 1,392 times: once as the scene opened, none while the
-craft was slower than 100 m/s, then every frame from about 238 m/s on. 224 quads of level 11 were
-written. The session is logged in [`flight-earth-rss-stock.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-stock.log.gz); what the script printed is in
-[`flight-earth-rss-stock-script.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-stock-script.txt), what each *Log* answered in
-[`flight-earth-rss-stock-readings.json`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-stock-readings.json), the index of the *Logs* in
-[`flight-earth-rss-stock-logs.csv`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-stock-logs.csv) (the quads they wrote, some 40 MB, are not kept: replaying the protocol writes them again), and what
-`analyse-flight.py` printed in [`flight-earth-rss-stock-analysis.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-stock-analysis.txt).
+**On stock**, 54 *Logs* over 53 seconds of game time, up to 597 m and 494 m/s, the last *Log* taken 23 m above the
+sea. The world moved once as the scene opened, never under 100 m/s, then 1,447 times, every frame from about 237 m/s
+on. 228 quads of level 11 were written.
 
-**With this fix**, in that same install, with this fix as the only difference, at `logLevel = Debug`.
-The session is logged in [`flight-earth-rss-fix.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-fix.log.gz);
-what the script printed is in [`flight-earth-rss-fix-script.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-fix-script.txt),
-what each *Log* answered in [`flight-earth-rss-fix-readings.json`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-fix-readings.json),
-the index of the *Logs* in [`flight-earth-rss-fix-logs.csv`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-fix-logs.csv)
-(the quads they wrote, some 40 MB, are not kept: replaying the protocol writes them again), and what
-`analyse-flight.py` printed in [`flight-earth-rss-fix-analysis.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-fix-analysis.txt).
-56 *Logs*, up to 613 m and 503 m/s, the floating origin moved 1,492 times, every frame from about
-236 m/s on: on Earth, the two flights differ by some fifty metres at the top of their curve.
+**This mod as installed**: 53 *Logs*, up to 566 m and 487 m/s, the world moved 1,384 times, every frame from about
+238 m/s on; 224 quads of level 11.
 
 For the quads of level 11, in millimetres, the median, the 90th percentile and the largest value:
 
-| | on stock | with this fix |
+| | on stock | with this mod |
 |---|---|---|
-| the same quad, from one *Log* to the next, over 100 m/s | 0.160 / 0.740 / 2.172 | 0.145 / 0.755 / 2.218 |
-| the step between siblings | 0.137 / 0.286 / 1.376 | 0.312 / 0.884 / 2.458 |
-| the step between cousins both there from the first *Log*, built as the scene opened | 0.132 / 0.331 / 1.592 | 0.282 / 0.807 / 2.124 |
-| **the step between cousins, one at least built during the flight** | **57.458 / 264.204 / 288.716** | **0.381 / 0.827 / 2.137** |
+| the same quad, from one *Log* to the next, over 100 m/s | 0.154 / 0.810 / 2.296 | 0.143 / 0.751 / 2.439 |
+| the step between siblings | 0.048 / 0.292 / 1.432 | 0.278 / 0.861 / 2.390 |
+| the step between cousins both there from the first *Log*, built as the scene opened | 0.046 / 0.342 / 1.331 | 0.259 / 0.784 / 2.317 |
+| **the step between cousins, one at least built during the flight** | **46.406 / 290.533 / 423.818** | **0.334 / 0.821 / 1.555** |
 
-Each line compares 778 to 10,405 pairs of *Logs* or shared edges, about as many on stock as with this
-fix. The quads of Earth are larger than those of Kerbin, and the flight shorter: far fewer quads are
-built on the way, some 800 shared edges between cousins built in flight, against 4,000 on Kerbin.
-Under 100 m/s, the first eleven *Logs*, nothing moved either way: the floating origin did not move in
-that time.
+Each line compares 717 to 9,844 pairs, about as many on stock as with this mod. The quads of Earth are larger than
+those of Kerbin, and the flight shorter: far fewer are built on the way, some 700 shared edges between cousins built
+in flight, against 3,600 on Kerbin. Under 100 m/s, nothing moved either way.
 
-The log shows this fix placing 272 quads in the session, 48 of them during the flight, corrected by
-585 mm in the median and by 1,093.7 mm at most: 2.2 steps of a float at the radius of Earth, against the
-sixteen past which this fix refuses a correction. It refused none, and the log shows no error this fix
-causes.
+The `KSP.log` of both sessions with this mod has `[NMW/Terrain] Terrain fix installed`, and no warning or error of
+the fix: it refused no correction.
 
 ## What the measurements say
 
-**On stock, in flight, the ground is not one surface.** Two quads of the highest level built at different
-moments of the flight step up or down where they meet: by 4.5 mm in the median and up to 22.5 mm on
-Kerbin; by 57 mm in the median and up to 289 mm on Earth, where a float's step is eight times larger.
-Two quads built at the same moment meet within 0.42 mm on Kerbin and 1.6 mm on Earth. While the craft
-flies faster than 100 m/s, each quad keeps the height it was built at — from one *Log* to the next, a
-vertex moved by 0.70 mm at most on Kerbin and 2.2 mm on Earth, through thousands of moves of the floating
-origin — so the step stays as long as the two quads do.
+- **On stock, in flight, the ground is not one surface.** Two quads of the highest level built at different moments
+  of the flight step up or down where they meet: by 6.7 mm in the median and up to 33.6 mm on Kerbin, by 46 mm in the
+  median and up to 424 mm on Earth, where the step of a float is eight times larger. Two quads built at the same
+  moment meet within 0.46 mm on Kerbin and 1.4 mm on Earth.
+- **The step stays as long as the two quads do.** Faster than 100 m/s, each quad keeps the height it was built at:
+  from one *Log* to the next, a vertex moved by 0.84 mm at most on Kerbin and 2.4 mm on Earth, through thousands of
+  moves of the world.
+- **With this mod, the steps are gone.** Cousins built during the flight meet within 0.691 mm on Kerbin and
+  1.555 mm on Earth, no worse than those built together or than siblings: when a quad was built no longer matters.
+  Siblings meet a little less closely than on stock (0.060 mm against 0.012 in the median on Kerbin, 0.278 mm against
+  0.048 on Earth): on stock, two siblings carry the same rounding, with this mod each is placed on its own. Where
+  those remainders come from has not been checked on its own.
+- **These flights say nothing of a move of the world at low speed.** Stock places the quads again after a move only
+  when the active craft is landed or slower than 100 m/s (`FloatingOrigin.FixedUpdate`), and the world did not move
+  while these craft were that slow; [driving on while the world moves](driving.md) covers that case. Nor do they say
+  anything of the statics, or of a gap along the ground beside an edge: the *Log* writes distances from the centre of
+  the body, so a step up or down shows, a gap or an overlap does not.
+- **Two bodies are enough.** Kerbin and Earth are the two ends of what a player lands on: a float's step of 62.5 mm
+  and of 500 mm, a stock body and one made by Kopernicus. The code that places a quad is the same on every body, and
+  the steps grow with the float's step.
 
-**With this fix, the steps are gone.** Cousins built during the flight meet within 0.674 mm on Kerbin
-and 2.137 mm on Earth, no worse than those built together or than siblings on the same body: when a
-quad was built no longer matters. What is left is about the same for every pair, under a millimetre on
-Kerbin and a few millimetres on Earth. Siblings meet a little less closely than on stock — in the median,
-0.061 mm against 0.007 mm on Kerbin, 0.312 mm against 0.137 mm on Earth: on stock, two siblings carry
-the same rounding, and with this fix each is placed on its own. Where those remainders come from has
-not been checked on its own.
+## Played by a script
 
-**These flights do not say what a move of the origin does at low speed.** Stock places the quads again
-after a move only when the active craft is landed or slower than 100 m/s (`FloatingOrigin.FixedUpdate`), and
-the floating origin did not move while these craft were that slow; a rover driving on the ground covers
-that case ([the checks of the ground](../README.md#checked)).
-Nor do they say anything of the statics, nor of a gap beside an edge: the *Log* writes distances from
-the centre of the body, so a step up or down shows, a gap or an overlap along the ground does not.
+The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
+install, kept for the tests, is best. They start KSP and quit it themselves. In
+[`ksp-auto-tests/ground/terrain/automation/`](../../../../ksp-auto-tests/ground/terrain/automation/):
 
-**Two bodies are enough.** Kerbin and Earth are the two ends of what a player lands on: a float's step of
-62.5 mm and of 500 mm at the radius of the body, a stock body and one made by Kopernicus. The code that
-places a quad is the same on every body, and the steps grow with the float's step, so no other body was
-flown.
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox games `terrain` and `terrain-rss`, and the craft put into them | `_setup` | `python setup.py` |
+| The install, on stock or with this mod | `flight` | `python setup.py --install stock` (or `fix`, `rss-stock`, `rss-fix`) |
+| The protocol, on the same install | `flight` | `python run.py --install stock --log flight-kerbin-stock.log.gz > flight-kerbin-stock.txt` |
+
+`setup.py` writes the game's `persistent.sfs` anew, as `_setup` made it, so that the craft is launched with a kerbal
+whatever the flights before left. `run.py` takes a *Log* every second, on a clock of its own, until the craft is no
+longer flying. The quads the *Logs*
+write fill some 40 MB a flight: right after it, `run.py` reads the two files with `quads.py`, which finds the shared
+edges as told above, and prints what it finds into its raw log, with the answer of each *Log* (`--keep-quads` copies
+the two files too). From that log and the `KSP.log` of the session, `extract.py` writes the tables of this page, and
+`validate.py --install stock` (or `fix`, `rss-stock`, `rss-fix`) checks what this page says of them, one PASS or FAIL
+per claim. Each script tells how to run it. A run takes about two and a half minutes, KSP started and quit included.
+
+The craft, the raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/ground/terrain/checking/flight/`](../../../../ksp-auto-tests/ground/terrain/checking/flight/):
+
+- the craft: [`Quad-Rocket.craft`](../../../../ksp-auto-tests/ground/terrain/checking/flight/Quad-Rocket.craft);
+- on Kerbin, on stock: [`flight-kerbin-stock.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-stock.txt),
+  [`flight-kerbin-stock.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-stock.log.gz);
+- on Kerbin, this mod as installed: [`flight-kerbin-fix.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-fix.txt),
+  [`flight-kerbin-fix.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-kerbin-fix.log.gz);
+- on Earth, on stock: [`flight-earth-rss-stock.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-stock.txt),
+  [`flight-earth-rss-stock.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-stock.log.gz);
+- on Earth, this mod as installed: [`flight-earth-rss-fix.txt`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-fix.txt),
+  [`flight-earth-rss-fix.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/flight/flight-earth-rss-fix.log.gz).

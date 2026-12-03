@@ -372,11 +372,12 @@ def read_save(path):
         return z.read([n for n in z.namelist() if n.endswith(".sfs")][0])
 
 
-def make_game(ksp, folder, persistent):
+def make_game(ksp, folder, persistent, again=False):
     """Creates the game folder under saves/ of ksp when it holds no game yet, its persistent.sfs taken from a sandbox
-    save (a .sfs, or a .sfs.zip holding one) and titled after the folder."""
+    save (a .sfs, or a .sfs.zip holding one) and titled after the folder. With again, writes persistent.sfs anew even
+    when the game is there."""
     path = os.path.join(ksp, "saves", folder, "persistent.sfs")
-    if os.path.exists(path):
+    if os.path.exists(path) and not again:
         say("game %s already there" % folder)
         return
     text = read_save(persistent).decode("utf-8")
@@ -386,7 +387,15 @@ def make_game(ksp, folder, persistent):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
-    say("game %s created" % folder)
+    say("game %s %s" % (folder, "written anew" if again else "created"))
+
+
+def put_craft(ksp, folder, path):
+    """Copies a .craft into Ships/VAB of the game folder, under its own name."""
+    target = os.path.join(ksp, "saves", folder, "Ships", "VAB")
+    os.makedirs(target, exist_ok=True)
+    shutil.copyfile(path, os.path.join(target, os.path.basename(path)))
+    say("craft %s put into %s" % (os.path.basename(path), folder))
 
 
 def put_save(ksp, folder, path, name=None):
@@ -658,15 +667,19 @@ class Group:
         provided    {game: [save]}: the saves no script makes (.sfs or .sfs.zip), put into the game by _setup; the
                     first is a sandbox save, the persistent.sfs of the game is made from it
         saves       {page: {install: [save]}}: the saves each page loads, by install; a page is played only in the
-                    installs it names here
+                    installs it names here (a page that launches a craft rather than loading a save names none)
+        crafts      {page: [craft]}: the .craft files a page launches, put into Ships/VAB of every game by _setup;
+                    the setup of such a page writes the persistent.sfs of its game anew, as _setup made it: a craft
+                    takes its crew from the game, and a flight that ends in a crash leaves that crew missing
     """
 
-    def __init__(self, automation, installs, provided, saves, games=None, name=None):
+    def __init__(self, automation, installs, provided, saves, games=None, name=None, crafts=None):
         self.automation = automation
         self.installs = installs
         self.provided = provided
         self.saves = saves
         self.games = games or {install: name for install in installs}
+        self.crafts = crafts or {}
 
     def mods(self, install):
         """The mods of an install, read from its mods.txt."""
@@ -701,12 +714,15 @@ class Group:
             install_mods(ksp, wanted, self.ours(), options.from_github, options.ckan)
 
     def put_games(self, ksp):
-        """Step 1 of a _setup: each game, its persistent.sfs from its first provided save, and the provided saves put
-        into it."""
+        """Step 1 of a _setup: each game, its persistent.sfs from its first provided save, the provided saves and the
+        crafts of every page put into it."""
         for game, saves in self.provided.items():
             make_game(ksp, game, saves[0])
             for path in saves:
                 put_save(ksp, game, path)
+            for paths in self.crafts.values():
+                for path in paths:
+                    put_craft(ksp, game, path)
 
     def setup_page(self, description, page):
         """The setup of a page: the install --install asks for, in KSPDIR, once the game holds the saves the page
@@ -725,9 +741,21 @@ class Group:
         for save in self.saves[page][options.install]:
             if not os.path.isfile(os.path.join(ksp, "saves", folder, save + ".sfs")):
                 raise SystemExit("the game %s holds no %s: run _setup/setup.py first" % (folder, save))
-        confirm(ksp, self.describe([options.install], options), options.yes)
+        for path in self.crafts.get(page, []):
+            if not os.path.isfile(os.path.join(ksp, "saves", folder, "Ships", "VAB", os.path.basename(path))):
+                raise SystemExit("the game %s holds no %s: run _setup/setup.py first"
+                                 % (folder, os.path.basename(path)))
+        lines = self.describe([options.install], options)
+        if self.crafts.get(page):
+            lines.append("the persistent.sfs of the game %s, written anew" % folder)
+        confirm(ksp, lines, options.yes)
         self.prepare(ksp, options.install, options)
-        say("ready: %s on %s, from %s" % (page, options.install, ", ".join(self.saves[page][options.install])))
+        if self.crafts.get(page):
+            if folder not in self.provided:
+                raise SystemExit("the game %s is none of _setup's: its persistent.sfs cannot be written anew" % folder)
+            make_game(ksp, folder, self.provided[folder][0], again=True)
+        loaded = self.saves[page][options.install] + [os.path.basename(c) for c in self.crafts.get(page, [])]
+        say("ready: %s on %s, from %s" % (page, options.install, ", ".join(loaded)))
 
     def run_arguments(self, description, page):
         """The arguments of the script that plays a page: those of every test script (--folder: the install's game
@@ -735,7 +763,8 @@ class Group:
         parser = arguments(description, folder="")
         parser.add_argument("--install", required=True, choices=sorted(self.saves[page]),
                             help="the install KSP runs: picks the game and the saves (%s)" %
-                                 "; ".join("%s: %s" % (i, ", ".join(s)) for i, s in sorted(self.saves[page].items())))
+                                 "; ".join("%s: %s" % (i, ", ".join(s) or "none") for i, s in
+                                           sorted(self.saves[page].items())))
         return parser
 
     def folder(self, options):

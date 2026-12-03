@@ -74,8 +74,8 @@ made of. In each summary, the first figure is without this fix, the second with 
   **→ Full chapter: [Checking the ground: driving on while the world moves](checking/driving.md)**
 
 - **In flight**, a rocket from the launchpad to the sea, its quads of the highest level written about once
-  a second: two quads built at different moments step by up to 22.5 mm where they meet on Kerbin and
-  289 mm on Earth, and by 0.67 mm and 2.1 mm at most with this fix.
+  a second, on stock then with this mod: two quads built at different moments step by up to 33.6 mm where they meet
+  on Kerbin and 424 mm on Earth, and by 0.69 mm and 1.6 mm at most with this mod.
 
   **→ Full chapter: [Checking the ground: in flight](checking/flight.md)**
 
