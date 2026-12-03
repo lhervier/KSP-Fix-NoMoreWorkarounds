@@ -25,14 +25,15 @@ FOLDER = "lone-parts"
 # The mods of each install: stock (without this mod) and fix (this mod as installed).
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt"}
 # The saves no script makes, put into the game by _setup/setup.py; the first is a sandbox save, the persistent.sfs
-# of the game is made from it.
+# of the game is made from it. Each page has its own: lone-parts-wheel-drop is a copy of lone-parts-loading.
 PROVIDED = [os.path.join(CHECKING, "runway", "lone-parts-runway.sfs.zip"),
-            os.path.join(CHECKING, "loading", "lone-parts-mun-1.sfs.zip")]
+            os.path.join(CHECKING, "loading", "lone-parts-loading.sfs.zip"),
+            os.path.join(CHECKING, "wheel-drop", "lone-parts-wheel-drop.sfs.zip")]
 # The save each page loads, by install.
 SAVES = {
-    "loading": {"stock": "lone-parts-mun-2", "fix": "lone-parts-mun-3"},
+    "loading": {"stock": "lone-parts-loading-set-down", "fix": "lone-parts-loading-save-again"},
     "runway": {"stock": "lone-parts-runway", "fix": "lone-parts-runway"},
-    "wheel-drop": {"stock": "lone-parts-mun-1", "fix": "lone-parts-mun-1"},
+    "wheel-drop": {"stock": "lone-parts-wheel-drop", "fix": "lone-parts-wheel-drop"},
 }
 
 

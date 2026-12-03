@@ -6,10 +6,12 @@ no script makes, and the two it makes itself, each validated before the next ste
 
 The steps, KSP closed at the start of each (a step that plays starts KSP from KSPDIR and quits it at its end):
 
-    1   the game lone-parts under saves/, its persistent.sfs from lone-parts-runway; lone-parts-runway and
-        lone-parts-mun-1 put into it (made by hand, no script makes them)
-    2   on stock (../mods-stock.txt): lone-parts-mun-2, the six parts set down by Récas (run-set-down.py)
-    3   with this mod (../mods-fix.txt): lone-parts-mun-3, lone-parts-mun-2 saved again with it (run-save-again.py)
+    1   the game lone-parts under saves/, its persistent.sfs from lone-parts-runway; lone-parts-runway,
+        lone-parts-loading and lone-parts-wheel-drop put into it (made by hand, no script makes them)
+    2   on stock (../mods-stock.txt): lone-parts-loading-set-down, the six parts set down by Récas
+        (run-set-down.py)
+    3   with this mod (../mods-fix.txt): lone-parts-loading-save-again, lone-parts-loading-set-down saved again
+        with it (run-save-again.py)
 
 Steps 2 and 3 write the settings.cfg of the tests and put the mods of their install into GameData: CKAN's by its
 command line, ours built from their clone when it lies next to the clone of this mod, taken from their GitHub
@@ -35,8 +37,8 @@ import loneparts  # noqa: E402
 # The steps that play: their install, the script's name after run-/extract-/validate-, the save they start from and
 # the one they make.
 PLAYED = {
-    2: ("stock", "set-down", "lone-parts-mun-1", "lone-parts-mun-2"),
-    3: ("fix", "save-again", "lone-parts-mun-2", "lone-parts-mun-3"),
+    2: ("stock", "set-down", "lone-parts-loading", "lone-parts-loading-set-down"),
+    3: ("fix", "save-again", "lone-parts-loading-set-down", "lone-parts-loading-save-again"),
 }
 
 

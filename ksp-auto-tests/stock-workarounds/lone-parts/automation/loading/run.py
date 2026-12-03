@@ -8,9 +8,9 @@ same --install), then run:
     python run.py --install stock --log loads-stock.log.gz > loads-stock.txt
     python run.py --install fix --log loads-fix.log.gz > loads-fix.txt
 
---install names the install KSP runs, and so the save loaded: lone-parts-mun-2 on stock (the parts set down there),
-lone-parts-mun-3 with this mod (the same, saved again with it). It starts KSP from KSPDIR when none answers, and quits
-it at the end unless --keep-running is given.
+--install names the install KSP runs, and so the save loaded: lone-parts-loading-set-down on stock (the parts set
+down there), lone-parts-loading-save-again with this mod (the same, saved again with it). It starts KSP from KSPDIR
+when none answers, and quits it at the end unless --keep-running is given.
 
 For each load it does what a player does: load the save, wait until every part alone lies still, then set each part
 lying alone as target in turn and record it with KSP Diag - Landed Vessel (Highest: how far above where the load

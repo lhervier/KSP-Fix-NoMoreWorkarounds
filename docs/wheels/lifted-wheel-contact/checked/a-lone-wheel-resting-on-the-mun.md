@@ -9,7 +9,7 @@ the Mun are loaded and left to run, then the tracking station saves the game and
 
 ## The save
 
-Unzip [lone-parts-mun.sfs.zip](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-mun.sfs.zip)
+Unzip [lone-parts-mun.sfs.zip](../../../../ksp-auto-tests/wheels/lifted-wheel-contact/checked/lone-wheel-mun/lone-parts-mun.sfs.zip)
 into the folder of a sandbox game, under `saves`, and load it from the quickload menu (Alt+F9 by default): Récas
 Kerman on EVA on the Mun, next to a crane and a truck, and around them six parts lying alone, each a craft of a
 single part: two TR-2L rover wheels, two Z-400 batteries, SP-W 3x2 solar panels and a cubic octagonal strut. The

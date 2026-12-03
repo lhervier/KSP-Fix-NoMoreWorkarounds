@@ -1,6 +1,6 @@
-"""Plays the protocol of "Checking parts lying alone: a wheel dropped in EVA construction": from lone-parts-mun-1, Récas
-takes a wheel off the crane and sets it down on the ground of the Mun, again and again, the wheel recorded once it
-has come to rest.
+"""Plays the protocol of "Checking parts lying alone: a wheel dropped in EVA construction": from
+lone-parts-wheel-drop, Récas takes a wheel off the crane and sets it down on the ground of the Mun, again and again,
+the wheel recorded once it has come to rest.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
 Python 3: no AI, no package to install. Set the install up first (_setup/setup.py once, then setup.py here with the
@@ -9,7 +9,7 @@ same --install), then run:
     python run.py --install stock --log drops-stock.log.gz > drops-stock.txt
     python run.py --install fix --log drops-fix.log.gz > drops-fix.txt
 
---install names the install KSP runs; both load lone-parts-mun-1. It starts KSP from KSPDIR when none answers, and
+--install names the install KSP runs; both load lone-parts-wheel-drop. It starts KSP from KSPDIR when none answers, and
 quits it at the end unless --keep-running is given.
 
 For each drop it does what a player does, in the same order: load the save, open the construction panel and pick
@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from loneparts import ksptest  # noqa: E402
 import loneparts  # noqa: E402
 
-# The wheel taken off the crane of lone-parts-mun-1, by persistent id (list_parts), and where it is set down, in
+# The wheel taken off the crane of lone-parts-wheel-drop, by persistent id (list_parts), and where it is set down, in
 # pixels of the window: the spot of the last wheel of _setup/run-set-down.py, beside Récas, away from the crane.
 WHEEL = 3086203544
 SPOT = (760, 380)

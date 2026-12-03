@@ -63,3 +63,10 @@ fix. Read in [An anchor on a static](../../../docs/construction/ground-anchor/no
     [`anchor-on-a-static-desert-airfield-with-this-mod-readings.json`](non-regression/stock/an-anchor-on-a-static/anchor-on-a-static-desert-airfield-with-this-mod-readings.json);
   - the Desert Airfield, without it: [`anchor-on-a-static-desert-airfield-without-this-mod-script.txt`](non-regression/stock/an-anchor-on-a-static/anchor-on-a-static-desert-airfield-without-this-mod-script.txt) and
     [`anchor-on-a-static-desert-airfield-without-this-mod-readings.json`](non-regression/stock/an-anchor-on-a-static/anchor-on-a-static-desert-airfield-without-this-mod-readings.json).
+
+## The absolute value of the lowest point
+
+[`lone-parts-mun-loading-fix.log.gz`](work-in-progress/stock/the-absolute-value-of-the-lowest-point/lone-parts-mun-loading-fix.log.gz),
+the `KSP.log` of a session that loaded the save of parts lying alone on the Mun with this mod: none of the six parts
+has the line the page looks for. Read in
+[The absolute value of the lowest point](../../../docs/construction/ground-anchor/work-in-progress/stock/the-absolute-value-of-the-lowest-point.md).

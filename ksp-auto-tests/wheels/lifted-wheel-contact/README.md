@@ -10,7 +10,7 @@ KSP-Util-MCPServer, and this mod or not. Each configuration is a single session 
 
 ## A lone wheel resting on the Mun
 
-The save of [parts lying alone](../../stock-workarounds/lone-parts/checking/loading/lone-parts-mun.sfs.zip), played
+The save of parts lying alone on the Mun, [`lone-parts-mun.sfs.zip`](checked/lone-wheel-mun/lone-parts-mun.sfs.zip), played
 three times per configuration by [`run-lone-wheel-situation.py`](automation/run-lone-wheel-situation.py). Read in
 [A lone wheel resting on the Mun](../../../docs/wheels/lifted-wheel-contact/checked/a-lone-wheel-resting-on-the-mun.md).
 

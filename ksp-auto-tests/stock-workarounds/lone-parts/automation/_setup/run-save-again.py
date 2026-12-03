@@ -1,5 +1,5 @@
-"""Makes lone-parts-mun-3, with this mod: lone-parts-mun-2, made on stock, loaded with this mod, and saved again once
-the parts have come to rest on this mod's ground. Step 3 of setup.py, which runs it.
+"""Makes lone-parts-loading-save-again, with this mod: lone-parts-loading-set-down, made on stock, loaded with this mod,
+and saved again once the parts have come to rest on this mod's ground. Step 3 of setup.py, which runs it.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
 Python 3: no AI, no package to install. setup.py sets the install up (this mod as installed), then runs:
@@ -27,8 +27,8 @@ import loneparts  # noqa: E402
 
 def main():
     parser = ksptest.arguments(__doc__.splitlines()[0], folder=loneparts.FOLDER)
-    parser.add_argument("--save", default="lone-parts-mun-2", help="the save it starts from, without .sfs")
-    parser.add_argument("--saved", default="lone-parts-mun-3", help="the save it writes, without .sfs")
+    parser.add_argument("--save", default="lone-parts-loading-set-down", help="the save it starts from, without .sfs")
+    parser.add_argument("--saved", default="lone-parts-loading-save-again", help="the save it writes, without .sfs")
     options = parser.parse_args()
     ksptest.begin(options)
 

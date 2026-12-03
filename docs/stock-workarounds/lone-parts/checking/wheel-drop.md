@@ -16,8 +16,8 @@ the protocol — and this mod, or not. The game is played in French.
 
 ## The save
 
-[`lone-parts-mun-1.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-mun-1.sfs.zip),
-the first save of [Loading the same save](loading.md#the-crane), saved on stock: Récas Kerman on EVA on the Mun,
+[`lone-parts-wheel-drop.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/lone-parts-wheel-drop.sfs.zip),
+a copy of the first save of [Loading the same save](loading.md#the-crane), saved on stock: Récas Kerman on EVA on the Mun,
 next to a crane that carries two TR-2L rover wheels. Both installs load it.
 
 ## The protocol

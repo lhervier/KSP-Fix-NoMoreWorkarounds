@@ -1,5 +1,5 @@
-"""Makes lone-parts-mun-2, on stock: from lone-parts-mun-1, Récas sets the six parts down on the ground of the Mun, and
-the game is saved once they have all come to rest. Step 2 of setup.py, which runs it.
+"""Makes lone-parts-loading-set-down, on stock: from lone-parts-loading, Récas sets the six parts down on the ground of
+the Mun, and the game is saved once they have all come to rest. Step 2 of setup.py, which runs it.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
 Python 3: no AI, no package to install. setup.py sets the install up (stock), then runs:
@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from loneparts import ksptest  # noqa: E402
 import loneparts  # noqa: E402
 
-# The parts on the crane of lone-parts-mun-1, by persistent id (list_parts), in the order they are set down, after
+# The parts on the crane of lone-parts-loading, by persistent id (list_parts), in the order they are set down, after
 # the strut of Récas's inventory: the two batteries, the solar panels, the two wheels.
 CRANE_PARTS = [129149390, 1721380406, 475734837, 1389039191, 3086203544]
 INVENTORY_PART = "strutCube"
@@ -35,8 +35,8 @@ SPOTS = [(760, 270), (880, 320), (900, 430), (800, 500), (680, 480), (760, 380)]
 
 def main():
     parser = ksptest.arguments(__doc__.splitlines()[0], folder=loneparts.FOLDER)
-    parser.add_argument("--save", default="lone-parts-mun-1", help="the save it starts from, without .sfs")
-    parser.add_argument("--saved", default="lone-parts-mun-2", help="the save it writes, without .sfs")
+    parser.add_argument("--save", default="lone-parts-loading", help="the save it starts from, without .sfs")
+    parser.add_argument("--saved", default="lone-parts-loading-set-down", help="the save it writes, without .sfs")
     options = parser.parse_args()
     ksptest.begin(options)
 

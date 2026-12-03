@@ -28,7 +28,7 @@ Three saves, each made from the one before, which this chapter tells how to make
 
 ### The crane
 
-[`lone-parts-mun-1.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-mun-1.sfs.zip),
+[`lone-parts-loading.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-loading.sfs.zip),
 saved on stock: Récas Kerman on EVA on the Mun, next to a crane. On the crane, two TR-2L rover wheels, two Z-400
 batteries and SP-W 3x2 solar panels; in Récas's inventory, a cubic octagonal strut.
 
@@ -38,7 +38,7 @@ From the first save, on stock, Récas sets the six parts down around him in EVA 
 single part: the strut out of the inventory, then the batteries, the solar panels and the wheels, taken off the
 crane. Each wheel lies still for about 3 seconds, then is thrown into the air: that is the culprit, which
 [a wheel dropped in EVA construction](wheel-drop.md) measures. Once every part lies still, the game is saved:
-[`lone-parts-mun-2.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-mun-2.sfs.zip).
+[`lone-parts-loading-set-down.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-loading-set-down.sfs.zip).
 How high each part went above where it was set down, and how each wheel came to rest:
 
 |  | wheel 1 | wheel 2 | battery 1 | battery 2 | solar panels | strut |
@@ -51,7 +51,7 @@ The wheels came down 27 and 32 m from Récas, standing on their tyre.
 ### Saved again with this mod
 
 The second save loaded with this mod as installed, every part left to come to rest, then saved again:
-[`lone-parts-mun-3.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-mun-3.sfs.zip).
+[`lone-parts-loading-save-again.sfs.zip`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-loading-save-again.sfs.zip).
 The ground of this mod comes back at another height than stock's, and the parts settle on it:
 
 |  | wheel 1 | wheel 2 | battery 1 | battery 2 | solar panels | strut |
@@ -75,8 +75,8 @@ Unzip the save of the install into the folder of a sandbox game and load it, the
 
 | Install | The save |
 |---|---|
-| **on stock**: without this mod | `lone-parts-mun-2`, made on stock |
-| **this mod as installed** | `lone-parts-mun-3`, made with it |
+| **on stock**: without this mod | `lone-parts-loading-set-down`, made on stock |
+| **this mod as installed** | `lone-parts-loading-save-again`, made with it |
 
 The two installs do not load the same save: their numbers are not to be compared with each other.
 

@@ -113,7 +113,7 @@ The script's output and the `KSP.log` of each session (filtered: the loading of 
 ## On the Mun
 
 The same script on the save of parts lying alone on the Mun,
-[lone-parts-mun.sfs.zip](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/lone-parts-mun.sfs.zip)
+[lone-parts-mun.sfs.zip](../../../../ksp-auto-tests/wheels/lifted-wheel-contact/checked/lone-wheel-mun/lone-parts-mun.sfs.zip)
 (`--save lone-parts-mun`), in the same sessions:
 
 | Install | Top vertical speed | Tyre on the ground | *Moved* |

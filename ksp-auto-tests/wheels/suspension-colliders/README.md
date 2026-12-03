@@ -26,7 +26,7 @@ played three times for each wheel by [`run-lone-wheel-rest.py`](automation/run-l
 - as installed: [`fix.log.gz`](checked/lone-wheel-runway/fix.log.gz),
   [`fix-script.txt`](checked/lone-wheel-runway/fix-script.txt).
 
-The same sessions played the save of [parts lying alone on the Mun](../../stock-workarounds/lone-parts/checking/loading/lone-parts-mun.sfs.zip):
+The same sessions played the save of [parts lying alone on the Mun](../lifted-wheel-contact/checked/lone-wheel-mun/lone-parts-mun.sfs.zip):
 [`stock-script.txt`](checked/lone-wheel-mun/stock-script.txt),
 [`no-suspension-colliders-script.txt`](checked/lone-wheel-mun/no-suspension-colliders-script.txt),
 [`fix-script.txt`](checked/lone-wheel-mun/fix-script.txt).

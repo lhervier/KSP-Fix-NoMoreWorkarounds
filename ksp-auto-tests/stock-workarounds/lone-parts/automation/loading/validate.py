@@ -6,8 +6,8 @@ extract.py alone.
 
 --install names the install the run was played in, and so the claims checked:
 
-    stock       without this mod, lone-parts-mun-2: the wheels are thrown at every load
-    fix         this mod as installed, lone-parts-mun-3: no part goes up, every part ends where it was
+    stock       without this mod, lone-parts-loading-set-down: the wheels are thrown at every load
+    fix         this mod as installed, lone-parts-loading-save-again: no part goes up, every part ends where it was
 
 One PASS or FAIL per claim, exit code 0 when every claim passes. The claims marked (fix) are what this mod promises:
 the results of a run without it, checked with --install fix, fail on those only; any other failing means the

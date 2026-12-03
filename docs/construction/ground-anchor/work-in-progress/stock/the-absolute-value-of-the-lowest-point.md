@@ -40,7 +40,7 @@ moved whatever the distance.
   panel lying the other way round, or standing, keeps its origin above its lowest point, and the pass leaves
   it alone. None of the six parts lying alone on the Mun, in
   [Checking parts lying alone: loading the same save](../../../../stock-workarounds/lone-parts/checking/loading.md), has the line in
-  [`loading-fix.log.gz`](../../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/loading-fix.log.gz).
+  [`lone-parts-mun-loading-fix.log.gz`](../../../../../ksp-auto-tests/construction/ground-anchor/work-in-progress/stock/the-absolute-value-of-the-lowest-point/lone-parts-mun-loading-fix.log.gz).
 - **Not measured yet**, and to be read with an instrument: that the panel is lifted in one step, at its first
   physics step, rather than pushed out by the physics; and how deep its origin lies below its collider, which
   the reading above puts at half of 107 mm.
