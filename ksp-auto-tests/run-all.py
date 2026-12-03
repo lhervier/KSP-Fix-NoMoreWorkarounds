@@ -111,15 +111,13 @@ for case, trials in [("probe", 3), ("leg-kerbin", 3), ("lander", 3), ("lander-dr
 TERRAIN = "ground/terrain/automation/"
 STATICS = "ground/statics/automation/"
 SCATTER = "ground/scatter/automation/"
-for body in ["kerbin", "mune", "minmus", "gilly"]:
-    TESTS.append(("ground", "terrain-loading-" + body, TERRAIN + "run-loading.py",
-                  "--save reload-%s-2parts --loads 6 %s" % (body, K)))
+# The loading of the same save: the group terrain, with its _setup (without --folder).
 TESTS += [
     ("ground", "terrain-switching", TERRAIN + "run-switching.py", "--rounds 6 " + K),
     ("ground", "terrain-driving", TERRAIN + "run-driving.py", "--moves 3 " + K),
     # Its quads are judged by analyse-flight.py on the CSV files it writes.
     ("ground", "terrain-flight", TERRAIN + "run-flight.py", "--craft VAB/Quad-Rocket.craft " + K),
-    ("ground", "rocs-loading", TERRAIN + "run-loading.py", "--save roc-mune-jeb --loads 6 " + K),
+    ("ground", "rocs-loading", "common/automation/run-loading.py", "--save roc-mune-jeb --loads 6 " + K),
     ("ground", "statics-runway", STATICS + "run-runway.py", "--loads 6 " + K),
     ("ground", "scatter-loading-kerbin", SCATTER + "run-scatter-loading.py", "--save reference-kerbin --loads 12 " + K),
     ("ground", "scatter-loading-mun", SCATTER + "run-scatter-loading.py", "--save reference-mune --loads 12 " + K),
@@ -148,8 +146,7 @@ NEW_GAME = {"statics-scene-changes", "statics-destroyed-buildings", "statics-fac
 # The loading tests --settled plays a second time, from their save written again once everything in it has come to
 # rest: the first loading measures a game saved before this mod (or before a fix moved a part's colliders), the second
 # one a game saved with it. The other tests start from conditions their save sets on purpose.
-SETTLED = {"terrain-loading-kerbin", "terrain-loading-mune",
-           "terrain-loading-minmus", "terrain-loading-gilly", "rocs-loading"}
+SETTLED = {"rocs-loading"}
 # At rest: every loaded vessel below this surface speed (m/s) for REST_HOLD seconds in a row, read once a second,
 # after REST_MIN seconds at least (the rest of the loading scripts) and REST_MAX at most.
 REST_SPEED, REST_HOLD, REST_MIN, REST_MAX = 0.005, 5, 15, 120
@@ -180,18 +177,29 @@ def groups():
             pages = sorted(d for d in os.listdir(root) if not d.startswith("_")
                            and os.path.isfile(os.path.join(root, d, "run.py")))
             installs = sorted((f[5:-4] for f in os.listdir(root) if f.startswith("mods-") and f.endswith(".txt")),
-                              key=lambda i: (i != "stock", i))
+                              key=ksptest.install_order)
             found.append((os.path.basename(os.path.dirname(root)), root, pages, installs))
     return found
 
 
-def chosen_runs(group, pages, installs, only, skip):
+def page_installs(automation, page):
+    """The installs a page is played in, as its setup.py --list-installs prints them."""
+    out = subprocess.run([sys.executable, os.path.join(automation, page, "setup.py"), "--list-installs"],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        sys.exit("%s/setup.py --list-installs failed: %s" % (page, out.stderr.strip()))
+    return out.stdout.split()
+
+
+def chosen_runs(group, automation, pages, installs, only, skip):
     """The (page, install) of a group --only and --skip leave in, by <group>, <group>/<page> or
-    <group>/<page>/<install>, install by install. Its _setup is played whenever one of them is."""
+    <group>/<page>/<install>, install by install; a page is played in the installs it names alone. Its _setup is
+    played whenever one of them is."""
     def names(page, install):
         return {group, "%s/%s" % (group, page), "%s/%s/%s" % (group, page, install)}
-    return [(p, i) for i in installs for p in pages
-            if (not only or names(p, i) & set(only)) and not names(p, i) & set(skip)]
+    played = {p: page_installs(automation, p) for p in pages}
+    return [(p, i) for i in installs for p in pages if i in played[p]
+            and (not only or names(p, i) & set(only)) and not names(p, i) & set(skip)]
 
 
 def verdict(code, lines, install):
@@ -229,7 +237,7 @@ def play_groups(args, out):
     """Plays the groups with a _setup (see the docstring). Returns the results, one entry per _setup and per run."""
     played = []
     for group, automation, pages, installs in groups():
-        runs = chosen_runs(group, pages, installs, args.only, args.skip)
+        runs = chosen_runs(group, automation, pages, installs, args.only, args.skip)
         if runs:
             played.append((group, automation, runs))
     if not played:
@@ -484,8 +492,9 @@ def main():
     if args.list:
         for group, automation, pages, installs in groups():
             print("%-18s %-26s %s (without --folder)" % (group, "_setup", os.path.relpath(automation, HERE)))
+            played = {p: page_installs(automation, p) for p in pages}
             for install in installs:
-                for page in pages:
+                for page in [p for p in pages if install in played[p]]:
                     print("%-18s %-26s %s" % (group, "%s/%s" % (page, install), "run.py --install " + install))
         for group, name, script, extra in TESTS:
             mark = "  (broken: %s)" % BROKEN[name] if name in BROKEN else ""

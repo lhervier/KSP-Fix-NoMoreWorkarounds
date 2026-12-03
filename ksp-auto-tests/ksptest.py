@@ -640,6 +640,109 @@ def check_mods(ksp, mods, ours):
     return problems
 
 
+# --- Setting up: a group of pages ----------------------------------------------------------------------------------
+
+def install_order(install):
+    """The order installs are played in: by solar system (stock first, then rss-...), stock before fix in each."""
+    family, _, kind = install.rpartition("-")
+    return (family, kind != "stock", kind)
+
+
+class Group:
+    """What the scripts of a group of "Checked" pages share to set up and play: its installs, its games and saves,
+    the setup of a page, the arguments of a script that plays one. The module of a group makes one:
+
+        automation  the automation/ folder of the group, which holds mods-<install>.txt and a folder per page
+        installs    {install: mods.txt}, stock first (stock: without this mod; fix: with it)
+        games       {install: game folder under saves/}; a game for every install by default, named after the group
+        provided    {game: [save]}: the saves no script makes (.sfs or .sfs.zip), put into the game by _setup; the
+                    first is a sandbox save, the persistent.sfs of the game is made from it
+        saves       {page: {install: [save]}}: the saves each page loads, by install; a page is played only in the
+                    installs it names here
+    """
+
+    def __init__(self, automation, installs, provided, saves, games=None, name=None):
+        self.automation = automation
+        self.installs = installs
+        self.provided = provided
+        self.saves = saves
+        self.games = games or {install: name for install in installs}
+
+    def mods(self, install):
+        """The mods of an install, read from its mods.txt."""
+        return read_mods(os.path.join(self.automation, self.installs[install]))
+
+    def ours(self):
+        """Our mods, those of every install: a setup takes out of GameData those its install leaves out."""
+        return [m for install in self.installs for m in self.mods(install) if m["source"] == "github"]
+
+    def describe(self, installs, options):
+        """What a setup will put into GameData for each install, for the confirmation."""
+        lines = []
+        for install in installs:
+            if options.no_install:
+                lines.append("%s: no mod installed, GameData checked against %s" % (install, self.installs[install]))
+                continue
+            lines.append("%s (%s):" % (install, self.installs[install]))
+            lines += ["  " + provenance(m, options.from_github) for m in self.mods(install)]
+        return lines
+
+    def prepare(self, ksp, install, options):
+        """Puts the install in ksp, KSP closed: the settings.cfg of the tests, and the mods of install (with
+        --no-install, GameData checked against them instead)."""
+        put_settings(ksp)
+        wanted = self.mods(install)
+        if options.no_install:
+            problems = check_mods(ksp, wanted, self.ours())
+            if problems:
+                raise SystemExit("GameData does not match %s: %s" % (self.installs[install], "; ".join(problems)))
+            say("GameData holds our mods as %s lists them (CKAN's are not checked)" % self.installs[install])
+        else:
+            install_mods(ksp, wanted, self.ours(), options.from_github, options.ckan)
+
+    def put_games(self, ksp):
+        """Step 1 of a _setup: each game, its persistent.sfs from its first provided save, and the provided saves put
+        into it."""
+        for game, saves in self.provided.items():
+            make_game(ksp, game, saves[0])
+            for path in saves:
+                put_save(ksp, game, path)
+
+    def setup_page(self, description, page):
+        """The setup of a page: the install --install asks for, in KSPDIR, once the game holds the saves the page
+        loads (_setup/setup.py puts them there). --list-installs prints the installs the page is played in, one per
+        line, and changes nothing: run-all.py asks it."""
+        if "--list-installs" in sys.argv[1:]:
+            for install in sorted(self.saves[page], key=install_order):
+                print(install)
+            return
+        parser = setup_arguments(description)
+        parser.add_argument("--install", required=True, choices=sorted(self.saves[page]))
+        parser.add_argument("--folder", help="the sandbox game under saves/ (default: the install's)")
+        options = parser.parse_args()
+        ksp = ksp_folder()
+        folder = options.folder or self.games[options.install]
+        for save in self.saves[page][options.install]:
+            if not os.path.isfile(os.path.join(ksp, "saves", folder, save + ".sfs")):
+                raise SystemExit("the game %s holds no %s: run _setup/setup.py first" % (folder, save))
+        confirm(ksp, self.describe([options.install], options), options.yes)
+        self.prepare(ksp, options.install, options)
+        say("ready: %s on %s, from %s" % (page, options.install, ", ".join(self.saves[page][options.install])))
+
+    def run_arguments(self, description, page):
+        """The arguments of the script that plays a page: those of every test script (--folder: the install's game
+        by default), and --install, which names the saves loaded."""
+        parser = arguments(description, folder="")
+        parser.add_argument("--install", required=True, choices=sorted(self.saves[page]),
+                            help="the install KSP runs: picks the game and the saves (%s)" %
+                                 "; ".join("%s: %s" % (i, ", ".join(s)) for i, s in sorted(self.saves[page].items())))
+        return parser
+
+    def folder(self, options):
+        """The game a played script loads its saves from: --folder, or the game of its install."""
+        return options.folder or self.games[options.install]
+
+
 # --- Playing: the raw log ----------------------------------------------------------------------------------------
 
 def section(title):

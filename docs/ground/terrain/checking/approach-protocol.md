@@ -25,7 +25,7 @@ craft, 26 m apart on the flat grass west of the KSC:
   them.
 
 You can of course build your own two craft instead. The parked one must meet the same conditions as
-[the craft of the loading protocol](making-the-save.md): a spot where
+[the craft of the loading protocol](loading.md#the-saves): a spot where
 it does not slide, no suspension.
 
 ## The distances that decide everything

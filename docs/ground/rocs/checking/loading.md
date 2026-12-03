@@ -25,9 +25,9 @@ the feature's own move.
 The protocol of the ground, with a kerbal on a surface feature instead of a capsule on bare ground: the
 same save loaded six times, nothing touched in between, a *Record* once the live line stops moving,
 never a save during the series. It is played by the same script,
-[`run-loading.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-loading.py).
+[`run-loading.py`](../../../../ksp-auto-tests/common/automation/run-loading.py).
 
-**→ Full chapter: [The protocol: loading the same save](../../terrain/checking/loading-protocol.md)**
+**→ Full chapter: [The protocol: loading the same save](../../terrain/checking/loading.md#the-protocol)**
 
 The save, [`roc-mune-jeb.sfs.zip`](../../../../ksp-auto-tests/ground/rocs/checking/loading/roc-mune-jeb.sfs.zip): Jebediah Kerman
 standing on a small Mun stone, on the Mun (latitude −12.4400°, longitude 91.7898°), the pod Jebediah stepped

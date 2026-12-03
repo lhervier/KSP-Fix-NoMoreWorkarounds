@@ -39,9 +39,9 @@ On a save made without it, Principia starts from a state of its own: it writes
 and the game saved afterwards holds a `SCENARIO` named `PrincipiaPluginAdapter`. That line is in its log
 for every session below; `KSP.log` alone does not show that Principia runs.
 
-**Loading the same save.** [The loading protocol](../../../ground/terrain/checking/loading-protocol.md),
+**Loading the same save.** [The loading protocol](../../../ground/terrain/checking/loading.md#the-protocol),
 played by its script,
-[`run-loading.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-loading.py),
+[`run-loading.py`](../../../../ksp-auto-tests/common/automation/run-loading.py),
 on its four saves: a capsule on a small tank, on flat ground on Kerbin, the Mun, Minmus and
 Gilly, each loaded six times. Spread over the six loads:
 

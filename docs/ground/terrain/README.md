@@ -49,9 +49,9 @@ in flight [KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-Terrai
 made of. In each summary, the first figure is without this fix, the second with it.
 
 - **Loading the same save**, six times, on the four stock worlds and the Moon and Earth of
-  [Real Solar System](https://github.com/KSP-RO/RealSolarSystem): the ground comes back over 43.6 mm on
-  Kerbin and 292.3 mm on Earth, within 0.3 mm with this fix; the craft comes to rest over 43.7 mm and
-  292.4 mm, within 0.4 mm.
+  [Real Solar System](https://github.com/KSP-RO/RealSolarSystem), on stock then with this mod: the ground
+  comes back over 192 mm on Kerbin and 822 mm on Earth on stock, within 0.03 mm and 0.21 mm with this mod;
+  the craft comes to rest within 0.4 mm, and KSP no longer has to move it.
 
   **→ Full chapter: [Checking the ground: loading the same save](checking/loading.md)**
 

@@ -18,12 +18,12 @@ it requires, Deferred, both instruments,
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; this fix with its
 defaults (at `logLevel = Debug`), or not.
 
-**The protocol**: [the loading protocol](../../checking/loading-protocol.md), played by its
-script, [`run-loading.py`](../../../../../ksp-auto-tests/ground/terrain/automation/run-loading.py), on three of its saves, made without
+**The protocol**: [the loading protocol](../../checking/loading.md#the-protocol), played by its
+script, [`run-loading.py`](../../../../../ksp-auto-tests/common/automation/run-loading.py), on three of its saves, made without
 Parallax: a Mk1 capsule on a flat FL-T100 tank, landed on
-[Kerbin](../../../../../ksp-auto-tests/ground/terrain/checking/loading/reload-kerbin-2parts.sfs.zip),
-[Minmus](../../../../../ksp-auto-tests/ground/terrain/checking/loading/reload-minmus-2parts.sfs.zip) and
-[Gilly](../../../../../ksp-auto-tests/ground/terrain/checking/loading/reload-gilly-2parts.sfs.zip). Each save loaded six times
+[Kerbin](../../../../../ksp-auto-tests/ground/terrain/non-regression/parallax/loading-a-craft-on-its-ground/reload-kerbin-2parts.sfs.zip),
+[Minmus](../../../../../ksp-auto-tests/ground/terrain/non-regression/parallax/loading-a-craft-on-its-ground/reload-minmus-2parts.sfs.zip) and
+[Gilly](../../../../../ksp-auto-tests/ground/terrain/non-regression/parallax/loading-a-craft-on-its-ground/reload-gilly-2parts.sfs.zip). Each save loaded six times
 without this fix, then six times with it, both instruments recording at each load.
 
 ## Kerbin and Minmus

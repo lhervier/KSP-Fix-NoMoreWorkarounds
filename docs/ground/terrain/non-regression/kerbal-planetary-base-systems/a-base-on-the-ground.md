@@ -67,11 +67,11 @@ defaults (at `logLevel = Debug`), or not.
 a base of 28 parts — a central hub, habitats, a greenhouse, a centrifuge, cupolas, airlocks and a drill —
 built in the SPH and set down by hand on a slope of about 7° on Kerbin, west of the KSC, where the ground is
 not flat on purpose. Its ten legs are retracted: it rests on its hulls. It follows the rules of
-[Making the save](../../checking/making-the-save.md): *landed*, throttle closed, SAS on,
+[Making the save](../../checking/loading.md#the-saves): *landed*, throttle closed, SAS on,
 no `Moving Vessel` line in `KSP.log` when it is loaded, and it does not slide.
 
-**The protocol**: [the loading protocol](../../checking/loading-protocol.md), played by its
-script, [`run-loading.py`](../../../../../ksp-auto-tests/ground/terrain/automation/run-loading.py): the save loaded six times without this
+**The protocol**: [the loading protocol](../../checking/loading.md#the-protocol), played by its
+script, [`run-loading.py`](../../../../../ksp-auto-tests/common/automation/run-loading.py): the save loaded six times without this
 fix, then six times with it, both instruments recording at each load.
 
 **Without this fix**, the ground under the base comes back at another height at every load, and the base

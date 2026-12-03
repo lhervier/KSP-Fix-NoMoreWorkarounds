@@ -1,0 +1,249 @@
+"""What the scripts of "Checking the ground" share, on top of ksptest.py: the installs, the games and the saves, the
+loads of a save played and read by KSP Diag - Landed Vessel and KSP Diag - Terrain Height, and their tables when they
+are extracted.
+
+Two solar systems, two games: the four stock worlds are played in the game terrain, on stock (without this mod) and
+fix (with it); the Moon and Earth of Real Solar System in the game terrain-rss, on rss-stock and rss-fix, the same
+installs plus Real Solar System.
+
+A script of a page, in a folder of automation/, imports it from there:
+
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import terrain
+    from terrain import ksptest
+"""
+import math
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+import ksptest  # noqa: E402
+
+AUTOMATION = os.path.dirname(os.path.abspath(__file__))
+CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
+# The mods of each install, stock first.
+INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
+            "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt"}
+# The sandbox game of each install, under saves/: one per solar system.
+GAMES = {"stock": "terrain", "fix": "terrain", "rss-stock": "terrain-rss", "rss-fix": "terrain-rss"}
+
+
+def checking(page, save):
+    return os.path.join(CHECKING, page, save + ".sfs.zip")
+
+
+# The bodies of the loading page, by series: the save of each, and the body as the page names it.
+LOADING = {"kerbin": "Kerbin", "mun": "Mun", "minmus": "Minmus", "gilly": "Gilly", "moon": "the Moon",
+           "earth": "Earth"}
+STOCK_WORLDS = ["kerbin", "mun", "minmus", "gilly"]
+RSS_WORLDS = ["moon", "earth"]
+
+# The saves no script makes, by game; the first of each is a sandbox save, the persistent.sfs of the game is made from
+# it. Each page has its own.
+PROVIDED = {
+    "terrain": [checking("loading", "terrain-loading-" + s) for s in STOCK_WORLDS],
+    "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS],
+}
+# The saves each page loads, by install: a page is played in these installs alone.
+SAVES = {
+    "loading": {"stock": ["terrain-loading-" + s for s in STOCK_WORLDS],
+                "fix": ["terrain-loading-" + s for s in STOCK_WORLDS],
+                "rss-stock": ["terrain-loading-" + s for s in RSS_WORLDS],
+                "rss-fix": ["terrain-loading-" + s for s in RSS_WORLDS]},
+}
+
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES)
+
+
+def series_of(save):
+    """The series a save plays: terrain-loading-kerbin → kerbin."""
+    return save.rsplit("-", 1)[1]
+
+
+# --- Playing -----------------------------------------------------------------------------------------------------
+
+# What each instrument records, and the live value the protocol waits for until it stops moving.
+INSTRUMENTS = {"landedvessel": "SettledMm", "terrainheight": "CollisionSurfaceMm"}
+
+
+def wait_for_digits(instrument, within=0.0005, hold=4, most=30):
+    """What the protocol asks a player: watch the live line of the instrument until its digits stop moving (within
+    0.0005 mm over two seconds, read every half second). Returns the seconds it took, or None when they still moved
+    after most seconds."""
+    last, still, waited = None, 0, 0.0
+    while waited < most:
+        value = ksptest.call(instrument + "_read")["live"][INSTRUMENTS[instrument]]
+        still = still + 1 if last is not None and value is not None and abs(value - last) < within else 0
+        if still >= hold:
+            return waited
+        last = value
+        ksptest.wait(0.5)
+        waited += 0.5
+    return None
+
+
+def play_loads(options, saves):
+    """Loads each save again and again (--loads), in the order given; for each load waits until the craft lies still
+    and the digits of both instruments stop moving, then records in both. One section per load, "<series> load <n>".
+    It never saves the game."""
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.open_game(folder)
+    for save in saves:
+        for load in range(1, options.loads + 1):
+            ksptest.section("%s load %d" % (series_of(save), load))
+            ksptest.read("load_save", folder=folder, save=save)
+            for instrument in INSTRUMENTS:
+                ksptest.call(instrument + "_clear")
+                ksptest.call(instrument + "_show_window", visible=False)
+            ksptest.wait_for_rest(speed=0.005, least=5, most=120)
+            ksptest.entry("digits", {i: wait_for_digits(i) for i in INSTRUMENTS})
+            for instrument in INSTRUMENTS:
+                ksptest.read(instrument + "_record")
+    ksptest.finish(options)
+
+
+# --- Extracting --------------------------------------------------------------------------------------------------
+
+def mm3(value):
+    """A length in millimetres to three decimals, as the pages of the ground write them: +30.145."""
+    return "none" if value is None else format(value, "+,.3f")
+
+
+def float_step_mm(distance_mm):
+    """The step of a float at that distance from the centre of the body, in millimetres: 2^(e - 23) m, e the exponent
+    of the distance in metres."""
+    return 2.0 ** (math.floor(math.log2(distance_mm / 1000.0)) - 23) * 1000.0
+
+
+def moves_by_load(log):
+    """KSP's own pass that sets a landed craft back onto the ground at loading, load by load: [None, "up 0.128m"...],
+    one item per "initializing flight mode" of KSP.log (one per load, in order), the move it wrote, or None."""
+    loads = []
+    for line in ksptest.log_lines(log, r"initializing flight mode|ground contact! - error\. Moving Vessel"):
+        if "initializing flight mode" in line:
+            loads.append(None)
+        elif loads:
+            loads[-1] = re.search(r"Moving Vessel\s+(.*)$", line).group(1).strip()
+    return loads
+
+
+def loads(raw, log):
+    """The loads of a raw log of play_loads, in order: dicts with series, load, the two records (landed, ground: None
+    when the instrument recorded nothing), the situation the load gave back, the seconds the craft took to lie still,
+    and the move KSP wrote in KSP.log (None)."""
+    found = []
+    for title, entries in ksptest.parse_log(raw):
+        match = re.match(r"^(\w+) load (\d+)$", title or "")
+        if not match:
+            continue
+        load = {"series": match.group(1), "load": int(match.group(2)), "landed": None, "ground": None,
+                "situation": None, "rest": None}
+        for e in entries:
+            if e["source"] == "load_save":
+                load["situation"] = (e["data"].get("vessel") or {}).get("situation")
+            elif e["source"] == "rest":
+                load["rest"] = None if e["data"].get("timeout") else e["data"]["seconds"]
+            elif e["source"] == "landedvessel_record":
+                load["landed"] = e["data"]
+            elif e["source"] == "terrainheight_record":
+                load["ground"] = e["data"]
+        found.append(load)
+    moves = moves_by_load(log)
+    for i, load in enumerate(found):
+        load["moved by KSP"] = moves[i] if i < len(moves) else None
+    return found, len(moves)
+
+
+def value(record, key):
+    return None if record is None else record.get(key)
+
+
+def difference(load):
+    collision, computed = value(load["ground"], "CollisionSurfaceMm"), value(load["ground"], "ComputedTerrainMm")
+    return None if collision is None or computed is None else collision - computed
+
+
+def spread(values):
+    values = [v for v in values if v is not None]
+    return max(values) - min(values) if values else None
+
+
+def by_load(found, series, cell):
+    """A table with one row per load and one column per series."""
+    count = max([l["load"] for l in found] or [0])
+    rows = []
+    for n in range(1, count + 1):
+        cells = {l["series"]: cell(l) for l in found if l["load"] == n}
+        rows.append([n] + [cells.get(s, "none") for s in series])
+    return rows
+
+
+def marked(text, load):
+    """A cell marked with KSP's own move, as the page writes it: +126.724 *(moved up)*."""
+    move = load["moved by KSP"]
+    return text if move is None else "%s *(moved %s)*" % (text, move.split()[0])
+
+
+# What this mod writes in KSP.log: the Terrain fix once when installed, at the Info level.
+TERRAIN_INSTALLED = r"\[NMW/Terrain\] Terrain fix installed"
+
+
+def extract_loads(raw, log):
+    """Prints the Markdown of the loads of the saves, from the raw log of play_loads and the KSP.log of its session.
+    First the tables the page shows: Moved by load, the spread of Settled set against the step of a float, Difference
+    by load with its spread. Then a section the page does not show, for the non-regression tests only."""
+    found, inits = loads(raw, log)
+    series = []
+    for l in found:
+        if l["series"] not in series:
+            series.append(l["series"])
+    names = [LOADING.get(s, s) for s in series]
+
+    print("## Moved (mm)")
+    print()
+    print(ksptest.table(["load"] + names, by_load(found, series,
+                                                  lambda l: marked(mm3(value(l["landed"], "MovedMm")), l))))
+    print()
+    print("## Settled")
+    print()
+    rows = []
+    for s, name in zip(series, names):
+        mine = [l for l in found if l["series"] == s]
+        rails = [value(l["landed"], "OnRailsMm") for l in mine]
+        settled = spread([value(l["landed"], "SettledMm") for l in mine])
+        known = [r for r in rails if r is not None]
+        step = float_step_mm(known[0]) if known else None
+        rows.append([name, len(mine), "%s km" % format(known[0] / 1e6, ",.1f") if known else "none",
+                     "%.3g mm" % step if step else "none", "%.3f mm" % spread(rails) if known else "none",
+                     "%.3f mm" % settled if settled is not None else "none",
+                     "%.2f" % (settled / step) if settled is not None and step else "none"])
+    print(ksptest.table(["series", "loads", "distance to the centre", "float step there", "spread of *On rails*",
+                         "spread of *Settled*", "in steps"], rows))
+    print()
+    print("## Difference (mm)")
+    print()
+    rows = by_load(found, series, lambda l: marked(mm3(difference(l)), l))
+    rows.append(["**lowest to highest**"] +
+                ["**%.3f**" % spread([difference(l) for l in found if l["series"] == s]) for s in series])
+    rows.append(["*the same, for the height KSP computes*"] +
+                ["*%.3f*" % spread([value(l["ground"], "ComputedTerrainMm") for l in found if l["series"] == s])
+                 for s in series])
+    print(ksptest.table(["load"] + names, rows))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [
+        ["Terrain installed", len(ksptest.log_lines(log, TERRAIN_INSTALLED))],
+        ["initializing flight mode", inits],
+        ["Moving Vessel", sum(1 for l in found if l["moved by KSP"])]]))
+    print()
+    print("### Loads")
+    print()
+    print(ksptest.table(["series", "load", "situation", "rest (s)", "moved by KSP"],
+                        [[l["series"], l["load"], l["situation"] or "none",
+                          "none" if l["rest"] is None else l["rest"], l["moved by KSP"] or "—"] for l in found]))

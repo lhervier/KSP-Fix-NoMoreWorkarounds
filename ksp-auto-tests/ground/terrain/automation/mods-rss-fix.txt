@@ -1,0 +1,3 @@
+# The mods of "Checking the ground" on Real Solar System, with this mod as installed.
+include mods-rss-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

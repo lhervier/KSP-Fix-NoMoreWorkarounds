@@ -2,69 +2,38 @@
 
 Part of [No More Workarounds](../../../README.md#ground), [Ground](../../../docs/ground/README.md),
 [Terrain](../../../docs/ground/terrain/README.md): the saves, the scripts and the `KSP.log` of every session
-([filtered](../../common/ground/README.md)), without this fix and with it. The scripts are in
-[`automation/`](automation).
+([filtered](../../common/ground/README.md)), without this fix and with it.
 
-## The loading protocol
+The pages revised to the model of the scripts are played from [`automation/`](automation), on stock and with this mod
+as installed, and on Real Solar System the same:
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, both instruments and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), without this fix and with it:
-[the loading protocol](../../../docs/ground/terrain/checking/loading-protocol.md), each save loaded six
-times by its script, [`run-loading.py`](automation/run-loading.py). On Real Solar System, the same,
-plus Real Solar System 20.1.3.0 and what it requires (Kopernicus 248, Modular Flight Integrator,
-KSPTextureLoader, the RSS textures). Read in
-[Checking the ground: loading the same save](../../../docs/ground/terrain/checking/loading.md).
+- [`_setup/setup.py`](automation/_setup/setup.py) makes the sandbox games `terrain` (the four stock worlds) and
+  `terrain-rss` (the Moon and Earth) in the install of `KSPDIR`, and puts into them the saves made by hand;
+- one folder per page, today [`loading/`](automation/loading), with four scripts: `setup.py --install
+  stock|fix|rss-stock|rss-fix` (the mods of [`mods-stock.txt`](automation/mods-stock.txt),
+  [`mods-fix.txt`](automation/mods-fix.txt), [`mods-rss-stock.txt`](automation/mods-rss-stock.txt) or
+  [`mods-rss-fix.txt`](automation/mods-rss-fix.txt), and the [`settings.cfg`](../../settings.cfg) of the tests),
+  `run.py` (plays the protocol, prints its raw log), `extract.py` (the tables of the page, as Markdown) and
+  `validate.py` (one PASS or FAIL per claim of the page);
+- [`terrain.py`](automation/terrain.py), what they share.
 
-The saves, a capsule on a small flat fuel tank, made by
-[Making the save](../../../docs/ground/terrain/checking/making-the-save.md):
+The other pages are played by the scripts of [`automation/`](automation) and
+[`../../common/automation/`](../../common/automation), against a KSP started by hand.
 
-- [`reload-kerbin-2parts.sfs.zip`](checking/loading/reload-kerbin-2parts.sfs.zip) — on the
-  levelled grass of the KSC, just south-west of the west end of the runway;
-- [`reload-mune-2parts.sfs.zip`](checking/loading/reload-mune-2parts.sfs.zip) — on flat ground on
-  the Mun;
-- [`reload-minmus-2parts.sfs.zip`](checking/loading/reload-minmus-2parts.sfs.zip) — on the frozen
-  flats of Minmus;
-- [`reload-gilly-2parts.sfs.zip`](checking/loading/reload-gilly-2parts.sfs.zip) — on Gilly;
-- [`reload-moon-rss-resave.sfs.zip`](checking/loading/reload-moon-rss-resave.sfs.zip) — on flat
-  ground on the Moon, made with this fix; it loads only on Real Solar System;
-- [`reload-earth-rss-resave.sfs.zip`](checking/loading/reload-earth-rss-resave.sfs.zip) — on the
-  grass about 1.4 km west of the KSC on Earth, made with this fix; it loads only on Real Solar System.
+## Loading the same save
 
-Unzip a save into the folder of a sandbox game and load it from that game.
-
-- [`loading-stock.log.gz`](checking/loading/loading-stock.log.gz) and
-  [`loading-fix.log.gz`](checking/loading/loading-fix.log.gz) — the `KSP.log` of the session the
-  four saves of the stock worlds were played in, one after the other, together with a lone capsule on
-  the same spots, a series no longer published; without this fix, then with it.
-- [`loading-rss-stock.log.gz`](checking/loading/loading-rss-stock.log.gz) and
-  [`loading-rss-fix.log.gz`](checking/loading/loading-rss-fix.log.gz) — the same on Real Solar
-  System, the Moon then Earth.
-- for each save, without this fix (`-stock`) and with it (`-fix`), what the script printed
-  (`-script.txt`), and every line it recorded, in both instruments (`-lines.json`):
-  - `kerbin-2parts`: [`reload-kerbin-2parts-stock-script.txt`](checking/loading/reload-kerbin-2parts-stock-script.txt),
-    [`reload-kerbin-2parts-stock-lines.json`](checking/loading/reload-kerbin-2parts-stock-lines.json),
-    [`reload-kerbin-2parts-fix-script.txt`](checking/loading/reload-kerbin-2parts-fix-script.txt) and
-    [`reload-kerbin-2parts-fix-lines.json`](checking/loading/reload-kerbin-2parts-fix-lines.json);
-  - `mune-2parts`: [`reload-mune-2parts-stock-script.txt`](checking/loading/reload-mune-2parts-stock-script.txt),
-    [`reload-mune-2parts-stock-lines.json`](checking/loading/reload-mune-2parts-stock-lines.json),
-    [`reload-mune-2parts-fix-script.txt`](checking/loading/reload-mune-2parts-fix-script.txt) and
-    [`reload-mune-2parts-fix-lines.json`](checking/loading/reload-mune-2parts-fix-lines.json);
-  - `minmus-2parts`: [`reload-minmus-2parts-stock-script.txt`](checking/loading/reload-minmus-2parts-stock-script.txt),
-    [`reload-minmus-2parts-stock-lines.json`](checking/loading/reload-minmus-2parts-stock-lines.json),
-    [`reload-minmus-2parts-fix-script.txt`](checking/loading/reload-minmus-2parts-fix-script.txt) and
-    [`reload-minmus-2parts-fix-lines.json`](checking/loading/reload-minmus-2parts-fix-lines.json);
-  - `gilly-2parts`: [`reload-gilly-2parts-stock-script.txt`](checking/loading/reload-gilly-2parts-stock-script.txt),
-    [`reload-gilly-2parts-stock-lines.json`](checking/loading/reload-gilly-2parts-stock-lines.json),
-    [`reload-gilly-2parts-fix-script.txt`](checking/loading/reload-gilly-2parts-fix-script.txt) and
-    [`reload-gilly-2parts-fix-lines.json`](checking/loading/reload-gilly-2parts-fix-lines.json);
-  - `moon-rss-resave`: [`reload-moon-rss-resave-stock-script.txt`](checking/loading/reload-moon-rss-resave-stock-script.txt),
-    [`reload-moon-rss-resave-stock-lines.json`](checking/loading/reload-moon-rss-resave-stock-lines.json),
-    [`reload-moon-rss-resave-fix-script.txt`](checking/loading/reload-moon-rss-resave-fix-script.txt) and
-    [`reload-moon-rss-resave-fix-lines.json`](checking/loading/reload-moon-rss-resave-fix-lines.json);
-  - `earth-rss-resave`: [`reload-earth-rss-resave-stock-script.txt`](checking/loading/reload-earth-rss-resave-stock-script.txt),
-    [`reload-earth-rss-resave-stock-lines.json`](checking/loading/reload-earth-rss-resave-stock-lines.json),
-    [`reload-earth-rss-resave-fix-script.txt`](checking/loading/reload-earth-rss-resave-fix-script.txt) and
-    [`reload-earth-rss-resave-fix-lines.json`](checking/loading/reload-earth-rss-resave-fix-lines.json).
+Six saves, a capsule on a small flat fuel tank on bare ground, made by hand:
+[`terrain-loading-kerbin`](checking/loading/terrain-loading-kerbin.sfs.zip),
+[`-mun`](checking/loading/terrain-loading-mun.sfs.zip),
+[`-minmus`](checking/loading/terrain-loading-minmus.sfs.zip),
+[`-gilly`](checking/loading/terrain-loading-gilly.sfs.zip), and on Real Solar System
+[`-moon`](checking/loading/terrain-loading-moon.sfs.zip) and
+[`-earth`](checking/loading/terrain-loading-earth.sfs.zip). Each loaded six times by
+[`loading/run.py`](automation/loading/run.py), on stock (`loads-stock`), with this mod as installed (`loads-fix`), and
+the same on Real Solar System (`loads-rss-stock`, `loads-rss-fix`). Read in
+[Checking the ground: loading the same save](../../../docs/ground/terrain/checking/loading.md), which tells how to
+play, extract and validate them. In [`checking/loading/`](checking/loading/), the raw log of each run (`.txt`) and the
+`KSP.log` of its session (`.log.gz`).
 
 ## The switching protocol
 
@@ -326,7 +295,7 @@ otherwise:
   over once.
 - [`reload-earth-rss-landed-stock.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-stock.log.gz) —
   not by hand: both instruments and KSP-Util-MCPServer, six loads of `reload-earth-rss-landed.sfs` played by
-  [`automation/run-loading.py`](automation/run-loading.py); what the script printed in
+  [`common/automation/run-loading.py`](../../common/automation/run-loading.py); what the script printed in
   [`reload-earth-rss-landed-stock-script.txt`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-stock-script.txt),
   every line of both instruments in
   [`reload-earth-rss-landed-stock-readings.json`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-stock-readings.json).
@@ -340,20 +309,20 @@ With this fix:
 - [`reload-moon-rss-fix-vgpe-on.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-fix-vgpe-on.log.gz) — Diag LandedVessel, Real Solar
   System as released: the loads of `reload-moon-rss-resave.sfs`, six of them recorded. *First
   safeguard.*
-- [`reload-moon-rss-fix-diag2.log.gz`](checking/loading/reload-moon-rss-fix-diag2.log.gz) — Diag TerrainHeight: six loads of
+- [`reload-moon-rss-fix-diag2.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-fix-diag2.log.gz) — Diag TerrainHeight: six loads of
   `reload-moon-rss-resave.sfs`.
 - [`reload-moon-rss-fix-24loads.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-fix-24loads.log.gz) — no instrument:
   24 loads of `reload-moon-rss-resave.sfs` in a row. *First safeguard.*
-- [`reload-earth-rss-fix.log.gz`](checking/loading/reload-earth-rss-fix.log.gz) — Diag LandedVessel: six loads of
+- [`reload-earth-rss-fix.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-fix.log.gz) — Diag LandedVessel: six loads of
   `reload-earth-rss-resave.sfs`, the craft in *prelaunch*.
-- [`reload-earth-rss-fix-diag2.log.gz`](checking/loading/reload-earth-rss-fix-diag2.log.gz) — Diag TerrainHeight: the same six
+- [`reload-earth-rss-fix-diag2.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-fix-diag2.log.gz) — Diag TerrainHeight: the same six
   loads.
 - [`reload-earth-rss-fix-chain.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-fix-chain.log.gz) — no instrument, one
   session: 27 loads of `reload-earth-rss-landed.sfs`, the craft *landed*, then, after going back to the
   space centre, 24 of `reload-earth-rss-resave.sfs`, the craft in *prelaunch*.
 - [`reload-earth-rss-landed-fix.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-fix.log.gz) —
   both instruments and KSP-Util-MCPServer, six loads of `reload-earth-rss-landed.sfs` played by
-  [`automation/run-loading.py`](automation/run-loading.py); what the script printed in
+  [`common/automation/run-loading.py`](../../common/automation/run-loading.py); what the script printed in
   [`reload-earth-rss-landed-fix-script.txt`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-fix-script.txt),
   every line of both instruments in
   [`reload-earth-rss-landed-fix-readings.json`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-fix-readings.json).

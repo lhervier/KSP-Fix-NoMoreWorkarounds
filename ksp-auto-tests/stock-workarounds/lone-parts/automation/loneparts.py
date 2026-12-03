@@ -37,67 +37,20 @@ SAVES = {
 }
 
 
-# --- Setting up --------------------------------------------------------------------------------------------------
+# --- Setting up: ksptest.Group, with the names the scripts of this group call ------------------------------------
 
-def mods(install):
-    """The mods of an install, read from its mods.txt."""
-    return ksptest.read_mods(os.path.join(AUTOMATION, INSTALLS[install]))
-
-
-def ours():
-    """Our mods, those of every install: a setup takes out of GameData those its install leaves out."""
-    return [m for install in INSTALLS for m in mods(install) if m["source"] == "github"]
-
-
-def describe(installs, options):
-    """What a setup will put into GameData for each install, for the confirmation."""
-    lines = []
-    for install in installs:
-        if options.no_install:
-            lines.append("%s: no mod installed, GameData checked against %s" % (install, INSTALLS[install]))
-            continue
-        lines.append("%s (%s):" % (install, INSTALLS[install]))
-        lines += ["  " + ksptest.provenance(m, options.from_github) for m in mods(install)]
-    return lines
-
-
-def prepare(ksp, install, options):
-    """Puts the install in ksp, KSP closed: the settings.cfg of the tests, and the mods of install (with
-    --no-install, GameData checked against them instead)."""
-    ksptest.put_settings(ksp)
-    wanted = mods(install)
-    if options.no_install:
-        problems = ksptest.check_mods(ksp, wanted, ours())
-        if problems:
-            raise SystemExit("GameData does not match %s: %s" % (INSTALLS[install], "; ".join(problems)))
-        ksptest.say("GameData holds our mods as %s lists them (CKAN's are not checked)" % INSTALLS[install])
-    else:
-        ksptest.install_mods(ksp, wanted, ours(), options.from_github, options.ckan)
-
-
-def setup_page(description, page):
-    """The setup of a page: the install --install asks for, in KSPDIR, once the game holds the save the page loads
-    (_setup/setup.py makes them)."""
-    parser = ksptest.setup_arguments(description)
-    parser.add_argument("--install", required=True, choices=sorted(INSTALLS))
-    parser.add_argument("--folder", default=FOLDER, help="the sandbox game under saves/ (default: %s)" % FOLDER)
-    options = parser.parse_args()
-    ksp = ksptest.ksp_folder()
-    save = SAVES[page][options.install]
-    if not os.path.isfile(os.path.join(ksp, "saves", options.folder, save + ".sfs")):
-        raise SystemExit("the game %s holds no %s: run _setup/setup.py first" % (options.folder, save))
-    ksptest.confirm(ksp, describe([options.install], options), options.yes)
-    prepare(ksp, options.install, options)
-    ksptest.say("ready: %s on %s, from %s" % (page, options.install, save))
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, {FOLDER: PROVIDED},
+                      {page: {install: [save] for install, save in by_install.items()}
+                       for page, by_install in SAVES.items()}, name=FOLDER)
+mods, ours, describe, prepare = GROUP.mods, GROUP.ours, GROUP.describe, GROUP.prepare
+setup_page = GROUP.setup_page
 
 
 def run_arguments(description, page):
-    """The arguments of the script that plays a page: those of every test script, the game folder lone-parts by
-    default, and --install, which names the save loaded."""
-    parser = ksptest.arguments(description, folder=FOLDER)
-    parser.add_argument("--install", required=True, choices=sorted(INSTALLS),
-                        help="the install KSP runs: picks the save (%s)" %
-                             ", ".join("%s: %s" % kv for kv in sorted(SAVES[page].items())))
+    """The arguments of the script that plays a page: those of ksptest.Group, the game folder lone-parts by default,
+    and --save, another save to load."""
+    parser = GROUP.run_arguments(description, page)
+    parser.set_defaults(folder=FOLDER)
     parser.add_argument("--save", help="another save to load, without .sfs")
     return parser
 

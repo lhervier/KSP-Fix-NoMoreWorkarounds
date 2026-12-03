@@ -25,7 +25,7 @@ no code for `PQSCity` or `PQSCity2`, and lets stock spawn the scatter.
 
 ## The ground
 
-[The loading protocol](../../checking/loading-protocol.md), six loads, ground under the craft read by
+[The loading protocol](../../checking/loading.md#the-protocol), six loads, ground under the craft read by
 KSP Diag - Terrain Height:
 
 | | KSP + KSPCF | BurstPQS | BurstPQS + this fix |

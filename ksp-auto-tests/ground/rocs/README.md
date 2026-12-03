@@ -10,7 +10,7 @@ mod as installed. The script is the ground's, in [`../terrain/automation/`](../t
 KSP 1.12.5 on Windows, with the Breaking Ground expansion, `GameData` holding Harmony, ModuleManager, KSP
 Community Fixes 1.41.1, KSP Diag - Landed Vessel, KSP-Util-MCPServer and this mod, with `enabled = false` in the `Rocs` node for
 `rocs-fix-off`. The save loaded six times per configuration, in a single session of KSP each, by
-[`run-loading.py`](../terrain/automation/run-loading.py), which recorded once the live line had stopped
+[`run-loading.py`](../../common/automation/run-loading.py), which recorded once the live line had stopped
 moving. Read in
 [Checking the ROCs: loading the same save](../../../docs/ground/rocs/checking/loading.md).
 

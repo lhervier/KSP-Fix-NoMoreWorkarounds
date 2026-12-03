@@ -65,9 +65,9 @@ leaves one line in `KSP.log` each time the craft goes off rails, which counts th
 instead. A `Moving Vessel` line is added whenever either pass moved the craft.
 
 The series marked *by script* follow
-[the loading protocol](../../checking/loading-protocol.md) instead: six loads, each
+[the loading protocol](../../checking/loading.md#the-protocol) instead: six loads, each
 read by KSP Diag - Landed Vessel and KSP Diag - Terrain Height, played by its script,
-[`run-loading.py`](../../../../../ksp-auto-tests/ground/terrain/automation/run-loading.py), through
+[`run-loading.py`](../../../../../ksp-auto-tests/common/automation/run-loading.py), through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer). Nobody watches the craft there: what they
 tell is what the two instruments read and the lines of `KSP.log`.
 
@@ -185,10 +185,10 @@ The workaround may well have other uses, outside the scope of this fix.
 
 - [`reload-moon-rss.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/the-ground-workaround/reload-moon-rss.sfs.zip),
   made without this fix, and
-  [`reload-moon-rss-resave.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/checking/loading/reload-moon-rss-resave.sfs.zip),
+  [`reload-moon-rss-resave.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-resave.sfs.zip),
   the same craft saved again at a later load — the Moon, latitude 28.61°, longitude −80.62°, on flat
   ground;
-- [`reload-earth-rss-resave.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/checking/loading/reload-earth-rss-resave.sfs.zip)
+- [`reload-earth-rss-resave.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-resave.sfs.zip)
   and [`reload-earth-rss-landed.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed.sfs.zip) —
   Earth, latitude 28.611°, longitude −80.619°, on the grass about 1.4 km west of the KSC, 74 m above
   sea level.

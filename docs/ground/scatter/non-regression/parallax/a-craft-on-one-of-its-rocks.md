@@ -29,8 +29,8 @@ purpose: KSP puts a craft of a single part back down on whatever is under it at 
 outlining the collider Parallax gives the rock; taken with Parallax Continued 1.0.4 rebuilt to orient the
 rock as 1.0.5 does.*
 
-**The protocol**: [the loading protocol](../../../terrain/checking/loading-protocol.md), played by its
-script, [`run-loading.py`](../../../../../ksp-auto-tests/ground/terrain/automation/run-loading.py), with time played between the loads:
+**The protocol**: [the loading protocol](../../../terrain/checking/loading.md#the-protocol), played by its
+script, [`run-loading.py`](../../../../../ksp-auto-tests/common/automation/run-loading.py), with time played between the loads:
 the save loaded twelve times, with an hour of game time of time warp before each load
 (`--loads 12 --warp 3600`), both instruments recording at each load. Then KSP started again, and the same
 twelve loads. Each session is played without this fix, then with it.

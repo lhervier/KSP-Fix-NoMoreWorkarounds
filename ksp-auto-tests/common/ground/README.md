@@ -37,7 +37,7 @@ mod at `logLevel = Debug`, or not: each session is here twice, `-without-this-mo
 
 - [`loading-principia-without-this-mod.log.gz`](non-regression/principia/the-bodies-it-moves-and-turns/loading-principia-without-this-mod.log.gz) and
   [`loading-principia-fix.log.gz`](non-regression/principia/the-bodies-it-moves-and-turns/loading-principia-fix.log.gz) — the four saves of
-  [the loading protocol](../../../docs/ground/terrain/checking/loading-protocol.md),
+  [the loading protocol](../../../docs/ground/terrain/checking/loading.md#the-protocol),
   each loaded six times by `run-loading.py`, both instruments at once; what the script printed in
   [`loading-principia-without-this-mod-script.txt`](non-regression/principia/the-bodies-it-moves-and-turns/loading-principia-without-this-mod-script.txt)
   and [`loading-principia-fix-script.txt`](non-regression/principia/the-bodies-it-moves-and-turns/loading-principia-fix-script.txt), every line it recorded,
