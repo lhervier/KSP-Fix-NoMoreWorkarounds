@@ -57,10 +57,3 @@ the film of the README.
 [Checking parts lying alone: on the runway](../../../docs/stock-workarounds/lone-parts/checking/runway.md). In
 [`checking/runway/`](checking/runway/): `loads-stock` and `loads-fix`, the raw log (`.txt`) and the `KSP.log`
 (`.log.gz`) of each run.
-
-## A landing leg set down alone
-
-[`landing-leg-kerbin.sfs.zip`](limits/landing-leg/landing-leg-kerbin.sfs.zip) and
-[`landing-leg-minmus.sfs.zip`](limits/landing-leg/landing-leg-minmus.sfs.zip), a leg set down by hand in EVA construction,
-without this fix, with it, and with it and Damper Bounce. Read in
-[A landing leg set down alone](../../../docs/stock-workarounds/lone-parts/limits/stock/a-landing-leg-set-down-alone.md).

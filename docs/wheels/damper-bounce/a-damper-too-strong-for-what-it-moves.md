@@ -40,8 +40,8 @@ Mass](../../stock-workarounds/lone-parts/README.md), another fix of this mod, gi
 <img src="imgs/landing-leg.gif" alt="A landing leg set down alone on Kerbin, with the Ground fixes" width="50%">
 
 *KSP 1.12.5, KSP Community Fixes and the Ground fixes, without this fix: on Kerbin, the save
-[`landing-leg-kerbin.sfs.zip`](../../../ksp-auto-tests/stock-workarounds/lone-parts/limits/landing-leg/landing-leg-kerbin.sfs.zip)
-of Lone Part Mass; in EVA construction, Bill Kerman takes a leg off the lander and sets it down on its foot
+[`landing-leg-kerbin.sfs.zip`](../../../ksp-auto-tests/wheels/damper-bounce/saves/landing-leg-kerbin.sfs.zip);
+in EVA construction, Bill Kerman takes a leg off the lander and sets it down on its foot
 ([A landing leg placed alone](checked/a-landing-leg-placed-alone.md)).*
 
 ## What bounds it

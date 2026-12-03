@@ -37,8 +37,7 @@ equally among its legs ([Suspensions never set](../../fixed-tuning/README.md#sus
 <tr>
 <td valign="top"><em>KSP 1.12.5, KSP Community Fixes and the Ground fixes: the leg, set down as above, from the
 same lander on Kerbin in the save
-<a href="../../../../ksp-auto-tests/stock-workarounds/lone-parts/limits/landing-leg/landing-leg-kerbin.sfs.zip"><code>landing-leg-kerbin.sfs.zip</code></a>
-of Lone Part Mass.</em></td>
+<a href="../../../../ksp-auto-tests/wheels/damper-bounce/saves/landing-leg-kerbin.sfs.zip"><code>landing-leg-kerbin.sfs.zip</code></a>.</em></td>
 <td valign="top"><em>KSP 1.12.5, KSP Community Fixes, the Ground fixes and this fix, the game setting the
 springs: the same leg, set down the same way from the same save.</em></td>
 </tr>
