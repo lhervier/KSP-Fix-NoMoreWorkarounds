@@ -1,8 +1,8 @@
 """Validates the results of "The protocol: a wheel dropped in EVA construction", from the Markdown of
-extract-wheel-drop.py alone.
+extract.py alone.
 
-    python extract-wheel-drop.py ../checking/wheel-drop/drops-fix.txt ../checking/wheel-drop/drops-fix.log.gz > out.md
-    python validate-wheel-drop.py out.md --install fix
+    python extract.py ../../checking/wheel-drop/drops-fix.txt ../../checking/wheel-drop/drops-fix.log.gz > out.md
+    python validate.py out.md --install fix
 
 --install names the install the run was played in, and so the claims checked:
 
@@ -17,8 +17,8 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from loneparts import ksptest  # noqa: E402
 
 DROPS = 5
 # Stock throws a wheel set down alone on the Mun, by 0.4 to 2.3 m in the run published: above this, it was thrown.
@@ -32,7 +32,7 @@ INSTALLED = {"stock": ("0", "0"), "fix": ("1", "1")}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("markdown", help="what extract-wheel-drop.py wrote")
+    parser.add_argument("markdown", help="what extract.py wrote")
     parser.add_argument("--install", required=True, choices=sorted(INSTALLED))
     options = parser.parse_args()
     with open(options.markdown, encoding="utf-8") as f:

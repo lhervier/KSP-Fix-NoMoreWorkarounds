@@ -1,6 +1,6 @@
 """Validates the results of "Making the save: the parts set down", from the Markdown of extract-set-down.py alone.
 
-    python extract-set-down.py ../checking/loading/set-down.txt > set-down.md
+    python extract-set-down.py set-down.txt > set-down.md
     python validate-set-down.py set-down.md
 
 One PASS or FAIL per claim, exit code 0 when every claim passes. The protocol is played on stock, without this mod:
@@ -10,8 +10,8 @@ jump, and the claim on the jump would fail: the save is made on stock. Python 3 
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from loneparts import ksptest  # noqa: E402
 import loneparts  # noqa: E402
 
 # A wheel set down alone is thrown by metres on the Mun (0.7 to 5.3 m in "a wheel dropped in EVA construction"):

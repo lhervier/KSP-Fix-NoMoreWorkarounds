@@ -1,7 +1,7 @@
 """Extracts the results of "Making the save: saved again with this mod" from the raw log of run-save-again.py and
 the KSP.log of its session, as Markdown.
 
-    python extract-save-again.py ../checking/loading/save-again.txt ../checking/loading/save-again.log.gz > out.md
+    python extract-save-again.py save-again.txt save-again.log.gz > out.md
 
 First the table the page shows, then a section the page does not show, for the non-regression tests only
 (validate-save-again.py reads both): what this mod's fix wrote in KSP.log, the time the parts took to come to rest,
@@ -10,8 +10,8 @@ and the vessels of the save as the game wrote it on the disk. Python 3 alone.
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from loneparts import ksptest  # noqa: E402
 import loneparts  # noqa: E402
 
 # What the fix writes in KSP.log: once when installed, at the Info level; for each part given back its own mass,

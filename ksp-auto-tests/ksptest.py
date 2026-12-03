@@ -18,18 +18,32 @@ A script under ksp-auto-tests imports this module from the root of ksp-auto-test
 
 Only the tools KSP-Util-MCPServer and the KSP Diags offer for it are called: never get_member, set_member,
 call_method or sample_members, which are for exploring (a name inside KSP changes from one version to the next).
+
+It also sets up the install the tests are played in, the one of the environment variable KSPDIR: the mods of a
+mods.txt, the settings.cfg of the tests, a sandbox game and its saves; and it starts and quits KSP there.
 """
 import argparse
 import gzip
 import json
 import os
 import re
+import shutil
+import stat
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
+import zipfile
 
 PORT = 8770
 SECTION = "====="
+HERE = os.path.dirname(os.path.abspath(__file__))
+# The settings.cfg every test is played with: terrain detail High above all (the terrain's detail shapes the ground's
+# collider, and a save made at one detail and loaded at another puts its vessel on a ground a little off), windowed
+# at 1280 x 720 (the clicks of the scripts), in English.
+SETTINGS = os.path.join(HERE, "settings.cfg")
+EXECUTABLES = ["KSP_x64.exe", "KSP.x86_64", os.path.join("KSP.app", "Contents", "MacOS", "KSP")]
 
 _url = None
 _start = time.time()
@@ -111,21 +125,60 @@ def wait_for_rest(speed=0.005, hold=5, least=15, most=120, ids=None):
             raise RuntimeError("still moving after %d s (%.4f m/s)" % (most, fastest))
 
 
-def arguments(description):
-    """The arguments every test script takes: --folder (the sandbox game its saves were copied into), --port and
-    --keep-running. The script adds its own to the parser it gets back."""
+def arguments(description, folder=None):
+    """The arguments every test script takes: --folder (the sandbox game its saves were copied into; folder, when
+    given, is its default), --port, --keep-running and --log. The script adds its own to the parser it gets back."""
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("--folder", required=True, help="the sandbox game under saves/ the saves were copied into")
+    parser.add_argument("--folder", required=folder is None, default=folder,
+                        help="the sandbox game under saves/ the saves were copied into" +
+                             (" (default: %s)" % folder if folder else ""))
     parser.add_argument("--port", type=int, default=PORT, help="the port of KSP-Util-MCPServer")
     parser.add_argument("--keep-running", action="store_true", help="leave KSP running at the end")
+    parser.add_argument("--log", help="copy KSP.log there at the end, once KSP has quit (gzipped if it ends in .gz)")
     return parser
 
 
+def begin(options):
+    """Starts a played test: connects to KSP-Util-MCPServer, and first starts KSP from KSPDIR when none answers.
+    Returns the folder of the KSP that answers; stops when it is not KSPDIR (when KSPDIR is set): the player's own
+    game may answer too."""
+    connect(options.port)
+    if not answering():
+        start_ksp(ksp_folder())
+    running = call("get_state")["kspFolder"]
+    wanted = os.environ.get("KSPDIR")
+    if wanted and os.path.normcase(os.path.abspath(running)) != os.path.normcase(os.path.abspath(wanted)):
+        raise SystemExit("the KSP that answers runs from %s, not from KSPDIR (%s)" % (running, wanted))
+    hide_diag_windows()
+    return running
+
+
+def tools():
+    """The names of the tools KSP-Util-MCPServer offers, those of the KSP Diags installed among them."""
+    if _url is None:
+        connect()
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).encode()
+    request = urllib.request.Request(_url, body, {"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return [tool["name"] for tool in json.loads(response.read())["result"]["tools"]]
+
+
+def hide_diag_windows():
+    """Hides the window of every KSP Diag installed: they lie over the scene, and take the clicks of a script that
+    sets parts down. A Diag measures and records just as well hidden."""
+    for name in tools():
+        if name.endswith("_show_window"):
+            call(name, visible=False)
+
+
 def finish(options):
-    """Ends a played test: quits KSP unless --keep-running was given."""
+    """Ends a played test: quits KSP unless --keep-running was given, then copies KSP.log when --log was given."""
     section("end")
+    ksp = call("get_state")["kspFolder"]
     if not options.keep_running:
-        call("quit_game")
+        quit_ksp()
+    if options.log:
+        copy_log(ksp, options.log)
 
 
 def save_game(folder, save):
@@ -163,6 +216,428 @@ def saved_vessels(path):
                 elif depth == 4 and node == "PART" and key == "name":
                     vessel["parts"].append(value)
     return vessels
+
+
+# --- Setting up: KSPDIR, KSP started and quit -------------------------------------------------------------------
+
+def say(*parts):
+    """Writes a line for the human running a script, on stderr: stdout is the raw log of a played test."""
+    print(*parts, file=sys.stderr, flush=True)
+
+
+def ksp_folder(path=None):
+    """The KSP install the tests are set up and played in: path, or the environment variable KSPDIR."""
+    path = path or os.environ.get("KSPDIR")
+    if not path:
+        raise SystemExit("KSPDIR is not set: point it at the KSP install the tests may change")
+    if not any(os.path.isfile(os.path.join(path, name)) for name in EXECUTABLES):
+        raise SystemExit("no KSP executable in %s (KSPDIR)" % path)
+    return os.path.abspath(path)
+
+
+def ksp_running():
+    """Tells whether a KSP process runs on this computer, from whatever folder."""
+    if os.name == "nt":
+        # Bytes, not text: a localized tasklist writes in the OEM code page.
+        out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq KSP_x64.exe"], capture_output=True,
+                             creationflags=subprocess.CREATE_NO_WINDOW).stdout
+        return b"KSP_x64.exe" in out
+    return subprocess.run(["pgrep", "-f", "KSP.x86_64|KSP.app/Contents/MacOS/KSP"],
+                          capture_output=True).returncode == 0
+
+
+def answering():
+    """Tells whether KSP-Util-MCPServer answers."""
+    try:
+        call("get_state", timeout=5)
+        return True
+    except Exception:
+        return False
+
+
+_process = None
+
+
+def start_ksp(ksp, timeout=540):
+    """Starts KSP from ksp and waits until it stands at its main menu, KSP-Util-MCPServer answering. Stops when a KSP
+    already runs, from whatever folder: the player's own game is not for the tests."""
+    global _process
+    if ksp_running():
+        raise SystemExit("a KSP is already running: quit it first")
+    executable = [os.path.join(ksp, n) for n in EXECUTABLES if os.path.isfile(os.path.join(ksp, n))][0]
+    say("starting KSP from %s" % ksp)
+    options = {"cwd": ksp, "stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    if os.name == "nt":
+        options["creationflags"] = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        options["start_new_session"] = True
+    _process = subprocess.Popen([executable], **options)
+    began = time.time()
+    while time.time() - began < timeout:
+        time.sleep(5)
+        if _process.poll() is not None:
+            raise SystemExit("KSP ended %.0f s after starting" % (time.time() - began))
+        try:
+            # The scene is named as soon as KSP asks for it: a main menu left before it has loaded breaks the game
+            # for the session.
+            state = call("get_state", timeout=5)
+            if state.get("scene") == "MAINMENU" and not state.get("loading"):
+                say("KSP at its main menu after %.0f s" % (time.time() - began))
+                return
+        except Exception:
+            pass
+    raise SystemExit("no main menu after %.0f s; KSP is still running" % timeout)
+
+
+def quit_ksp(timeout=120):
+    """Quits KSP as a player does (quit_game: it writes settings.cfg and the end of its log), and waits until it has
+    ended. A KSP this script started is killed if it is still there after timeout seconds."""
+    call("quit_game", timeout=30)
+    began = time.time()
+    while ksp_running():
+        if time.time() - began > timeout:
+            if _process is not None and _process.poll() is None:
+                _process.kill()
+                say("KSP killed, still running %.0f s after quit_game" % timeout)
+                return
+            raise SystemExit("KSP still running %.0f s after quit_game" % timeout)
+        time.sleep(1)
+    say("KSP ended after %.0f s" % (time.time() - began))
+
+
+def copy_log(ksp, path):
+    """Copies the KSP.log of ksp to path, gzipped when path ends with .gz."""
+    source = os.path.join(ksp, "KSP.log")
+    if path.endswith(".gz"):
+        with open(source, "rb") as f, gzip.open(path, "wb") as out:
+            shutil.copyfileobj(f, out)
+    else:
+        shutil.copyfile(source, path)
+
+
+# --- Setting up: confirmation, settings, game, saves ---------------------------------------------------------------
+
+def setup_arguments(description):
+    """The arguments every setup script takes: --yes, --no-install, --from-github, --ckan. The script adds its own
+    to the parser it gets back."""
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--yes", action="store_true", help="change the install of KSPDIR without asking first")
+    parser.add_argument("--no-install", action="store_true",
+                        help="install no mod, only check that GameData holds ours as the mods.txt lists them")
+    parser.add_argument("--from-github", action="store_true",
+                        help="take our mods from their GitHub release even when their clone lies next to this one")
+    parser.add_argument("--ckan", help="the CKAN command line (default: ckan, found in PATH)")
+    return parser
+
+
+def confirm(ksp, lines, yes):
+    """Tells what a setup is about to change in ksp, and asks before going on, unless yes."""
+    say("KSPDIR = %s" % ksp)
+    say("This install is about to be changed: its mods, its settings.cfg, a game under saves/.")
+    say("At your own risk: a clean stock install, kept for the tests, is best.")
+    for line in lines:
+        say("  " + line)
+    if yes:
+        return
+    if not sys.stdin.isatty():
+        raise SystemExit("no console to ask on: --yes changes the install without asking")
+    try:
+        answer = input("Go on? [y/N] ")
+    except EOFError:  # NUL passes for a console on Windows
+        raise SystemExit("no console to ask on: --yes changes the install without asking")
+    if answer.strip().lower() not in ("y", "yes"):
+        raise SystemExit("nothing changed")
+
+
+def put_settings(ksp):
+    """Writes the settings.cfg of the tests over the one of ksp, KSP closed (it writes its own back as it quits). The
+    first time, the install's own is kept aside as settings.cfg.before-tests."""
+    if ksp_running():
+        raise SystemExit("quit KSP first: it writes settings.cfg back as it quits")
+    target = os.path.join(ksp, "settings.cfg")
+    kept = target + ".before-tests"
+    if os.path.isfile(target) and not os.path.exists(kept):
+        shutil.copyfile(target, kept)
+        say("settings.cfg of the install kept as %s" % kept)
+    shutil.copyfile(SETTINGS, target)
+    say("settings.cfg of the tests written")
+
+
+def read_save(path):
+    """The bytes of a save: a .sfs, or the one .sfs a .sfs.zip holds."""
+    if not path.endswith(".zip"):
+        with open(path, "rb") as f:
+            return f.read()
+    with zipfile.ZipFile(path) as z:
+        return z.read([n for n in z.namelist() if n.endswith(".sfs")][0])
+
+
+def make_game(ksp, folder, persistent):
+    """Creates the game folder under saves/ of ksp when it holds no game yet, its persistent.sfs taken from a sandbox
+    save (a .sfs, or a .sfs.zip holding one) and titled after the folder."""
+    path = os.path.join(ksp, "saves", folder, "persistent.sfs")
+    if os.path.exists(path):
+        say("game %s already there" % folder)
+        return
+    text = read_save(persistent).decode("utf-8")
+    if not re.search(r"^\s*Mode = SANDBOX\s*$", text, re.M):
+        raise SystemExit("%s is not a sandbox save" % persistent)
+    text = re.sub(r"^(\s*Title = ).*$", lambda m: m.group(1) + folder + " (SANDBOX)", text, count=1, flags=re.M)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+    say("game %s created" % folder)
+
+
+def put_save(ksp, folder, path, name=None):
+    """Copies a save (a .sfs, or a .sfs.zip holding one) into the game folder, as name.sfs (by default its own)."""
+    name = name or os.path.basename(path).split(".sfs")[0]
+    with open(os.path.join(ksp, "saves", folder, name + ".sfs"), "wb") as f:
+        f.write(read_save(path))
+    say("save %s put into %s" % (name, folder))
+
+
+# --- Setting up: the mods of a mods.txt ----------------------------------------------------------------------------
+#
+# A mods.txt lists the mods of one install, one per line, each at its exact version; # starts a comment:
+#
+#     ckan    <CKAN identifier>     <version as CKAN writes it, its epoch included: 1:1.41.1>
+#     github  <owner>/<repository>  <tag of its release>
+#     include <another mods.txt, relative to this one>
+#
+# A github mod is one of ours: built from its clone when the clone lies next to the clone of No More Workarounds
+# (by its build.bat, KSPDIR pointing at the install), taken from its GitHub release otherwise. Its folder in
+# GameData is the name of its repository without dashes (KSP-Diag-LandedVessel: KSPDiagLandedVessel).
+
+def read_mods(path):
+    """The mods of a mods.txt, includes followed: dicts with source, id and version; a mod listed twice keeps its
+    last line."""
+    mods = []
+    with open(path, encoding="utf-8") as f:
+        for count, line in enumerate(f, 1):
+            words = line.split("#", 1)[0].split()
+            if not words:
+                continue
+            if words[0] == "include" and len(words) == 2:
+                mods += read_mods(os.path.join(os.path.dirname(path), words[1]))
+            elif words[0] in ("ckan", "github") and len(words) == 3:
+                mods.append({"source": words[0], "id": words[1], "version": words[2]})
+            else:
+                raise SystemExit("%s:%d: not a mod line: %s" % (path, count, line.strip()))
+    kept = {}
+    for mod in mods:
+        kept.pop((mod["source"], mod["id"]), None)
+        kept[(mod["source"], mod["id"])] = mod
+    return list(kept.values())
+
+
+def gamedata_name(mod):
+    """The folder of one of our mods in GameData: its repository's name without dashes."""
+    return mod["id"].split("/")[-1].replace("-", "")
+
+
+def clone_of(mod, from_github=False):
+    """The clone of one of our mods next to the clone of No More Workarounds; None when there is none, or with
+    from_github."""
+    path = os.path.join(os.path.dirname(os.path.dirname(HERE)), mod["id"].split("/")[-1])
+    return None if from_github or not os.path.exists(os.path.join(path, ".git")) else path
+
+
+def provenance(mod, from_github=False):
+    """Where a mod comes from, for the human: CKAN, a GitHub release, or a clone with its commit, and whether it
+    holds changes not committed."""
+    if mod["source"] == "ckan":
+        return "%s %s: CKAN" % (mod["id"], mod["version"])
+    clone = clone_of(mod, from_github)
+    if clone is None:
+        return "%s: release %s, GitHub" % (gamedata_name(mod), mod["version"])
+    commit = subprocess.run(["git", "-C", clone, "rev-parse", "--short", "HEAD"], capture_output=True,
+                            text=True).stdout.strip()
+    changes = subprocess.run(["git", "-C", clone, "status", "--porcelain"], capture_output=True, text=True).stdout
+    return "%s: built from %s, commit %s%s (the list asks for release %s)" % (
+        gamedata_name(mod), clone, commit, ", WITH CHANGES NOT COMMITTED" if changes.strip() else "",
+        mod["version"])
+
+
+def remove_entry(path):
+    """Removes a file or a folder of GameData; of a link or a junction (gamedata.py makes them), the link alone,
+    never what it points to."""
+    try:
+        reparse = bool(os.lstat(path).st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+    except (OSError, AttributeError):  # missing, or not Windows
+        reparse = False
+    if reparse or os.path.islink(path):
+        if os.path.isdir(path):
+            os.rmdir(path)
+        else:
+            os.unlink(path)
+    elif os.path.isdir(path):
+        shutil.rmtree(path)
+    elif os.path.exists(path):
+        os.remove(path)
+
+
+# The questions a mod asks at the first start of KSP, answered before it: a dialog would stop the start of a test.
+# KSP Community Fixes asks whether to keep a cache of the PNG textures (faster loads, disk space): no, so that no run
+# loads what an earlier one left.
+ANSWERS = {os.path.join("KSPCommunityFixes", "PluginData", "PNGTextureCache.cfg"):
+           "userOptInChoiceDone = True\ntextureCacheEnabled = False\n"}
+
+# The folders of GameData a clean install holds: the game's own (Retooled: what KSP Retooled's patch adds).
+GAME_FOLDERS = {"Squad", "SquadExpansion", "Retooled"}
+
+
+def keep_aside(path):
+    """Moves path aside as <path>.before-tests, unless an earlier run already kept the install's own there (then
+    path, written by the tests, is simply removed). Returns whether anything was there."""
+    kept = path + ".before-tests"
+    if not os.path.exists(path):
+        return False
+    if os.path.exists(kept):
+        os.remove(path)
+    else:
+        os.replace(path, kept)
+    return True
+
+
+def put_back(path):
+    """Gives path back the file keep_aside or put_settings kept as <path>.before-tests."""
+    kept = path + ".before-tests"
+    if os.path.exists(kept):
+        os.replace(kept, path)
+        say("%s given back" % path)
+
+
+def clean_install(ksp):
+    """Makes ksp a clean install, KSP closed: GameData holds the game's own folders alone, and CKAN knows of no mod
+    (its registry kept aside as registry.json.before-tests: a registry that names a mod GameData no longer holds
+    makes CKAN skip it as installed). Links and junctions are removed, never what they point to."""
+    if ksp_running():
+        raise SystemExit("quit KSP first: GameData is not changed under a running KSP")
+    gamedata = os.path.join(ksp, "GameData")
+    removed = []
+    for name in sorted(os.listdir(gamedata)):
+        if name not in GAME_FOLDERS:
+            remove_entry(os.path.join(gamedata, name))
+            removed.append(name)
+    say("GameData cleaned: %s" % (", ".join(removed) if removed else "nothing to remove"))
+    if keep_aside(os.path.join(ksp, "CKAN", "registry.json")):
+        say("CKAN's registry put aside")
+
+
+def restore_install(ksp):
+    """Undoes what the tests changed outside saves/, KSP closed: GameData cleaned (clean_install), CKAN's registry
+    and settings.cfg given back as they were before the first test. Puts no mod back: what the install held before
+    is the owner's to put back."""
+    clean_install(ksp)
+    put_back(os.path.join(ksp, "CKAN", "registry.json"))
+    put_back(os.path.join(ksp, "settings.cfg"))
+
+
+def install_mods(ksp, mods, ours, from_github=False, ckan=None):
+    """Puts the mods of a mods.txt into GameData of ksp, KSP closed: those of CKAN by its command line, ours from
+    their clone or their release; takes out each of ours (ours: every github mod of the group's lists) the list
+    leaves out."""
+    if ksp_running():
+        raise SystemExit("quit KSP first: mods are not changed under a running KSP")
+    gamedata = os.path.join(ksp, "GameData")
+    listed = {gamedata_name(m) for m in mods if m["source"] == "github"}
+    for name in sorted({gamedata_name(m) for m in ours} - listed):
+        if os.path.lexists(os.path.join(gamedata, name)):
+            remove_entry(os.path.join(gamedata, name))
+            say("%s taken out of GameData" % name)
+    wanted = [m for m in mods if m["source"] == "ckan"]
+    if wanted:
+        command = [ckan or shutil.which("ckan") or "ckan"]
+        run_ckan(command + ["update", "--headless", "--gamedir", ksp])
+        run_ckan(command + ["install", "--headless", "--no-recommends", "--gamedir", ksp] +
+                 ["%s=%s" % (m["id"], m["version"]) for m in wanted])
+    for mod in mods:
+        if mod["source"] == "github":
+            install_ours(ksp, mod, from_github)
+    answer_questions(ksp)
+
+
+def answer_questions(ksp):
+    """Writes the answers of ANSWERS for the mods GameData holds that have not been answered yet."""
+    for path, answer in ANSWERS.items():
+        target = os.path.join(ksp, "GameData", path)
+        mod = os.path.join(ksp, "GameData", path.split(os.sep)[0])
+        if os.path.isdir(mod) and not os.path.exists(target):
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            with open(target, "w", encoding="utf-8", newline="\n") as f:
+                f.write(answer)
+            say("answered for %s: %s" % (path.split(os.sep)[0], answer.strip().replace("\n", ", ")))
+
+
+def run_ckan(command):
+    """Runs the CKAN command line; stops when it fails."""
+    say("running " + subprocess.list2cmdline(command))
+    try:
+        code = subprocess.run(command).returncode
+    except OSError as e:
+        raise SystemExit("could not run CKAN (%s): install it, or give its command line with --ckan" % e)
+    if code != 0:
+        raise SystemExit("CKAN failed (exit %d)" % code)
+
+
+def install_ours(ksp, mod, from_github=False):
+    """Puts one of our mods into GameData: built from its clone, or taken from its GitHub release."""
+    name = gamedata_name(mod)
+    target = os.path.join(ksp, "GameData", name)
+    clone = clone_of(mod, from_github)
+    if clone is not None:
+        if os.name != "nt":
+            raise SystemExit("%s: its build.bat runs on Windows only; --from-github takes its release" % clone)
+        say("building %s" % clone)
+        code = subprocess.run(["cmd", "/c", os.path.join(clone, "build.bat")], cwd=clone, env=dict(os.environ, KSPDIR=ksp)).returncode
+        if code != 0:
+            raise SystemExit("%s: build.bat failed (exit %d)" % (clone, code))
+        source = os.path.join(clone, "GameData", name)
+        if not os.path.isdir(source):
+            raise SystemExit("%s: no GameData/%s after the build" % (clone, name))
+        remove_entry(target)
+        shutil.copytree(source, target, ignore=shutil.ignore_patterns("*.pdb"))
+        say("%s copied from %s" % (name, clone))
+        return
+    url = "https://api.github.com/repos/%s/releases/tags/%s" % (mod["id"], mod["version"])
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "ksp-auto-tests"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            release = json.loads(response.read())
+    except Exception as e:
+        raise SystemExit("%s: no release %s on GitHub (%s)" % (mod["id"], mod["version"], e))
+    assets = [a for a in release.get("assets", []) if a["name"].endswith(".zip")]
+    if not assets:
+        raise SystemExit("%s: release %s holds no zip" % (mod["id"], mod["version"]))
+    with tempfile.TemporaryDirectory() as folder:
+        archive = os.path.join(folder, assets[0]["name"])
+        urllib.request.urlretrieve(assets[0]["browser_download_url"], archive)
+        with zipfile.ZipFile(archive) as z:
+            # The folder of the mod, wherever the zip puts it: GameData/<name>/ most often.
+            members = [n for n in z.namelist() if "/%s/" % name in "/" + n and not n.endswith("/")]
+            if not members:
+                raise SystemExit("%s: no folder %s in %s" % (mod["id"], name, assets[0]["name"]))
+            remove_entry(target)
+            for member in members:
+                relative = ("/" + member).split("/%s/" % name, 1)[1]
+                path = os.path.join(target, *relative.split("/"))
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "wb") as out:
+                    out.write(z.read(member))
+    say("%s %s taken from GitHub" % (name, mod["version"]))
+
+
+def check_mods(ksp, mods, ours):
+    """Checks GameData of ksp against a mods.txt without changing it: each of our mods listed is there, each of ours
+    left out is not. Returns the differences found; the CKAN mods are not checked."""
+    gamedata = os.path.join(ksp, "GameData")
+    listed = {gamedata_name(m) for m in mods if m["source"] == "github"}
+    problems = ["%s missing from GameData" % n for n in sorted(listed)
+                if not os.path.exists(os.path.join(gamedata, n))]
+    problems += ["%s in GameData, not in the list" % n for n in sorted({gamedata_name(m) for m in ours} - listed)
+                 if os.path.lexists(os.path.join(gamedata, n))]
+    return problems
 
 
 # --- Playing: the raw log ----------------------------------------------------------------------------------------

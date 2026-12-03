@@ -1,7 +1,7 @@
 """Validates the results of "Making the save: saved again with this mod", from the Markdown of
 extract-save-again.py alone.
 
-    python extract-save-again.py ../checking/loading/save-again.txt ../checking/loading/save-again.log.gz > out.md
+    python extract-save-again.py save-again.txt save-again.log.gz > out.md
     python validate-save-again.py out.md
 
 One PASS or FAIL per claim, exit code 0 when every claim passes. The claims marked (fix) are what this mod promises:
@@ -10,8 +10,8 @@ played without it, only those fail; any other failing means the protocol is brok
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from loneparts import ksptest  # noqa: E402
 import loneparts  # noqa: E402
 
 # Stock throws a wheel lying alone by metres at every load on the Mun (0.9 to 5.6 m on this mod's ground with the

@@ -164,22 +164,22 @@ installed`.
 
 ## Played by a script
 
-Each step is played by a script, through KSP-Util-MCPServer, and needs nothing but Python 3: no AI, no package to
-install. Start KSP with KSP-Util-MCPServer and KSP Diag - Landed Vessel installed, and this mod or not as the step
-asks, unzip the save it starts from into a sandbox game, wait for the main menu, then run, in
+The saves and the protocol are played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the
+command line of [CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the
+environment variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean
+stock install, kept for the tests, is best. They start KSP and quit it themselves. In
 [`ksp-auto-tests/stock-workarounds/lone-parts/automation/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/):
 
-| Step | Install | Script |
+| Step | Folder | Script |
 |---|---|---|
-| The parts set down, from `lone-parts-mun-1`, makes `lone-parts-mun-2` | on stock | `python run-set-down.py --folder <your sandbox game>` |
-| Saved again, from `lone-parts-mun-2`, makes `lone-parts-mun-3` | this mod | `python run-save-again.py --folder <your sandbox game>` |
-| The protocol | on stock | `python run-loads.py --folder <your sandbox game> --save lone-parts-mun-2` |
-| The protocol | this mod | `python run-loads.py --folder <your sandbox game> --save lone-parts-mun-3` |
+| The sandbox game `lone-parts`, the crane, and the two saves made from it, each checked before the next | `_setup` | `python setup.py` |
+| The install, on stock or with this mod | `loading` | `python setup.py --install stock` (or `fix`) |
+| The protocol, on the same install | `loading` | `python run.py --install stock --log loads-stock.log.gz > loads-stock.txt` |
 
-Each script prints a raw log: one section per step, one line per reading of the game. Keep it, with the `KSP.log` of
-the session. From them, `extract-set-down.py`, `extract-save-again.py` and `extract-loads.py` write the tables of this
-page, and `validate-set-down.py`, `validate-save-again.py` and `validate-loads.py --install stock` (or `fix`) check
-what this page says of them, one PASS or FAIL per claim. Each script tells how to run it.
+`run.py` prints a raw log: one section per load, one line per reading of the game. From it and the `KSP.log` of the
+session, `extract.py` writes the tables of this page, and `validate.py --install stock` (or `fix`) checks what this
+page says of them, one PASS or FAIL per claim. The saves `setup.py` makes are not those of this page: where each part
+lands is drawn anew at each run, and the checks allow for it. Each script tells how to run it.
 
 The raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/loading/):

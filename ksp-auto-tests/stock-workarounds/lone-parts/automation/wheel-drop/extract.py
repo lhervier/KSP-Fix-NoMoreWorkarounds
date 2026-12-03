@@ -1,18 +1,18 @@
-"""Extracts the results of "The protocol: a wheel dropped in EVA construction" from the raw log of run-wheel-drop.py
-and the KSP.log of its session, as Markdown.
+"""Extracts the results of "Checking parts lying alone: a wheel dropped in EVA construction" from the raw log of
+run.py and the KSP.log of its session, as Markdown.
 
-    python extract-wheel-drop.py ../checking/wheel-drop/drops-fix.txt ../checking/wheel-drop/drops-fix.log.gz > out.md
+    python extract.py ../../checking/wheel-drop/drops-fix.txt ../../checking/wheel-drop/drops-fix.log.gz > out.md
 
 First the table the page shows: one row per drop, Highest and Moved of the wheel, and whether it came to rest on its
-tyre. Then a section the page does not show, for the non-regression tests only (validate-wheel-drop.py reads both):
+tyre. Then a section the page does not show, for the non-regression tests only (validate.py reads both):
 which of this mod's fixes KSP.log says were installed, and for each drop whether the wheel was set down and the
 time it took to come to rest. Python 3 alone.
 """
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from loneparts import ksptest  # noqa: E402
 import loneparts  # noqa: E402
 
 # What this mod writes in KSP.log: each fix once when installed, at the Info level.

@@ -122,16 +122,19 @@ Battery 2 rests on an edge of its base in the save, and ends lower at every load
 
 ## Played by a script
 
-The protocol is played by the script of [Loading the same save](loading.md#played-by-a-script), through
-KSP-Util-MCPServer, and needs nothing but Python 3. Start KSP with KSP-Util-MCPServer and KSP Diag - Landed Vessel
-installed, and this mod or not, unzip the save into a sandbox game, wait for the main menu, then run, in
+The protocol is played by scripts, as in [Loading the same save](loading.md#played-by-a-script), which tells what
+they need and what they change. In
 [`ksp-auto-tests/stock-workarounds/lone-parts/automation/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/):
 
-    python run-loads.py --folder <your sandbox game> --save lone-parts-runway --still 0.02
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox game `lone-parts` and its saves, this one among them | `_setup` | `python setup.py` (`--step 1` is enough here) |
+| The install, on stock or with this mod | `runway` | `python setup.py --install stock` (or `fix`) |
+| The protocol, on the same install | `runway` | `python run.py --install stock --log loads-stock.log.gz > loads-stock.txt` |
 
-It prints a raw log: one section per load, one line per reading of the game. Keep it, with the `KSP.log` of the
-session. From them, `extract-loads.py` writes the tables of this page, and `validate-runway.py --install stock` (or
-`fix`) checks what this page says of them, one PASS or FAIL per claim. Each script tells how to run it.
+`run.py` prints a raw log: one section per load, one line per reading of the game. From it and the `KSP.log` of the
+session, `extract.py` writes the tables of this page, and `validate.py --install stock` (or `fix`) checks what this
+page says of them, one PASS or FAIL per claim. Each script tells how to run it.
 
 The raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/runway/):

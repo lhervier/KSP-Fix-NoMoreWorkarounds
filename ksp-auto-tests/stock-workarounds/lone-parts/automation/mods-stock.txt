@@ -1,0 +1,7 @@
+# The mods of "Checking parts lying alone" without this mod: stock, KSP Community Fixes and what it needs, the server
+# the scripts drive KSP through, and the Diag they read. The format: ksptest.py, "the mods of a mods.txt".
+ckan    Harmony2                         2.2.1.0
+ckan    ModuleManager                    4.2.3
+ckan    KSPCommunityFixes                1:1.41.1
+github  lhervier/KSP-Util-MCPServer      0.1.2
+github  lhervier/KSP-Diag-LandedVessel   0.1.1

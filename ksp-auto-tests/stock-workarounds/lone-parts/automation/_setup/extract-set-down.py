@@ -1,6 +1,6 @@
 """Extracts the results of "Making the save: the parts set down" from the raw log of run-set-down.py, as Markdown.
 
-    python extract-set-down.py ../checking/loading/set-down.txt > set-down.md
+    python extract-set-down.py set-down.txt > set-down.md
 
 First the table the page shows, then a section the page does not show, for the non-regression tests only
 (validate-set-down.py reads both): each part set down, the time the parts took to come to rest, and the vessels of
@@ -9,8 +9,8 @@ the save as the game wrote it on the disk. Python 3 alone.
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from loneparts import ksptest  # noqa: E402
 import loneparts  # noqa: E402
 
 

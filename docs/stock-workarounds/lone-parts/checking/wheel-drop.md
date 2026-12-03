@@ -68,16 +68,19 @@ fix installed` and `[NMW/LonePartMass] Lone part mass fix installed`.
 
 ## Played by a script
 
-The protocol is played by a script, through KSP-Util-MCPServer, and needs nothing but Python 3: no AI, no package to
-install. Start KSP with KSP-Util-MCPServer and KSP Diag - Landed Vessel installed, and this mod or not, unzip the save
-into a sandbox game, wait for the main menu, then run, in
+The protocol is played by scripts, as in [Loading the same save](loading.md#played-by-a-script), which tells what
+they need and what they change. In
 [`ksp-auto-tests/stock-workarounds/lone-parts/automation/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/automation/):
 
-    python run-wheel-drop.py --folder <your sandbox game>
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox game `lone-parts` and its saves, the crane among them | `_setup` | `python setup.py` (`--step 1` is enough here) |
+| The install, on stock or with this mod | `wheel-drop` | `python setup.py --install stock` (or `fix`) |
+| The protocol, on the same install | `wheel-drop` | `python run.py --install stock --log drops-stock.log.gz > drops-stock.txt` |
 
-It prints a raw log: one section per drop, one line per reading of the game. Keep it, with the `KSP.log` of the
-session. From them, `extract-wheel-drop.py` writes the tables of this page, and `validate-wheel-drop.py --install
-stock` (or `fix`) checks what this page says of them, one PASS or FAIL per claim. Each script tells how to run it.
+`run.py` prints a raw log: one section per drop, one line per reading of the game. From it and the `KSP.log` of the
+session, `extract.py` writes the tables of this page, and `validate.py --install stock` (or `fix`) checks what this
+page says of them, one PASS or FAIL per claim. Each script tells how to run it.
 
 The raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/`](../../../../ksp-auto-tests/stock-workarounds/lone-parts/checking/wheel-drop/):

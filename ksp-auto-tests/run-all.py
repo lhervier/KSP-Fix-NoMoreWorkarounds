@@ -1,12 +1,37 @@
-"""The integration tests of No More Workarounds: plays every automated test of ksp-auto-tests, one after the other,
-against one running KSP with the mod installed as it ships.
+"""The integration tests of No More Workarounds: plays every automated test of ksp-auto-tests, one after the other.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
-Python 3. Install in KSP: No More Workarounds with its default settings.cfg, KSP-Util-MCPServer, the KSP Diags the
-test scripts read (Terrain Height, Landed Vessel, Scatter, Floating Origin, Terrain Quads, Suspension, Resource
-Transfer), and, for the test that needs them, B9PartSwitch and ResourceTransferB9Test (transfers: in-flight-switch).
-The bulldozer of Eve is left out (it needs KSPModBulldozer, and with it Parallax): the heavy rover of Eve, the same
-rover with a full ore tank of nearly the same mass where the blade is, plays its case. Start KSP, wait for the main menu, then:
+Python 3 (and CKAN, for the groups below). The tests come in two kinds, played by two ways of running it.
+
+The groups with a _setup (stock-workarounds/lone-parts/automation/ today, the others to follow): one folder per
+"Checked" page, each with setup.py, run.py, extract.py and validate.py, and mods-<install>.txt beside them, one per
+install the pages are played in (mods-stock.txt: without this mod; mods-fix.txt: with it). Without --folder:
+
+    python run-all.py --clean --ckan <path of ckan.exe> --out <results folder>
+
+For each group it runs _setup/setup.py (the game, and the saves it makes, each validated), then, install by
+install, the setup.py of each page (the mods of that install put into GameData of KSPDIR, the first page only: the
+others check them) and its run.py, extract.py and validate.py. Each run starts KSP from KSPDIR and quits it. No KSP
+may be running. --clean first makes KSPDIR a clean install (GameData: the game's own folders alone; CKAN's registry
+put aside), and at the end cleans it again and gives back its registry and its settings.cfg: put its mods back
+yourself. It asks before changing anything (--yes: it does not).
+
+Each page and install gets its folder under --out (<group>/<page>-<install>): raw.txt (the raw log), KSP.log.gz,
+<page>.md (the extraction), validate.txt (its PASS and FAIL lines), output.txt (what the scripts said); _setup its
+own. results.json gives each a verdict:
+
+    pass        every claim passed
+    regression  a claim marked (fix) failed in an install with this mod: what this mod promises no longer holds
+    fail        another claim failed: the protocol is broken, or KSP or a mod behaves otherwise than the page says
+                (on stock, a defect no longer seen)
+    crash       a script failed before its validation (its output.txt says why)
+
+The other tests, against one running KSP with the mod installed as it ships, with --folder. Install in KSP: No
+More Workarounds with its default settings.cfg, KSP-Util-MCPServer, the KSP Diags the test scripts read (Terrain
+Height, Landed Vessel, Scatter, Floating Origin, Terrain Quads, Suspension, Resource Transfer), and, for the test that
+needs them, B9PartSwitch and ResourceTransferB9Test (transfers: in-flight-switch). The bulldozer of Eve is left out
+(it needs KSPModBulldozer, and with it Parallax): the heavy rover of Eve, the same rover with a full ore tank of
+nearly the same mass where the blade is, plays its case. Start KSP, wait for the main menu, then:
 
     python run-all.py --ksp <KSP folder> --folder <sandbox game> --prepare --out <results folder>
 
@@ -14,13 +39,13 @@ rover with a full ore tank of nearly the same mass where the blade is, plays its
 created from the newest persistent.sfs found under saves/ if it does not exist yet); without it, the game is used as
 it is. Each test starts from the space centre of that game (open_game), runs in its own folder under --out, where
 output.txt keeps everything the script printed, and leaves KSP running for the next one. results.json, rewritten
-after each test, gives its exit code and duration.
+after each test, gives its exit code and duration. The exit code tells only that the script went to its end: whether
+the numbers match the test's page is read by comparing each folder with the published results (the "Checked" pages
+of docs/, the lines.json of ksp-auto-tests).
 
-The exit code tells only that the script went to its end: whether the numbers match the test's page is read by
-comparing each folder with the published results (the "Checked" pages of docs/, the lines.json of ksp-auto-tests).
-
-    --list              the tests, their group and what each needs, nothing played
-    --only <name> ...   these tests only (a group name selects the whole group)
+    --list              the tests of both kinds, their group and what each needs, nothing played
+    --only <name> ...   these tests only (a group name selects the whole group; for the groups with a _setup,
+                        <group>, <group>/<page> or <group>/<page>/<install>)
     --skip <name> ...   all the tests but these
     --broken            also plays the tests known to be broken (see BROKEN)
     --settled           plays each loading test (see SETTLED) a second time, as <test>-settled: its save loaded,
@@ -41,6 +66,9 @@ import urllib.request
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import ksptest  # noqa: E402
+
 K = "--keep-running --out {out}"
 CHECK = "wheels/automation/check.py"
 
@@ -67,16 +95,6 @@ TESTS += [
     ("docking", "transfers-switch", "docking/resource-transfer/automation/run-transfers.py",
      "--protocol in-flight-switch --out {out}"),
     ("off-rails", "rollover", "off-rails/auto-strut/automation/run-rollover.py", "--out {out}"),
-    # Its save is already written with this mod, once at rest: not in SETTLED. Its raw log goes to output.txt.
-    ("stock-workarounds", "lone-parts-mun", "stock-workarounds/lone-parts/automation/run-loads.py",
-     "--save lone-parts-mun-3 --loads 10 --keep-running"),
-    # A single save, made before this mod, for stock and this mod alike: not in SETTLED. Its raw log goes to
-    # output.txt.
-    ("stock-workarounds", "lone-parts-runway", "stock-workarounds/lone-parts/automation/run-loads.py",
-     "--save lone-parts-runway --loads 10 --still 0.02 --keep-running"),
-    # Its raw log goes to output.txt.
-    ("stock-workarounds", "wheel-drop", "stock-workarounds/lone-parts/automation/run-wheel-drop.py",
-     "--save lone-parts-mun-1 --drops 5 --keep-running"),
     ("wheels", "legs-slope", "wheels/terrain-grip/run-legs-slope.py", "--trials 2"),
     ("wheels", "legs-ice", "wheels/terrain-grip/run-legs-slope.py", "--save TerrainGripLegsIce --trials 2"),
     ("wheels", "tank-graze", "../docs/wheels/fixed-tuning/run-tank-graze.py", "--trials 10 " + K),
@@ -147,6 +165,178 @@ BROKEN = {
 
 # The KSP Diags whose window run-all.py hides before each test, by the prefix of their tools in KSP-Util-MCPServer.
 DIAGS = ["terrainheight", "landedvessel", "scatter", "floatingorigin", "terrainquads", "suspension", "resourcetransfer"]
+
+
+# --- The groups with a _setup -----------------------------------------------------------------------------------
+
+def groups():
+    """The groups with a _setup, from their folders: [(name, automation folder, [page], [install])]. Their name is
+    the folder above automation/ (lone-parts); their pages, the folders of automation/ holding a run.py; their
+    installs, from the mods-<install>.txt of automation/, stock first."""
+    found = []
+    for root, dirs, files in os.walk(HERE):
+        dirs[:] = sorted(d for d in dirs if d not in ("__pycache__", "results"))
+        if os.path.basename(root) == "automation" and os.path.isfile(os.path.join(root, "_setup", "setup.py")):
+            pages = sorted(d for d in os.listdir(root) if not d.startswith("_")
+                           and os.path.isfile(os.path.join(root, d, "run.py")))
+            installs = sorted((f[5:-4] for f in os.listdir(root) if f.startswith("mods-") and f.endswith(".txt")),
+                              key=lambda i: (i != "stock", i))
+            found.append((os.path.basename(os.path.dirname(root)), root, pages, installs))
+    return found
+
+
+def chosen_runs(group, pages, installs, only, skip):
+    """The (page, install) of a group --only and --skip leave in, by <group>, <group>/<page> or
+    <group>/<page>/<install>, install by install. Its _setup is played whenever one of them is."""
+    def names(page, install):
+        return {group, "%s/%s" % (group, page), "%s/%s/%s" % (group, page, install)}
+    return [(p, i) for i in installs for p in pages
+            if (not only or names(p, i) & set(only)) and not names(p, i) & set(skip)]
+
+
+def verdict(code, lines, install):
+    """The verdict of a run from the exit code and output of its validation (see the docstring)."""
+    failed = [l for l in lines if l.startswith("FAIL")]
+    if code == 0 and not failed:
+        return "pass"
+    if not failed:
+        return "crash"
+    if install != "stock" and any(l.startswith("FAIL (fix)") for l in failed):
+        return "regression"
+    return "fail"
+
+
+def script_step(command, output, stdout=None, cwd=None):
+    """Runs one script of a group, what it says on stderr (and stdout, when stdout is None) added to output.
+    Returns its exit code."""
+    with open(output, "a", encoding="utf-8", newline="\n") as log:
+        log.write("> " + subprocess.list2cmdline(command) + "\n")
+        log.flush()
+        target = log if stdout is None else stdout
+        return subprocess.run(command, stdout=target, stderr=log, cwd=cwd).returncode
+
+
+def end_ksp():
+    """Quits a KSP a failed script left running: the next setup changes GameData."""
+    if ksptest.ksp_running():
+        try:
+            ksptest.quit_ksp()
+        except BaseException as e:  # quit_ksp stops by SystemExit
+            print("=== KSP left running could not be quit (%s)" % e, flush=True)
+
+
+def play_groups(args, out):
+    """Plays the groups with a _setup (see the docstring). Returns the results, one entry per _setup and per run."""
+    played = []
+    for group, automation, pages, installs in groups():
+        runs = chosen_runs(group, pages, installs, args.only, args.skip)
+        if runs:
+            played.append((group, automation, runs))
+    if not played:
+        return []
+    if args.ksp:
+        os.environ["KSPDIR"] = args.ksp  # the scripts of the groups read it
+    ksp = ksptest.ksp_folder()
+    ksptest.connect(args.port)
+    lines = ["%s: _setup, then %s" % (g, ", ".join("%s/%s" % r for r in runs)) for g, _, runs in played]
+    if args.clean:
+        lines.append("before and after: GameData emptied of every mod, CKAN's registry put aside then given back")
+    ksptest.confirm(ksp, lines, args.yes)
+    if ksptest.ksp_running():
+        sys.exit("quit KSP first: every run starts KSP from KSPDIR, and quits it")
+    flags = ["--yes"] + (["--from-github"] if args.from_github else []) + (["--ckan", args.ckan] if args.ckan else [])
+    port = ["--port", str(args.port)] if args.port != ksptest.PORT else []
+    results = []
+
+    def save(result):
+        results.append(result)
+        print("=== %s: %s in %d s" % (result["name"], result.get("verdict") or "exit %s" % result["code"],
+                                       result["seconds"]), flush=True)
+        with open(os.path.join(out, "results.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(results, f, indent=1)
+
+    if args.clean:
+        ksptest.clean_install(ksp)
+    try:
+        for group, automation, runs in played:
+            folder = os.path.join(out, group, "_setup")
+            os.makedirs(folder, exist_ok=True)
+            start = time.time()
+            print("=== %s/_setup" % group, flush=True)
+            code = script_step([sys.executable, os.path.join(automation, "_setup", "setup.py"), "--out", folder] +
+                               flags + port, os.path.join(folder, "output.txt"))
+            if code != 0:
+                end_ksp()
+            save({"group": group, "name": group + "/_setup", "code": code, "seconds": round(time.time() - start),
+                  "verdict": "pass" if code == 0 else "crash"})
+            if code != 0:
+                print("=== %s: its _setup failed, its pages are not played" % group, flush=True)
+                continue
+            installed = None
+            for page, install in runs:
+                name = "%s/%s/%s" % (group, page, install)
+                folder = os.path.join(out, group, "%s-%s" % (page, install))
+                os.makedirs(folder, exist_ok=True)
+                output = os.path.join(folder, "output.txt")
+                here = os.path.join(automation, page)
+                raw, log, markdown = [os.path.join(folder, n) for n in ("raw.txt", "KSP.log.gz", page + ".md")]
+                start = time.time()
+                print("=== %s" % name, flush=True)
+                result = {"group": group, "name": name, "page": page, "install": install}
+                # The mods of an install are those of its mods-<install>.txt, the same for every page: put by the
+                # first page played on it, checked by the others.
+                setup = [sys.executable, os.path.join(here, "setup.py"), "--install", install] + flags
+                if installed == install:
+                    setup.append("--no-install")
+                code = script_step(setup, output)
+                step = "setup"
+                if code == 0:
+                    installed = install
+                    with open(raw, "w", encoding="utf-8", newline="\n") as f:
+                        code = script_step([sys.executable, os.path.join(here, "run.py"), "--install", install,
+                                            "--log", log] + port, output, stdout=f)
+                    step = "run"
+                    if code != 0:
+                        end_ksp()
+                if code == 0:
+                    with open(markdown, "w", encoding="utf-8", newline="\n") as f:
+                        code = script_step([sys.executable, os.path.join(here, "extract.py"), raw, log], output,
+                                           stdout=f)
+                    step = "extract"
+                checks = []
+                if code == 0:
+                    with open(os.path.join(folder, "validate.txt"), "w", encoding="utf-8", newline="\n") as f:
+                        code = script_step([sys.executable, os.path.join(here, "validate.py"), markdown,
+                                            "--install", install], output, stdout=f)
+                    with open(os.path.join(folder, "validate.txt"), encoding="utf-8") as f:
+                        checks = [l.rstrip("\n") for l in f if l.startswith(("PASS", "FAIL"))]
+                    step = "validate"
+                result.update({"code": code, "step": step, "seconds": round(time.time() - start),
+                               "verdict": verdict(code, checks, install) if step == "validate" else "crash",
+                               "failed": [l for l in checks if l.startswith("FAIL")], "claims": len(checks)})
+                if step == "setup":
+                    installed = None  # the next page puts the mods again
+                save(result)
+    finally:
+        if args.clean:
+            end_ksp()
+            ksptest.restore_install(ksp)
+    return results
+
+
+def report(results):
+    """The verdicts of the groups with a _setup: counts, then each run that did not pass with its failed claims."""
+    counts = {}
+    for r in results:
+        counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
+    print("=== %d played: %s" % (len(results), ", ".join("%d %s" % (n, v) for v, n in sorted(counts.items()))))
+    for kind in ("regression", "fail", "crash"):
+        for r in results:
+            if r["verdict"] == kind:
+                print("=== %s: %s%s" % (kind.upper(), r["name"], " (at %s)" % r["step"] if "step" in r else ""))
+                for line in r.get("failed", []):
+                    print("      " + line)
+    return any(r["verdict"] != "pass" for r in results)
 
 
 def call(port, name, timeout=300, **args):
@@ -260,7 +450,8 @@ def prepare(ksp, folder, crafts_only=False, prefer=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--folder", help="the sandbox game under saves/ the tests are played in")
+    parser.add_argument("--folder", help="the sandbox game under saves/ the tests without a _setup are played in: "
+                                         "given, those are played, and the groups with a _setup are not")
     parser.add_argument("--ksp", help="the KSP folder: for --prepare, and for the scripts that count KSP.log lines")
     parser.add_argument("--prepare", action="store_true", help="copy the saves and crafts into the game first")
     parser.add_argument("--out", default="results", help="where each test gets its folder, and results.json")
@@ -271,9 +462,18 @@ def main():
                         help="play the loading tests (SETTLED) a second time, from their save written again at rest")
     parser.add_argument("--list", action="store_true", help="list the tests, play nothing")
     parser.add_argument("--port", type=int, default=8770, help="the port of KSP-Util-MCPServer")
+    parser.add_argument("--clean", action="store_true",
+                        help="groups with a _setup: start from a clean KSPDIR, and clean it again at the end")
+    parser.add_argument("--yes", action="store_true", help="groups with a _setup: change KSPDIR without asking")
+    parser.add_argument("--from-github", action="store_true",
+                        help="groups with a _setup: our mods from their GitHub release, never built from a clone")
+    parser.add_argument("--ckan", help="groups with a _setup: the CKAN command line (default: ckan, in PATH)")
     args = parser.parse_args()
 
     names = {name for _, name, _, _ in TESTS} | {group for group, _, _, _ in TESTS}
+    for group, _, pages, installs in groups():
+        names |= {group} | {"%s/%s" % (group, p) for p in pages} | \
+            {"%s/%s/%s" % (group, p, i) for p in pages for i in installs}
     for name in args.only + args.skip:
         if name not in names:
             sys.exit("no test or group named %s (--list gives them)" % name)
@@ -282,13 +482,22 @@ def main():
               and t[0] not in args.skip and t[1] not in args.skip
               and (args.broken or t[1] not in BROKEN or t[1] in args.only)]
     if args.list:
+        for group, automation, pages, installs in groups():
+            print("%-18s %-26s %s (without --folder)" % (group, "_setup", os.path.relpath(automation, HERE)))
+            for install in installs:
+                for page in pages:
+                    print("%-18s %-26s %s" % (group, "%s/%s" % (page, install), "run.py --install " + install))
         for group, name, script, extra in TESTS:
             mark = "  (broken: %s)" % BROKEN[name] if name in BROKEN else ""
             mark += "  (and %s-settled with --settled)" % name if name in SETTLED else ""
             print("%-18s %-26s %s %s%s" % (group, name, script, extra, mark))
         return
     if not args.folder:
-        parser.error("--folder is needed to play the tests")
+        os.makedirs(args.out, exist_ok=True)
+        results = play_groups(args, os.path.abspath(args.out))
+        if not results:
+            sys.exit("no group with a _setup chosen: the other tests need --folder")
+        sys.exit(1 if report(results) else 0)
     if args.prepare:
         if not args.ksp:
             parser.error("--prepare needs --ksp")

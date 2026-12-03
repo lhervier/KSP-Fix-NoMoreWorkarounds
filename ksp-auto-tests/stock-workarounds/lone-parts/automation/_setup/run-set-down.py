@@ -1,12 +1,12 @@
-"""Plays "Making the save: the parts set down", the first protocol of "Checking parts lying alone: loading the same
-save": from lone-parts-mun-1, Récas sets the six parts down on the ground of the Mun, and the game is saved once they
-have all come to rest, as lone-parts-mun-2.
+"""Makes lone-parts-mun-2, on stock: from lone-parts-mun-1, Récas sets the six parts down on the ground of the Mun, and
+the game is saved once they have all come to rest. Step 2 of setup.py, which runs it.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
-Python 3: no AI, no package to install. Start KSP with KSP-Util-MCPServer and KSP Diag - Landed Vessel installed,
-copy lone-parts-mun-1.sfs into a sandbox game, wait for the main menu, then run:
+Python 3: no AI, no package to install. setup.py sets the install up (stock), then runs:
 
-    python run-set-down.py --folder <your sandbox game>
+    python run-set-down.py --log set-down.log.gz > set-down.txt
+
+It starts KSP from KSPDIR when none answers, and quits it at the end unless --keep-running is given.
 
 It does what a player does, in the same order: load the save, open the construction panel and pick the Place tool,
 take the strut out of Récas's inventory and set it down, then take the two batteries, the solar panels and the two
@@ -21,8 +21,8 @@ Its output is the raw log of ksptest.py: one section per step, one JSON entry pe
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from loneparts import ksptest  # noqa: E402
 import loneparts  # noqa: E402
 
 # The parts on the crane of lone-parts-mun-1, by persistent id (list_parts), in the order they are set down, after
@@ -31,12 +31,14 @@ CRANE_PARTS = [129149390, 1721380406, 475734837, 1389039191, 3086203544]
 INVENTORY_PART = "strutCube"
 # Where each part is set down, in pixels of the window, the strut first: around Récas, away from the crane.
 SPOTS = [(760, 270), (880, 320), (900, 430), (800, 500), (680, 480), (760, 380)]
+
+
 def main():
-    parser = ksptest.arguments(__doc__.splitlines()[0])
+    parser = ksptest.arguments(__doc__.splitlines()[0], folder=loneparts.FOLDER)
     parser.add_argument("--save", default="lone-parts-mun-1", help="the save it starts from, without .sfs")
     parser.add_argument("--saved", default="lone-parts-mun-2", help="the save it writes, without .sfs")
     options = parser.parse_args()
-    ksptest.connect(options.port)
+    ksptest.begin(options)
 
     ksptest.section("load")
     ksptest.open_game(options.folder)

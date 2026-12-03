@@ -1,7 +1,8 @@
-"""Validates the results of "The protocol: loading the same save", from the Markdown of extract-loads.py alone.
+"""Validates the results of "Checking parts lying alone: loading the same save", from the Markdown of
+extract.py alone.
 
-    python extract-loads.py ../checking/loading/loads-fix.txt ../checking/loading/loads-fix.log.gz > out.md
-    python validate-loads.py out.md --install fix
+    python extract.py ../../checking/loading/loads-fix.txt ../../checking/loading/loads-fix.log.gz > out.md
+    python validate.py out.md --install fix
 
 --install names the install the run was played in, and so the claims checked:
 
@@ -16,8 +17,8 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from loneparts import ksptest  # noqa: E402
 import loneparts  # noqa: E402
 
 LOADS = 10
@@ -36,7 +37,7 @@ INSTALLED = {"stock": ("0", "0"), "fix": ("1", "1")}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("markdown", help="what extract-loads.py wrote")
+    parser.add_argument("markdown", help="what extract.py wrote")
     parser.add_argument("--install", required=True, choices=sorted(INSTALLED))
     options = parser.parse_args()
     with open(options.markdown, encoding="utf-8") as f:
