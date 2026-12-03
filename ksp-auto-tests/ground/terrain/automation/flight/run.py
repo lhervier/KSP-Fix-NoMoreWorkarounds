@@ -47,14 +47,12 @@ def take_log():
     return answer
 
 
-def flying(name, flown):
-    """The craft still flying: the active vessel, called name, not destroyed, and not back on the ground or in the sea
-    once it has flown (flown: it was seen FLYING). Until then PRELAUNCH and LANDED count as flying: the game may keep
-    either a moment after the clamp lets go, the craft still touching the launchpad. Returns (flying, vessel)."""
+def flying(name):
+    """The craft still flying: the active vessel, called name, not destroyed, and not back on the ground or in the sea.
+    PRELAUNCH counts as flying: the game may keep it a moment after the clamp lets go. Returns (flying, vessel)."""
     vessel = ksptest.call("get_state").get("vessel")
-    if vessel is None or vessel["name"] != name or vessel.get("destroyed"):
-        return False, vessel
-    return not (flown and vessel["situation"] in ("LANDED", "SPLASHED")), vessel
+    return (vessel is not None and vessel["name"] == name and not vessel.get("destroyed")
+            and vessel["situation"] not in ("LANDED", "SPLASHED")), vessel
 
 
 def main():
@@ -82,20 +80,19 @@ def main():
     answers = [take_log()]
     ksptest.read("stage")
     ksptest.note("lift-off")
-    start, tick, end, flown = time.monotonic(), 1, None, False
+    start, tick, end = time.monotonic(), 1, None
     while time.monotonic() - start < options.most:
         delay = start + tick * options.period - time.monotonic()
         if delay > 0:
             time.sleep(delay)
         tick += 1
-        still, vessel = flying(name, flown)
+        still, vessel = flying(name)
         if not still:
             end = {"vessel": None if vessel is None else vessel["name"],
                    "situation": None if vessel is None else vessel["situation"],
                    "destroyed": None if vessel is None else vessel.get("destroyed")}
             break
         answers.append(take_log())
-        flown = flown or answers[-1]["situation"] == "FLYING"
     ksptest.entry("end", end or {"timeout": options.most})
 
     ksptest.section("files")
