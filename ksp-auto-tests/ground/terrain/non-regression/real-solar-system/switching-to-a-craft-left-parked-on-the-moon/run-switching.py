@@ -1,10 +1,11 @@
-"""Plays "The protocol: switching to a craft far away" with the instruments installed.
+"""Plays "Switching to a craft left parked, on the Moon" with the instruments installed: the protocol of "Checking
+the culprit: switching to a craft far away", the switch made from the map view.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
 Python 3: no AI, no package to install. Start KSP with KSP-Util-MCPServer and KSP Diag - Landed Vessel, KSP Diag -
-Terrain Height or both installed, unzip switch-kerbin.sfs.zip into a sandbox game, wait for the main menu, then run:
+Terrain Height or both installed, unzip switch-moon-rss.sfs.zip into a sandbox game, wait for the main menu, then run:
 
-    python run-switching.py --folder <your sandbox game> --rounds 6 --out out
+    python run-switching.py --folder <your sandbox game> --save switch-moon-rss --rounds 6 --scene-shots --out out
 
 For each round it does what the protocol asks a player to do, in the same order: load the save, which opens on
 the rover with the capsule as its target, record; switch to the capsule as the ] key does (or, when the capsule is
@@ -114,7 +115,7 @@ def main():
     global URL
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--folder", required=True, help="the sandbox game under saves/ the save was copied into")
-    parser.add_argument("--save", default="switch-kerbin", help="the save, without .sfs")
+    parser.add_argument("--save", default="switch-moon-rss", help="the save, without .sfs")
     parser.add_argument("--rounds", type=int, default=6, help="how many rounds")
     parser.add_argument("--out", default="out", help="where lines.json and the screenshots go")
     parser.add_argument("--screen-width", type=float, default=1280, help="the width of KSP's window, in pixels")

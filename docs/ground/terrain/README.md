@@ -61,8 +61,9 @@ made of. In each summary, the first figure is without this fix, the second with 
 
   **→ Full chapter: [Checking the culprit: coming back to a craft left parked](checking/approach.md)**
 
-- **Switching to a craft far away**, six loadings: its ground spreads over 112.1 mm, and 0.002 mm with
-  this fix; the switch itself moves nothing.
+- **Switching to a craft far away**, the same save loaded six times, then a capsule 1.97 km away switched to, on
+  stock then with this mod: its ground spreads over 122.1 mm on stock, within 0.002 mm with this mod, and the
+  capsule within 0.034 mm; the switch itself moves nothing.
 
   **→ Full chapter: [Checking the culprit: switching to a craft far away](checking/switching.md)**
 

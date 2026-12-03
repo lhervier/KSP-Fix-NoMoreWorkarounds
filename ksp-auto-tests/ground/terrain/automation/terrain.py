@@ -43,7 +43,7 @@ RSS_WORLDS = ["moon", "earth"]
 # it. Each page has its own.
 PROVIDED = {
     "terrain": [checking("loading", "terrain-loading-" + s) for s in STOCK_WORLDS] +
-               [checking("approach", "terrain-approach")],
+               [checking("approach", "terrain-approach"), checking("switching", "terrain-switching")],
     "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS],
 }
 # The saves each page loads, by install: a page is played in these installs alone.
@@ -53,6 +53,7 @@ SAVES = {
                 "rss-stock": ["terrain-loading-" + s for s in RSS_WORLDS],
                 "rss-fix": ["terrain-loading-" + s for s in RSS_WORLDS]},
     "approach": {"stock": ["terrain-approach"], "fix": ["terrain-approach"]},
+    "switching": {"stock": ["terrain-switching"], "fix": ["terrain-switching"]},
 }
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES)

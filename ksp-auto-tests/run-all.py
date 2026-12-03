@@ -113,7 +113,6 @@ STATICS = "ground/statics/automation/"
 SCATTER = "ground/scatter/automation/"
 # The loading of the same save: the group terrain, with its _setup (without --folder).
 TESTS += [
-    ("ground", "terrain-switching", TERRAIN + "run-switching.py", "--rounds 6 " + K),
     ("ground", "terrain-driving", TERRAIN + "run-driving.py", "--moves 3 " + K),
     # Its quads are judged by analyse-flight.py on the CSV files it writes.
     ("ground", "terrain-flight", TERRAIN + "run-flight.py", "--craft VAB/Quad-Rocket.craft " + K),

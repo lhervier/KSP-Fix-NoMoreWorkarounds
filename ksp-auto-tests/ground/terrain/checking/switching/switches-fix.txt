@@ -1,0 +1,73 @@
+===== round 1 load =====
+{"t": 47.0, "source": "load_save", "args": {"folder": "terrain", "save": "terrain-switching"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 2538.5599999979813, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "09154632-448e-450a-b88e-d2d778e418ef", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Kerbin", "latitude": -0.31802090440647185, "longitude": -74.75778434538992, "altitude": 61.2494207683485, "heightFromTerrain": 0.8136844038963318, "surfaceSpeed": 1.8691461090676719e-13, "heading": 357.8595718684349, "pitch": 0.953214448519844, "roverHeading": 357.8595718684349, "brakes": true, "lights": false, "gear": false, "sas": false, "speedMode": "Target", "speed": 0.01069646245629777, "localTime": 0.6601188758507364, "solarDay": 21599.999999999996, "commNet": {"connected": true, "connectedHome": true, "signalStrength": 0.9999999806095763, "controlPath": [{"from": "trussPiece3x (Diag3-Rover)", "to": "Kerbin: KSC", "distance": 2842.4947410329137}]}}}}
+{"t": 47.2, "source": "target", "data": {"name": "Vaisseau sans nom", "distance": 1970.1}}
+===== round 1 line 1 =====
+{"t": 50.2, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4871237, "SettledMm": 600065127.4871237, "MovedMm": 0, "HighestMm": 0}}
+{"t": 50.2, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.134160912596, "ComputedTerrainMm": 64784.827811294235}}
+{"t": 50.3, "source": "flying", "data": "Diag3-Rover"}
+{"t": 58.8, "source": "digits", "data": {"landedvessel": 2.0, "terrainheight": 2.0}}
+===== round 1 line 2 =====
+{"t": 58.8, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4871237, "SettledMm": 600065095.6192542, "MovedMm": -31.86786949634552, "HighestMm": 0}}
+{"t": 58.9, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.13138347585, "ComputedTerrainMm": 64784.82781141065}}
+{"t": 58.9, "source": "flying", "data": "Vaisseau sans nom"}
+===== round 2 load =====
+{"t": 62.6, "source": "load_save", "args": {"folder": "terrain", "save": "terrain-switching"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 2538.5399999979813, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "09154632-448e-450a-b88e-d2d778e418ef", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Kerbin", "latitude": -0.31802090440647185, "longitude": -74.75778434538992, "altitude": 61.2494207683485, "heightFromTerrain": 0.8136851787567139, "surfaceSpeed": 5.258016244624741e-13, "heading": 357.8595724035389, "pitch": 0.9532085700048565, "roverHeading": 357.8595724035389, "brakes": true, "lights": false, "gear": false, "sas": false, "speedMode": "Target", "speed": 0.010695435834560741, "localTime": 0.6601179499248103, "solarDay": 21599.999999999996, "commNet": {"connected": true, "connectedHome": true, "signalStrength": 0.9999999806099902, "controlPath": [{"from": "trussPiece3x (Diag3-Rover)", "to": "Kerbin: KSC", "distance": 2842.4643928134624}]}}}}
+{"t": 62.8, "source": "target", "data": {"name": "Vaisseau sans nom", "distance": 1970.1}}
+===== round 2 line 1 =====
+{"t": 65.8, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4866288, "SettledMm": 600065127.4866288, "MovedMm": 0, "HighestMm": 0}}
+{"t": 65.8, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.13352679834, "ComputedTerrainMm": 64784.827811294235}}
+{"t": 65.8, "source": "flying", "data": "Diag3-Rover"}
+{"t": 74.5, "source": "digits", "data": {"landedvessel": 2.0, "terrainheight": 2.0}}
+===== round 2 line 2 =====
+{"t": 74.5, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4866288, "SettledMm": 600065095.6249306, "MovedMm": -31.861698150634766, "HighestMm": 0}}
+{"t": 74.6, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.13107753638, "ComputedTerrainMm": 64784.82781141065}}
+{"t": 74.6, "source": "flying", "data": "Vaisseau sans nom"}
+===== round 3 load =====
+{"t": 78.4, "source": "load_save", "args": {"folder": "terrain", "save": "terrain-switching"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 2538.6199999979813, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "09154632-448e-450a-b88e-d2d778e418ef", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Kerbin", "latitude": -0.31802090440647174, "longitude": -74.75778434538992, "altitude": 61.249420768464915, "heightFromTerrain": 0.7474812269210815, "surfaceSpeed": 8.247194573725044e-13, "heading": 357.8595681044883, "pitch": 0.9532177103174431, "roverHeading": 357.8595681044883, "brakes": true, "lights": false, "gear": false, "sas": false, "speedMode": "Target", "speed": 0.010694790723410256, "localTime": 0.660121653628514, "solarDay": 21599.999999999996, "commNet": {"connected": true, "connectedHome": true, "signalStrength": 0.9999999806093267, "controlPath": [{"from": "trussPiece3x (Diag3-Rover)", "to": "Kerbin: KSC", "distance": 2842.513016534427}]}}}}
+{"t": 78.5, "source": "target", "data": {"name": "Vaisseau sans nom", "distance": 1970.1}}
+===== round 3 line 1 =====
+{"t": 81.6, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4864599, "SettledMm": 600065127.4864599, "MovedMm": 0, "HighestMm": 0}}
+{"t": 81.6, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.132965443656, "ComputedTerrainMm": 64784.827811294235}}
+{"t": 81.6, "source": "flying", "data": "Diag3-Rover"}
+{"t": 90.3, "source": "digits", "data": {"landedvessel": 2.0, "terrainheight": 2.0}}
+===== round 3 line 2 =====
+{"t": 90.3, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4864599, "SettledMm": 600065095.6165648, "MovedMm": -31.869895100593567, "HighestMm": 0}}
+{"t": 90.3, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.13198417891, "ComputedTerrainMm": 64784.827811527066}}
+{"t": 90.3, "source": "flying", "data": "Vaisseau sans nom"}
+===== round 4 load =====
+{"t": 94.1, "source": "load_save", "args": {"folder": "terrain", "save": "terrain-switching"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 2538.5799999979813, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "09154632-448e-450a-b88e-d2d778e418ef", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Kerbin", "latitude": -0.31802090440647185, "longitude": -74.75778434538992, "altitude": 61.2494207683485, "heightFromTerrain": 0.8136851787567139, "surfaceSpeed": 2.842170943040401e-14, "heading": 357.859571774503, "pitch": 0.9532107953479816, "roverHeading": 357.859571774503, "brakes": true, "lights": false, "gear": false, "sas": false, "speedMode": "Target", "speed": 0.010689992838130926, "localTime": 0.6601198017766625, "solarDay": 21599.999999999996, "commNet": {"connected": true, "connectedHome": true, "signalStrength": 0.9999999806096171, "controlPath": [{"from": "trussPiece3x (Diag3-Rover)", "to": "Kerbin: KSC", "distance": 2842.491754589602}]}}}}
+{"t": 94.2, "source": "target", "data": {"name": "Vaisseau sans nom", "distance": 1970.1}}
+===== round 4 line 1 =====
+{"t": 97.2, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4856074, "SettledMm": 600065127.4856074, "MovedMm": 0, "HighestMm": 0}}
+{"t": 97.3, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.13149290625, "ComputedTerrainMm": 64784.827811294235}}
+{"t": 97.3, "source": "flying", "data": "Diag3-Rover"}
+{"t": 105.9, "source": "digits", "data": {"landedvessel": 2.0, "terrainheight": 2.0}}
+===== round 4 line 2 =====
+{"t": 105.9, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4856074, "SettledMm": 600065095.6214955, "MovedMm": -31.86411190032959, "HighestMm": 0}}
+{"t": 105.9, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.13284390606, "ComputedTerrainMm": 64784.82781141065}}
+{"t": 105.9, "source": "flying", "data": "Vaisseau sans nom"}
+===== round 5 load =====
+{"t": 109.8, "source": "load_save", "args": {"folder": "terrain", "save": "terrain-switching"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 2538.6399999979812, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "09154632-448e-450a-b88e-d2d778e418ef", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Kerbin", "latitude": -0.31802090440647185, "longitude": -74.75778434538992, "altitude": 61.2494207683485, "heightFromTerrain": 0.8136853575706482, "surfaceSpeed": 7.958078640513122e-13, "heading": 357.8595697499555, "pitch": 0.9532208527705963, "roverHeading": 357.8595697499555, "brakes": true, "lights": false, "gear": false, "sas": false, "speedMode": "Target", "speed": 0.010699223734436738, "localTime": 0.66012257955444, "solarDay": 21599.999999999996, "commNet": {"connected": true, "connectedHome": true, "signalStrength": 0.9999999806099784, "controlPath": [{"from": "trussPiece3x (Diag3-Rover)", "to": "Kerbin: KSC", "distance": 2842.4652659360054}]}}}}
+{"t": 109.9, "source": "target", "data": {"name": "Vaisseau sans nom", "distance": 1970.1}}
+===== round 5 line 1 =====
+{"t": 113.0, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.487093, "SettledMm": 600065127.487093, "MovedMm": 0, "HighestMm": 0}}
+{"t": 113.0, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.1328290049, "ComputedTerrainMm": 64784.827811294235}}
+{"t": 113.0, "source": "flying", "data": "Diag3-Rover"}
+{"t": 121.7, "source": "digits", "data": {"landedvessel": 2.0, "terrainheight": 2.0}}
+===== round 5 line 2 =====
+{"t": 121.7, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.487093, "SettledMm": 600065095.6501503, "MovedMm": -31.836942672729492, "HighestMm": 0}}
+{"t": 121.7, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.13218045514, "ComputedTerrainMm": 64784.82781141065}}
+{"t": 121.7, "source": "flying", "data": "Vaisseau sans nom"}
+===== round 6 load =====
+{"t": 125.6, "source": "load_save", "args": {"folder": "terrain", "save": "terrain-switching"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 2538.5999999979813, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "09154632-448e-450a-b88e-d2d778e418ef", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Kerbin", "latitude": -0.31802090440647185, "longitude": -74.75778434538992, "altitude": 61.2494207683485, "heightFromTerrain": 0.8136855959892273, "surfaceSpeed": 2.481819080425819e-13, "heading": 357.8595705275056, "pitch": 0.9532191623628875, "roverHeading": 357.8595705275056, "brakes": true, "lights": false, "gear": false, "sas": false, "speedMode": "Target", "speed": 0.010692007129114134, "localTime": 0.6601207277025882, "solarDay": 21599.999999999996, "commNet": {"connected": true, "connectedHome": true, "signalStrength": 0.9999999806099333, "controlPath": [{"from": "trussPiece3x (Diag3-Rover)", "to": "Kerbin: KSC", "distance": 2842.468550123799}]}}}}
+{"t": 125.7, "source": "target", "data": {"name": "Vaisseau sans nom", "distance": 1970.1}}
+===== round 6 line 1 =====
+{"t": 128.8, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4859359, "SettledMm": 600065127.4859359, "MovedMm": 0, "HighestMm": 0}}
+{"t": 128.8, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.13132794574, "ComputedTerrainMm": 64784.827811294235}}
+{"t": 128.9, "source": "flying", "data": "Diag3-Rover"}
+{"t": 137.5, "source": "digits", "data": {"landedvessel": 2.0, "terrainheight": 2.0}}
+===== round 6 line 2 =====
+{"t": 137.6, "source": "landedvessel_record", "data": {"OnRailsMm": 600065127.4859359, "SettledMm": 600065095.6157386, "MovedMm": -31.870197296142578, "HighestMm": 0}}
+{"t": 137.6, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.13173877541, "ComputedTerrainMm": 64784.82781141065}}
+{"t": 137.6, "source": "flying", "data": "Vaisseau sans nom"}
+===== end =====

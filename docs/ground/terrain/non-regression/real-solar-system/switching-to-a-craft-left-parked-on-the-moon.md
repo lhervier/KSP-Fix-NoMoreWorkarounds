@@ -46,12 +46,12 @@ are flying the rover when the save opens, the capsule is its target, and it is t
 the instruments read nothing until you switch to it.
 
 **The protocol**:
-[the protocol of switching to a craft far away](../../checking/switching-protocol.md),
+[the protocol of switching to a craft far away](../../checking/switching.md#the-protocol),
 with the switch made from the map view, the capsule being out of reach of the switch vessel key. Load the
 save and press *Record* (the line stays empty, the capsule is not loaded); open the map view, select the
 capsule, *Switch To*; once the flight is open on it, give it four seconds, and press *Record*. Six rounds,
-the same save loaded each time. Played by the protocol's script,
-[`run-switching.py`](../../../../../ksp-auto-tests/ground/terrain/automation/run-switching.py), which makes the same switch, and takes a
+the same save loaded each time. Played by its script,
+[`run-switching.py`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/run-switching.py), which makes the same switch, and takes a
 screenshot of the scene after each one:
 
 ```

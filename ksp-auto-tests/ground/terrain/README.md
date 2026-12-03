@@ -9,7 +9,8 @@ as installed, and on Real Solar System the same:
 
 - [`_setup/setup.py`](automation/_setup/setup.py) makes the sandbox games `terrain` (the four stock worlds) and
   `terrain-rss` (the Moon and Earth) in the install of `KSPDIR`, and puts into them the saves made by hand;
-- one folder per page, today [`loading/`](automation/loading) and [`approach/`](automation/approach), with four
+- one folder per page, today [`loading/`](automation/loading), [`approach/`](automation/approach) and
+  [`switching/`](automation/switching), with four
   scripts: `setup.py --install stock|fix|rss-stock|rss-fix` (the installs a page is played in; the mods of
   [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
   [`mods-rss-stock.txt`](automation/mods-rss-stock.txt) or [`mods-rss-fix.txt`](automation/mods-rss-fix.txt), and
@@ -36,23 +37,15 @@ the same on Real Solar System (`loads-rss-stock`, `loads-rss-fix`). Read in
 play, extract and validate them. In [`checking/loading/`](checking/loading/), the raw log of each run (`.txt`) and the
 `KSP.log` of its session (`.log.gz`).
 
-## The switching protocol
+## Switching to a craft far away
 
-The install of [The loading protocol](#loading-the-same-save), on Kerbin: the six rounds of
-[the switching protocol](../../../docs/ground/terrain/checking/switching-protocol.md), played by its script,
-[`run-switching.py`](automation/run-switching.py), on
-[`switch-kerbin.sfs.zip`](checking/switching/switch-kerbin.sfs.zip), a capsule landed on the grass
-west of the KSC and a rover 1.97 km to the south of it. Read in
-[Switching to a craft far away](../../../docs/ground/terrain/checking/switching.md).
-
-- [`switching-stock.log.gz`](checking/switching/switching-stock.log.gz) — the `KSP.log` of the
-  session without this fix; what the script printed in
-  [`switching-stock-script.txt`](checking/switching/switching-stock-script.txt), and every
-  line it recorded, in both instruments, in
-  [`switching-stock-lines.json`](checking/switching/switching-stock-lines.json).
-- [`switching-fix.log.gz`](checking/switching/switching-fix.log.gz) — the same with this fix; what
-  the script printed in [`switching-fix-script.txt`](checking/switching/switching-fix-script.txt),
-  and every line it recorded in [`switching-fix-lines.json`](checking/switching/switching-fix-lines.json).
+[`terrain-switching.sfs.zip`](checking/switching/terrain-switching.sfs.zip), a capsule landed on the grass west of the
+KSC and a rover 1.97 km to the south of it: the save loaded six times, flying the rover, then the capsule switched to,
+by [`switching/run.py`](automation/switching/run.py), on stock (`switches-stock`) and with this mod as installed
+(`switches-fix`). Read in
+[Checking the culprit: switching to a craft far away](../../../docs/ground/terrain/checking/switching.md), which tells
+how to play, extract and validate them. In [`checking/switching/`](checking/switching/), the raw log of each run
+(`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
 ## Coming back to a craft left parked
 
@@ -357,7 +350,7 @@ With this fix:
 - The screenshots of the tables, trip by trip, in
   [`docs/ground/terrain/imgs/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/`](../../../docs/ground/terrain/imgs/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon).
 
-[The switching protocol](../../../docs/ground/terrain/checking/switching-protocol.md) on the Moon, the switch
+[The switching protocol](../../../docs/ground/terrain/checking/switching.md#the-protocol) on the Moon, the switch
 made as the map view's *Switch To* does, with both instruments and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added, read in
 [Switching to a craft left parked, on the Moon](../../../docs/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon.md):
@@ -365,7 +358,8 @@ made as the map view's *Switch To* does, with both instruments and
 - [`switch-moon-rss.sfs.zip`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-rss.sfs.zip) —
   the two craft of `approach-moon-rss.sfs`, the rover driven about 3 km due south, flown, the capsule its
   target. Six switches by
-  `run-switching.py --save switch-moon-rss --rounds 6 --scene-shots`, in each of the three sessions below.
+  [`run-switching.py`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/run-switching.py)
+  `--save switch-moon-rss --rounds 6 --scene-shots`, in each of the three sessions below.
 - [`switch-moon-without-this-mod.log.gz`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-without-this-mod.log.gz) —
   without this fix; what the script printed in
   [`switch-moon-without-this-mod-script.txt`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-without-this-mod-script.txt),
