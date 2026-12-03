@@ -1,0 +1,123 @@
+===== load =====
+{"t": 47.9, "source": "load_save", "args": {"folder": "terrain", "save": "terrain-approach"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 2039.0999999984356, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "09154632-448e-450a-b88e-d2d778e418ef", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Kerbin", "latitude": -0.0634904328827368, "longitude": -74.73916821572676, "altitude": 65.489012091537, "heightFromTerrain": 0.7060756087303162, "surfaceSpeed": 2.0691316789454157e-13, "heading": 179.8236992994732, "pitch": -0.0009175136423401564, "roverHeading": 179.8236992994732, "brakes": true, "lights": false, "gear": false, "sas": false, "speedMode": "Target", "speed": 1.5380103839524908, "localTime": 0.6370474391738958, "solarDay": 21599.999999999996, "commNet": {"connected": true, "connectedHome": true, "signalStrength": 0.999999994636128, "controlPath": [{"from": "trussPiece3x (Diag3-Rover)", "to": "Kerbin: KSC", "distance": 1494.9949086381666}]}}}}
+===== trip 1 line 1 =====
+{"t": 55.4, "source": "landedvessel_record", "data": {"OnRailsMm": 600065053.4136728, "SettledMm": 600065095.9334527, "MovedMm": 42.519779920578, "HighestMm": 139.19281911849976}}
+{"t": 55.4, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.42336171772, "ComputedTerrainMm": 64785.029513412155}}
+{"t": 55.4, "source": "distance", "data": 26.2}
+===== trip 1 line 2 =====
+{"t": 115.0, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9334527, "SettledMm": 600065095.9334527, "MovedMm": 0, "HighestMm": 0}}
+{"t": 115.1, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.42336171772, "ComputedTerrainMm": 64785.029513412155}}
+{"t": 115.1, "source": "distance", "data": 726.5}
+===== trip 1 line 3 =====
+{"t": 254.3, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 254.3, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 254.4, "source": "distance", "data": 2627.1}
+===== trip 1 line 4 =====
+{"t": 390.6, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9328295, "SettledMm": 600065095.9328295, "MovedMm": 0, "HighestMm": 0}}
+{"t": 390.7, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.42210268602, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 390.7, "source": "distance", "data": 1999.8}
+===== trip 1 line 5 =====
+{"t": 555.0, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9328295, "SettledMm": 600065095.9381385, "MovedMm": 0.005308985710144043, "HighestMm": 0.02014791965484619}}
+{"t": 555.0, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.42210268602, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 555.1, "source": "distance", "data": 27.0}
+===== trip 2 line 1 =====
+{"t": 557.3, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9328295, "SettledMm": 600065095.9381385, "MovedMm": 0.005308985710144043, "HighestMm": 0.02014791965484619}}
+{"t": 557.4, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.42210268602, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 557.4, "source": "distance", "data": 27.0}
+===== trip 2 line 2 =====
+{"t": 619.3, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9381385, "SettledMm": 600065095.9381385, "MovedMm": 0, "HighestMm": 0}}
+{"t": 619.3, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.42210268602, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 619.3, "source": "distance", "data": 727.4}
+===== trip 2 line 3 =====
+{"t": 758.7, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 758.7, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 758.7, "source": "distance", "data": 2627.7}
+===== trip 2 line 4 =====
+{"t": 895.1, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9382683, "SettledMm": 600065095.9382683, "MovedMm": 0, "HighestMm": 0}}
+{"t": 895.1, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.409927855246, "ComputedTerrainMm": 64785.029513412155}}
+{"t": 895.1, "source": "distance", "data": 1999.7}
+===== trip 2 line 5 =====
+{"t": 1058.6, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9382683, "SettledMm": 600065095.9382683, "MovedMm": 0, "HighestMm": 0}}
+{"t": 1058.7, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.409927855246, "ComputedTerrainMm": 64785.029513412155}}
+{"t": 1058.7, "source": "distance", "data": 27.1}
+===== trip 3 line 1 =====
+{"t": 1060.9, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9382683, "SettledMm": 600065095.9382683, "MovedMm": 0, "HighestMm": 0}}
+{"t": 1060.9, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.409927855246, "ComputedTerrainMm": 64785.029513412155}}
+{"t": 1060.9, "source": "distance", "data": 27.1}
+===== trip 3 line 2 =====
+{"t": 1123.3, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9382683, "SettledMm": 600065095.9382683, "MovedMm": 0, "HighestMm": 0}}
+{"t": 1123.3, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.409927855246, "ComputedTerrainMm": 64785.029513412155}}
+{"t": 1123.4, "source": "distance", "data": 727.3}
+===== trip 3 line 3 =====
+{"t": 1262.6, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 1262.6, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 1262.7, "source": "distance", "data": 2627.7}
+===== trip 3 line 4 =====
+{"t": 1398.7, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9372029, "SettledMm": 600065095.9372029, "MovedMm": 0, "HighestMm": 0}}
+{"t": 1398.7, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.413459546864, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 1398.7, "source": "distance", "data": 2000.1}
+===== trip 3 line 5 =====
+{"t": 1565.0, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9372029, "SettledMm": 600065095.9372029, "MovedMm": 0, "HighestMm": 0}}
+{"t": 1565.1, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.413459546864, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 1565.1, "source": "distance", "data": 26.8}
+===== trip 4 line 1 =====
+{"t": 1567.4, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9372029, "SettledMm": 600065095.9372029, "MovedMm": 0, "HighestMm": 0}}
+{"t": 1567.4, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.413459546864, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 1567.5, "source": "distance", "data": 26.8}
+===== trip 4 line 2 =====
+{"t": 1628.8, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9372029, "SettledMm": 600065095.9372029, "MovedMm": 0, "HighestMm": 0}}
+{"t": 1628.8, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.413459546864, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 1628.8, "source": "distance", "data": 727.3}
+===== trip 4 line 3 =====
+{"t": 1768.1, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 1768.1, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 1768.2, "source": "distance", "data": 2627.6}
+===== trip 4 line 4 =====
+{"t": 1904.3, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9371055, "SettledMm": 600065095.9371055, "MovedMm": 0, "HighestMm": 0}}
+{"t": 1904.3, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.41567248572, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 1904.3, "source": "distance", "data": 1999.7}
+===== trip 4 line 5 =====
+{"t": 2067.8, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9371055, "SettledMm": 600065095.9371055, "MovedMm": 0, "HighestMm": 0}}
+{"t": 2067.8, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.41567248572, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 2067.9, "source": "distance", "data": 27.1}
+===== trip 5 line 1 =====
+{"t": 2070.2, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9371055, "SettledMm": 600065095.9371055, "MovedMm": 0, "HighestMm": 0}}
+{"t": 2070.2, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.41567248572, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 2070.2, "source": "distance", "data": 27.1}
+===== trip 5 line 2 =====
+{"t": 2132.7, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9371055, "SettledMm": 600065095.9371055, "MovedMm": 0, "HighestMm": 0}}
+{"t": 2132.8, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.41567248572, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 2132.8, "source": "distance", "data": 727.2}
+===== trip 5 line 3 =====
+{"t": 2272.0, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 2272.0, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 2272.0, "source": "distance", "data": 2627.6}
+===== trip 5 line 4 =====
+{"t": 2408.1, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9371055, "SettledMm": 600065095.9371055, "MovedMm": 0, "HighestMm": 0}}
+{"t": 2408.1, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.417583443224, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 2408.2, "source": "distance", "data": 2000.1}
+===== trip 5 line 5 =====
+{"t": 2574.6, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9371055, "SettledMm": 600065095.9371055, "MovedMm": 0, "HighestMm": 0.004221439361572266}}
+{"t": 2574.7, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.417583443224, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 2574.7, "source": "distance", "data": 26.8}
+===== trip 6 line 1 =====
+{"t": 2577.0, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9371055, "SettledMm": 600065095.9371055, "MovedMm": 0, "HighestMm": 0.004221439361572266}}
+{"t": 2577.0, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.417583443224, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 2577.0, "source": "distance", "data": 26.8}
+===== trip 6 line 2 =====
+{"t": 2638.3, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9371055, "SettledMm": 600065095.9371055, "MovedMm": 0, "HighestMm": 0}}
+{"t": 2638.3, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.417583443224, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 2638.3, "source": "distance", "data": 727.3}
+===== trip 6 line 3 =====
+{"t": 2777.6, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 2777.6, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 2777.6, "source": "distance", "data": 2627.6}
+===== trip 6 line 4 =====
+{"t": 2913.9, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9370404, "SettledMm": 600065095.9370404, "MovedMm": 0, "HighestMm": 0}}
+{"t": 2913.9, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.40480627958, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 2913.9, "source": "distance", "data": 1999.7}
+===== trip 6 line 5 =====
+{"t": 3077.6, "source": "landedvessel_record", "data": {"OnRailsMm": 600065095.9370404, "SettledMm": 600065095.9370404, "MovedMm": 0, "HighestMm": 0.0034378767013549805}}
+{"t": 3077.6, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 64783.40480627958, "ComputedTerrainMm": 64785.02951352857}}
+{"t": 3077.6, "source": "distance", "data": 27.1}
+===== end =====

@@ -15,7 +15,7 @@ Kerbin, the oaks of Parallax grow from 52 m up in the grasslands, the highlands,
 mountains, its pines from 140 m, its palms on the shores and its cacti in the deserts and the badlands
 (`Parallax_StockScatterTextures/Configs/Kerbin.cfg`); none of those grows in the tundra. The pines that
 stand there are of the stock scatter, which has no collider: a rover driven into one goes through it. The
-grass west of the KSC, where [the approach protocol](../../checking/approach-protocol.md)
+grass west of the KSC, where [the approach protocol](../../checking/approach.md#the-protocol)
 parks its craft, lies at about 65 m, where the oaks of Parallax can grow.
 
 ## The test
@@ -38,8 +38,8 @@ south-east, the way it drives off.
 
 *The save, seen from behind the rover, the way it drives off.*
 
-**The protocol**: [the approach protocol](../../checking/approach-protocol.md), played by its
-script, [`run-approach.py`](../../../../../ksp-auto-tests/ground/terrain/automation/run-approach.py), the rover driving off south-east
+**The protocol**: [the approach protocol](../../checking/approach.md#the-protocol), played by its
+script, [`run-approach.py`](../../../../../ksp-auto-tests/common/automation/run-approach.py), the rover driving off south-east
 (`--heading 135`): six round trips, five records per trip in both instruments, without this fix, then with
 it.
 

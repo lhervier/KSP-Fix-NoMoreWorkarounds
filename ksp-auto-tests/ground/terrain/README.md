@@ -9,10 +9,11 @@ as installed, and on Real Solar System the same:
 
 - [`_setup/setup.py`](automation/_setup/setup.py) makes the sandbox games `terrain` (the four stock worlds) and
   `terrain-rss` (the Moon and Earth) in the install of `KSPDIR`, and puts into them the saves made by hand;
-- one folder per page, today [`loading/`](automation/loading), with four scripts: `setup.py --install
-  stock|fix|rss-stock|rss-fix` (the mods of [`mods-stock.txt`](automation/mods-stock.txt),
-  [`mods-fix.txt`](automation/mods-fix.txt), [`mods-rss-stock.txt`](automation/mods-rss-stock.txt) or
-  [`mods-rss-fix.txt`](automation/mods-rss-fix.txt), and the [`settings.cfg`](../../settings.cfg) of the tests),
+- one folder per page, today [`loading/`](automation/loading) and [`approach/`](automation/approach), with four
+  scripts: `setup.py --install stock|fix|rss-stock|rss-fix` (the installs a page is played in; the mods of
+  [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
+  [`mods-rss-stock.txt`](automation/mods-rss-stock.txt) or [`mods-rss-fix.txt`](automation/mods-rss-fix.txt), and
+  the [`settings.cfg`](../../settings.cfg) of the tests),
   `run.py` (plays the protocol, prints its raw log), `extract.py` (the tables of the page, as Markdown) and
   `validate.py` (one PASS or FAIL per claim of the page);
 - [`terrain.py`](automation/terrain.py), what they share.
@@ -37,7 +38,7 @@ play, extract and validate them. In [`checking/loading/`](checking/loading/), th
 
 ## The switching protocol
 
-The install of [The loading protocol](#the-loading-protocol), on Kerbin: the six rounds of
+The install of [The loading protocol](#loading-the-same-save), on Kerbin: the six rounds of
 [the switching protocol](../../../docs/ground/terrain/checking/switching-protocol.md), played by its script,
 [`run-switching.py`](automation/run-switching.py), on
 [`switch-kerbin.sfs.zip`](checking/switching/switch-kerbin.sfs.zip), a capsule landed on the grass
@@ -53,26 +54,15 @@ west of the KSC and a rover 1.97 km to the south of it. Read in
   the script printed in [`switching-fix-script.txt`](checking/switching/switching-fix-script.txt),
   and every line it recorded in [`switching-fix-lines.json`](checking/switching/switching-fix-lines.json).
 
-## The approach protocol
+## Coming back to a craft left parked
 
-The install of [The loading protocol](#the-loading-protocol), on Kerbin: the six round trips of
-[the approach protocol](../../../docs/ground/terrain/checking/approach-protocol.md), in a single flight,
-played by its script, [`run-approach.py`](automation/run-approach.py), on
-[`approach-kerbin.sfs.zip`](checking/approach/approach-kerbin.sfs.zip), a capsule landed on the
-flat grass west of the KSC and a rover 26 m from it. Read in
-[Coming back to a craft left parked](../../../docs/ground/terrain/checking/approach.md).
-
-- [`approach-stock.log.gz`](checking/approach/approach-stock.log.gz) — the `KSP.log` of the
-  session without this fix; what the script printed in
-  [`approach-stock-script.txt`](checking/approach/approach-stock-script.txt), and every line
-  it recorded, in both instruments, in
-  [`approach-stock-lines.json`](checking/approach/approach-stock-lines.json).
-- [`approach-fix.log.gz`](checking/approach/approach-fix.log.gz) — the same with this fix; what
-  the script printed in [`approach-fix-script.txt`](checking/approach/approach-fix-script.txt),
-  and every line it recorded in [`approach-fix-lines.json`](checking/approach/approach-fix-lines.json).
-- [`approach-diag1-stock.log.gz`](checking/approach/approach-diag1-stock.log.gz) — the `KSP.log`
-  of an earlier session without this fix, kept for the record: its round trips stayed within range of
-  the parked craft, so the game never unloaded it and there was nothing to read.
+[`terrain-approach.sfs.zip`](checking/approach/terrain-approach.sfs.zip), a capsule landed on the flat grass west of
+the KSC and a rover 26 m from it: six round trips of the rover in a single flight, by
+[`approach/run.py`](automation/approach/run.py), on stock (`trips-stock`) and with this mod as installed
+(`trips-fix`). Read in
+[Checking the culprit: coming back to a craft left parked](../../../docs/ground/terrain/checking/approach.md), which
+tells how to play, extract and validate them. In [`checking/approach/`](checking/approach/), the raw log of each run
+(`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
 ## The driving protocol
 
@@ -183,7 +173,7 @@ KSPTextureLoader 1.0.36), both instruments, [KSP-Util-MCPServer](https://github.
 and this fix at `logLevel = Debug`, or not: each session is here twice, `-without-this-mod` and `-fix`. Read in
 [the non-regression tests on Kopernicus](../../../docs/ground/terrain/README.md#kopernicus).
 
-- The four saves of [the loading protocol](#the-loading-protocol), loaded six times each by
+- The four saves of [the loading protocol](#loading-the-same-save), loaded six times each by
   `run-loading.py` under Kopernicus release 252, in
   [`a-landed-craft-reloaded-in-flight/`](non-regression/kopernicus/a-landed-craft-reloaded-in-flight/):
   `loading-<body>-*`, what the script printed and every line it recorded, one `KSP.log` per session
@@ -200,8 +190,8 @@ protocols through the scripts of [`automation/`](automation). Read in
 
 - [`ksp-auto-tests/ground/statics/automation/run-runway.py`](../statics/automation/run-runway.py) — plays
   [the runway protocol](../../../docs/ground/statics/checking/loading-protocol.md).
-- [`automation/run-approach.py`](automation/run-approach.py) — plays
-  [the approach protocol](../../../docs/ground/terrain/checking/approach-protocol.md).
+- [`common/automation/run-approach.py`](../../common/automation/run-approach.py) — plays
+  [the approach protocol](../../../docs/ground/terrain/checking/approach.md#the-protocol).
 - [`runway-deferred-fix.log.gz`](non-regression/deferred/drawing-the-ground/runway-deferred-fix.log.gz) — the six loadings of `runway-kerbin.sfs`;
   the lines read are in [`runway-deferred-fix-lines.json`](non-regression/deferred/drawing-the-ground/runway-deferred-fix-lines.json).
 - [`runway-without-deferred-fix.log.gz`](non-regression/deferred/drawing-the-ground/runway-without-deferred-fix.log.gz) — the same script on the
@@ -244,14 +234,14 @@ requires, Deferred, and this fix at `logLevel = Debug`, or not: each session is 
 On Parallax Continued 1.0.5, with both instruments and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer):
 
-- The four saves of [the loading protocol](#the-loading-protocol), loaded six times each by
+- The four saves of [the loading protocol](#loading-the-same-save), loaded six times each by
   `run-loading.py`: `loading-<body>-*` in
   [`loading-a-craft-on-its-ground/`](non-regression/parallax/loading-a-craft-on-its-ground/), what the script printed and every
   line it recorded, one `KSP.log` per session (`loading-without-this-mod.log.gz`, `loading-fix.log.gz`);
   the screenshots of the tables in
   [`docs/ground/terrain/imgs/non-regression/parallax/loading-a-craft-on-its-ground/`](../../../docs/ground/terrain/imgs/non-regression/parallax/loading-a-craft-on-its-ground).
 - [`approach-kerbin-tundra.sfs.zip`](non-regression/parallax/coming-back-to-a-craft-on-its-ground/approach-kerbin-tundra.sfs.zip) — the
-  two craft of [the approach protocol](#the-approach-protocol) in the tundra of Kerbin, at 72° north.
+  two craft of [the approach protocol](#coming-back-to-a-craft-left-parked) in the tundra of Kerbin, at 72° north.
   Six round trips by `run-approach.py --heading 135`: `approach-*` in
   [`coming-back-to-a-craft-on-its-ground/`](non-regression/parallax/coming-back-to-a-craft-on-its-ground/), with the
   `KSP.log`, what the script printed and every line it recorded; the screenshots of the tables, trip by
@@ -267,7 +257,7 @@ placed, with how far it was moved. The sessions marked *first safeguard* ran wit
 a fixed metre, and hold the line where it refused part of Earth's terrain.
 
 Two saves are only used by [The ground workaround](../../../docs/ground/terrain/non-regression/real-solar-system/the-ground-workaround.md),
-next to the two of [The loading protocol](#the-loading-protocol):
+next to the two of [The loading protocol](#loading-the-same-save):
 
 - [`reload-moon-rss.sfs.zip`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss.sfs.zip) —
   a capsule on an empty FL-T100, landed on flat ground on the Moon, made without this fix;
@@ -343,7 +333,7 @@ With this fix:
   afterwards as [`rss-launch-to-earth-orbit.sfs.zip`](limits/stock/the-seam-between-subdivision-levels/rss-launch-to-earth-orbit.sfs.zip), which needs MechJeb2
   to load. Used in [The seam between subdivision levels](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md).
 
-[The approach protocol](#the-approach-protocol) on the Moon, with both instruments and
+[The approach protocol](#coming-back-to-a-craft-left-parked) on the Moon, with both instruments and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added, read in
 [Coming back to a craft left parked, on the Moon](../../../docs/ground/terrain/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon.md):
 

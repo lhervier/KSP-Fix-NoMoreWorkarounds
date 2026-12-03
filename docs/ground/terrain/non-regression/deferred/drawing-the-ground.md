@@ -69,8 +69,8 @@ Hundredths to tenths of a millimetre either way, where stock spreads the same re
 load out of six sets the craft on the grass down 0.23 mm higher than the five others, while the ground
 under it does not move: the craft's own settling, with or without Deferred.
 
-**Coming back to a craft left parked.** [The approach protocol](../../checking/approach-protocol.md),
-played by [`run-approach.py`](../../../../../ksp-auto-tests/ground/terrain/automation/run-approach.py): `approach-kerbin.sfs`, six round
+**Coming back to a craft left parked.** [The approach protocol](../../checking/approach.md#the-protocol),
+played by [`run-approach.py`](../../../../../ksp-auto-tests/common/automation/run-approach.py): `approach-kerbin.sfs`, six round
 trips of the rover to 3.1 km south of the parked craft and back, in a single flight. The rover drives with
 the cheat *Infinite Electricity* on, so that close to forty kilometres of driving do not depend on its
 batteries.

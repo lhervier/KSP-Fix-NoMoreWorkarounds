@@ -7,7 +7,7 @@ Part of [No More Workarounds](../../../README.md#ground), [Ground](../../../docs
 
 ## The runway protocol
 
-The install of [The loading protocol](../terrain/README.md#the-loading-protocol): the six loadings of
+The install of [The loading protocol](../terrain/README.md#loading-the-same-save): the six loadings of
 [the runway protocol](../../../docs/ground/statics/checking/loading-protocol.md), played by its script,
 [`run-runway.py`](automation/run-runway.py). Read in
 [Checking the statics: loading the same save](../../../docs/ground/statics/checking/loading.md).

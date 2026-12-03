@@ -133,7 +133,6 @@ TESTS += [
     ("ground", "statics-time-warp", STATICS + "run-time-warp.py", "--ut 3600 " + K),
     # The long ones last.
     ("ground", "statics-driving-runway", STATICS + "run-driving-runway.py", "--moves 2 " + K),
-    ("ground", "terrain-approach", TERRAIN + "run-approach.py", "--trips 6 " + K),
     # The rivet only matters below 50 frames per second: its page plays it with Frame Limit at 30 (see FRAME_RATE).
     ("construction", "anchor-base", "construction/ground-anchor/automation/run-anchor-on-a-static.py",
      "--from-save anchor-base-desert-airfield --only base --base a532bd19-b0e5-4eaf-aec8-8e3918f38d89 "

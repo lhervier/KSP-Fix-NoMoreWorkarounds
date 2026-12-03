@@ -42,7 +42,8 @@ RSS_WORLDS = ["moon", "earth"]
 # The saves no script makes, by game; the first of each is a sandbox save, the persistent.sfs of the game is made from
 # it. Each page has its own.
 PROVIDED = {
-    "terrain": [checking("loading", "terrain-loading-" + s) for s in STOCK_WORLDS],
+    "terrain": [checking("loading", "terrain-loading-" + s) for s in STOCK_WORLDS] +
+               [checking("approach", "terrain-approach")],
     "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS],
 }
 # The saves each page loads, by install: a page is played in these installs alone.
@@ -51,6 +52,7 @@ SAVES = {
                 "fix": ["terrain-loading-" + s for s in STOCK_WORLDS],
                 "rss-stock": ["terrain-loading-" + s for s in RSS_WORLDS],
                 "rss-fix": ["terrain-loading-" + s for s in RSS_WORLDS]},
+    "approach": {"stock": ["terrain-approach"], "fix": ["terrain-approach"]},
 }
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES)

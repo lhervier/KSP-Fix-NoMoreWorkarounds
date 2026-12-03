@@ -38,7 +38,7 @@ defaults (at `logLevel = Debug`), or not.
 
 **The save**, [`approach-moon-rss.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-rss.sfs.zip),
 made without this fix: the two craft of
-[the approach protocol](../../checking/approach-protocol.md) in the Sea of Tranquillity, at
+[the approach protocol](../../checking/approach.md#the-protocol) in the Sea of Tranquillity, at
 the landing site of Apollo 11, in the lunar morning. The craft the readings are about, a Mk1 command pod on
 an FL-T100 tank, is landed at latitude 0.6741°, longitude 23.4730°, and is the target of the rover, landed
 25 m to its south, facing south, the way it drives off. The ground on the way is gentle: over the 3.3 km
@@ -54,7 +54,7 @@ their friction at the highest, their traction control at 5 and their motor limit
 last two, it tips over when it speeds up to 8 m/s. Set so, it holds 10 m/s, and brakes over long distances.
 
 **The protocol**: the approach protocol, played by its script,
-[`run-approach.py`](../../../../../ksp-auto-tests/ground/terrain/automation/run-approach.py), with the rover's speeds of the Moon:
+[`run-approach.py`](../../../../../ksp-auto-tests/common/automation/run-approach.py), with the rover's speeds of the Moon:
 
 ```
 python run-approach.py --folder <your game> --save approach-moon-rss --speed 10 --slow-from 150 --home-speed 2 --trips 6

@@ -1,135 +1,181 @@
 # Checking the culprit: coming back to a craft left parked
 
 Part of [No More Workarounds](../../../../README.md#ground), [Terrain](../README.md#checked): the measurements that
-check [the culprit](../the-culprit.md) on a craft left parked and come back to, in the middle of a flight, on stock and
-with this fix.
+check [the culprit](../the-culprit.md) on a craft left parked and come back to, in the middle of a flight. A rover
+drives away from a parked craft until the game unloads it, then back until physics takes it over again: six round
+trips in one single flight, on Kerbin, on stock, then with this mod.
 
-Two instruments take the readings:
-[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) measures the craft, and
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) measures the ground. Each has its own page, with
-its method.
+The way a craft meets the ground that never quitting does not avoid: no save is loaded after the first, and the scene
+never changes.
 
-This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
-the base most players run, so every campaign on this page is run in an install that has it: KSP 1.12.5 with Harmony, ModuleManager,
+Two instruments take the readings, at the same moments, on the parked craft.
+[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) reads the craft: *On rails*, its distance
+to the centre of the body as the game hands it to physics; *Settled*, the same once it has come to rest; *Moved*, the
+second minus the first. [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) reads the
+ground under it: the collision surface a ray pointed straight down hits, against the height KSP computes for that
+same spot; *Difference* is the first minus the second. Each instrument's page has its method.
+
+This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
+players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager,
 KSP Community Fixes 1.41.1, both instruments, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
-which drives the rover — and this fix, or not. *On stock*, below, means that install without this fix.
+which drives the rover — and this mod, or not.
 
-The way a craft meets the ground that you cannot avoid by never quitting: a craft is left
-parked while a rover drives away from it, past 2500 m, where the game unloads it — then comes back
-within 200 m, where physics takes the parked craft over again. No save is loaded at any point and the
-scene is never changed: one single flight, six round trips in a row, on Kerbin. It is
-[the approach protocol](approach-protocol.md), on its save,
-`approach-kerbin.sfs`, played by its script, [`run-approach.py`](../../../../ksp-auto-tests/ground/terrain/automation/run-approach.py),
-once without this fix and once with it, both instruments recording at the same moments. The sessions
-are logged in [`approach-stock.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/approach/approach-stock.log.gz) and
-[`approach-fix.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/approach/approach-fix.log.gz), with what the script
-printed and every line it recorded beside them ([`diag`](../../../../ksp-auto-tests/ground/terrain/README.md#the-approach-protocol)).
+## The save
 
-**→ Full chapter: [The protocol: coming back to a craft left parked](approach-protocol.md)**
+`terrain-approach`, a sandbox game holding two craft, 26 m apart on the flat grass west of the KSC:
 
-## The craft, over six round trips
+- **the parked craft**, the one the readings are about: a Mk1 command pod on an FL-T100 tank, landed at latitude
+  −0.0610°, longitude −74.7395°. It is already the target of the rover, so both instruments follow it from the moment
+  the scene opens;
+- **the rover**: a crewed rover on four wheels, with batteries and solar panels.
 
-**On stock.** One screenshot per round trip, the table cleared between them, so that its first line is
-the last line of the one before; the bottom line of each is the reading in progress, not a record:
+The parked craft meets the conditions of [the craft of the loading protocol](loading.md#the-saves): no suspension,
+on a spot where it does not slide.
 
-![Without this fix, the first round trip, read by Diag LandedVessel](../imgs/checking/approach/landed-vessel/1-stock.png)
+## The protocol
 
-The first line of this first screenshot is not a round trip: it is the scene opening, the craft handed
-back by the save and coming to rest 513.774 mm higher than the save held it. That is what
-[Checking the ground: loading the same save](loading.md) is about, and it is left
-aside here. The five other screenshots are in
-[`docs/ground/terrain/imgs/checking/approach/landed-vessel`](../imgs/checking/approach/landed-vessel),
-`2-stock.png` to `6-stock.png`. *Moved* — how far the craft ends up from the height it was handed back
-at — reads:
+Load the save once, and **do not change scene again** — no save, no load, no trip back to the space centre. Then, for
+each round trip, five records in both instruments, at the game's own distances for a landed craft (`VesselRanges` of
+`Physics.cfg`: packed beyond 350 m, unloaded beyond 2500 m, loaded again under 2250 m, handed over to physics under
+200 m):
 
-| round trip | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| *Moved* | −28.752 mm | +6.619 mm | −24.666 mm | +34.263 mm | +6.758 mm | −37.177 mm |
+| line | where | what the game is doing to the parked craft | what the line is worth |
+|---|---|---|---|
+| 1 | beside it | loaded, physics running on it | where the round trip before left it |
+| 2 | about 700 m away | packed, still loaded | the ground before the round trip; *Moved* reads 0, a packed craft is held where it is |
+| 3 | 2600 m away | unloaded | nothing to read: the proof that the round trip really happened |
+| 4 | back at 2000 m | loaded again, still packed | the height the game hands the craft back at, and the ground it comes back to |
+| 5 | back beside it, a few seconds after physics took it over | loaded, physics running | **the measurement** |
 
-Over the whole series — where the craft started, and where each of the six round trips left it — it
-comes to rest across a spread of 46.8 mm. The height it is handed back at, read before each round trip
-and after it, never moves by more than a thousandth of a millimetre. The round trip pictured under
-[the protocol](approach-protocol.md), taken by hand in another flight of the
-same save, read −17.572 mm.
+At line 5, wait for the digits to stop moving: the craft settles for a second or two after physics takes it over.
+Then do it again: one round trip says nothing, the series does.
 
-**With this fix**, in that same install, on that same save, with this fix as the only difference. One
-screenshot per round trip again:
+⚠️ **Do not save while the round trips are running.** Saving would write the craft's current height into the save,
+and the next round trip would start from that instead.
 
-![With this fix, the first round trip, read by Diag LandedVessel](../imgs/checking/approach/landed-vessel/1-fix.jpg)
+If nothing were wrong, the craft would come back at the same place after every round trip, and so would the ground
+under it.
 
-The five others are in [`docs/ground/terrain/imgs/checking/approach/landed-vessel`](../imgs/checking/approach/landed-vessel),
-`2-fix.jpg` to `6-fix.jpg`.
+## On stock
 
-| round trip | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| *Moved*, without this fix | −28.752 mm | +6.619 mm | −24.666 mm | +34.263 mm | +6.758 mm | −37.177 mm |
-| *Moved*, with this fix | −0.073 mm | +0.032 mm | −0.036 mm | −0.027 mm | +0.015 mm | +0.050 mm |
+The craft, *Moved* once physics has taken it over again, in millimetres:
 
-Over the whole series, the craft comes to rest across a spread of 46.8 mm without this fix and
-0.103 mm with it.
+| round trip | *Moved*, back in physics |
+|---|---|
+| start: the save loaded | +23.037 |
+| 1 | -16.481 |
+| 2 | +48.721 |
+| 3 | -0.167 |
+| 4 | -27.302 |
+| 5 | +10.966 |
+| 6 | -35.017 |
 
-## The ground, over six round trips
-
-**On stock.** One screenshot per round trip, the table cleared between them, so that its first line is
-the last line of the one before; the bottom line of each is the reading in progress, not a record:
-
-![Without this fix, the first round trip, read by Diag TerrainHeight](../imgs/checking/approach/terrain-height/1-stock.png)
-
-The five others are in [`docs/ground/terrain/imgs/checking/approach/terrain-height`](../imgs/checking/approach/terrain-height),
-`2-stock.png` to `6-stock.png`. The height KSP computes reads 64,785.030 mm on every line of the six
-round trips, so every change below is a change of the ground under the craft. *Difference*:
+The ground under it, *Difference*, in millimetres:
 
 | round trip | line 2, before | line 4, back in range | line 5, settled | across the round trip |
 |---|---|---|---|---|
-| 1 | +99.198 mm | +70.476 mm | +70.476 mm | **−28.722 mm** |
-| 2 | +70.476 mm | +76.974 mm | +76.971 mm | **+6.495 mm** |
-| 3 | +76.971 mm | +52.432 mm | +52.425 mm | **−24.546 mm** |
-| 4 | +52.425 mm | +80.627 mm | +80.651 mm | **+28.226 mm** |
-| 5 | +80.651 mm | +87.034 mm | +87.032 mm | **+6.381 mm** |
-| 6 | +87.032 mm | +49.865 mm | +49.865 mm | **−37.167 mm** |
+| 1 | -21.109 | -37.579 | -37.586 | **-16.477** |
+| 2 | -37.586 | +11.124 | +11.104 | **+48.690** |
+| 3 | +11.104 | +10.955 | +10.947 | **-0.157** |
+| 4 | +10.947 | -16.350 | -16.339 | **-27.286** |
+| 5 | -16.339 | -5.383 | -5.384 | **+10.955** |
+| 6 | -5.384 | -40.376 | -40.383 | **-34.999** |
 
-Line 1 of every round trip carries the same numbers as line 2, to the micrometre — except at the
-opening of the scene, the first line of all, where the craft handed back by the save is still
-settling, three thousandths of a millimetre away.
+Over the series:
 
-Over the whole series, *Difference* spreads over 49.3 mm. From the moment the craft is back in range,
-still packed, to the moment physics takes it over, it moves by 0.023 mm at most.
+| what | spread |
+|---|---|
+| distance to the centre | 600.1 km |
+| float step there | 62.5 mm |
+| *On rails*, from line 2 to line 4, at most | 0.001 mm |
+| *Settled*, at the start and after each round trip | 51.520 mm |
+| *Difference*, the same | 51.488 mm |
+| *Difference*, from line 4 to line 5, at most | 0.020 mm |
+| the height KSP computes, every line read | 0.000 mm |
 
-**With this fix**, in that same install, the same session:
+The first line is not a round trip: it is the scene opening, the craft handed back by the save, which is what
+[Checking the ground: loading the same save](loading.md) is about.
 
-![With this fix, the first round trip, read by Diag TerrainHeight](../imgs/checking/approach/terrain-height/1-fix.jpg)
+The game holds the craft where it was while it is away, to a thousandth of a millimetre; the height KSP computes never
+moves. Yet the ground under the craft comes back somewhere else after every round trip, and the craft with it, by as
+much: from 0.2 to 48.7 mm, upwards as often as downwards. And it has moved before the craft comes back: from line 4,
+the craft still packed, to line 5, once physics has taken it over, the ground moves by 0.020 mm at most.
 
-The five others are in [`docs/ground/terrain/imgs/checking/approach/terrain-height`](../imgs/checking/approach/terrain-height),
-`2-fix.jpg` to `6-fix.jpg`.
+## This mod as installed
 
-| round trip | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| *Difference* moved by, without this fix | −28.722 mm | +6.495 mm | −24.546 mm | +28.226 mm | +6.381 mm | −37.167 mm |
-| *Difference* moved by, with this fix | −0.002 mm | +0.008 mm | −0.001 mm | −0.001 mm | 0.000 mm | −0.008 mm |
+The same save, the same protocol; this mod is the only difference.
 
-Over the whole series, the ground comes back within a spread of 49.3 mm without this fix, and
-0.010 mm with it.
+| round trip | *Moved*, back in physics |
+|---|---|
+| start: the save loaded | +42.520 |
+| 1 | +0.005 |
+| 2 | +0.000 |
+| 3 | +0.000 |
+| 4 | +0.000 |
+| 5 | +0.000 |
+| 6 | +0.000 |
+
+| round trip | line 2, before | line 4, back in range | line 5, settled | across the round trip |
+|---|---|---|---|---|
+| 1 | -1.606 | -1.607 | -1.607 | **-0.001** |
+| 2 | -1.607 | -1.620 | -1.620 | **-0.012** |
+| 3 | -1.620 | -1.616 | -1.616 | **+0.004** |
+| 4 | -1.616 | -1.614 | -1.614 | **+0.002** |
+| 5 | -1.614 | -1.612 | -1.612 | **+0.002** |
+| 6 | -1.612 | -1.625 | -1.625 | **-0.013** |
+
+| what | spread |
+|---|---|
+| distance to the centre | 600.1 km |
+| float step there | 62.5 mm |
+| *On rails*, from line 2 to line 4, at most | 0.001 mm |
+| *Settled*, at the start and after each round trip | 0.005 mm |
+| *Difference*, the same | 0.019 mm |
+| *Difference*, from line 4 to line 5, at most | 0.000 mm |
+| the height KSP computes, every line read | 0.000 mm |
+
+The save was made without this mod: at its first load, the craft settles once onto the ground as this mod builds it,
+42.5 mm away ([existing saves](../../../common/existing-saves.md)). From then on, it comes back after every round trip
+within 0.005 mm, and the ground under it within 0.019 mm. Its `KSP.log` has `[NMW/Terrain] Terrain fix installed`.
 
 ## What the measurements say
 
-**The craft is handed back at the same place, and does not come to rest there.** Same craft, same spot,
-same flight: 6.6 to 37.2 mm every time, upwards as often as downwards, and never the same twice, while
-the height it is handed back at never moves by more than a thousandth of a millimetre. What changes
-is what it settles onto. Over the series, 46.8 mm: less than a float step, of the same order as six
-loads of a save on Kerbin.
+- **The craft is handed back at the same place, and on stock it does not come to rest there.** While it is away the
+  game holds it where it was, to a thousandth of a millimetre; once back, it settles somewhere else every time.
+- **It is the ground that moves, and it has moved before the craft comes back.** The ground comes back somewhere else
+  on every round trip, by as much as the craft, and it has already moved by the time the craft is back in range,
+  still packed. Over the series it spreads over 51.5 mm, less than a float step at that distance from the centre of
+  Kerbin, of the same size as six loads of a save there.
+- **With this mod, the ground stays where it is while the craft is away.** The craft comes back within 0.005 mm and
+  the ground within 0.019 mm: reload the same save, or leave a craft parked and come back to it in the middle of a
+  flight, either way it comes back to the same place, on ground that is in the same place.
 
-**It is the ground that moves, and it has moved before the craft comes back.** The ground itself comes
-back somewhere else on every round trip, by as much as the craft, to within a few tenths of a
-millimetre on five of the six — 6.0 mm apart on the fourth — and it has already moved by the time the
-craft is back in range, while it is still packed: from then to the moment physics takes the craft
-over, it moves by 0.023 mm at most.
+## Played by a script
 
-**With this fix, the ground stays where it is while the craft is away.** The craft comes to rest across
-0.103 mm and the ground across 0.010 mm: hundredths of a millimetre, of the same order as after a load,
-against a float step of 62.5 mm there.
+The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
+install, kept for the tests, is best. They start KSP and quit it themselves. In
+[`ksp-auto-tests/ground/terrain/automation/`](../../../../ksp-auto-tests/ground/terrain/automation/):
 
-In other words: reload the same save as many times as you like, or leave a craft parked and come back
-to it in the middle of a flight — either way it comes back to the same place, on ground that is in the
-same place. The coin toss of
-[Why the moving ground matters](../../how-ksp-builds-the-ground/README.md#why-the-moving-ground-matters) is gone — there is nothing
-left to push the craft out of.
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox game `terrain`, and the saves put into it | `_setup` | `python setup.py` |
+| The install, on stock or with this mod | `approach` | `python setup.py --install stock` (or `fix`) |
+| The protocol, on the same install | `approach` | `python run.py --install stock --log trips-stock.log.gz > trips-stock.txt` |
+
+`run.py` turns on the cheat *Infinite Electricity* first, for the rover: six round trips of more than six kilometres
+empty its batteries faster than its panels fill them; it changes nothing on the parked craft. It prints a raw log:
+one section per line of the protocol, one line per reading of the game. From it and the `KSP.log` of the session,
+`extract.py` writes the tables of this page, and `validate.py --install stock` (or `fix`) checks what this page says
+of them, one PASS or FAIL per claim. Each script tells how to run it. A run takes about fifty minutes; do not let the
+computer go to sleep meanwhile.
+
+The save, the raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/ground/terrain/checking/approach/`](../../../../ksp-auto-tests/ground/terrain/checking/approach/):
+
+- the save: [`terrain-approach.sfs.zip`](../../../../ksp-auto-tests/ground/terrain/checking/approach/terrain-approach.sfs.zip);
+- on stock: [`trips-stock.txt`](../../../../ksp-auto-tests/ground/terrain/checking/approach/trips-stock.txt),
+  [`trips-stock.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/approach/trips-stock.log.gz);
+- this mod as installed: [`trips-fix.txt`](../../../../ksp-auto-tests/ground/terrain/checking/approach/trips-fix.txt),
+  [`trips-fix.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/approach/trips-fix.log.gz).

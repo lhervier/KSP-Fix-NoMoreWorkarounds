@@ -56,7 +56,8 @@ made of. In each summary, the first figure is without this fix, the second with 
   **→ Full chapter: [Checking the ground: loading the same save](checking/loading.md)**
 
 - **Coming back to a craft left parked**, driving away until it unloads, then back, six times in one
-  flight: its ground comes back over 49.3 mm, and over 0.010 mm with this fix.
+  flight, on stock then with this mod: its ground comes back over 51.5 mm on stock, within 0.019 mm with this
+  mod, and the craft within 0.005 mm.
 
   **→ Full chapter: [Checking the culprit: coming back to a craft left parked](checking/approach.md)**
 
