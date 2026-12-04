@@ -1,0 +1,6 @@
+# The mods of "Kopernicus: a landed craft reloaded in flight" without this mod: those of mods-stock.txt, Kopernicus and
+# what it requires. Release 252 places the floating origin from the orbit of a landed craft too, which the page checks.
+include mods-stock.txt
+ckan    Kopernicus                       2:release-1.12.1-252
+ckan    ModularFlightIntegrator          1.2.10.0
+ckan    KSPTextureLoader                 1.0.36

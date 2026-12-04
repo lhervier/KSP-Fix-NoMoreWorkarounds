@@ -1,0 +1,3 @@
+# The mods of "Kopernicus: a landed craft reloaded in flight" with this mod as installed.
+include mods-kopernicus-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

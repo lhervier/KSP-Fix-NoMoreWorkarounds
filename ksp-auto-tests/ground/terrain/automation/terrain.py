@@ -2,9 +2,10 @@
 loads of a save played and read by KSP Diag - Landed Vessel and KSP Diag - Terrain Height, and their tables when they
 are extracted.
 
-Two solar systems, two games: the four stock worlds are played in the game terrain, on stock (without this mod) and
-fix (with it); the Moon and Earth of Real Solar System in the game terrain-rss, on rss-stock and rss-fix, the same
-installs plus Real Solar System.
+Two solar systems, three games: the four stock worlds are played in the game terrain, on stock (without this mod) and
+fix (with it), and in the game terrain-kopernicus under Kopernicus, on kopernicus-stock and kopernicus-fix; the Moon
+and Earth of Real Solar System in the game terrain-rss, on rss-stock and rss-fix, the same installs plus Real Solar
+System.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -22,15 +23,23 @@ import ksptest  # noqa: E402
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
+NON_REGRESSION = os.path.join(os.path.dirname(AUTOMATION), "non-regression")
 # The mods of each install, stock first.
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
+            "kopernicus-stock": "mods-kopernicus-stock.txt", "kopernicus-fix": "mods-kopernicus-fix.txt",
             "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt"}
-# The sandbox game of each install, under saves/: one per solar system.
-GAMES = {"stock": "terrain", "fix": "terrain", "rss-stock": "terrain-rss", "rss-fix": "terrain-rss"}
+# The sandbox game of each install, under saves/: one per solar system, and one under Kopernicus, whose saves no
+# install without it loads.
+GAMES = {"stock": "terrain", "fix": "terrain", "kopernicus-stock": "terrain-kopernicus",
+         "kopernicus-fix": "terrain-kopernicus", "rss-stock": "terrain-rss", "rss-fix": "terrain-rss"}
 
 
 def checking(page, save):
     return os.path.join(CHECKING, page, save + ".sfs.zip")
+
+
+def non_regression(mod, page, save):
+    return os.path.join(NON_REGRESSION, mod, page, save + ".sfs.zip")
 
 
 # The bodies of the loading page, by series: the save of each, and the body as the page names it.
@@ -38,6 +47,8 @@ LOADING = {"kerbin": "Kerbin", "mun": "Mun", "minmus": "Minmus", "gilly": "Gilly
            "earth": "Earth"}
 STOCK_WORLDS = ["kerbin", "mun", "minmus", "gilly"]
 RSS_WORLDS = ["moon", "earth"]
+# The non-regression test under Kopernicus: the saves of the loading page, copied under its own name.
+RELOADED = "a-landed-craft-reloaded-in-flight"
 
 # The saves no script makes, by game; the first of each is a sandbox save, the persistent.sfs of the game is made from
 # it. Each page has its own.
@@ -47,6 +58,8 @@ PROVIDED = {
                 checking("driving", "terrain-driving-kerbin")],
     "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS] +
                    [checking("driving", "terrain-driving-earth")],
+    "terrain-kopernicus": [non_regression("kopernicus", RELOADED, "terrain-%s-%s" % (RELOADED, s))
+                           for s in STOCK_WORLDS],
 }
 # The saves each page loads, by install: a page is played in these installs alone.
 SAVES = {
@@ -61,6 +74,8 @@ SAVES = {
     # Launched from the Vehicle Assembly Building, not loaded: loaded on the launchpad from a save, the same craft flew
     # a lower curve than launched, and on Earth hit the coast in three flights out of eight.
     "flight": {"stock": [], "fix": [], "rss-stock": [], "rss-fix": []},
+    RELOADED: {"kopernicus-stock": ["terrain-%s-%s" % (RELOADED, s) for s in STOCK_WORLDS],
+               "kopernicus-fix": ["terrain-%s-%s" % (RELOADED, s) for s in STOCK_WORLDS]},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
 CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
@@ -200,12 +215,19 @@ def marked(text, load):
 
 # What this mod writes in KSP.log: the Terrain fix once when installed, at the Info level.
 TERRAIN_INSTALLED = r"\[NMW/Terrain\] Terrain fix installed"
+# Under Kopernicus: the release KSP loaded, and what this mod writes about each body it places the terrain of, or
+# leaves as stock builds it when a correction is too large to be a rounding error (its safeguard).
+KOPERNICUS_LOG = [("Kopernicus 252", r"^Kopernicus v1\.0\.252\.0 /"),
+                  ("terrain placed in double precision", r"\[NMW/Terrain\] .*: terrain placed in double precision"),
+                  ("correction refused", r"\[NMW/Terrain\] .*too large to be a rounding error")]
 
 
-def extract_loads(raw, log):
+def extract_loads(raw, log, highest=False, log_counts=()):
     """Prints the Markdown of the loads of the saves, from the raw log of play_loads and the KSP.log of its session.
     First the tables the page shows: Moved by load, the spread of Settled set against the step of a float, Difference
-    by load with its spread. Then a section the page does not show, for the non-regression tests only."""
+    by load with its spread; with highest, Highest by load, how far the craft rose above where the save put it, with
+    the most of each world. Then a section the page does not show, for the non-regression tests only: log_counts adds
+    to its table of KSP.log a count per (name, pattern)."""
     found, inits = loads(raw, log)
     series = []
     for l in found:
@@ -244,6 +266,15 @@ def extract_loads(raw, log):
                  for s in series])
     print(ksptest.table(["load"] + names, rows))
     print()
+    if highest:
+        print("## Highest (mm)")
+        print()
+        rows = by_load(found, series, lambda l: mm3(value(l["landed"], "HighestMm")))
+        rows.append(["**most**"] + ["**%.3f**" % max([v for v in (value(l["landed"], "HighestMm") for l in found
+                                                                     if l["series"] == s) if v is not None] or [0])
+                                    for s in series])
+        print(ksptest.table(["load"] + names, rows))
+        print()
 
     print("## Non-regression only")
     print()
@@ -252,7 +283,8 @@ def extract_loads(raw, log):
     print(ksptest.table(["line", "count"], [
         ["Terrain installed", len(ksptest.log_lines(log, TERRAIN_INSTALLED))],
         ["initializing flight mode", inits],
-        ["Moving Vessel", sum(1 for l in found if l["moved by KSP"])]]))
+        ["Moving Vessel", sum(1 for l in found if l["moved by KSP"])]] +
+        [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in log_counts]))
     print()
     print("### Loads")
     print()

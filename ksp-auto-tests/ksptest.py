@@ -543,10 +543,12 @@ def restore_install(ksp):
     put_back(os.path.join(ksp, "settings.cfg"))
 
 
-def install_mods(ksp, mods, ours, from_github=False, ckan=None):
+def install_mods(ksp, mods, ours, from_github=False, ckan=None, listed_by_ckan=()):
     """Puts the mods of a mods.txt into GameData of ksp, KSP closed: those of CKAN by its command line, ours from
     their clone or their release; takes out each of ours (ours: every github mod of the group's lists) the list
-    leaves out."""
+    leaves out, and by CKAN each mod CKAN installed that the group's lists name (listed_by_ckan: their CKAN
+    identifiers) and this list leaves out or wants at another version: installs follow one another in the same
+    GameData, and Kopernicus 252 of one would otherwise stay under another that wants 248."""
     if ksp_running():
         raise SystemExit("quit KSP first: mods are not changed under a running KSP")
     gamedata = os.path.join(ksp, "GameData")
@@ -556,8 +558,15 @@ def install_mods(ksp, mods, ours, from_github=False, ckan=None):
             remove_entry(os.path.join(gamedata, name))
             say("%s taken out of GameData" % name)
     wanted = [m for m in mods if m["source"] == "ckan"]
+    command = [ckan or shutil.which("ckan") or "ckan"]
+    if listed_by_ckan:
+        versions = {m["id"]: without_epoch(m["version"]) for m in wanted}
+        installed = ckan_installed(command, ksp)
+        stale = sorted(i for i in set(listed_by_ckan) if i in installed and installed[i] != versions.get(i))
+        if stale:
+            run_ckan(command + ["remove", "--headless", "--gamedir", ksp] + stale)
+            say("taken out by CKAN: %s" % ", ".join("%s %s" % (i, installed[i]) for i in stale))
     if wanted:
-        command = [ckan or shutil.which("ckan") or "ckan"]
         run_ckan(command + ["update", "--headless", "--gamedir", ksp])
         run_ckan(command + ["install", "--headless", "--no-recommends", "--gamedir", ksp] +
                  ["%s=%s" % (m["id"], m["version"]) for m in wanted])
@@ -577,6 +586,29 @@ def answer_questions(ksp):
             with open(target, "w", encoding="utf-8", newline="\n") as f:
                 f.write(answer)
             say("answered for %s: %s" % (path.split(os.sep)[0], answer.strip().replace("\n", ", ")))
+
+
+def without_epoch(version):
+    """A CKAN version without its epoch: 2:release-1.12.1-252 → release-1.12.1-252."""
+    return version.split(":", 1)[1] if re.match(r"^\d+:", version) else version
+
+
+def ckan_installed(command, ksp):
+    """The mods CKAN installed in ksp: {identifier: version without its epoch}. Those it only found there
+    (autodetected, "A" in its list) are left out: it cannot take them out."""
+    try:
+        out = subprocess.run(command + ["list", "--porcelain", "--headless", "--gamedir", ksp],
+                             capture_output=True, text=True, errors="replace")
+    except OSError as e:
+        raise SystemExit("could not run CKAN (%s): install it, or give its command line with --ckan" % e)
+    if out.returncode != 0:
+        raise SystemExit("CKAN failed to list the mods of %s (exit %d)" % (ksp, out.returncode))
+    installed = {}
+    for line in out.stdout.splitlines():
+        words = line.split()
+        if len(words) >= 3 and len(words[0]) == 1 and words[0] != "A":
+            installed[words[1]] = without_epoch(words[2])
+    return installed
 
 
 def run_ckan(command):
@@ -689,6 +721,11 @@ class Group:
         """Our mods, those of every install: a setup takes out of GameData those its install leaves out."""
         return [m for install in self.installs for m in self.mods(install) if m["source"] == "github"]
 
+    def listed_by_ckan(self):
+        """The CKAN identifiers of the mods of every install: a setup takes out of GameData those its install leaves
+        out, or wants at another version."""
+        return sorted({m["id"] for install in self.installs for m in self.mods(install) if m["source"] == "ckan"})
+
     def describe(self, installs, options):
         """What a setup will put into GameData for each install, for the confirmation."""
         lines = []
@@ -711,7 +748,7 @@ class Group:
                 raise SystemExit("GameData does not match %s: %s" % (self.installs[install], "; ".join(problems)))
             say("GameData holds our mods as %s lists them (CKAN's are not checked)" % self.installs[install])
         else:
-            install_mods(ksp, wanted, self.ours(), options.from_github, options.ckan)
+            install_mods(ksp, wanted, self.ours(), options.from_github, options.ckan, self.listed_by_ckan())
 
     def put_games(self, ksp):
         """Step 1 of a _setup: each game, its persistent.sfs from its first provided save, the provided saves and the

@@ -5,15 +5,18 @@ Part of [No More Workarounds](../../../README.md#ground), [Ground](../../../docs
 ([filtered](../../common/ground/README.md)), without this fix and with it.
 
 The pages revised to the model of the scripts are played from [`automation/`](automation), on stock and with this mod
-as installed, and on Real Solar System the same:
+as installed, and the same under Kopernicus and on Real Solar System:
 
-- [`_setup/setup.py`](automation/_setup/setup.py) makes the sandbox games `terrain` (the four stock worlds) and
-  `terrain-rss` (the Moon and Earth) in the install of `KSPDIR`, and puts into them the saves made by hand and the
-  craft of the flight;
+- [`_setup/setup.py`](automation/_setup/setup.py) makes the sandbox games `terrain` (the four stock worlds),
+  `terrain-kopernicus` (the same worlds under Kopernicus) and `terrain-rss` (the Moon and Earth) in the install of
+  `KSPDIR`, and puts into them the saves made by hand and the craft of the flight;
 - one folder per page, today [`loading/`](automation/loading), [`approach/`](automation/approach),
-  [`switching/`](automation/switching), [`driving/`](automation/driving) and [`flight/`](automation/flight), with four
-  scripts: `setup.py --install stock|fix|rss-stock|rss-fix` (the installs a page is played in; the mods of
-  [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
+  [`switching/`](automation/switching), [`driving/`](automation/driving), [`flight/`](automation/flight) and
+  [`a-landed-craft-reloaded-in-flight/`](automation/a-landed-craft-reloaded-in-flight), with four scripts:
+  `setup.py --install stock|fix|kopernicus-stock|kopernicus-fix|rss-stock|rss-fix` (the installs a page is played
+  in; the mods of [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
+  [`mods-kopernicus-stock.txt`](automation/mods-kopernicus-stock.txt),
+  [`mods-kopernicus-fix.txt`](automation/mods-kopernicus-fix.txt),
   [`mods-rss-stock.txt`](automation/mods-rss-stock.txt) or [`mods-rss-fix.txt`](automation/mods-rss-fix.txt), and
   the [`settings.cfg`](../../settings.cfg) of the tests),
   `run.py` (plays the protocol, prints its raw log), `extract.py` (the tables of the page, as Markdown) and
@@ -113,18 +116,18 @@ launch by the script of [the protocol of the seam](../../../docs/ground/terrain/
 
 ## With Kopernicus
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[Kopernicus](https://github.com/Kopernicus/Kopernicus) and what it requires (Modular Flight Integrator 1.2.10,
-KSPTextureLoader 1.0.36), both instruments, [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
-and this fix at `logLevel = Debug`, or not: each session is here twice, `-without-this-mod` and `-fix`. Read in
-[the non-regression tests on Kopernicus](../../../docs/ground/terrain/README.md#kopernicus).
-
-- The four saves of [the loading protocol](#loading-the-same-save), loaded six times each by
-  `run-loading.py` under Kopernicus release 252, in
-  [`a-landed-craft-reloaded-in-flight/`](non-regression/kopernicus/a-landed-craft-reloaded-in-flight/):
-  `loading-<body>-*`, what the script printed and every line it recorded, one `KSP.log` per session
-  (`loading-without-this-mod.log.gz`, `loading-fix.log.gz`); the screenshots of the tables in
-  [`docs/ground/terrain/imgs/non-regression/kopernicus/a-landed-craft-reloaded-in-flight/`](../../../docs/ground/terrain/imgs/non-regression/kopernicus/a-landed-craft-reloaded-in-flight).
+The saves of [the loading protocol](#loading-the-same-save) on the four stock worlds, copied as
+[`terrain-a-landed-craft-reloaded-in-flight-kerbin`](non-regression/kopernicus/a-landed-craft-reloaded-in-flight/terrain-a-landed-craft-reloaded-in-flight-kerbin.sfs.zip),
+[`-mun`](non-regression/kopernicus/a-landed-craft-reloaded-in-flight/terrain-a-landed-craft-reloaded-in-flight-mun.sfs.zip),
+[`-minmus`](non-regression/kopernicus/a-landed-craft-reloaded-in-flight/terrain-a-landed-craft-reloaded-in-flight-minmus.sfs.zip)
+and [`-gilly`](non-regression/kopernicus/a-landed-craft-reloaded-in-flight/terrain-a-landed-craft-reloaded-in-flight-gilly.sfs.zip).
+Each loaded six times by [`a-landed-craft-reloaded-in-flight/run.py`](automation/a-landed-craft-reloaded-in-flight/run.py)
+under Kopernicus release 252, without this mod (`reloads-kopernicus-stock`) and with it as installed
+(`reloads-kopernicus-fix`). Read in
+[Kopernicus: a landed craft reloaded in flight](../../../docs/ground/terrain/non-regression/kopernicus/a-landed-craft-reloaded-in-flight.md),
+which tells how to play, extract and validate them. In
+[`non-regression/kopernicus/a-landed-craft-reloaded-in-flight/`](non-regression/kopernicus/a-landed-craft-reloaded-in-flight/),
+the raw log of each run (`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
 ## With Deferred
 

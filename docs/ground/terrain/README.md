@@ -130,8 +130,8 @@ over 116.0 mm (median) without this fix and 0.079 mm with it.
 
 **A landed craft reloaded in flight: checked, no problem.** Kopernicus places the floating origin from the
 craft's orbit when a landed craft is reloaded in flight, which stock does not. Over six loads, on four
-bodies, the ground under the capsule spreads over up to 141 mm without this fix and 0.019 mm with it;
-watched by eye, nothing moves with this fix as the flight loads.
+bodies, the ground under the capsule spreads over up to 49 mm without this fix and 0.034 mm with it,
+and the capsule, which pops up by up to 749 mm as the flight loads without it, rises by 0.044 mm at most.
 
 **→ Full chapter: [Kopernicus: a landed craft reloaded in flight](non-regression/kopernicus/a-landed-craft-reloaded-in-flight.md)**
 
