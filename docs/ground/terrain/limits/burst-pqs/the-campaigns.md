@@ -41,9 +41,9 @@ builds on KSP alone, with the same Kopernicus: two codes, written apart, place t
 [The approach protocol](../../checking/approach.md), six trips: ground under the craft 21.6 to
 25.0 on KSP + KSPCF, 0.028 at most with BurstPQS, 0.007 with this fix.
 [The switching protocol](../../checking/switching.md), six rounds: 143.2, then 0.003 (0.005 with this fix).
-[The driving protocol](../../checking/driving-protocol.md), on the grass: at a move of the world,
-*Difference* changes by +51.4 and −48.8 on KSP + KSPCF, by +0.26 and +0.47 with BurstPQS (+0.22, +0.46
-with this fix). [The flight protocol](../../checking/flight.md#the-protocol), the step between cousins
+[The driving protocol](../../checking/driving.md), on the grass, in its earlier form (the lines before and
+after a move read a few metres apart): at a move of the world, *Difference* changes by +51.4 and −48.8
+on KSP + KSPCF, by +0.26 and +0.47 with BurstPQS (+0.22, +0.46 with this fix). [The flight protocol](../../checking/flight.md#the-protocol), the step between cousins
 one at least built in flight, median / 90th percentile / largest: 0.069 / 0.231 / 1.032 with BurstPQS
 (0.070 / 0.225 / 0.997 with this fix), against 6.740 / 19.981 / 33.585 on stock in the published series.
 The seams protocol found no step of 50 mm or more between two subdivision levels in 300 reverts, the

@@ -108,12 +108,10 @@ for case, trials in [("probe", 3), ("leg-kerbin", 3), ("lander", 3), ("lander-dr
 
 # The ground, the statics and the scatter: what Terrain Precision Fix published, in stock KSP only (the tests on
 # Real Solar System, Kerbal Konstructs, Parallax or BurstPQS need those mods).
-TERRAIN = "ground/terrain/automation/"
 STATICS = "ground/statics/automation/"
 SCATTER = "ground/scatter/automation/"
 # The loading of the same save: the group terrain, with its _setup (without --folder).
 TESTS += [
-    ("ground", "terrain-driving", TERRAIN + "run-driving.py", "--moves 3 " + K),
     ("ground", "rocs-loading", "common/automation/run-loading.py", "--save roc-mune-jeb --loads 6 " + K),
     ("ground", "statics-runway", STATICS + "run-runway.py", "--loads 6 " + K),
     ("ground", "scatter-loading-kerbin", SCATTER + "run-scatter-loading.py", "--save reference-kerbin --loads 12 " + K),

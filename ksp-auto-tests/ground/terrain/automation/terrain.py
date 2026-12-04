@@ -43,8 +43,10 @@ RSS_WORLDS = ["moon", "earth"]
 # it. Each page has its own.
 PROVIDED = {
     "terrain": [checking("loading", "terrain-loading-" + s) for s in STOCK_WORLDS] +
-               [checking("approach", "terrain-approach"), checking("switching", "terrain-switching")],
-    "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS],
+               [checking("approach", "terrain-approach"), checking("switching", "terrain-switching"),
+                checking("driving", "terrain-driving-kerbin")],
+    "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS] +
+                   [checking("driving", "terrain-driving-earth")],
 }
 # The saves each page loads, by install: a page is played in these installs alone.
 SAVES = {
@@ -54,6 +56,8 @@ SAVES = {
                 "rss-fix": ["terrain-loading-" + s for s in RSS_WORLDS]},
     "approach": {"stock": ["terrain-approach"], "fix": ["terrain-approach"]},
     "switching": {"stock": ["terrain-switching"], "fix": ["terrain-switching"]},
+    "driving": {"stock": ["terrain-driving-kerbin"], "fix": ["terrain-driving-kerbin"],
+                "rss-stock": ["terrain-driving-earth"], "rss-fix": ["terrain-driving-earth"]},
     # Launched from the Vehicle Assembly Building, not loaded: loaded on the launchpad from a save, the same craft flew
     # a lower curve than launched, and on Earth hit the coast in three flights out of eight.
     "flight": {"stock": [], "fix": [], "rss-stock": [], "rss-fix": []},

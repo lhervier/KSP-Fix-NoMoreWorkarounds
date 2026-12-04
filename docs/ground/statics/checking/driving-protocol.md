@@ -8,9 +8,8 @@ one single flight. The columns it fills are in
 [its window](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/the-window.md). The protocol is the same
 without this fix and with it.
 
-It joins two other protocols. [The protocol: driving on while the world moves](../../terrain/checking/driving-protocol.md)
-reads the grass under a rover across a move of the world; its two instruments and the way it tells a
-move from what a few metres do are the same here.
+It joins two other protocols. [Checking the ground: driving on while the world moves](../../terrain/checking/driving.md)
+reads the grass under a rover across a move of the world; its two instruments are the same here.
 [The protocol: a runway and the ground beside it](loading-protocol.md)
 reads the deck and the grass at every loading, with two craft.
 
@@ -66,8 +65,8 @@ edge, in the way. Stop, put the brakes on, and save once.
 ## The protocol
 
 Load the save and **do not change scene again** — no save, no load, no trip back to the space centre.
-Every record is taken in both windows, Diag TerrainHeight's and Diag FloatingOrigin's, as in
-[the driving protocol](../../terrain/checking/driving-protocol.md#two-instruments).
+Every record is taken in both windows, Diag TerrainHeight's and Diag FloatingOrigin's, without moving in between,
+as in [the driving protocol of the ground](../../terrain/checking/driving.md#the-protocol).
 
 Then, for each move of the world:
 
@@ -110,8 +109,8 @@ in the one flight the save opened.
 
 **At each spot, read the change across the move** — the mean of its lines after the move minus the mean
 of its lines before — **against the spread of its lines on either side.** A spot counts when the change
-is at least three times that spread, as in
-[the driving protocol](../../terrain/checking/driving-protocol.md#what-the-three-lines-are-worth).
+is at least three times that spread: below that, a few metres change the reading nearly as much as the move
+does, and the move cannot be told apart.
 
 **Then read the two spots together.** If the runway only follows the ground, the deck and the grass move
 by the same amount, and the step between them — **Difference** at P minus **Difference** at G — stays

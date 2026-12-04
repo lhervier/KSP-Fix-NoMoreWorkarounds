@@ -34,7 +34,7 @@ or sinks at each load, or a terrain this fix leaves alone, with one safeguard wa
 *The test.* An install with Kopernicus, KSP Community Fixes, Promised Worlds with its Debdeb system, and
 this fix. A craft landed on Gurdamma, whose 580 km radius gives a float the same 62.5 mm step as Kerbin's,
 then one on Axod, flattened at the poles: each loaded six times, as in
-[Checking the ground: loading the same save](../../checking/loading.md#the-craft-over-six-loads), without
+[Checking the ground: loading the same save](../../checking/loading.md#the-protocol), without
 this fix and with it. The log should carry `Gurdamma: terrain placed in double precision` and the same line
 for Axod, and no safeguard warning. Then the same on Gurdamma with `DistanceFactor = 100` in
 `PromisedWorldsSettings.cfg`.

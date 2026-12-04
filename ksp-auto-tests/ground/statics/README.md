@@ -41,7 +41,8 @@ The logs, without this fix (`-stock`) and with it (`-fix`):
 
 ## The protocol of the runway and the grass while the world moves
 
-The install of [The driving protocol](../terrain/README.md#the-driving-protocol): the moves of the origin of
+KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Terrain Height, KSP Diag - Floating
+Origin and KSP-Util-MCPServer, without this fix and with it, at `logLevel = Debug`: the moves of the origin of
 [the protocol of the runway and the grass while the world moves](../../../docs/ground/statics/checking/driving-protocol.md),
 played by its script, [`run-driving-runway.py`](automation/run-driving-runway.py), from
 [`driving-runway-kerbin.sfs.zip`](checking/driving/driving-runway-kerbin.sfs.zip), `Diag2-Rover`

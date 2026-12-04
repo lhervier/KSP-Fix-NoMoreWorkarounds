@@ -51,8 +51,9 @@ The saves:
 - [`reference-kerbin.sfs.zip`](checking/loading/reference-kerbin.sfs.zip) and [`reference-mune.sfs.zip`](checking/loading/reference-mune.sfs.zip)
   — a single Mk1 command pod landed on Kerbin, about 8 km north-west of the KSC, where the scatter is
   grass and trees, and on the Mun, where it is rocks;
-- [`driving-kerbin.sfs.zip`](../terrain/checking/driving/driving-kerbin.sfs.zip) — the rover of
-  [the driving protocol](../terrain/README.md#the-driving-protocol), on the grass south of the runway of the KSC;
+- [`driving-kerbin.sfs.zip`](checking/driving/driving-kerbin.sfs.zip) — the rover of
+  [the driving page of the ground](../../../docs/ground/terrain/checking/driving.md#the-saves), on the grass south of
+  the runway of the KSC;
 - [`cactus-kerbin.sfs.zip`](checking/driving/cactus-kerbin.sfs.zip) — the same rover in a
   desert of Kerbin, 497 m north of a cactus, facing it: the save of the film;
 - [`ref-mune-5km.sfs.zip`](checking/flight/ref-mune-5km.sfs.zip) — a single Mk1 command pod in a circular equatorial

@@ -18,8 +18,8 @@ on Kerbin.
 
 **Why the Moon rather than Earth.** Once the parked craft is unloaded, the rover crosses a move of the
 floating origin every 500 m, at full speed. On Earth, without this fix, the ground under a rover jumps by
-159 to 243 mm at such a move
-([Checking the ground: driving on while the world moves](../../checking/driving.md#on-earth)):
+30 to 376 mm at such a move
+([Checking the ground: driving on while the world moves](../../checking/driving.md#on-earth-in-real-solar-system)):
 a step the rover would take several times per round trip, in the session that has to bring it back to its
 starting spot each time. The bodies of Real Solar System as large as Kerbin, whose float step is Kerbin's
 62.5 mm, are too light to drive on: from 0.15 m/s² on Tethys to 0.36 m/s² on Titania, against 0.49 m/s²

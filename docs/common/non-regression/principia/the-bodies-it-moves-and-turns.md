@@ -53,7 +53,7 @@ Gilly, each loaded six times. Spread over the six loads:
 | Gilly | 0.280 mm | 0.055 mm | 0.264 mm | 0.005 mm |
 
 Without Principia, the same saves spread *Settled* over 43.7, 18.2, 7.3 and 2.3 mm on stock, and over
-0.010 to 0.060 mm with this mod ([Checking the ground: loading the same save](../../../ground/terrain/checking/loading.md#the-craft-over-six-loads)).
+0.010 to 0.060 mm with this mod ([Checking the ground: loading the same save](../../../ground/terrain/checking/loading.md#this-mod-as-installed)).
 On stock, the spread is a draw from load to load: on Gilly, where a float's step is 1.95 mm, the six
 loads of this series happened to fall within 0.28 mm.
 

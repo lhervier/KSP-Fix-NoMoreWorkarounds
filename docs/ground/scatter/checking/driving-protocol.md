@@ -16,8 +16,8 @@ the few metres do.
 
 ## The save
 
-[`driving-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/terrain/checking/driving/driving-kerbin.sfs.zip), the save of
-[the protocol of the ground](../../terrain/checking/driving-protocol.md#the-save): a sandbox game of KSP 1.12.5, a rover alone on the
+[`driving-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/scatter/checking/driving/driving-kerbin.sfs.zip), the rover of
+[Checking the ground: driving on while the world moves](../../terrain/checking/driving.md#the-saves): a sandbox game of KSP 1.12.5, a rover alone on the
 flat grass south of the runway of the KSC, facing due south. The scatter there is grass. Copy it into the
 folder of a sandbox game and load it from that game.
 

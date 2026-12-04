@@ -7,3 +7,4 @@ github  lhervier/KSP-Util-MCPServer      0.1.2
 github  lhervier/KSP-Diag-LandedVessel   0.1.1
 github  lhervier/KSP-Diag-TerrainHeight  0.1.1
 github  lhervier/KSP-Diag-TerrainQuads   0.1.1
+github  lhervier/KSP-Diag-FloatingOrigin 0.1.1

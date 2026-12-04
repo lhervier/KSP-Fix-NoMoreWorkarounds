@@ -68,8 +68,9 @@ made of. In each summary, the first figure is without this fix, the second with 
   **→ Full chapter: [Checking the culprit: switching to a craft far away](checking/switching.md)**
 
 - **Driving on while the world moves**: every 500 m a rover drives, KSP moves the floating origin back onto
-  it, and the ground with it. On stock, the ground under the rover jumps by 26.6 and 24.7 mm on Kerbin and
-  by up to 243 mm on Earth; with this fix, no move stands out from what the few metres driven do.
+  it, and the ground with it. Read on the same spot across three such moves, on stock then with this mod, the
+  ground under the rover jumps by up to 14.9 mm on Kerbin and 375.9 mm on Earth on stock, and stays within
+  0.033 mm and 0.122 mm with this mod.
 
   **→ Full chapter: [Checking the ground: driving on while the world moves](checking/driving.md)**
 

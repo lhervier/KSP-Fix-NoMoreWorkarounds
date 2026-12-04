@@ -34,7 +34,7 @@ on, which only [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-
 reads. That surface was read on Earth in [Real Solar System](../../README.md#non-regression-tests),
 a stock body rebuilt by Kopernicus: Real Solar System's Earth is Kerbin, reconfigured by Kopernicus 248
 to another radius and another terrain. The protocol is the one of
-[Checking the ground: loading the same save](../../checking/loading.md#the-ground-over-six-loads):
+[Checking the ground: loading the same save](../../checking/loading.md#the-protocol):
 one save, loaded six times, with and without this fix. Under the craft, the collision surface spreads
 over 292.3 mm without this fix and 0.283 mm with it, and the craft, loaded again and again with this
 fix, never moved.

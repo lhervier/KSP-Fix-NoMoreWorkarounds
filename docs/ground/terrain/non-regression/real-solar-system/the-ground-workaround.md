@@ -51,7 +51,7 @@ spot under it stays the same, and KSP Diag - Terrain Height reads the same groun
 without this fix, at the three loads where stock's pass moved the craft (`Moving Vessel down` 0.165 and
 0.123 m, `Moving Vessel up` 0.128 m), the height KSP computes reads 73,707.984, 73,707.998 and
 73,707.961 mm, between the 73,707.949 and 73,708.009 mm of two loads it did not touch
-([Checking the ground: loading the same save](../../checking/loading.md#the-ground-over-six-loads)).
+([Checking the ground: loading the same save](../../checking/loading.md#the-moon-and-earth)).
 
 ## Reloading until something happens
 
@@ -145,9 +145,9 @@ the very first load.
 
 **It never sees the ground move under a craft that is already rolling.** Every 500 m a craft travels,
 KSP moves the floating origin back onto it, and stock places the ground under it again, somewhere else.
-On Earth, across such a move, the ground under a rover driving on the grass by the KSC moved by 159 to
-243 mm without this fix, and the rover was seen to jump; with this fix, a move changes nothing
-([Checking the ground: driving on while the world moves](../../checking/driving.md#on-earth)).
+On Earth, across such a move, the ground under a rover driving on the grass by the KSC moved by 30 to
+376 mm without this fix; with this fix, by 0.12 mm at most
+([Checking the ground: driving on while the world moves](../../checking/driving.md#on-earth-in-real-solar-system)).
 The craft does not go off rails there, so the workaround does not run.
 
 ## With this fix

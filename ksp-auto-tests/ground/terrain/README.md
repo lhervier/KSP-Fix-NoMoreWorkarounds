@@ -11,7 +11,7 @@ as installed, and on Real Solar System the same:
   `terrain-rss` (the Moon and Earth) in the install of `KSPDIR`, and puts into them the saves made by hand and the
   craft of the flight;
 - one folder per page, today [`loading/`](automation/loading), [`approach/`](automation/approach),
-  [`switching/`](automation/switching) and [`flight/`](automation/flight), with four
+  [`switching/`](automation/switching), [`driving/`](automation/driving) and [`flight/`](automation/flight), with four
   scripts: `setup.py --install stock|fix|rss-stock|rss-fix` (the installs a page is played in; the mods of
   [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
   [`mods-rss-stock.txt`](automation/mods-rss-stock.txt) or [`mods-rss-fix.txt`](automation/mods-rss-fix.txt), and
@@ -58,43 +58,18 @@ the KSC and a rover 26 m from it: six round trips of the rover in a single fligh
 tells how to play, extract and validate them. In [`checking/approach/`](checking/approach/), the raw log of each run
 (`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
-## The driving protocol
+## Driving on while the world moves
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Terrain Height, KSP Diag
-- Floating Origin and KSP-Util-MCPServer, without this fix and with it, at `logLevel = Debug`: one run of
-three shifts of [the driving protocol](../../../docs/ground/terrain/checking/driving-protocol.md), played by
-its script, [`run-driving.py`](automation/run-driving.py); on Earth, Real Solar System 20.1.3.0 and what
-it requires as well. Each log with this fix holds one line per quad it placed, with how far it was
-moved. Read in
-[Checking the ground: driving on while the world moves](../../../docs/ground/terrain/checking/driving.md).
-
-The saves, [`Diag2-Rover`](checking/driving/Diag2-Rover.craft) alone on the grass south of
-the runway of the KSC, facing due south:
-
-- [`driving-kerbin.sfs.zip`](checking/driving/driving-kerbin.sfs.zip) — on Kerbin;
-- [`driving-earth-rss.sfs.zip`](checking/driving/driving-earth-rss.sfs.zip) — on Earth, by the KSC
-  at Cape Canaveral; it loads only on Real Solar System.
-
-The logs:
-
-- [`driving-stock.log.gz`](checking/driving/driving-stock.log.gz) and
-  [`driving-diag2-fix.log.gz`](checking/driving/driving-diag2-fix.log.gz) — on Kerbin, without this
-  fix and with it; what the script printed in
-  [`driving-stock-script.txt`](checking/driving/driving-stock-script.txt) and
-  [`driving-diag2-fix-script.txt`](checking/driving/driving-diag2-fix-script.txt), and every
-  line it recorded in [`driving-stock-lines.json`](checking/driving/driving-stock-lines.json)
-  and [`driving-diag2-fix-lines.json`](checking/driving/driving-diag2-fix-lines.json).
-- [`driving-earth-rss-stock.log.gz`](checking/driving/driving-earth-rss-stock.log.gz) and
-  [`driving-earth-rss-diag2-fix.log.gz`](checking/driving/driving-earth-rss-diag2-fix.log.gz) — on
-  Earth, the same; what the script printed in
-  [`driving-earth-rss-stock-script.txt`](checking/driving/driving-earth-rss-stock-script.txt)
-  and [`driving-earth-rss-diag2-fix-script.txt`](checking/driving/driving-earth-rss-diag2-fix-script.txt),
-  and every line it recorded in
-  [`driving-earth-rss-stock-lines.json`](checking/driving/driving-earth-rss-stock-lines.json)
-  and [`driving-earth-rss-diag2-fix-lines.json`](checking/driving/driving-earth-rss-diag2-fix-lines.json).
-- [`driving-earth-rss-stock-1.log.gz`](checking/driving/driving-earth-rss-stock-1.log.gz) and
-  [`driving-earth-rss-stock-2.log.gz`](checking/driving/driving-earth-rss-stock-2.log.gz) — two
-  earlier runs on Earth without this fix, played by hand and watched, where the rover was seen to jump.
+[`Diag2-Rover`](checking/driving/Diag2-Rover.craft) alone on the grass south of the runway of the KSC, facing due
+south: [`terrain-driving-kerbin.sfs.zip`](checking/driving/terrain-driving-kerbin.sfs.zip) on Kerbin,
+[`terrain-driving-earth.sfs.zip`](checking/driving/terrain-driving-earth.sfs.zip) on Earth, by the KSC at Cape
+Canaveral (it loads only on Real Solar System). Three shifts of the floating origin in one drive, the ground read on
+one spot before each and on that same spot after it, by [`driving/run.py`](automation/driving/run.py), on stock
+(`shifts-kerbin-stock`, `shifts-earth-rss-stock`) and with this mod as installed (`shifts-kerbin-fix`,
+`shifts-earth-rss-fix`). Read in
+[Checking the ground: driving on while the world moves](../../../docs/ground/terrain/checking/driving.md), which tells
+how to play, extract and validate them. In [`checking/driving/`](checking/driving/), the raw log of each run (`.txt`)
+and the `KSP.log` of its session (`.log.gz`).
 
 ## In flight
 
