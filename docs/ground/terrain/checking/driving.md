@@ -27,7 +27,7 @@ which plays the protocol — and this mod, or not; on Earth,
 
 ## The saves
 
-[`Diag2-Rover`](../../../../ksp-auto-tests/ground/terrain/checking/driving/Diag2-Rover.craft), a crewed rover on four
+`Diag2-Rover`, a crewed rover on four
 wheels, with batteries and solar panels to recharge them, alone on the grass south of the runway of the KSC, facing
 due south, no target set:
 
@@ -38,11 +38,6 @@ due south, no target set:
 **The rover is alone, and has to be.** While another landed craft is loaded nearby, the game does not move the world
 at all, however far the rover drives; it only catches up when that craft is unloaded, 2500 m away
 ([Diag FloatingOrigin, a rover near a parked craft](https://github.com/lhervier/KSP-Diag-FloatingOrigin/blob/main/docs/the-measurements-parked-craft.md)).
-
-To make your own, copy the craft into the `Ships/SPH` folder of a sandbox game, launch it from the Spaceplane Hangar
-onto the runway, and drive due south until it is off the runway and on the grass. Stop, put the brakes on, and save
-once. Real Solar System keeps the origin of the world from moving while a craft rolls on the runway of the KSC: the
-whole drive is on the grass.
 
 ## The protocol
 

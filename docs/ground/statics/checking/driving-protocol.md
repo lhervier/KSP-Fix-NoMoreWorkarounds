@@ -43,7 +43,7 @@ move, where the script, parking on the same spots, finds no change at all.
 ## The save
 
 [`driving-runway-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/driving/driving-runway-kerbin.sfs.zip) holds
-[`Diag2-Rover`](../../../../ksp-auto-tests/ground/terrain/checking/driving/Diag2-Rover.craft) alone, on the grass by the
+[`Diag2-Rover`](../../../../ksp-auto-tests/ground/statics/checking/driving/Diag2-Rover.craft) alone, on the grass by the
 north edge of the runway of the KSC, near its western end, at latitude −0.0416°, longitude −74.7263°,
 facing east. No target is set.
 

@@ -63,7 +63,7 @@ of the assembly is set to that of the release
 ([`rss-20.1.3-without-its-runway-fix.diff`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/rss-20.1.3-without-its-runway-fix.diff)).
 
 The craft is the rover of the driving protocol,
-[`Diag2-Rover.craft`](../../../../../ksp-auto-tests/ground/terrain/checking/driving/Diag2-Rover.craft), twice. In a new
+[`Diag2-Rover.craft`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/Diag2-Rover.craft), twice. In a new
 sandbox game, at noon at Cape Canaveral:
 
 1. a first rover, launched from the SPH onto the runway, is driven to the edge between `End09` and
