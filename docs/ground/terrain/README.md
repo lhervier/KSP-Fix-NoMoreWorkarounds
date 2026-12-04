@@ -154,8 +154,8 @@ the ground under the parked capsule comes back within 0.049 mm with this fix, ag
 
 **Switching to a craft left parked, on the Moon: checked, no problem.** Switched to from 3 km away, a craft
 left parked is loaded again and handed back to physics, where Real Solar System's ground workaround runs.
-Over six switches, the capsule came to rest within 0.380 mm with this fix, 0.494 mm with the workaround
-built out, against 132.0 mm without this fix; the workaround never moved it.
+Over six switches, the ground under the capsule comes back within 0.045 mm with this fix, against 75.7 mm
+without it; the workaround never moved it.
 
 **→ Full chapter: [Real Solar System: switching to a craft left parked, on the Moon](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon.md)**
 

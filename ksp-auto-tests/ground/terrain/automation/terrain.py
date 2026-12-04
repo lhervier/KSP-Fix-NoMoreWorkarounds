@@ -54,6 +54,8 @@ RELOADED = "a-landed-craft-reloaded-in-flight"
 WORKAROUND = "the-ground-workaround"
 # The non-regression test of the approach protocol on the Moon of Real Solar System, its rover set for the low gravity.
 PARKED = "coming-back-to-a-craft-left-parked-on-the-moon"
+# The non-regression test of the switching protocol on the Moon of Real Solar System, the capsule 3 km away, unloaded.
+SWITCHED = "switching-to-a-craft-left-parked-on-the-moon"
 
 # The saves no script makes, by game; the first of each is a sandbox save, the persistent.sfs of the game is made from
 # it. Each page has its own.
@@ -65,7 +67,8 @@ PROVIDED = {
                    [checking("driving", "terrain-driving-earth")] +
                    [non_regression("real-solar-system", WORKAROUND, "terrain-%s-%s" % (WORKAROUND, s))
                     for s in RSS_WORLDS] +
-                   [non_regression("real-solar-system", PARKED, "terrain-" + PARKED)],
+                   [non_regression("real-solar-system", PARKED, "terrain-" + PARKED),
+                    non_regression("real-solar-system", SWITCHED, "terrain-" + SWITCHED)],
     "terrain-kopernicus": [non_regression("kopernicus", RELOADED, "terrain-%s-%s" % (RELOADED, s))
                            for s in STOCK_WORLDS],
 }
@@ -87,6 +90,7 @@ SAVES = {
     WORKAROUND: {"rss-stock": ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS],
                  "rss-fix": ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS]},
     PARKED: {"rss-stock": ["terrain-" + PARKED], "rss-fix": ["terrain-" + PARKED]},
+    SWITCHED: {"rss-stock": ["terrain-" + SWITCHED], "rss-fix": ["terrain-" + SWITCHED]},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
 CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
@@ -195,6 +199,44 @@ def play_trips(options, save, heading=180.0, speed=15, slow_from=80, home_speed=
         ksptest.wait(4)
         wait_for_digits("terrainheight")
         record(trip, 5)
+    ksptest.finish(options)
+
+
+def play_switches(options, save):
+    """Plays the switching protocol: loads the save again and again (--rounds), which opens on the rover with the
+    capsule as its target, and records in both instruments three seconds after the scene opens (line 1: the capsule
+    packed, or unloaded and nothing to read when it lies beyond 2500 m); then switches to the capsule as the ] key does
+    (as Switch To of the map view does when it is not loaded), waits four seconds and for the digits of both
+    instruments to stop moving, and records again (line 2). One section per line, "round <n> line <k>", with the
+    target and the craft flown. It never saves the game."""
+
+    def record(round_, line):
+        ksptest.section("round %d line %d" % (round_, line))
+        ksptest.read("landedvessel_record")
+        ksptest.read("terrainheight_record")
+        ksptest.entry("flying", ksptest.call("get_state")["vessel"]["name"])
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.open_game(folder)
+    for round_ in range(1, options.rounds + 1):
+        ksptest.section("round %d load" % round_)
+        ksptest.read("load_save", folder=folder, save=save)
+        for instrument in INSTRUMENTS:
+            ksptest.call(instrument + "_clear")
+            ksptest.call(instrument + "_show_window", visible=False)
+        targets = [v for v in ksptest.call("list_vessels") if v["target"]]
+        if len(targets) != 1:
+            raise SystemExit("the save should open with the capsule as the target of the rover")
+        ksptest.entry("target", {"name": targets[0]["name"], "distance": round(targets[0]["distance"], 1)})
+        # Line 1: flying the rover, the capsule held where the save put it.
+        ksptest.wait(3)
+        record(round_, 1)
+        # Line 2: the capsule flown, physics running on it, its digits still.
+        ksptest.call("switch_vessel", vessel=targets[0]["id"])
+        ksptest.wait(4)
+        ksptest.entry("digits", {i: wait_for_digits(i) for i in INSTRUMENTS})
+        record(round_, 2)
     ksptest.finish(options)
 
 
@@ -466,3 +508,115 @@ def extract_trips(raw, log, log_counts=()):
     print(ksptest.table(["trip", "line", "distance (m)", "read"],
                         [[l["trip"], l["line"], "none" if l["distance"] is None else "%.0f" % l["distance"],
                           "yes" if value(l["landed"], "SettledMm") is not None else "no"] for l in found]))
+
+
+def switch_lines(raw):
+    """The lines of the protocol, in order: dicts with round, line, the two records, the craft flown and the target
+    of the round (its name, its distance)."""
+    found, target = [], None
+    for title, entries in ksptest.parse_log(raw):
+        for e in entries:
+            if e["source"] == "target":
+                target = e["data"]
+        match = re.match(r"^round (\d+) line (\d+)$", title or "")
+        if not match:
+            continue
+        line = {"round": int(match.group(1)), "line": int(match.group(2)), "landed": None, "ground": None,
+                "flying": None, "target": target}
+        for e in entries:
+            if e["source"] == "landedvessel_record":
+                line["landed"] = e["data"]
+            elif e["source"] == "terrainheight_record":
+                line["ground"] = e["data"]
+            elif e["source"] == "flying":
+                line["flying"] = e["data"]
+        found.append(line)
+    return found
+
+
+def switch_at(found, round_, line):
+    return next((l for l in found if l["round"] == round_ and l["line"] == line), None)
+
+
+def extract_switches(raw, log, highest=False, log_counts=()):
+    """Prints the Markdown of the switches of play_switches, from its raw log and the KSP.log of its session. First
+    the tables the page shows: the capsule, Moved once the switch has handed it to physics, round by round; the
+    ground, Difference (the collision surface minus the height KSP computes) as the save opens and after the switch;
+    the spreads over the whole series, against the step of a float there. When the capsule is never read as the save
+    opens (unloaded, beyond 2500 m), what line 1 would give is left out. With highest, the capsule's table also gives
+    Highest, how far above where it was handed back it went before coming to rest. Then a section the page does not show, for
+    the non-regression tests only: what KSP.log says of this mod, plus a count per (name, pattern) of log_counts, and
+    each line of the protocol with the craft flown when it was recorded."""
+    found = switch_lines(raw)
+    rounds = sorted({l["round"] for l in found})
+
+    def landed(l, key):
+        return value(l and l["landed"], key)
+
+    def ground(l):
+        return None if l is None else difference(l)
+
+    print("## The capsule (mm)")
+    print()
+    print(ksptest.table(["round", "*Moved*, after the switch"] + (["*Highest*"] if highest else []),
+                        [[r, mm3(landed(switch_at(found, r, 2), "MovedMm"))] +
+                         ([mm3(landed(switch_at(found, r, 2), "HighestMm"))] if highest else []) for r in rounds]))
+    print()
+
+    print("## The ground (mm)")
+    print()
+    # A capsule beyond 2500 m is not loaded as the save opens: line 1 reads nothing, and is left out.
+    opened = any(ground(switch_at(found, r, 1)) is not None for r in rounds)
+    rows = []
+    for r in rounds:
+        before, after = ground(switch_at(found, r, 1)), ground(switch_at(found, r, 2))
+        moved = landed(switch_at(found, r, 2), "MovedMm")
+        gap = "**%s**" % mm3(None if moved is None or after is None else moved - after)
+        rows.append([r, mm3(before), mm3(after), mm3(None if before is None or after is None else after - before),
+                     gap] if opened else [r, mm3(after), gap])
+    print(ksptest.table(["round", "line 1, the save opened", "line 2, after the switch", "across the switch",
+                         "*Moved* minus *Difference*"] if opened else
+                        ["round", "line 2, after the switch", "*Moved* minus *Difference*"], rows))
+    print()
+
+    print("## Over the series")
+    print()
+    firsts = [switch_at(found, r, 1) for r in rounds]
+    seconds = [switch_at(found, r, 2) for r in rounds]
+    rails = [landed(l, "OnRailsMm") for l in found]
+    known = [v for v in rails if v is not None]
+    switch = [abs(ground(b) - ground(a)) for a, b in zip(firsts, seconds)
+              if ground(a) is not None and ground(b) is not None]
+    gap = [landed(b, "MovedMm") - ground(b) for b in seconds
+           if landed(b, "MovedMm") is not None and ground(b) is not None]
+    computed = [value(l["ground"], "ComputedTerrainMm") for l in found]
+
+    def mm(v):
+        return "none" if v is None else "%.3f mm" % v
+
+    print(ksptest.table(["what", "spread"], [
+        ["distance to the centre", "%s km" % format(known[0] / 1e6, ",.1f") if known else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(known[0]) if known else "none"],
+        ["*On rails*, every line read", mm(spread(rails))],
+        ["*Settled*, after the switch", mm(spread([landed(l, "SettledMm") for l in seconds]))]] +
+        ([["*Difference*, the save opened", mm(spread([ground(l) for l in firsts]))]] if opened else []) +
+        [["*Difference*, after the switch", mm(spread([ground(l) for l in seconds]))]] +
+        ([["*Difference*, across the switch, at most", mm(max(switch) if switch else None)]] if opened else []) +
+        [["*Moved* minus *Difference*, after the switch", mm(spread(gap))],
+         ["the height KSP computes, every line read", mm(spread(computed))]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"],
+                        [["Terrain installed", len(ksptest.log_lines(log, TERRAIN_INSTALLED))]] +
+                        [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in log_counts]))
+    print()
+    print("### Lines")
+    print()
+    print(ksptest.table(["round", "line", "target", "distance (m)", "flying", "*Moved*"], [
+        [l["round"], l["line"], (l["target"] or {}).get("name") or "none",
+         "none" if (l["target"] or {}).get("distance") is None else "%.0f" % l["target"]["distance"],
+         l["flying"] or "none", mm3(landed(l, "MovedMm"))] for l in found]))

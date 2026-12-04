@@ -1,0 +1,73 @@
+===== round 1 load =====
+{"t": 60.1, "source": "load_save", "args": {"folder": "terrain-rss", "save": "terrain-switching-to-a-craft-left-parked-on-the-moon"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 1427217.0563717533, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "05e9794a-6c49-40c5-bdbf-8623f7cf0248", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Moon", "latitude": 0.5740526040412881, "longitude": 23.473145648816942, "altitude": 7142.481790762395, "heightFromTerrain": 0.7996985912322998, "surfaceSpeed": 1.966011571388638e-13, "heading": 180.20921470016089, "pitch": 0.691137457743101, "roverHeading": 180.20921470016089, "brakes": true, "lights": true, "gear": false, "sas": false, "speedMode": "Target", "speed": 4.622044731289189, "localTime": 0.40764960051081967, "solarDay": 2563601.1875261916, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}}}}
+{"t": 60.2, "source": "target", "data": {"name": "Capsule-Tank", "distance": 3045.3}}
+===== round 1 line 1 =====
+{"t": 63.2, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 63.3, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 63.3, "source": "flying", "data": "Diag3-Rover"}
+{"t": 88.5, "source": "digits", "data": {"landedvessel": 14.5, "terrainheight": 2.0}}
+===== round 1 line 2 =====
+{"t": 88.6, "source": "landedvessel_record", "data": {"OnRailsMm": 1744212952.8719482, "SettledMm": 1744212952.5967634, "MovedMm": -0.27518486976623535, "HighestMm": 0.006978750228881836}}
+{"t": 88.6, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 7112640.479344642, "ComputedTerrainMm": 7112739.386191824}}
+{"t": 88.6, "source": "flying", "data": "Capsule-Tank"}
+===== round 2 load =====
+{"t": 91.9, "source": "load_save", "args": {"folder": "terrain-rss", "save": "terrain-switching-to-a-craft-left-parked-on-the-moon"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 1427217.0163717533, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "05e9794a-6c49-40c5-bdbf-8623f7cf0248", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Moon", "latitude": 0.5740526040412886, "longitude": 23.473145648816917, "altitude": 7142.4817907626275, "heightFromTerrain": 0.7997289896011353, "surfaceSpeed": 1.4424411304238807e-12, "heading": 180.20921477321636, "pitch": 0.6911325643071361, "roverHeading": 180.20921477321636, "brakes": true, "lights": true, "gear": false, "sas": false, "speedMode": "Target", "speed": 4.6220447312891535, "localTime": 0.40764958501822407, "solarDay": 2563601.1875261916, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}}}}
+{"t": 92.0, "source": "target", "data": {"name": "Capsule-Tank", "distance": 3045.3}}
+===== round 2 line 1 =====
+{"t": 95.1, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 95.1, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 95.1, "source": "flying", "data": "Diag3-Rover"}
+{"t": 153.9, "source": "digits", "data": {"landedvessel": null, "terrainheight": 17.0}}
+===== round 2 line 2 =====
+{"t": 154.0, "source": "landedvessel_record", "data": {"OnRailsMm": 1744212952.8719475, "SettledMm": 1744212952.645993, "MovedMm": -0.22595453262329102, "HighestMm": 0}}
+{"t": 154.0, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 7112640.4999010265, "ComputedTerrainMm": 7112739.385397173}}
+{"t": 154.0, "source": "flying", "data": "Capsule-Tank"}
+===== round 3 load =====
+{"t": 157.3, "source": "load_save", "args": {"folder": "terrain-rss", "save": "terrain-switching-to-a-craft-left-parked-on-the-moon"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 1427217.0163717533, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "05e9794a-6c49-40c5-bdbf-8623f7cf0248", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Moon", "latitude": 0.5740526040412882, "longitude": 23.47314564881692, "altitude": 7142.481790762162, "heightFromTerrain": 0.799733579158783, "surfaceSpeed": 8.819800655941829e-13, "heading": 180.2092152323829, "pitch": 0.6911341852106176, "roverHeading": 180.2092152323829, "brakes": true, "lights": true, "gear": false, "sas": false, "speedMode": "Target", "speed": 4.62204473128914, "localTime": 0.4076495850182242, "solarDay": 2563601.1875261916, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}}}}
+{"t": 157.4, "source": "target", "data": {"name": "Capsule-Tank", "distance": 3045.3}}
+===== round 3 line 1 =====
+{"t": 160.4, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 160.5, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 160.5, "source": "flying", "data": "Diag3-Rover"}
+{"t": 223.6, "source": "digits", "data": {"landedvessel": null, "terrainheight": 21.0}}
+===== round 3 line 2 =====
+{"t": 223.6, "source": "landedvessel_record", "data": {"OnRailsMm": 1744212952.8719478, "SettledMm": 1744212952.886887, "MovedMm": 0.014939308166503906, "HighestMm": 0.03663992881774902}}
+{"t": 223.6, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 7112640.459001763, "ComputedTerrainMm": 7112739.385895198}}
+{"t": 223.7, "source": "flying", "data": "Capsule-Tank"}
+===== round 4 load =====
+{"t": 226.9, "source": "load_save", "args": {"folder": "terrain-rss", "save": "terrain-switching-to-a-craft-left-parked-on-the-moon"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 1427217.0163717533, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "05e9794a-6c49-40c5-bdbf-8623f7cf0248", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Moon", "latitude": 0.5740526040412888, "longitude": 23.473145648816942, "altitude": 7142.481790760765, "heightFromTerrain": 0.7997117638587952, "surfaceSpeed": 8.73090680724366e-13, "heading": 180.20921255364513, "pitch": 0.6911418584422435, "roverHeading": 180.20921255364513, "brakes": true, "lights": true, "gear": false, "sas": false, "speedMode": "Target", "speed": 4.622044731289203, "localTime": 0.4076495850182242, "solarDay": 2563601.1875261916, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}}}}
+{"t": 227.0, "source": "target", "data": {"name": "Capsule-Tank", "distance": 3045.3}}
+===== round 4 line 1 =====
+{"t": 230.1, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 230.1, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 230.1, "source": "flying", "data": "Diag3-Rover"}
+{"t": 272.3, "source": "digits", "data": {"landedvessel": null, "terrainheight": 2.0}}
+===== round 4 line 2 =====
+{"t": 272.3, "source": "landedvessel_record", "data": {"OnRailsMm": 1744212952.8719497, "SettledMm": 1744212952.835124, "MovedMm": -0.03682565689086914, "HighestMm": 0.051427602767944336}}
+{"t": 272.3, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 7112640.5008398, "ComputedTerrainMm": 7112739.386881236}}
+{"t": 272.4, "source": "flying", "data": "Capsule-Tank"}
+===== round 5 load =====
+{"t": 275.7, "source": "load_save", "args": {"folder": "terrain-rss", "save": "terrain-switching-to-a-craft-left-parked-on-the-moon"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 1427217.0163717533, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "05e9794a-6c49-40c5-bdbf-8623f7cf0248", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Moon", "latitude": 0.5740526040412888, "longitude": 23.47314564881692, "altitude": 7142.481790762162, "heightFromTerrain": 0.7997281551361084, "surfaceSpeed": 1.5738724593666465e-12, "heading": 180.2092126154764, "pitch": 0.6911383631272151, "roverHeading": 180.2092126154764, "brakes": true, "lights": true, "gear": false, "sas": false, "speedMode": "Target", "speed": 4.622044731288861, "localTime": 0.407649585018224, "solarDay": 2563601.1875261916, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}}}}
+{"t": 275.8, "source": "target", "data": {"name": "Capsule-Tank", "distance": 3045.3}}
+===== round 5 line 1 =====
+{"t": 278.9, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 278.9, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 278.9, "source": "flying", "data": "Diag3-Rover"}
+{"t": 321.4, "source": "digits", "data": {"landedvessel": null, "terrainheight": 2.0}}
+===== round 5 line 2 =====
+{"t": 321.4, "source": "landedvessel_record", "data": {"OnRailsMm": 1744212952.871948, "SettledMm": 1744212952.6918771, "MovedMm": -0.1800708770751953, "HighestMm": 0}}
+{"t": 321.4, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 7112640.474427259, "ComputedTerrainMm": 7112739.370173076}}
+{"t": 321.5, "source": "flying", "data": "Capsule-Tank"}
+===== round 6 load =====
+{"t": 324.8, "source": "load_save", "args": {"folder": "terrain-rss", "save": "terrain-switching-to-a-craft-left-parked-on-the-moon"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 1427217.0163717533, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "05e9794a-6c49-40c5-bdbf-8623f7cf0248", "name": "Diag3-Rover", "situation": "LANDED", "packed": false, "body": "Moon", "latitude": 0.5740526040412888, "longitude": 23.473145648816914, "altitude": 7142.481790763559, "heightFromTerrain": 0.7997318506240845, "surfaceSpeed": 1.1315518554600522e-12, "heading": 180.20921553005803, "pitch": 0.6911326949766334, "roverHeading": 180.20921553005803, "brakes": true, "lights": true, "gear": false, "sas": false, "speedMode": "Target", "speed": 4.622044731289043, "localTime": 0.4076495850182241, "solarDay": 2563601.1875261916, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}}}}
+{"t": 324.9, "source": "target", "data": {"name": "Capsule-Tank", "distance": 3045.3}}
+===== round 6 line 1 =====
+{"t": 327.9, "source": "landedvessel_record", "data": {"OnRailsMm": null, "SettledMm": null, "MovedMm": null, "HighestMm": null}}
+{"t": 327.9, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": null, "ComputedTerrainMm": null}}
+{"t": 327.9, "source": "flying", "data": "Diag3-Rover"}
+{"t": 339.5, "source": "digits", "data": {"landedvessel": 2.0, "terrainheight": 2.0}}
+===== round 6 line 2 =====
+{"t": 339.6, "source": "landedvessel_record", "data": {"OnRailsMm": 1744212952.8719482, "SettledMm": 1744212953.1786802, "MovedMm": 0.3067319393157959, "HighestMm": 0.3122856616973877}}
+{"t": 339.6, "source": "terrainheight_record", "data": {"CollisionSurfaceMm": 7112640.455854591, "ComputedTerrainMm": 7112739.386181813}}
+{"t": 339.6, "source": "flying", "data": "Capsule-Tank"}
+===== end =====

@@ -20,44 +20,13 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import terrain  # noqa: E402
-from terrain import ksptest  # noqa: E402
-
-
-def record(round_, line):
-    """One line of the protocol: Record in both instruments, and the craft flown."""
-    ksptest.section("round %d line %d" % (round_, line))
-    ksptest.read("landedvessel_record")
-    ksptest.read("terrainheight_record")
-    ksptest.entry("flying", ksptest.call("get_state")["vessel"]["name"])
 
 
 def main():
     parser = terrain.GROUP.run_arguments(__doc__.splitlines()[0], "switching")
     parser.add_argument("--rounds", type=int, default=6, help="how many rounds")
     options = parser.parse_args()
-
-    ksptest.begin(options)
-    folder = terrain.GROUP.folder(options)
-    ksptest.open_game(folder)
-    for round_ in range(1, options.rounds + 1):
-        ksptest.section("round %d load" % round_)
-        ksptest.read("load_save", folder=folder, save=terrain.SAVES["switching"][options.install][0])
-        for instrument in terrain.INSTRUMENTS:
-            ksptest.call(instrument + "_clear")
-            ksptest.call(instrument + "_show_window", visible=False)
-        targets = [v for v in ksptest.call("list_vessels") if v["target"]]
-        if len(targets) != 1:
-            raise SystemExit("the save should open with the capsule as the target of the rover")
-        ksptest.entry("target", {"name": targets[0]["name"], "distance": round(targets[0]["distance"], 1)})
-        # Line 1: flying the rover, the capsule packed, held where the save put it.
-        ksptest.wait(3)
-        record(round_, 1)
-        # Line 2: the capsule flown, physics running on it, its digits still.
-        ksptest.call("switch_vessel", vessel=targets[0]["id"])
-        ksptest.wait(4)
-        ksptest.entry("digits", {i: terrain.wait_for_digits(i) for i in terrain.INSTRUMENTS})
-        record(round_, 2)
-    ksptest.finish(options)
+    terrain.play_switches(options, terrain.SAVES["switching"][options.install][0])
 
 
 if __name__ == "__main__":

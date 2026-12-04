@@ -13,8 +13,9 @@ as installed, and the same under Kopernicus and on Real Solar System:
 - one folder per page, today [`loading/`](automation/loading), [`approach/`](automation/approach),
   [`switching/`](automation/switching), [`driving/`](automation/driving), [`flight/`](automation/flight) and
   [`a-landed-craft-reloaded-in-flight/`](automation/a-landed-craft-reloaded-in-flight),
-  [`the-ground-workaround/`](automation/the-ground-workaround) and
-  [`coming-back-to-a-craft-left-parked-on-the-moon/`](automation/coming-back-to-a-craft-left-parked-on-the-moon), with
+  [`the-ground-workaround/`](automation/the-ground-workaround),
+  [`coming-back-to-a-craft-left-parked-on-the-moon/`](automation/coming-back-to-a-craft-left-parked-on-the-moon) and
+  [`switching-to-a-craft-left-parked-on-the-moon/`](automation/switching-to-a-craft-left-parked-on-the-moon), with
   four scripts:
   `setup.py --install stock|fix|kopernicus-stock|kopernicus-fix|rss-stock|rss-fix` (the installs a page is played
   in; the mods of [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
@@ -234,32 +235,12 @@ without this mod (`trips-rss-stock`) and with it as installed (`trips-rss-fix`).
 which tells how to play, extract and validate them. In [`non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/), the raw log of each run (`.txt`) and the
 `KSP.log` of its session (`.log.gz`).
 
-[The switching protocol](../../../docs/ground/terrain/checking/switching.md#the-protocol) on the Moon, the switch
-made as the map view's *Switch To* does, with both instruments and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added, read in
-[Switching to a craft left parked, on the Moon](../../../docs/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon.md):
-
-- [`switch-moon-rss.sfs.zip`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-rss.sfs.zip) —
-  the two craft of `terrain-coming-back-to-a-craft-left-parked-on-the-moon.sfs`, the rover driven about 3 km due south, flown, the capsule its
-  target. Six switches by
-  [`run-switching.py`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/run-switching.py)
-  `--save switch-moon-rss --rounds 6 --scene-shots`, in each of the three sessions below.
-- [`switch-moon-without-this-mod.log.gz`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-without-this-mod.log.gz) —
-  without this fix; what the script printed in
-  [`switch-moon-without-this-mod-script.txt`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-without-this-mod-script.txt),
-  and every line it recorded in
-  [`switch-moon-without-this-mod-lines.json`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-without-this-mod-lines.json).
-- [`switch-moon-fix.log.gz`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix.log.gz) —
-  the same with this fix; what the script printed in
-  [`switch-moon-fix-script.txt`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-script.txt),
-  and every line it recorded in
-  [`switch-moon-fix-lines.json`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-lines.json).
-- [`switch-moon-fix-workaround-built-out.log.gz`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-workaround-built-out.log.gz) —
-  the same with this fix, Real Solar System built with the change
-  [`rss-20.1.3-without-its-ground-workaround.diff`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/rss-20.1.3-without-its-ground-workaround.diff);
-  what the script printed in
-  [`switch-moon-fix-workaround-built-out-script.txt`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-workaround-built-out-script.txt),
-  and every line it recorded in
-  [`switch-moon-fix-workaround-built-out-lines.json`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-workaround-built-out-lines.json).
-- The screenshots of the tables, and of the scene after each switch, in
-  [`docs/ground/terrain/imgs/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/`](../../../docs/ground/terrain/imgs/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon).
+The same two craft, the rover driven about 3 km due south, flown, the capsule its target, too far away to be loaded,
+the capsule switched to once with this mod and left to settle, then the rover switched back to and saved:
+[`terrain-switching-to-a-craft-left-parked-on-the-moon`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/terrain-switching-to-a-craft-left-parked-on-the-moon.sfs.zip).
+Six rounds, each loading the save, then switching to the capsule as the map view's *Switch To* does, by
+[`switching-to-a-craft-left-parked-on-the-moon/run.py`](automation/switching-to-a-craft-left-parked-on-the-moon/run.py),
+without this mod (`switches-rss-stock`) and with it as installed (`switches-rss-fix`). Read in
+[Real Solar System: switching to a craft left parked, on the Moon](../../../docs/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon.md),
+which tells how to play, extract and validate them. In [`non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/), the raw log of each run (`.txt`) and the
+`KSP.log` of its session (`.log.gz`).
