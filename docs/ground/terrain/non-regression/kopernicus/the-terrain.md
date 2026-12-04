@@ -16,7 +16,7 @@ Diag - Scatter also logs, at every load, the distance from the centre of Kerbin 
 each terrain quad around the kerbal — the very number this fix places. On Kopernicus 1.12.1.247 with the
 collider patch, over the six loads of each install, for the 173 quads present in all six of them
 ([the logs](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders), files
-`collider-stock-load*.log` and `collider-tpf-load*.log`):
+`collider-stock-load*.log.gz` and `collider-fix-load*.log.gz`):
 
 | install | spread of a quad's height over six loads, median | at worst |
 |---|---|---|
@@ -31,13 +31,12 @@ body, Kopernicus leaves the quads hanging in the frame this fix computes.
 
 The readings above are the position the quads are placed at — the cause — not the surface a craft rests
 on, which only [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight)
-reads. That surface was read on Earth in [Real Solar System](../../README.md#non-regression-tests),
-a stock body rebuilt by Kopernicus: Real Solar System's Earth is Kerbin, reconfigured by Kopernicus 248
-to another radius and another terrain. The protocol is the one of
-[Checking the ground: loading the same save](../../checking/loading.md#the-protocol):
-one save, loaded six times, with and without this fix. Under the craft, the collision surface spreads
-over 292.3 mm without this fix and 0.283 mm with it, and the craft, loaded again and again with this
-fix, never moved.
+reads. That surface is read on Earth in Real Solar System, a stock body rebuilt by Kopernicus: Real
+Solar System's Earth is Kerbin, reconfigured by Kopernicus 248 to another radius and another terrain.
+[Checking the ground: loading the same save](../../checking/loading.md#what-the-measurements-say) loads one
+save there six times, with and without this fix. Under the craft, the collision surface spreads over
+821.8 mm without this fix and 0.208 mm with it; with this fix the craft comes to rest within 0.376 mm,
+and KSP never has to move it.
 
 ## Read in the source
 
