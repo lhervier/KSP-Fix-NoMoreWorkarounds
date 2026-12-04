@@ -52,6 +52,8 @@ RELOADED = "a-landed-craft-reloaded-in-flight"
 # The non-regression test of Real Solar System's ground workaround: the saves of the loading page, copied under its own
 # name, the craft on Earth set from PRELAUNCH to LANDED, the situation in which the workaround runs.
 WORKAROUND = "the-ground-workaround"
+# The non-regression test of the approach protocol on the Moon of Real Solar System, its rover set for the low gravity.
+PARKED = "coming-back-to-a-craft-left-parked-on-the-moon"
 
 # The saves no script makes, by game; the first of each is a sandbox save, the persistent.sfs of the game is made from
 # it. Each page has its own.
@@ -62,7 +64,8 @@ PROVIDED = {
     "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS] +
                    [checking("driving", "terrain-driving-earth")] +
                    [non_regression("real-solar-system", WORKAROUND, "terrain-%s-%s" % (WORKAROUND, s))
-                    for s in RSS_WORLDS],
+                    for s in RSS_WORLDS] +
+                   [non_regression("real-solar-system", PARKED, "terrain-" + PARKED)],
     "terrain-kopernicus": [non_regression("kopernicus", RELOADED, "terrain-%s-%s" % (RELOADED, s))
                            for s in STOCK_WORLDS],
 }
@@ -83,6 +86,7 @@ SAVES = {
                "kopernicus-fix": ["terrain-%s-%s" % (RELOADED, s) for s in STOCK_WORLDS]},
     WORKAROUND: {"rss-stock": ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS],
                  "rss-fix": ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS]},
+    PARKED: {"rss-stock": ["terrain-" + PARKED], "rss-fix": ["terrain-" + PARKED]},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
 CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
@@ -135,6 +139,62 @@ def play_loads(options, saves):
             ksptest.entry("digits", {i: wait_for_digits(i) for i in INSTRUMENTS})
             for instrument in INSTRUMENTS:
                 ksptest.read(instrument + "_record")
+    ksptest.finish(options)
+
+
+def play_trips(options, save, heading=180.0, speed=15, slow_from=80, home_speed=5):
+    """Plays the approach protocol in one single flight: loads the save once, the rover beside the parked craft, which
+    is its target, and drives round trips (--trips): away along heading at speed (m/s) until the game unloads the
+    craft, then back until physics takes it over again, the last slow_from metres at home_speed onto its starting spot.
+    Records in both instruments at the five lines of each trip, one section per line, "trip <n> line <k>", with the
+    distance to the craft. Infinite Electricity is turned on for the rover. It never saves the game."""
+    away, back = heading, (heading + 180) % 360
+
+    def distance_to_target():
+        return [v for v in ksptest.call("list_vessels") if v["target"]][0]["distance"]
+
+    def record(trip, line):
+        ksptest.section("trip %d line %d" % (trip, line))
+        ksptest.read("landedvessel_record")
+        ksptest.read("terrainheight_record")
+        ksptest.entry("distance", round(distance_to_target(), 1))
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.open_game(folder)
+    ksptest.section("load")
+    ksptest.read("load_save", folder=folder, save=save)
+    ksptest.call("set_cheats", infinite_electricity=True)
+    for instrument in INSTRUMENTS:
+        ksptest.call(instrument + "_clear")
+        ksptest.call(instrument + "_show_window", visible=False)
+    rover = ksptest.call("get_state")["vessel"]
+    home = (rover["latitude"], rover["longitude"])
+    ksptest.wait(5)
+
+    for trip in range(1, options.trips + 1):
+        # Line 1: beside the craft.
+        wait_for_digits("terrainheight")
+        record(trip, 1)
+        # Line 2: past 350 m, the craft packed again.
+        ksptest.call("drive", heading=away, speed=speed, distance=700)
+        ksptest.wait(2)
+        record(trip, 2)
+        # Line 3: past 2500 m, the craft unloaded.
+        ksptest.call("drive", heading=away, speed=speed, distance=1900)
+        ksptest.wait(2)
+        record(trip, 3)
+        # Turn round beyond 3 km. Line 4: back under 2250 m, the craft loaded again, still packed.
+        ksptest.call("drive", heading=away, speed=speed, distance=500)
+        ksptest.call("drive", heading=back, speed=speed, distance=distance_to_target() - 2000)
+        ksptest.wait(3)
+        record(trip, 4)
+        # Line 5: back on the starting spot, the craft handed over to physics a few seconds ago.
+        ksptest.call("drive", heading=back, speed=speed, distance=distance_to_target() - slow_from)
+        ksptest.call("drive_to", latitude=home[0], longitude=home[1], speed=home_speed, tolerance=1)
+        ksptest.wait(4)
+        wait_for_digits("terrainheight")
+        record(trip, 5)
     ksptest.finish(options)
 
 
@@ -232,6 +292,9 @@ KOPERNICUS_LOG = [("Kopernicus 252", r"^Kopernicus v1\.0\.252\.0 /"),
 RSS_LOG = [("Real Solar System's workaround ran", r"\[RSS-VGPE\] CheckGroundCollision\(\)"),
            ("terrain placed in double precision", KOPERNICUS_LOG[1][1]),
            ("correction refused", KOPERNICUS_LOG[2][1])]
+# The same, with the moves of that workaround, or of KSP's own pass, written in KSP.log: for the pages that do not
+# load a save at every reading, where moves_by_load does not apply.
+RSS_MOVES_LOG = RSS_LOG[:1] + [("Moving Vessel", r"ground contact! - error\. Moving Vessel")] + RSS_LOG[1:]
 
 
 def extract_loads(raw, log, highest=False, log_counts=()):
@@ -303,3 +366,103 @@ def extract_loads(raw, log, highest=False, log_counts=()):
     print(ksptest.table(["series", "load", "situation", "rest (s)", "moved by KSP"],
                         [[l["series"], l["load"], l["situation"] or "none",
                           "none" if l["rest"] is None else l["rest"], l["moved by KSP"] or "—"] for l in found]))
+
+
+def trip_lines(raw):
+    """The lines of the protocol, in order: dicts with trip, line, the two records and the distance."""
+    found = []
+    for title, entries in ksptest.parse_log(raw):
+        match = re.match(r"^trip (\d+) line (\d+)$", title or "")
+        if not match:
+            continue
+        line = {"trip": int(match.group(1)), "line": int(match.group(2)), "landed": None, "ground": None,
+                "distance": None}
+        for e in entries:
+            if e["source"] == "landedvessel_record":
+                line["landed"] = e["data"]
+            elif e["source"] == "terrainheight_record":
+                line["ground"] = e["data"]
+            elif e["source"] == "distance":
+                line["distance"] = e["data"]
+        found.append(line)
+    return found
+
+
+def trip_at(found, trip, line):
+    return next((l for l in found if l["trip"] == trip and l["line"] == line), None)
+
+
+def extract_trips(raw, log, log_counts=()):
+    """Prints the Markdown of the round trips of play_trips, from its raw log and the KSP.log of its session. First
+    the tables the page shows: the craft, Moved once physics has taken it over again, round trip by round trip; the
+    ground, Difference before each round trip, back in range and once settled; the spreads over the whole series,
+    against the step of a float there. Then a section the page does not show, for the non-regression tests only: what
+    KSP.log says of this mod, plus a count per (name, pattern) of log_counts, and each line of the protocol with the
+    distance it was recorded at."""
+    found = trip_lines(raw)
+    trips = sorted({l["trip"] for l in found})
+
+    def moved(l):
+        return value(l and l["landed"], "MovedMm")
+
+    def ground(l):
+        return None if l is None else difference(l)
+
+    print("## The craft (mm)")
+    print()
+    rows = [["start: the save loaded", mm3(moved(trip_at(found, 1, 1)))]]
+    rows += [[t, mm3(moved(trip_at(found, t, 5)))] for t in trips]
+    print(ksptest.table(["round trip", "*Moved*, back in physics"], rows))
+    print()
+
+    print("## The ground (mm)")
+    print()
+    rows = []
+    for t in trips:
+        before, back, settled = (ground(trip_at(found, t, line)) for line in (2, 4, 5))
+        rows.append([t, mm3(before), mm3(back), mm3(settled),
+                     "**%s**" % mm3(None if before is None or settled is None else settled - before)])
+    print(ksptest.table(["round trip", "line 2, before", "line 4, back in range", "line 5, settled",
+                         "across the round trip"], rows))
+    print()
+
+    print("## Over the series")
+    print()
+    def rails(trip, line):
+        l = trip_at(found, trip, line)
+        return value(l and l["landed"], "OnRailsMm")
+
+    known = [rails(t, 4) for t in trips if rails(t, 4) is not None]
+    away = [abs(rails(t, 4) - rails(t, 2)) for t in trips if rails(t, 4) is not None and rails(t, 2) is not None]
+    ends = [trip_at(found, 1, 1)] + [trip_at(found, t, 5) for t in trips]
+    settled = [value(l and l["landed"], "SettledMm") for l in ends]
+    steps = [abs(ground(trip_at(found, t, 5)) - ground(trip_at(found, t, 4))) for t in trips
+             if ground(trip_at(found, t, 5)) is not None and ground(trip_at(found, t, 4)) is not None]
+    computed = [value(l["ground"], "ComputedTerrainMm") for l in found if l["line"] != 3]
+
+    def mm(v):
+        return "none" if v is None else "%.3f mm" % v
+
+    print(ksptest.table(["what", "spread"], [
+        ["distance to the centre", "%s km" % format(known[0] / 1e6, ",.1f") if known else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(known[0]) if known else "none"],
+        ["*On rails*, from line 2 to line 4, at most", mm(max(away) if away else None)],
+        ["*Settled*, at the start and after each round trip", mm(spread(settled))],
+        ["*Difference*, the same", mm(spread([ground(l) for l in ends]))],
+        ["*Difference*, from line 4 to line 5, at most", mm(max(steps) if steps else None)],
+        ["the height KSP computes, every line read", mm(spread(computed))]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"],
+                        [["Terrain installed", len(ksptest.log_lines(log, TERRAIN_INSTALLED))]] +
+                        [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in log_counts]))
+    print()
+    print("### Lines")
+    print()
+    print(ksptest.table(["trip", "line", "distance (m)", "read"],
+                        [[l["trip"], l["line"], "none" if l["distance"] is None else "%.0f" % l["distance"],
+                          "yes" if value(l["landed"], "SettledMm") is not None else "no"] for l in found]))

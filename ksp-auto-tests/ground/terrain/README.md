@@ -12,8 +12,10 @@ as installed, and the same under Kopernicus and on Real Solar System:
   `KSPDIR`, and puts into them the saves made by hand and the craft of the flight;
 - one folder per page, today [`loading/`](automation/loading), [`approach/`](automation/approach),
   [`switching/`](automation/switching), [`driving/`](automation/driving), [`flight/`](automation/flight) and
-  [`a-landed-craft-reloaded-in-flight/`](automation/a-landed-craft-reloaded-in-flight) and
-  [`the-ground-workaround/`](automation/the-ground-workaround), with four scripts:
+  [`a-landed-craft-reloaded-in-flight/`](automation/a-landed-craft-reloaded-in-flight),
+  [`the-ground-workaround/`](automation/the-ground-workaround) and
+  [`coming-back-to-a-craft-left-parked-on-the-moon/`](automation/coming-back-to-a-craft-left-parked-on-the-moon), with
+  four scripts:
   `setup.py --install stock|fix|kopernicus-stock|kopernicus-fix|rss-stock|rss-fix` (the installs a page is played
   in; the mods of [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
   [`mods-kopernicus-stock.txt`](automation/mods-kopernicus-stock.txt),
@@ -222,29 +224,15 @@ the raw log of each run (`.txt`) and the `KSP.log` of its session (`.log.gz`).
   afterwards as [`rss-launch-to-earth-orbit.sfs.zip`](limits/stock/the-seam-between-subdivision-levels/rss-launch-to-earth-orbit.sfs.zip), which needs MechJeb2
   to load. Used in [The seam between subdivision levels](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md).
 
-[The approach protocol](#coming-back-to-a-craft-left-parked) on the Moon, with both instruments and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added, read in
-[Coming back to a craft left parked, on the Moon](../../../docs/ground/terrain/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon.md):
-
-- [`approach-moon-rss.sfs.zip`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-rss.sfs.zip) —
-  the two craft of the approach protocol in the Sea of Tranquillity, the rover set for the low gravity of
-  the Moon. Six round trips by
-  `run-approach.py --save approach-moon-rss --speed 10 --slow-from 150 --home-speed 2`, without this
-  fix, then with it, each in one flight.
-- [`approach-moon-without-this-mod.log.gz`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-without-this-mod.log.gz) —
-  the `KSP.log` of the session without this fix. Before the six round trips, it also holds the making of
-  the save (its rover's wheels set, the save written), the rover driven about 1.3 km to try its speeds and
-  its braking, and the save loaded again before the script loads it. What the script printed in
-  [`approach-moon-without-this-mod-script.txt`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-without-this-mod-script.txt),
-  and every line it recorded in
-  [`approach-moon-without-this-mod-lines.json`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-without-this-mod-lines.json).
-- [`approach-moon-fix.log.gz`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-fix.log.gz) —
-  the same with this fix; what the script printed in
-  [`approach-moon-fix-script.txt`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-fix-script.txt),
-  and every line it recorded in
-  [`approach-moon-fix-lines.json`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/approach-moon-fix-lines.json).
-- The screenshots of the tables, trip by trip, in
-  [`docs/ground/terrain/imgs/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/`](../../../docs/ground/terrain/imgs/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon).
+The two craft of [the approach protocol](#coming-back-to-a-craft-left-parked) in the Sea of Tranquillity, on the
+Moon, the rover set for its low gravity:
+[`terrain-coming-back-to-a-craft-left-parked-on-the-moon`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/terrain-coming-back-to-a-craft-left-parked-on-the-moon.sfs.zip).
+Six round trips in one flight by
+[`coming-back-to-a-craft-left-parked-on-the-moon/run.py`](automation/coming-back-to-a-craft-left-parked-on-the-moon/run.py),
+without this mod (`trips-rss-stock`) and with it as installed (`trips-rss-fix`). Read in
+[Real Solar System: coming back to a craft left parked, on the Moon](../../../docs/ground/terrain/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon.md),
+which tells how to play, extract and validate them. In [`non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/), the raw log of each run (`.txt`) and the
+`KSP.log` of its session (`.log.gz`).
 
 [The switching protocol](../../../docs/ground/terrain/checking/switching.md#the-protocol) on the Moon, the switch
 made as the map view's *Switch To* does, with both instruments and
@@ -252,7 +240,7 @@ made as the map view's *Switch To* does, with both instruments and
 [Switching to a craft left parked, on the Moon](../../../docs/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon.md):
 
 - [`switch-moon-rss.sfs.zip`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-rss.sfs.zip) —
-  the two craft of `approach-moon-rss.sfs`, the rover driven about 3 km due south, flown, the capsule its
+  the two craft of `terrain-coming-back-to-a-craft-left-parked-on-the-moon.sfs`, the rover driven about 3 km due south, flown, the capsule its
   target. Six switches by
   [`run-switching.py`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/run-switching.py)
   `--save switch-moon-rss --rounds 6 --scene-shots`, in each of the three sessions below.

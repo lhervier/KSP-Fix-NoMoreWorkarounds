@@ -148,7 +148,7 @@ ground under the craft coming back within 0.216 mm.
 **→ Full chapter: [Real Solar System: the ground workaround](non-regression/real-solar-system/the-ground-workaround.md)**
 
 **Coming back to a craft left parked, on the Moon: checked, no problem.** Over six round trips of a rover,
-the ground under the parked capsule came back within 0.042 mm with this fix, against 31.9 mm without it.
+the ground under the parked capsule comes back within 0.049 mm with this fix, against 107.4 mm without it.
 
 **→ Full chapter: [Real Solar System: coming back to a craft left parked, on the Moon](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon.md)**
 

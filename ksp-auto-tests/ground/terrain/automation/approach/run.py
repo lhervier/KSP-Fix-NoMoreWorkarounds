@@ -26,67 +26,15 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import terrain  # noqa: E402
-from terrain import ksptest  # noqa: E402
-
-# The rover drives south and back, at this top speed (m/s), and slows down over the last stretch home.
-HEADING, SPEED, SLOW_FROM, HOME_SPEED = 180.0, 15, 80, 5
-
-
-def distance_to_target():
-    return [v for v in ksptest.call("list_vessels") if v["target"]][0]["distance"]
-
-
-def record(trip, line):
-    """One line of the protocol: Record in both instruments, and the distance from the rover to the parked craft."""
-    ksptest.section("trip %d line %d" % (trip, line))
-    ksptest.read("landedvessel_record")
-    ksptest.read("terrainheight_record")
-    ksptest.entry("distance", round(distance_to_target(), 1))
 
 
 def main():
     parser = terrain.GROUP.run_arguments(__doc__.splitlines()[0], "approach")
     parser.add_argument("--trips", type=int, default=6, help="how many round trips")
     options = parser.parse_args()
-    away, back = HEADING, (HEADING + 180) % 360
-
-    ksptest.begin(options)
-    folder = terrain.GROUP.folder(options)
-    ksptest.open_game(folder)
-    ksptest.section("load")
-    ksptest.read("load_save", folder=folder, save=terrain.SAVES["approach"][options.install][0])
-    ksptest.call("set_cheats", infinite_electricity=True)
-    for instrument in terrain.INSTRUMENTS:
-        ksptest.call(instrument + "_clear")
-        ksptest.call(instrument + "_show_window", visible=False)
-    rover = ksptest.call("get_state")["vessel"]
-    home = (rover["latitude"], rover["longitude"])
-    ksptest.wait(5)
-
-    for trip in range(1, options.trips + 1):
-        # Line 1: beside the craft.
-        terrain.wait_for_digits("terrainheight")
-        record(trip, 1)
-        # Line 2: past 350 m, the craft packed again.
-        ksptest.call("drive", heading=away, speed=SPEED, distance=700)
-        ksptest.wait(2)
-        record(trip, 2)
-        # Line 3: past 2500 m, the craft unloaded.
-        ksptest.call("drive", heading=away, speed=SPEED, distance=1900)
-        ksptest.wait(2)
-        record(trip, 3)
-        # Turn round beyond 3 km. Line 4: back under 2250 m, the craft loaded again, still packed.
-        ksptest.call("drive", heading=away, speed=SPEED, distance=500)
-        ksptest.call("drive", heading=back, speed=SPEED, distance=distance_to_target() - 2000)
-        ksptest.wait(3)
-        record(trip, 4)
-        # Line 5: back on the starting spot, the craft handed over to physics a few seconds ago.
-        ksptest.call("drive", heading=back, speed=SPEED, distance=distance_to_target() - SLOW_FROM)
-        ksptest.call("drive_to", latitude=home[0], longitude=home[1], speed=HOME_SPEED, tolerance=1)
-        ksptest.wait(4)
-        terrain.wait_for_digits("terrainheight")
-        record(trip, 5)
-    ksptest.finish(options)
+    # The rover drives due south and back at 15 m/s at most, and the last 80 m home at 5 m/s.
+    terrain.play_trips(options, terrain.SAVES["approach"][options.install][0], heading=180.0, speed=15, slow_from=80,
+                       home_speed=5)
 
 
 if __name__ == "__main__":
