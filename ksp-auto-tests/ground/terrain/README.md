@@ -12,7 +12,8 @@ as installed, and the same under Kopernicus and on Real Solar System:
   `KSPDIR`, and puts into them the saves made by hand and the craft of the flight;
 - one folder per page, today [`loading/`](automation/loading), [`approach/`](automation/approach),
   [`switching/`](automation/switching), [`driving/`](automation/driving), [`flight/`](automation/flight) and
-  [`a-landed-craft-reloaded-in-flight/`](automation/a-landed-craft-reloaded-in-flight), with four scripts:
+  [`a-landed-craft-reloaded-in-flight/`](automation/a-landed-craft-reloaded-in-flight) and
+  [`the-ground-workaround/`](automation/the-ground-workaround), with four scripts:
   `setup.py --install stock|fix|kopernicus-stock|kopernicus-fix|rss-stock|rss-fix` (the installs a page is played
   in; the mods of [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
   [`mods-kopernicus-stock.txt`](automation/mods-kopernicus-stock.txt),
@@ -63,7 +64,7 @@ tells how to play, extract and validate them. In [`checking/approach/`](checking
 
 ## Driving on while the world moves
 
-[`Diag2-Rover`](checking/driving/Diag2-Rover.craft) alone on the grass south of the runway of the KSC, facing due
+`Diag2-Rover`, a crewed rover on four wheels, alone on the grass south of the runway of the KSC, facing due
 south: [`terrain-driving-kerbin.sfs.zip`](checking/driving/terrain-driving-kerbin.sfs.zip) on Kerbin,
 [`terrain-driving-earth.sfs.zip`](checking/driving/terrain-driving-earth.sfs.zip) on Earth, by the KSC at Cape
 Canaveral (it loads only on Real Solar System). Three shifts of the floating origin in one drive, the ground read on
@@ -201,80 +202,19 @@ On Parallax Continued 1.0.5, with both instruments and
 
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, plus [Real Solar System](https://github.com/KSP-RO/RealSolarSystem) 20.1.3.0 and what
 it requires (Kopernicus, Modular Flight Integrator, KSPTextureLoader, the RSS textures), as released
-unless said otherwise. This fix ran at `logLevel = Debug`, so each log also holds one line per quad
-placed, with how far it was moved. The sessions marked *first safeguard* ran with its first version,
-a fixed metre, and hold the line where it refused part of Earth's terrain.
+unless said otherwise. In the runs not played from [`automation/`](automation), this fix ran at `logLevel = Debug`,
+so each log also holds one line per quad placed, with how far it was moved.
 
-Two saves are only used by [The ground workaround](../../../docs/ground/terrain/non-regression/real-solar-system/the-ground-workaround.md),
-next to the two of [The loading protocol](#loading-the-same-save):
-
-- [`reload-moon-rss.sfs.zip`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss.sfs.zip) —
-  a capsule on an empty FL-T100, landed on flat ground on the Moon, made without this fix;
-  `reload-moon-rss-resave.sfs` is the same craft, saved again at a later load;
-- [`reload-earth-rss-landed.sfs.zip`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed.sfs.zip) —
-  `reload-earth-rss-resave.sfs` with one line changed in the file: the situation of the craft, from
-  `PRELAUNCH` to `LANDED`.
-
-Without this fix, played by hand, watching the craft, Real Solar System as released unless said
-otherwise:
-
-- [`reload-moon-rss-stock.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-stock.log.gz) —
-  Diag LandedVessel: six loads of `reload-moon-rss.sfs`, then one of a save taken after the sixth.
-- [`reload-moon-rss-vgpeoff-stock.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-vgpeoff-stock.log.gz) —
-  Diag LandedVessel: the first load of `reload-moon-rss.sfs` with Real Solar System's
-  `VesselGroundPositionEnhancer` turned off, by an empty assembly named `WorldStabilizer` in `GameData`.
-- [`reload-moon-rss-stock-14loads.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-stock-14loads.log.gz) —
-  Diag LandedVessel: fourteen loads of `reload-moon-rss.sfs`.
-- [`reload-moon-rss-stock-tipped.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-stock-tipped.log.gz) —
-  Diag TerrainHeight: the first load of `reload-moon-rss-resave.sfs`, where the craft tipped over.
-- [`reload-earth-rss-stock.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-stock.log.gz) —
-  Diag LandedVessel alone: six loads of `reload-earth-rss-resave.sfs`.
-- [`reload-moon-rss-resave-stock-diag2.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-resave-stock-diag2.log.gz) —
-  Diag TerrainHeight: six loads of `reload-moon-rss-resave.sfs`, where the craft jumped once and tipped
-  over once.
-- [`reload-earth-rss-landed-stock.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-stock.log.gz) —
-  not by hand: both instruments and KSP-Util-MCPServer, six loads of `reload-earth-rss-landed.sfs` played by
-  [`common/automation/run-loading.py`](../../common/automation/run-loading.py); what the script printed in
-  [`reload-earth-rss-landed-stock-script.txt`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-stock-script.txt),
-  every line of both instruments in
-  [`reload-earth-rss-landed-stock-readings.json`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-stock-readings.json).
-
-With this fix:
-
-- [`reload-moon-rss-fix.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-fix.log.gz) — Diag LandedVessel, Real Solar System's
-  component turned off by an empty assembly named `WorldStabilizer`: one load of
-  `reload-moon-rss.sfs`, the save made without this fix, then that save taken again as
-  `reload-moon-rss-resave.sfs` and loaded six times. *First safeguard.*
-- [`reload-moon-rss-fix-vgpe-on.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-fix-vgpe-on.log.gz) — Diag LandedVessel, Real Solar
-  System as released: the loads of `reload-moon-rss-resave.sfs`, six of them recorded. *First
-  safeguard.*
-- [`reload-moon-rss-fix-diag2.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-fix-diag2.log.gz) — Diag TerrainHeight: six loads of
-  `reload-moon-rss-resave.sfs`.
-- [`reload-moon-rss-fix-24loads.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-fix-24loads.log.gz) — no instrument:
-  24 loads of `reload-moon-rss-resave.sfs` in a row. *First safeguard.*
-- [`reload-earth-rss-fix.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-fix.log.gz) — Diag LandedVessel: six loads of
-  `reload-earth-rss-resave.sfs`, the craft in *prelaunch*.
-- [`reload-earth-rss-fix-diag2.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-fix-diag2.log.gz) — Diag TerrainHeight: the same six
-  loads.
-- [`reload-earth-rss-fix-chain.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-fix-chain.log.gz) — no instrument, one
-  session: 27 loads of `reload-earth-rss-landed.sfs`, the craft *landed*, then, after going back to the
-  space centre, 24 of `reload-earth-rss-resave.sfs`, the craft in *prelaunch*.
-- [`reload-earth-rss-landed-fix.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-fix.log.gz) —
-  both instruments and KSP-Util-MCPServer, six loads of `reload-earth-rss-landed.sfs` played by
-  [`common/automation/run-loading.py`](../../common/automation/run-loading.py); what the script printed in
-  [`reload-earth-rss-landed-fix-script.txt`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-fix-script.txt),
-  every line of both instruments in
-  [`reload-earth-rss-landed-fix-readings.json`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-fix-readings.json).
-- [`reload-rss-without-workaround-fix.log.gz`](non-regression/real-solar-system/the-ground-workaround/reload-rss-without-workaround-fix.log.gz) —
-  the same, Real Solar System built from the sources of its release 20.1.3.0 with the change
-  [`rss-20.1.3-without-its-ground-workaround.diff`](non-regression/real-solar-system/the-ground-workaround/rss-20.1.3-without-its-ground-workaround.diff),
-  which keeps its `VesselGroundPositionEnhancer` from doing anything: one session, six loads of
-  `reload-earth-rss-landed.sfs`, then six of `reload-moon-rss-resave.sfs`; what the script printed in
-  [`reload-earth-rss-landed-without-workaround-fix-script.txt`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-without-workaround-fix-script.txt)
-  and [`reload-moon-rss-resave-without-workaround-fix-script.txt`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-resave-without-workaround-fix-script.txt),
-  every line of both instruments in
-  [`reload-earth-rss-landed-without-workaround-fix-readings.json`](non-regression/real-solar-system/the-ground-workaround/reload-earth-rss-landed-without-workaround-fix-readings.json)
-  and [`reload-moon-rss-resave-without-workaround-fix-readings.json`](non-regression/real-solar-system/the-ground-workaround/reload-moon-rss-resave-without-workaround-fix-readings.json).
+The saves of [the loading protocol](#loading-the-same-save) on the Moon and Earth, copied as
+[`terrain-the-ground-workaround-moon`](non-regression/real-solar-system/the-ground-workaround/terrain-the-ground-workaround-moon.sfs.zip)
+and [`-earth`](non-regression/real-solar-system/the-ground-workaround/terrain-the-ground-workaround-earth.sfs.zip),
+the craft on Earth set from `PRELAUNCH` to `LANDED` in the file, the situation in which Real Solar System's ground
+workaround runs. Each loaded six times by [`the-ground-workaround/run.py`](automation/the-ground-workaround/run.py),
+without this mod (`reloads-rss-stock`) and with it as installed (`reloads-rss-fix`). Read in
+[Real Solar System: the ground workaround](../../../docs/ground/terrain/non-regression/real-solar-system/the-ground-workaround.md),
+which tells how to play, extract and validate them. In
+[`non-regression/real-solar-system/the-ground-workaround/`](non-regression/real-solar-system/the-ground-workaround/),
+the raw log of each run (`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
 - [`launch-earth-rss-fix.log.gz`](limits/stock/the-seam-between-subdivision-levels/launch-earth-rss-fix.log.gz) — no instrument, MechJeb2 2.15.0.0
   added to the install: one session, a small rocket launched from the VAB onto the launchpad at Cape
@@ -328,7 +268,7 @@ made as the map view's *Switch To* does, with both instruments and
   [`switch-moon-fix-lines.json`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-lines.json).
 - [`switch-moon-fix-workaround-built-out.log.gz`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-workaround-built-out.log.gz) —
   the same with this fix, Real Solar System built with the change
-  [`rss-20.1.3-without-its-ground-workaround.diff`](non-regression/real-solar-system/the-ground-workaround/rss-20.1.3-without-its-ground-workaround.diff);
+  [`rss-20.1.3-without-its-ground-workaround.diff`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/rss-20.1.3-without-its-ground-workaround.diff);
   what the script printed in
   [`switch-moon-fix-workaround-built-out-script.txt`](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-fix-workaround-built-out-script.txt),
   and every line it recorded in

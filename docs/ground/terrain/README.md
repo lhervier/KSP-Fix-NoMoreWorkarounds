@@ -140,10 +140,10 @@ and the capsule, which pops up by up to 749 mm as the flight loads without it, r
 The defect grows with the body: a float's step is 62.5 mm at the radius of Kerbin, 125 mm on the Moon,
 500 mm on Earth.
 
-**The ground workaround: checked on the Moon and on Earth — with this fix, it has nothing left to correct
-for this defect.** Real Solar System moves a landed craft back onto the ground when it is more than 10 cm
-off. Over 75 loads in a row with this fix, the craft never moved, and the workaround never had anything to
-correct; with Real Solar System built without it, this fix keeps the craft in place on its own.
+**The ground workaround: checked, no problem — with this fix, it never fires.** Real Solar System moves a
+landed craft back onto the ground when it is more than 10 cm off. Over six loads on the Moon and six on Earth, it
+runs at every load: without this fix, it moves the craft at 8 loads of 12, by up to 0.740 m; with it, at none, the
+ground under the craft coming back within 0.216 mm.
 
 **→ Full chapter: [Real Solar System: the ground workaround](non-regression/real-solar-system/the-ground-workaround.md)**
 

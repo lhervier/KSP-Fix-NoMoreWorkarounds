@@ -32,9 +32,10 @@ requires (Kopernicus 248, Modular Flight Integrator, KSPTextureLoader, the RSS t
 
 - without this fix, Real Solar System as released;
 - with this fix at its defaults (at `logLevel = Debug`), Real Solar System as released;
-- with this fix, Real Solar System built without its ground workaround, as in
-  [Turning it off](the-ground-workaround.md#what-it-does)
-  ([`rss-20.1.3-without-its-ground-workaround.diff`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/the-ground-workaround/rss-20.1.3-without-its-ground-workaround.diff)).
+- with this fix, Real Solar System built from the sources of its release 20.1.3.0 without its ground workaround: its
+  component returning at the top of its `Start`, as it does when an assembly named `WorldStabilizer` is loaded, and
+  logging `[RSS-VGPE] VesselGroundPositionEnhancer neutralized` instead
+  ([`rss-20.1.3-without-its-ground-workaround.diff`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/rss-20.1.3-without-its-ground-workaround.diff)).
 
 **The save**, [`switch-moon-rss.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switch-moon-rss.sfs.zip),
 made without this fix from the save of

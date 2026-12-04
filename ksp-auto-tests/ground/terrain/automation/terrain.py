@@ -49,6 +49,9 @@ STOCK_WORLDS = ["kerbin", "mun", "minmus", "gilly"]
 RSS_WORLDS = ["moon", "earth"]
 # The non-regression test under Kopernicus: the saves of the loading page, copied under its own name.
 RELOADED = "a-landed-craft-reloaded-in-flight"
+# The non-regression test of Real Solar System's ground workaround: the saves of the loading page, copied under its own
+# name, the craft on Earth set from PRELAUNCH to LANDED, the situation in which the workaround runs.
+WORKAROUND = "the-ground-workaround"
 
 # The saves no script makes, by game; the first of each is a sandbox save, the persistent.sfs of the game is made from
 # it. Each page has its own.
@@ -57,7 +60,9 @@ PROVIDED = {
                [checking("approach", "terrain-approach"), checking("switching", "terrain-switching"),
                 checking("driving", "terrain-driving-kerbin")],
     "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS] +
-                   [checking("driving", "terrain-driving-earth")],
+                   [checking("driving", "terrain-driving-earth")] +
+                   [non_regression("real-solar-system", WORKAROUND, "terrain-%s-%s" % (WORKAROUND, s))
+                    for s in RSS_WORLDS],
     "terrain-kopernicus": [non_regression("kopernicus", RELOADED, "terrain-%s-%s" % (RELOADED, s))
                            for s in STOCK_WORLDS],
 }
@@ -76,6 +81,8 @@ SAVES = {
     "flight": {"stock": [], "fix": [], "rss-stock": [], "rss-fix": []},
     RELOADED: {"kopernicus-stock": ["terrain-%s-%s" % (RELOADED, s) for s in STOCK_WORLDS],
                "kopernicus-fix": ["terrain-%s-%s" % (RELOADED, s) for s in STOCK_WORLDS]},
+    WORKAROUND: {"rss-stock": ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS],
+                 "rss-fix": ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS]},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
 CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
@@ -220,6 +227,11 @@ TERRAIN_INSTALLED = r"\[NMW/Terrain\] Terrain fix installed"
 KOPERNICUS_LOG = [("Kopernicus 252", r"^Kopernicus v1\.0\.252\.0 /"),
                   ("terrain placed in double precision", r"\[NMW/Terrain\] .*: terrain placed in double precision"),
                   ("correction refused", r"\[NMW/Terrain\] .*too large to be a rounding error")]
+# Under Real Solar System: its ground workaround (VesselGroundPositionEnhancer), once per landed craft going off rails,
+# and what this mod writes about each body, as above.
+RSS_LOG = [("Real Solar System's workaround ran", r"\[RSS-VGPE\] CheckGroundCollision\(\)"),
+           ("terrain placed in double precision", KOPERNICUS_LOG[1][1]),
+           ("correction refused", KOPERNICUS_LOG[2][1])]
 
 
 def extract_loads(raw, log, highest=False, log_counts=()):
