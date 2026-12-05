@@ -27,9 +27,10 @@ instruments and its saves, under [Kopernicus](https://github.com/Kopernicus/Kope
 ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel),
 [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Kopernicus release
-252, the first that places the origin from the orbit of a landed craft too, and what it requires: Modular Flight
-Integrator 1.2.10.0 and KSPTextureLoader 1.0.36 — and this mod, or not.
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Kopernicus and what it
+requires, at the latest version CKAN offered on the day of the runs, as `KSP.log` gives it: Kopernicus release 252 (252
+is the first that places the origin from the orbit of a landed craft too), Modular Flight Integrator 1.2.10.0 and
+KSPTextureLoader 1.0.36 — and this mod, or not.
 
 The saves are those of the loading page, a capsule on a small flat fuel tank landed on bare ground, on Kerbin, the
 Mun, Minmus and Gilly, each loaded six times. Besides *On rails*, *Settled* and *Moved*, Diag Landed Vessel reads
@@ -150,9 +151,10 @@ The ground comes back within 0.034 mm, the capsule comes to rest within 0.098 mm
 ## Played by a script
 
 The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
-[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
-variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
-install, kept for the tests, is best. They start KSP and quit it themselves. In
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods, those of other authors at the latest version it
+offers on the day of the run, which `extract.py` reads in `KSP.log`. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock install,
+kept for the tests, is best. They start KSP and quit it themselves. In
 [`ksp-auto-tests/ground/terrain/automation/`](../../../../../ksp-auto-tests/ground/terrain/automation/):
 
 | Step | Folder | Script |
@@ -162,11 +164,11 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 | The protocol, on the same install | `a-landed-craft-reloaded-in-flight` | `python run.py --install kopernicus-stock --log reloads-kopernicus-stock.log.gz > reloads-kopernicus-stock.txt` |
 
 `run.py` prints a raw log: one section per load, one line per reading of the game. From it and the `KSP.log` of the
-session, `extract.py` writes the tables of this page, and `validate.py --install kopernicus-stock` (or
-`kopernicus-fix`) checks what this page says of them, one PASS or FAIL per claim: that Kopernicus 252 ran; without
-this mod, that the ground spreads over more than a tenth of a float step on every world; with it, that the ground
-stays within 0.1 mm, the craft within a tenth of a float step, that it never rises by more than 1 mm, and that this mod
-placed the terrain of the four bodies without its safeguard firing. Each script tells how to run it.
+session, `extract.py` writes the tables of this page, and `validate.py --install kopernicus-stock` (or `kopernicus-fix`)
+checks what this page says of them, one PASS or FAIL per claim: that Kopernicus 252 or later ran; without this mod, that
+the ground spreads over more than a tenth of a float step on every world; with it, that the ground stays within 0.1 mm,
+the craft within a tenth of a float step, that it never rises by more than 1 mm, and that this mod placed the terrain of
+the four bodies without its safeguard firing. Each script tells how to run it.
 
 The saves, the raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/ground/terrain/non-regression/kopernicus/a-landed-craft-reloaded-in-flight/`](../../../../../ksp-auto-tests/ground/terrain/non-regression/kopernicus/a-landed-craft-reloaded-in-flight/):

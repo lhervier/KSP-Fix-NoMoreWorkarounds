@@ -408,11 +408,15 @@ def put_save(ksp, folder, path, name=None):
 
 # --- Setting up: the mods of a mods.txt ----------------------------------------------------------------------------
 #
-# A mods.txt lists the mods of one install, one per line, each at its exact version; # starts a comment:
+# A mods.txt lists the mods of one install, one per line; # starts a comment:
 #
-#     ckan    <CKAN identifier>     <version as CKAN writes it, its epoch included: 1:1.41.1>
+#     ckan    <CKAN identifier>     <version as CKAN writes it, its epoch included: 1:1.41.1>, or latest
 #     github  <owner>/<repository>  <tag of its release>
 #     include <another mods.txt, relative to this one>
+#
+# A ckan mod at latest is the latest version CKAN offers the day the install is set up: a mod the tests check this
+# mod against, rather than one they need at a given version; the page tells the version it ran with, from KSP.log
+# (log_versions).
 #
 # A github mod is one of ours: built from its clone when the clone lies next to the clone of No More Workarounds
 # (by its build.bat, KSPDIR pointing at the install), taken from its GitHub release otherwise. Its folder in
@@ -456,7 +460,7 @@ def provenance(mod, from_github=False):
     """Where a mod comes from, for the human: CKAN, a GitHub release, or a clone with its commit, and whether it
     holds changes not committed."""
     if mod["source"] == "ckan":
-        return "%s %s: CKAN" % (mod["id"], mod["version"])
+        return "%s %s: CKAN" % (mod["id"], "at its latest version" if mod["version"] == LATEST else mod["version"])
     clone = clone_of(mod, from_github)
     if clone is None:
         return "%s: release %s, GitHub" % (gamedata_name(mod), mod["version"])
@@ -548,7 +552,8 @@ def install_mods(ksp, mods, ours, from_github=False, ckan=None, listed_by_ckan=(
     their clone or their release; takes out each of ours (ours: every github mod of the group's lists) the list
     leaves out, and by CKAN each mod CKAN installed that the group's lists name (listed_by_ckan: their CKAN
     identifiers) and this list leaves out or wants at another version: installs follow one another in the same
-    GameData, and Kopernicus 252 of one would otherwise stay under another that wants 248."""
+    GameData, and Kopernicus 252 of one would otherwise stay under another that wants 248. A mod at latest is installed
+    at the latest version CKAN offers, or upgraded to it when CKAN installed it already."""
     if ksp_running():
         raise SystemExit("quit KSP first: mods are not changed under a running KSP")
     gamedata = os.path.join(ksp, "GameData")
@@ -559,17 +564,19 @@ def install_mods(ksp, mods, ours, from_github=False, ckan=None, listed_by_ckan=(
             say("%s taken out of GameData" % name)
     wanted = [m for m in mods if m["source"] == "ckan"]
     command = [ckan or shutil.which("ckan") or "ckan"]
-    if listed_by_ckan:
-        versions = {m["id"]: without_epoch(m["version"]) for m in wanted}
-        installed = ckan_installed(command, ksp)
-        stale = sorted(i for i in set(listed_by_ckan) if i in installed and installed[i] != versions.get(i))
-        if stale:
-            run_ckan(command + ["remove", "--headless", "--gamedir", ksp] + stale)
-            say("taken out by CKAN: %s" % ", ".join("%s %s" % (i, installed[i]) for i in stale))
+    versions = {m["id"]: without_epoch(m["version"]) for m in wanted}
+    installed = ckan_installed(command, ksp) if wanted or listed_by_ckan else {}
+    stale = sorted(i for i in set(listed_by_ckan) if i in installed and versions.get(i) not in (LATEST, installed[i]))
+    if stale:
+        run_ckan(command + ["remove", "--headless", "--gamedir", ksp] + stale)
+        say("taken out by CKAN: %s" % ", ".join("%s %s" % (i, installed[i]) for i in stale))
     if wanted:
         run_ckan(command + ["update", "--headless", "--gamedir", ksp])
         run_ckan(command + ["install", "--headless", "--no-recommends", "--gamedir", ksp] +
-                 ["%s=%s" % (m["id"], m["version"]) for m in wanted])
+                 [m["id"] if m["version"] == LATEST else "%s=%s" % (m["id"], m["version"]) for m in wanted])
+        upgraded = [m["id"] for m in wanted if m["version"] == LATEST and m["id"] in installed]
+        if upgraded:
+            run_ckan(command + ["upgrade", "--headless", "--no-recommends", "--gamedir", ksp] + upgraded)
     for mod in mods:
         if mod["source"] == "github":
             install_ours(ksp, mod, from_github)
@@ -586,6 +593,10 @@ def answer_questions(ksp):
             with open(target, "w", encoding="utf-8", newline="\n") as f:
                 f.write(answer)
             say("answered for %s: %s" % (path.split(os.sep)[0], answer.strip().replace("\n", ", ")))
+
+
+# The version of a ckan line that asks for the latest version CKAN offers.
+LATEST = "latest"
 
 
 def without_epoch(version):
@@ -857,6 +868,19 @@ def log_lines(path, pattern):
     opener = gzip.open if path.endswith(".gz") else open
     with opener(path, "rt", encoding="utf-8", errors="replace") as f:
         return [line.rstrip("\r\n") for line in f if re.search(pattern, line)]
+
+
+def log_versions(path, names):
+    """The version of each assembly of names, as the block "Mod DLLs found" of a KSP.log (plain or .gz) gives it:
+    {name: version}, its informational version when it has one (Kopernicus v1.0.252.0 / v1.0.252+8c373c0 gives
+    1.0.252), its assembly version otherwise (Deferred v1.3.5.0 gives 1.3.5.0); None for an assembly not found."""
+    found = dict.fromkeys(names)
+    for line in log_lines(path, r"^(%s) v\S+( / v\S+)*\s*$" % "|".join(re.escape(n) for n in names)):
+        name, _, rest = line.strip().partition(" ")
+        fields = [f.strip() for f in rest.split(" / ")]
+        if found.get(name) is None:
+            found[name] = (fields[1] if len(fields) > 1 else fields[0]).lstrip("v").split("+")[0]
+    return found
 
 
 def table(headers, rows):

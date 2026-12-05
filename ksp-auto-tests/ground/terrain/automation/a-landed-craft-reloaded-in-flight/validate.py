@@ -5,8 +5,8 @@
 
 --install names the install the run was played in, and so the claims checked:
 
-    kopernicus-stock    without this mod, under Kopernicus 252: KSP puts the craft back at the same place, and the
-                        ground under it comes back somewhere else at each load, as without Kopernicus
+    kopernicus-stock    without this mod, under Kopernicus 252 or later: KSP puts the craft back at the same place,
+                        and the ground under it comes back somewhere else at each load, as without Kopernicus
     kopernicus-fix      with this mod as installed: the craft and the ground under it come back at the same place, the
                         craft does not rise as the flight loads, and this mod places the terrain of every world
 
@@ -55,8 +55,11 @@ def main():
     worlds = [terrain.LOADING[w] for w in WORLDS]
 
     log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
-    checks.check("KSP.log: Kopernicus release 252 loaded", log.get("Kopernicus 252") == "1",
-                 detail=log.get("Kopernicus 252", "not read"))
+    # The latest Kopernicus CKAN offers, as long as it places the origin from the orbit of a landed craft too.
+    version = {row["assembly"]: row["version"] for row in tables.get("Versions", [[]])[0]}.get("Kopernicus", "not read")
+    release = version.split(".")[-1]
+    checks.check("KSP.log: Kopernicus release 252 or later loaded", release.isdigit() and int(release) >= 252,
+                 detail=version)
     wanted = "1" if fixed else "0"
     checks.check("KSP.log: Terrain fix installed %s time(s)" % wanted, log.get("Terrain installed") == wanted,
                  fix=fixed, detail=log.get("Terrain installed", "not read"))

@@ -12,10 +12,11 @@ The files and their columns are told in
 [its page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md#the-log-button).
 
 This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
-players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager,
-KSP Community Fixes 1.41.1, the instrument, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
-which plays the protocol — and this mod, or not; on Earth,
-[Real Solar System](https://github.com/KSP-RO/RealSolarSystem) 20.1.3.0, what it requires, and its textures at 2048.
+players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager, KSP
+Community Fixes 1.41.1, the instrument, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which
+plays the protocol — and this mod, or not; on Earth, [Real Solar System](https://github.com/KSP-RO/RealSolarSystem),
+what it requires, and its textures at 2048, at the latest version CKAN offered on the day of the runs (Real Solar System
+20.1.3.0).
 
 Each quad is rounded once, when it is built, through the frame of the moment
 ([A frame that moves: the floating origin](../../how-ksp-builds-the-ground/README.md#a-frame-that-moves-the-floating-origin)).
@@ -145,9 +146,10 @@ the fix: it refused no correction.
 ## Played by a script
 
 The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
-[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
-variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
-install, kept for the tests, is best. They start KSP and quit it themselves. In
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods, those of other authors at the latest version it
+offers on the day of the run. They change the KSP install the environment variable `KSPDIR` points at (its mods, its
+`settings.cfg`, a game under `saves/`), and ask first: a clean stock install, kept for the tests, is best. They start
+KSP and quit it themselves. In
 [`ksp-auto-tests/ground/terrain/automation/`](../../../../ksp-auto-tests/ground/terrain/automation/):
 
 | Step | Folder | Script |

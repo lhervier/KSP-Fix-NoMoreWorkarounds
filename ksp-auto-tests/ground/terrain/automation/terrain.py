@@ -334,29 +334,37 @@ def marked(text, load):
 
 # What this mod writes in KSP.log: the Terrain fix once when installed, at the Info level.
 TERRAIN_INSTALLED = r"\[NMW/Terrain\] Terrain fix installed"
-# Under Kopernicus: the release KSP loaded, and what this mod writes about each body it places the terrain of, or
-# leaves as stock builds it when a correction is too large to be a rounding error (its safeguard).
-KOPERNICUS_LOG = [("Kopernicus 252", r"^Kopernicus v1\.0\.252\.0 /"),
-                  ("terrain placed in double precision", r"\[NMW/Terrain\] .*: terrain placed in double precision"),
+# What this mod writes about each body it places the terrain of, or leaves as stock builds it when a correction is
+# too large to be a rounding error (its safeguard): under Kopernicus, under Deferred.
+KOPERNICUS_LOG = [("terrain placed in double precision", r"\[NMW/Terrain\] .*: terrain placed in double precision"),
                   ("correction refused", r"\[NMW/Terrain\] .*too large to be a rounding error")]
-# Under Deferred: the release loaded, and what this mod writes about each body, as above.
-DEFERRED_LOG = [("Deferred 1.3.5", r"^Deferred v1\.3\.5\.0\b")] + KOPERNICUS_LOG[1:]
+DEFERRED_LOG = KOPERNICUS_LOG
 # Under Real Solar System: its ground workaround (VesselGroundPositionEnhancer), once per landed craft going off rails,
 # and what this mod writes about each body, as above.
-RSS_LOG = [("Real Solar System's workaround ran", r"\[RSS-VGPE\] CheckGroundCollision\(\)"),
-           ("terrain placed in double precision", KOPERNICUS_LOG[1][1]),
-           ("correction refused", KOPERNICUS_LOG[2][1])]
+RSS_LOG = [("Real Solar System's workaround ran", r"\[RSS-VGPE\] CheckGroundCollision\(\)")] + KOPERNICUS_LOG
+# The assemblies whose version KSP.log gives, for the pages to tell what they ran with: their mods.txt asks CKAN for
+# the latest version.
+KOPERNICUS_VERSIONS = ["Kopernicus", "ModularFlightIntegrator", "KSPTextureLoader"]
+RSS_VERSIONS = ["RealSolarSystem"] + KOPERNICUS_VERSIONS
+DEFERRED_VERSIONS = ["Deferred", "Shabby"]
+
+
+def versions_table(log, names):
+    """The table of the versions KSP.log gives for the assemblies of names ("not loaded" for one it does not list)."""
+    return ksptest.table(["assembly", "version"], [[name, version or "not loaded"]
+                                                   for name, version in ksptest.log_versions(log, names).items()])
 # The same, with the moves of that workaround, or of KSP's own pass, written in KSP.log: for the pages that do not
 # load a save at every reading, where moves_by_load does not apply.
 RSS_MOVES_LOG = RSS_LOG[:1] + [("Moving Vessel", r"ground contact! - error\. Moving Vessel")] + RSS_LOG[1:]
 
 
-def extract_loads(raw, log, highest=False, log_counts=()):
+def extract_loads(raw, log, highest=False, log_counts=(), versions=()):
     """Prints the Markdown of the loads of the saves, from the raw log of play_loads and the KSP.log of its session.
     First the tables the page shows: Moved by load, the spread of Settled set against the step of a float, Difference
     by load with its spread; with highest, Highest by load, how far the craft rose above where the save put it, with
     the most of each world. Then a section the page does not show, for the non-regression tests only: log_counts adds
-    to its table of KSP.log a count per (name, pattern)."""
+    to its table of KSP.log a count per (name, pattern), versions a table of the version KSP.log gives for each
+    assembly it names (the page tells it: its mods.txt asks CKAN for the latest)."""
     found, inits = loads(raw, log)
     series = []
     for l in found:
@@ -414,6 +422,11 @@ def extract_loads(raw, log, highest=False, log_counts=()):
         ["initializing flight mode", inits],
         ["Moving Vessel", sum(1 for l in found if l["moved by KSP"])]] +
         [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in log_counts]))
+    if versions:
+        print()
+        print("### Versions")
+        print()
+        print(versions_table(log, versions))
     print()
     print("### Loads")
     print()
@@ -446,13 +459,13 @@ def trip_at(found, trip, line):
     return next((l for l in found if l["trip"] == trip and l["line"] == line), None)
 
 
-def extract_trips(raw, log, log_counts=()):
+def extract_trips(raw, log, log_counts=(), versions=()):
     """Prints the Markdown of the round trips of play_trips, from its raw log and the KSP.log of its session. First
     the tables the page shows: the craft, Moved once physics has taken it over again, round trip by round trip; the
     ground, Difference before each round trip, back in range and once settled; the spreads over the whole series,
     against the step of a float there. Then a section the page does not show, for the non-regression tests only: what
-    KSP.log says of this mod, plus a count per (name, pattern) of log_counts, and each line of the protocol with the
-    distance it was recorded at."""
+    KSP.log says of this mod, plus a count per (name, pattern) of log_counts, the version of each assembly of versions,
+    and each line of the protocol with the distance it was recorded at."""
     found = trip_lines(raw)
     trips = sorted({l["trip"] for l in found})
 
@@ -514,6 +527,11 @@ def extract_trips(raw, log, log_counts=()):
     print(ksptest.table(["line", "count"],
                         [["Terrain installed", len(ksptest.log_lines(log, TERRAIN_INSTALLED))]] +
                         [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in log_counts]))
+    if versions:
+        print()
+        print("### Versions")
+        print()
+        print(versions_table(log, versions))
     print()
     print("### Lines")
     print()
@@ -550,15 +568,15 @@ def switch_at(found, round_, line):
     return next((l for l in found if l["round"] == round_ and l["line"] == line), None)
 
 
-def extract_switches(raw, log, highest=False, log_counts=()):
+def extract_switches(raw, log, highest=False, log_counts=(), versions=()):
     """Prints the Markdown of the switches of play_switches, from its raw log and the KSP.log of its session. First
     the tables the page shows: the capsule, Moved once the switch has handed it to physics, round by round; the
     ground, Difference (the collision surface minus the height KSP computes) as the save opens and after the switch;
     the spreads over the whole series, against the step of a float there. When the capsule is never read as the save
     opens (unloaded, beyond 2500 m), what line 1 would give is left out. With highest, the capsule's table also gives
     Highest, how far above where it was handed back it went before coming to rest. Then a section the page does not show, for
-    the non-regression tests only: what KSP.log says of this mod, plus a count per (name, pattern) of log_counts, and
-    each line of the protocol with the craft flown when it was recorded."""
+    the non-regression tests only: what KSP.log says of this mod, plus a count per (name, pattern) of log_counts, the
+    version of each assembly of versions, and each line of the protocol with the craft flown when it was recorded."""
     found = switch_lines(raw)
     rounds = sorted({l["round"] for l in found})
 
@@ -625,6 +643,11 @@ def extract_switches(raw, log, highest=False, log_counts=()):
     print(ksptest.table(["line", "count"],
                         [["Terrain installed", len(ksptest.log_lines(log, TERRAIN_INSTALLED))]] +
                         [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in log_counts]))
+    if versions:
+        print()
+        print("### Versions")
+        print()
+        print(versions_table(log, versions))
     print()
     print("### Lines")
     print()

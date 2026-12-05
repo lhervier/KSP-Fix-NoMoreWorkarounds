@@ -57,8 +57,9 @@ def main():
     fixed = options.install == "deferred-fix"
 
     log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
-    checks.check("KSP.log: Deferred release 1.3.5 loaded", log.get("Deferred 1.3.5") == "1",
-                 detail=log.get("Deferred 1.3.5", "not read"))
+    # The latest Deferred CKAN offers: whichever release, it must be loaded.
+    version = {row["assembly"]: row["version"] for row in tables.get("Versions", [[]])[0]}.get("Deferred", "not read")
+    checks.check("KSP.log: Deferred loaded", version not in ("not read", "not loaded"), detail=version)
     wanted = "1" if fixed else "0"
     checks.check("KSP.log: Terrain fix installed %s time(s)" % wanted, log.get("Terrain installed") == wanted,
                  fix=fixed, detail=log.get("Terrain installed", "not read"))

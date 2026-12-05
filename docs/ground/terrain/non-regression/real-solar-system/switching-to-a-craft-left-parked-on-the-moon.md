@@ -29,9 +29,10 @@ its instruments, on [Real Solar System](https://github.com/KSP-RO/RealSolarSyste
 ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel),
 [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Real Solar System
-20.1.3.0 as released, and what it requires: Kopernicus 248, Modular Flight Integrator 1.2.10.0, KSPTextureLoader
-1.0.36 and the RSS textures at 2048 — and this mod, or not.
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Real Solar System as
+released and what it requires, at the latest version CKAN offered on the day of the runs, as `KSP.log` gives it: Real
+Solar System 20.1.3.0, Kopernicus 248, Modular Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.36, and the RSS textures
+at 2048 — and this mod, or not.
 
 **The save** holds the two craft of
 [Coming back to a craft left parked, on the Moon](coming-back-to-a-craft-left-parked-on-the-moon.md#the-test): the
@@ -140,9 +141,10 @@ same at every switch: the collision mesh of flat triangles against the height KS
 ## Played by a script
 
 The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
-[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
-variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
-install, kept for the tests, is best. They start KSP and quit it themselves. In
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods, those of other authors at the latest version it
+offers on the day of the run, which `extract.py` reads in `KSP.log`. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock install,
+kept for the tests, is best. They start KSP and quit it themselves. In
 [`ksp-auto-tests/ground/terrain/automation/`](../../../../../ksp-auto-tests/ground/terrain/automation/):
 
 | Step | Folder | Script |

@@ -1,5 +1,5 @@
 # The mods of "Deferred: drawing the ground" without this mod: those of mods-stock.txt, Deferred and what it
-# requires.
+# requires, at the latest version CKAN offers.
 include mods-stock.txt
-ckan    Shabby                           0.4.2
-ckan    Deferred                         1.3.5.0
+ckan    Shabby                           latest
+ckan    Deferred                         latest

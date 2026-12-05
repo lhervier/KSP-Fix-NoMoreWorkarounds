@@ -20,10 +20,11 @@ when the world moves: *Origin distance*, how far the rover is from the origin of
 times the world moved since its previous line. Each instrument's page has its method.
 
 This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
-players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager,
-KSP Community Fixes 1.41.1, both instruments, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
+players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager, KSP
+Community Fixes 1.41.1, both instruments, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
 which plays the protocol — and this mod, or not; on Earth,
-[Real Solar System](https://github.com/KSP-RO/RealSolarSystem) 20.1.3.0, what it requires, and its textures at 2048.
+[Real Solar System](https://github.com/KSP-RO/RealSolarSystem), what it requires, and its textures at 2048, at the
+latest version CKAN offered on the day of the runs (Real Solar System 20.1.3.0).
 
 ## The saves
 
@@ -143,9 +144,10 @@ move.
 ## Played by a script
 
 The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
-[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
-variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
-install, kept for the tests, is best. They start KSP and quit it themselves. In
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods, those of other authors at the latest version it
+offers on the day of the run. They change the KSP install the environment variable `KSPDIR` points at (its mods, its
+`settings.cfg`, a game under `saves/`), and ask first: a clean stock install, kept for the tests, is best. They start
+KSP and quit it themselves. In
 [`ksp-auto-tests/ground/terrain/automation/`](../../../../ksp-auto-tests/ground/terrain/automation/):
 
 | Step | Folder | Script |

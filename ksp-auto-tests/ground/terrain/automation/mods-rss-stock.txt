@@ -1,8 +1,8 @@
 # The mods of "Checking the ground" on Real Solar System, without this mod: those of mods-stock.txt, Real Solar System
-# and what it requires, its textures at 2048.
+# and what it requires, its textures at 2048, at the latest version CKAN offers.
 include mods-stock.txt
-ckan    RealSolarSystem                  v20.1.3.0
-ckan    Kopernicus                       2:release-1.12.1-248
-ckan    ModularFlightIntegrator          1.2.10.0
-ckan    KSPTextureLoader                 1.0.36
-ckan    RSSTextures2048                  v18.6.1
+ckan    RealSolarSystem                  latest
+ckan    Kopernicus                       latest
+ckan    ModularFlightIntegrator          latest
+ckan    KSPTextureLoader                 latest
+ckan    RSSTextures2048                  latest

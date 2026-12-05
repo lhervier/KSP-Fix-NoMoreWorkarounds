@@ -53,8 +53,9 @@ Two protocols, with their instruments and their saves:
 Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel),
 [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocols; Deferred 1.3.5 and
-what it requires, Shabby 0.4.2 — and this mod, or not.
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocols; Deferred and what it
+requires, at the latest version CKAN offered on the day of the runs, as `KSP.log` gives it: Deferred 1.3.5.0 and Shabby
+0.4.2 — and this mod, or not.
 
 **Loading the same save**: the saves of the loading page, a capsule on a small flat fuel tank landed on bare ground,
 on Kerbin, the Mun, Minmus and Gilly, each loaded six times. Besides *On rails*, *Settled* and *Moved*, Diag Landed
@@ -260,9 +261,10 @@ back after every round trip within 0.008 mm, and the ground under it within 0.00
 ## Played by a script
 
 The protocols are played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
-[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
-variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
-install, kept for the tests, is best. They start KSP and quit it themselves. In
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods, those of other authors at the latest version it
+offers on the day of the run, which `extract.py` reads in `KSP.log`. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock install,
+kept for the tests, is best. They start KSP and quit it themselves. In
 [`ksp-auto-tests/ground/terrain/automation/`](../../../../../ksp-auto-tests/ground/terrain/automation/):
 
 | Step | Folder | Script |
@@ -273,16 +275,15 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 | The install, the same | `drawing-the-ground-approach` | `python setup.py --install deferred-stock` (or `deferred-fix`) |
 | Coming back to a craft left parked, on the same install | `drawing-the-ground-approach` | `python run.py --install deferred-stock --log trips-deferred-stock.log.gz > trips-deferred-stock.txt` |
 
-The approach `run.py` turns on the cheat *Infinite Electricity* first, for the rover; it changes nothing on the
-parked craft. Each `run.py` prints a raw log: one section per load or per line of the protocol, one line per reading
-of the game. From it and the `KSP.log` of the session, `extract.py` writes the tables of this page, and
-`validate.py --install deferred-stock` (or `deferred-fix`) checks what this page says of them, one PASS or FAIL per
-claim: that Deferred 1.3.5 ran, that every load or line is recorded where the protocol puts it and the craft handed
-back where KSP held it; without this mod, that the ground spreads over more than a tenth of a float step; with it,
-that the ground stays within 0.1 mm and the craft within a tenth of a float step, that it never rises by more than
-1 mm as the flight loads, and that this mod placed the terrain of each body without its safeguard firing. Each script
-tells how to run it. Loading takes about ten minutes, the round trips about fifty-five; do not let the computer go to
-sleep meanwhile.
+The approach `run.py` turns on the cheat *Infinite Electricity* first, for the rover; it changes nothing on the parked
+craft. Each `run.py` prints a raw log: one section per load or per line of the protocol, one line per reading of the
+game. From it and the `KSP.log` of the session, `extract.py` writes the tables of this page, and `validate.py --install
+deferred-stock` (or `deferred-fix`) checks what this page says of them, one PASS or FAIL per claim: that Deferred ran,
+that every load or line is recorded where the protocol puts it and the craft handed back where KSP held it; without this
+mod, that the ground spreads over more than a tenth of a float step; with it, that the ground stays within 0.1 mm and
+the craft within a tenth of a float step, that it never rises by more than 1 mm as the flight loads, and that this mod
+placed the terrain of each body without its safeguard firing. Each script tells how to run it. Loading takes about ten
+minutes, the round trips about fifty-five; do not let the computer go to sleep meanwhile.
 
 The saves, the raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/ground/terrain/non-regression/deferred/drawing-the-ground/`](../../../../../ksp-auto-tests/ground/terrain/non-regression/deferred/drawing-the-ground/):

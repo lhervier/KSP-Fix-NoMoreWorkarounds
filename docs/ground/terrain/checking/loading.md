@@ -15,11 +15,11 @@ that same spot. The second never moves; the first is what a landing leg touches.
 second. Each instrument's page has its method.
 
 This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
-players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager,
-KSP Community Fixes 1.41.1, both instruments, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
-which plays the protocol — and this mod, or not. On the Moon and Earth, the same plus Real Solar System 20.1.3.0 and
-what it requires: Kopernicus 248, Modular Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.36, and its textures at
-2048, the smallest.
+players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager, KSP
+Community Fixes 1.41.1, both instruments, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
+which plays the protocol — and this mod, or not. On the Moon and Earth, the same plus Real Solar System and what it
+requires, at the latest version CKAN offered on the day of the runs: Real Solar System 20.1.3.0, Kopernicus 248, Modular
+Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.36, and its textures at 2048, the smallest.
 
 Why six worlds: the culprit predicts a spread of about one or two steps of a float, and a float's step doubles each
 time the distance to the centre of the body crosses a power of two. Gilly's surface is 17.6 km from its centre,
@@ -249,9 +249,10 @@ any of the six worlds, and its `KSP.log` has `[NMW/Terrain] Terrain fix installe
 ## Played by a script
 
 The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
-[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
-variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
-install, kept for the tests, is best. They start KSP and quit it themselves. In
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods, those of other authors at the latest version it
+offers on the day of the run. They change the KSP install the environment variable `KSPDIR` points at (its mods, its
+`settings.cfg`, a game under `saves/`), and ask first: a clean stock install, kept for the tests, is best. They start
+KSP and quit it themselves. In
 [`ksp-auto-tests/ground/terrain/automation/`](../../../../ksp-auto-tests/ground/terrain/automation/):
 
 | Step | Folder | Script |

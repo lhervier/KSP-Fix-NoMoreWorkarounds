@@ -24,13 +24,14 @@ comes back somewhere else at each load, by one or two steps of a float, and on t
 ## The test
 
 The protocol of [Checking the ground: loading the same save](../../checking/loading.md#the-protocol), with its
-instruments and its saves, on [Real Solar System](https://github.com/KSP-RO/RealSolarSystem): KSP 1.12.5 with
-Harmony, ModuleManager, KSP Community Fixes 1.41.1,
+instruments and its saves, on [Real Solar System](https://github.com/KSP-RO/RealSolarSystem): KSP 1.12.5 with Harmony,
+ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel),
 [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Real Solar System
-20.1.3.0 as released, and what it requires: Kopernicus 248, Modular Flight Integrator 1.2.10.0, KSPTextureLoader
-1.0.36 and the RSS textures at 2048 — and this mod, or not.
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Real Solar System as
+released and what it requires, at the latest version CKAN offered on the day of the runs, as `KSP.log` gives it: Real
+Solar System 20.1.3.0, Kopernicus 248, Modular Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.36, and the RSS textures
+at 2048 — and this mod, or not.
 
 The saves are those of the loading page, a capsule on a small flat fuel tank landed on bare ground, on the Moon and on
 Earth, each loaded six times. The one on Earth is set *landed* instead of *prelaunch*, one line changed in the file:
@@ -125,9 +126,10 @@ way.
 ## Played by a script
 
 The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
-[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
-variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
-install, kept for the tests, is best. They start KSP and quit it themselves. In
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods, those of other authors at the latest version it
+offers on the day of the run, which `extract.py` reads in `KSP.log`. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock install,
+kept for the tests, is best. They start KSP and quit it themselves. In
 [`ksp-auto-tests/ground/terrain/automation/`](../../../../../ksp-auto-tests/ground/terrain/automation/):
 
 | Step | Folder | Script |

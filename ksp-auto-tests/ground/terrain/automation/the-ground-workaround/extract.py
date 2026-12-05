@@ -15,4 +15,5 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import terrain  # noqa: E402
 
 if __name__ == "__main__":
-    terrain.extract_loads(sys.argv[1], sys.argv[2], log_counts=terrain.RSS_LOG)
+    terrain.extract_loads(sys.argv[1], sys.argv[2], log_counts=terrain.RSS_LOG,
+                          versions=terrain.RSS_VERSIONS)
