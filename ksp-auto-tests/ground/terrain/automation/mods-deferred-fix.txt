@@ -1,0 +1,3 @@
+# The mods of "Deferred: drawing the ground" with this mod as installed.
+include mods-deferred-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

@@ -27,11 +27,13 @@ NON_REGRESSION = os.path.join(os.path.dirname(AUTOMATION), "non-regression")
 # The mods of each install, stock first.
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "kopernicus-stock": "mods-kopernicus-stock.txt", "kopernicus-fix": "mods-kopernicus-fix.txt",
-            "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt"}
+            "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt",
+            "deferred-stock": "mods-deferred-stock.txt", "deferred-fix": "mods-deferred-fix.txt"}
 # The sandbox game of each install, under saves/: one per solar system, and one under Kopernicus, whose saves no
 # install without it loads.
 GAMES = {"stock": "terrain", "fix": "terrain", "kopernicus-stock": "terrain-kopernicus",
-         "kopernicus-fix": "terrain-kopernicus", "rss-stock": "terrain-rss", "rss-fix": "terrain-rss"}
+         "kopernicus-fix": "terrain-kopernicus", "rss-stock": "terrain-rss", "rss-fix": "terrain-rss",
+         "deferred-stock": "terrain", "deferred-fix": "terrain"}
 
 
 def checking(page, save):
@@ -56,13 +58,18 @@ WORKAROUND = "the-ground-workaround"
 PARKED = "coming-back-to-a-craft-left-parked-on-the-moon"
 # The non-regression test of the switching protocol on the Moon of Real Solar System, the capsule 3 km away, unloaded.
 SWITCHED = "switching-to-a-craft-left-parked-on-the-moon"
+# The non-regression test of Deferred, one page and two protocols, each its folder: loading, then approach.
+DRAWN = "drawing-the-ground"
+DRAWN_LOADING, DRAWN_APPROACH = DRAWN + "-loading", DRAWN + "-approach"
 
 # The saves no script makes, by game; the first of each is a sandbox save, the persistent.sfs of the game is made from
 # it. Each page has its own.
 PROVIDED = {
     "terrain": [checking("loading", "terrain-loading-" + s) for s in STOCK_WORLDS] +
                [checking("approach", "terrain-approach"), checking("switching", "terrain-switching"),
-                checking("driving", "terrain-driving-kerbin")],
+                checking("driving", "terrain-driving-kerbin")] +
+               [non_regression("deferred", DRAWN, "terrain-%s-%s" % (DRAWN, s)) for s in STOCK_WORLDS] +
+               [non_regression("deferred", DRAWN, "terrain-%s-approach" % DRAWN)],
     "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS] +
                    [checking("driving", "terrain-driving-earth")] +
                    [non_regression("real-solar-system", WORKAROUND, "terrain-%s-%s" % (WORKAROUND, s))
@@ -91,6 +98,9 @@ SAVES = {
                  "rss-fix": ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS]},
     PARKED: {"rss-stock": ["terrain-" + PARKED], "rss-fix": ["terrain-" + PARKED]},
     SWITCHED: {"rss-stock": ["terrain-" + SWITCHED], "rss-fix": ["terrain-" + SWITCHED]},
+    DRAWN_LOADING: {"deferred-stock": ["terrain-%s-%s" % (DRAWN, s) for s in STOCK_WORLDS],
+                    "deferred-fix": ["terrain-%s-%s" % (DRAWN, s) for s in STOCK_WORLDS]},
+    DRAWN_APPROACH: {"deferred-stock": ["terrain-%s-approach" % DRAWN], "deferred-fix": ["terrain-%s-approach" % DRAWN]},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
 CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
@@ -329,6 +339,8 @@ TERRAIN_INSTALLED = r"\[NMW/Terrain\] Terrain fix installed"
 KOPERNICUS_LOG = [("Kopernicus 252", r"^Kopernicus v1\.0\.252\.0 /"),
                   ("terrain placed in double precision", r"\[NMW/Terrain\] .*: terrain placed in double precision"),
                   ("correction refused", r"\[NMW/Terrain\] .*too large to be a rounding error")]
+# Under Deferred: the release loaded, and what this mod writes about each body, as above.
+DEFERRED_LOG = [("Deferred 1.3.5", r"^Deferred v1\.3\.5\.0\b")] + KOPERNICUS_LOG[1:]
 # Under Real Solar System: its ground workaround (VesselGroundPositionEnhancer), once per landed craft going off rails,
 # and what this mod writes about each body, as above.
 RSS_LOG = [("Real Solar System's workaround ran", r"\[RSS-VGPE\] CheckGroundCollision\(\)"),

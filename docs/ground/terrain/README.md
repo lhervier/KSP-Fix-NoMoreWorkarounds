@@ -163,9 +163,10 @@ without it; the workaround never moved it.
 
 **Drawing the ground: checked, no problem.** [Deferred](https://github.com/LGhassen/Deferred) replaces the
 way KSP draws everything, the terrain included, and it is the mod that broke KSP Community Fixes' own
-`PQSOnlyStartOnce`. It draws the ground wherever it is placed and patches nothing this fix patches. With it
-installed, the craft and the ground come back as they do without it, after a load and after a trip out of
-range.
+`PQSOnlyStartOnce`. It draws the ground wherever it is placed and patches nothing this mod patches. With
+Deferred, over six loads on each of four bodies, the ground comes back within 0.017 mm with this mod and the
+capsule within 0.039 mm; after six trips out of range and back, the parked craft within 0.008 mm. Without this
+mod, the ground moves by up to 90 mm and the capsule pops up by up to 483 mm, as without Deferred.
 
 **→ Full chapter: [Deferred: drawing the ground](non-regression/deferred/drawing-the-ground.md)**
 

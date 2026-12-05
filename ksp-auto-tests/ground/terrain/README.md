@@ -14,14 +14,18 @@ as installed, and the same under Kopernicus and on Real Solar System:
   [`switching/`](automation/switching), [`driving/`](automation/driving), [`flight/`](automation/flight) and
   [`a-landed-craft-reloaded-in-flight/`](automation/a-landed-craft-reloaded-in-flight),
   [`the-ground-workaround/`](automation/the-ground-workaround),
-  [`coming-back-to-a-craft-left-parked-on-the-moon/`](automation/coming-back-to-a-craft-left-parked-on-the-moon) and
-  [`switching-to-a-craft-left-parked-on-the-moon/`](automation/switching-to-a-craft-left-parked-on-the-moon), with
+  [`coming-back-to-a-craft-left-parked-on-the-moon/`](automation/coming-back-to-a-craft-left-parked-on-the-moon),
+  [`switching-to-a-craft-left-parked-on-the-moon/`](automation/switching-to-a-craft-left-parked-on-the-moon),
+  [`drawing-the-ground-loading/`](automation/drawing-the-ground-loading) and
+  [`drawing-the-ground-approach/`](automation/drawing-the-ground-approach), with
   four scripts:
-  `setup.py --install stock|fix|kopernicus-stock|kopernicus-fix|rss-stock|rss-fix` (the installs a page is played
-  in; the mods of [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
+  `setup.py --install stock|fix|kopernicus-stock|kopernicus-fix|rss-stock|rss-fix|deferred-stock|deferred-fix`
+  (the installs a page is played in; the mods of [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
   [`mods-kopernicus-stock.txt`](automation/mods-kopernicus-stock.txt),
   [`mods-kopernicus-fix.txt`](automation/mods-kopernicus-fix.txt),
-  [`mods-rss-stock.txt`](automation/mods-rss-stock.txt) or [`mods-rss-fix.txt`](automation/mods-rss-fix.txt), and
+  [`mods-rss-stock.txt`](automation/mods-rss-stock.txt), [`mods-rss-fix.txt`](automation/mods-rss-fix.txt),
+  [`mods-deferred-stock.txt`](automation/mods-deferred-stock.txt) or
+  [`mods-deferred-fix.txt`](automation/mods-deferred-fix.txt), and
   the [`settings.cfg`](../../settings.cfg) of the tests),
   `run.py` (plays the protocol, prints its raw log), `extract.py` (the tables of the page, as Markdown) and
   `validate.py` (one PASS or FAIL per claim of the page);
@@ -135,24 +139,17 @@ the raw log of each run (`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
 ## With Deferred
 
-The install of [On the stock system](../statics/README.md#on-the-stock-system) plus [Deferred](https://github.com/LGhassen/Deferred)
-1.3.5 and [Shabby](https://github.com/KSPModdingLibs/Shabby) 0.4.2, both instruments at once, this fix at
-`logLevel = Debug`, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the
-protocols through the scripts of [`automation/`](automation). Read in
-[Deferred](../../../docs/ground/terrain/non-regression/deferred/drawing-the-ground.md).
-
-- [`ksp-auto-tests/ground/statics/automation/run-runway.py`](../statics/automation/run-runway.py) — plays
-  [the runway protocol](../../../docs/ground/statics/checking/loading-protocol.md).
-- [`common/automation/run-approach.py`](../../common/automation/run-approach.py) — plays
-  [the approach protocol](../../../docs/ground/terrain/checking/approach.md#the-protocol).
-- [`runway-deferred-fix.log.gz`](non-regression/deferred/drawing-the-ground/runway-deferred-fix.log.gz) — the six loadings of `runway-kerbin.sfs`;
-  the lines read are in [`runway-deferred-fix-lines.json`](non-regression/deferred/drawing-the-ground/runway-deferred-fix-lines.json).
-- [`runway-without-deferred-fix.log.gz`](non-regression/deferred/drawing-the-ground/runway-without-deferred-fix.log.gz) — the same script on the
-  same install, Deferred and Shabby taken out; the lines read are in
-  [`runway-without-deferred-fix-lines.json`](non-regression/deferred/drawing-the-ground/runway-without-deferred-fix-lines.json).
-- [`approach-deferred-fix.log.gz`](non-regression/deferred/drawing-the-ground/approach-deferred-fix.log.gz) — the six round trips of
-  `approach-kerbin.sfs`, in a single flight; the lines read are in
-  [`approach-deferred-fix-lines.json`](non-regression/deferred/drawing-the-ground/approach-deferred-fix-lines.json).
+The four saves of [the loading protocol](#loading-the-same-save) and the save of
+[the approach protocol](#coming-back-to-a-craft-left-parked), under the page's names:
+[`terrain-drawing-the-ground-kerbin`](non-regression/deferred/drawing-the-ground/terrain-drawing-the-ground-kerbin.sfs.zip), `-mun`, `-minmus`, `-gilly`
+and [`terrain-drawing-the-ground-approach`](non-regression/deferred/drawing-the-ground/terrain-drawing-the-ground-approach.sfs.zip). Played with
+[Deferred](https://github.com/LGhassen/Deferred) 1.3.5 and [Shabby](https://github.com/KSPModdingLibs/Shabby) 0.4.2
+installed, by [`drawing-the-ground-loading/run.py`](automation/drawing-the-ground-loading/run.py) (six loads of each
+save) and [`drawing-the-ground-approach/run.py`](automation/drawing-the-ground-approach/run.py) (six round trips in one
+flight), without this mod (`-deferred-stock`) and with it as installed (`-deferred-fix`). Read in
+[Deferred: drawing the ground](../../../docs/ground/terrain/non-regression/deferred/drawing-the-ground.md), which tells
+how to play, extract and validate them. In [`non-regression/deferred/drawing-the-ground/`](non-regression/deferred/drawing-the-ground/), the raw log of each run (`loads-*.txt`, `trips-*.txt`) and
+the `KSP.log` of its session (`.log.gz`).
 
 ## With Kerbal Planetary Base Systems
 
