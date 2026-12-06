@@ -24,7 +24,7 @@ players run, so every run on this page is played in an install that has it: KSP 
 Community Fixes 1.41.1, both instruments, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
 which plays the protocol — and this mod, or not; on Earth,
 [Real Solar System](https://github.com/KSP-RO/RealSolarSystem), what it requires, and its textures at 2048, at the
-latest version CKAN offered on the day of the runs (Real Solar System 20.1.3.0).
+latest version CKAN offered on the day of the runs (Real Solar System 20.2.0.0).
 
 ## The saves
 
@@ -111,31 +111,34 @@ The ground stays where it is across every move, within 0.033 mm; line 2 within 0
 
 | shift | the ground | the height KSP computes | *Difference* |
 |---|---|---|---|
-| 1 | **-69.603** | +0.414 | -70.017 |
-| 2 | **-375.867** | -0.336 | -375.532 |
-| 3 | **-30.073** | -11.343 | -18.730 |
+| 1 | **+294.504** | -4.461 | +298.965 |
+| 2 | **-254.866** | +2.683 | -257.549 |
+| 3 | **+384.056** | -51.589 | +435.644 |
 
-The rover is 6,371.1 km from the centre of Earth, where the step of a float is 500 mm; line 2 within 0.023 m of the
-spot of line 1. Each move puts the ground somewhere else, by up to 375.867 mm.
+The rover is 6,371.1 km from the centre of Earth, where the step of a float is 500 mm. Each move puts the ground
+somewhere else: by 294.504 and 254.866 mm at the first two, line 2 within 0.092 m of the spot of line 1. At the third,
+the ground came up 384 mm under the rover, which came to rest 0.935 m off its spot: line 2 reads other ground there.
+That too is the fault: the move threw the rover.
 
 ### This mod as installed
 
 | shift | the ground | the height KSP computes | *Difference* |
 |---|---|---|---|
-| 1 | **+0.122** | -0.063 | +0.185 |
-| 2 | **-0.101** | +3.273 | -3.374 |
-| 3 | **-0.042** | +3.029 | -3.071 |
+| 1 | **+0.137** | -0.320 | +0.457 |
+| 2 | **-0.154** | -3.046 | +2.892 |
+| 3 | **-0.044** | -16.329 | +16.285 |
 
-The ground stays where it is across every move, within 0.122 mm; line 2 within 0.025 m of the spot of line 1. The
-height KSP computes changes by up to 3.273 mm over those few centimetres, and *Difference* with it: the ground did not
+The ground stays where it is across every move, within 0.154 mm; line 2 within 0.026 m of the spot of line 1. The
+height KSP computes changes by up to 16.329 mm over those few centimetres, and *Difference* with it: the ground did not
 move.
 
 ## What the measurements say
 
 - **On stock, a move of the world moves the ground under a rover in the middle of a drive.** Nothing is loaded and
   the scene does not change: the quads under the rover are placed again through a new rounding of the frame, and land
-  somewhere else, by up to 14.9 mm on Kerbin and 375.9 mm on Earth.
-- **With this mod, a move changes nothing**: the ground stays where it is, within 0.033 mm on Kerbin and 0.122 mm on
+  somewhere else, by up to 14.9 mm on Kerbin and 294.5 mm on Earth, where a move can also throw the rover off its
+  spot.
+- **With this mod, a move changes nothing**: the ground stays where it is, within 0.033 mm on Kerbin and 0.154 mm on
   Earth.
 - **On Earth, the height KSP computes is no steady reference over a few centimetres**: it changes by millimetres where
   the collision surface under the same spot does not. There, read *Difference* only where those millimetres do not

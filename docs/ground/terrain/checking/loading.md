@@ -18,8 +18,8 @@ This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingL
 players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager, KSP
 Community Fixes 1.41.1, both instruments, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
 which plays the protocol — and this mod, or not. On the Moon and Earth, the same plus Real Solar System and what it
-requires, at the latest version CKAN offered on the day of the runs: Real Solar System 20.1.3.0, Kopernicus 248, Modular
-Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.36, and its textures at 2048, the smallest.
+requires, at the latest version CKAN offered on the day of the runs: Real Solar System 20.2.0.0, Kopernicus 257, Modular
+Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.47, and its textures at 2048, the smallest.
 
 Why six worlds: the culprit predicts a spread of about one or two steps of a float, and a float's step doubles each
 time the distance to the centre of the body crosses a power of two. Gilly's surface is 17.6 km from its centre,
@@ -128,37 +128,36 @@ other series of the same protocol on the same Kerbin save spread the ground over
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | +183.509 *(moved up)* | +398.393 *(moved up)* |
-| 2 | +268.345 *(moved up)* | +457.834 *(moved up)* |
-| 3 | +141.936 *(moved up)* | -313.302 *(moved down)* |
-| 4 | +443.870 | +154.751 *(moved up)* |
-| 5 | +47.221 | -10.811 |
-| 6 | +203.411 *(moved up)* | +508.321 *(moved up)* |
+| 1 | -28.669 | +630.249 *(moved up)* |
+| 2 | +241.692 *(moved up)* | -115.020 *(moved down)* |
+| 3 | -89.500 | +111.427 *(moved up)* |
+| 4 | +114.875 *(moved up)* | +351.551 *(moved up)* |
+| 5 | +231.173 *(moved up)* | +308.308 *(moved up)* |
+| 6 | +16.585 | +167.479 *(moved up)* |
 
 *(moved up)*, *(moved down)*: the craft came back more than 10 cm inside the ground, or above it, and KSP moved it
 onto it before its physics started.
 
 | series | loads | distance to the centre | float step there | spread of *On rails* | spread of *Settled* | in steps |
 |---|---|---|---|---|---|---|
-| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 396.648 mm | 3.17 |
-| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 821.623 mm | 1.64 |
+| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 331.192 mm | 2.65 |
+| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 745.269 mm | 1.49 |
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | +69.691 *(moved up)* | +519.946 *(moved up)* |
-| 2 | +154.452 *(moved up)* | +579.389 *(moved up)* |
-| 3 | +27.825 *(moved up)* | -191.467 *(moved down)* |
-| 4 | -36.757 | +276.390 *(moved up)* |
-| 5 | -66.211 | +110.927 |
-| 6 | +89.506 *(moved up)* | +630.316 *(moved up)* |
-| **lowest to highest** | **220.664** | **821.783** |
-| *the same, for the height KSP computes* | *10.525* | *0.050* |
+| 1 | -142.129 | +751.981 *(moved up)* |
+| 2 | +128.309 *(moved up)* | +7.143 *(moved down)* |
+| 3 | -202.936 | +233.199 *(moved up)* |
+| 4 | +1.489 *(moved up)* | +473.642 *(moved up)* |
+| 5 | +117.686 *(moved up)* | +430.542 *(moved up)* |
+| 6 | -96.173 | +289.734 *(moved up)* |
+| **lowest to highest** | **331.245** | **744.838** |
+| *the same, for the height KSP computes* | *0.565* | *0.064* |
 
-Here the ground comes back so far off that KSP moves the craft at four loads of six on the Moon and five on Earth.
-On Earth the craft is in *prelaunch*, where stock runs that pass at every load
+Here the ground comes back so far off that KSP moves the craft at three loads of six on the Moon and at all six on
+Earth. On Earth the craft is in *prelaunch*, where stock runs that pass at every load
 ([Real Solar System's own workaround](../non-regression/real-solar-system/the-ground-workaround.md)). *Settled* is read
-all the same, as a player gets it. On the Moon, the craft comes to rest a little to one side from one load to the
-next: the height KSP computes follows the spot read, over 10.5 mm.
+all the same, as a player gets it.
 
 ## This mod as installed
 
@@ -204,44 +203,44 @@ any of the six worlds, and its `KSP.log` has `[NMW/Terrain] Terrain fix installe
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | -0.087 | -0.071 |
-| 2 | -0.109 | -0.054 |
-| 3 | +0.165 | +0.305 |
-| 4 | +0.156 | +0.228 |
-| 5 | -0.121 | -0.038 |
-| 6 | +0.201 | +0.035 |
+| 1 | -0.018 | +0.066 |
+| 2 | -0.228 | +0.137 |
+| 3 | -0.220 | -0.048 |
+| 4 | +0.121 | +0.040 |
+| 5 | -0.243 | -0.000 |
+| 6 | -0.021 | +0.143 |
 
 | series | loads | distance to the centre | float step there | spread of *On rails* | spread of *Settled* | in steps |
 |---|---|---|---|---|---|---|
-| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 0.322 mm | 0.00 |
-| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 0.376 mm | 0.00 |
+| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 0.365 mm | 0.00 |
+| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 0.192 mm | 0.00 |
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | -113.943 | +121.791 |
-| 2 | -114.013 | +121.824 |
-| 3 | -113.994 | +121.983 |
-| 4 | -113.899 | +121.999 |
-| 5 | -113.945 | +121.901 |
-| 6 | -113.912 | +121.906 |
-| **lowest to highest** | **0.114** | **0.208** |
-| *the same, for the height KSP computes* | *0.001* | *0.024* |
+| 1 | -113.485 | +122.022 |
+| 2 | -113.529 | +122.076 |
+| 3 | -113.392 | +122.070 |
+| 4 | -113.469 | +122.028 |
+| 5 | -113.613 | +122.068 |
+| 6 | -113.396 | +122.343 |
+| **lowest to highest** | **0.221** | **0.321** |
+| *the same, for the height KSP computes* | *0.000* | *0.083* |
 
 ## What the measurements say
 
 - **KSP puts the craft back at the same place, and on stock the craft does not come to rest there.** *On rails* is
   the same at every load of every series, to a thousandth of a millimetre; *Settled* is not, on any of the six worlds.
 - **It is the ground that moves.** The height KSP computes holds still while the collision surface wanders: by 1.2 mm
-  on Gilly up to 192 mm on Kerbin and 822 mm on Earth — 0.6 to 3 steps of a float at that distance from the centre of
+  on Gilly up to 192 mm on Kerbin and 745 mm on Earth — 0.6 to 3 steps of a float at that distance from the centre of
   the body, the size the culprit predicts. Where it comes back far enough inside the craft, the craft is thrown up
   (Kerbin), or KSP moves it itself (the Moon, Earth).
-- **With this mod, both stop moving.** The ground comes back within 0.030 mm on the four stock worlds and 0.208 mm on
-  the Moon and Earth, against 1.2 to 822 mm on stock; the craft comes to rest within 0.112 mm and 0.376 mm, a few
+- **With this mod, both stop moving.** The ground comes back within 0.030 mm on the four stock worlds and 0.321 mm on
+  the Moon and Earth, against 1.2 to 745 mm on stock; the craft comes to rest within 0.112 mm and 0.365 mm, a few
   hundredths of a float step at most, and KSP never has to move it.
 - **What is left of *Difference* is geometry, and it stays.** The collision mesh is made of flat triangles, which miss
   what the ground does between two corners
   ([why a correct reading is not zero](https://github.com/lhervier/KSP-Diag-TerrainHeight/blob/main/docs/this-mods-demonstration.md#why-a-correct-reading-is-not-zero)):
-  −2.2 mm on the grass of Kerbin, −41.0 on the Mun, −8.9 on Minmus, +7.2 on Gilly, −113.9 on the Moon, +121.9 on Earth,
+  −2.2 mm on the grass of Kerbin, −41.0 on the Mun, −8.9 on Minmus, +7.2 on Gilly, −113.5 on the Moon, +122.1 on Earth,
   the same at every load. This fix does not choose a better number for that patch of ground; it stops drawing a new
   one at every load. Removing the rest would mean giving that mesh more triangles, which costs frames, for a gap nobody
   can feel.

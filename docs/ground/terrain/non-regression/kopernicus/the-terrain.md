@@ -32,10 +32,10 @@ body, Kopernicus leaves the quads hanging in the frame this fix computes.
 The readings above are the position the quads are placed at — the cause — not the surface a craft rests
 on, which only [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight)
 reads. That surface is read on Earth in Real Solar System, a stock body rebuilt by Kopernicus: Real
-Solar System's Earth is Kerbin, reconfigured by Kopernicus 248 to another radius and another terrain.
+Solar System's Earth is Kerbin, reconfigured by Kopernicus (257 in those runs) to another radius and another terrain.
 [Checking the ground: loading the same save](../../checking/loading.md#what-the-measurements-say) loads one
 save there six times, with and without this fix. Under the craft, the collision surface spreads over
-821.8 mm without this fix and 0.208 mm with it; with this fix the craft comes to rest within 0.376 mm,
+744.8 mm without this fix and 0.321 mm with it; with this fix the craft comes to rest within 0.192 mm,
 and KSP never has to move it.
 
 ## Read in the source

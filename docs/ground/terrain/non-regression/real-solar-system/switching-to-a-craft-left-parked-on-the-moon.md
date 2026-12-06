@@ -5,8 +5,8 @@ non-regression test, on Real Solar System.
 
 **Status: checked, no problem — switched to from 3 km away, a craft left parked on the Moon comes back to the same
 ground, and Real Solar System's ground workaround, which runs at that moment, has nothing to correct.** Over six
-switches, the ground under the parked capsule comes back within 0.045 mm with this mod and the capsule within
-0.582 mm, against 75.7 mm and 463.5 mm without it; the workaround never moved a craft.
+switches, the ground under the parked capsule comes back within 0.027 mm with this mod and the capsule within
+0.151 mm, against 56.2 mm and 58.5 mm without it; the workaround never moved a craft.
 
 ## Why
 
@@ -31,7 +31,7 @@ ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Real Solar System as
 released and what it requires, at the latest version CKAN offered on the day of the runs, as `KSP.log` gives it: Real
-Solar System 20.1.3.0, Kopernicus 248, Modular Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.36, and the RSS textures
+Solar System 20.2.0.0, Kopernicus 257, Modular Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.47, and the RSS textures
 at 2048 — and this mod, or not.
 
 **The save** holds the two craft of
@@ -41,12 +41,12 @@ due south from its starting spot to latitude 0.5741°, about 3 km from the capsu
 save opens, the capsule is its target, and it is too far away to be loaded: the instruments read nothing until you
 switch to it.
 
-**The save is made with this mod.** Once the rover was there, the capsule was switched to once with this mod, left to
-come to rest on its ground, then the rover switched back to and the game saved. A save made without this mod holds
-the capsule where the ground stood in that session: with this mod, that ground is built 19 mm higher, and at every
-switch the capsule, held 19 mm into it, was thrown 17 cm up, then came back to rest after a few seconds of rocking,
-sometimes more than the protocol waits for. Made with this mod, the save hands the capsule back on its ground. Without
-this mod, it is the other way round: see below.
+**The save is made with this mod**, under Real Solar System 20.2.0.0. Once the rover was there, the capsule was
+switched to once with this mod, left to come to rest on its ground, then the rover switched back to and the game
+saved. A save made without this mod holds the capsule where the ground stood in that session, and this mod builds it
+elsewhere: at every switch, the capsule held into it was thrown up, then came back to rest after a few seconds of
+rocking, sometimes more than the protocol waits for. Made with this mod, the save hands the capsule back on its
+ground. Without this mod, it is the other way round: see below.
 
 ![The capsule switched to, on the Moon](../../imgs/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/the-capsule-switched-to.jpg)
 
@@ -63,23 +63,23 @@ it went before coming to rest, in millimetres:
 
 | round | *Moved*, after the switch | *Highest* |
 |---|---|---|
-| 1 | +467.990 | +3,207.140 |
-| 2 | +37.285 | +772.533 |
-| 3 | +12.056 | +112.291 |
-| 4 | +4.481 | +25.805 |
-| 5 | +68.930 | +2,274.281 |
-| 6 | +445.475 | +2,341.936 |
+| 1 | +4.699 | +28.982 |
+| 2 | +41.418 | +802.715 |
+| 3 | +38.652 | +854.404 |
+| 4 | -17.130 | +0.000 |
+| 5 | +8.859 | +73.920 |
+| 6 | +35.762 | +710.671 |
 
 The ground under it, *Difference* once it has come to rest, in millimetres:
 
 | round | line 2, after the switch | *Moved* minus *Difference* |
 |---|---|---|
-| 1 | -18.842 | **+486.831** |
-| 2 | -62.002 | **+99.287** |
-| 3 | -87.148 | **+99.204** |
-| 4 | -94.516 | **+98.998** |
-| 5 | -30.926 | **+99.856** |
-| 6 | -31.571 | **+477.046** |
+| 1 | -93.733 | **+98.432** |
+| 2 | -61.849 | **+103.267** |
+| 3 | -59.587 | **+98.239** |
+| 4 | -115.817 | **+98.687** |
+| 5 | -89.619 | **+98.478** |
+| 6 | -64.504 | **+100.265** |
 
 Over the series:
 
@@ -88,17 +88,17 @@ Over the series:
 | distance to the centre | 1,744.2 km |
 | float step there | 125 mm |
 | *On rails*, every line read | 0.000 mm |
-| *Settled*, after the switch | 463.508 mm |
-| *Difference*, after the switch | 75.675 mm |
-| *Moved* minus *Difference*, after the switch | 387.833 mm |
-| the height KSP computes, every line read | 11.377 mm |
+| *Settled*, after the switch | 58.549 mm |
+| *Difference*, after the switch | 56.230 mm |
+| *Moved* minus *Difference*, after the switch | 5.028 mm |
+| the height KSP computes, every line read | 4.978 mm |
 
-The ground under the capsule is built somewhere else at each switch, over 75.7 mm, more than half a float step. The
-save holds the capsule where this mod puts the ground; without it, the ground comes back up to 80 mm off that
-(*Difference* −18.8 mm at round 1, against −98.9 mm with this mod), and the capsule held into it is thrown up, by as
-much as 3.2 m on the Moon. It comes down somewhere else each time: twice out
-of six, it came to rest 0.45 m above where it was saved. Real Solar System's workaround ran at every load and every
-switch, 12 times, and never moved a craft: no `Moving Vessel` line in `KSP.log`.
+The ground under the capsule is built somewhere else at each switch, over 56.2 mm, almost half a float step. The
+save holds the capsule where this mod puts the ground; without it, the ground comes back up to 39 mm above that
+(*Difference* −59.6 mm at round 3, against −98.4 mm with this mod) or 17 mm below it. Held into the ground, the
+capsule is thrown up at five switches of six, by as much as 0.85 m; it comes back down onto the ground each time,
+*Moved* minus *Difference* within 5.0 mm. Real Solar System's workaround ran at every load and every switch, 12
+times, and never moved a craft: no `Moving Vessel` line in `KSP.log`.
 
 ## With this mod
 
@@ -106,36 +106,36 @@ The same save, the same protocol; this mod is the only difference.
 
 | round | *Moved*, after the switch | *Highest* |
 |---|---|---|
-| 1 | -0.275 | +0.007 |
-| 2 | -0.226 | +0.000 |
-| 3 | +0.015 | +0.037 |
-| 4 | -0.037 | +0.051 |
-| 5 | -0.180 | +0.000 |
-| 6 | +0.307 | +0.312 |
+| 1 | -0.063 | +0.139 |
+| 2 | -0.115 | +0.052 |
+| 3 | +0.036 | +0.072 |
+| 4 | -0.027 | +0.141 |
+| 5 | -0.054 | +0.027 |
+| 6 | -0.070 | +0.002 |
 
 | round | line 2, after the switch | *Moved* minus *Difference* |
 |---|---|---|
-| 1 | -98.907 | **+98.632** |
-| 2 | -98.885 | **+98.660** |
-| 3 | -98.927 | **+98.942** |
-| 4 | -98.886 | **+98.849** |
-| 5 | -98.896 | **+98.716** |
-| 6 | -98.930 | **+99.237** |
+| 1 | -98.416 | **+98.353** |
+| 2 | -98.420 | **+98.305** |
+| 3 | -98.421 | **+98.457** |
+| 4 | -98.443 | **+98.416** |
+| 5 | -98.435 | **+98.381** |
+| 6 | -98.439 | **+98.369** |
 
 | what | spread |
 |---|---|
 | distance to the centre | 1,744.2 km |
 | float step there | 125 mm |
 | *On rails*, every line read | 0.000 mm |
-| *Settled*, after the switch | 0.582 mm |
-| *Difference*, after the switch | 0.045 mm |
-| *Moved* minus *Difference*, after the switch | 0.605 mm |
-| the height KSP computes, every line read | 0.017 mm |
+| *Settled*, after the switch | 0.151 mm |
+| *Difference*, after the switch | 0.027 mm |
+| *Moved* minus *Difference*, after the switch | 0.152 mm |
+| the height KSP computes, every line read | 0.004 mm |
 
-The ground comes back to the same place at every switch, within 0.045 mm, and the capsule with it, within 0.582 mm:
-it does not move off the ground it was saved on, by 0.3 mm at most. Its `KSP.log` has `[NMW/Terrain] Terrain fix
+The ground comes back to the same place at every switch, within 0.027 mm, and the capsule with it, within 0.151 mm:
+it does not move off the ground it was saved on, by 0.115 mm at most. Its `KSP.log` has `[NMW/Terrain] Terrain fix
 installed`, then the Moon `terrain placed in double precision`; the safeguard never fired. Real Solar System's
-workaround ran 12 times, as without this mod, and never moved a craft. What is left of *Difference*, −98.9 mm, is the
+workaround ran 12 times, as without this mod, and never moved a craft. What is left of *Difference*, −98.4 mm, is the
 same at every switch: the collision mesh of flat triangles against the height KSP computes, not a move.
 
 ## Played by a script

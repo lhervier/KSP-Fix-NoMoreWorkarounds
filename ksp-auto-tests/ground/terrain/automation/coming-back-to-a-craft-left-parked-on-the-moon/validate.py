@@ -7,7 +7,8 @@ of extract.py alone.
 --install names the install the run was played in, and so the claims checked:
 
     rss-stock    without this mod: the capsule is handed back at the same place, and the ground under it comes back
-                 somewhere else at each round trip, before physics takes the capsule over
+                 somewhere else at each round trip, before physics takes the capsule over; a capsule the ground
+                 throws off its spot is that same fault, shown
     rss-fix      with this mod as installed: the capsule and the ground under it come back at the same place, and
                  nothing has to move the capsule
 
@@ -34,6 +35,11 @@ BACK_TO_SETTLED_MM = 1.0
 STOCK_SPREAD_STEPS = 0.1
 FIX_GROUND_MM = 0.5
 FIX_SETTLED_STEPS = 0.1
+# Without this mod, a ground come back a few centimetres higher, under the 10 cm of Real Solar System's workaround,
+# can throw the capsule held into it up: it may come down on another spot, whose ground its line 5 then reads. Such a
+# round trip shows the fault rather than breaks the protocol. Thrown: *Highest* of line 5, how far above where it was
+# handed back it went, over a tenth of a float step.
+THROWN_STEPS = 0.1
 
 
 def first(cell):
@@ -87,8 +93,24 @@ def main():
         checks.check("the ground comes back somewhere else: Difference spreads over more than %g float step"
                      % STOCK_SPREAD_STEPS, ground is not None and step and ground > STOCK_SPREAD_STEPS * step,
                      detail="%s mm (step %s mm)" % (ground, step))
-        checks.check("the ground has moved before physics takes the capsule over: line 4 to line 5 within %g mm"
-                     % BACK_TO_SETTLED_MM, back is not None and back <= BACK_TO_SETTLED_MM, detail="%s mm" % back)
+        highest = {r["trip"]: first(r.get("*Highest* (mm)")) for r in rows if r["line"] == "5"}
+        held, thrown, off = [], [], []
+        for r in tables.get("The ground (mm)", [[]])[0]:
+            trip = r["round trip"]
+            four, five = first(r["line 4, back in range"]), first(r["line 5, settled"])
+            if None in (highest.get(trip), four, five) or not step:
+                off.append("trip %s not read" % trip)
+            elif highest[trip] > THROWN_STEPS * step:
+                thrown.append(trip)
+            else:
+                held.append(abs(five - four))
+                if abs(five - four) > BACK_TO_SETTLED_MM:
+                    off.append("trip %s %.3f mm" % (trip, abs(five - four)))
+        checks.check("the ground has moved before physics takes the capsule over: line 4 to line 5 within %g mm, "
+                     "but where the capsule was thrown up by more than %g float step (Highest)"
+                     % (BACK_TO_SETTLED_MM, THROWN_STEPS), not off,
+                     detail=", ".join(off) or "%s over %d round trip(s), thrown at %s"
+                     % ("%.3f mm at most" % max(held) if held else "nothing", len(held), ", ".join(thrown) or "none"))
     else:
         checks.check("the ground comes back at the same place: Difference within %g mm" % FIX_GROUND_MM,
                      ground is not None and ground <= FIX_GROUND_MM, fix=True, detail="%s mm" % ground)

@@ -144,6 +144,6 @@ move of the origin as it does through a loading.
 
 **On Earth, where a float's step is eight times larger, the same.** On stock, the deck and the grass
 move together, by −231.84 and +33.84 mm: a rover rolling on the runway is no better off than one on the
-grass, which moves by up to 376 mm across a move ([the ground](../../terrain/checking/driving.md)). With
+grass, which moves by up to 294 mm across a move ([the ground](../../terrain/checking/driving.md)). With
 this fix, the deck moves by 0.034 mm at most, and the grass by 0.119 mm, within the spread of the lines taken
 at the same spot, 0.282 mm: the origin moves, and nothing under the rover does.

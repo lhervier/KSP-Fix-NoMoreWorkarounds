@@ -465,7 +465,7 @@ def extract_trips(raw, log, log_counts=(), versions=()):
     ground, Difference before each round trip, back in range and once settled; the spreads over the whole series,
     against the step of a float there. Then a section the page does not show, for the non-regression tests only: what
     KSP.log says of this mod, plus a count per (name, pattern) of log_counts, the version of each assembly of versions,
-    and each line of the protocol with the distance it was recorded at."""
+    and each line of the protocol with the distance it was recorded at and the craft's Highest."""
     found = trip_lines(raw)
     trips = sorted({l["trip"] for l in found})
 
@@ -535,9 +535,12 @@ def extract_trips(raw, log, log_counts=(), versions=()):
     print()
     print("### Lines")
     print()
-    print(ksptest.table(["trip", "line", "distance (m)", "read"],
+    # *Highest*: how far above where it was handed back the craft went before coming to rest, which tells a craft
+    # thrown up by the ground, and perhaps come down on another spot.
+    print(ksptest.table(["trip", "line", "distance (m)", "read", "*Highest* (mm)"],
                         [[l["trip"], l["line"], "none" if l["distance"] is None else "%.0f" % l["distance"],
-                          "yes" if value(l["landed"], "SettledMm") is not None else "no"] for l in found]))
+                          "yes" if value(l["landed"], "SettledMm") is not None else "no",
+                          mm3(value(l["landed"], "HighestMm"))] for l in found]))
 
 
 def switch_lines(raw):

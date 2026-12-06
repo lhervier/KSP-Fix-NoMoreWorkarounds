@@ -5,7 +5,7 @@ non-regression test, on Real Solar System.
 
 **Status: checked, no problem — with this mod, Real Solar System's ground workaround never fires.** Over six loads on
 the Moon and six on Earth, the workaround runs at every load and never moves the craft: the ground under it comes back
-within 0.216 mm, the craft within 0.376 mm. Without this mod, it moves the craft at 8 loads of 12, by up to 0.740 m.
+within 0.405 mm, the craft within 0.288 mm. Without this mod, it moves the craft at 8 loads of 12, by up to 1.022 m.
 
 ## What it does
 
@@ -30,13 +30,13 @@ ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Real Solar System as
 released and what it requires, at the latest version CKAN offered on the day of the runs, as `KSP.log` gives it: Real
-Solar System 20.1.3.0, Kopernicus 248, Modular Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.36, and the RSS textures
+Solar System 20.2.0.0, Kopernicus 257, Modular Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.47, and the RSS textures
 at 2048 — and this mod, or not.
 
 The saves are those of the loading page, a capsule on a small flat fuel tank landed on bare ground, on the Moon and on
-Earth, each loaded six times. The one on Earth is set *landed* instead of *prelaunch*, one line changed in the file:
-in *prelaunch*, the workaround does not run, stock runs the same pass itself. The one on the Moon was made without
-this mod, then loaded once and saved again with it.
+Earth, each loaded six times. The one on Earth is set *landed* instead of *prelaunch*, one line changed in the file: in
+*prelaunch*, the workaround does not run, stock runs the same pass itself. Both were made under Real Solar System
+20.2.0.0 with this mod: loaded once, left to come to rest on its ground, and saved.
 
 ## Without this mod
 
@@ -44,38 +44,38 @@ this mod, then loaded once and saved again with it.
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | +129.643 *(moved up)* | +739.174 *(moved up)* |
-| 2 | +26.516 | +590.039 *(moved up)* |
-| 3 | +143.105 *(moved up)* | -331.573 *(moved down)* |
-| 4 | -2.530 | +81.087 |
-| 5 | +128.518 *(moved up)* | +544.698 *(moved up)* |
-| 6 | -53.173 | +264.320 *(moved up)* |
+| 1 | -28.681 | +1,020.799 *(moved up)* |
+| 2 | -83.294 | +92.836 |
+| 3 | +157.955 *(moved up)* | +856.148 *(moved up)* |
+| 4 | +231.965 *(moved up)* | +112.016 *(moved up)* |
+| 5 | +168.531 *(moved up)* | -44.588 |
+| 6 | +173.125 *(moved up)* | +677.650 *(moved up)* |
 
 *On rails* and *Settled*, over the six loads, against the step of a float at that distance from the centre of the
 body:
 
 | series | loads | distance to the centre | float step there | spread of *On rails* | spread of *Settled* | in steps |
 |---|---|---|---|---|---|---|
-| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 196.278 mm | 1.57 |
-| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 1070.748 mm | 2.14 |
+| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 315.259 mm | 2.52 |
+| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 1065.387 mm | 2.13 |
 
 *Difference*, in millimetres:
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | +15.725 *(moved up)* | +860.910 *(moved up)* |
-| 2 | -88.485 | +711.464 *(moved up)* |
-| 3 | +29.107 *(moved up)* | -209.790 *(moved down)* |
-| 4 | -116.537 | +199.877 |
-| 5 | +14.520 *(moved up)* | +666.524 *(moved up)* |
-| 6 | -167.266 | +386.023 *(moved up)* |
-| **lowest to highest** | **196.373** | **1070.701** |
-| *the same, for the height KSP computes* | *0.981* | *2.915* |
+| 1 | -142.158 | +1,142.636 *(moved up)* |
+| 2 | -196.730 | +210.535 |
+| 3 | +44.459 *(moved up)* | +978.038 *(moved up)* |
+| 4 | +118.597 *(moved up)* | +233.840 *(moved up)* |
+| 5 | +55.122 *(moved up)* | +77.461 |
+| 6 | +59.899 *(moved up)* | +800.074 *(moved up)* |
+| **lowest to highest** | **315.326** | **1065.174** |
+| *the same, for the height KSP computes* | *0.004* | *4.385* |
 
-The workaround ran at all 12 loads and moved the craft at 8 of them: on the Moon up by 0.130, 0.144 and 0.129 m; on
-Earth up by 0.740, 0.590, 0.545 and 0.265 m, and down by 0.330 m. At the four others, the craft came back less than
-10 cm off and was left where it was. *Moved* and *Difference* carry the move: the ground under the craft came back
-somewhere else at each load, over 196 mm on the Moon and 1,071 mm on Earth.
+The workaround ran at all 12 loads and moved the craft at 8 of them: on the Moon up by 0.158, 0.232, 0.169 and
+0.174 m; on Earth up by 1.022, 0.857, 0.113 and 0.678 m. At the four others, the craft came back less than 10 cm off
+and was left where it was. *Moved* and *Difference* carry the move: the ground under the craft came back somewhere
+else at each load, over 315 mm on the Moon and 1,065 mm on Earth.
 
 ## With this mod
 
@@ -87,35 +87,35 @@ body as stock builds it when a correction is too large to be a rounding error, n
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | +0.056 | +0.087 |
-| 2 | +0.062 | -0.014 |
-| 3 | -0.002 | -0.006 |
-| 4 | -0.001 | +0.266 |
-| 5 | -0.027 | +0.145 |
-| 6 | +0.011 | -0.110 |
+| 1 | +0.058 | -0.108 |
+| 2 | -0.230 | -0.011 |
+| 3 | -0.115 | -0.009 |
+| 4 | +0.013 | +0.012 |
+| 5 | -0.020 | +0.067 |
+| 6 | -0.122 | +0.089 |
 
 *On rails* and *Settled*:
 
 | series | loads | distance to the centre | float step there | spread of *On rails* | spread of *Settled* | in steps |
 |---|---|---|---|---|---|---|
-| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 0.089 mm | 0.00 |
-| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 0.376 mm | 0.00 |
+| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 0.288 mm | 0.00 |
+| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 0.197 mm | 0.00 |
 
 *Difference*, in millimetres:
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | -113.991 | +121.988 |
-| 2 | -113.849 | +121.990 |
-| 3 | -113.965 | +121.876 |
-| 4 | -114.017 | +121.878 |
-| 5 | -114.065 | +121.962 |
-| 6 | -114.010 | +121.997 |
-| **lowest to highest** | **0.216** | **0.121** |
-| *the same, for the height KSP computes* | *0.001* | *0.011* |
+| 1 | -113.494 | +121.929 |
+| 2 | -113.566 | +122.210 |
+| 3 | -113.521 | +122.109 |
+| 4 | -113.532 | +121.805 |
+| 5 | -113.608 | +122.174 |
+| 6 | -113.604 | +122.158 |
+| **lowest to highest** | **0.114** | **0.405** |
+| *the same, for the height KSP computes* | *0.001* | *0.033* |
 
 The workaround ran at all 12 loads, as without this mod, and moved the craft at none: no `Moving Vessel` line in
-`KSP.log`. The ground comes back within 0.216 mm and the craft within 0.376 mm, a thousandth of the 10 cm the
+`KSP.log`. The ground comes back within 0.405 mm and the craft within 0.288 mm, a few thousandths of the 10 cm the
 workaround acts on. What is left of *Difference*, −114 mm on the Moon and +122 mm on Earth, is the same at every load:
 the collision mesh of flat triangles against the height KSP computes, not a move
 ([Checking the ground: loading the same save](../../checking/loading.md#what-the-measurements-say)).

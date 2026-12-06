@@ -4,8 +4,8 @@ Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../
 non-regression test, on Real Solar System.
 
 **Status: checked, no problem — a craft left parked on the Moon comes back to the same ground, as on Kerbin.** Over six
-round trips of a rover, the ground under the parked capsule comes back within 0.049 mm with this mod, against
-107.4 mm without it.
+round trips of a rover, the ground under the parked capsule comes back within 0.033 mm with this mod, against
+80.6 mm without it.
 
 ## Why
 
@@ -18,7 +18,7 @@ on Kerbin.
 
 **Why the Moon rather than Earth.** Once the parked craft is unloaded, the rover crosses a move of the
 floating origin every 500 m, at full speed. On Earth, without this mod, the ground under a rover jumps by
-30 to 376 mm at such a move
+255 to 384 mm at such a move
 ([Checking the ground: driving on while the world moves](../../checking/driving.md#on-earth-in-real-solar-system)):
 a step the rover would take several times per round trip, in the session that has to bring it back to its
 starting spot each time. The bodies of Real Solar System as large as Kerbin, whose float step is Kerbin's
@@ -36,14 +36,15 @@ ModuleManager, KSP Community Fixes 1.41.1,
 [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Real Solar System as
 released and what it requires, at the latest version CKAN offered on the day of the runs, as `KSP.log` gives it: Real
-Solar System 20.1.3.0, Kopernicus 248, Modular Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.36, and the RSS textures
+Solar System 20.2.0.0, Kopernicus 257, Modular Flight Integrator 1.2.10.0, KSPTextureLoader 1.0.47, and the RSS textures
 at 2048 — and this mod, or not.
 
-**The save**, made without this mod: the two craft of the approach protocol in the Sea of Tranquillity, at the landing
-site of Apollo 11, in the lunar morning. The craft the readings are about, a Mk1 command pod on an FL-T100 tank, is
-landed at latitude 0.6741°, longitude 23.4730°, and is the target of the rover, landed 25 m to its south, facing
-south, the way it drives off. The ground on the way is gentle: over the 3.3 km south of the pod, its slope stays under
-1.5° and it rises by 32 m. The save also holds a capsule left on Mars by an earlier test, which plays no part here.
+**The save** holds the two craft of the approach protocol in the Sea of Tranquillity, at the landing site of Apollo 11,
+in the lunar morning. The craft the readings are about, a Mk1 command pod on an FL-T100 tank, is landed at latitude
+0.6741°, longitude 23.4730°, and is the target of the rover, landed 25 m to its south, facing south, the way it drives
+off. The ground on the way is gentle: over the 3.3 km south of the pod, its slope stays under 1.5° and it rises by
+32 m. The save also holds a capsule left on Mars by an earlier test, which plays no part here. It was made under Real
+Solar System 20.2.0.0 with this mod: loaded once, left to come to rest on its ground, and saved.
 
 ![The rover at its starting spot on the Moon, the parked capsule 25 m beyond it](../../imgs/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/the-save.jpg)
 
@@ -60,24 +61,24 @@ The craft, *Moved* once physics has taken it over again, in millimetres:
 
 | round trip | *Moved*, back in physics |
 |---|---|
-| start: the save loaded | +26.434 |
-| 1 | +107.187 |
-| 2 | -73.322 |
-| 3 | +43.388 |
-| 4 | -32.279 |
-| 5 | -16.365 |
-| 6 | +12.293 |
+| start: the save loaded | -12.650 |
+| 1 | +37.325 |
+| 2 | -32.481 |
+| 3 | +22.908 |
+| 4 | +9.816 |
+| 5 | -39.356 |
+| 6 | +468.304 |
 
 The ground under it, *Difference*, in millimetres:
 
 | round trip | line 2, before | line 4, back in range | line 5, settled | across the round trip |
 |---|---|---|---|---|
-| 1 | -126.388 | -19.056 | -19.036 | **+107.352** |
-| 2 | -19.036 | -92.610 | -92.616 | **-73.580** |
-| 3 | -92.616 | -48.559 | -49.241 | **+43.374** |
-| 4 | -49.241 | -81.647 | -81.648 | **-32.407** |
-| 5 | -81.648 | -97.985 | -98.000 | **-16.352** |
-| 6 | -98.000 | -85.407 | -85.374 | **+12.626** |
+| 1 | -111.363 | -74.663 | -72.319 | **+39.045** |
+| 2 | -72.319 | -104.675 | -104.702 | **-32.384** |
+| 3 | -104.702 | -81.839 | -81.857 | **+22.845** |
+| 4 | -81.857 | -71.875 | -71.909 | **+9.948** |
+| 5 | -71.924 | -111.410 | -111.420 | **-39.496** |
+| 6 | -111.420 | -24.215 | -30.779 | **+80.641** |
 
 Over the series:
 
@@ -85,20 +86,24 @@ Over the series:
 |---|---|
 | distance to the centre | 1,744.2 km |
 | float step there | 125 mm |
-| *On rails*, from line 2 to line 4, at most | 0.001 mm |
-| *Settled*, at the start and after each round trip | 107.183 mm |
-| *Difference*, the same | 107.352 mm |
-| *Difference*, from line 4 to line 5, at most | 0.682 mm |
-| the height KSP computes, every line read | 0.167 mm |
+| *On rails*, from line 2 to line 4, at most | 0.002 mm |
+| *Settled*, at the start and after each round trip | 468.309 mm |
+| *Difference*, the same | 80.641 mm |
+| *Difference*, from line 4 to line 5, at most | 6.564 mm |
+| the height KSP computes, every line read | 17.289 mm |
 
 As on Kerbin, the game holds the craft where it was while it is away, to a thousandth of a millimetre, and the ground
-under it comes back somewhere else after every round trip, and the craft with it: from 12.6 to 107.4 mm, upwards as
-often as downwards. It has moved before the craft comes back: from line 4, the craft still packed, to line 5, the
-ground moves by 0.682 mm at most.
+under it comes back somewhere else after every round trip: from 9.9 to 80.6 mm, upwards as often as downwards. Where
+it came back higher, the capsule held into it was thrown up as physics took it over, at four round trips of six: by
+686, 315 and 84 mm, and by 3.5 m at the sixth, after which it came down on another spot, 468 mm higher than it was
+held. Where it was not thrown, the ground has moved before the craft comes back: from line 4, the craft still
+packed, to line 5, the ground moves by 0.027 mm at most. At the sixth, line 5 reads the ground of the spot the
+capsule came down on, 6.564 mm off.
 
 Real Solar System's ground workaround runs each time a landed craft goes off rails: twice as the scene opens, then
-once per round trip, 8 times in the session. It moved the parked craft once, at the first round trip, the only one where it came back more than 10 cm off: `Moving Vessel
-up 0.107m` in `KSP.log`, the *Moved* +107.187 mm of that round trip.
+once per round trip, 8 times in the session. It never moved the parked craft, no `Moving Vessel` line in `KSP.log`:
+the ground never came back 10 cm off, and the capsule thrown at the sixth round trip, 80.6 mm into it, was left to
+physics.
 
 ## With this mod
 
@@ -106,38 +111,37 @@ The same save, the same protocol; this mod is the only difference.
 
 | round trip | *Moved*, back in physics |
 |---|---|
-| start: the save loaded | +54.179 |
-| 1 | +0.000 |
+| start: the save loaded | -0.150 |
+| 1 | +0.118 |
 | 2 | +0.000 |
 | 3 | +0.000 |
 | 4 | +0.000 |
-| 5 | +0.141 |
+| 5 | +0.000 |
 | 6 | +0.000 |
 
 | round trip | line 2, before | line 4, back in range | line 5, settled | across the round trip |
 |---|---|---|---|---|
-| 1 | -99.547 | -99.517 | -99.517 | **+0.030** |
-| 2 | -99.517 | -99.562 | -99.562 | **-0.045** |
-| 3 | -99.562 | -99.566 | -99.566 | **-0.004** |
-| 4 | -99.566 | -99.560 | -99.560 | **+0.006** |
-| 5 | -99.560 | -99.511 | -99.561 | **-0.001** |
-| 6 | -99.561 | -99.545 | -99.545 | **+0.016** |
+| 1 | -99.115 | -99.128 | -99.120 | **-0.005** |
+| 2 | -99.120 | -99.129 | -99.129 | **-0.009** |
+| 3 | -99.129 | -99.117 | -99.117 | **+0.012** |
+| 4 | -99.117 | -99.138 | -99.138 | **-0.021** |
+| 5 | -99.138 | -99.134 | -99.134 | **+0.004** |
+| 6 | -99.134 | -99.148 | -99.148 | **-0.014** |
 
 | what | spread |
 |---|---|
 | distance to the centre | 1,744.2 km |
 | float step there | 125 mm |
 | *On rails*, from line 2 to line 4, at most | 0.003 mm |
-| *Settled*, at the start and after each round trip | 0.149 mm |
-| *Difference*, the same | 0.049 mm |
-| *Difference*, from line 4 to line 5, at most | 0.050 mm |
-| the height KSP computes, every line read | 0.000 mm |
+| *Settled*, at the start and after each round trip | 0.114 mm |
+| *Difference*, the same | 0.033 mm |
+| *Difference*, from line 4 to line 5, at most | 0.008 mm |
+| the height KSP computes, every line read | 0.001 mm |
 
-The save was made without this mod: at its first load, the craft settles once onto the ground as this mod builds it,
-54.2 mm away ([existing saves](../../../../common/existing-saves.md)). From then on, it comes back after every round
-trip within 0.149 mm, and the ground under it within 0.049 mm. Its `KSP.log` has `[NMW/Terrain] Terrain fix
-installed`, then the Moon `terrain placed in double precision`; the safeguard never fired. Real Solar System's
-workaround runs as often as without this mod, and never moves the craft: no `Moving Vessel` line.
+The save was made with this mod: at its first load, the craft is handed back on its ground, 0.150 mm away. It comes back
+after every round trip within 0.114 mm, and the ground under it within 0.033 mm. Its `KSP.log` has `[NMW/Terrain]
+Terrain fix installed`, then the Moon `terrain placed in double precision`; the safeguard never fired. Real Solar
+System's workaround runs as often as without this mod, and never moves the craft: no `Moving Vessel` line.
 
 ## Played by a script
 
@@ -155,14 +159,15 @@ kept for the tests, is best. They start KSP and quit it themselves. In
 | The protocol, on the same install | `coming-back-to-a-craft-left-parked-on-the-moon` | `python run.py --install rss-stock --log trips-rss-stock.log.gz > trips-rss-stock.txt` |
 
 `run.py` turns on the cheat *Infinite Electricity* first, for the rover; it changes nothing on the parked craft. It
-prints a raw log: one section per line of the protocol, one line per reading of the game. From it and the `KSP.log`
-of the session, `extract.py` writes the tables of this page, and `validate.py --install rss-stock` (or `rss-fix`)
-checks what this page says of them, one PASS or FAIL per claim: that the workaround runs at least once per round
-trip, that every line is recorded where the protocol puts it and the craft held where it was while away; without this
-mod, that the ground spreads over more than a tenth of a float step and has moved before physics takes the craft
-over; with it, that the ground stays within 0.5 mm and the craft within a tenth of a float step, that nothing moves
-the craft onto the ground, and that this mod placed the terrain of the Moon without its safeguard firing. Each script
-tells how to run it. A run takes about eighty minutes; do not let the computer go to sleep meanwhile.
+prints a raw log: one section per line of the protocol, one line per reading of the game. From it and the `KSP.log` of
+the session, `extract.py` writes the tables of this page, and `validate.py --install rss-stock` (or `rss-fix`) checks
+what this page says of them, one PASS or FAIL per claim: that the workaround runs at least once per round trip, that
+every line is recorded where the protocol puts it and the craft held where it was while away; without this mod, that the
+ground spreads over more than a tenth of a float step and has moved before physics takes the craft over, but where the
+craft was thrown up by more than a tenth of a float step; with it, that the ground stays within 0.5 mm and the craft
+within a tenth of a float step, that nothing moves the craft onto the ground, and that this mod placed the terrain of
+the Moon without its safeguard firing. Each script tells how to run it. A run takes about eighty minutes; do not let the
+computer go to sleep meanwhile.
 
 The save, the raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/ground/terrain/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/):
