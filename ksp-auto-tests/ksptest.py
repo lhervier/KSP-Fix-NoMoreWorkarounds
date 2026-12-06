@@ -25,6 +25,7 @@ mods.txt, the settings.cfg of the tests, a sandbox game and its saves; and it st
 import argparse
 import gzip
 import json
+import math
 import os
 import re
 import shutil
@@ -106,22 +107,35 @@ def open_game(folder):
 
 
 def wait_for_rest(speed=0.005, hold=5, least=15, most=120, ids=None):
-    """Waits until every loaded vessel (or those of ids) moves slower than speed (m/s, its srfSpeed in
-    list_vessels: what a player sees as lying still) at every reading for hold seconds in a row, read once a second,
-    and least seconds have passed. Writes the last reading to the raw log and returns the seconds it took; raises
-    when they still move after most seconds."""
-    start, still = time.time(), 0
+    """Waits until every loaded vessel (or those of ids) moves slower than speed (m/s) at every reading for hold
+    seconds in a row, read once a second, and least seconds have passed. Writes the last reading to the raw log and
+    returns the seconds it took; raises when they still move after most seconds.
+
+    The speed of a vessel is how far it went since the reading before, in the frame of its body (surfacePosition in
+    list_vessels), over the time between them: a vessel whose position does not change lies still. Not its srfSpeed:
+    a craft lying still on the Earth of Real Solar System reads up to 8 mm/s there, its position fixed to the
+    millimetre (2026-12-05). srfSpeed serves only with a KSP-Util-MCPServer that does not give surfacePosition."""
+    start, still, last = time.time(), 0, None
     while True:
         wait(1)
+        now = time.time()
         vessels = [v for v in call("list_vessels") if v["loaded"] and (ids is None or v["id"] in ids)]
-        fastest = max([v["srfSpeed"] for v in vessels] or [0.0])
+        here = {v["id"]: v.get("surfacePosition") for v in vessels}
+        if all(here.values()):
+            # A vessel not read the time before has no speed yet (None): not still.
+            speeds = {i: (math.dist([p[k] for k in "xyz"], [last[1][i][k] for k in "xyz"]) / (now - last[0])
+                          if last and last[1].get(i) else None) for i, p in here.items()}
+            last = (now, here)
+        else:
+            speeds = {v["id"]: v["srfSpeed"] for v in vessels}
+        fastest = max([math.inf if s is None else s for s in speeds.values()] or [0.0])
         still = still + 1 if fastest < speed else 0
-        seconds = time.time() - start
+        seconds = now - start
         if still >= hold and seconds >= least:
-            entry("rest", {"seconds": round(seconds, 1), "vessels": vessels})
+            entry("rest", {"seconds": round(seconds, 1), "vessels": vessels, "speeds": speeds})
             return seconds
         if seconds > most:
-            entry("rest", {"seconds": round(seconds, 1), "vessels": vessels, "timeout": True})
+            entry("rest", {"seconds": round(seconds, 1), "vessels": vessels, "speeds": speeds, "timeout": True})
             raise RuntimeError("still moving after %d s (%.4f m/s)" % (most, fastest))
 
 
