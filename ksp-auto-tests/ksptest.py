@@ -23,6 +23,7 @@ It also sets up the install the tests are played in, the one of the environment 
 mods.txt, the settings.cfg of the tests, a sandbox game and its saves; and it starts and quits KSP there.
 """
 import argparse
+import atexit
 import gzip
 import json
 import math
@@ -47,6 +48,8 @@ SETTINGS = os.path.join(HERE, "settings.cfg")
 EXECUTABLES = ["KSP_x64.exe", "KSP.x86_64", os.path.join("KSP.app", "Contents", "MacOS", "KSP")]
 
 _url = None
+# The played test begun and not finished yet: (its options, the folder of its KSP). See begin and finish.
+_unfinished = None
 _start = time.time()
 
 # The names of parts follow the language of the game, accents included, whatever the console is set to; lines end
@@ -163,8 +166,37 @@ def begin(options):
     wanted = os.environ.get("KSPDIR")
     if wanted and os.path.normcase(os.path.abspath(running)) != os.path.normcase(os.path.abspath(wanted)):
         raise SystemExit("the KSP that answers runs from %s, not from KSPDIR (%s)" % (running, wanted))
+    # From here on the KSP is the test's own: whatever stops the script before finish, an error included, still
+    # quits it and copies its log, as finish would. Otherwise the next run of a campaign plays in it, and putting the
+    # install back refuses a running KSP.
+    global _unfinished
+    if _unfinished is None:
+        atexit.register(_finish_on_exit)
+    _unfinished = (options, running)
     hide_diag_windows()
     return running
+
+
+def _finish_on_exit():
+    """At the exit of a script that began a played test and did not finish it: quits KSP unless --keep-running was
+    given, then copies KSP.log when --log was given. Each step goes on when the one before fails: KSP may have died."""
+    global _unfinished
+    if _unfinished is None:
+        return
+    options, ksp = _unfinished
+    _unfinished = None
+    say("the run stopped before its end: KSP is quit and its log copied all the same")
+    if not getattr(options, "keep_running", False):
+        try:
+            if ksp_running():
+                quit_ksp()
+        except BaseException as e:
+            say("could not quit KSP: %s" % e)
+    if getattr(options, "log", None):
+        try:
+            copy_log(ksp, options.log)
+        except BaseException as e:
+            say("could not copy KSP.log: %s" % e)
 
 
 def tools():
@@ -187,6 +219,8 @@ def hide_diag_windows():
 
 def finish(options):
     """Ends a played test: quits KSP unless --keep-running was given, then copies KSP.log when --log was given."""
+    global _unfinished
+    _unfinished = None
     section("end")
     ksp = call("get_state")["kspFolder"]
     if not options.keep_running:
