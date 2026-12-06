@@ -33,12 +33,13 @@ with it (see [The scatter](#the-scatter) below). The anchor has nothing to play:
 
 ## The bodies BurstPQS leaves to stock
 
-**A limit this fix handles by itself, until the next Real Solar System.** With Real Solar System 20.1.3, its
-latest release, BurstPQS gives the Earth, the Moon and Mars back to stock, and their ground moves as on
-stock. With this mod's terrain fix off, nothing corrects it; with it on, it holds. This mod's terrain fix
-takes over on them by itself, while it steps back on the bodies BurstPQS builds: until the next Real Solar
-System is out, it stays needed there. That version, on its master branch but not released yet, lets
-BurstPQS build them, and the case goes away: built from it, their ground holds with BurstPQS alone.
+**A limit this fix handles by itself, on the Earth of Real Solar System.** BurstPQS gives a body back to
+stock when one of its terrain mods has no Burst version, and its ground then moves as on stock. With Real
+Solar System 20.2.0.0, its latest release, that is the Earth: the release ships a Burst version of its
+coast mod, but KSP does not load it, because it asks for Real Solar System 21.0.0. With 20.1.3, the Moon and
+Mars were left to stock too. This mod's terrain fix takes over on these bodies by itself, while it steps
+back on the bodies BurstPQS builds: the Earth holds (0.40 mm, against 1 033 mm with BurstPQS alone). Built
+with a Burst version that loads, the Earth holds with BurstPQS alone, and the case goes away.
 
 **→ Full chapter: [BurstPQS: the bodies it leaves to stock](the-bodies-it-leaves-to-stock.md)**
 

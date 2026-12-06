@@ -220,8 +220,8 @@ on by default: see [the scatter](../scatter/README.md#limits-and-solutions).
 [BurstPQS](https://github.com/Phantomical/BurstPQS) builds the terrain in place of stock and places it in
 double on its own. It holds the ground still on the bodies it builds, but not the statics nor the scatter,
 which this fix still corrects. **This fix supports it by itself**: its terrain fix steps back on the bodies
-BurstPQS builds, and takes over on the Earth, the Moon and Mars, which the latest Real Solar System (20.1.3)
-leaves to stock.
+BurstPQS builds, and takes over on the Earth, which BurstPQS still leaves to stock with the latest Real Solar
+System (20.2.0.0).
 
 **→ Full chapter: [Limits and solutions: BurstPQS](limits/burst-pqs/README.md)**, with
 [the bodies it leaves to stock](limits/burst-pqs/the-bodies-it-leaves-to-stock.md) and
