@@ -1,0 +1,3 @@
+# The mods of "Kerbal Planetary Base Systems: a base on the ground" with this mod as installed.
+include mods-kpbs-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

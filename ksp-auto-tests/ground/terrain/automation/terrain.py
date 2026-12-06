@@ -5,7 +5,8 @@ are extracted.
 Two solar systems, three games: the four stock worlds are played in the game terrain, on stock (without this mod) and
 fix (with it), and in the game terrain-kopernicus under Kopernicus, on kopernicus-stock and kopernicus-fix; the Moon
 and Earth of Real Solar System in the game terrain-rss, on rss-stock and rss-fix, the same installs plus Real Solar
-System.
+System. The game terrain is also played with Deferred (deferred-stock, deferred-fix) and with Kerbal Planetary Base
+Systems (kpbs-stock, kpbs-fix) installed.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -28,12 +29,13 @@ NON_REGRESSION = os.path.join(os.path.dirname(AUTOMATION), "non-regression")
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "kopernicus-stock": "mods-kopernicus-stock.txt", "kopernicus-fix": "mods-kopernicus-fix.txt",
             "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt",
-            "deferred-stock": "mods-deferred-stock.txt", "deferred-fix": "mods-deferred-fix.txt"}
+            "deferred-stock": "mods-deferred-stock.txt", "deferred-fix": "mods-deferred-fix.txt",
+            "kpbs-stock": "mods-kpbs-stock.txt", "kpbs-fix": "mods-kpbs-fix.txt"}
 # The sandbox game of each install, under saves/: one per solar system, and one under Kopernicus, whose saves no
 # install without it loads.
 GAMES = {"stock": "terrain", "fix": "terrain", "kopernicus-stock": "terrain-kopernicus",
          "kopernicus-fix": "terrain-kopernicus", "rss-stock": "terrain-rss", "rss-fix": "terrain-rss",
-         "deferred-stock": "terrain", "deferred-fix": "terrain"}
+         "deferred-stock": "terrain", "deferred-fix": "terrain", "kpbs-stock": "terrain", "kpbs-fix": "terrain"}
 
 
 def checking(page, save):
@@ -61,6 +63,35 @@ SWITCHED = "switching-to-a-craft-left-parked-on-the-moon"
 # The non-regression test of Deferred, one page and two protocols, each its folder: loading, then approach.
 DRAWN = "drawing-the-ground"
 DRAWN_LOADING, DRAWN_APPROACH = DRAWN + "-loading", DRAWN + "-approach"
+# The non-regression test of Kerbal Planetary Base Systems: a base of its parts on a slope of Kerbin, loaded again and
+# again by the protocol of the loading page. Its save was made on stock; step 2 of _setup/setup.py saves it again with
+# this mod (kpbs-fix), and the page loads that one, on both installs: made on stock, the base lies 35 mm inside the
+# ground of this mod, which throws it up by some 14 mm above where it comes to rest, at every load (2026-12-06).
+BASE = "a-base-on-the-ground"
+BASE_STOCK = "terrain-%s-kerbin" % BASE
+BASE_SAVED_AGAIN = "terrain-%s-save-again-kerbin" % BASE
+
+
+def saved_again(save):
+    """The name of a save once saved again with this mod: -save-again before the body it ends with (terrain-loading-moon
+    → terrain-loading-save-again-moon), or at its end when it names none."""
+    head, _, body = save.rpartition("-")
+    if body in LOADING and save not in RSS_PROVIDED_WHOLE:
+        return "%s-save-again-%s" % (head, body)
+    return save + "-save-again"
+
+
+# The saves of Real Solar System, made by hand under Real Solar System 20.1.3, the starting point of those the pages
+# load: step 3 of _setup/setup.py loads each with this mod under the release CKAN offers (rss-fix), and saves it again
+# once it has come to rest (saved_again). The ground of the Moon of 20.2.0.0 lies 135 mm below that of 20.1.3, beyond
+# what KSP sets back onto the ground on its own; the pages load the saves made again, on both installs.
+RSS_PROVIDED_WHOLE = ["terrain-" + PARKED, "terrain-" + SWITCHED]
+RSS_STARTS = (["terrain-loading-" + s for s in RSS_WORLDS] + ["terrain-driving-earth"] +
+              ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS] + RSS_PROVIDED_WHOLE)
+# Of those, the saves whose craft is flown away from (the switching protocol switches to the capsule, unloaded): saved
+# again with what this mod writes into them. The others lose it (strip_this_mod): without this mod, KSP must load them
+# as it would a save of its own, its pass that sets a craft back onto the ground included.
+RSS_KEEPS_THIS_MOD = ["terrain-" + SWITCHED]
 
 # The saves no script makes, by game; the first of each is a sandbox save, the persistent.sfs of the game is made from
 # it. Each page has its own.
@@ -69,7 +100,9 @@ PROVIDED = {
                [checking("approach", "terrain-approach"), checking("switching", "terrain-switching"),
                 checking("driving", "terrain-driving-kerbin")] +
                [non_regression("deferred", DRAWN, "terrain-%s-%s" % (DRAWN, s)) for s in STOCK_WORLDS] +
-               [non_regression("deferred", DRAWN, "terrain-%s-approach" % DRAWN)],
+               [non_regression("deferred", DRAWN, "terrain-%s-approach" % DRAWN)] +
+               [non_regression("kerbal-planetary-base-systems", BASE, BASE_STOCK)],
+    # The starting points of step 3 of _setup/setup.py (RSS_STARTS).
     "terrain-rss": [checking("loading", "terrain-loading-" + s) for s in RSS_WORLDS] +
                    [checking("driving", "terrain-driving-earth")] +
                    [non_regression("real-solar-system", WORKAROUND, "terrain-%s-%s" % (WORKAROUND, s))
@@ -83,24 +116,25 @@ PROVIDED = {
 SAVES = {
     "loading": {"stock": ["terrain-loading-" + s for s in STOCK_WORLDS],
                 "fix": ["terrain-loading-" + s for s in STOCK_WORLDS],
-                "rss-stock": ["terrain-loading-" + s for s in RSS_WORLDS],
-                "rss-fix": ["terrain-loading-" + s for s in RSS_WORLDS]},
+                "rss-stock": [saved_again("terrain-loading-" + s) for s in RSS_WORLDS],
+                "rss-fix": [saved_again("terrain-loading-" + s) for s in RSS_WORLDS]},
     "approach": {"stock": ["terrain-approach"], "fix": ["terrain-approach"]},
     "switching": {"stock": ["terrain-switching"], "fix": ["terrain-switching"]},
     "driving": {"stock": ["terrain-driving-kerbin"], "fix": ["terrain-driving-kerbin"],
-                "rss-stock": ["terrain-driving-earth"], "rss-fix": ["terrain-driving-earth"]},
+                "rss-stock": [saved_again("terrain-driving-earth")], "rss-fix": [saved_again("terrain-driving-earth")]},
     # Launched from the Vehicle Assembly Building, not loaded: loaded on the launchpad from a save, the same craft flew
     # a lower curve than launched, and on Earth hit the coast in three flights out of eight.
     "flight": {"stock": [], "fix": [], "rss-stock": [], "rss-fix": []},
     RELOADED: {"kopernicus-stock": ["terrain-%s-%s" % (RELOADED, s) for s in STOCK_WORLDS],
                "kopernicus-fix": ["terrain-%s-%s" % (RELOADED, s) for s in STOCK_WORLDS]},
-    WORKAROUND: {"rss-stock": ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS],
-                 "rss-fix": ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS]},
-    PARKED: {"rss-stock": ["terrain-" + PARKED], "rss-fix": ["terrain-" + PARKED]},
-    SWITCHED: {"rss-stock": ["terrain-" + SWITCHED], "rss-fix": ["terrain-" + SWITCHED]},
+    WORKAROUND: {"rss-stock": [saved_again("terrain-%s-%s" % (WORKAROUND, s)) for s in RSS_WORLDS],
+                 "rss-fix": [saved_again("terrain-%s-%s" % (WORKAROUND, s)) for s in RSS_WORLDS]},
+    PARKED: {"rss-stock": [saved_again("terrain-" + PARKED)], "rss-fix": [saved_again("terrain-" + PARKED)]},
+    SWITCHED: {"rss-stock": [saved_again("terrain-" + SWITCHED)], "rss-fix": [saved_again("terrain-" + SWITCHED)]},
     DRAWN_LOADING: {"deferred-stock": ["terrain-%s-%s" % (DRAWN, s) for s in STOCK_WORLDS],
                     "deferred-fix": ["terrain-%s-%s" % (DRAWN, s) for s in STOCK_WORLDS]},
     DRAWN_APPROACH: {"deferred-stock": ["terrain-%s-approach" % DRAWN], "deferred-fix": ["terrain-%s-approach" % DRAWN]},
+    BASE: {"kpbs-stock": [BASE_SAVED_AGAIN], "kpbs-fix": [BASE_SAVED_AGAIN]},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
 CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
@@ -339,6 +373,7 @@ TERRAIN_INSTALLED = r"\[NMW/Terrain\] Terrain fix installed"
 KOPERNICUS_LOG = [("terrain placed in double precision", r"\[NMW/Terrain\] .*: terrain placed in double precision"),
                   ("correction refused", r"\[NMW/Terrain\] .*too large to be a rounding error")]
 DEFERRED_LOG = KOPERNICUS_LOG
+KPBS_LOG = KOPERNICUS_LOG
 # Under Real Solar System: its ground workaround (VesselGroundPositionEnhancer), once per landed craft going off rails,
 # and what this mod writes about each body, as above.
 RSS_LOG = [("Real Solar System's workaround ran", r"\[RSS-VGPE\] CheckGroundCollision\(\)")] + KOPERNICUS_LOG
@@ -347,12 +382,47 @@ RSS_LOG = [("Real Solar System's workaround ran", r"\[RSS-VGPE\] CheckGroundColl
 KOPERNICUS_VERSIONS = ["Kopernicus", "ModularFlightIntegrator", "KSPTextureLoader"]
 RSS_VERSIONS = ["RealSolarSystem"] + KOPERNICUS_VERSIONS
 DEFERRED_VERSIONS = ["Deferred", "Shabby"]
+# The plugin of Kerbal Planetary Base Systems; Community Category Kit writes its line in a form log_versions does not
+# read ("CCK v5.1.0.0 / v5.1.0.0 for KSP v1"), Community Resource Pack has no assembly.
+KPBS_VERSIONS = ["PlanetarySurfaceStructures"]
 
 
 def versions_table(log, names):
     """The table of the versions KSP.log gives for the assemblies of names ("not loaded" for one it does not list)."""
     return ksptest.table(["assembly", "version"], [[name, version or "not loaded"]
                                                    for name, version in ksptest.log_versions(log, names).items()])
+
+
+# What this mod writes into a save: a node per vessel for each of its vessel modules, and skipGroundPositioning set on
+# a craft in PRELAUNCH (KSP then skips its pass that sets a craft back onto the ground, which the mod replaces).
+THIS_MOD_NODES = ("PhysicsHold", "LandedShapeModule")
+
+
+def strip_this_mod(path):
+    """Takes out of a save what this mod wrote into it: the nodes of its vessel modules, and skipGroundPositioning set
+    back to False on every vessel. Returns how many nodes it took out."""
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.read().splitlines(keepends=True)
+    kept, removed, i = [], 0, 0
+    while i < len(lines):
+        if lines[i].strip() in THIS_MOD_NODES and i + 1 < len(lines) and lines[i + 1].strip() == "{":
+            # The node, its braces and all it holds.
+            depth, i = 0, i + 1
+            while i < len(lines):
+                text = lines[i].strip()
+                depth += (text == "{") - (text == "}")
+                i += 1
+                if depth == 0:
+                    break
+            removed += 1
+            continue
+        kept.append(re.sub(r"^(\s*skipGroundPositioning = )True(\s*)$", r"\g<1>False\g<2>", lines[i]))
+        i += 1
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("".join(kept))
+    return removed
+
+
 # The same, with the moves of that workaround, or of KSP's own pass, written in KSP.log: for the pages that do not
 # load a save at every reading, where moves_by_load does not apply.
 RSS_MOVES_LOG = RSS_LOG[:1] + [("Moving Vessel", r"ground contact! - error\. Moving Vessel")] + RSS_LOG[1:]

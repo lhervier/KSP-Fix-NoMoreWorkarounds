@@ -366,8 +366,8 @@ def copy_log(ksp, path):
 # --- Setting up: confirmation, settings, game, saves ---------------------------------------------------------------
 
 def setup_arguments(description):
-    """The arguments every setup script takes: --yes, --no-install, --from-github, --ckan. The script adds its own
-    to the parser it gets back."""
+    """The arguments every setup script takes: --yes, --no-install, --from-github, --ckan, --pages. The script adds its
+    own to the parser it gets back."""
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--yes", action="store_true", help="change the install of KSPDIR without asking first")
     parser.add_argument("--no-install", action="store_true",
@@ -375,6 +375,9 @@ def setup_arguments(description):
     parser.add_argument("--from-github", action="store_true",
                         help="take our mods from their GitHub release even when their clone lies next to this one")
     parser.add_argument("--ckan", help="the CKAN command line (default: ckan, found in PATH)")
+    parser.add_argument("--pages", nargs="+", metavar="PAGE/INSTALL",
+                        help="a _setup: the pages to be played, each on its install (run-all.py gives them); a step "
+                             "that makes saves none of them loads is skipped (default: every step)")
     return parser
 
 

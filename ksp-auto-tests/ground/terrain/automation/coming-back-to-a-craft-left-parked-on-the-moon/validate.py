@@ -7,8 +7,8 @@ of extract.py alone.
 --install names the install the run was played in, and so the claims checked:
 
     rss-stock    without this mod: the capsule is handed back at the same place, and the ground under it comes back
-                 somewhere else at each round trip, before physics takes the capsule over; a capsule the ground
-                 throws off its spot is that same fault, shown
+                 somewhere else at each round trip, already moved when the capsule is loaded again, before
+                 physics takes it over
     rss-fix      with this mod as installed: the capsule and the ground under it come back at the same place, and
                  nothing has to move the capsule
 
@@ -31,15 +31,13 @@ PACKED_M, UNLOADED_M, LOADED_M, PHYSICS_M = 350, 2500, 2250, 200
 # with this mod within 0.5 mm as on the Moon and Earth of the loading page: 0.042 mm over this series in the campaign
 # before, the step of a float 125 mm there.
 ON_RAILS_MM = 0.01
-BACK_TO_SETTLED_MM = 1.0
 STOCK_SPREAD_STEPS = 0.1
 FIX_GROUND_MM = 0.5
 FIX_SETTLED_STEPS = 0.1
-# Without this mod, a ground come back a few centimetres higher, under the 10 cm of Real Solar System's workaround,
-# can throw the capsule held into it up: it may come down on another spot, whose ground its line 5 then reads. Such a
-# round trip shows the fault rather than breaks the protocol. Thrown: *Highest* of line 5, how far above where it was
-# handed back it went, over a tenth of a float step.
-THROWN_STEPS = 0.1
+# Without this mod, the ground under the capsule has moved by line 4, the capsule loaded again and still packed: line 2
+# to line 4, read before physics takes the capsule over, so whatever it does next (thrown up by a ground come back
+# higher, fallen onto one come back lower) is no part of it. With this mod, that line moves by 0.024 mm at most.
+MOVED_BY_LINE_4_MM = 1.0
 
 
 def first(cell):
@@ -93,24 +91,18 @@ def main():
         checks.check("the ground comes back somewhere else: Difference spreads over more than %g float step"
                      % STOCK_SPREAD_STEPS, ground is not None and step and ground > STOCK_SPREAD_STEPS * step,
                      detail="%s mm (step %s mm)" % (ground, step))
-        highest = {r["trip"]: first(r.get("*Highest* (mm)")) for r in rows if r["line"] == "5"}
-        held, thrown, off = [], [], []
+        moved, off = [], []
         for r in tables.get("The ground (mm)", [[]])[0]:
-            trip = r["round trip"]
-            four, five = first(r["line 4, back in range"]), first(r["line 5, settled"])
-            if None in (highest.get(trip), four, five) or not step:
-                off.append("trip %s not read" % trip)
-            elif highest[trip] > THROWN_STEPS * step:
-                thrown.append(trip)
+            two, four = first(r["line 2, before"]), first(r["line 4, back in range"])
+            if None in (two, four):
+                off.append("trip %s not read" % r["round trip"])
             else:
-                held.append(abs(five - four))
-                if abs(five - four) > BACK_TO_SETTLED_MM:
-                    off.append("trip %s %.3f mm" % (trip, abs(five - four)))
-        checks.check("the ground has moved before physics takes the capsule over: line 4 to line 5 within %g mm, "
-                     "but where the capsule was thrown up by more than %g float step (Highest)"
-                     % (BACK_TO_SETTLED_MM, THROWN_STEPS), not off,
-                     detail=", ".join(off) or "%s over %d round trip(s), thrown at %s"
-                     % ("%.3f mm at most" % max(held) if held else "nothing", len(held), ", ".join(thrown) or "none"))
+                moved.append(abs(four - two))
+                if abs(four - two) <= MOVED_BY_LINE_4_MM:
+                    off.append("trip %s %.3f mm" % (r["round trip"], abs(four - two)))
+        checks.check("the ground has moved before physics takes the capsule over: line 2 to line 4 by more than %g mm, "
+                     "at every round trip" % MOVED_BY_LINE_4_MM, len(moved) == TRIPS and not off,
+                     detail=", ".join(off) or "%.3f mm at least, over %d round trip(s)" % (min(moved), len(moved)))
     else:
         checks.check("the ground comes back at the same place: Difference within %g mm" % FIX_GROUND_MM,
                      ground is not None and ground <= FIX_GROUND_MM, fix=True, detail="%s mm" % ground)

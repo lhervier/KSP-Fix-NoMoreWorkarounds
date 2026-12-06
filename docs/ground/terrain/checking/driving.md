@@ -33,8 +33,19 @@ wheels, with batteries and solar panels to recharge them, alone on the grass sou
 due south, no target set:
 
 - `terrain-driving-kerbin`, a sandbox game of KSP 1.12.5, at latitude −0.0581°, longitude −74.7241°;
-- `terrain-driving-earth`, the same rover on Earth, on the grass south of the runway of the KSC at Cape Canaveral, at
-  latitude 28.6119°, longitude −80.6176°: it only loads in an install with Real Solar System.
+- `terrain-driving-save-again-earth`, the same rover on Earth, on the grass south of the runway of the KSC at Cape
+  Canaveral, at latitude 28.6119°, longitude −80.6176°: it only loads in an install with Real Solar System.
+
+**Two saves on Earth.** The save of Earth was made by hand, without this mod, under Real Solar System 20.1.3:
+[`terrain-driving-earth`](../../../../ksp-auto-tests/ground/terrain/checking/driving/terrain-driving-earth.sfs.zip).
+It is the starting point, but not the save this page loads: it was made on the ground of stock, which this mod puts
+elsewhere by a fraction of a float step, here 500 mm, and under a release of Real Solar System older than the one CKAN
+offers, 20.2.0.0. So it is first **saved again with this mod**: loaded once with Real Solar System 20.2.0.0 and this
+mod, left until the rover lies still, and saved as
+[`terrain-driving-save-again-earth`](../../../../ksp-auto-tests/ground/terrain/checking/driving/terrain-driving-save-again-earth.sfs.zip).
+That load moved the rover 381.8 mm up: it came back 0.318 m inside the ground, and KSP set it onto it itself. What
+this mod writes into a save is then taken out of it, so that without this mod KSP loads it as a save of its own. **The
+second save is the one this page loads, without this mod and with it.**
 
 **The rover is alone, and has to be.** While another landed craft is loaded nearby, the game does not move the world
 at all, however far the rover drives; it only catches up when that craft is unloaded, 2500 m away
@@ -111,34 +122,32 @@ The ground stays where it is across every move, within 0.033 mm; line 2 within 0
 
 | shift | the ground | the height KSP computes | *Difference* |
 |---|---|---|---|
-| 1 | **+294.504** | -4.461 | +298.965 |
-| 2 | **-254.866** | +2.683 | -257.549 |
-| 3 | **+384.056** | -51.589 | +435.644 |
+| 1 | **+21.914** | -0.419 | +22.333 |
+| 2 | **+163.912** | +0.051 | +163.861 |
+| 3 | **-162.164** | -13.993 | -148.172 |
 
 The rover is 6,371.1 km from the centre of Earth, where the step of a float is 500 mm. Each move puts the ground
-somewhere else: by 294.504 and 254.866 mm at the first two, line 2 within 0.092 m of the spot of line 1. At the third,
-the ground came up 384 mm under the rover, which came to rest 0.935 m off its spot: line 2 reads other ground there.
-That too is the fault: the move threw the rover.
+somewhere else: by 21.914 to 163.912 mm, line 2 within 0.023 m of the spot of line 1. Under that ground the height KSP
+computes changes by 14.0 mm at most.
 
 ### This mod as installed
 
 | shift | the ground | the height KSP computes | *Difference* |
 |---|---|---|---|
-| 1 | **+0.137** | -0.320 | +0.457 |
-| 2 | **-0.154** | -3.046 | +2.892 |
-| 3 | **-0.044** | -16.329 | +16.285 |
+| 1 | **+0.093** | +1.176 | -1.083 |
+| 2 | **+0.093** | +2.614 | -2.521 |
+| 3 | **-0.105** | +1.202 | -1.307 |
 
-The ground stays where it is across every move, within 0.154 mm; line 2 within 0.026 m of the spot of line 1. The
-height KSP computes changes by up to 16.329 mm over those few centimetres, and *Difference* with it: the ground did not
+The ground stays where it is across every move, within 0.105 mm; line 2 within 0.026 m of the spot of line 1. The
+height KSP computes changes by up to 2.614 mm over those few centimetres, and *Difference* with it: the ground did not
 move.
 
 ## What the measurements say
 
 - **On stock, a move of the world moves the ground under a rover in the middle of a drive.** Nothing is loaded and
   the scene does not change: the quads under the rover are placed again through a new rounding of the frame, and land
-  somewhere else, by up to 14.9 mm on Kerbin and 294.5 mm on Earth, where a move can also throw the rover off its
-  spot.
-- **With this mod, a move changes nothing**: the ground stays where it is, within 0.033 mm on Kerbin and 0.154 mm on
+  somewhere else, by up to 14.9 mm on Kerbin and 163.9 mm on Earth.
+- **With this mod, a move changes nothing**: the ground stays where it is, within 0.033 mm on Kerbin and 0.105 mm on
   Earth.
 - **On Earth, the height KSP computes is no steady reference over a few centimetres**: it changes by millimetres where
   the collision surface under the same spot does not. There, read *Difference* only where those millimetres do not
@@ -155,7 +164,8 @@ KSP and quit it themselves. In
 
 | Step | Folder | Script |
 |---|---|---|
-| The sandbox games `terrain` and `terrain-rss`, and the saves put into them | `_setup` | `python setup.py` |
+| The sandbox games `terrain` and `terrain-rss`, and the saves made by hand put into them | `_setup` | `python setup.py --step 1` |
+| The save of Earth saved again with this mod | `_setup` | `python setup.py --step 3` |
 | The install: on stock or with this mod, on Earth with Real Solar System too | `driving` | `python setup.py --install stock` (or `fix`, `rss-stock`, `rss-fix`) |
 | The protocol, on the same install | `driving` | `python run.py --install stock --log shifts-kerbin-stock.log.gz > shifts-kerbin-stock.txt` |
 
@@ -164,13 +174,18 @@ than half a thousandth of a millimetre over two seconds, thirty seconds at most 
 prints a raw log: one section per line of the protocol, one line per reading of the game. From it and the `KSP.log` of
 the session, `extract.py` writes the tables of this page, and `validate.py --install stock` (or `fix`, `rss-stock`,
 `rss-fix`) checks what this page says of them, one PASS or FAIL per claim. Each script tells how to run it. A run takes
-about seven minutes.
+about seven minutes. Step 3 of `_setup`, which makes the save of Earth again, is told on
+[the loading page](loading.md#played-by-a-script).
 
 The saves, the raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/ground/terrain/checking/driving/`](../../../../ksp-auto-tests/ground/terrain/checking/driving/):
 
 - the saves: [`terrain-driving-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/terrain/checking/driving/terrain-driving-kerbin.sfs.zip),
-  [`terrain-driving-earth.sfs.zip`](../../../../ksp-auto-tests/ground/terrain/checking/driving/terrain-driving-earth.sfs.zip);
+  [`terrain-driving-earth.sfs.zip`](../../../../ksp-auto-tests/ground/terrain/checking/driving/terrain-driving-earth.sfs.zip), made by hand, and
+  [`terrain-driving-save-again-earth.sfs.zip`](../../../../ksp-auto-tests/ground/terrain/checking/driving/terrain-driving-save-again-earth.sfs.zip), saved again
+  with this mod, which the runs on Earth load; saving it again: the journal of step 3 of `_setup`,
+  [`rss-save-again.txt`](../../../../ksp-auto-tests/ground/terrain/checking/loading/rss-save-again.txt),
+  [`rss-save-again.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/loading/rss-save-again.log.gz);
 - on Kerbin, on stock: [`shifts-kerbin-stock.txt`](../../../../ksp-auto-tests/ground/terrain/checking/driving/shifts-kerbin-stock.txt),
   [`shifts-kerbin-stock.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/driving/shifts-kerbin-stock.log.gz);
 - on Kerbin, this mod as installed: [`shifts-kerbin-fix.txt`](../../../../ksp-auto-tests/ground/terrain/checking/driving/shifts-kerbin-fix.txt),

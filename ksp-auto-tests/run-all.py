@@ -9,12 +9,12 @@ install the pages are played in (mods-stock.txt: without this mod; mods-fix.txt:
 
     python run-all.py --clean --ckan <path of ckan.exe> --out <results folder>
 
-For each group it runs _setup/setup.py (the game, and the saves it makes, each validated), then, install by
-install, the setup.py of each page (the mods of that install put into GameData of KSPDIR, the first page only: the
-others check them) and its run.py, extract.py and validate.py. Each run starts KSP from KSPDIR and quits it. No KSP
-may be running. --clean first makes KSPDIR a clean install (GameData: the game's own folders alone; CKAN's registry
-put aside), and at the end cleans it again and gives back its registry and its settings.cfg: put its mods back
-yourself. It asks before changing anything (--yes: it does not).
+For each group it runs _setup/setup.py (the game, and the saves it makes, each validated: those the pages played load,
+given by --pages), then, install by install, the setup.py of each page (the mods of that install put into GameData of
+KSPDIR, the first page only: the others check them) and its run.py, extract.py and validate.py. Each run starts KSP
+from KSPDIR and quits it. No KSP may be running. --clean first makes KSPDIR a clean install (GameData: the game's
+own folders alone; CKAN's registry put aside), and at the end cleans it again and gives back its registry and its
+settings.cfg: put its mods back yourself. It asks before changing anything (--yes: it does not).
 
 Each page and install gets its folder under --out (<group>/<page>-<install>): raw.txt (the raw log), KSP.log.gz,
 <page>.md (the extraction), validate.txt (its PASS and FAIL lines), output.txt (what the scripts said); _setup its
@@ -265,8 +265,10 @@ def play_groups(args, out):
             os.makedirs(folder, exist_ok=True)
             start = time.time()
             print("=== %s/_setup" % group, flush=True)
+            # The pages played, each on its install: a _setup skips the steps that make saves none of them loads.
+            pages = ["--pages"] + ["%s/%s" % run for run in runs]
             code = script_step([sys.executable, os.path.join(automation, "_setup", "setup.py"), "--out", folder] +
-                               flags + port, os.path.join(folder, "output.txt"))
+                               flags + port + pages, os.path.join(folder, "output.txt"))
             if code != 0:
                 end_ksp()
             save({"group": group, "name": group + "/_setup", "code": code, "seconds": round(time.time() - start),

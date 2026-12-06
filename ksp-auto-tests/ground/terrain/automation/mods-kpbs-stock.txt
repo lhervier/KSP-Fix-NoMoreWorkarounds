@@ -1,0 +1,6 @@
+# The mods of "Kerbal Planetary Base Systems: a base on the ground" without this mod: those of mods-stock.txt, Kerbal
+# Planetary Base Systems and what it requires, at the latest version CKAN offers.
+include mods-stock.txt
+ckan    CommunityCategoryKit             latest
+ckan    CommunityResourcePack            latest
+ckan    KerbalPlanetaryBaseSystems       latest

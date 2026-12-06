@@ -5,8 +5,8 @@ non-regression test, on Real Solar System.
 
 **Status: checked, no problem — switched to from 3 km away, a craft left parked on the Moon comes back to the same
 ground, and Real Solar System's ground workaround, which runs at that moment, has nothing to correct.** Over six
-switches, the ground under the parked capsule comes back within 0.027 mm with this mod and the capsule within
-0.151 mm, against 56.2 mm and 58.5 mm without it; the workaround never moved a craft.
+switches, the ground under the parked capsule comes back within 0.024 mm with this mod and the capsule within
+0.187 mm, against 58.1 mm and 55.7 mm without it; the workaround never moved a craft.
 
 ## Why
 
@@ -41,12 +41,19 @@ due south from its starting spot to latitude 0.5741°, about 3 km from the capsu
 save opens, the capsule is its target, and it is too far away to be loaded: the instruments read nothing until you
 switch to it.
 
-**The save is made with this mod**, under Real Solar System 20.2.0.0. Once the rover was there, the capsule was
-switched to once with this mod, left to come to rest on its ground, then the rover switched back to and the game
-saved. A save made without this mod holds the capsule where the ground stood in that session, and this mod builds it
-elsewhere: at every switch, the capsule held into it was thrown up, then came back to rest after a few seconds of
-rocking, sometimes more than the protocol waits for. Made with this mod, the save hands the capsule back on its
-ground. Without this mod, it is the other way round: see below.
+**Two saves.** The save was made by hand, under Real Solar System 20.1.3:
+[`terrain-switching-to-a-craft-left-parked-on-the-moon`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/terrain-switching-to-a-craft-left-parked-on-the-moon.sfs.zip).
+It is the starting point, but not the save this page loads: a save made without this mod holds the capsule where the
+ground stood in that session, and this mod builds it elsewhere — and the ground of the Moon of 20.2.0.0, the release
+CKAN offers, lies 135 mm below that of 20.1.3. At every switch, the capsule held into it was thrown up, then came back
+to rest after a few seconds of rocking, sometimes more than the protocol waits for. So it is first **saved again with
+this mod**: loaded once with Real Solar System 20.2.0.0 and this mod, the capsule switched to, left until it lies
+still, the rover switched back to, and the game saved as
+[`terrain-switching-to-a-craft-left-parked-on-the-moon-save-again`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/terrain-switching-to-a-craft-left-parked-on-the-moon-save-again.sfs.zip).
+That switch moved the capsule 44.2 mm down; KSP did not move it itself. Unlike the saves of the other pages, this one
+keeps what this mod wrote into it: the capsule is a craft left parked by a player who has this mod, and without this
+mod KSP ignores it. **The second save is the one this page loads, without this mod and with it**: made with this mod,
+it hands the capsule back on its ground; without this mod, it is the other way round, see below.
 
 ![The capsule switched to, on the Moon](../../imgs/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/the-capsule-switched-to.jpg)
 
@@ -63,23 +70,23 @@ it went before coming to rest, in millimetres:
 
 | round | *Moved*, after the switch | *Highest* |
 |---|---|---|
-| 1 | +4.699 | +28.982 |
-| 2 | +41.418 | +802.715 |
-| 3 | +38.652 | +854.404 |
-| 4 | -17.130 | +0.000 |
-| 5 | +8.859 | +73.920 |
-| 6 | +35.762 | +710.671 |
+| 1 | +8.337 | +62.654 |
+| 2 | -7.479 | +0.000 |
+| 3 | +29.106 | +489.752 |
+| 4 | +21.846 | +303.942 |
+| 5 | +48.174 | +1,269.142 |
+| 6 | +8.359 | +64.310 |
 
 The ground under it, *Difference* once it has come to rest, in millimetres:
 
 | round | line 2, after the switch | *Moved* minus *Difference* |
 |---|---|---|
-| 1 | -93.733 | **+98.432** |
-| 2 | -61.849 | **+103.267** |
-| 3 | -59.587 | **+98.239** |
-| 4 | -115.817 | **+98.687** |
-| 5 | -89.619 | **+98.478** |
-| 6 | -64.504 | **+100.265** |
+| 1 | -90.032 | **+98.368** |
+| 2 | -106.020 | **+98.540** |
+| 3 | -69.479 | **+98.585** |
+| 4 | -76.345 | **+98.191** |
+| 5 | -47.913 | **+96.087** |
+| 6 | -90.077 | **+98.437** |
 
 Over the series:
 
@@ -88,16 +95,16 @@ Over the series:
 | distance to the centre | 1,744.2 km |
 | float step there | 125 mm |
 | *On rails*, every line read | 0.000 mm |
-| *Settled*, after the switch | 58.549 mm |
-| *Difference*, after the switch | 56.230 mm |
-| *Moved* minus *Difference*, after the switch | 5.028 mm |
-| the height KSP computes, every line read | 4.978 mm |
+| *Settled*, after the switch | 55.653 mm |
+| *Difference*, after the switch | 58.107 mm |
+| *Moved* minus *Difference*, after the switch | 2.498 mm |
+| the height KSP computes, every line read | 2.623 mm |
 
-The ground under the capsule is built somewhere else at each switch, over 56.2 mm, almost half a float step. The
-save holds the capsule where this mod puts the ground; without it, the ground comes back up to 39 mm above that
-(*Difference* −59.6 mm at round 3, against −98.4 mm with this mod) or 17 mm below it. Held into the ground, the
-capsule is thrown up at five switches of six, by as much as 0.85 m; it comes back down onto the ground each time,
-*Moved* minus *Difference* within 5.0 mm. Real Solar System's workaround ran at every load and every switch, 12
+The ground under the capsule is built somewhere else at each switch, over 58.1 mm, almost half a float step. The
+save holds the capsule where this mod puts the ground; without it, the ground comes back up to 50 mm above that
+(*Difference* −47.9 mm at round 5, against −98.4 mm with this mod) or 8 mm below it. Held into the ground, the
+capsule is thrown up at five switches of six, by as much as 1.27 m; it comes back down onto the ground each time,
+*Moved* minus *Difference* within 2.5 mm. Real Solar System's workaround ran at every load and every switch, 12
 times, and never moved a craft: no `Moving Vessel` line in `KSP.log`.
 
 ## With this mod
@@ -106,37 +113,37 @@ The same save, the same protocol; this mod is the only difference.
 
 | round | *Moved*, after the switch | *Highest* |
 |---|---|---|
-| 1 | -0.063 | +0.139 |
-| 2 | -0.115 | +0.052 |
-| 3 | +0.036 | +0.072 |
-| 4 | -0.027 | +0.141 |
-| 5 | -0.054 | +0.027 |
-| 6 | -0.070 | +0.002 |
+| 1 | +0.014 | +0.033 |
+| 2 | -0.046 | +0.156 |
+| 3 | -0.111 | +0.043 |
+| 4 | -0.133 | +0.099 |
+| 5 | -0.063 | +0.092 |
+| 6 | -0.172 | +0.053 |
 
 | round | line 2, after the switch | *Moved* minus *Difference* |
 |---|---|---|
-| 1 | -98.416 | **+98.353** |
-| 2 | -98.420 | **+98.305** |
-| 3 | -98.421 | **+98.457** |
-| 4 | -98.443 | **+98.416** |
-| 5 | -98.435 | **+98.381** |
-| 6 | -98.439 | **+98.369** |
+| 1 | -98.425 | **+98.439** |
+| 2 | -98.435 | **+98.389** |
+| 3 | -98.416 | **+98.305** |
+| 4 | -98.413 | **+98.280** |
+| 5 | -98.411 | **+98.348** |
+| 6 | -98.425 | **+98.253** |
 
 | what | spread |
 |---|---|
 | distance to the centre | 1,744.2 km |
 | float step there | 125 mm |
 | *On rails*, every line read | 0.000 mm |
-| *Settled*, after the switch | 0.151 mm |
-| *Difference*, after the switch | 0.027 mm |
-| *Moved* minus *Difference*, after the switch | 0.152 mm |
+| *Settled*, after the switch | 0.187 mm |
+| *Difference*, after the switch | 0.024 mm |
+| *Moved* minus *Difference*, after the switch | 0.186 mm |
 | the height KSP computes, every line read | 0.004 mm |
 
-The ground comes back to the same place at every switch, within 0.027 mm, and the capsule with it, within 0.151 mm:
-it does not move off the ground it was saved on, by 0.115 mm at most. Its `KSP.log` has `[NMW/Terrain] Terrain fix
-installed`, then the Moon `terrain placed in double precision`; the safeguard never fired. Real Solar System's
-workaround ran 12 times, as without this mod, and never moved a craft. What is left of *Difference*, −98.4 mm, is the
-same at every switch: the collision mesh of flat triangles against the height KSP computes, not a move.
+The ground comes back to the same place at every switch, within 0.024 mm, and the capsule with it, within 0.187 mm:
+it does not move off the ground it was saved on, by 0.172 mm at most. Its `KSP.log` has `[NMW/Terrain] Terrain fix
+installed`, then `terrain placed in double precision`; the safeguard never fired. Real Solar System's workaround ran
+12 times, as without this mod, and never moved a craft. What is left of *Difference*, −98.4 mm, is the same at every
+switch: the collision mesh of flat triangles against the height KSP computes, not a move.
 
 ## Played by a script
 
@@ -149,7 +156,8 @@ kept for the tests, is best. They start KSP and quit it themselves. In
 
 | Step | Folder | Script |
 |---|---|---|
-| The sandbox game `terrain-rss`, and the saves put into it | `_setup` | `python setup.py` |
+| The sandbox game `terrain-rss`, and the saves made by hand put into it | `_setup` | `python setup.py --step 1` |
+| The save saved again with this mod | `_setup` | `python setup.py --step 3` |
 | The install: Real Solar System, without this mod or with it | `switching-to-a-craft-left-parked-on-the-moon` | `python setup.py --install rss-stock` (or `rss-fix`) |
 | The protocol, on the same install | `switching-to-a-craft-left-parked-on-the-moon` | `python run.py --install rss-stock --log switches-rss-stock.log.gz > switches-rss-stock.txt` |
 
@@ -160,12 +168,17 @@ every switch, that every line is recorded where the protocol puts it, the capsul
 back where the save put it; without this mod, that the ground spreads over more than a tenth of a float step; with
 it, that the ground stays within 0.5 mm and the capsule within a tenth of a float step, resting by as much as the
 ground moved, that nothing moves a craft onto the ground, and that this mod placed the terrain of the Moon without
-its safeguard firing. Each script tells how to run it. A run takes five to six minutes.
+its safeguard firing. Each script tells how to run it. A run takes five to six minutes. Step 3 of `_setup`, which makes
+the save again, is told on [the loading page](../../checking/loading.md#played-by-a-script).
 
-The save, the raw logs and the `KSP.log` of the runs on this page, in
+The saves, the raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/):
 
-- the save: [`terrain-switching-to-a-craft-left-parked-on-the-moon.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/terrain-switching-to-a-craft-left-parked-on-the-moon.sfs.zip);
+- the saves: [`terrain-switching-to-a-craft-left-parked-on-the-moon.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/terrain-switching-to-a-craft-left-parked-on-the-moon.sfs.zip),
+  made by hand, and [`terrain-switching-to-a-craft-left-parked-on-the-moon-save-again.sfs.zip`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/terrain-switching-to-a-craft-left-parked-on-the-moon-save-again.sfs.zip),
+  saved again with this mod, which the runs load;
+- saving it again: the journal of step 3 of `_setup`, [`rss-save-again.txt`](../../../../../ksp-auto-tests/ground/terrain/checking/loading/rss-save-again.txt),
+  [`rss-save-again.log.gz`](../../../../../ksp-auto-tests/ground/terrain/checking/loading/rss-save-again.log.gz);
 - without this mod: [`switches-rss-stock.txt`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switches-rss-stock.txt),
   [`switches-rss-stock.log.gz`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switches-rss-stock.log.gz);
 - this mod as installed: [`switches-rss-fix.txt`](../../../../../ksp-auto-tests/ground/terrain/non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon/switches-rss-fix.txt),

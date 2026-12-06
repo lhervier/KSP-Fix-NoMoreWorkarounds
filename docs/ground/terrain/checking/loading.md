@@ -35,8 +35,8 @@ One save per world, each a capsule on a small flat fuel tank landed on bare grou
 | Mun | `terrain-loading-mun` | flat ground |
 | Minmus | `terrain-loading-minmus` | the frozen flats |
 | Gilly | `terrain-loading-gilly` | flat ground |
-| the Moon | `terrain-loading-moon` | flat ground; it loads on Real Solar System only |
-| Earth | `terrain-loading-earth` | the grass about 1.4 km west of the KSC; it loads on Real Solar System only |
+| the Moon | `terrain-loading-save-again-moon` | flat ground; it loads on Real Solar System only |
+| Earth | `terrain-loading-save-again-earth` | the grass about 1.4 km west of the KSC; it loads on Real Solar System only |
 
 They were made by hand, and another can be made the same way:
 
@@ -51,6 +51,19 @@ They were made by hand, and another can be made the same way:
    can be enough to hold it; otherwise, pick another spot. Keep the throttle closed: open, even by a few percent, the
    game no longer holds the craft still.
 4. **Let it settle, and save once.**
+
+**Two saves on Real Solar System.** The saves of the Moon and Earth were made that way by hand, under Real Solar
+System 20.1.3: [`terrain-loading-moon`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-moon.sfs.zip)
+and [`terrain-loading-earth`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-earth.sfs.zip).
+They are the starting point, but not the saves loaded six times: the ground of the Moon of 20.2.0.0, the release
+CKAN offers, lies 135 mm below that of 20.1.3, and the craft would come back that far above it at every load. So each
+is first **saved again with this mod**: loaded once with Real Solar System 20.2.0.0 and this mod, left until it lies
+still, and saved as [`terrain-loading-save-again-moon`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-save-again-moon.sfs.zip)
+and [`terrain-loading-save-again-earth`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-save-again-earth.sfs.zip).
+That load moved the craft 134.6 mm down on the Moon, KSP setting it onto the ground itself, and 0.5 mm on Earth. What
+this mod writes into a save is then taken out of it — the nodes of its vessel modules, and the flag it sets on a craft
+in *prelaunch*, which tells KSP not to set it back onto the ground — so that without this mod KSP loads it as a save of
+its own. **The second save is the one this page loads, without this mod and with it.**
 
 ## The protocol
 
@@ -128,36 +141,37 @@ other series of the same protocol on the same Kerbin save spread the ground over
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | -28.669 | +630.249 *(moved up)* |
-| 2 | +241.692 *(moved up)* | -115.020 *(moved down)* |
-| 3 | -89.500 | +111.427 *(moved up)* |
-| 4 | +114.875 *(moved up)* | +351.551 *(moved up)* |
-| 5 | +231.173 *(moved up)* | +308.308 *(moved up)* |
-| 6 | +16.585 | +167.479 *(moved up)* |
+| 1 | -65.681 | +629.009 *(moved up)* |
+| 2 | +22.097 | +263.373 *(moved up)* |
+| 3 | +46.301 | +355.912 *(moved up)* |
+| 4 | +21.671 | -115.527 *(moved down)* |
+| 5 | -33.976 | +806.860 *(moved up)* |
+| 6 | -6.233 | +72.761 |
 
 *(moved up)*, *(moved down)*: the craft came back more than 10 cm inside the ground, or above it, and KSP moved it
 onto it before its physics started.
 
 | series | loads | distance to the centre | float step there | spread of *On rails* | spread of *Settled* | in steps |
 |---|---|---|---|---|---|---|
-| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 331.192 mm | 2.65 |
-| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 745.269 mm | 1.49 |
+| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 111.982 mm | 0.90 |
+| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 922.387 mm | 1.84 |
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | -142.129 | +751.981 *(moved up)* |
-| 2 | +128.309 *(moved up)* | +7.143 *(moved down)* |
-| 3 | -202.936 | +233.199 *(moved up)* |
-| 4 | +1.489 *(moved up)* | +473.642 *(moved up)* |
-| 5 | +117.686 *(moved up)* | +430.542 *(moved up)* |
-| 6 | -96.173 | +289.734 *(moved up)* |
-| **lowest to highest** | **331.245** | **744.838** |
-| *the same, for the height KSP computes* | *0.565* | *0.064* |
+| 1 | -178.941 | +751.162 *(moved up)* |
+| 2 | -91.194 | +385.280 *(moved up)* |
+| 3 | -64.674 | +477.898 *(moved up)* |
+| 4 | -92.258 | +6.632 *(moved down)* |
+| 5 | -147.431 | +929.414 *(moved up)* |
+| 6 | -119.627 | +197.819 |
+| **lowest to highest** | **114.267** | **922.783** |
+| *the same, for the height KSP computes* | *3.033* | *3.087* |
 
-Here the ground comes back so far off that KSP moves the craft at three loads of six on the Moon and at all six on
-Earth. On Earth the craft is in *prelaunch*, where stock runs that pass at every load
+On Earth the ground comes back so far off that KSP moves the craft at five loads of six. There the craft is in
+*prelaunch*, where stock runs that pass at every load
 ([Real Solar System's own workaround](../non-regression/real-solar-system/the-ground-workaround.md)). *Settled* is read
-all the same, as a player gets it.
+all the same, as a player gets it. On the Moon the ground spreads over 114 mm, almost a float step, but never more than
+10 cm from the craft: KSP leaves it to its physics.
 
 ## This mod as installed
 
@@ -203,39 +217,39 @@ any of the six worlds, and its `KSP.log` has `[NMW/Terrain] Terrain fix installe
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | -0.018 | +0.066 |
-| 2 | -0.228 | +0.137 |
-| 3 | -0.220 | -0.048 |
-| 4 | +0.121 | +0.040 |
-| 5 | -0.243 | -0.000 |
-| 6 | -0.021 | +0.143 |
+| 1 | -0.056 | -0.040 |
+| 2 | -0.289 | -0.004 |
+| 3 | -0.165 | -0.041 |
+| 4 | -0.121 | +0.015 |
+| 5 | -0.033 | +0.054 |
+| 6 | +0.142 | -0.160 |
 
 | series | loads | distance to the centre | float step there | spread of *On rails* | spread of *Settled* | in steps |
 |---|---|---|---|---|---|---|
-| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 0.365 mm | 0.00 |
-| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 0.192 mm | 0.00 |
+| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 0.431 mm | 0.00 |
+| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 0.215 mm | 0.00 |
 
 | load | the Moon | Earth |
 |---|---|---|
-| 1 | -113.485 | +122.022 |
-| 2 | -113.529 | +122.076 |
-| 3 | -113.392 | +122.070 |
-| 4 | -113.469 | +122.028 |
-| 5 | -113.613 | +122.068 |
-| 6 | -113.396 | +122.343 |
-| **lowest to highest** | **0.221** | **0.321** |
-| *the same, for the height KSP computes* | *0.000* | *0.083* |
+| 1 | -113.506 | +122.052 |
+| 2 | -113.549 | +122.147 |
+| 3 | -113.575 | +122.210 |
+| 4 | -113.449 | +122.056 |
+| 5 | -113.582 | +122.323 |
+| 6 | -113.383 | +122.449 |
+| **lowest to highest** | **0.199** | **0.398** |
+| *the same, for the height KSP computes* | *0.001* | *0.036* |
 
 ## What the measurements say
 
 - **KSP puts the craft back at the same place, and on stock the craft does not come to rest there.** *On rails* is
   the same at every load of every series, to a thousandth of a millimetre; *Settled* is not, on any of the six worlds.
 - **It is the ground that moves.** The height KSP computes holds still while the collision surface wanders: by 1.2 mm
-  on Gilly up to 192 mm on Kerbin and 745 mm on Earth — 0.6 to 3 steps of a float at that distance from the centre of
+  on Gilly up to 192 mm on Kerbin and 923 mm on Earth — 0.6 to 3 steps of a float at that distance from the centre of
   the body, the size the culprit predicts. Where it comes back far enough inside the craft, the craft is thrown up
-  (Kerbin), or KSP moves it itself (the Moon, Earth).
-- **With this mod, both stop moving.** The ground comes back within 0.030 mm on the four stock worlds and 0.321 mm on
-  the Moon and Earth, against 1.2 to 745 mm on stock; the craft comes to rest within 0.112 mm and 0.365 mm, a few
+  (Kerbin), or KSP moves it itself (Earth).
+- **With this mod, both stop moving.** The ground comes back within 0.030 mm on the four stock worlds and 0.398 mm on
+  the Moon and Earth, against 1.2 to 923 mm on stock; the craft comes to rest within 0.112 mm and 0.431 mm, a few
   hundredths of a float step at most, and KSP never has to move it.
 - **What is left of *Difference* is geometry, and it stays.** The collision mesh is made of flat triangles, which miss
   what the ground does between two corners
@@ -256,7 +270,8 @@ KSP and quit it themselves. In
 
 | Step | Folder | Script |
 |---|---|---|
-| The sandbox games `terrain` and `terrain-rss`, and the saves put into them | `_setup` | `python setup.py` |
+| The sandbox games `terrain` and `terrain-rss`, and the saves made by hand put into them | `_setup` | `python setup.py --step 1` |
+| The saves of Real Solar System saved again with this mod | `_setup` | `python setup.py --step 3` |
 | The install: on stock, with this mod, and the same on Real Solar System | `loading` | `python setup.py --install stock` (or `fix`, `rss-stock`, `rss-fix`) |
 | The protocol, on the same install | `loading` | `python run.py --install stock --log loads-stock.log.gz > loads-stock.txt` |
 
@@ -266,6 +281,15 @@ what this page says of them, one PASS or FAIL per claim: on stock, that the grou
 a float step on every world; with this mod, that it stays within 0.1 mm (0.5 mm on Real Solar System) and the craft
 within a tenth of a float step. Each script tells how to run it.
 
+Step 3 of `_setup` makes the seven saves of Real Solar System the pages load at once, these two and those of
+[driving](driving.md) and of the non-regression pages of Real Solar System: it installs Real Solar System and this
+mod, loads each save made by hand, waits until its craft lies still, records both instruments, saves the game and takes
+out of the save what this mod wrote. It checks what it made, one PASS or FAIL per claim: this mod and Real Solar System
+loaded, its safeguard never firing, each craft at rest and moved by less than a metre, the save holding the same craft
+in the same situation as the one it started from, and nothing of this mod left in it. The saves it makes differ from
+those published by a fraction of a millimetre: where a craft comes to rest varies a little from one load to the next.
+It takes about nine minutes.
+
 The saves, the raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/ground/terrain/checking/loading/`](../../../../ksp-auto-tests/ground/terrain/checking/loading/):
 
@@ -274,7 +298,13 @@ The saves, the raw logs and the `KSP.log` of the runs on this page, in
   [`-minmus`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-minmus.sfs.zip),
   [`-gilly`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-gilly.sfs.zip),
   [`-moon`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-moon.sfs.zip),
-  [`-earth`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-earth.sfs.zip);
+  [`-earth`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-earth.sfs.zip), made by hand,
+  and [`terrain-loading-save-again-moon.sfs.zip`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-save-again-moon.sfs.zip),
+  [`-earth`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-save-again-earth.sfs.zip),
+  saved again with this mod, which the runs on Real Solar System load;
+- saving the seven saves of Real Solar System again (step 3 of `_setup`, for every page that loads one):
+  [`rss-save-again.txt`](../../../../ksp-auto-tests/ground/terrain/checking/loading/rss-save-again.txt),
+  [`rss-save-again.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/loading/rss-save-again.log.gz);
 - on stock: [`loads-stock.txt`](../../../../ksp-auto-tests/ground/terrain/checking/loading/loads-stock.txt),
   [`loads-stock.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/loading/loads-stock.log.gz);
 - this mod as installed: [`loads-fix.txt`](../../../../ksp-auto-tests/ground/terrain/checking/loading/loads-fix.txt),

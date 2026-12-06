@@ -50,7 +50,7 @@ made of. In each summary, the first figure is without this fix, the second with 
 
 - **Loading the same save**, six times, on the four stock worlds and the Moon and Earth of
   [Real Solar System](https://github.com/KSP-RO/RealSolarSystem), on stock then with this mod: the ground
-  comes back over 192 mm on Kerbin and 745 mm on Earth on stock, within 0.03 mm and 0.32 mm with this mod;
+  comes back over 192 mm on Kerbin and 923 mm on Earth on stock, within 0.03 mm and 0.40 mm with this mod;
   the craft comes to rest within 0.4 mm, and KSP no longer has to move it.
 
   **→ Full chapter: [Checking the ground: loading the same save](checking/loading.md)**
@@ -69,8 +69,8 @@ made of. In each summary, the first figure is without this fix, the second with 
 
 - **Driving on while the world moves**: every 500 m a rover drives, KSP moves the floating origin back onto
   it, and the ground with it. Read on the same spot across three such moves, on stock then with this mod, the
-  ground under the rover jumps by up to 14.9 mm on Kerbin and 294.5 mm on Earth on stock, and stays within
-  0.033 mm and 0.154 mm with this mod.
+  ground under the rover jumps by up to 14.9 mm on Kerbin and 163.9 mm on Earth on stock, and stays within
+  0.033 mm and 0.105 mm with this mod.
 
   **→ Full chapter: [Checking the ground: driving on while the world moves](checking/driving.md)**
 
@@ -142,19 +142,19 @@ The defect grows with the body: a float's step is 62.5 mm at the radius of Kerbi
 
 **The ground workaround: checked, no problem — with this fix, it never fires.** Real Solar System moves a
 landed craft back onto the ground when it is more than 10 cm off. Over six loads on the Moon and six on Earth, it
-runs at every load: without this fix, it moves the craft at 8 loads of 12, by up to 1.022 m; with it, at none, the
-ground under the craft coming back within 0.405 mm.
+runs at every load: without this fix, it moves the craft at 8 loads of 12, by up to 0.852 m; with it, at none, the
+ground under the craft coming back within 0.388 mm.
 
 **→ Full chapter: [Real Solar System: the ground workaround](non-regression/real-solar-system/the-ground-workaround.md)**
 
 **Coming back to a craft left parked, on the Moon: checked, no problem.** Over six round trips of a rover,
-the ground under the parked capsule comes back within 0.033 mm with this fix, against 80.6 mm without it.
+the ground under the parked capsule comes back within 0.043 mm with this fix, against 96.6 mm without it.
 
 **→ Full chapter: [Real Solar System: coming back to a craft left parked, on the Moon](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon.md)**
 
 **Switching to a craft left parked, on the Moon: checked, no problem.** Switched to from 3 km away, a craft
 left parked is loaded again and handed back to physics, where Real Solar System's ground workaround runs.
-Over six switches, the ground under the capsule comes back within 0.027 mm with this fix, against 56.2 mm
+Over six switches, the ground under the capsule comes back within 0.024 mm with this fix, against 58.1 mm
 without it; the workaround never moved it.
 
 **→ Full chapter: [Real Solar System: switching to a craft left parked, on the Moon](non-regression/real-solar-system/switching-to-a-craft-left-parked-on-the-moon.md)**
@@ -174,7 +174,9 @@ mod, the ground moves by up to 90 mm and the capsule pops up by up to 483 mm, as
 
 **A base on the ground: checked on Kerbin, and read in the source.** One of the most popular part mods,
 built for bases on the ground. Its plugin touches nothing of the ground, and its parts are held up by stock
-modules; a base reloaded on a slope jumps without this fix, and stays within a millimetre with it.
+modules. A base of 28 parts, loaded six times on a slope of Kerbin, comes back with the ground under it within
+0.008 mm with this mod, itself within 0.459 mm; without this mod, the ground moves by 120 mm and the base pops up by
+up to 237 mm.
 
 **→ Full chapter: [Kerbal Planetary Base Systems: a base on the ground](non-regression/kerbal-planetary-base-systems/a-base-on-the-ground.md)**
 
