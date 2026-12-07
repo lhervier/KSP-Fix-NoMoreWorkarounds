@@ -136,8 +136,10 @@ trip within 0.043 mm, and the ground under it within 0.047 mm: the same as witho
 ([Checking the culprit: coming back to a craft left parked](../../checking/approach.md#this-mod-as-installed)).
 
 Two things differ from the approach page, with this mod as without it. What is left of *Difference* is +818 mm, where
-it is a few millimetres on the grass west of the KSC: under the capsule, the collision surface lies 0.82 m above the
-height KSP computes for that spot, round trip after round trip. And the game hands the craft back, at line 4, within
+it is a few millimetres on the grass west of the KSC: the collision surface is made of triangles whose corners alone
+lie at the height KSP computes, some 66 m apart on Kerbin, and where the ground is not flat at that scale, a triangle
+passes above or below it; under the capsule, in the tundra, it passes 0.82 m above, round trip after round trip. And
+the game hands the craft back, at line 4, within
 a few hundredths of a millimetre of where it held it at line 2 (0.030 mm without this mod, 0.038 with it), where it
 is a thousandth on the approach page; as in the first runs of this test, on Parallax 1.0.5. Both are far below what
 the ground moves without this mod.
