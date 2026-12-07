@@ -110,10 +110,10 @@ built, moved or dropped.
 
 **→ Full chapter: [The map view](non-regression/stock/the-map-view.md)**
 
-**Colliders below the highest subdivision level: not a regression, not corrected either; on stock, no
-such collider exists.** This fix corrects the quads of the highest level only: a lower-level quad with a
-collider would jump at every load as in stock. The collider offset that would allow one is 0 on every
-stock body, read in game, and Kopernicus cannot change it.
+**Colliders below the highest subdivision level: not a regression, not corrected either; read in the code,
+nothing in KSP makes such a collider.** This fix corrects the quads of the highest level only: a lower-level quad
+with a collider would jump at every load as in stock. The collider offset that would allow one is 0 by default, no
+code of KSP changes it, and Kopernicus cannot either.
 
 **→ Full chapter: [Colliders below the highest subdivision level](non-regression/stock/colliders-below-the-highest-subdivision-level.md)**
 
@@ -129,8 +129,9 @@ with KSP Community Fixes 1.41.1 installed.
 
 **The terrain: checked, no problem.** Most planet packs go through
 [Kopernicus](https://github.com/Kopernicus/Kopernicus), which changes the terrain of existing bodies, so
-this fix has to still find the ground where it expects it. Over six loads on Kerbin, a terrain quad spreads
-over 116.0 mm (median) without this fix and 0.079 mm with it.
+this fix has to still find the ground where it expects it. Played by
+[Kopernicus: a landed craft reloaded in flight](non-regression/kopernicus/a-landed-craft-reloaded-in-flight.md):
+the ground holds as without Kopernicus.
 
 **→ Full chapter: [Kopernicus: the terrain](non-regression/kopernicus/the-terrain.md)**
 

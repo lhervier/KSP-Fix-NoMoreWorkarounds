@@ -78,8 +78,8 @@ work done once per quad, is measured in [Performance](../../common/performance.m
 ## Only where a craft can stand
 
 Only the quads of the highest subdivision level are corrected. Those are the ones craft stand on, the
-only ones with a collider on every stock body, where `PQSMod_QuadMeshColliders.maxLevelOffset` has
-been read in game and is 0 (see [Colliders below the highest subdivision level](non-regression/stock/colliders-below-the-highest-subdivision-level.md)), and the only ones that can keep a precise
+only ones with a collider on every stock body, where `PQSMod_QuadMeshColliders.maxLevelOffset` is 0 by
+default and no code of KSP changes it (see [Colliders below the highest subdivision level](non-regression/stock/colliders-below-the-highest-subdivision-level.md)), and the only ones that can keep a precise
 position: stock moves them to a container of their own, outside the body's hierarchy. Every other quad
 hangs from the body's terrain sphere, whose origin is the centre of the body, so Unity would store any
 position given to it as a 600 km float again. Those are left exactly as stock builds them.
