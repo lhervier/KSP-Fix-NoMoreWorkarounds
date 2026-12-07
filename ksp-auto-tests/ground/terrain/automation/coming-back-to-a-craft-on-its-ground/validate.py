@@ -26,9 +26,11 @@ TRIPS = 6
 # again under 2250 m, handed over to physics under 200 m. Each line is recorded on the right side of its own.
 PACKED_M, UNLOADED_M, LOADED_M, PHYSICS_M = 350, 2500, 2250, 200
 # The game holds a packed or unloaded craft where it is: the height it hands it back at, back in range (line 4), is
-# the one it held it at once packed (line 2), within a thousandth of a millimetre on the approach page. Here, at 72
-# degrees north, it varies by a few hundredths, with this mod and without it: up to 0.036 mm in the first runs of this
-# page, 0.030 and 0.038 mm in those of 2026-12-07. A tenth of a millimetre, still far below what the ground moves.
+# the one it held it at once packed (line 2), within a thousandth of a millimetre on the approach page. Here On rails
+# varies by a few hundredths, with this mod and without it (0.030 and 0.038 mm): Diag Landed Vessel reads the position
+# of the craft in the scene, in single precision, and at line 4 the craft lies some 2 km from the floating origin, where
+# a float step is 0.24 mm; held on rails by KSP Diag - On Rails, the craft had the same latitude, longitude and
+# altitude, in double, as before the round trip. A tenth of a millimetre, still far below what the ground moves.
 ON_RAILS_MM = 0.1
 # On stock the ground has moved before the craft is back in range: from line 4 to line 5 it moved 0.023 mm at most on
 # the approach page. A millimetre leaves room for a craft settling a hair to one side.
