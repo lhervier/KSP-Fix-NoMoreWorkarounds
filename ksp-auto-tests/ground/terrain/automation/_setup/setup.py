@@ -9,14 +9,16 @@ The steps, KSP closed at the start of each (a step that plays starts KSP from KS
 
     1   the games, and the saves made by hand (no script makes them):
           terrain             the four stock worlds; its persistent.sfs from terrain-loading-kerbin
-          terrain-kopernicus  the same worlds under Kopernicus, and Kerbin and Minmus under Parallax Continued; its
-                              persistent.sfs from terrain-a-landed-craft-reloaded-in-flight-kerbin
-          terrain-rss         the Moon and Earth of Real Solar System; its persistent.sfs from terrain-loading-moon
+          terrain-kopernicus  the same worlds under Kopernicus, and Kerbin and Minmus under Parallax Continued, and the
+                              four worlds under BurstPQS; its persistent.sfs from
+                              terrain-a-landed-craft-reloaded-in-flight-kerbin
+          terrain-rss         the Moon and Earth of Real Solar System, with and without BurstPQS; its persistent.sfs
+                              from terrain-loading-moon
         A game already there is kept, its saves and crafts written again. It changes nothing but saves/.
     2   with Kerbal Planetary Base Systems and this mod (../mods-kpbs-fix.txt):
         terrain-a-base-on-the-ground-save-again-kerbin, the base made on stock (terrain-a-base-on-the-ground-kerbin)
         saved again with this mod, in the game terrain (run-base-save-again.py)
-    3   with Real Solar System and this mod (../mods-rss-fix.txt): the seven saves of the game terrain-rss, made by hand
+    3   with Real Solar System and this mod (../mods-rss-fix.txt): the nine saves of the game terrain-rss, made by hand
         under Real Solar System 20.1.3, saved again with this mod under the release CKAN offers, what this mod wrote
         into them taken out but for the switching page's (terrain-loading-save-again-moon...; run-rss-save-again.py)
 

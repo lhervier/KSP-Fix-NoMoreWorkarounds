@@ -1,0 +1,3 @@
+# The mods of "Limits and solutions: BurstPQS" on Real Solar System, with this mod as installed.
+include mods-burstpqs-rss-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

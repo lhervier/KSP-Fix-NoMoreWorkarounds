@@ -588,16 +588,12 @@ On Earth, the step at the coast shows as a sharp line, with this fix and without
 [BurstPQS](https://github.com/Phantomical/BurstPQS) builds the terrain in place of stock, and works out the
 direction of every vertex from the centre of the body in double precision, where stock does it in float (see
 [Why the shared vertices do not meet](#why-the-shared-vertices-do-not-meet)): a vertex two quads share gets the
-same direction and the same height on both sides, and the seam closes, at every level. On Kerbin, with
-BurstPQS 1.0.30, the protocol of this page found no step of 50 mm or more between two subdivision levels in 300
-reverts, the largest 1.0 mm (see [BurstPQS: the campaigns](../burst-pqs/the-campaigns.md#the-ground)), where
-stock leaves a median of 145 mm. With this fix, nothing changes there: its terrain fix steps back by itself on
-the bodies BurstPQS builds.
+same direction and the same height on both sides, and the seam closes, at every level. With this fix, nothing
+changes there: its terrain fix steps back by itself on the bodies BurstPQS builds (see
+[BurstPQS: the campaigns](../burst-pqs/the-campaigns.md)).
 
 On the bodies BurstPQS leaves to stock, the seam stays, and this fix widens it as above: with Real Solar System
 20.2.0.0, the Earth (see [BurstPQS: the bodies it leaves to stock](../burst-pqs/the-bodies-it-leaves-to-stock.md)).
-Not measured on the Moon or Mars, which BurstPQS builds with that release, nor whether BurstPQS closes the step at
-the coast of the Earth, whose cause has not been traced.
 
 ## A possible solution
 

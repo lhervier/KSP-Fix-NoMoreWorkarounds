@@ -7,7 +7,9 @@ fix (with it), and in the game terrain-kopernicus under Kopernicus, on kopernicu
 and Earth of Real Solar System in the game terrain-rss, on rss-stock and rss-fix, the same installs plus Real Solar
 System. The game terrain is also played with Deferred (deferred-stock, deferred-fix) and with Kerbal Planetary Base
 Systems (kpbs-stock, kpbs-fix) installed; the game terrain-kopernicus with Parallax Continued (parallax-stock,
-parallax-fix), which requires Kopernicus.
+parallax-fix), which requires Kopernicus. BurstPQS, which builds the terrain in place of stock and requires Kopernicus,
+is played on the four stock worlds in the game terrain-kopernicus (burstpqs-stock: BurstPQS without this mod,
+burstpqs-fix: with it), and on the Moon and Earth in the game terrain-rss (burstpqs-rss-stock, burstpqs-rss-fix).
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -33,13 +35,17 @@ INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt",
             "deferred-stock": "mods-deferred-stock.txt", "deferred-fix": "mods-deferred-fix.txt",
             "kpbs-stock": "mods-kpbs-stock.txt", "kpbs-fix": "mods-kpbs-fix.txt",
-            "parallax-stock": "mods-parallax-stock.txt", "parallax-fix": "mods-parallax-fix.txt"}
+            "parallax-stock": "mods-parallax-stock.txt", "parallax-fix": "mods-parallax-fix.txt",
+            "burstpqs-stock": "mods-burstpqs-stock.txt", "burstpqs-fix": "mods-burstpqs-fix.txt",
+            "burstpqs-rss-stock": "mods-burstpqs-rss-stock.txt", "burstpqs-rss-fix": "mods-burstpqs-rss-fix.txt"}
 # The sandbox game of each install, under saves/: one per solar system, and one under Kopernicus, whose saves no
 # install without it loads, and that the installs of Parallax, which requires Kopernicus, share.
 GAMES = {"stock": "terrain", "fix": "terrain", "kopernicus-stock": "terrain-kopernicus",
          "kopernicus-fix": "terrain-kopernicus", "rss-stock": "terrain-rss", "rss-fix": "terrain-rss",
          "deferred-stock": "terrain", "deferred-fix": "terrain", "kpbs-stock": "terrain", "kpbs-fix": "terrain",
-         "parallax-stock": "terrain-kopernicus", "parallax-fix": "terrain-kopernicus"}
+         "parallax-stock": "terrain-kopernicus", "parallax-fix": "terrain-kopernicus",
+         "burstpqs-stock": "terrain-kopernicus", "burstpqs-fix": "terrain-kopernicus",
+         "burstpqs-rss-stock": "terrain-rss", "burstpqs-rss-fix": "terrain-rss"}
 
 
 def checking(page, save):
@@ -86,6 +92,24 @@ COMING_BACK = "coming-back-to-a-craft-on-its-ground"
 # launch again and again, Kerbin on stock and fix, the Earth of Real Solar System on rss-stock and rss-fix.
 SEAM = "the-seam-between-subdivision-levels"
 SEAM_FOLDER = os.path.join(LIMITS, "stock", SEAM)
+# The limits of BurstPQS. Its campaigns: the five protocols of "Checking the ground" on the four stock worlds, each its
+# folder, BurstPQS installed, each on its own copies of the saves of its checking page; the craft of the flight launched
+# from its copy.
+CAMPAIGNS = "the-campaigns"
+CAMPAIGNS_FOLDER = os.path.join(LIMITS, "burst-pqs", CAMPAIGNS)
+CAMPAIGNS_LOADING, CAMPAIGNS_APPROACH, CAMPAIGNS_SWITCHING, CAMPAIGNS_DRIVING, CAMPAIGNS_FLIGHT = (
+    CAMPAIGNS + "-" + p for p in ("loading", "approach", "switching", "driving", "flight"))
+# The ground BurstPQS builds is held against the ground this mod builds without it: the run with this mod of the
+# non-regression test under Kopernicus, the same saves under other names, the same Kopernicus but for its release.
+CAMPAIGNS_AGAINST = os.path.join(NON_REGRESSION, "kopernicus", RELOADED, "reloads-kopernicus-fix.txt")
+# The bodies it leaves to stock: the loading protocol on the Moon and Earth of Real Solar System, BurstPQS installed;
+# its saves, copies of those of the loading page, saved again with this mod by step 3 of _setup/setup.py.
+LEFT = "the-bodies-it-leaves-to-stock"
+LEFT_FOLDER = os.path.join(LIMITS, "burst-pqs", LEFT)
+
+
+def burst_pqs(folder, save):
+    return os.path.join(folder, save + ".sfs.zip")
 
 
 def saved_again(save):
@@ -103,7 +127,8 @@ def saved_again(save):
 # what KSP sets back onto the ground on its own; the pages load the saves made again, on both installs.
 RSS_PROVIDED_WHOLE = ["terrain-" + PARKED, "terrain-" + SWITCHED]
 RSS_STARTS = (["terrain-loading-" + s for s in RSS_WORLDS] + ["terrain-driving-earth"] +
-              ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS] + RSS_PROVIDED_WHOLE)
+              ["terrain-%s-%s" % (WORKAROUND, s) for s in RSS_WORLDS] + RSS_PROVIDED_WHOLE +
+              ["terrain-%s-%s" % (LEFT, s) for s in RSS_WORLDS])
 # Of those, the saves whose craft is flown away from (the switching protocol switches to the capsule, unloaded): saved
 # again with what this mod writes into them. The others lose it (strip_this_mod): without this mod, KSP must load them
 # as it would a save of its own, its pass that sets a craft back onto the ground included.
@@ -124,12 +149,16 @@ PROVIDED = {
                    [non_regression("real-solar-system", WORKAROUND, "terrain-%s-%s" % (WORKAROUND, s))
                     for s in RSS_WORLDS] +
                    [non_regression("real-solar-system", PARKED, "terrain-" + PARKED),
-                    non_regression("real-solar-system", SWITCHED, "terrain-" + SWITCHED)],
+                    non_regression("real-solar-system", SWITCHED, "terrain-" + SWITCHED)] +
+                   [burst_pqs(LEFT_FOLDER, "terrain-%s-%s" % (LEFT, s)) for s in RSS_WORLDS],
     "terrain-kopernicus": [non_regression("kopernicus", RELOADED, "terrain-%s-%s" % (RELOADED, s))
                            for s in STOCK_WORLDS] +
                           [non_regression("parallax", ON_ITS_GROUND, "terrain-%s-%s" % (ON_ITS_GROUND, s))
                            for s in PARALLAX_WORLDS] +
-                          [non_regression("parallax", COMING_BACK, "terrain-" + COMING_BACK)],
+                          [non_regression("parallax", COMING_BACK, "terrain-" + COMING_BACK)] +
+                          [burst_pqs(CAMPAIGNS_FOLDER, "terrain-%s-%s" % (CAMPAIGNS, s)) for s in STOCK_WORLDS] +
+                          [burst_pqs(CAMPAIGNS_FOLDER, "terrain-%s-%s" % (CAMPAIGNS, p))
+                           for p in ("approach", "switching", "driving-kerbin")],
 }
 # The saves each page loads, by install: a page is played in these installs alone.
 SAVES = {
@@ -159,10 +188,19 @@ SAVES = {
     COMING_BACK: {"parallax-stock": ["terrain-" + COMING_BACK], "parallax-fix": ["terrain-" + COMING_BACK]},
     # Launched from the Vehicle Assembly Building, then reverted to launch: no save loaded.
     SEAM: {"stock": [], "fix": [], "rss-stock": [], "rss-fix": []},
+    CAMPAIGNS_LOADING: {i: ["terrain-%s-%s" % (CAMPAIGNS, s) for s in STOCK_WORLDS]
+                        for i in ("burstpqs-stock", "burstpqs-fix")},
+    CAMPAIGNS_APPROACH: {i: ["terrain-%s-approach" % CAMPAIGNS] for i in ("burstpqs-stock", "burstpqs-fix")},
+    CAMPAIGNS_SWITCHING: {i: ["terrain-%s-switching" % CAMPAIGNS] for i in ("burstpqs-stock", "burstpqs-fix")},
+    CAMPAIGNS_DRIVING: {i: ["terrain-%s-driving-kerbin" % CAMPAIGNS] for i in ("burstpqs-stock", "burstpqs-fix")},
+    CAMPAIGNS_FLIGHT: {"burstpqs-stock": [], "burstpqs-fix": []},
+    LEFT: {i: [saved_again("terrain-%s-%s" % (LEFT, s)) for s in RSS_WORLDS]
+           for i in ("burstpqs-rss-stock", "burstpqs-rss-fix")},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
 CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")],
-          SEAM: [os.path.join(SEAM_FOLDER, "Diag3-Rocket.craft")]}
+          SEAM: [os.path.join(SEAM_FOLDER, "Diag3-Rocket.craft")],
+          CAMPAIGNS_FLIGHT: [os.path.join(CAMPAIGNS_FOLDER, "Quad-Rocket.craft")]}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, crafts=CRAFTS)
 
@@ -413,6 +451,33 @@ DEFERRED_VERSIONS = ["Deferred", "Shabby"]
 KPBS_VERSIONS = ["PlanetarySurfaceStructures"]
 # Parallax Continued and what it requires: Kopernicus, KSPBurst, and Deferred, which nobody plays Parallax without.
 PARALLAX_VERSIONS = ["ParallaxContinued", "KSPBurst"] + KOPERNICUS_VERSIONS + DEFERRED_VERSIONS
+# BurstPQS and what it requires: Kopernicus, and KSPBurst with its compiler.
+BURSTPQS_VERSIONS = ["BurstPQS", "KSPBurst"] + KOPERNICUS_VERSIONS
+BURSTPQS_RSS_VERSIONS = ["BurstPQS", "KSPBurst"] + RSS_VERSIONS
+
+
+def burstpqs_log(bodies):
+    """What KSP.log says of the terrain of each body, (name, pattern) for log_counts, bodies as (the name this mod
+    gives it, the name of its sphere, which BurstPQS writes: Kerbin for the Earth of Real Solar System). BurstPQS
+    writes, each time it sets a sphere up, whether it builds it or gives it back to stock; this mod writes once per
+    body whether it leaves its terrain to BurstPQS or takes it over, and when it places a terrain itself."""
+    counts = []
+    for body, sphere in bodies:
+        counts += [
+            ("BurstPQS builds %s" % body, r"\[BurstPQS\] BatchPQS enabled for surface %s\b" % sphere),
+            ("BurstPQS gives %s back to stock" % body,
+             r"\[BurstPQS\] BatchPQS not supported for surface %s\. Falling back" % sphere),
+            ("%s left to BurstPQS by this mod" % body, r"\[NMW/BurstPQSCompat\] %s: terrain placed by BurstPQS" % body),
+            ("%s taken over by this mod" % body,
+             r"\[NMW/BurstPQSCompat\] %s: terrain given back to stock by BurstPQS" % body),
+            ("%s placed by this mod" % body, r"\[NMW/Terrain\] %s: terrain placed in double precision" % body)]
+    return counts + [("correction refused", KOPERNICUS_LOG[1][1])]
+
+
+# Any body BurstPQS gives back to stock, whatever its name.
+BURSTPQS_FALLBACK = r"\[BurstPQS\] BatchPQS not supported for surface .*\. Falling back"
+BURSTPQS_BODIES = [(LOADING[s], LOADING[s]) for s in STOCK_WORLDS]
+BURSTPQS_RSS_BODIES = [("Moon", "Moon"), ("Earth", "Kerbin")]
 
 
 def versions_table(log, names):
@@ -456,13 +521,17 @@ def strip_this_mod(path):
 RSS_MOVES_LOG = RSS_LOG[:1] + [("Moving Vessel", r"ground contact! - error\. Moving Vessel")] + RSS_LOG[1:]
 
 
-def extract_loads(raw, log, highest=False, log_counts=(), versions=()):
+def extract_loads(raw, log, highest=False, log_counts=(), versions=(), against=None, against_title=None,
+                  against_column=None):
     """Prints the Markdown of the loads of the saves, from the raw log of play_loads and the KSP.log of its session.
     First the tables the page shows: Moved by load, the spread of Settled set against the step of a float, Difference
     by load with its spread; with highest, Highest by load, how far the craft rose above where the save put it, with
     the most of each world. Then a section the page does not show, for the non-regression tests only: log_counts adds
     to its table of KSP.log a count per (name, pattern), versions a table of the version KSP.log gives for each
-    assembly it names (the page tells it: its mods.txt asks CKAN for the latest)."""
+    assembly it names (the page tells it: its mods.txt asks CKAN for the latest). With against, the raw log of a run
+    of play_loads on the same saves (its KSP.log beside it, .log.gz), a table against_title after those the page
+    shows: for each series, the ground under the craft in this run and in that one (against_column), the median over
+    the loads of each, and how far apart."""
     found, inits = loads(raw, log)
     series = []
     for l in found:
@@ -509,6 +578,25 @@ def extract_loads(raw, log, highest=False, log_counts=(), versions=()):
                                                                      if l["series"] == s) if v is not None] or [0])
                                     for s in series])
         print(ksptest.table(["load"] + names, rows))
+        print()
+    if against:
+        # The same saves loaded in another run: the ground under the craft in each, the median over its loads.
+        theirs, _ = loads(against, against[:-len(".txt")] + ".log.gz")
+
+        def ground_of(found_, s):
+            values = sorted(v for v in (value(l["ground"], "CollisionSurfaceMm") for l in found_ if l["series"] == s)
+                            if v is not None)
+            return values[len(values) // 2] if values else None
+
+        print("## %s (mm)" % against_title)
+        print()
+        rows = []
+        for s, name in zip(series, names):
+            mine, other = ground_of(found, s), ground_of(theirs, s)
+            rows.append([name, "none" if mine is None else format(mine, ",.3f"),
+                         "none" if other is None else format(other, ",.3f"),
+                         "**%s**" % ("none" if mine is None or other is None else "%.3f" % abs(mine - other))])
+        print(ksptest.table(["series", "this run", against_column, "apart"], rows))
         print()
 
     print("## Non-regression only")
@@ -756,3 +844,436 @@ def extract_switches(raw, log, highest=False, log_counts=(), versions=()):
         [l["round"], l["line"], (l["target"] or {}).get("name") or "none",
          "none" if (l["target"] or {}).get("distance") is None else "%.0f" % l["target"]["distance"],
          l["flying"] or "none", mm3(landed(l, "MovedMm"))] for l in found]))
+
+
+# --- Driving on while the world moves ----------------------------------------------------------------------------
+
+# The game moves the origin of the world onto the craft flown once it is this far from it (FloatingOrigin.threshold).
+SHIFT_M = 500.0
+# The radius of each body the driving protocol drives on, in metres, by the series of its save.
+RADII = {"kerbin": 600000.0, "earth": 6371000.0}
+
+
+def play_shifts(options, save):
+    """Plays the driving protocol: loads the save once, a rover alone on the grass, turns on Infinite Electricity,
+    waits for the origin of the world to be on the rover, and never changes scene again. Then, for each shift of the
+    origin (--shifts): line 1, it drives due south until the rover is --before metres from the origin, the last 20 m
+    at a walking pace, waits for the digits of KSP Diag - Terrain Height to stop moving, and records in both
+    instruments, KSP Diag - Terrain Height and KSP Diag - Floating Origin; line 2, it creeps on until the origin
+    shifts, drives back to the spot of line 1 in reverse (within --tolerance metres), waits for the digits, and records
+    again. One section per line, "shift <n> line <k>", with the position of the rover. It never saves the game."""
+
+    def record(shift, line):
+        ksptest.section("shift %d line %d" % (shift, line))
+        ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+        ksptest.read("terrainheight_record")
+        ksptest.read("floatingorigin_record")
+        vessel = ksptest.call("get_state")["vessel"]
+        position = {"latitude": vessel["latitude"], "longitude": vessel["longitude"]}
+        ksptest.entry("position", position)
+        return position
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.open_game(folder)
+    ksptest.section("load")
+    ksptest.read("load_save", folder=folder, save=save)
+    ksptest.read("set_cheats", infinite_electricity=True)
+    # The game moves the origin as the scene opens, more than once on Earth: wait for it to be on the rover.
+    waited = 0
+    while ksptest.call("get_floating_origin")["distance"] > 100 and waited < 60:
+        ksptest.wait(1)
+        waited += 1
+    ksptest.read("get_floating_origin")
+    for instrument in ("terrainheight", "floatingorigin"):
+        ksptest.call(instrument + "_clear")
+        ksptest.call(instrument + "_show_window", visible=False)
+
+    for shift in range(1, options.shifts + 1):
+        # Line 1: due south until the origin, behind the rover, is --before metres away. The last 20 m at a walking
+        # pace: the rover does not stop within a metre from 15 m/s.
+        distance = ksptest.call("get_floating_origin")["distance"]
+        if distance < options.before - 20:
+            ksptest.call("drive", heading=180, speed=15, distance=options.before - 20 - distance)
+        distance = ksptest.call("get_floating_origin")["distance"]
+        if distance < options.before:
+            ksptest.call("drive", heading=180, speed=1, distance=options.before - distance)
+        spot = record(shift, 1)
+
+        # Line 2: on until the origin shifts, then back onto the spot of line 1.
+        ksptest.section("shift %d drive" % shift)
+        moved = ksptest.read("drive", heading=180, speed=1, distance=50, until_shift=True)
+        if moved.get("stoppedBecause") != "shift":
+            raise SystemExit("the origin of the world did not shift")
+        ksptest.read("drive_to", latitude=spot["latitude"], longitude=spot["longitude"], speed=1,
+                     tolerance=options.tolerance)
+        record(shift, 2)
+    ksptest.finish(options)
+
+
+def shift_lines(raw):
+    """The save loaded, and the lines of the driving protocol in order: dicts with shift, line, the two records
+    (ground, origin), the position of the rover and the seconds its digits took to stop moving."""
+    save, found = None, []
+    for title, entries in ksptest.parse_log(raw):
+        for e in entries:
+            if e["source"] == "load_save":
+                save = (e.get("args") or {}).get("save")
+        match = re.match(r"^shift (\d+) line (\d+)$", title or "")
+        if not match:
+            continue
+        line = {"shift": int(match.group(1)), "line": int(match.group(2)), "ground": None, "origin": None,
+                "position": None, "digits": None}
+        for e in entries:
+            if e["source"] == "terrainheight_record":
+                line["ground"] = e["data"]
+            elif e["source"] == "floatingorigin_record":
+                line["origin"] = e["data"]
+            elif e["source"] == "position":
+                line["position"] = e["data"]
+            elif e["source"] == "digits":
+                line["digits"] = e["data"].get("terrainheight")
+        found.append(line)
+    return save, found
+
+
+def metres_between(a, b, radius):
+    """The distance between two positions on the ground, in metres: short enough for a flat map."""
+    if a is None or b is None:
+        return None
+    north = math.radians(b["latitude"] - a["latitude"]) * radius
+    east = math.radians(b["longitude"] - a["longitude"]) * radius * math.cos(math.radians(a["latitude"]))
+    return math.hypot(north, east)
+
+
+def extract_shifts(raw, log, log_counts=(), versions=()):
+    """Prints the Markdown of the shifts of play_shifts, from its raw log and the KSP.log of its session. First the
+    tables the page shows: across each shift of the floating origin, on the same spot, how much the ground under the
+    rover moved (the collision surface a ray hits), how much the height KSP computes there changed, and Difference (the
+    first minus the second); then the figures over the series, against the step of a float there. Then a section the
+    page does not show, for the non-regression tests only: what KSP.log says of this mod, plus a count per (name,
+    pattern) of log_counts, the version of each assembly of versions, and each line of the protocol as Diag
+    FloatingOrigin read it."""
+    save, found = shift_lines(raw)
+    series = series_of(save) if save else None
+    radius = RADII.get(series)
+    shifts = sorted({l["shift"] for l in found})
+
+    def at(shift, line):
+        return next((l for l in found if l["shift"] == shift and l["line"] == line), None)
+
+    def ground(l):
+        return None if l is None else difference(l)
+
+    def computed(l):
+        return value(l and l["ground"], "ComputedTerrainMm")
+
+    def origin(l, key):
+        return value(l and l["origin"], key)
+
+    def collision(l):
+        return value(l and l["ground"], "CollisionSurfaceMm")
+
+    def across(read, s):
+        """How much a reading changed across shift s, from line 1 to line 2, on the same spot."""
+        before, after = read(at(s, 1)), read(at(s, 2))
+        return None if before is None or after is None else after - before
+
+    def apart(s):
+        a, b = at(s, 1), at(s, 2)
+        return None if radius is None else metres_between(a and a["position"], b and b["position"], radius)
+
+    print("## Across each shift (mm)")
+    print()
+    rows = []
+    for s in shifts:
+        rows.append([s, "**%s**" % mm3(across(collision, s)), mm3(across(computed, s)), mm3(across(ground, s))])
+    print(ksptest.table(["shift", "the ground", "the height KSP computes", "*Difference*"], rows))
+    print()
+
+    print("## Over the series")
+    print()
+    heights = [computed(l) for l in found if computed(l) is not None]
+    distance = radius * 1000.0 + heights[0] if radius and heights else None
+
+    def most(read):
+        values = [abs(across(read, s)) for s in shifts if across(read, s) is not None]
+        return max(values) if values else None
+
+    grounds = [abs(across(collision, s)) for s in shifts if across(collision, s) is not None]
+    gaps = [apart(s) for s in shifts if apart(s) is not None]
+
+    def mm(v):
+        return "none" if v is None else "%.3f mm" % v
+
+    print(ksptest.table(["what", "value"], [
+        ["distance to the centre", "%s km" % format(distance / 1e6, ",.1f") if distance else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(distance) if distance else "none"],
+        ["the ground, across a shift, at most", mm(max(grounds) if grounds else None)],
+        ["the ground, across a shift, at least", mm(min(grounds) if grounds else None)],
+        ["the height KSP computes, across a shift, at most", mm(most(computed))],
+        ["*Difference*, across a shift, at most", mm(most(ground))],
+        ["line 2 from the spot of line 1, at most", "%.3f m" % max(gaps) if gaps else "none"]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"],
+                        [["Terrain installed", len(ksptest.log_lines(log, TERRAIN_INSTALLED))]] +
+                        [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in log_counts]))
+    if versions:
+        print()
+        print("### Versions")
+        print()
+        print(versions_table(log, versions))
+    print()
+    print("### Lines")
+    print()
+    print(ksptest.table(["save", "shift", "line", "*Difference* (mm)", "origin distance (m)", "shifts",
+                         "last shift (m)", "from line 1 (m)", "digits (s)"], [
+        [save or "none", l["shift"], l["line"], mm3(ground(l)),
+         "none" if origin(l, "OriginDistance") is None else "%.1f" % origin(l, "OriginDistance"),
+         "none" if origin(l, "Shifts") is None else origin(l, "Shifts"),
+         "none" if origin(l, "LastShift") is None else "%.1f" % origin(l, "LastShift"),
+         "%.3f" % apart(l["shift"]) if l["line"] == 2 and apart(l["shift"]) is not None else "—",
+         "none" if l["digits"] is None else l["digits"]] for l in found]))
+
+
+# --- In flight ---------------------------------------------------------------------------------------------------
+
+def play_flight(options, craft):
+    """Plays the flight protocol: opens the game of the install at the space centre and launches craft (a .craft of
+    Ships/VAB) onto the launchpad, a kerbal aboard, held by its launch clamp. It turns on Infinite Propellant and
+    Infinite Electricity, SAS, the throttle to full, activates the first stage (the engine lights, the clamp still
+    holds), waits a second and takes the first Log of KSP Diag - Terrain Quads; then activates the second stage (the
+    clamp lets go) and takes a Log every --period seconds, on a clock of its own, touching nothing else, until the
+    craft is no longer flying: destroyed, landed or in the sea (--most seconds at most). Right after the flight, it
+    reads the two files of the Logs (quads.py) and writes what it finds to the raw log; with --keep-quads <folder>, it
+    also copies both files there. A section "launch", a section "flight" (one entry "log" per Log, what it answered
+    with the state of the craft), a section "files" (the measures of quads.py). It saves no save of its own."""
+    import shutil
+    import time
+    import quads
+
+    def take_log():
+        vessel = ksptest.call("get_state").get("vessel") or {}
+        answer = ksptest.call("terrainquads_log")
+        answer.update({"altitude": vessel.get("altitude"), "surfaceSpeed": vessel.get("surfaceSpeed"),
+                       "situation": vessel.get("situation")})
+        ksptest.entry("log", answer)
+        ksptest.note("Log %d: %d quads, %d origin shift(s), %s m, %s m/s" % (
+            answer["log"], answer["quads"], answer["originShifts"],
+            "%.0f" % vessel["altitude"] if vessel else "-", "%.0f" % vessel["surfaceSpeed"] if vessel else "-"))
+        return answer
+
+    def flying(name):
+        # PRELAUNCH counts as flying: the game may keep it a moment after the clamp lets go.
+        vessel = ksptest.call("get_state").get("vessel")
+        return (vessel is not None and vessel["name"] == name and not vessel.get("destroyed")
+                and vessel["situation"] not in ("LANDED", "SPLASHED")), vessel
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.section("launch")
+    # From the space centre, whatever the scene: a craft is launched from there.
+    ksptest.call("open_game", folder=folder)
+    state = ksptest.read("launch_vessel", craft="VAB/" + os.path.basename(craft), site="LaunchPad")
+    name = state["vessel"]["name"]
+    ksptest.read("set_cheats", infinite_fuel=True, infinite_electricity=True)
+    ksptest.read("set_flight", throttle=1.0, sas=True)
+
+    ksptest.section("flight")
+    # The first stage lights the engine; the launch clamp holds the craft until the second.
+    ksptest.read("stage")
+    ksptest.wait(1)
+    answers = [take_log()]
+    ksptest.read("stage")
+    ksptest.note("lift-off")
+    start, tick, end = time.monotonic(), 1, None
+    while time.monotonic() - start < options.most:
+        delay = start + tick * options.period - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        tick += 1
+        still, vessel = flying(name)
+        if not still:
+            end = {"vessel": None if vessel is None else vessel["name"],
+                   "situation": None if vessel is None else vessel["situation"],
+                   "destroyed": None if vessel is None else vessel.get("destroyed")}
+            break
+        answers.append(take_log())
+    ksptest.entry("end", end or {"timeout": options.most})
+
+    ksptest.section("files")
+    logs_file, quads_file = answers[-1]["logsFile"], answers[-1]["quadsFile"]
+    ksptest.entry("analysis", quads.analyse(logs_file, quads_file, [a["log"] for a in answers]))
+    if options.keep_quads:
+        os.makedirs(options.keep_quads, exist_ok=True)
+        for path in (logs_file, quads_file):
+            shutil.copy2(path, options.keep_quads)
+    ksptest.finish(options)
+
+
+# What this mod writes in KSP.log for the terrain, beyond the line it is installed: its warnings and errors, Unity's
+# [WRN] and [ERR], and the warning of a correction refused, once per body.
+TERRAIN_WARNING = r"^\[WRN [^\]]*\] \[NMW/Terrain\]"
+TERRAIN_ERROR = r"^\[(ERR|EXC) [^\]]*\] \[NMW/Terrain\]"
+TERRAIN_REFUSED = r"\[NMW/Terrain\] .*a correction of .* is more than"
+
+FLIGHT_MEASURES = [
+    ("the same quad, from one *Log* to the next, under 100 m/s", "sameQuadUnder100"),
+    ("the same quad, from one *Log* to the next, over 100 m/s", "sameQuadOver100"),
+    ("the step between siblings", "siblingSteps"),
+    ("the step between cousins both there from the first *Log*, built as the scene opened", "cousinStepsFromFirstLog"),
+    ("the step between cousins, one at least built during the flight", "cousinStepsBuiltInFlight"),
+]
+
+
+def flight_read(raw):
+    """The Log entries, the end of the flight and the analysis of a raw log of play_flight."""
+    logs, end, analysis = [], None, None
+    for _, entries in ksptest.parse_log(raw):
+        for e in entries:
+            if e["source"] == "log":
+                logs.append(e["data"])
+            elif e["source"] == "end":
+                end = e["data"]
+            elif e["source"] == "analysis":
+                analysis = e["data"]
+    return logs, end, analysis
+
+
+def flight_ended(end):
+    if end is None:
+        return "none"
+    if end.get("timeout"):
+        return "still flying after %.0f s" % end["timeout"]
+    if end.get("vessel") is None:
+        return "no active vessel"
+    situation = end.get("situation") or "none"
+    return situation + ", destroyed" if end.get("destroyed") else situation
+
+
+def extract_flight(raw, log, log_counts=(), versions=()):
+    """Prints the Markdown of the flight of play_flight, from its raw log and the KSP.log of its session. First the
+    tables the page shows: the flight (its Logs, how high and fast it went, how often the world moved, the body and the
+    step of a float there), then the quads of the highest level, the four measures of quads.py in millimetres. Then a
+    section the page does not show, for the non-regression tests only: what KSP.log says of this mod, plus a count per
+    (name, pattern) of log_counts, the version of each assembly of versions, and each Log."""
+    logs, end, analysis = flight_read(raw)
+    rows = analysis["logs"] if analysis else []
+    after = rows[1:]
+    shifted = next((r for r in after if r["originShifts"] > 1), None)
+    radius = analysis["radiusM"] if analysis else None
+    step = float_step_mm(radius * 1000.0) if radius else None
+
+    def m(v, unit):
+        return "none" if v is None else "%s %s" % (format(v, ",.0f"), unit)
+
+    print("## The flight")
+    print()
+    print(ksptest.table(["what", "value"], [
+        ["Logs", len(rows)],
+        ["game time, first to last *Log*", m(rows[-1]["ut"] - rows[0]["ut"] if rows else None, "s")],
+        ["highest altitude", m(max([r["altitude"] for r in rows if r["altitude"] is not None] or [None]), "m")],
+        ["highest speed", m(max([r["surfaceSpeed"] for r in rows if r["surfaceSpeed"] is not None] or [None]), "m/s")],
+        ["altitude at the last *Log*", m(rows[-1]["altitude"] if rows else None, "m")],
+        ["how it ended", flight_ended(end)],
+        ["origin shifts, at the first *Log*", rows[0]["originShifts"] if rows else "none"],
+        ["origin shifts, after the first *Log*", format(sum(r["originShifts"] for r in after), ",")],
+        ["origin shifts, after the first *Log*, under 100 m/s",
+         sum(r["originShifts"] for r in after if r["surfaceSpeed"] is not None and r["surfaceSpeed"] < 100)],
+        ["speed at the first *Log* after more than one shift", m(shifted and shifted["surfaceSpeed"], "m/s")],
+        ["body", rows[0]["body"] if rows else "none"],
+        ["distance to the centre", "%s km" % format(radius / 1000.0, ",.1f") if radius else "none"],
+        ["float step there", "%.3g mm" % step if step else "none"],
+        ["highest level", analysis["highestLevel"] if analysis else "none"],
+        ["quads of the highest level", analysis["quadsOfHighestLevel"] if analysis else "none"]]))
+    print()
+
+    print("## The quads (mm)")
+    print()
+    table = []
+    for label, key in FLIGHT_MEASURES:
+        s = analysis and analysis.get(key)
+        table.append([label] + (["0", "none", "none", "none"] if not s else
+                                [format(s["count"], ","), "%.3f" % s["median"], "%.3f" % s["p90"], "%.3f" % s["max"]]))
+    print(ksptest.table(["measure", "pairs", "median", "90th percentile", "largest"], table))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [
+        ["Terrain installed", len(ksptest.log_lines(log, TERRAIN_INSTALLED))],
+        ["Terrain warnings", len(ksptest.log_lines(log, TERRAIN_WARNING))],
+        ["Terrain errors", len(ksptest.log_lines(log, TERRAIN_ERROR))],
+        ["corrections refused", len(ksptest.log_lines(log, TERRAIN_REFUSED))]] +
+        [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in log_counts]))
+    if versions:
+        print()
+        print("### Versions")
+        print()
+        print(versions_table(log, versions))
+    print()
+    print("### Logs")
+    print()
+    situations = {l["log"]: l.get("situation") for l in logs}
+    print(ksptest.table(["Log", "situation", "altitude (m)", "speed (m/s)", "origin shifts", "quads"], [
+        [r["log"], situations.get(r["log"]) or "none", m(r["altitude"], "").strip(),
+         m(r["surfaceSpeed"], "").strip(), r["originShifts"], r["quads"]] for r in rows]))
+
+
+# --- Validating: BurstPQS ----------------------------------------------------------------------------------------
+
+def check_burstpqs(checks, tables, bodies, fixed, given_back=()):
+    """The claims every page of BurstPQS checks on the KSP.log of its run, from the Markdown of its extraction
+    (log_counts of burstpqs_log, versions of BURSTPQS_VERSIONS): BurstPQS loaded; each body of bodies (the names this
+    mod gives them) built by BurstPQS, but those of given_back, which it gives back to stock; with this mod (fixed),
+    the Terrain fix installed, leaving the bodies BurstPQS builds to it, taking over the others and placing them
+    itself, and its safeguard never refusing a correction. Without this mod, it writes none of that. The claims of
+    this mod are marked (fix)."""
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    versions = {row["assembly"]: row["version"] for row in tables.get("Versions", [[]])[0]}
+
+    def count(line):
+        return ksptest.number(log.get(line))
+
+    def text(line):
+        return log.get(line, "not read")
+
+    wanted = 1 if fixed else 0
+    checks.check("KSP.log: Terrain fix installed %d time(s)" % wanted, count("Terrain installed") == wanted,
+                 fix=fixed, detail=log.get("Terrain installed", "not read"))
+    checks.check("KSP.log: BurstPQS loaded", versions.get("BurstPQS", "not loaded") != "not loaded",
+                 detail="BurstPQS %s, KSPBurst %s" % (versions.get("BurstPQS", "not read"),
+                                                      versions.get("KSPBurst", "not read")))
+    for body in bodies:
+        builds, back = count("BurstPQS builds %s" % body), count("BurstPQS gives %s back to stock" % body)
+        if body in given_back:
+            checks.check("KSP.log: BurstPQS gives %s back to stock" % body, back and not builds,
+                         detail="built %s, given back %s" % (text("BurstPQS builds %s" % body),
+                                                            text("BurstPQS gives %s back to stock" % body)))
+        else:
+            checks.check("KSP.log: BurstPQS builds %s" % body, builds and not back,
+                         detail="built %s, given back %s" % (text("BurstPQS builds %s" % body),
+                                                            text("BurstPQS gives %s back to stock" % body)))
+        left, taken = count("%s left to BurstPQS by this mod" % body), count("%s taken over by this mod" % body)
+        placed = count("%s placed by this mod" % body)
+        if not fixed:
+            continue
+        found = "left %s, taken over %s, placed %s" % tuple(
+            text(line % body) for line in ("%s left to BurstPQS by this mod", "%s taken over by this mod",
+                                           "%s placed by this mod"))
+        if body in given_back:
+            checks.check("KSP.log: this mod takes %s over from BurstPQS, and places its terrain" % body,
+                         taken == 1 and not left and placed, fix=True, detail=found)
+        else:
+            checks.check("KSP.log: this mod leaves %s to BurstPQS, and places none of its terrain" % body,
+                         left == 1 and not taken and placed == 0, fix=True, detail=found)
+    if fixed:
+        checks.check("KSP.log: its safeguard never left a terrain as stock builds it", count("correction refused") == 0,
+                     fix=True, detail=log.get("correction refused", "not read"))

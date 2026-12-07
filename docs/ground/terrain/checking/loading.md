@@ -281,8 +281,9 @@ what this page says of them, one PASS or FAIL per claim: on stock, that the grou
 a float step on every world; with this mod, that it stays within 0.1 mm (0.5 mm on Real Solar System) and the craft
 within a tenth of a float step. Each script tells how to run it.
 
-Step 3 of `_setup` makes the seven saves of Real Solar System the pages load at once, these two and those of
-[driving](driving.md) and of the non-regression pages of Real Solar System: it installs Real Solar System and this
+Step 3 of `_setup` makes the nine saves of Real Solar System the pages load at once, these two and those of
+[driving](driving.md), of the non-regression pages of Real Solar System and of
+[the bodies BurstPQS leaves to stock](../limits/burst-pqs/the-bodies-it-leaves-to-stock.md): it installs Real Solar System and this
 mod, loads each save made by hand, waits until its craft lies still, records both instruments, saves the game and takes
 out of the save what this mod wrote. It checks what it made, one PASS or FAIL per claim: this mod and Real Solar System
 loaded, its safeguard never firing, each craft at rest and moved by less than a metre, the save holding the same craft
@@ -302,7 +303,7 @@ The saves, the raw logs and the `KSP.log` of the runs on this page, in
   and [`terrain-loading-save-again-moon.sfs.zip`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-save-again-moon.sfs.zip),
   [`-earth`](../../../../ksp-auto-tests/ground/terrain/checking/loading/terrain-loading-save-again-earth.sfs.zip),
   saved again with this mod, which the runs on Real Solar System load;
-- saving the seven saves of Real Solar System again (step 3 of `_setup`, for every page that loads one):
+- saving the nine saves of Real Solar System again (step 3 of `_setup`, for every page that loads one):
   [`rss-save-again.txt`](../../../../ksp-auto-tests/ground/terrain/checking/loading/rss-save-again.txt),
   [`rss-save-again.log.gz`](../../../../ksp-auto-tests/ground/terrain/checking/loading/rss-save-again.log.gz);
 - on stock: [`loads-stock.txt`](../../../../ksp-auto-tests/ground/terrain/checking/loading/loads-stock.txt),

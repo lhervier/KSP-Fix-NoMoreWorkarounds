@@ -6,26 +6,17 @@ limit, on BurstPQS.
 **Status: checked, a limit this fix handles by itself. With Real Solar System 20.2.0.0, its latest release, it
 only affects the Earth.** BurstPQS builds a body only if every terrain mod of that body has a Burst version.
 Otherwise it gives the whole body back to stock, and says so in `KSP.log`:
-`[BurstPQS] BatchPQS not supported for surface <body>. Falling back to regular PQS`. On stock KSP, BurstPQS builds
-every body. On Real Solar System, the bodies it leaves to stock depend on the release:
+`[BurstPQS] BatchPQS not supported for surface <body>. Falling back to regular PQS`. On a body left to stock, the
+ground moves as on stock, and nothing corrects it if this mod's terrain fix is off. **This mod's terrain fix takes
+over there by itself**, and steps back on the bodies BurstPQS builds: the ground of the Earth comes back within
+0.354 mm over six loads, against 530 mm with BurstPQS alone.
 
-- **Real Solar System 20.2.0.0** (the latest): the Earth. The Earth keeps its stock name in the log, `Kerbin`.
-- **Real Solar System 20.1.3**: the Earth, the Moon and Mars.
+## Why the Earth
 
-On a body left to stock, the ground moves as on stock, and nothing corrects it if this mod's terrain fix is off.
-**This mod's terrain fix takes over there by itself**, and steps back on the bodies BurstPQS builds. `KSP.log`
-says `Earth: terrain given back to stock by BurstPQS`, then `Earth: terrain placed in double precision`. With
-it, the ground of these bodies holds as without BurstPQS.
-
-## With Real Solar System 20.2.0.0
-
-Real Solar System 20.2.0.0 uses Kopernicus's own `VertexHeightMap` in place of `PQSMod_VertexHeightMapRSS`. It
-also ships a Burst version of its other terrain mod, `PQSMod_VertexDefineCoastSmooth`, in
-`RealSolarSystem.BurstPQS.dll`. BurstPQS now builds the Moon and Mars (`BatchPQS enabled for surface`).
-
-**The Earth still falls back to stock, because KSP does not load that Burst version.**
-`RealSolarSystem.BurstPQS.dll` asks for Real Solar System 21.0.0, while the release's `RealSolarSystem.dll` is
-20.2.0. KSP writes:
+Real Solar System 20.2.0.0 uses Kopernicus's own `VertexHeightMap` in place of `PQSMod_VertexHeightMapRSS`. It also
+ships a Burst version of its other terrain mod, `PQSMod_VertexDefineCoastSmooth`, in `RealSolarSystem.BurstPQS.dll`.
+**KSP does not load it**: `RealSolarSystem.BurstPQS.dll` asks for Real Solar System 21.0.0, while the release's
+`RealSolarSystem.dll` is 20.2.0. KSP writes:
 
 ```
 AssemblyLoader: Assembly 'RealSolarSystem.BurstPQS' has not met dependency 'RealSolarSystem' V21.0.0
@@ -33,94 +24,120 @@ AssemblyLoader: Assembly 'RealSolarSystem.BurstPQS' has not met dependency 'Real
 [BurstPQS] BatchPQS not supported for surface Kerbin. Falling back to regular PQS
 ```
 
-The version numbers come from the release workflow of Real Solar System. It writes the release number into
-the main assembly only; the Burst assembly keeps the numbers written in its source (21.0.0). Until a release
-ships a Burst assembly that KSP loads, the Earth stays with stock.
+The Earth keeps its stock name in the log, `Kerbin`. The version numbers come from the release workflow of Real
+Solar System: it writes the release number into the main assembly only, and the Burst assembly keeps the numbers
+written in its source (21.0.0). Until a release ships a Burst assembly that KSP loads, the Earth stays with stock.
 
-The test is [the loading protocol](../../checking/loading.md#the-protocol): six loads, the spread of the
-ground under the craft, in millimetres. It was played on 2026-12-05 by
-[its scripts](../../checking/loading.md#played-by-a-script), BurstPQS installed by hand. The mods were the latest versions CKAN offered that day: Real Solar System 20.2.0.0, Kopernicus
-257, KSPTextureLoader 1.0.47, BurstPQS 1.0.36 and KSPBurst 1.7.4.15.
+## The test
 
-| | without BurstPQS | BurstPQS | BurstPQS + this fix |
-|---|---|---|---|
-| Moon | 286.0 | **0.10** | 0.18 |
-| Earth | 1 022.0 | 1 032.8 | **0.40** |
+The protocol of [loading the same save](../../checking/loading.md#the-protocol), with its instruments, on the Moon
+and Earth of Real Solar System, six loads of each: KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes
+1.41.1, [KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel),
+[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol; Real Solar System
+with its textures at 2048 and what it requires, and [BurstPQS](https://github.com/Phantomical/BurstPQS) with what it
+requires, at the latest version CKAN offered on the day of the runs: Real Solar System 20.2.0.0, BurstPQS 1.0.36,
+KSPBurst 1.7.4.15 (with its compiler), Kopernicus release 257, Modular Flight Integrator 1.2.10.0 and KSPTextureLoader
+1.0.47, as `KSP.log` gives them. Two installs: **BurstPQS**, without this mod, and **BurstPQS + this mod**, as it
+installs.
 
-- **The Moon:** BurstPQS holds the ground on its own.
-- **The Earth:** the ground moves as without BurstPQS, until this mod's terrain fix takes over.
+The saves are those of the loading page, made by hand under Real Solar System 20.1.3, the starting point; as on the
+loading page, step 3 of `_setup` loads each with this mod under the release CKAN offers, lets the capsule come to
+rest, and saves it again, and both installs load the saves made again
+([On Real Solar System](../../checking/loading.md#the-moon-and-earth)).
 
-The saves were made with Real Solar System 20.1.3, whose height maps are read slightly differently. On the
-Moon, the craft settles by 134 mm at every load, always by the same amount.
+In both installs, `KSP.log` says `BatchPQS enabled for surface Moon`, and `Falling back to regular PQS` for the
+Earth and for no other body. With this mod, it adds `Moon: terrain placed by BurstPQS`, and
+`Earth: terrain given back to stock by BurstPQS`, then `Earth: terrain placed in double precision`.
 
-CKAN 1.36.4 installed BurstPQS 1.0.36 without KSPBurst, which BurstPQS needs: without it, KSP does not load
-`BurstPQS.dll`, and nothing is built by BurstPQS. KSPBurst was installed on its own for this test.
+## BurstPQS
 
-## With Real Solar System 20.1.3
+*On rails* and *Settled*, over the six loads, against the step of a float at that distance from the centre of the
+body:
 
-With Real Solar System 20.1.3, two of its terrain mods have no Burst version:
-`PQSMod_VertexHeightMapRSS` and `PQSMod_VertexDefineCoastSmooth` (`is not supported by BatchPQS`). BurstPQS
-gives the Earth, the Moon and Mars back to stock.
+| series | loads | distance to the centre | float step there | spread of *On rails* | spread of *Settled* | in steps |
+|---|---|---|---|---|---|---|
+| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 0.121 mm | 0.00 |
+| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 527.781 mm | 1.06 |
 
-[The loading protocol](../../checking/loading.md#the-protocol) on Real Solar System 20.1.3, six loads, ground
-under the craft, spread in millimetres, with BurstPQS 1.0.30 and Kopernicus 252, two series of six loads; on
-Mars, the save of [This mod's safeguard](../../../../common/planet-frame/safeguard.md), in Utopia Planitia, and the
-terrain fix off, played with BurstPQS 1.0.27 and Kopernicus 248:
+*Difference*, in millimetres:
 
-| | BurstPQS | BurstPQS + this fix, terrain fix off (1.0.27) | BurstPQS + this fix | this fix alone |
-|---|---|---|---|---|
-| Earth | 438 and 546 | 1 080 | **0.40 and 0.46** | 0.3 (published) |
-| Moon | 126 and 194 | 272 | **0.24 and 0.19** | 0.1 (published) |
-| Mars (1.0.27) | 40.8 | 24.9 | **0.13** | 0.12 |
+| load | the Moon | Earth |
+|---|---|---|
+| 1 | -113.297 | +715.627 *(moved up)* |
+| 2 | -113.239 | +185.355 |
+| 3 | -113.348 | +388.547 *(moved up)* |
+| 4 | -113.287 | +293.666 *(moved up)* |
+| 5 | -113.297 | +558.757 *(moved up)* |
+| 6 | -113.196 | +360.745 *(moved up)* |
+| **lowest to highest** | **0.152** | **530.271** |
+| *the same, for the height KSP computes* | *0.001* | *2.009* |
 
-With the terrain fix on, the log says `Earth: terrain placed in double precision`, and the same for the Moon
-and Mars: the ground holds as without BurstPQS. With it off, the same bodies show the stock defects in flight (cousins built in flight:
-70.6 / 274.1 / 461.5 mm, median / 90th percentile / largest, BurstPQS 1.0.27) and under a rover at a move of
-the world. With this fix as it installs: [the flight protocol](../../README.md#checked), 0.45 / 1.05 / 2.15
-(BurstPQS 1.0.27; 0.38 / 0.83 / 2.14 with this mod on KSP alone, published); on the runway of Cape Canaveral,
-the grass next to it moves by −0.06 at a move of the world (BurstPQS 1.0.30), against +191.9 with BurstPQS
-alone and +226 with the terrain fix off (1.0.27). The
-steps between subdivision levels, a metre or more on the Earth, are those of
-[the seam between subdivision levels](../stock/the-seam-between-subdivision-levels.md),
-with or without this fix. The statics fix holds there all the same (see [the campaigns](the-campaigns.md)).
+- **The Moon:** BurstPQS holds the ground on its own, within 0.152 mm.
+- **The Earth:** the ground comes back at another height at every load, by more than a step of a float, as on stock
+  ([the loading page](../../checking/loading.md#the-moon-and-earth)); five loads out of six, it comes back inside the
+  capsule, and KSP moves the capsule up itself (*moved up*).
+
+## BurstPQS + this mod
+
+| series | loads | distance to the centre | float step there | spread of *On rails* | spread of *Settled* | in steps |
+|---|---|---|---|---|---|---|
+| the Moon | 6 | 1,744.4 km | 125 mm | 0.000 mm | 0.320 mm | 0.00 |
+| Earth | 6 | 6,371.1 km | 500 mm | 0.000 mm | 0.229 mm | 0.00 |
+
+| load | the Moon | Earth |
+|---|---|---|
+| 1 | -113.277 | +120.943 |
+| 2 | -113.289 | +121.149 |
+| 3 | -113.204 | +121.251 |
+| 4 | -113.381 | +121.153 |
+| 5 | -113.310 | +121.227 |
+| 6 | -113.235 | +121.298 |
+| **lowest to highest** | **0.177** | **0.354** |
+| *the same, for the height KSP computes* | *0.001* | *0.029* |
+
+This mod leaves the Moon to BurstPQS, which holds it as alone, and takes the Earth over: its ground comes back within
+0.354 mm, and KSP moved the capsule itself at no load, as with this mod without BurstPQS
+([the loading page](../../checking/loading.md#what-the-measurements-say)).
 
 ## What it means for this fix
 
-Turning the terrain fix off everywhere, because BurstPQS is installed, would leave uncorrected the bodies
-BurstPQS gives back to stock: the Earth with Real Solar System 20.2.0.0, and the Moon and Mars too with 20.1.3.
-It has to be turned off only on the bodies BurstPQS builds, and kept on the others. **It does so by itself**:
-`KSP.log` says `Moon: terrain placed by BurstPQS` for a body BurstPQS builds, and
-`Earth: terrain given back to stock by BurstPQS`, then `Earth: terrain placed in double precision`, for one it
-leaves to stock. This was checked with BurstPQS 1.0.27, 1.0.30 and 1.0.36.
+Turning the terrain fix off everywhere, because BurstPQS is installed, would leave uncorrected the bodies BurstPQS
+gives back to stock: the Earth with Real Solar System 20.2.0.0. It has to be turned off only on the bodies BurstPQS
+builds, and kept on the others. **It does so by itself**, as `KSP.log` shows above.
 
-## Once the Burst version of Real Solar System loads
+## Played by a script
 
-Built from the master branch of Real Solar System, where both assemblies carry the same version, KSP loads
-`RealSolarSystem.BurstPQS.dll`. The test was played in place of Real Solar System 20.1.3, the rest of the install
-unchanged (BurstPQS 1.0.27, Kopernicus 248). `KSP.log` says `BatchPQS enabled for surface` for every body, the
-Earth (`Kerbin`), the Moon and Mars included, and nothing falls back to stock. The same loading protocol, six
-loads, ground under the craft, spread in millimetres:
+The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods, those of other authors at the latest version it
+offers on the day of the run, which `extract.py` reads in `KSP.log`. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock install,
+kept for the tests, is best. They start KSP and quit it themselves. In
+[`ksp-auto-tests/ground/terrain/automation/`](../../../../../ksp-auto-tests/ground/terrain/automation/):
 
-| | without BurstPQS | BurstPQS |
+| Step | Folder | Script |
 |---|---|---|
-| Earth | 846.5 | **0.38** |
-| Moon | 210.9 | **0.15** |
-| Mars | 29.3 | **0.17** |
+| The sandbox game `terrain-rss`, the saves put into it, then saved again with this mod (step 3) | `_setup` | `python setup.py` |
+| The install: Real Solar System and BurstPQS, without this mod or with it | `the-bodies-it-leaves-to-stock` | `python setup.py --install burstpqs-rss-stock` (or `burstpqs-rss-fix`) |
+| The protocol, on the same install | `the-bodies-it-leaves-to-stock` | `python run.py --install burstpqs-rss-stock --log loads-burstpqs-rss-stock.log.gz > loads-burstpqs-rss-stock.txt` |
 
-Built that way, BurstPQS holds the ground of these bodies as this mod's terrain fix does (0.3, 0.1 and
-0.12). The saves were made with Real Solar System 20.1.3: the craft settles once at every load (about 3 mm on
-the Earth, 134 mm on the Moon, 52 mm on Mars), always by the same amount.
+`run.py` prints a raw log: one section per load, one line per reading of the game. From it and the `KSP.log` of the
+session, `extract.py` writes the tables of this page, and `validate.py --install burstpqs-rss-stock` (or
+`burstpqs-rss-fix`) checks what this page says of them, one PASS or FAIL per claim: that BurstPQS builds the Moon,
+which holds within 0.5 mm, and gives the Earth back to stock, and no other body; without this mod, that the ground of
+the Earth spreads over more than a tenth of a float step; with it, that this mod leaves the Moon to BurstPQS, takes
+the Earth over, holds its ground within 0.5 mm and the capsule within a tenth of a float step. **The day a release of
+Real Solar System ships a Burst assembly that KSP loads**, BurstPQS builds the Earth, the claims that it gives it back
+to stock fail, and this page is to be looked at again. A run takes about ten minutes per install, and step 3 of
+`_setup` about ten. Each script tells how to run it.
 
-**Outer Planets Mod** 2.2.12 (with Kopernicus 251): `BatchPQS enabled for surface` for every body, the
-stock ones and its own (Hale, Ovok, Slate, Tekto, Priax, Polta, Wal, Tal, Thatmo, Nissee, Plock, Karen),
-nothing left to stock.
+The saves, the raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/ground/terrain/limits/burst-pqs/the-bodies-it-leaves-to-stock/`](../../../../../ksp-auto-tests/ground/terrain/limits/burst-pqs/the-bodies-it-leaves-to-stock/):
 
-## Work in progress
-
-- **Wait for a Real Solar System release whose Burst assembly KSP loads.** Until then, this mod's terrain fix
-  stays needed on the Earth. Once it is out, the loading protocol is played again with it. If the Earth holds
-  with BurstPQS alone, BurstPQS builds every body of the planet packs checked here, and this limit goes away.
-- **Look at the darker quads with Kopernicus 252 or later**, which no longer ships the mask that caused them (see
-  [Darker quads: not from this fix](README.md#darker-quads-not-from-this-fix),
-  [BurstPQS issue #14](https://github.com/Phantomical/BurstPQS/issues/14)). With both, dropping this mod's
-  terrain fix, to depend on BurstPQS for the ground, can be considered.
+- the saves: `terrain-the-bodies-it-leaves-to-stock-moon` and `-earth` (`.sfs.zip`), copies of those of the loading
+  page, made by hand, and `terrain-the-bodies-it-leaves-to-stock-save-again-moon` and `-save-again-earth`, saved
+  again with this mod, which the runs load;
+- saving them again (step 3 of `_setup`, which made the nine saves of Real Solar System at once):
+  `rss-save-again.txt`, `rss-save-again.log.gz`;
+- BurstPQS: `loads-burstpqs-rss-stock.txt`, `loads-burstpqs-rss-stock.log.gz`;
+- BurstPQS + this mod: `loads-burstpqs-rss-fix.txt`, `loads-burstpqs-rss-fix.log.gz`.

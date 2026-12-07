@@ -1,0 +1,7 @@
+# The mods of "Limits and solutions: BurstPQS" on the stock worlds, without this mod: those of
+# mods-kopernicus-stock.txt, BurstPQS and what it requires, at the latest version CKAN offers. KSPBurst, the compiler,
+# is listed apart: CKAN installs BurstPQS with KSPBurst-Lite alone, and KSP then does not load BurstPQS.
+include mods-kopernicus-stock.txt
+ckan    KSPBurst-Lite                    latest
+ckan    KSPBurst                         latest
+ckan    BurstPQS                         latest

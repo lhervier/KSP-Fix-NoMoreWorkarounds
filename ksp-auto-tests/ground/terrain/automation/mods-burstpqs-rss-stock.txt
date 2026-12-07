@@ -1,0 +1,7 @@
+# The mods of "Limits and solutions: BurstPQS" on Real Solar System, without this mod: those of mods-rss-stock.txt,
+# BurstPQS and what it requires, at the latest version CKAN offers; KSPBurst listed apart, as in
+# mods-burstpqs-stock.txt.
+include mods-rss-stock.txt
+ckan    KSPBurst-Lite                    latest
+ckan    KSPBurst                         latest
+ckan    BurstPQS                         latest

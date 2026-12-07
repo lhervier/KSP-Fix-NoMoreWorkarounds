@@ -11,7 +11,7 @@ as installed, and the same under Kopernicus and on Real Solar System:
   `terrain-kopernicus` (the same worlds under Kopernicus) and `terrain-rss` (the Moon and Earth) in the install of
   `KSPDIR`, and puts into them the saves made by hand and the craft of the flight (step 1); then, Kerbal Planetary
   Base Systems and this mod installed, saves the base made on stock again with this mod (step 2); then, Real Solar
-  System and this mod installed, saves its seven saves made by hand again with this mod (step 3), each step that
+  System and this mod installed, saves its nine saves made by hand again with this mod (step 3), each step that
   plays validated;
 - one folder per page, today [`loading/`](automation/loading), [`approach/`](automation/approach),
   [`switching/`](automation/switching), [`driving/`](automation/driving), [`flight/`](automation/flight) and
@@ -20,21 +20,35 @@ as installed, and the same under Kopernicus and on Real Solar System:
   [`coming-back-to-a-craft-left-parked-on-the-moon/`](automation/coming-back-to-a-craft-left-parked-on-the-moon),
   [`switching-to-a-craft-left-parked-on-the-moon/`](automation/switching-to-a-craft-left-parked-on-the-moon),
   [`drawing-the-ground-loading/`](automation/drawing-the-ground-loading),
-  [`drawing-the-ground-approach/`](automation/drawing-the-ground-approach) and
-  [`a-base-on-the-ground/`](automation/a-base-on-the-ground), with
+  [`drawing-the-ground-approach/`](automation/drawing-the-ground-approach),
+  [`a-base-on-the-ground/`](automation/a-base-on-the-ground),
+  [`loading-a-craft-on-its-ground/`](automation/loading-a-craft-on-its-ground),
+  [`coming-back-to-a-craft-on-its-ground/`](automation/coming-back-to-a-craft-on-its-ground),
+  [`the-seam-between-subdivision-levels/`](automation/the-seam-between-subdivision-levels),
+  [`the-campaigns-loading/`](automation/the-campaigns-loading), [`-approach`](automation/the-campaigns-approach),
+  [`-switching`](automation/the-campaigns-switching), [`-driving`](automation/the-campaigns-driving),
+  [`-flight`](automation/the-campaigns-flight) and
+  [`the-bodies-it-leaves-to-stock/`](automation/the-bodies-it-leaves-to-stock), with
   four scripts:
-  `setup.py --install stock|fix|kopernicus-stock|kopernicus-fix|rss-stock|rss-fix|deferred-stock|deferred-fix|kpbs-stock|kpbs-fix`
+  `setup.py --install stock|fix|kopernicus-stock|kopernicus-fix|rss-stock|rss-fix|deferred-stock|deferred-fix|kpbs-stock|kpbs-fix|parallax-stock|parallax-fix|burstpqs-stock|burstpqs-fix|burstpqs-rss-stock|burstpqs-rss-fix`
   (the installs a page is played in; the mods of [`mods-stock.txt`](automation/mods-stock.txt), [`mods-fix.txt`](automation/mods-fix.txt),
   [`mods-kopernicus-stock.txt`](automation/mods-kopernicus-stock.txt),
   [`mods-kopernicus-fix.txt`](automation/mods-kopernicus-fix.txt),
   [`mods-rss-stock.txt`](automation/mods-rss-stock.txt), [`mods-rss-fix.txt`](automation/mods-rss-fix.txt),
   [`mods-deferred-stock.txt`](automation/mods-deferred-stock.txt),
   [`mods-deferred-fix.txt`](automation/mods-deferred-fix.txt),
-  [`mods-kpbs-stock.txt`](automation/mods-kpbs-stock.txt) or [`mods-kpbs-fix.txt`](automation/mods-kpbs-fix.txt), and
+  [`mods-kpbs-stock.txt`](automation/mods-kpbs-stock.txt), [`mods-kpbs-fix.txt`](automation/mods-kpbs-fix.txt),
+  [`mods-parallax-stock.txt`](automation/mods-parallax-stock.txt),
+  [`mods-parallax-fix.txt`](automation/mods-parallax-fix.txt),
+  [`mods-burstpqs-stock.txt`](automation/mods-burstpqs-stock.txt),
+  [`mods-burstpqs-fix.txt`](automation/mods-burstpqs-fix.txt),
+  [`mods-burstpqs-rss-stock.txt`](automation/mods-burstpqs-rss-stock.txt) or
+  [`mods-burstpqs-rss-fix.txt`](automation/mods-burstpqs-rss-fix.txt), and
   the [`settings.cfg`](../../settings.cfg) of the tests),
   `run.py` (plays the protocol, prints its raw log), `extract.py` (the tables of the page, as Markdown) and
   `validate.py` (one PASS or FAIL per claim of the page);
-- [`terrain.py`](automation/terrain.py), what they share.
+- [`terrain.py`](automation/terrain.py), what they share, and [`quads.py`](automation/quads.py), which reads the
+  files of the *Logs* of KSP Diag - Terrain Quads after a flight.
 
 The other pages are played by the scripts of [`automation/`](automation) and
 [`../../common/automation/`](../../common/automation), against a KSP started by hand.
@@ -100,7 +114,7 @@ launchpad of the Space Center, and of Cape Canaveral under Real Solar System: on
 `flight-earth-rss-stock`) and with this mod as installed (`flight-kerbin-fix`, `flight-earth-rss-fix`). Read in
 [Checking the ground: in flight](../../../docs/ground/terrain/checking/flight.md), which tells how to play, extract and
 validate them. In [`checking/flight/`](checking/flight/), the raw log of each run (`.txt`), with what
-[`flight/quads.py`](automation/flight/quads.py) read in the files of the *Logs* (the quads they wrote, some 40 MB, are
+[`quads.py`](automation/quads.py) read in the files of the *Logs* (the quads they wrote, some 40 MB, are
 not kept: replaying the protocol writes them again), and the `KSP.log` of its session (`.log.gz`).
 
 ## The seam between subdivision levels
@@ -115,6 +129,39 @@ whose [protocol](../../../docs/ground/terrain/limits/stock/the-seam-between-subd
 tells how to play, extract and validate them. In
 [`limits/stock/the-seam-between-subdivision-levels/`](limits/stock/the-seam-between-subdivision-levels/), the raw log of
 each run (`.txt`) and the `KSP.log` of its session (`.log.gz`); the screenshots are next to the page.
+
+## With BurstPQS
+
+The protocols of the pages above played again with [BurstPQS](https://github.com/Phantomical/BurstPQS) installed,
+without this mod (`burstpqs-stock`, `burstpqs-rss-stock`) and with it as installed (`burstpqs-fix`,
+`burstpqs-rss-fix`). Read in [Limits and solutions: BurstPQS](../../../docs/ground/terrain/limits/burst-pqs/README.md),
+whose pages tell how to play, extract and validate them.
+
+- **The campaigns**, on the four stock worlds, in the game `terrain-kopernicus`: the loading protocol on
+  [`terrain-the-campaigns-kerbin`](limits/burst-pqs/the-campaigns/terrain-the-campaigns-kerbin.sfs.zip),
+  [`-mun`](limits/burst-pqs/the-campaigns/terrain-the-campaigns-mun.sfs.zip),
+  [`-minmus`](limits/burst-pqs/the-campaigns/terrain-the-campaigns-minmus.sfs.zip) and
+  [`-gilly`](limits/burst-pqs/the-campaigns/terrain-the-campaigns-gilly.sfs.zip) (`loads-*`), the approach protocol on
+  [`terrain-the-campaigns-approach`](limits/burst-pqs/the-campaigns/terrain-the-campaigns-approach.sfs.zip)
+  (`trips-*`), the switching protocol on
+  [`terrain-the-campaigns-switching`](limits/burst-pqs/the-campaigns/terrain-the-campaigns-switching.sfs.zip)
+  (`switches-*`), the driving protocol on
+  [`terrain-the-campaigns-driving-kerbin`](limits/burst-pqs/the-campaigns/terrain-the-campaigns-driving-kerbin.sfs.zip)
+  (`shifts-*`), and the flight protocol with
+  [`Quad-Rocket`](limits/burst-pqs/the-campaigns/Quad-Rocket.craft) (`flight-*`): copies of the saves and the craft
+  of those pages, each played by its folder, `the-campaigns-<protocol>/`. The loading protocol also reads the ground
+  of the run with this mod of [With Kopernicus](#with-kopernicus), on the same saves, to compare. In
+  [`limits/burst-pqs/the-campaigns/`](limits/burst-pqs/the-campaigns/).
+- **The bodies it leaves to stock**, on the Moon and Earth of Real Solar System, in the game `terrain-rss`: the
+  loading protocol on
+  [`terrain-the-bodies-it-leaves-to-stock-moon`](limits/burst-pqs/the-bodies-it-leaves-to-stock/terrain-the-bodies-it-leaves-to-stock-moon.sfs.zip)
+  and [`-earth`](limits/burst-pqs/the-bodies-it-leaves-to-stock/terrain-the-bodies-it-leaves-to-stock-earth.sfs.zip),
+  copies of those of the loading page, saved again with this mod by step 3 of `_setup`
+  ([On Real Solar System](#on-real-solar-system)), by
+  [`the-bodies-it-leaves-to-stock/run.py`](automation/the-bodies-it-leaves-to-stock/run.py) (`loads-*`). In
+  [`limits/burst-pqs/the-bodies-it-leaves-to-stock/`](limits/burst-pqs/the-bodies-it-leaves-to-stock/).
+
+In each, the raw log of each run (`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
 ## With Kopernicus
 
@@ -186,7 +233,7 @@ it requires (Kopernicus, Modular Flight Integrator, KSPTextureLoader, the RSS te
 unless said otherwise. In the runs not played from [`automation/`](automation), this fix ran at `logLevel = Debug`,
 so each log also holds one line per quad placed, with how far it was moved.
 
-The seven saves of Real Solar System the pages load were made by hand under 20.1.3.0, and are the starting point.
+The nine saves of Real Solar System the pages load were made by hand under 20.1.3.0, and are the starting point.
 Step 3 of [`_setup/setup.py`](automation/_setup/setup.py), Real Solar System at the release CKAN offers (20.2.0.0 on
 the day of the runs) and this mod installed, loads each, lets its craft come to rest, saves it again (`-save-again`
 in its name, beside the save it starts from) and takes out of it what this mod wrote, but for the switching page's;
