@@ -3,13 +3,14 @@
 Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#limits-and-solutions): one
 limit, on stock.
 
-**Status: checked on Earth under Real Solar System and on Kerbin, a stock crack this fix widens, visual only;
-BurstPQS closes it on the bodies it builds — this fix does not open the seam, but the crack gets wider.** Where a quad of the highest subdivision level meets a
-coarser one, the vertices the two are supposed to share are already apart in stock, by up to two and a
-half metres on Earth and a third of a metre on Kerbin, and the crack along the seam can be seen. This
-fix corrects the finer side only, and the gap gets wider: for the median of the largest gap of a load,
-about 1.9 m instead of 1.3 m on Earth, about 225 mm instead of 157 mm on Kerbin. Visual only, since the
-coarser quads have no collider. [BurstPQS](https://github.com/Phantomical/BurstPQS) closes it, on the bodies it
+**Status: checked on Kerbin and on Earth under Real Solar System, a stock crack this fix widens, visual only;
+BurstPQS closes it on the bodies it builds — this fix does not open the seam, but the crack gets wider.** Where a
+quad of the highest subdivision level meets a coarser one, the vertices the two are supposed to share are already
+apart in stock, by up to 0.3 m on Kerbin and 2 m on Earth on average along the seam, and the crack along the seam can
+be seen. This fix corrects the finer side only, and the gap gets wider: the mean gap of a load, over 40 loads, has a
+median of 148 mm instead of 67 mm on Kerbin, 0.85 m instead of 0.52 m on Earth. On Earth, a step of some 5.7 m at the
+coast, which this fix does not change, is the largest gap at nearly every load. Visual only, since the coarser quads
+have no collider. [BurstPQS](https://github.com/Phantomical/BurstPQS) closes it, on the bodies it
 builds (see [BurstPQS closes it](#burstpqs-closes-it)); elsewhere, a fix of its own could, the crack stock leaves as
 well as the wider one (see [A possible solution](#a-possible-solution)).
 
@@ -72,8 +73,7 @@ The two quads of a seam reach a vertex they share through two different matrices
 directions can differ by the precision of a float, about 6 × 10⁻⁸: some 0.4 m along the ground at the
 radius of Earth, some 40 mm at the radius of Kerbin. That is the order of what the measurements give
 beside the coarser vertex. Most of the gap is vertical, though, the finer quad above or below the
-coarser one: about twice what it is beside on Earth, and several times more on Kerbin. Where that part
-comes from has not been traced.
+coarser one: several times more than beside, on Kerbin. Where that part comes from has not been traced.
 
 The matrix of the terrain sphere does not stay put either. Its position and rotation are held in float
 numbers, far from the origin of the world, and it changes when the origin of the world moves, or when
@@ -85,186 +85,249 @@ where it was: [KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-
 
 ### Measured without this fix
 
-The two cases of [the protocol](the-seam-between-subdivision-levels/the-protocol.md), played by its
-script, `run-revert.py`, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), with
-KSP Diag - Terrain Quads; the craft is `Diag3-Rocket`, a small rocket that comes with
-[KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-FloatingOrigin/tree/main/craft).
-Each table gives the last line of the log of KSP Diag - Terrain Quads after each load, the first load
-being the launch itself. A load is worth looking at when the finer quad is above the coarser one at the
-largest gap, on land: the script took its two screenshots there, at the size of the window, 1280 × 720,
-the game's interface hidden. On Kerbin it stopped at the first such load. On Earth the crack does not
-show at every such load, so it went on to the eighth (`--candidates 8`), and the pair shown is the one
-where the crack shows best. The logs, what the script printed and every reading are in
-[the runs](../../../../../ksp-auto-tests/ground/terrain/README.md#the-seam-between-subdivision-levels).
+[The protocol](the-seam-between-subdivision-levels/the-protocol.md), played by its scripts through
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), with KSP Diag - Terrain Quads: the craft
+`Diag3-Rocket`, a small rocket that comes with
+[KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-FloatingOrigin/tree/main/craft), launched onto the
+launchpad, then reverted to launch: 40 loads, the launch being the first. At each load, the script waits for the
+window of KSP Diag - Terrain Quads to stop changing and keeps what it shows. A load is worth looking at when, at the
+largest gap, the finer quad is above the coarser one, on land, by at least 50 mm on Kerbin and 0.5 m on Earth: at
+the first four such loads, the script takes two screenshots, at the size of the window, 1280 × 720, the game's
+interface hidden; the pair shown first is the one with the largest step, the others are folded under it. The raw
+logs and the `KSP.log` of each session are in
+[the runs](../../../../../ksp-auto-tests/ground/terrain/README.md#the-seam-between-subdivision-levels); how to play
+them again, in [Played by a script](the-seam-between-subdivision-levels/the-protocol.md#played-by-a-script).
 
 **→ Full chapter: [The protocol: the seam between subdivision levels](the-seam-between-subdivision-levels/the-protocol.md)**
 
-**On Earth**, Real Solar System 20.1.3.0 as released, with what it requires (Kopernicus 248, Modular
-Flight Integrator, KSPTextureLoader, the RSS textures), on KSP 1.12.5 with Harmony, ModuleManager and
-KSP Community Fixes 1.41.1; the craft on the launchpad at Cape Canaveral, launched at UT 64,800 s for
-daylight, then reverted to launch 78 times: 79 loads. On Earth the highest level is 11, and every load
-ended with 60 seams between 49 quads of level 11 and 23 quads of level 10, 480 shared vertices.
+**On Kerbin**, stock KSP 1.12.5 with Harmony, ModuleManager and KSP Community Fixes 1.41.1; the craft on the
+launchpad at the Space Center, launched at UT 3,600 s for daylight. The highest level is 10. Over the 40 loads, in
+millimetres:
 
-Over the 79 loads, the largest gap of a load went from 0.76 m to 2.82 m, and the mean over all shared
-vertices from 0.28 m to 2.08 m. At the largest gap, the finer quad was above the coarser one at 24 loads,
-and on land at 8 of them, each time by more than 0.5 m. The two screenshots were taken at each of those
-8 loads. In metres:
+| Loads | Gap, max | Median of the gap max | Gap, mean | Median of the gap mean | Finer quad above | Worth looking at |
+|---|---|---|---|---|---|---|
+| 40 | 87.9 to 303.4 mm | 145.0 mm | 34.3 to 223.0 mm | 66.8 mm | 14 of 40 | 3 of 40 |
+
+| Seams | Finer quads | Coarser quads | Shared vertices | Levels |
+|---|---|---|---|---|
+| 56 | 44 | 20 | 448 | 10 against 9 |
+
+The loads worth looking at, in millimetres:
 
 | Load | Gap, mean | Gap, max | Finer quad at the largest gap | Beside | From the craft | Largest gap |
-|---:|---:|---:|---|---:|---:|---|
-| 11 | 0.41 | 1.18 | 1.04 above | 0.56 | 39.7 km | on land |
-| 12 | 0.65 | 1.46 | 1.26 above | 0.74 | 35.9 km | on land |
-| 16 | 0.72 | 1.58 | 1.39 above | 0.75 | 38.5 km | on land |
-| 19 | 0.62 | 1.42 | 1.24 above | 0.68 | 42.8 km | on land |
-| 46 | 0.46 | 1.03 | 0.85 above | 0.60 | 36.0 km | on land |
-| 53 | 0.60 | 1.49 | 1.30 above | 0.71 | 39.2 km | on land |
-| 67 | 0.35 | 1.03 | 0.84 above | 0.59 | 36.0 km | on land |
-| 79 | 0.31 | 0.89 | 0.78 above | 0.43 | 42.6 km | on land |
+|---|---|---|---|---|---|---|
+| 22 | 46.5 | 121.7 | 121.6 above | 3.4 | 6.8 km | on land |
+| 28 | 36.6 | 101.0 | 97.9 above | 24.7 | 8.0 km | on land |
+| 39 | 34.6 | 87.9 | 87.6 above | 6.5 | 6.3 km | on land |
 
-At load 12, a dark line runs through the foot of the yellow line and along the seam; at loads 11, 16
-and 19 it shows as a dashed line, at loads 46, 53 and 67 as a dotted one, and at load 79 it can barely
-be seen. The step is not what decides: load 16 had the largest one, 1.39 m. An earlier session of 17
-loads, which stopped at the first load worth looking at, showed no crack that could be seen on its
-screenshot.
+**Load 22, the finer quad 121.6 mm above**, the camera 7.1 km from the craft:
+
+![Kerbin, without this fix, load 22: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-stock-load22-largest-gap.jpg)
+
+![Kerbin, without this fix, load 22: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-stock-load22-seams.jpg)
+
+*Without this fix, on stock KSP: the craft on the launchpad at the Space Center, load 22, the camera beyond the seam
+and looking back towards the craft, KSP Diag - Terrain Quads drawing the yellow line only, then the triangles of the
+coarser quad in red and of the finer one in green. A dotted dark line runs from the foot of the yellow line along the
+edge between the two.*
 
 <details>
-<summary>The 79 loads</summary>
+<summary>The other loads worth looking at</summary>
 
-| Load | Gap, mean | Gap, max | Finer quad at the largest gap | Beside | From the craft | Largest gap |
-|---:|---:|---:|---|---:|---:|---|
-| 1 | 0.50 | 1.28 | 1.12 above | 0.61 | 36.7 km | under the sea |
-| 2 | 0.52 | 1.46 | 1.27 above | 0.71 | 38.8 km | under the sea |
-| 3 | 0.57 | 1.34 | 1.17 below | 0.65 | 40.3 km | under the sea |
-| 4 | 0.37 | 1.00 | 0.87 above | 0.49 | 37.7 km | under the sea |
-| 5 | 0.39 | 1.07 | 0.93 below | 0.52 | 40.3 km | on land |
-| 6 | 0.32 | 1.03 | 0.82 below | 0.63 | 35.5 km | on land |
-| 7 | 1.03 | 1.83 | 1.61 below | 0.87 | 38.4 km | on land |
-| 8 | 1.09 | 1.74 | 1.53 below | 0.83 | 40.2 km | on land |
-| 9 | 1.91 | 2.66 | 2.33 below | 1.29 | 38.8 km | under the sea |
-| 10 | 0.32 | 0.97 | 0.84 above | 0.47 | 33.1 km | under the sea |
-| 11 | 0.41 | 1.18 | 1.04 above | 0.56 | 39.7 km | on land |
-| 12 | 0.65 | 1.46 | 1.26 above | 0.74 | 35.9 km | on land |
-| 13 | 1.24 | 2.00 | 1.75 below | 0.97 | 39.5 km | under the sea |
-| 14 | 0.36 | 1.12 | 0.98 below | 0.54 | 37.9 km | on land |
-| 15 | 0.41 | 1.08 | 0.91 below | 0.59 | 38.4 km | on land |
-| 16 | 0.72 | 1.58 | 1.39 above | 0.75 | 38.5 km | on land |
-| 17 | 0.41 | 1.27 | 1.05 below | 0.72 | 43.0 km | on land |
-| 18 | 0.37 | 1.07 | 0.88 above | 0.62 | 41.5 km | under the sea |
-| 19 | 0.62 | 1.42 | 1.24 above | 0.68 | 42.8 km | on land |
-| 20 | 0.32 | 0.99 | 0.83 above | 0.54 | 41.5 km | under the sea |
-| 21 | 0.30 | 0.86 | 0.75 below | 0.42 | 43.0 km | under the sea |
-| 22 | 0.32 | 1.23 | 1.07 above | 0.60 | 40.0 km | under the sea |
-| 23 | 0.33 | 1.02 | 0.87 below | 0.54 | 40.2 km | on land |
-| 24 | 0.33 | 0.98 | 0.78 below | 0.60 | 38.8 km | on land |
-| 25 | 0.42 | 1.26 | 1.06 below | 0.68 | 39.2 km | under the sea |
-| 26 | 1.26 | 2.07 | 1.82 below | 0.99 | 43.3 km | on land |
-| 27 | 0.35 | 1.04 | 0.87 above | 0.56 | 38.8 km | under the sea |
-| 28 | 0.41 | 1.07 | 0.88 above | 0.61 | 35.3 km | under the sea |
-| 29 | 0.54 | 1.30 | 1.13 below | 0.66 | 35.8 km | under the sea |
-| 30 | 0.38 | 1.14 | 0.93 above | 0.67 | 37.4 km | under the sea |
-| 31 | 1.11 | 1.90 | 1.67 below | 0.91 | 40.1 km | on land |
-| 32 | 0.46 | 1.11 | 0.97 below | 0.53 | 40.9 km | on land |
-| 33 | 1.63 | 2.48 | 2.17 below | 1.19 | 37.2 km | on land |
-| 34 | 0.70 | 1.53 | 1.29 below | 0.81 | 37.2 km | under the sea |
-| 35 | 0.57 | 1.38 | 1.19 below | 0.69 | 35.1 km | under the sea |
-| 36 | 1.22 | 1.88 | 1.66 below | 0.89 | 35.9 km | under the sea |
-| 37 | 1.12 | 1.93 | 1.65 below | 1.00 | 35.3 km | under the sea |
-| 38 | 1.72 | 2.68 | 2.36 below | 1.28 | 40.3 km | under the sea |
-| 39 | 0.34 | 0.96 | 0.81 below | 0.51 | 39.7 km | under the sea |
-| 40 | 0.69 | 1.40 | 1.23 below | 0.68 | 38.1 km | under the sea |
-| 41 | 0.40 | 1.21 | 1.04 above | 0.62 | 32.7 km | under the sea |
-| 42 | 0.34 | 0.91 | 0.74 below | 0.53 | 34.3 km | under the sea |
-| 43 | 0.52 | 1.35 | 1.18 below | 0.64 | 34.8 km | under the sea |
-| 44 | 0.38 | 1.07 | 0.93 below | 0.52 | 38.0 km | under the sea |
-| 45 | 0.72 | 1.64 | 1.44 below | 0.80 | 39.7 km | under the sea |
-| 46 | 0.46 | 1.03 | 0.85 above | 0.60 | 36.0 km | on land |
-| 47 | 0.28 | 0.81 | 0.62 below | 0.52 | 41.5 km | on land |
-| 48 | 0.54 | 1.25 | 1.01 below | 0.73 | 38.8 km | on land |
-| 49 | 0.49 | 1.14 | 1.00 below | 0.54 | 39.7 km | on land |
-| 50 | 0.41 | 1.21 | 1.03 below | 0.63 | 38.8 km | under the sea |
-| 51 | 0.57 | 1.32 | 1.11 above | 0.72 | 35.2 km | under the sea |
-| 52 | 0.34 | 0.92 | 0.71 above | 0.58 | 33.2 km | under the sea |
-| 53 | 0.60 | 1.49 | 1.30 above | 0.71 | 39.2 km | on land |
-| 54 | 1.50 | 2.12 | 1.83 below | 1.06 | 35.7 km | under the sea |
-| 55 | 0.74 | 1.60 | 1.34 below | 0.86 | 38.8 km | on land |
-| 56 | 1.52 | 2.25 | 1.95 below | 1.13 | 34.6 km | under the sea |
-| 57 | 0.87 | 1.67 | 1.46 below | 0.82 | 37.2 km | under the sea |
-| 58 | 1.78 | 2.53 | 2.22 below | 1.20 | 35.5 km | on land |
-| 59 | 0.52 | 1.29 | 1.07 below | 0.72 | 38.7 km | on land |
-| 60 | 0.77 | 1.43 | 1.25 below | 0.69 | 40.1 km | on land |
-| 61 | 0.82 | 1.58 | 1.37 above | 0.79 | 33.8 km | under the sea |
-| 62 | 0.64 | 1.38 | 1.21 below | 0.66 | 36.7 km | under the sea |
-| 63 | 2.08 | 2.82 | 2.47 below | 1.37 | 38.6 km | under the sea |
-| 64 | 0.33 | 0.88 | 0.72 above | 0.51 | 37.5 km | under the sea |
-| 65 | 0.29 | 0.76 | 0.66 below | 0.37 | 37.6 km | under the sea |
-| 66 | 0.53 | 1.37 | 1.14 below | 0.76 | 37.3 km | under the sea |
-| 67 | 0.35 | 1.03 | 0.84 above | 0.59 | 36.0 km | on land |
-| 68 | 0.57 | 1.21 | 1.05 below | 0.61 | 37.7 km | under the sea |
-| 69 | 0.36 | 1.01 | 0.86 below | 0.52 | 39.0 km | under the sea |
-| 70 | 1.66 | 2.57 | 2.26 below | 1.22 | 40.9 km | under the sea |
-| 71 | 0.58 | 1.43 | 1.23 below | 0.74 | 38.9 km | under the sea |
-| 72 | 0.42 | 1.23 | 1.08 below | 0.59 | 34.5 km | on land |
-| 73 | 0.98 | 1.68 | 1.47 below | 0.81 | 37.7 km | under the sea |
-| 74 | 0.80 | 1.52 | 1.25 below | 0.85 | 32.5 km | on land |
-| 75 | 0.28 | 0.90 | 0.75 below | 0.50 | 41.2 km | under the sea |
-| 76 | 0.29 | 0.98 | 0.74 below | 0.63 | 39.2 km | on land |
-| 77 | 0.36 | 1.14 | 0.99 above | 0.56 | 35.4 km | under the sea |
-| 78 | 0.35 | 1.02 | 0.89 below | 0.49 | 42.7 km | under the sea |
-| 79 | 0.31 | 0.89 | 0.78 above | 0.43 | 42.6 km | on land |
+**Load 28, the finer quad 97.9 mm above**, the camera 8.2 km from the craft:
+
+![Kerbin, without this fix, load 28: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-stock-load28-largest-gap.jpg)
+
+![Kerbin, without this fix, load 28: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-stock-load28-seams.jpg)
+
+**Load 39, the finer quad 87.6 mm above**, the camera 6.6 km from the craft:
+
+![Kerbin, without this fix, load 39: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-stock-load39-largest-gap.jpg)
+
+![Kerbin, without this fix, load 39: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-stock-load39-seams.jpg)
 
 </details>
 
-**Load 12, the finer quad 1.26 m above**, the camera 37.0 km from the craft:
-
-![Without this fix, on Earth, load 12: grassland under a blue sky, the yellow line standing in the middle, a thin dark line running from its foot down to the right](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-stock-largest-gap.jpg)
-
-![The same place, the same camera, with the triangles: a red area on the left, a green band on the right, meeting along the dark line](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-stock-seams.jpg)
-
-*Without this fix, on Real Solar System as released: the craft on the launchpad at Cape Canaveral, load
-12, the camera beyond the seam and looking back towards the craft; KSP Diag - Terrain Quads drawing the
-yellow line only, then the triangles of the coarser quad in red and of the finer one in green.*
-
-**On Kerbin**, stock KSP 1.12.5 with Harmony, ModuleManager and KSP Community Fixes 1.41.1; the craft on
-the launchpad at the Space Center, launched at UT 3,600 s for daylight, reverted to launch until a step
-of at least 50 mm. On Kerbin the highest level is 10, and every load ended with 56 seams between 44
-quads of level 10 and 20 quads of level 9, 448 shared vertices. In millimetres:
+<details>
+<summary>The 40 loads, in millimetres</summary>
 
 | Load | Gap, mean | Gap, max | Finer quad at the largest gap | Beside | From the craft | Largest gap |
-|---:|---:|---:|---|---:|---:|---|
+|---|---|---|---|---|---|---|
 | 1 | 45.5 | 117.7 | 115.6 below | 22.3 | 6.7 km | under the sea |
-| 2 | 62.6 | 141.2 | 134.6 below | 42.7 | 6.7 km | under the sea |
-| 3 | 151.3 | 237.0 | 237.0 below | 1.3 | 8.1 km | on land |
-| 4 | 224.5 | 312.1 | 310.2 below | 33.9 | 7.1 km | under the sea |
-| 5 | 71.1 | 156.5 | 156.0 below | 11.4 | 6.6 km | on land |
-| 6 | 67.9 | 168.6 | 167.2 below | 21.1 | 6.3 km | on land |
-| 7 | 64.2 | 140.0 | 131.2 above | 48.9 | 8.1 km | on land |
+| 2 | 34.4 | 89.1 | 85.4 above | 25.3 | 8.2 km | under the sea |
+| 3 | 50.1 | 132.9 | 132.4 above | 11.7 | 6.8 km | under the sea |
+| 4 | 65.9 | 152.4 | 152.4 above | 3.0 | 8.0 km | under the sea |
+| 5 | 223.0 | 303.4 | 300.7 below | 39.8 | 8.2 km | under the sea |
+| 6 | 116.5 | 213.7 | 213.7 below | 2.7 | 7.7 km | under the sea |
+| 7 | 36.5 | 96.2 | 94.2 below | 19.6 | 8.0 km | under the sea |
+| 8 | 58.2 | 139.8 | 138.9 above | 16.0 | 7.8 km | under the sea |
+| 9 | 51.5 | 127.4 | 126.2 below | 17.5 | 7.2 km | on land |
+| 10 | 184.8 | 292.3 | 292.3 below | 0.8 | 7.6 km | under the sea |
+| 11 | 70.1 | 142.1 | 139.7 below | 26.0 | 6.2 km | on land |
+| 12 | 37.4 | 95.0 | 93.6 below | 16.6 | 7.1 km | under the sea |
+| 13 | 79.4 | 171.1 | 167.1 below | 36.8 | 7.9 km | on land |
+| 14 | 48.9 | 117.8 | 114.4 below | 27.9 | 6.3 km | under the sea |
+| 15 | 49.9 | 122.7 | 120.9 below | 20.5 | 6.3 km | on land |
+| 16 | 67.8 | 163.2 | 162.8 above | 10.7 | 7.4 km | under the sea |
+| 17 | 39.5 | 107.1 | 95.8 above | 47.9 | 7.2 km | under the sea |
+| 18 | 142.6 | 227.7 | 227.7 below | 4.4 | 7.1 km | under the sea |
+| 19 | 68.6 | 147.9 | 147.4 above | 12.0 | 7.0 km | under the sea |
+| 20 | 162.1 | 243.1 | 242.7 below | 12.6 | 6.6 km | under the sea |
+| 21 | 117.6 | 196.3 | 187.8 below | 57.3 | 6.5 km | on land |
+| 22 | 46.5 | 121.7 | 121.6 above | 3.4 | 6.8 km | on land |
+| 23 | 34.3 | 89.2 | 80.2 below | 39.0 | 7.8 km | under the sea |
+| 24 | 90.7 | 170.3 | 169.9 below | 11.6 | 6.4 km | on land |
+| 25 | 111.6 | 188.0 | 181.5 below | 48.8 | 8.2 km | under the sea |
+| 26 | 49.7 | 128.3 | 124.2 above | 32.4 | 6.3 km | under the sea |
+| 27 | 45.6 | 123.5 | 109.0 below | 58.2 | 7.8 km | under the sea |
+| 28 | 36.6 | 101.0 | 97.9 above | 24.7 | 8.0 km | on land |
+| 29 | 69.0 | 151.5 | 151.5 below | 3.1 | 8.0 km | under the sea |
+| 30 | 180.9 | 261.9 | 258.4 below | 42.6 | 8.2 km | under the sea |
+| 31 | 195.6 | 279.4 | 279.4 below | 4.5 | 6.1 km | under the sea |
+| 32 | 206.6 | 297.4 | 296.4 below | 24.7 | 7.1 km | under the sea |
+| 33 | 37.3 | 105.9 | 97.7 above | 40.9 | 8.0 km | under the sea |
+| 34 | 60.9 | 137.8 | 120.9 below | 66.2 | 7.9 km | under the sea |
+| 35 | 146.7 | 232.3 | 231.9 below | 12.9 | 6.6 km | on land |
+| 36 | 42.9 | 113.9 | 111.5 above | 23.6 | 7.8 km | under the sea |
+| 37 | 151.5 | 234.5 | 232.3 below | 32.2 | 8.0 km | under the sea |
+| 38 | 68.3 | 160.4 | 160.1 above | 11.0 | 6.7 km | under the sea |
+| 39 | 34.6 | 87.9 | 87.6 above | 6.5 | 6.3 km | on land |
+| 40 | 92.0 | 199.8 | 199.7 below | 8.1 | 7.2 km | under the sea |
 
-**Load 7, the finer quad 131 mm above**, the camera 8.4 km from the craft:
+</details>
 
-![Without this fix, on Kerbin, load 7: green hills, the yellow line standing in the middle](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-stock-largest-gap.jpg)
+**On Earth**, Real Solar System 20.2.0.0 with what it requires (Kopernicus 1.0.257, Modular Flight Integrator,
+KSPTextureLoader, the RSS textures at 2048), on the same KSP; the craft on the launchpad at Cape Canaveral, launched at
+UT 64,800 s for daylight. The highest level is 11. Over the 40 loads, in metres:
 
-![The same place, the same camera, with the triangles: a green band on the left, a red one on the right, meeting at the foot of the line](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-stock-seams.jpg)
+| Loads | Gap, max | Median of the gap max | Gap, mean | Median of the gap mean | Finer quad above | Worth looking at |
+|---|---|---|---|---|---|---|
+| 40 | 4.52 to 7.43 m | 5.82 m | 0.32 to 2.00 m | 0.52 m | 12 of 40 | 12 of 40 |
 
-*Without this fix, on stock KSP: the craft on the launchpad at the Space Center, load 7, the same way.*
+| Seams | Finer quads | Coarser quads | Shared vertices | Levels |
+|---|---|---|---|---|
+| 60 | 49 | 23 | 480 | 11 against 10 |
 
-**The seam is open.** On Earth, over seventy-nine loads, the largest gap of a load went from 0.76 m to
-2.82 m, and the mean over all shared vertices from 0.28 m to 2.08 m. On Kerbin, over seven loads, the
-largest gap went from 118 mm to 312 mm, and the mean from 46 mm to 225 mm: much smaller, as the
-precision of a float is finer on a smaller body, but there as well. The gap changes from one load to the
-next, and so does its direction: at the largest gap, the finer quad was above the coarser one in 24
-loads of 79 on Earth, and in one of seven on Kerbin.
+The loads worth looking at, in metres:
 
-**It can be seen, but it takes looking for.** On Kerbin, the first load where the finer quad was above,
-on land, showed a straight dark line through the foot of the yellow line. On Earth, it took more: of
-the eight such loads among 79, one showed a clear dark line, six a dashed or dotted one, and one barely
-anything. In both cases, the screenshot taken right after, with the triangles drawn, puts the line on
-the edge between the coarser quad and the finer one.
+| Load | Gap, mean | Gap, max | Finer quad at the largest gap | Beside | From the craft | Largest gap |
+|---|---|---|---|---|---|---|
+| 2 | 0.32 | 5.56 | 5.54 above | 0.50 | 35.3 km | on land |
+| 3 | 0.66 | 5.44 | 5.43 above | 0.32 | 35.3 km | on land |
+| 6 | 0.45 | 6.14 | 6.11 above | 0.55 | 35.3 km | on land |
+| 7 | 0.36 | 5.47 | 5.46 above | 0.42 | 35.3 km | on land |
+| 10 | 0.46 | 5.81 | 5.79 above | 0.56 | 35.3 km | on land |
+| 12 | 0.45 | 4.89 | 4.88 above | 0.27 | 35.3 km | on land |
+| 13 | 0.38 | 5.09 | 5.09 above | 0.21 | 35.3 km | on land |
+| 18 | 0.39 | 5.50 | 5.50 above | 0.19 | 35.3 km | on land |
+| 29 | 0.39 | 5.69 | 5.67 above | 0.45 | 35.3 km | on land |
+| 32 | 0.35 | 5.05 | 5.04 above | 0.18 | 35.3 km | on land |
+| 36 | 0.40 | 5.34 | 5.33 above | 0.19 | 35.3 km | on land |
+| 40 | 0.36 | 4.52 | 4.49 above | 0.58 | 38.5 km | on land |
 
-**Where to look from.** The seam is looked at from beyond it, the camera on the side of the coarser
-quad, at loads where the finer quad was above at the largest gap — 131 mm above on Kerbin, 0.78 m to
-1.39 m on Earth — the camera some 50 m beyond the foot of the yellow line and 20 m above it. Which side
-is higher is only a hint: how close the camera stands, and how the seam runs across the view, matter at
-least as much. A crack can also show elsewhere along the seam than at the largest gap: the log only
+**Load 6, the finer quad 6.11 m above**, the camera 36.4 km from the craft:
+
+![Earth, without this fix, load 6: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-stock-load6-largest-gap.jpg)
+
+![Earth, without this fix, load 6: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-stock-load6-seams.jpg)
+
+*Without this fix, on Real Solar System: the craft on the launchpad at Cape Canaveral, load 6, the same way. The
+largest gap lies at the coast, 15 m above the sea, and a sharp dark line runs from the foot of the yellow line along
+the edge between the two quads.*
+
+<details>
+<summary>The other loads worth looking at</summary>
+
+**Load 2, the finer quad 5.54 m above**, the camera 36.4 km from the craft:
+
+![Earth, without this fix, load 2: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-stock-load2-largest-gap.jpg)
+
+![Earth, without this fix, load 2: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-stock-load2-seams.jpg)
+
+**Load 7, the finer quad 5.46 m above**, the camera 36.4 km from the craft:
+
+![Earth, without this fix, load 7: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-stock-load7-largest-gap.jpg)
+
+![Earth, without this fix, load 7: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-stock-load7-seams.jpg)
+
+**Load 3, the finer quad 5.43 m above**, the camera 36.4 km from the craft:
+
+![Earth, without this fix, load 3: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-stock-load3-largest-gap.jpg)
+
+![Earth, without this fix, load 3: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-stock-load3-seams.jpg)
+
+</details>
+
+<details>
+<summary>The 40 loads, in metres</summary>
+
+| Load | Gap, mean | Gap, max | Finer quad at the largest gap | Beside | From the craft | Largest gap |
+|---|---|---|---|---|---|---|
+| 1 | 0.36 | 5.38 | 5.38 below | 0.19 | 34.8 km | under the sea |
+| 2 | 0.32 | 5.56 | 5.54 above | 0.50 | 35.3 km | on land |
+| 3 | 0.66 | 5.44 | 5.43 above | 0.32 | 35.3 km | on land |
+| 4 | 0.67 | 5.89 | 5.84 below | 0.80 | 34.8 km | under the sea |
+| 5 | 0.56 | 6.15 | 6.13 below | 0.60 | 34.8 km | under the sea |
+| 6 | 0.45 | 6.14 | 6.11 above | 0.55 | 35.3 km | on land |
+| 7 | 0.36 | 5.47 | 5.46 above | 0.42 | 35.3 km | on land |
+| 8 | 0.36 | 5.48 | 5.48 below | 0.16 | 34.8 km | under the sea |
+| 9 | 1.02 | 6.44 | 6.40 below | 0.78 | 34.8 km | under the sea |
+| 10 | 0.46 | 5.81 | 5.79 above | 0.56 | 35.3 km | on land |
+| 11 | 0.74 | 5.06 | 5.06 below | 0.16 | 34.8 km | under the sea |
+| 12 | 0.45 | 4.89 | 4.88 above | 0.27 | 35.3 km | on land |
+| 13 | 0.38 | 5.09 | 5.09 above | 0.21 | 35.3 km | on land |
+| 14 | 0.74 | 5.55 | 5.54 below | 0.28 | 34.8 km | under the sea |
+| 15 | 1.16 | 6.45 | 6.38 below | 0.97 | 34.8 km | under the sea |
+| 16 | 0.47 | 5.32 | 5.32 below | 0.14 | 34.8 km | under the sea |
+| 17 | 2.00 | 6.76 | 6.66 below | 1.15 | 34.8 km | under the sea |
+| 18 | 0.39 | 5.50 | 5.50 above | 0.19 | 35.3 km | on land |
+| 19 | 1.63 | 6.70 | 6.65 below | 0.83 | 34.8 km | under the sea |
+| 20 | 1.60 | 7.43 | 7.34 below | 1.21 | 34.8 km | under the sea |
+| 21 | 0.47 | 5.61 | 5.60 below | 0.33 | 34.8 km | under the sea |
+| 22 | 1.62 | 6.89 | 6.80 below | 1.15 | 34.8 km | under the sea |
+| 23 | 0.36 | 6.03 | 6.00 below | 0.58 | 34.8 km | under the sea |
+| 24 | 0.42 | 5.99 | 5.91 below | 0.97 | 34.8 km | under the sea |
+| 25 | 0.69 | 6.32 | 6.28 below | 0.68 | 34.8 km | under the sea |
+| 26 | 1.30 | 6.91 | 6.85 below | 0.92 | 34.8 km | under the sea |
+| 27 | 0.73 | 6.45 | 6.38 below | 0.90 | 34.8 km | under the sea |
+| 28 | 0.40 | 5.30 | 5.29 below | 0.34 | 34.8 km | under the sea |
+| 29 | 0.39 | 5.69 | 5.67 above | 0.45 | 35.3 km | on land |
+| 30 | 0.40 | 5.41 | 5.36 below | 0.73 | 34.8 km | under the sea |
+| 31 | 1.21 | 6.29 | 6.26 below | 0.62 | 34.8 km | under the sea |
+| 32 | 0.35 | 5.05 | 5.04 above | 0.18 | 35.3 km | on land |
+| 33 | 0.34 | 5.15 | 5.15 below | 0.11 | 34.8 km | under the sea |
+| 34 | 1.18 | 6.25 | 6.22 below | 0.58 | 34.8 km | under the sea |
+| 35 | 0.83 | 5.97 | 5.95 below | 0.48 | 34.8 km | under the sea |
+| 36 | 0.40 | 5.34 | 5.33 above | 0.19 | 35.3 km | on land |
+| 37 | 1.53 | 7.29 | 7.20 below | 1.17 | 34.8 km | under the sea |
+| 38 | 1.85 | 7.32 | 7.23 below | 1.13 | 34.8 km | under the sea |
+| 39 | 0.82 | 5.82 | 5.77 below | 0.74 | 34.8 km | under the sea |
+| 40 | 0.36 | 4.52 | 4.49 above | 0.58 | 38.5 km | on land |
+
+</details>
+
+**The seam is open.** On Kerbin, the largest gap of a load went from 88 mm to 303 mm, a median of 145 mm, and the
+mean over all shared vertices from 34 mm to 223 mm, a median of 67 mm. It changes from one load to the next, and so
+does its direction: the finer quad was above at 14 loads of 40, and 3 of them were worth looking at. The first loads
+after starting the game are the same from one session to the next: two sessions started anew gave the same gaps at
+their first three loads.
+
+**On Earth, a step of its own at the coast.** The largest gap of a load lies at nearly every load at the same place,
+two neighbouring vertices of one seam at the coast of Florida, 35 km north-west of the launchpad, 15 m above the
+sea: a step of 4.5 m to 7.4 m, a median of 5.8 m, the finer quad below at one vertex, under the sea, above at the
+other, on land. That is the coast, not the rounding: this fix does not change it (see
+[The seam with this fix](#the-seam-with-this-fix)), and where it comes from has not been traced. The rounding shows in
+the mean over all shared vertices, from 0.32 m to 2.00 m, a median of 0.52 m. The 12 loads worth looking at all
+show that step.
+
+**It can be seen, but it takes looking for.** On Kerbin, the screenshot shows a dotted dark line through the foot of
+the yellow line; on Earth, the step at the coast shows as a sharp dark line. In both, the screenshot taken right
+after, with the triangles drawn, puts the line on the edge between the coarser quad and the finer one.
+
+**Where to look from.** The seam is looked at from beyond it, the camera on the side of the coarser quad, at loads
+where the finer quad was above at the largest gap, the camera some 50 m beyond the foot of the yellow line and 20 m
+above it. Which side is higher is only a hint: how close the camera stands, and how the seam runs across the view,
+matter at least as much. A crack can also show elsewhere along the seam than at the largest gap: the window only
 describes that one vertex.
 
 ## What this fix changes
@@ -288,100 +351,237 @@ How much wider the seam gets is measured in [The seam with this fix](#the-seam-w
 
 ## The seam with this fix
 
-The same measurement as without this fix, with this fix installed: the two cases of
-[the protocol](the-seam-between-subdivision-levels/the-protocol.md), played by its script,
-`run-revert.py`, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), in the installs of
-[Measured without this fix](#measured-without-this-fix), this fix added; the craft is `Diag3-Rocket`. The
-script reverts to launch until the first load where the finer quad is above the coarser one at the
-largest gap, on land, with a step of at least 0.5 m on Earth and 50 mm on Kerbin, and takes two
-screenshots there, at the size of the window, 1280 × 720, the camera some 50 m beyond the foot of the
-yellow line and 20 m above it, looking back towards the craft: the yellow line only, then everything.
-The last line of the log of KSP Diag - Terrain Quads after each load, the first load being the launch
-itself. The logs, what the script printed and every reading are in
-[the runs](../../../../../ksp-auto-tests/ground/terrain/README.md#the-seam-between-subdivision-levels).
+The same protocol, played by the same scripts, in the same installs with this fix added, as it installs. On Kerbin,
+in millimetres:
 
-**On Earth**, Real Solar System 20.1.3.0 as released, launched at UT 64,800 s for daylight. Every load
-ended with 60 seams between 49 quads of level 11 and 23 quads of level 10, 480 shared vertices. In
-metres:
+| Loads | Gap, max | Median of the gap max | Gap, mean | Median of the gap mean | Finer quad above | Worth looking at |
+|---|---|---|---|---|---|---|
+| 40 | 131.0 to 472.8 mm | 264.2 mm | 50.2 to 338.4 mm | 147.6 mm | 10 of 40 | 3 of 40 |
+
+| Seams | Finer quads | Coarser quads | Shared vertices | Levels |
+|---|---|---|---|---|
+| 56 | 44 | 20 | 448 | 10 against 9 |
+
+The loads worth looking at, in millimetres:
 
 | Load | Gap, mean | Gap, max | Finer quad at the largest gap | Beside | From the craft | Largest gap |
-|---:|---:|---:|---|---:|---:|---|
-| 1 | 0.89 | 1.87 | 1.52 above | 1.09 | 36.7 km | under the sea |
-| 2 | 2.68 | 3.92 | 3.43 below | 1.89 | 41.0 km | on land |
-| 3 | 1.13 | 2.30 | 1.98 below | 1.16 | 34.4 km | under the sea |
-| 4 | 0.81 | 1.91 | 1.61 below | 1.04 | 34.6 km | under the sea |
-| 5 | 0.61 | 1.57 | 1.41 above | 0.68 | 38.8 km | under the sea |
-| 6 | 0.89 | 1.95 | 1.74 above | 0.89 | 36.0 km | under the sea |
-| 7 | 0.81 | 1.88 | 1.60 below | 0.99 | 34.6 km | under the sea |
-| 8 | 1.60 | 2.63 | 2.28 below | 1.32 | 37.3 km | under the sea |
-| 9 | 0.65 | 1.65 | 1.51 above | 0.67 | 32.3 km | on land |
+|---|---|---|---|---|---|---|
+| 28 | 53.8 | 168.8 | 157.3 above | 61.3 | 8.1 km | on land |
+| 33 | 50.2 | 150.2 | 51.5 above | 141.1 | 8.1 km | on land |
+| 37 | 83.0 | 185.9 | 179.4 above | 48.9 | 8.1 km | on land |
 
-**Load 9, the finer quad 1.51 m above**, the camera 33.3 km from the craft:
+**Load 37, the finer quad 179.4 mm above**, the camera 8.4 km from the craft:
 
-![With this fix, on Earth, load 9: grassland under a blue sky, the yellow line standing in the middle](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-fix-largest-gap.jpg)
+![Kerbin, with this fix, load 37: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-fix-load37-largest-gap.jpg)
 
-![The same place, the same camera, with the triangles of the two quads drawn](../../imgs/limits/stock/the-seam-between-subdivision-levels/earth-fix-seams.jpg)
+![Kerbin, with this fix, load 37: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-fix-load37-seams.jpg)
 
-*With this fix, on Real Solar System as released: the craft on the launchpad at Cape Canaveral, load 9,
-the camera beyond the seam and looking back towards the craft; KSP Diag - Terrain Quads drawing the yellow
-line only, then the triangles of the coarser quad in red and of the finer one in green.*
+*With this fix, on stock KSP: the craft on the launchpad at the Space Center, load 37, the same way. A dotted dark
+line runs from the foot of the yellow line to the left, along the edge between the two quads, on a beach.*
 
-**On Kerbin**, stock KSP, launched at UT 3,600 s for daylight. Every load ended with 56 seams between
-44 quads of level 10 and 20 quads of level 9, 448 shared vertices. In millimetres:
+<details>
+<summary>The other loads worth looking at</summary>
+
+**Load 28, the finer quad 157.3 mm above**, the camera 8.4 km from the craft:
+
+![Kerbin, with this fix, load 28: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-fix-load28-largest-gap.jpg)
+
+![Kerbin, with this fix, load 28: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-fix-load28-seams.jpg)
+
+**Load 33, the finer quad 51.5 mm above**, the camera 8.4 km from the craft:
+
+![Kerbin, with this fix, load 33: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-fix-load33-largest-gap.jpg)
+
+![Kerbin, with this fix, load 33: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-fix-load33-seams.jpg)
+
+</details>
+
+<details>
+<summary>The 40 loads, in millimetres</summary>
 
 | Load | Gap, mean | Gap, max | Finer quad at the largest gap | Beside | From the craft | Largest gap |
-|---:|---:|---:|---|---:|---:|---|
-| 1 | 80.9 | 202.7 | 150.5 below | 135.8 | 6.5 km | under the sea |
-| 2 | 261.8 | 393.5 | 392.0 below | 34.7 | 6.6 km | on land |
-| 3 | 52.5 | 189.0 | 179.1 below | 60.4 | 7.9 km | on land |
-| 4 | 124.5 | 233.9 | 222.9 below | 71.0 | 7.5 km | under the sea |
-| 5 | 65.4 | 165.5 | 160.4 below | 40.8 | 7.2 km | under the sea |
-| 6 | 290.7 | 395.1 | 388.1 below | 74.2 | 7.8 km | under the sea |
-| 7 | 51.6 | 161.0 | 142.7 below | 74.5 | 8.3 km | under the sea |
-| 8 | 121.2 | 219.8 | 216.1 below | 40.2 | 6.1 km | on land |
-| 9 | 211.2 | 318.2 | 300.6 below | 104.3 | 7.7 km | under the sea |
-| 10 | 114.4 | 229.2 | 193.0 above | 123.8 | 8.1 km | on land |
+|---|---|---|---|---|---|---|
+| 1 | 61.8 | 158.2 | 101.5 below | 121.4 | 7.9 km | under the sea |
+| 2 | 219.8 | 324.3 | 323.7 below | 20.4 | 7.1 km | on land |
+| 3 | 314.4 | 461.4 | 455.6 below | 73.4 | 6.5 km | under the sea |
+| 4 | 110.0 | 222.5 | 222.4 below | 3.7 | 7.5 km | under the sea |
+| 5 | 81.4 | 193.4 | 154.3 below | 116.5 | 8.5 km | under the sea |
+| 6 | 51.5 | 161.4 | 146.6 above | 67.6 | 7.6 km | under the sea |
+| 7 | 101.0 | 195.3 | 188.3 above | 51.8 | 6.6 km | under the sea |
+| 8 | 51.9 | 194.7 | 191.9 below | 32.8 | 6.2 km | on land |
+| 9 | 199.0 | 291.2 | 289.7 below | 29.5 | 8.2 km | under the sea |
+| 10 | 223.5 | 329.5 | 328.6 below | 23.8 | 8.2 km | under the sea |
+| 11 | 85.8 | 195.2 | 138.1 below | 137.9 | 6.8 km | under the sea |
+| 12 | 71.4 | 194.8 | 156.3 below | 116.3 | 8.2 km | under the sea |
+| 13 | 195.9 | 336.7 | 335.9 below | 22.5 | 6.5 km | under the sea |
+| 14 | 256.9 | 379.9 | 379.1 below | 24.7 | 7.0 km | under the sea |
+| 15 | 103.5 | 210.6 | 201.5 above | 61.4 | 7.7 km | under the sea |
+| 16 | 112.8 | 218.9 | 215.5 below | 38.8 | 7.9 km | under the sea |
+| 17 | 66.3 | 172.5 | 158.2 above | 68.9 | 8.1 km | under the sea |
+| 18 | 188.2 | 301.1 | 287.1 below | 90.8 | 7.4 km | on land |
+| 19 | 205.4 | 321.2 | 309.5 below | 86.0 | 7.2 km | under the sea |
+| 20 | 144.1 | 259.2 | 255.3 below | 44.9 | 6.3 km | under the sea |
+| 21 | 59.3 | 172.2 | 169.5 above | 30.5 | 6.1 km | under the sea |
+| 22 | 215.2 | 313.5 | 312.5 below | 24.5 | 8.1 km | under the sea |
+| 23 | 58.0 | 151.2 | 105.4 above | 108.5 | 8.1 km | under the sea |
+| 24 | 212.0 | 323.4 | 300.1 below | 120.7 | 8.6 km | under the sea |
+| 25 | 268.3 | 399.4 | 395.7 below | 54.2 | 6.5 km | under the sea |
+| 26 | 263.8 | 389.7 | 389.6 below | 7.1 | 7.5 km | on land |
+| 27 | 153.2 | 277.4 | 260.7 below | 94.6 | 7.2 km | under the sea |
+| 28 | 53.8 | 168.8 | 157.3 above | 61.3 | 8.1 km | on land |
+| 29 | 317.7 | 469.3 | 462.6 below | 78.9 | 6.8 km | on land |
+| 30 | 177.5 | 290.3 | 283.7 below | 61.6 | 6.4 km | under the sea |
+| 31 | 151.1 | 269.3 | 266.8 below | 36.6 | 8.0 km | under the sea |
+| 32 | 50.8 | 131.0 | 130.9 above | 4.2 | 7.3 km | under the sea |
+| 33 | 50.2 | 150.2 | 51.5 above | 141.1 | 8.1 km | on land |
+| 34 | 57.1 | 131.1 | 130.9 below | 6.2 | 8.1 km | on land |
+| 35 | 251.0 | 371.2 | 364.7 below | 68.9 | 7.2 km | under the sea |
+| 36 | 338.4 | 472.8 | 472.8 below | 1.8 | 7.8 km | on land |
+| 37 | 83.0 | 185.9 | 179.4 above | 48.9 | 8.1 km | on land |
+| 38 | 191.6 | 298.8 | 288.3 below | 78.6 | 6.5 km | under the sea |
+| 39 | 298.5 | 405.0 | 402.0 below | 49.4 | 7.5 km | under the sea |
+| 40 | 59.7 | 185.3 | 168.8 below | 76.5 | 7.0 km | under the sea |
 
-**Load 10, the finer quad 193 mm above**, the camera 8.4 km from the craft:
+</details>
 
-![With this fix, on Kerbin, load 10: a beach between the sea and green hills, the yellow line standing in the middle](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-fix-largest-gap.jpg)
+On Earth, in metres:
 
-![The same place, the same camera, with the triangles of the two quads drawn](../../imgs/limits/stock/the-seam-between-subdivision-levels/kerbin-fix-seams.jpg)
+| Loads | Gap, max | Median of the gap max | Gap, mean | Median of the gap mean | Finer quad above | Worth looking at |
+|---|---|---|---|---|---|---|
+| 40 | 5.16 to 7.99 m | 5.64 m | 0.48 to 3.20 m | 0.85 m | 10 of 40 | 10 of 40 |
 
-*With this fix, on stock KSP: the craft on the launchpad at the Space Center, load 10, the same way.*
+| Seams | Finer quads | Coarser quads | Shared vertices | Levels |
+|---|---|---|---|---|
+| 60 | 49 | 23 | 480 | 11 against 10 |
 
-Next to the same measurements without this fix ([Measured without this fix](#measured-without-this-fix)):
+The loads worth looking at, in metres:
 
-| | Loads | Gap, max | Median of the gap max | Gap, mean | Finer quad above |
+| Load | Gap, mean | Gap, max | Finer quad at the largest gap | Beside | From the craft | Largest gap |
+|---|---|---|---|---|---|---|
+| 1 | 0.90 | 5.72 | 5.69 above | 0.61 | 35.3 km | on land |
+| 9 | 0.90 | 5.54 | 5.53 above | 0.34 | 35.3 km | on land |
+| 19 | 0.99 | 5.57 | 5.47 above | 1.01 | 35.3 km | on land |
+| 20 | 0.55 | 5.64 | 5.61 above | 0.57 | 35.3 km | on land |
+| 22 | 0.74 | 5.31 | 5.30 above | 0.20 | 35.3 km | on land |
+| 26 | 0.51 | 5.16 | 5.15 above | 0.32 | 35.3 km | on land |
+| 30 | 0.50 | 5.45 | 5.45 above | 0.29 | 35.3 km | on land |
+| 36 | 0.88 | 5.75 | 5.73 above | 0.46 | 35.3 km | on land |
+| 37 | 0.59 | 5.88 | 5.86 above | 0.46 | 35.3 km | on land |
+| 38 | 0.48 | 5.39 | 5.39 above | 0.20 | 35.3 km | on land |
+
+**Load 1, the finer quad 5.69 m above**, the camera 36.4 km from the craft:
+
+![Earth, with this fix, load 1: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-fix-load1-largest-gap.jpg)
+
+![Earth, with this fix, load 1: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-fix-load1-seams.jpg)
+
+*With this fix, on Real Solar System: the craft on the launchpad at Cape Canaveral, load 1, the same way: the
+same step at the coast, the same sharp dark line.*
+
+<details>
+<summary>The other loads worth looking at</summary>
+
+**Load 20, the finer quad 5.61 m above**, the camera 36.4 km from the craft:
+
+![Earth, with this fix, load 20: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-fix-load20-largest-gap.jpg)
+
+![Earth, with this fix, load 20: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-fix-load20-seams.jpg)
+
+**Load 9, the finer quad 5.53 m above**, the camera 36.4 km from the craft:
+
+![Earth, with this fix, load 9: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-fix-load9-largest-gap.jpg)
+
+![Earth, with this fix, load 9: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-fix-load9-seams.jpg)
+
+**Load 19, the finer quad 5.47 m above**, the camera 36.4 km from the craft:
+
+![Earth, with this fix, load 19: the yellow line of the largest gap](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-fix-load19-largest-gap.jpg)
+
+![Earth, with this fix, load 19: the seams drawn too](../../imgs/limits/stock/the-seam-between-subdivision-levels/seam-rss-fix-load19-seams.jpg)
+
+</details>
+
+<details>
+<summary>The 40 loads, in metres</summary>
+
+| Load | Gap, mean | Gap, max | Finer quad at the largest gap | Beside | From the craft | Largest gap |
+|---|---|---|---|---|---|---|
+| 1 | 0.90 | 5.72 | 5.69 above | 0.61 | 35.3 km | on land |
+| 2 | 1.97 | 6.57 | 6.51 below | 0.88 | 34.8 km | under the sea |
+| 3 | 0.73 | 5.46 | 5.42 below | 0.67 | 34.8 km | under the sea |
+| 4 | 0.53 | 5.41 | 5.40 below | 0.32 | 34.8 km | under the sea |
+| 5 | 0.68 | 5.24 | 5.22 below | 0.43 | 34.8 km | under the sea |
+| 6 | 0.72 | 5.78 | 5.77 below | 0.44 | 34.8 km | under the sea |
+| 7 | 1.64 | 6.78 | 6.72 below | 0.95 | 34.8 km | under the sea |
+| 8 | 0.98 | 5.54 | 5.48 below | 0.87 | 34.8 km | under the sea |
+| 9 | 0.90 | 5.54 | 5.53 above | 0.34 | 35.3 km | on land |
+| 10 | 0.87 | 5.64 | 5.62 below | 0.50 | 34.8 km | under the sea |
+| 11 | 0.52 | 5.29 | 5.28 below | 0.33 | 34.8 km | under the sea |
+| 12 | 0.49 | 5.36 | 5.35 below | 0.38 | 34.8 km | under the sea |
+| 13 | 0.70 | 5.46 | 5.44 below | 0.44 | 34.8 km | under the sea |
+| 14 | 0.67 | 5.67 | 5.64 below | 0.50 | 34.8 km | under the sea |
+| 15 | 2.80 | 7.28 | 7.14 below | 1.45 | 34.8 km | under the sea |
+| 16 | 0.63 | 5.86 | 5.81 below | 0.80 | 34.8 km | under the sea |
+| 17 | 0.90 | 5.47 | 5.44 below | 0.53 | 34.8 km | under the sea |
+| 18 | 0.77 | 5.72 | 5.68 below | 0.67 | 34.8 km | under the sea |
+| 19 | 0.99 | 5.57 | 5.47 above | 1.01 | 35.3 km | on land |
+| 20 | 0.55 | 5.64 | 5.61 above | 0.57 | 35.3 km | on land |
+| 21 | 1.42 | 6.10 | 6.04 below | 0.87 | 34.8 km | under the sea |
+| 22 | 0.74 | 5.31 | 5.30 above | 0.20 | 35.3 km | on land |
+| 23 | 0.85 | 5.43 | 5.42 below | 0.27 | 34.8 km | under the sea |
+| 24 | 1.10 | 6.31 | 6.25 below | 0.84 | 34.8 km | under the sea |
+| 25 | 1.87 | 6.82 | 6.75 below | 0.99 | 34.8 km | under the sea |
+| 26 | 0.51 | 5.16 | 5.15 above | 0.32 | 35.3 km | on land |
+| 27 | 0.64 | 5.49 | 5.47 below | 0.47 | 34.8 km | under the sea |
+| 28 | 0.85 | 5.56 | 5.55 below | 0.35 | 34.8 km | under the sea |
+| 29 | 0.76 | 5.43 | 5.43 below | 0.26 | 34.8 km | under the sea |
+| 30 | 0.50 | 5.45 | 5.45 above | 0.29 | 35.3 km | on land |
+| 31 | 1.46 | 6.19 | 6.16 below | 0.65 | 34.8 km | under the sea |
+| 32 | 1.58 | 6.26 | 6.19 below | 0.92 | 34.8 km | under the sea |
+| 33 | 0.63 | 5.51 | 5.49 below | 0.43 | 34.8 km | under the sea |
+| 34 | 3.20 | 7.99 | 7.83 below | 1.62 | 34.8 km | under the sea |
+| 35 | 2.10 | 6.92 | 6.79 below | 1.31 | 34.8 km | under the sea |
+| 36 | 0.88 | 5.75 | 5.73 above | 0.46 | 35.3 km | on land |
+| 37 | 0.59 | 5.88 | 5.86 above | 0.46 | 35.3 km | on land |
+| 38 | 0.48 | 5.39 | 5.39 above | 0.20 | 35.3 km | on land |
+| 39 | 1.21 | 6.71 | 6.63 below | 1.03 | 34.8 km | under the sea |
+| 40 | 2.55 | 7.08 | 6.98 below | 1.21 | 34.8 km | under the sea |
+
+</details>
+
+Next to the same measurements without this fix ([Measured without this fix](#measured-without-this-fix)), 40 loads
+each:
+
+| | Median of the gap mean | Gap, mean | Median of the gap max | Gap, max | Finer quad above |
 |---|---:|---|---:|---|---:|
-| Earth, without this fix | 79 | 0.76 to 2.82 m | about 1.3 m | 0.28 to 2.08 m | 24 of 79 |
-| Earth, with this fix | 9 | 1.57 to 3.92 m | about 1.9 m | 0.61 to 2.68 m | 4 of 9 |
-| Kerbin, without this fix | 7 | 118 to 312 mm | about 157 mm | 46 to 225 mm | 1 of 7 |
-| Kerbin, with this fix | 10 | 161 to 395 mm | about 225 mm | 52 to 291 mm | 1 of 10 |
+| Kerbin, without this fix | 66.8 mm | 34.3 to 223.0 mm | 145.0 mm | 87.9 to 303.4 mm | 14 of 40 |
+| Kerbin, with this fix | 147.6 mm | 50.2 to 338.4 mm | 264.2 mm | 131.0 to 472.8 mm | 10 of 40 |
+| Earth, without this fix | 0.52 m | 0.32 to 2.00 m | 5.82 m | 4.52 to 7.43 m | 12 of 40 |
+| Earth, with this fix | 0.85 m | 0.48 to 3.20 m | 5.64 m | 5.16 to 7.99 m | 10 of 40 |
 
-The ranges overlap: a load with this fix can leave a smaller gap than a load without it, but on the
-whole the seam is wider, on both bodies. Where the finer quad was above, on land, the screenshot shows
-a crack at the foot of the yellow line: on Earth without this fix, clearly at one load of the eight such
-loads among 79, for a step of 1.26 m, and less clearly at the others; with it, clearly at the first such
-load, for 1.51 m; on Kerbin, clearly at the first such load both times, for 131 and 193 mm.
+**The seam is wider all along it.** The mean over all shared vertices, the median of 40 loads, goes from 67 mm to
+148 mm on Kerbin, and from 0.52 m to 0.85 m on Earth. The ranges overlap: a load with this fix can leave a smaller
+gap than a load without it, but on the whole the seam is wider, on both bodies. On Kerbin, the largest gap grows the
+same way, its median from 145 mm to 264 mm. On Earth it does not: it is the step at the coast, some 5.7 m with this
+fix and without it.
 
 ## What a player sees
 
 The seam runs along the edge of the zone of the highest level, which follows the active craft: it is
 always some distance away from the camera, never under the craft. In the loads above, the largest gap
-stood 32 to 43 km from the craft on Earth, 6 to 8 km on Kerbin. Seen from the craft, a gap of a metre or two
-that far away is a fraction of a pixel.
+stood 6 to 9 km from the craft on Kerbin, 35 to 39 km on Earth. Seen from the craft, a gap of a few decimetres
+6 km away, or of a few metres 35 km away, is a fraction of a pixel.
 
 The camera can be brought close to the seam, though: pulled back from the craft far enough to stand
 just beyond it, and turned back towards the craft. From there, the gap shows as a thin dark line along
 the seam, where the terrain is open and what lies behind it shows through; best when the finer quad,
-the one further from the camera, is the higher. In stock, the two screenshots of load 12 in
-[Measured without this fix](#measured-without-this-fix) show it, the camera 37.0 km from the craft.
+the one further from the camera, is the higher. The screenshots of
+[Measured without this fix](#measured-without-this-fix) show it, the camera 7 km from the craft on Kerbin and 36 km
+on Earth.
 
-It takes looking for: without this fix, of the eight loads among 79 where the finer quad was above, on
-land, the crack showed clearly at that one only, for a step of 1.26 m, and as a dashed or dotted line at
-most others;
-with this fix, wider, it shows more readily (see [The seam with this fix](#the-seam-with-this-fix)).
+It takes looking for: on Kerbin, without this fix, 3 loads of 40 were worth looking at, and the crack shows there as
+a dotted line; with this fix, wider, it shows the same way (see [The seam with this fix](#the-seam-with-this-fix)).
+On Earth, the step at the coast shows as a sharp line, with this fix and without it.
 
 ## BurstPQS closes it
 
@@ -391,12 +591,13 @@ direction of every vertex from the centre of the body in double precision, where
 same direction and the same height on both sides, and the seam closes, at every level. On Kerbin, with
 BurstPQS 1.0.30, the protocol of this page found no step of 50 mm or more between two subdivision levels in 300
 reverts, the largest 1.0 mm (see [BurstPQS: the campaigns](../burst-pqs/the-campaigns.md#the-ground)), where
-stock leaves a median of 157 mm. With this fix, nothing changes there: its terrain fix steps back by itself on
+stock leaves a median of 145 mm. With this fix, nothing changes there: its terrain fix steps back by itself on
 the bodies BurstPQS builds.
 
 On the bodies BurstPQS leaves to stock, the seam stays, and this fix widens it as above: with Real Solar System
 20.2.0.0, the Earth (see [BurstPQS: the bodies it leaves to stock](../burst-pqs/the-bodies-it-leaves-to-stock.md)).
-Not measured on the Moon or Mars, which BurstPQS builds with that release.
+Not measured on the Moon or Mars, which BurstPQS builds with that release, nor whether BurstPQS closes the step at
+the coast of the Earth, whose cause has not been traced.
 
 ## A possible solution
 

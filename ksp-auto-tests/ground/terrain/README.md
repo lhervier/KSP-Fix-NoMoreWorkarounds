@@ -105,32 +105,16 @@ not kept: replaying the protocol writes them again), and the `KSP.log` of its se
 
 ## The seam between subdivision levels
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) and KSP-Util-MCPServer, without
-this fix and with it at `logLevel = Debug`: the craft `Diag3-Rocket` on the launchpad, reverted to
-launch by the script of [the protocol of the seam](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels/the-protocol.md),
-[`run-revert.py`](automation/run-revert.py), until the finer quad is above at the largest gap, on land:
-`--min-step 500 --ut 64800` on Earth, `--min-step 50 --ut 3600` on Kerbin. Read in
-[Measured without this fix](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md#measured-without-this-fix) and
-[The seam with this fix](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md#the-seam-with-this-fix).
-
-- [`revert-earth-rss-stock.log.gz`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-stock.log.gz) — on Earth, Real Solar System
-  20.1.3.0 as released and what it requires added, at Cape Canaveral, without this fix, with
-  `--candidates 8 --max-reverts 80`: 79 loads, the screenshots taken at 8 of them; what the script
-  printed in [`revert-earth-rss-stock-script.txt`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-stock-script.txt),
-  and every reading in [`revert-earth-rss-stock-readings.json`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-stock-readings.json).
-- [`revert-kerbin-stock.log.gz`](limits/stock/the-seam-between-subdivision-levels/revert-kerbin-stock.log.gz) — on Kerbin, at the Space Center,
-  without this fix, seven loads; what the script printed in
-  [`revert-kerbin-stock-script.txt`](limits/stock/the-seam-between-subdivision-levels/revert-kerbin-stock-script.txt), and every reading in
-  [`revert-kerbin-stock-readings.json`](limits/stock/the-seam-between-subdivision-levels/revert-kerbin-stock-readings.json).
-- [`revert-earth-rss-fix-diag4.log.gz`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-fix-diag4.log.gz) — on Earth, Real Solar
-  System 20.1.3.0 as released and what it requires added, at Cape Canaveral, nine loads; what the
-  script printed in [`revert-earth-rss-fix-diag4-script.txt`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-fix-diag4-script.txt),
-  and every reading in [`revert-earth-rss-fix-diag4-readings.json`](limits/stock/the-seam-between-subdivision-levels/revert-earth-rss-fix-diag4-readings.json).
-- [`revert-kerbin-fix-diag4.log.gz`](limits/stock/the-seam-between-subdivision-levels/revert-kerbin-fix-diag4.log.gz) — on Kerbin, at the Space
-  Center, ten loads; what the script printed in
-  [`revert-kerbin-fix-diag4-script.txt`](limits/stock/the-seam-between-subdivision-levels/revert-kerbin-fix-diag4-script.txt), and every
-  reading in [`revert-kerbin-fix-diag4-readings.json`](limits/stock/the-seam-between-subdivision-levels/revert-kerbin-fix-diag4-readings.json).
+The craft [`Diag3-Rocket`](limits/stock/the-seam-between-subdivision-levels/Diag3-Rocket.craft) launched onto the
+launchpad, then reverted to launch: 40 loads, KSP Diag - Terrain Quads read at each, two screenshots at the first four loads worth looking at; on Kerbin, without this
+mod (`reverts-stock`) and with it as installed (`reverts-fix`), and on the Earth of Real Solar System
+(`reverts-rss-stock`, `reverts-rss-fix`). Played by
+[`the-seam-between-subdivision-levels/run.py`](automation/the-seam-between-subdivision-levels/run.py). Read in
+[The seam between subdivision levels](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md),
+whose [protocol](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels/the-protocol.md#played-by-a-script)
+tells how to play, extract and validate them. In
+[`limits/stock/the-seam-between-subdivision-levels/`](limits/stock/the-seam-between-subdivision-levels/), the raw log of
+each run (`.txt`) and the `KSP.log` of its session (`.log.gz`); the screenshots are next to the page.
 
 ## With Kopernicus
 

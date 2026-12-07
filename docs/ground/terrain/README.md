@@ -217,8 +217,7 @@ page says otherwise, each limit is measured in KSP 1.12.5 with Harmony, ModuleMa
 
 **The seam between subdivision levels: a stock crack this fix widens, visual only; BurstPQS closes it.** Where
 the quads this fix corrects meet coarser ones, stock already leaves a crack, and this fix widens it: the
-median of the largest gap of a load goes from 157 mm to 225 mm on Kerbin, and from about 1.3 m to 1.9 m on
-Earth. [BurstPQS](https://github.com/Phantomical/BurstPQS) closes it on the bodies it builds. The scatter, too,
+median of the mean gap of a load goes from 67 mm to 148 mm on Kerbin, and from 0.52 m to 0.85 m on Earth. [BurstPQS](https://github.com/Phantomical/BurstPQS) closes it on the bodies it builds. The scatter, too,
 would be drawn further off the corrected ground, but for this mod's scatter fix, on by default:
 see [the scatter](../scatter/README.md#limits-and-solutions).
 

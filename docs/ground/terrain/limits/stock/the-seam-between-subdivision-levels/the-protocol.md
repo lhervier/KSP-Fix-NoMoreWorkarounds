@@ -3,12 +3,12 @@
 Part of [No More Workarounds](../../../../../../README.md#ground),
 [Terrain](../../../README.md#limits-and-solutions), for
 [The seam between subdivision levels](../the-seam-between-subdivision-levels.md): a craft on the launchpad, reverted to
-launch until the seam can be seen, then two screenshots, with
+launch again and again, the seam read at every load, and two screenshots where it can be seen, with
 [KSP Diag - Terrain Quads](https://github.com/lhervier/KSP-Diag-TerrainQuads) drawing the seam. What the drawing and the
 window of that mod mean is in
 [its page](https://github.com/lhervier/KSP-Diag-TerrainQuads/blob/main/docs/what-it-shows.md). The protocol is the same
-without this fix and with it, on two installs: Real Solar System, whose Earth is the largest body a player is likely to
-land on, and stock KSP.
+without this fix and with it, on two installs: stock KSP, and Real Solar System, whose Earth is the largest body a player
+is likely to land on.
 
 ## Before you start
 
@@ -51,8 +51,7 @@ count from the first revert.
 ## The steps
 
 1. Revert to Launch. Wait until the figures in the window of KSP Diag - Terrain Quads stop changing, a
-   second or two after the reload: the seams are all built by then. Press *Log* to keep that reading,
-   which the fix writes to a file of its own.
+   second or two after the reload: the seams are all built by then. Write down what it shows.
 2. If the window says the finer quad is **below** the coarser one, go back to step 1. If the largest gap
    is under the sea, go back to step 1 too: the surface of the sea is drawn over the terrain and hides
    the seam.
@@ -71,34 +70,53 @@ count from the first revert.
 6. If no dark line shows, go back to step 1: the finer quad above, on land, makes a crack likely, not
    certain.
 
-**Count on many loads.** On Earth without this fix, 79 loads gave 8 where the finer quad was above, on
-land, and the crack showed clearly at one of them only; at the others, it was a dashed or dotted line,
-or barely anything.
+**Count on many loads.** On Kerbin without this fix, 3 loads of 40 were worth looking at; on Earth, 12 of 40, all
+at the same step at the coast (see [Measured without this fix](../the-seam-between-subdivision-levels.md#measured-without-this-fix)).
 
 ## Played by a script
 
-[`ksp-auto-tests/ground/terrain/automation/run-revert.py`](../../../../../../ksp-auto-tests/ground/terrain/automation/run-revert.py) plays the steps above and
-takes the two screenshots. It drives KSP through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
-a mod that answers requests sent to it over HTTP, from the computer KSP runs on only; and it needs
-nothing but Python 3 — no AI, no package to install. Anyone can read it top to bottom: it follows the
-steps above in the same order.
+The protocol is played by scripts, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer): no
+AI, nothing but Python 3 and the command line of [CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods,
+Real Solar System and what it requires at the latest version it offers on the day of the run, which `extract.py`
+reads in `KSP.log`. They change the KSP install the environment variable `KSPDIR` points at (its mods, its
+`settings.cfg`, a game under `saves/`), and ask first: a clean stock install, kept for the tests, is best. They start
+KSP and quit it themselves. In
+[`ksp-auto-tests/ground/terrain/automation/`](../../../../../../ksp-auto-tests/ground/terrain/automation/):
 
-1. Install KSP-Util-MCPServer next to KSP Diag - Terrain Quads — and this fix, for the series with it — put
-   a craft in the `Ships/VAB` folder of a sandbox game, start KSP and wait for the main menu.
-2. Run `python run-revert.py --folder <your sandbox game> --craft VAB/<craft>.craft --min-step 50 --ut 3600 --out screenshots --quit`.
-   On Real Solar System, `--min-step 500 --ut 64800 --candidates 8 --max-reverts 80`: the screenshots
-   of eight loads worth looking at, to pick the one the crack shows on.
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox games `terrain` and `terrain-rss`, the craft `Diag3-Rocket` put into them | `_setup` | `python setup.py --step 1` |
+| The install: Kerbin or Earth, without this mod or with it | `the-seam-between-subdivision-levels` | `python setup.py --install stock` (or `fix`, `rss-stock`, `rss-fix`) |
+| The protocol, on the same install | `the-seam-between-subdivision-levels` | `python run.py --install stock --log reverts-stock.log.gz > reverts-stock.txt` |
 
-It sets the clock to `--ut` seconds, for daylight over the seam, and launches the craft onto the
-launchpad: every revert goes back to that time. Then it reverts to launch until the window says the
-finer quad is above the coarser one at the largest gap, its vertex out of the sea, and the step at least
-`--min-step` millimetres, waiting each time for the reading to stop changing and pressing *Log* then;
-the launch itself counts as the first load. It then shows the yellow line only, sets the camera on the far side of the foot of
-the line, about 50 m beyond it and 20 m above it, looking back towards the craft, its aim lowered onto
-the foot of the line as dragging with the middle mouse button does, and hides the game's interface as F2
-does. It takes a screenshot at the size of the window, shows the triangles, and takes a second one
-without moving the camera. With `--candidates N`, it goes on reverting, and takes the two screenshots at
-each of the first N loads worth looking at; the choice of the clearest is yours. It writes every
-reading to `readings.json` next to the screenshots, copies there the two files of the *Log* button, and
-quits KSP with `--quit`. Save `KSP.log` before
-starting KSP again: KSP writes it anew at every start.
+`run.py` sets the clock to daylight over the seam (UT 3,600 s on Kerbin, 64,800 s on Earth), launches the craft, then
+reverts to launch until it has 40 loads, the launch included; every revert goes back to that time. At each load it
+waits for the reading of the window to stop changing, and writes it to its raw log, one section per load. At the
+first four loads worth looking at (`--candidates`), the finer quad above the coarser one at the largest gap, on land,
+by at least 50 mm on Kerbin and 0.5 m on Earth (`--min-step`), it shows the yellow line only, sets the camera about
+50 m beyond the foot of the line and 20 m above it, looking back towards the craft, its aim lowered onto the foot of
+the line as dragging with the middle mouse button does, hides the game's interface as F2 does, and takes a screenshot
+at the size of the window; then it draws the seams too and takes a second one, the camera unmoved. Both go to the
+`Screenshots` folder of KSP, as JPEG; the raw log names them.
+
+From the raw log and the `KSP.log` of the session, `extract.py` writes the tables of the page and its screenshots,
+the one with the largest step first; with `--images <the Screenshots folder of KSP>`, it copies them next to the page.
+`validate.py --install stock` (or `fix`, `rss-stock`, `rss-fix`) checks what the page says of them, one PASS or FAIL
+per claim: that the window was read at every load and stopped changing, that the seams were found, that at least one
+load was worth looking at, that the seam is open (the median of the largest gap at least 50 mm on Kerbin, 0.5 m on
+Earth); with this fix, that it is wider all along it (the median of the mean gap above the one measured without it),
+and that this fix placed the terrain without its safeguard firing. The screenshots are not judged. Each script tells
+how to run it. Each run takes about eight minutes.
+
+The craft, the raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/):
+
+- the craft: [`Diag3-Rocket.craft`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/Diag3-Rocket.craft);
+- without this mod: [`reverts-stock.txt`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/reverts-stock.txt),
+  [`reverts-stock.log.gz`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/reverts-stock.log.gz),
+  [`reverts-rss-stock.txt`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/reverts-rss-stock.txt),
+  [`reverts-rss-stock.log.gz`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/reverts-rss-stock.log.gz);
+- this mod as installed: [`reverts-fix.txt`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/reverts-fix.txt),
+  [`reverts-fix.log.gz`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/reverts-fix.log.gz),
+  [`reverts-rss-fix.txt`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/reverts-rss-fix.txt),
+  [`reverts-rss-fix.log.gz`](../../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/reverts-rss-fix.log.gz).

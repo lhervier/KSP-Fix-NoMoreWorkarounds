@@ -1,6 +1,6 @@
 """Sets up the install of KSPDIR for every page of "Checking the ground" and its non-regression tests: the three sandbox
-games, the saves the pages load made by hand, the craft the flight launches, in Ships/VAB of every game, and the saves
-a script makes again with this mod, validated.
+games, the saves the pages load made by hand, the crafts the flight and the seam launch, in Ships/VAB of every game, and
+the saves a script makes again with this mod, validated.
 
     python setup.py                     every step, one after the other
     python setup.py --step 2            one step only

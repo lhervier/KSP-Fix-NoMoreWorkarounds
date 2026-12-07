@@ -26,6 +26,7 @@ import ksptest  # noqa: E402
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
 NON_REGRESSION = os.path.join(os.path.dirname(AUTOMATION), "non-regression")
+LIMITS = os.path.join(os.path.dirname(AUTOMATION), "limits")
 # The mods of each install, stock first.
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "kopernicus-stock": "mods-kopernicus-stock.txt", "kopernicus-fix": "mods-kopernicus-fix.txt",
@@ -81,6 +82,10 @@ PARALLAX_WORLDS = ["kerbin", "minmus"]
 # The second, the approach protocol in the tundra of Kerbin, at 72 degrees north: Parallax grows no object with a
 # collider there, that would stop the rover; its own save, made on stock, the rover driving off south-east.
 COMING_BACK = "coming-back-to-a-craft-on-its-ground"
+# The limit of stock the seam between subdivision levels, which this mod widens: a rocket on the launchpad, reverted to
+# launch again and again, Kerbin on stock and fix, the Earth of Real Solar System on rss-stock and rss-fix.
+SEAM = "the-seam-between-subdivision-levels"
+SEAM_FOLDER = os.path.join(LIMITS, "stock", SEAM)
 
 
 def saved_again(save):
@@ -152,9 +157,12 @@ SAVES = {
     ON_ITS_GROUND: {"parallax-stock": ["terrain-%s-%s" % (ON_ITS_GROUND, s) for s in PARALLAX_WORLDS],
                     "parallax-fix": ["terrain-%s-%s" % (ON_ITS_GROUND, s) for s in PARALLAX_WORLDS]},
     COMING_BACK: {"parallax-stock": ["terrain-" + COMING_BACK], "parallax-fix": ["terrain-" + COMING_BACK]},
+    # Launched from the Vehicle Assembly Building, then reverted to launch: no save loaded.
+    SEAM: {"stock": [], "fix": [], "rss-stock": [], "rss-fix": []},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
-CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
+CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")],
+          SEAM: [os.path.join(SEAM_FOLDER, "Diag3-Rocket.craft")]}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, crafts=CRAFTS)
 
