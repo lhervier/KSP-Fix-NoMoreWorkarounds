@@ -196,8 +196,8 @@ back as it does without Parallax: the ground under it within 155 mm without this
 **→ Full chapter: [Parallax: loading a craft on its ground](non-regression/parallax/loading-a-craft-on-its-ground.md)**
 
 **Coming back to a craft on its ground: checked in the tundra of Kerbin, clear of its objects with a
-collider.** A capsule left parked while a rover drives away and back comes back within 31 mm without this
-fix, and within 0.12 mm with it.
+collider.** A capsule left parked while a rover drives away and back comes back as it does without Parallax: the
+ground under it within 36.7 mm without this mod, and within 0.047 mm with it.
 
 **→ Full chapter: [Parallax: coming back to a craft on its ground](non-regression/parallax/coming-back-to-a-craft-on-its-ground.md)**
 

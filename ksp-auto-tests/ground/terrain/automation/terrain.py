@@ -78,6 +78,9 @@ BASE_SAVED_AGAIN = "terrain-%s-save-again-kerbin" % BASE
 # every load, with this mod and without it (Parallax 1.0.5, 2026-10-18); the Mun has a page of its own, in progress.
 ON_ITS_GROUND = "loading-a-craft-on-its-ground"
 PARALLAX_WORLDS = ["kerbin", "minmus"]
+# The second, the approach protocol in the tundra of Kerbin, at 72 degrees north: Parallax grows no object with a
+# collider there, that would stop the rover; its own save, made on stock, the rover driving off south-east.
+COMING_BACK = "coming-back-to-a-craft-on-its-ground"
 
 
 def saved_again(save):
@@ -120,7 +123,8 @@ PROVIDED = {
     "terrain-kopernicus": [non_regression("kopernicus", RELOADED, "terrain-%s-%s" % (RELOADED, s))
                            for s in STOCK_WORLDS] +
                           [non_regression("parallax", ON_ITS_GROUND, "terrain-%s-%s" % (ON_ITS_GROUND, s))
-                           for s in PARALLAX_WORLDS],
+                           for s in PARALLAX_WORLDS] +
+                          [non_regression("parallax", COMING_BACK, "terrain-" + COMING_BACK)],
 }
 # The saves each page loads, by install: a page is played in these installs alone.
 SAVES = {
@@ -147,6 +151,7 @@ SAVES = {
     BASE: {"kpbs-stock": [BASE_SAVED_AGAIN], "kpbs-fix": [BASE_SAVED_AGAIN]},
     ON_ITS_GROUND: {"parallax-stock": ["terrain-%s-%s" % (ON_ITS_GROUND, s) for s in PARALLAX_WORLDS],
                     "parallax-fix": ["terrain-%s-%s" % (ON_ITS_GROUND, s) for s in PARALLAX_WORLDS]},
+    COMING_BACK: {"parallax-stock": ["terrain-" + COMING_BACK], "parallax-fix": ["terrain-" + COMING_BACK]},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
 CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
