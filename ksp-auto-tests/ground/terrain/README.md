@@ -178,21 +178,22 @@ the raw log of each run (`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
 ## With Parallax
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) with its stock textures and what it
-requires, Deferred, and this fix at `logLevel = Debug`, or not: each session is here twice,
-`-without-this-mod` and `-fix`. Read in
-[the non-regression tests on Parallax](../../../docs/ground/terrain/README.md#parallax).
+The saves of [the loading protocol](#loading-the-same-save) on Kerbin and Minmus, under the page's names:
+[`terrain-loading-a-craft-on-its-ground-kerbin`](non-regression/parallax/loading-a-craft-on-its-ground/terrain-loading-a-craft-on-its-ground-kerbin.sfs.zip)
+and `-minmus`. Played with [Parallax Continued](https://github.com/Gameslinx/Parallax-Continued), its stock textures
+and what it requires, and Deferred, installed, by
+[`loading-a-craft-on-its-ground/run.py`](automation/loading-a-craft-on-its-ground/run.py) (six loads of each save),
+without this mod (`loads-parallax-stock`) and with it as installed (`loads-parallax-fix`). Read in
+[Parallax: loading a craft on its ground](../../../docs/ground/terrain/non-regression/parallax/loading-a-craft-on-its-ground.md),
+which tells how to play, extract and validate them. In
+[`non-regression/parallax/loading-a-craft-on-its-ground/`](non-regression/parallax/loading-a-craft-on-its-ground/), the
+raw log of each run (`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
-On Parallax Continued 1.0.5, with both instruments and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer):
+The other non-regression tests on Parallax, not yet played by the scripts of this folder: KSP 1.12.5 with Harmony,
+ModuleManager, KSP Community Fixes 1.41.1, Parallax Continued 1.0.5 with its stock textures and what it requires,
+Deferred, both instruments, [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), and this fix at
+`logLevel = Debug`, or not: each session is here twice, `-without-this-mod` and `-fix`.
 
-- The four saves of [the loading protocol](#loading-the-same-save), loaded six times each by
-  `run-loading.py`: `loading-<body>-*` in
-  [`loading-a-craft-on-its-ground/`](non-regression/parallax/loading-a-craft-on-its-ground/), what the script printed and every
-  line it recorded, one `KSP.log` per session (`loading-without-this-mod.log.gz`, `loading-fix.log.gz`);
-  the screenshots of the tables in
-  [`docs/ground/terrain/imgs/non-regression/parallax/loading-a-craft-on-its-ground/`](../../../docs/ground/terrain/imgs/non-regression/parallax/loading-a-craft-on-its-ground).
 - [`approach-kerbin-tundra.sfs.zip`](non-regression/parallax/coming-back-to-a-craft-on-its-ground/approach-kerbin-tundra.sfs.zip) — the
   two craft of [the approach protocol](#coming-back-to-a-craft-left-parked) in the tundra of Kerbin, at 72° north.
   Six round trips by `run-approach.py --heading 135`: `approach-*` in

@@ -6,7 +6,8 @@ Two solar systems, three games: the four stock worlds are played in the game ter
 fix (with it), and in the game terrain-kopernicus under Kopernicus, on kopernicus-stock and kopernicus-fix; the Moon
 and Earth of Real Solar System in the game terrain-rss, on rss-stock and rss-fix, the same installs plus Real Solar
 System. The game terrain is also played with Deferred (deferred-stock, deferred-fix) and with Kerbal Planetary Base
-Systems (kpbs-stock, kpbs-fix) installed.
+Systems (kpbs-stock, kpbs-fix) installed; the game terrain-kopernicus with Parallax Continued (parallax-stock,
+parallax-fix), which requires Kopernicus.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -30,12 +31,14 @@ INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "kopernicus-stock": "mods-kopernicus-stock.txt", "kopernicus-fix": "mods-kopernicus-fix.txt",
             "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt",
             "deferred-stock": "mods-deferred-stock.txt", "deferred-fix": "mods-deferred-fix.txt",
-            "kpbs-stock": "mods-kpbs-stock.txt", "kpbs-fix": "mods-kpbs-fix.txt"}
+            "kpbs-stock": "mods-kpbs-stock.txt", "kpbs-fix": "mods-kpbs-fix.txt",
+            "parallax-stock": "mods-parallax-stock.txt", "parallax-fix": "mods-parallax-fix.txt"}
 # The sandbox game of each install, under saves/: one per solar system, and one under Kopernicus, whose saves no
-# install without it loads.
+# install without it loads, and that the installs of Parallax, which requires Kopernicus, share.
 GAMES = {"stock": "terrain", "fix": "terrain", "kopernicus-stock": "terrain-kopernicus",
          "kopernicus-fix": "terrain-kopernicus", "rss-stock": "terrain-rss", "rss-fix": "terrain-rss",
-         "deferred-stock": "terrain", "deferred-fix": "terrain", "kpbs-stock": "terrain", "kpbs-fix": "terrain"}
+         "deferred-stock": "terrain", "deferred-fix": "terrain", "kpbs-stock": "terrain", "kpbs-fix": "terrain",
+         "parallax-stock": "terrain-kopernicus", "parallax-fix": "terrain-kopernicus"}
 
 
 def checking(page, save):
@@ -70,6 +73,11 @@ DRAWN_LOADING, DRAWN_APPROACH = DRAWN + "-loading", DRAWN + "-approach"
 BASE = "a-base-on-the-ground"
 BASE_STOCK = "terrain-%s-kerbin" % BASE
 BASE_SAVED_AGAIN = "terrain-%s-save-again-kerbin" % BASE
+# The first non-regression test of Parallax Continued: the saves of the loading page on Kerbin and Minmus, copied under
+# its own name. Gilly is left out: two groups of Parallax's rocks grow where its capsule stands and throw it off at
+# every load, with this mod and without it (Parallax 1.0.5, 2026-10-18); the Mun has a page of its own, in progress.
+ON_ITS_GROUND = "loading-a-craft-on-its-ground"
+PARALLAX_WORLDS = ["kerbin", "minmus"]
 
 
 def saved_again(save):
@@ -110,7 +118,9 @@ PROVIDED = {
                    [non_regression("real-solar-system", PARKED, "terrain-" + PARKED),
                     non_regression("real-solar-system", SWITCHED, "terrain-" + SWITCHED)],
     "terrain-kopernicus": [non_regression("kopernicus", RELOADED, "terrain-%s-%s" % (RELOADED, s))
-                           for s in STOCK_WORLDS],
+                           for s in STOCK_WORLDS] +
+                          [non_regression("parallax", ON_ITS_GROUND, "terrain-%s-%s" % (ON_ITS_GROUND, s))
+                           for s in PARALLAX_WORLDS],
 }
 # The saves each page loads, by install: a page is played in these installs alone.
 SAVES = {
@@ -135,6 +145,8 @@ SAVES = {
                     "deferred-fix": ["terrain-%s-%s" % (DRAWN, s) for s in STOCK_WORLDS]},
     DRAWN_APPROACH: {"deferred-stock": ["terrain-%s-approach" % DRAWN], "deferred-fix": ["terrain-%s-approach" % DRAWN]},
     BASE: {"kpbs-stock": [BASE_SAVED_AGAIN], "kpbs-fix": [BASE_SAVED_AGAIN]},
+    ON_ITS_GROUND: {"parallax-stock": ["terrain-%s-%s" % (ON_ITS_GROUND, s) for s in PARALLAX_WORLDS],
+                    "parallax-fix": ["terrain-%s-%s" % (ON_ITS_GROUND, s) for s in PARALLAX_WORLDS]},
 }
 # The crafts each page launches, put into Ships/VAB of both games.
 CRAFTS = {"flight": [os.path.join(CHECKING, "flight", "Quad-Rocket.craft")]}
@@ -374,6 +386,7 @@ KOPERNICUS_LOG = [("terrain placed in double precision", r"\[NMW/Terrain\] .*: t
                   ("correction refused", r"\[NMW/Terrain\] .*too large to be a rounding error")]
 DEFERRED_LOG = KOPERNICUS_LOG
 KPBS_LOG = KOPERNICUS_LOG
+PARALLAX_LOG = KOPERNICUS_LOG
 # Under Real Solar System: its ground workaround (VesselGroundPositionEnhancer), once per landed craft going off rails,
 # and what this mod writes about each body, as above.
 RSS_LOG = [("Real Solar System's workaround ran", r"\[RSS-VGPE\] CheckGroundCollision\(\)")] + KOPERNICUS_LOG
@@ -385,6 +398,8 @@ DEFERRED_VERSIONS = ["Deferred", "Shabby"]
 # The plugin of Kerbal Planetary Base Systems; Community Category Kit writes its line in a form log_versions does not
 # read ("CCK v5.1.0.0 / v5.1.0.0 for KSP v1"), Community Resource Pack has no assembly.
 KPBS_VERSIONS = ["PlanetarySurfaceStructures"]
+# Parallax Continued and what it requires: Kopernicus, KSPBurst, and Deferred, which nobody plays Parallax without.
+PARALLAX_VERSIONS = ["ParallaxContinued", "KSPBurst"] + KOPERNICUS_VERSIONS + DEFERRED_VERSIONS
 
 
 def versions_table(log, names):

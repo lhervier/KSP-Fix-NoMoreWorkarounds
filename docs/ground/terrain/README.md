@@ -191,7 +191,7 @@ its objects from the terrain quads, so they follow it.
 **→ Full chapter: [Parallax: what it does with the ground](non-regression/parallax/what-it-does-with-the-ground.md)**
 
 **Loading a craft on its ground: checked on Kerbin and Minmus.** A capsule loaded six times comes
-back as it does without Parallax: on Kerbin, within 73 mm without this fix and within 0.010 mm with it.
+back as it does without Parallax: the ground under it within 155 mm without this mod, and within 0.024 mm with it.
 
 **→ Full chapter: [Parallax: loading a craft on its ground](non-regression/parallax/loading-a-craft-on-its-ground.md)**
 

@@ -9,8 +9,8 @@ The steps, KSP closed at the start of each (a step that plays starts KSP from KS
 
     1   the games, and the saves made by hand (no script makes them):
           terrain             the four stock worlds; its persistent.sfs from terrain-loading-kerbin
-          terrain-kopernicus  the same worlds under Kopernicus; its persistent.sfs from
-                              terrain-a-landed-craft-reloaded-in-flight-kerbin
+          terrain-kopernicus  the same worlds under Kopernicus, and Kerbin and Minmus under Parallax Continued; its
+                              persistent.sfs from terrain-a-landed-craft-reloaded-in-flight-kerbin
           terrain-rss         the Moon and Earth of Real Solar System; its persistent.sfs from terrain-loading-moon
         A game already there is kept, its saves and crafts written again. It changes nothing but saves/.
     2   with Kerbal Planetary Base Systems and this mod (../mods-kpbs-fix.txt):

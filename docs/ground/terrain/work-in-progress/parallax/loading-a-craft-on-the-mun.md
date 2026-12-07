@@ -5,8 +5,8 @@ point of the work in progress, on Parallax.
 
 **Status: planned — the save of the Mun has to be made again with Parallax installed.** The Mun was
 played with the other worlds of
-[Parallax: loading a craft on its ground](../../non-regression/parallax/loading-a-craft-on-its-ground.md),
-and left out of that test: its save was made without Parallax, and the spread it reads with this fix
+[Parallax: loading a craft on its ground](../../non-regression/parallax/loading-a-craft-on-its-ground.md)
+in its first runs, on Parallax 1.0.5, and left out of that test: its save was made without Parallax, and the spread it reads with this fix
 comes from a Parallax collider at that spot, not from the ground.
 
 If this fix held the ground less well under Parallax on the Mun, a craft landed there would settle

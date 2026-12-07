@@ -1,0 +1,12 @@
+# The mods of "Parallax: loading a craft on its ground" without this mod: those of mods-kopernicus-stock.txt, Parallax
+# Continued with its stock textures and what it requires, and Deferred, which nobody plays Parallax without, at the
+# latest version CKAN offers.
+include mods-kopernicus-stock.txt
+ckan    Shabby                              latest
+ckan    Deferred                            latest
+ckan    KSPBurst-Lite                       latest
+ckan    KSPBurst                            latest
+ckan    ParallaxContinued                   latest
+ckan    ParallaxContinued-Terrain-Textures  latest
+ckan    ParallaxContinued-Scatter-Textures  latest
+ckan    ParallaxContinued-Planet-Textures   latest
