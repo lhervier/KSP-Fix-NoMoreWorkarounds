@@ -183,10 +183,10 @@ up to 237 mm.
 ### Parallax
 
 [Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) draws the terrain with shaders of its
-own and sets rocks and trees on the ground this fix places. Its scatter is in [the scatter](../scatter/README.md#parallax).
+own and sets rocks and trees on the ground this mod places. Its scatter is in [the scatter](../scatter/README.md#parallax).
 
-**What it does with the ground: read in the source.** Parallax draws the ground this fix places, and hangs
-its objects from the terrain quads, so they follow it.
+**What it does with the ground: read in the source of Parallax Continued 1.1.2.** Parallax draws the ground this
+mod places, and hangs its objects from the terrain quads, so they follow it.
 
 **→ Full chapter: [Parallax: what it does with the ground](non-regression/parallax/what-it-does-with-the-ground.md)**
 
