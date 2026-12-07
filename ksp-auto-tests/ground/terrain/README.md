@@ -224,12 +224,6 @@ which tells how to play, extract and validate them. In
 [`non-regression/real-solar-system/the-ground-workaround/`](non-regression/real-solar-system/the-ground-workaround/),
 the raw log of each run (`.txt`) and the `KSP.log` of its session (`.log.gz`).
 
-- [`launch-earth-rss-fix.log.gz`](limits/stock/the-seam-between-subdivision-levels/launch-earth-rss-fix.log.gz) — no instrument, MechJeb2 2.15.0.0
-  added to the install: one session, a small rocket launched from the VAB onto the launchpad at Cape
-  Canaveral, then flown towards orbit, the flight started over three times. The launch was saved
-  afterwards as [`rss-launch-to-earth-orbit.sfs.zip`](limits/stock/the-seam-between-subdivision-levels/rss-launch-to-earth-orbit.sfs.zip), which needs MechJeb2
-  to load. Used in [The seam between subdivision levels](../../../docs/ground/terrain/limits/stock/the-seam-between-subdivision-levels.md).
-
 The two craft of [the approach protocol](#coming-back-to-a-craft-left-parked) in the Sea of Tranquillity, on the
 Moon, the rover set for its low gravity:
 [`terrain-coming-back-to-a-craft-left-parked-on-the-moon`](non-regression/real-solar-system/coming-back-to-a-craft-left-parked-on-the-moon/terrain-coming-back-to-a-craft-left-parked-on-the-moon.sfs.zip),

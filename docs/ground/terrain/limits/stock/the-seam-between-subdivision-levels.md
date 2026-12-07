@@ -3,14 +3,15 @@
 Part of [No More Workarounds](../../../../../README.md#ground), [Terrain](../../README.md#limits-and-solutions): one
 limit, on stock.
 
-**Status: checked on Earth under Real Solar System and on Kerbin, a stock crack this fix widens, with no
-solution yet — this fix does not open the seam, but the crack gets wider, visual only.** Where a quad of the highest subdivision level meets a
+**Status: checked on Earth under Real Solar System and on Kerbin, a stock crack this fix widens, visual only;
+BurstPQS closes it on the bodies it builds — this fix does not open the seam, but the crack gets wider.** Where a quad of the highest subdivision level meets a
 coarser one, the vertices the two are supposed to share are already apart in stock, by up to two and a
 half metres on Earth and a third of a metre on Kerbin, and the crack along the seam can be seen. This
 fix corrects the finer side only, and the gap gets wider: for the median of the largest gap of a load,
 about 1.9 m instead of 1.3 m on Earth, about 225 mm instead of 157 mm on Kerbin. Visual only, since the
-coarser quads have no collider. A fix of its own could close it, the crack stock leaves as well as the wider one (see
-[A possible solution](#a-possible-solution)).
+coarser quads have no collider. [BurstPQS](https://github.com/Phantomical/BurstPQS) closes it, on the bodies it
+builds (see [BurstPQS closes it](#burstpqs-closes-it)); elsewhere, a fix of its own could, the crack stock leaves as
+well as the wider one (see [A possible solution](#a-possible-solution)).
 
 ## What goes wrong
 
@@ -27,7 +28,7 @@ the coarser side where stock puts it, so it adds its own correction to that gap.
 It stays visual: the quads below the highest level have no collider (see
 [Colliders below the highest subdivision level](../../non-regression/stock/colliders-below-the-highest-subdivision-level.md)), so
 a craft never stands on that edge. It is seen from the craft, some distance away, never under it (see
-[What a player sees, on Earth](#what-a-player-sees-on-earth)).
+[What a player sees](#what-a-player-sees)).
 
 ## The seam in stock
 
@@ -364,24 +365,12 @@ a crack at the foot of the yellow line: on Earth without this fix, clearly at on
 loads among 79, for a step of 1.26 m, and less clearly at the others; with it, clearly at the first such
 load, for 1.51 m; on Kerbin, clearly at the first such load both times, for 131 and 193 mm.
 
-## What a player sees, on Earth
+## What a player sees
 
 The seam runs along the edge of the zone of the highest level, which follows the active craft: it is
-always some distance away from the camera, never under the craft. On Earth under Real Solar System,
-where it is largest, that distance is large.
-
-On a launch from Cape Canaveral with this fix, on Real Solar System as released plus MechJeb (the
-session is [`launch-earth-rss-fix.log.gz`](../../../../../ksp-auto-tests/ground/terrain/limits/stock/the-seam-between-subdivision-levels/launch-earth-rss-fix.log.gz), at
-`logLevel = Debug`), the quads of the highest level placed around the launchpad were 180, 14 wide by
-16 long, each about 5 km across: the edge of the corrected zone ran 25 to 35 km from the pad. Seen from
-high above the craft, a gap of a metre or two that far away is a fraction of a pixel, even in a
-screenshot of 7680 × 4320 with the stock field of view of 60°, and nothing shows in this one:
-
-[![With this fix, on Real Solar System: a rocket on the launchpad at Cape Canaveral, seen from high above](../../imgs/limits/stock/the-seam-between-subdivision-levels/launchpad-earth-fix-small.jpg)](../../imgs/limits/stock/the-seam-between-subdivision-levels/launchpad-earth-fix-8k.jpg)
-
-*With this fix, on Real Solar System as released: a small rocket on the launchpad at Cape Canaveral,
-the camera zoomed out, screenshot taken at 7680 × 4320 (`SCREENSHOT_SUPERSIZE = 4` in `settings.cfg`,
-on a 1920 × 1080 window). Click it for the full resolution.*
+always some distance away from the camera, never under the craft. In the loads above, the largest gap
+stood 32 to 43 km from the craft on Earth, 6 to 8 km on Kerbin. Seen from the craft, a gap of a metre or two
+that far away is a fraction of a pixel.
 
 The camera can be brought close to the seam, though: pulled back from the craft far enough to stand
 just beyond it, and turned back towards the craft. From there, the gap shows as a thin dark line along
@@ -394,9 +383,24 @@ land, the crack showed clearly at that one only, for a step of 1.26 m, and as a 
 most others;
 with this fix, wider, it shows more readily (see [The seam with this fix](#the-seam-with-this-fix)).
 
+## BurstPQS closes it
+
+[BurstPQS](https://github.com/Phantomical/BurstPQS) builds the terrain in place of stock, and works out the
+direction of every vertex from the centre of the body in double precision, where stock does it in float (see
+[Why the shared vertices do not meet](#why-the-shared-vertices-do-not-meet)): a vertex two quads share gets the
+same direction and the same height on both sides, and the seam closes, at every level. On Kerbin, with
+BurstPQS 1.0.30, the protocol of this page found no step of 50 mm or more between two subdivision levels in 300
+reverts, the largest 1.0 mm (see [BurstPQS: the campaigns](../burst-pqs/the-campaigns.md#the-ground)), where
+stock leaves a median of 157 mm. With this fix, nothing changes there: its terrain fix steps back by itself on
+the bodies BurstPQS builds.
+
+On the bodies BurstPQS leaves to stock, the seam stays, and this fix widens it as above: with Real Solar System
+20.2.0.0, the Earth (see [BurstPQS: the bodies it leaves to stock](../burst-pqs/the-bodies-it-leaves-to-stock.md)).
+Not measured on the Moon or Mars, which BurstPQS builds with that release.
+
 ## A possible solution
 
-Not written, not tried: ideas to close the seam. They are read in the code of the
+Not written, not tried: ideas to close the seam on the bodies BurstPQS leaves to stock, or without BurstPQS. They are read in the code of the
 game, of KSP Community Fixes, of Kopernicus and of Parallax; what reading cannot tell is listed with
 each. Three ways were looked at. The third one, moving the vertices of the coarser quad, is the one this
 page leans to, and comes first; the two others leave every vertex where it is and change the triangles

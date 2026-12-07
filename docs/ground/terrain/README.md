@@ -9,6 +9,12 @@ that is checked, what keeps working, what it makes worse, and what is still to c
 > built again, the surface the craft stands on comes back a little higher or a little lower — a few
 > centimetres on Kerbin, less on smaller worlds, and up to seventy on Earth in Real Solar System.
 
+**We recommend [BurstPQS](https://github.com/Phantomical/BurstPQS), next to this mod.** It builds the terrain in
+place of stock, far faster (its authors give about six times, in parallel and compiled by KSPBurst), and in double
+precision: on the bodies it builds, the ground holds still without this fix, and the
+[seam between subdivision levels](limits/stock/the-seam-between-subdivision-levels.md) closes. This fix steps back by
+itself on those bodies, and goes on correcting the statics, the scatter, and the bodies BurstPQS leaves to stock.
+
 ## Why it matters
 
 It throws crafts into the air. Each time the ground is built again, it is a coin toss: if it comes back
@@ -209,11 +215,12 @@ page says otherwise, each limit is measured in KSP 1.12.5 with Harmony, ModuleMa
 
 ### Stock
 
-**The seam between subdivision levels: a stock crack this fix widens, visual only; no solution yet.** Where
+**The seam between subdivision levels: a stock crack this fix widens, visual only; BurstPQS closes it.** Where
 the quads this fix corrects meet coarser ones, stock already leaves a crack, and this fix widens it: the
 median of the largest gap of a load goes from 157 mm to 225 mm on Kerbin, and from about 1.3 m to 1.9 m on
-Earth. The scatter, too, would be drawn further off the corrected ground, but for this mod's scatter fix,
-on by default: see [the scatter](../scatter/README.md#limits-and-solutions).
+Earth. [BurstPQS](https://github.com/Phantomical/BurstPQS) closes it on the bodies it builds. The scatter, too,
+would be drawn further off the corrected ground, but for this mod's scatter fix, on by default:
+see [the scatter](../scatter/README.md#limits-and-solutions).
 
 **→ Full chapter: [The seam between subdivision levels](limits/stock/the-seam-between-subdivision-levels.md)**
 
