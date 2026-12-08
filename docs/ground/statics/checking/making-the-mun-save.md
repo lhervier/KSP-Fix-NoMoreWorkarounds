@@ -2,7 +2,7 @@
 
 Part of [No More Workarounds](../../../../README.md#ground), [Statics](../README.md#checked), for [the runway
 protocol](loading-protocol.md): how
-[`runway-mun-kk.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk.sfs.zip) was made,
+[`statics-loading-mun.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-mun.sfs.zip) was made,
 two identical craft on the Mun, one on a runway placed by [Kerbal
 Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs) 1.12.3 and one on the ground beside it. You only need it to
 make your own; the published save and the two files of the runway are enough to play the protocol.

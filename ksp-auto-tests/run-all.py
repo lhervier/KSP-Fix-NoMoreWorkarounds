@@ -113,7 +113,6 @@ SCATTER = "ground/scatter/automation/"
 # The loading of the same save: the group terrain, with its _setup (without --folder).
 TESTS += [
     ("ground", "rocs-loading", "common/automation/run-loading.py", "--save roc-mune-jeb --loads 6 " + K),
-    ("ground", "statics-runway", STATICS + "run-runway.py", "--loads 6 " + K),
     ("ground", "scatter-loading-kerbin", SCATTER + "run-scatter-loading.py", "--save reference-kerbin --loads 12 " + K),
     ("ground", "scatter-loading-mun", SCATTER + "run-scatter-loading.py", "--save reference-mune --loads 12 " + K),
     ("ground", "scatter-holders-scenes", SCATTER + "run-scatter-holders.py", "scenes " + K),

@@ -765,15 +765,19 @@ class Group:
         crafts      {page: [craft]}: the .craft files a page launches, put into Ships/VAB of every game by _setup;
                     the setup of such a page writes the persistent.sfs of its game anew, as _setup made it: a craft
                     takes its crew from the game, and a flight that ends in a crash leaves that crew missing
+        gamedata    {install: [folder]}: files no mod installs that an install needs in GameData (the statics a mod
+                    reads from its own folder), each folder laid out as GameData and merged into it by the setup of
+                    the install; the setup of another install takes them out again
     """
 
-    def __init__(self, automation, installs, provided, saves, games=None, name=None, crafts=None):
+    def __init__(self, automation, installs, provided, saves, games=None, name=None, crafts=None, gamedata=None):
         self.automation = automation
         self.installs = installs
         self.provided = provided
         self.saves = saves
         self.games = games or {install: name for install in installs}
         self.crafts = crafts or {}
+        self.gamedata = gamedata or {}
 
     def mods(self, install):
         """The mods of an install, read from its mods.txt."""
@@ -797,6 +801,8 @@ class Group:
                 continue
             lines.append("%s (%s):" % (install, self.installs[install]))
             lines += ["  " + provenance(m, options.from_github) for m in self.mods(install)]
+        for install in installs:
+            lines += ["  %s: GameData/%s" % (install, p.replace(os.sep, "/")) for p in sorted(self.gamedata_files(install))]
         return lines
 
     def prepare(self, ksp, install, options):
@@ -811,6 +817,34 @@ class Group:
             say("GameData holds our mods as %s lists them (CKAN's are not checked)" % self.installs[install])
         else:
             install_mods(ksp, wanted, self.ours(), options.from_github, options.ckan, self.listed_by_ckan())
+        self.put_gamedata(ksp, install)
+
+    def gamedata_files(self, install):
+        """The files gamedata gives an install: {path relative to GameData: source path}."""
+        files = {}
+        for folder in self.gamedata.get(install, []):
+            for root, _, names in os.walk(folder):
+                for name in names:
+                    source = os.path.join(root, name)
+                    files[os.path.relpath(source, folder)] = source
+        return files
+
+    def put_gamedata(self, ksp, install):
+        """Merges the files gamedata gives the install into GameData of ksp, and takes out those it gives the other
+        installs alone."""
+        gamedata = os.path.join(ksp, "GameData")
+        mine = self.gamedata_files(install)
+        others = {path for i in self.gamedata if i != install for path in self.gamedata_files(i)} - set(mine)
+        for path in sorted(others):
+            target = os.path.join(gamedata, path)
+            if os.path.isfile(target):
+                os.remove(target)
+                say("GameData/%s taken out" % path.replace(os.sep, "/"))
+        for path, source in sorted(mine.items()):
+            target = os.path.join(gamedata, path)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copyfile(source, target)
+            say("GameData/%s put" % path.replace(os.sep, "/"))
 
     def put_games(self, ksp):
         """Step 1 of a _setup: each game, its persistent.sfs from its first provided save, the provided saves and the

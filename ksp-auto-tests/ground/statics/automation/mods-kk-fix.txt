@@ -1,0 +1,3 @@
+# The mods of "Checking the statics" on a runway placed by Kerbal Konstructs, with this mod as installed.
+include mods-kk-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

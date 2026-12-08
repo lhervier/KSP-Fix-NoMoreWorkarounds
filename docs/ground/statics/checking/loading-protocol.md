@@ -19,8 +19,8 @@ at every loading.
 
 ## The save
 
-[`runway-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-kerbin.sfs.zip), a sandbox game of KSP
-1.12.5. Copy it into the folder of a sandbox game and load it from that game. It holds two identical
+[`statics-loading-save-again-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-save-again-kerbin.sfs.zip), a sandbox game
+of KSP 1.12.5. Copy it into the folder of a sandbox game and load it from that game. It holds two identical
 craft, each a Mk1 command pod on an empty FL-T100 tank:
 
 - **on the grass**, landed at latitude −0.0629°, longitude −74.7277°. It is the craft you are flying
@@ -28,25 +28,33 @@ craft, each a Mk1 command pod on an empty FL-T100 tank:
 - **on the runway**, 152 m away, where the game puts a craft launched from the Spaceplane Hangar:
   latitude −0.0488°, longitude −74.7243°.
 
+It is [`statics-loading-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-kerbin.sfs.zip), made by hand without this fix,
+saved again once with this fix after both craft came to rest on its ground, what this fix wrote into it taken out:
+made without it, the craft lie a few centimetres off its ground, and would move at every load
+([The saves](loading.md#the-saves)).
+
 No target is set. Keep it that way: the window reads the target when there is one, and every line would
 then read the same craft.
 
 You can make your own instead: launch the craft from the Spaceplane Hangar, move it onto the grass
 beside the runway with `Alt+F12 → Cheats → Set Position`, launch the same craft a second time and leave
-it on the runway, then save once. Each craft must meet the conditions of
+it on the runway, then save once; then load it with this fix, wait until both craft lie still, and save again.
+Each craft must meet the conditions of
 [the capsule of the loading protocol](../../terrain/checking/loading.md#the-saves): no suspension, and a spot where it does not
 slide.
 
 ### The same on the Mun, with a runway placed by a mod
 
-[`runway-mun-kk.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk.sfs.zip) holds the same two
+[`statics-loading-save-again-mun.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-save-again-mun.sfs.zip) holds the same two
 craft on the Mun, beside a runway placed there by
 [Kerbal Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs) 1.12.3, the mod players use to add
-bases of their own. The runway is the one of the KSC, which the fix offers as a model.
+bases of their own. The runway is the one of the KSC, which the fix offers as a model. It is
+[`statics-loading-mun.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-mun.sfs.zip), made by hand, saved again with this fix as
+on Kerbin.
 
 The save alone does not hold the runway: Kerbal Konstructs keeps it in two files of its own. Install
 Kerbal Konstructs and what it requires, copy the `GameData` folder of
-[`ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk/`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk/GameData/KerbalKonstructs/NewInstances/)
+[`ksp-auto-tests/ground/statics/checking/loading/statics-loading-mun/`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-mun/GameData/KerbalKonstructs/NewInstances/)
 into the folder of KSP so that it merges with the `GameData` there, then unzip and load the save as
 above. It holds:
 
@@ -86,7 +94,7 @@ and every loading must start from those same heights.
 
 One loading says nothing on its own: it is the series that is worth reading, not a line.
 
-On the Mun, do the same with `runway-mun-kk.sfs`, the craft on the ground taking the place of the one
+On the Mun, do the same with `statics-loading-save-again-mun.sfs`, the craft on the ground taking the place of the one
 on the grass. Kerbal Konstructs must be installed, and the two files of its runway copied into
 `GameData` ([The same on the Mun](#the-same-on-the-mun-with-a-runway-placed-by-a-mod)): the save alone
 does not hold the runway.
@@ -101,24 +109,6 @@ reads under the target when one is set, as Diag LandedVessel does: keep the save
 
 ## Played by a script
 
-[`ksp-auto-tests/ground/statics/automation/run-runway.py`](../../../../ksp-auto-tests/ground/statics/automation/run-runway.py) plays the protocol above, step
-for step, and takes the screenshots. It drives KSP through
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), a mod that answers requests sent to it over
-HTTP, from the computer KSP runs on only; and it needs nothing but Python 3 — no AI, no package to
-install. Anyone can read it top to bottom: it follows the three steps above in the same order.
-
-1. Install KSP-Util-MCPServer next to both instruments — and this fix, for the series with it: the script
-   records in both windows at the same moment. Unzip
-   [the save](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-kerbin.sfs.zip) into a sandbox game, start KSP
-   and wait for the main menu.
-2. Run `python run-runway.py --folder <your sandbox game> --loads 6 --out screenshots`. On the Mun, add
-   `--save runway-mun-kk`, with Kerbal Konstructs installed and the two files of its runway copied into
-   `GameData` ([The same on the Mun](#the-same-on-the-mun-with-a-runway-placed-by-a-mod)).
-
-For each loading, it loads the save, waits three seconds and for **Settled** to stop moving (within
-half a thousandth of a millimetre over two seconds), and records on the craft the save opens on; then
-it switches to the other craft, as the switch vessel key does, waits four seconds and for the digits
-to stop moving again, and records. It never saves the game. After the last loading it takes a
-screenshot of each table, prints every line it recorded, writes them to `lines.json` next to the
-screenshots, and quits KSP — give it `--keep-running` to leave KSP open. Save `KSP.log` before starting
-KSP again: KSP writes it anew at every start.
+Scripts play this protocol, step for step, and make the saves again:
+[Checking the statics: loading the same save](loading.md#played-by-a-script) tells how to run them, and lists their
+raw logs.

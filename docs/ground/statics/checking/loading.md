@@ -1,168 +1,385 @@
 # Checking the statics: loading the same save
 
 Part of [No More Workarounds](../../../../README.md#ground), [Statics](../README.md#checked): the measurements that
-check [its culprit](../the-culprit.md), on a craft handed back by a save, on a runway with the ground beside it, on
-stock and with this fix. The install is described in [Statics](../README.md#checked).
+check [its culprit](../the-culprit.md), on two identical craft handed back by a save, one on a runway and one on the
+ground beside it, on stock and with this fix.
 
-Two instruments take the readings:
-[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) measures the craft, and
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) measures the ground under
-it, here the deck of the runway. Each has its own page, with its method.
+Two instruments take the readings, at the same moments.
+[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) reads the craft: *On rails*, its
+distance to the centre of the body as the save hands it back; *Settled*, the same once it has come to rest; *Moved*,
+the second minus the first. [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) reads the
+first surface a ray pointed straight down meets under the craft, *Ground under craft*: under the craft on the runway,
+the deck of the runway; under the other, the terrain. Each instrument's page has its method. The protocol, step by
+step: [The protocol: a runway and the ground beside it](loading-protocol.md).
 
-Two identical craft, one on a runway and one on the ground beside
-it. The save is loaded, a line is recorded on the craft on the ground, then the game's *switch vessel*
-key flies the craft on the runway and a second line is recorded there. Six loadings of the same save,
-two lines each. It is [the runway protocol](loading-protocol.md), on
-its two saves, played by its script, [`run-runway.py`](../../../../ksp-auto-tests/ground/statics/automation/run-runway.py):
+A craft on a runway alone would only say that it comes back at a different height at every load. The step between
+the two craft says more: if the runway kept its height against the ground beside it, that step would be the same at
+every load.
 
-**→ Full chapter: [The protocol: a runway and the ground beside it](loading-protocol.md)**
+- **On Kerbin**, the runway of the KSC and the grass beside it, 152 m apart.
+- **On the Mun**, a runway placed by [Kerbal Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs) — the model of
+  the KSC's runway it offers — and the ground 42 m from it. The runway hangs from a group of Kerbal Konstructs, itself
+  a `PQSCity` of its own: the second culprit, placed by a mod. The ground there is not flat, so the step between the
+  two spots is not the height of the deck; it does not need to be, as long as it does not move. On the Mun,
+  [KSP Diag - Colliders](https://github.com/lhervier/KSP-Diag-Colliders) also lists the colliders of the statics near
+  the craft at each reading, and whether each is on.
 
-- **on Kerbin**, the runway of the KSC and the grass beside it, 152 m apart;
-- **on the Mun**, a runway placed by [Kerbal Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs) —
-  the model of the KSC's runway it offers — and the ground 42 m from it. The runway hangs from a group
-  of Kerbal Konstructs, itself a `PQSCity` of its own: the second culprit, placed by a mod. The ground
-  there is not flat, so the step between the two spots is not the height of the deck; it does not need
-  to be, as long as it does not move. The install has Kerbal Konstructs 1.12.3 and
-  CustomPreLaunchChecks 1.8.1, which it requires, as well.
+This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), so every run
+on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
+both instruments, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol —
+and this fix, or not. On the Mun, the same plus Kerbal Konstructs and what it requires, at the latest version CKAN
+offered on the day of the runs: Kerbal Konstructs 1.12.3.0, CustomPreLaunchChecks 1.8.1.0; and KSP Diag -
+Colliders.
 
-## The craft on a runway
+## The saves
 
-**On a runway, and on the ground beside it, on stock.** The sessions are logged in
-[`runway-stock.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-stock.log.gz) and
-[`runway-mun-kk-stock.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk-stock.log.gz), with what the
-script printed and every line it recorded beside them. The odd lines are on the ground, the even lines
-on the runway, after switching to it; the bottom line is the reading in progress, not a record.
+Both saves were made by hand, without this fix: each holds two craft, a Mk1 command pod on an empty FL-T100 tank,
+and opens on the craft on the ground ([The saves](loading-protocol.md#the-save)). Made without this fix, their craft
+lie a few centimetres off this fix's ground: loaded with it, they would move at every load, and the page would
+measure that. So a script loads each once with this fix, waits until both craft lie still, saves the game again, and
+takes out of the new save what this fix wrote into it: the page loads **the save made again**, on stock as with this
+fix.
 
-On Kerbin, on the runway of the KSC:
+On Kerbin, the craft on the grass came to rest 29.3 mm higher than where the save put it, after rising 69.4 mm. The
+craft on the runway moved too: the save made again has it `LANDED`, where the save made by hand had it `PRELAUNCH`, as
+a launch from the Spaceplane Hangar leaves it; KSP keeps `PRELAUNCH` only for a craft that stays landed and slower
+than 2.5 m/s. It is still parked on the runway. On the Mun, the craft on the ground came to rest 4.2 mm lower than
+where the save put it.
 
-![Six loadings on Kerbin without this fix, read by Diag LandedVessel: the craft on the grass, then the craft on the runway](../imgs/checking/loading/landed-vessel/six-loads-stock.png)
+## On stock
 
-On the Mun, on a runway placed by Kerbal Konstructs:
+### Kerbin, the runway of the KSC
 
-![Six loadings on the Mun without this fix, read by Diag LandedVessel: the craft on the ground, then the craft on the runway placed by Kerbal Konstructs](../imgs/checking/loading/landed-vessel/six-loads-mun-kk-stock.png)
+*Settled*, in millimetres:
 
-*On rails* reads the same height on all six loadings, under every craft, within two thousandths of a
-millimetre: 600,065,066.673 mm on the grass of Kerbin and 600,069,387.065 or .066 mm on its runway;
-204,123,943.054 mm on the ground of the Mun and 204,123,079.402 to .404 mm on its runway. *Settled*, and
-the step between the two craft:
+| load | *Settled*, on the grass | *Settled*, on the runway | **step** |
+|---|---|---|---|
+| 1 | 600,065,405.837 *(exploded)* | 600,069,426.427 | +4,020.590 *(left out)* |
+| 2 | 600,065,069.483 | 600,069,398.185 | +4,328.701 |
+| 3 | 600,065,161.616 | 600,069,442.895 | +4,281.279 |
+| 4 | 600,065,117.258 | 600,069,434.051 | +4,316.794 |
+| 5 | 600,065,013.836 | 600,069,333.678 | +4,319.842 |
+| 6 | 600,065,130.423 | 600,069,368.280 | +4,237.857 |
+| **lowest to highest** | **147.780 mm** | **109.217 mm** | **90.844 mm** |
 
-| loading | Kerbin, on the grass | Kerbin, on the runway | **step** | Mun, on the ground | Mun, on the runway | **step** |
-|---|---|---|---|---|---|---|
-| 1 | 600,065,104.439 mm | 600,069,385.929 mm | 4,281.491 mm | 204,123,862.511 mm | 204,123,068.484 mm | −794.028 mm |
-| 2 | 600,065,078.291 mm | 600,069,373.988 mm | 4,295.697 mm | 204,123,880.811 mm | 204,123,050.799 mm | −830.012 mm |
-| 3 | 600,065,139.839 mm | 600,069,439.174 mm | 4,299.336 mm | 204,123,885.042 mm | 204,123,067.278 mm | −817.765 mm |
-| 4 | 600,065,109.983 mm | 600,069,398.772 mm | 4,288.789 mm | 204,123,871.786 mm | 204,123,058.734 mm | −813.052 mm |
-| 5 | 600,065,050.310 mm | 600,069,322.370 mm | 4,272.059 mm | 204,123,888.413 mm | 204,123,068.358 mm | −820.055 mm |
-| 6 | 600,065,083.583 mm | 600,069,394.167 mm | 4,310.584 mm | 204,123,883.721 mm | 204,123,061.701 mm | −822.020 mm |
-| **lowest to highest** | **89.5 mm** | **116.8 mm** | **38.5 mm** | **25.9 mm** | **17.7 mm** | **36.0 mm** |
+*On rails*:
 
-The step is the runway minus the ground: on Kerbin, 4.3 m, the height of the deck above the grass.
+| craft | *On rails*, first load | float step there | spread of *On rails* |
+|---|---|---|---|
+| on the grass | 600,065,095.935 | 62.5 mm | 0.000 mm |
+| on the runway | 600,069,393.308 | 62.5 mm | 0.000 mm |
 
-*Moved*, once physics has the craft:
+*Moved*, in millimetres:
 
-| loading | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Kerbin, on the grass, without this fix | +37.766 mm | +11.618 mm | +73.166 mm | +43.310 mm | −16.362 mm | +16.911 mm |
-| Kerbin, on the grass, with this fix | +29.336 mm | +29.328 mm | +29.390 mm | +29.404 mm | +29.384 mm | +29.329 mm |
-| Kerbin, on the runway, without this fix | −1.136 mm | −13.077 mm | +52.109 mm | +11.705 mm | −64.696 mm | +7.102 mm |
-| Kerbin, on the runway, with this fix | +6.332 mm | +6.166 mm | +6.296 mm | +6.125 mm | +6.184 mm | +6.123 mm |
-| Mun, on the ground, without this fix | −80.543 mm | −62.243 mm | −58.011 mm | −71.268 mm | −54.641 mm | −59.333 mm |
-| Mun, on the ground, with this fix | −68.146 mm | −68.153 mm | −68.168 mm | −68.205 mm | −68.169 mm | −68.155 mm |
-| Mun, on the Kerbal Konstructs runway, without this fix | −10.921 mm | −28.604 mm | −12.124 mm | −20.670 mm | −11.045 mm | −17.701 mm |
-| Mun, on the Kerbal Konstructs runway, with this fix | **−3.709 mm** | −25.041 mm | −25.029 mm | −25.030 mm | −25.024 mm | −25.029 mm |
+| load | on the grass | on the runway |
+|---|---|---|
+| 1 | none *(exploded)* | +33.119 |
+| 2 | -26.452 | +4.877 |
+| 3 | +65.681 | +49.587 |
+| 4 | +21.323 | +40.744 |
+| 5 | -82.099 | -59.630 |
+| 6 | +34.488 | -25.028 |
 
-**On a runway, with this fix**, in that same install, on those same saves, with this fix as the only
-difference. The sessions are logged in [`runway-fix.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-fix.log.gz) and
-[`runway-mun-kk-fix.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk-fix.log.gz), with what the script printed and every
-line it recorded beside them. *On rails* still reads the same height, within three thousandths of a
-millimetre.
+The ground under each craft, in millimetres:
 
-On Kerbin, on the runway of the KSC:
+| load | *Ground under craft*, on the grass | *Ground under craft*, on the runway | **step** |
+|---|---|---|---|
+| 1 | 64,937.920 *(exploded)* | 69,113.828 | +4,175.908 *(left out)* |
+| 2 | 64,756.697 | 69,085.477 | +4,328.780 |
+| 3 | 64,848.998 | 69,130.214 | +4,281.216 |
+| 4 | 64,804.644 | 69,121.280 | +4,316.636 |
+| 5 | 64,701.218 | 69,020.903 | +4,319.685 |
+| 6 | 64,817.877 | 69,055.729 | +4,237.853 |
+| **lowest to highest** | **147.780 mm** | **109.311 mm** | **90.927 mm** |
 
-![Six loadings on Kerbin with this fix, read by Diag LandedVessel: the craft on the grass, then the craft on the runway](../imgs/checking/loading/landed-vessel/six-loads-fix.jpg)
+| the height KSP computes | on the grass | on the runway |
+|---|---|---|
+| lowest to highest | 0.000 mm | 0.000 mm |
 
-On the Mun, on a runway placed by Kerbal Konstructs:
+KSP hands both craft back at the same place at every load, to a thousandth of a millimetre, and the height it
+computes under them does not move. The ground and the deck come back somewhere else every time, and not together:
+the step between the deck and the grass beside it changes by 90.927 mm, one and a half steps of a float there
+(62.5 mm). At the first load, the ground came back far enough inside the craft on the grass to throw it: its tank
+exploded, and what the instruments read after is the pod alone, a craft of its own, left out of the spreads.
 
-![Six loadings on the Mun with this fix, read by Diag LandedVessel: the craft on the ground, then the craft on the runway placed by Kerbal Konstructs](../imgs/checking/loading/landed-vessel/six-loads-mun-kk-fix.jpg)
+### The Mun, a runway placed by Kerbal Konstructs
 
-On Kerbin, the craft on the grass comes to rest across a spread of 89.5 mm without this fix, and
-0.076 mm with it; the craft on the runway, 116.8 mm without it, and 0.208 mm with it; the step between
-the two, 38.5 mm without it, 0.274 mm with it. On the Mun, the craft on the ground, 25.9 mm without this
-fix, and 0.059 mm with it; the craft on the runway, 17.7 mm without it; with it, 0.017 mm from the second
-loading to the sixth, the first loading apart.
+*Settled*, in millimetres:
 
-## The deck of a runway
+| load | *Settled*, on the ground | *Settled*, on the Kerbal Konstructs runway | **step** |
+|---|---|---|---|
+| 1 | 204,123,873.627 | 204,123,071.966 | -801.661 |
+| 2 | 204,123,876.010 | 204,123,068.300 | -807.710 |
+| 3 | 204,123,869.186 | 204,123,051.433 | -817.753 |
+| 4 | 204,123,886.361 | 204,123,054.656 | -831.705 |
+| 5 | 204,123,871.610 | 204,123,046.031 | -825.579 |
+| 6 | 204,123,873.357 | 204,123,064.053 | -809.304 |
+| **lowest to highest** | **17.175 mm** | **25.934 mm** | **30.044 mm** |
+| **the same, from load 2** | **17.175 mm** | **22.269 mm** | **23.995 mm** |
 
-**On a runway, and on the ground beside it, on stock.** The same sessions as for the craft; the odd
-lines under the craft on the ground, the even lines under the craft on the runway.
+*On rails*:
 
-On Kerbin, on the runway of the KSC:
+| craft | *On rails*, first load | float step there | spread of *On rails* |
+|---|---|---|---|
+| on the ground | 204,123,943.055 | 15.6 mm | 0.000 mm |
+| on the Kerbal Konstructs runway | 204,123,075.687 | 15.6 mm | 0.000 mm |
 
-![Six loadings on Kerbin without this fix, read by Diag TerrainHeight: the ground under the craft on the grass, then under the craft on the runway](../imgs/checking/loading/terrain-height/six-loads-stock.png)
+*Moved*, in millimetres:
 
-On the Mun, on a runway placed by Kerbal Konstructs:
+| load | on the ground | on the Kerbal Konstructs runway |
+|---|---|---|
+| 1 | -69.428 | -3.721 |
+| 2 | -67.045 | -7.387 |
+| 3 | -73.869 | -24.254 |
+| 4 | -56.694 | -21.031 |
+| 5 | -71.445 | -29.656 |
+| 6 | -69.698 | -11.634 |
 
-![Six loadings on the Mun without this fix, read by Diag TerrainHeight: the ground under the craft on the ground, then under the craft on the runway placed by Kerbal Konstructs](../imgs/checking/loading/terrain-height/six-loads-mun-kk-stock.png)
+The ground under each craft, in millimetres:
 
-The height KSP computes reads the same under each craft at every loading: 64,784.990 mm on the grass of
-Kerbin and 64,785.047 mm under its runway; on the Mun, 4,123,942.923 to 4,123,942.950 mm under the
-ground and 4,121,155.656 or .657 mm under the runway. On a runway, the ray meets the deck, above that
-height: on the Mun, where the ground slopes, the deck stands 1.6 m above the terrain KSP computes under
-it, and the ground the ray meets beside it 0.4 m below. *Ground under craft*:
+| load | *Ground under craft*, on the ground | *Ground under craft*, on the Kerbal Konstructs runway | **step** |
+|---|---|---|---|
+| 1 | 4,123,560.669 | 4,122,759.479 | -801.191 |
+| 2 | 4,123,562.974 | 4,122,755.828 | -807.146 |
+| 3 | 4,123,556.172 | 4,122,738.939 | -817.233 |
+| 4 | 4,123,573.390 | 4,122,742.156 | -831.234 |
+| 5 | 4,123,558.624 | 4,122,733.554 | -825.071 |
+| 6 | 4,123,560.372 | 4,122,751.564 | -808.809 |
+| **lowest to highest** | **17.218 mm** | **25.925 mm** | **30.043 mm** |
+| **the same, from load 2** | **17.218 mm** | **22.275 mm** | **24.088 mm** |
 
-| loading | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Kerbin, on the grass, without this fix | 64,791.881 mm | 64,765.674 mm | 64,827.271 mm | 64,797.291 mm | 64,737.747 mm | 64,771.056 mm |
-| Kerbin, on the grass, with this fix | 64,783.375 mm | 64,783.378 mm | 64,783.366 mm | 64,783.377 mm | 64,783.377 mm | 64,783.379 mm |
-| Kerbin, on the runway, without this fix | 69,073.344 mm | 69,061.464 mm | 69,126.356 mm | 69,086.255 mm | 69,009.807 mm | 69,081.451 mm |
-| Kerbin, on the runway, with this fix | 69,080.712 mm | 69,080.574 mm | 69,080.738 mm | 69,080.561 mm | 69,080.690 mm | 69,080.586 mm |
-| Mun, on the ground, without this fix | 4,123,549.481 mm | 4,123,567.818 mm | 4,123,572.074 mm | 4,123,558.788 mm | 4,123,575.467 mm | 4,123,570.767 mm |
-| Mun, on the ground, with this fix | 4,123,561.868 mm | 4,123,561.869 mm | 4,123,561.856 mm | 4,123,561.835 mm | 4,123,561.858 mm | 4,123,561.856 mm |
-| Mun, on the Kerbal Konstructs runway, without this fix | 4,122,756.005 mm | 4,122,738.290 mm | 4,122,754.787 mm | 4,122,746.229 mm | 4,122,755.879 mm | 4,122,749.210 mm |
-| Mun, on the Kerbal Konstructs runway, with this fix | **4,122,763.202 mm** | 4,122,741.863 mm | 4,122,741.872 mm | 4,122,741.879 mm | 4,122,741.878 mm | 4,122,741.874 mm |
+| the height KSP computes | on the ground | on the Kerbal Konstructs runway |
+|---|---|---|
+| lowest to highest | 0.025 mm | 0.057 mm |
 
-**On a runway, with this fix**, in that same install, the same sessions. The height KSP computes reads
-the same digits as on stock.
+The colliders of the statics near the craft flown, on at some readings only:
 
-On Kerbin, on the runway of the KSC:
+| load | craft flown | colliders on | not on at every reading |
+|---|---|---|---|
+| 1 | on the ground | 4 | Section2/Section2_Mesh, Section3/Section3_Mesh |
+| 1 | on the Kerbal Konstructs runway | 5 | Section2/Section2_Mesh, Section3/Section3_Mesh |
+| 2 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 2 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 3 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 3 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 4 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 4 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 5 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 5 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 6 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 6 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
 
-![Six loadings on Kerbin with this fix, read by Diag TerrainHeight: the ground under the craft on the grass, then under the craft on the runway](../imgs/checking/loading/terrain-height/six-loads-fix.jpg)
+The runway placed by Kerbal Konstructs does the same as the KSC's: the step between its deck and the ground beside it
+changes by 30.043 mm, about two steps of a float there (15.6 mm). The craft on the ground is handed back 68 mm
+higher than where the save puts it: it does not skip KSP's own pass that sets a landed craft onto the height KSP
+computes as it is loaded, and that height lies above the collision surface of the terrain; it then falls by as much.
 
-On the Mun, on a runway placed by Kerbal Konstructs:
+At the first load of the session, two sections of the deck, `Section2_Mesh` and `Section3_Mesh`, have their collider
+on; from the second load on, they are off. On stock that first load does not stand apart: the deck comes back
+3.7 mm above the highest of the five others, a fraction of the 22.3 mm they spread over.
 
-![Six loadings on the Mun with this fix, read by Diag TerrainHeight: the ground under the craft on the ground, then under the craft on the runway placed by Kerbal Konstructs](../imgs/checking/loading/terrain-height/six-loads-mun-kk-fix.jpg)
+## This fix as installed
 
-On Kerbin, the grass spreads over 89.5 mm without this fix, and 0.013 mm with it; the deck of the runway,
-over 116.5 mm without it, and 0.177 mm with it; the step between the two, over 38.3 mm without it, and
-0.188 mm with it. On the Mun, the ground, over 26.0 mm without this fix, and 0.034 mm with it; the deck,
-over 17.7 mm without it; with it, over 0.015 mm from the second loading to the sixth — and the first
-loading stands 21.3 mm above them, as with Diag LandedVessel.
+### Kerbin, the runway of the KSC
+
+*Settled*, in millimetres:
+
+| load | *Settled*, on the grass | *Settled*, on the runway | **step** |
+|---|---|---|---|
+| 1 | 600,065,095.949 | 600,069,393.205 | +4,297.255 |
+| 2 | 600,065,095.915 | 600,069,393.282 | +4,297.367 |
+| 3 | 600,065,095.938 | 600,069,393.343 | +4,297.404 |
+| 4 | 600,065,095.893 | 600,069,393.205 | +4,297.312 |
+| 5 | 600,065,096.015 | 600,069,393.336 | +4,297.321 |
+| 6 | 600,065,095.895 | 600,069,393.221 | +4,297.325 |
+| **lowest to highest** | **0.122 mm** | **0.138 mm** | **0.149 mm** |
+
+*On rails*:
+
+| craft | *On rails*, first load | float step there | spread of *On rails* |
+|---|---|---|---|
+| on the grass | 600,065,095.935 | 62.5 mm | 0.000 mm |
+| on the runway | 600,069,393.308 | 62.5 mm | 0.000 mm |
+
+*Moved*, in millimetres:
+
+| load | on the grass | on the runway |
+|---|---|---|
+| 1 | +0.014 | -0.103 |
+| 2 | -0.020 | -0.026 |
+| 3 | +0.003 | +0.035 |
+| 4 | -0.042 | -0.103 |
+| 5 | +0.080 | +0.028 |
+| 6 | -0.040 | -0.087 |
+
+The ground under each craft, in millimetres:
+
+| load | *Ground under craft*, on the grass | *Ground under craft*, on the runway | **step** |
+|---|---|---|---|
+| 1 | 64,783.391 | 69,080.672 | +4,297.281 |
+| 2 | 64,783.389 | 69,080.658 | +4,297.270 |
+| 3 | 64,783.367 | 69,080.681 | +4,297.314 |
+| 4 | 64,783.356 | 69,080.622 | +4,297.266 |
+| 5 | 64,783.384 | 69,080.801 | +4,297.417 |
+| 6 | 64,783.391 | 69,080.524 | +4,297.133 |
+| **lowest to highest** | **0.036 mm** | **0.277 mm** | **0.285 mm** |
+
+| the height KSP computes | on the grass | on the runway |
+|---|---|---|
+| lowest to highest | 0.000 mm | 0.000 mm |
+
+The deck of the runway comes back within 0.277 mm, the grass within 0.036 mm, and the step between them
+within 0.285 mm. Both craft come to rest within 0.138 mm of where they rested at the other loads.
+
+### The Mun, a runway placed by Kerbal Konstructs
+
+*Settled*, in millimetres:
+
+| load | *Settled*, on the ground | *Settled*, on the Kerbal Konstructs runway | **step** |
+|---|---|---|---|
+| 1 | 204,123,874.783 | 204,123,075.692 | -799.091 |
+| 2 | 204,123,874.878 | 204,123,054.365 | -820.513 |
+| 3 | 204,123,874.811 | 204,123,054.340 | -820.471 |
+| 4 | 204,123,874.874 | 204,123,054.362 | -820.512 |
+| 5 | 204,123,874.852 | 204,123,054.357 | -820.495 |
+| 6 | 204,123,874.919 | 204,123,054.349 | -820.570 |
+| **lowest to highest** | **0.136 mm** | **21.353 mm** | **21.480 mm** |
+| **the same, from load 2** | **0.108 mm** | **0.026 mm** | **0.099 mm** |
+
+*On rails*:
+
+| craft | *On rails*, first load | float step there | spread of *On rails* |
+|---|---|---|---|
+| on the ground | 204,123,874.788 | 15.6 mm | 0.000 mm |
+| on the Kerbal Konstructs runway | 204,123,075.687 | 15.6 mm | 0.000 mm |
+
+*Moved*, in millimetres:
+
+| load | on the ground | on the Kerbal Konstructs runway |
+|---|---|---|
+| 1 | -0.006 | +0.005 |
+| 2 | +0.090 | -21.322 |
+| 3 | +0.023 | -21.347 |
+| 4 | +0.086 | -21.325 |
+| 5 | +0.063 | -21.330 |
+| 6 | +0.131 | -21.338 |
+
+The ground under each craft, in millimetres:
+
+| load | *Ground under craft*, on the ground | *Ground under craft*, on the Kerbal Konstructs runway | **step** |
+|---|---|---|---|
+| 1 | 4,123,561.842 | 4,122,763.188 | -798.653 |
+| 2 | 4,123,561.829 | 4,122,741.872 | -819.957 |
+| 3 | 4,123,561.844 | 4,122,741.860 | -819.984 |
+| 4 | 4,123,561.822 | 4,122,741.867 | -819.955 |
+| 5 | 4,123,561.845 | 4,122,741.869 | -819.976 |
+| 6 | 4,123,561.811 | 4,122,741.858 | -819.952 |
+| **lowest to highest** | **0.034 mm** | **21.330 mm** | **21.331 mm** |
+| **the same, from load 2** | **0.034 mm** | **0.014 mm** | **0.031 mm** |
+
+| the height KSP computes | on the ground | on the Kerbal Konstructs runway |
+|---|---|---|
+| lowest to highest | 0.010 mm | 0.000 mm |
+
+The colliders of the statics near the craft flown, on at some readings only:
+
+| load | craft flown | colliders on | not on at every reading |
+|---|---|---|---|
+| 1 | on the ground | 4 | Section2/Section2_Mesh, Section3/Section3_Mesh |
+| 1 | on the Kerbal Konstructs runway | 5 | Section2/Section2_Mesh, Section3/Section3_Mesh |
+| 2 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 2 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 3 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 3 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 4 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 4 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 5 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 5 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 6 | on the ground | 2 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+| 6 | on the Kerbal Konstructs runway | 3 | Section2/Section2_Mesh (off), Section3/Section3_Mesh (off) |
+
+From the second load on, the deck comes back within 0.014 mm, the ground within 0.034 mm, and the
+step within 0.031 mm. At the first load, the deck reads 21.3 mm higher, and the craft on the runway rests that
+much higher: the two sections of the deck are still on, as on stock, and the ray meets them first. From the second
+load on they are off, and the craft on the runway falls by 21.3 mm onto the deck's own collider.
 
 ## What the measurements say
 
-**A runway moves on its own, and this fix stops it.** On stock, the step between the deck and the ground
-beside it changes by up to 38.3 mm on Kerbin and 36.1 mm on the Mun from one loading to the next: the
-runway does not follow the ground, it draws a rounding of its own. That is the second culprit, a static
-placed through a float at planet scale — by the game on Kerbin, by Kerbal Konstructs on the Mun. With
-this fix, the deck of the KSC comes back within 0.177 mm, and the step within 0.188 mm.
+**A runway moves on its own, and this fix stops it.** On stock, the step between the deck and the ground beside it
+changes by up to 90.927 mm on Kerbin and 30.043 mm on the Mun from one load to the next: the runway does
+not follow the ground, it draws a rounding of its own. That is the second culprit, a static placed through a float at
+planet scale — by the game on Kerbin, by Kerbal Konstructs on the Mun. With this fix, the deck of the KSC comes back
+within 0.277 mm, and the step within 0.285 mm.
 
 **On the runway, both instruments agree.** The craft on the runway of the KSC comes to rest within
-0.208 mm, the deck under it comes back within 0.177 mm: the craft rests on the deck, and the deck no
-longer moves.
+0.138 mm, the deck under it comes back within 0.277 mm: the craft rests on the deck, and the deck
+no longer moves.
 
-**The runway of the KSC keeps a larger remainder than the grass.** About two tenths of a millimetre on
-the runway, with both instruments; on the grass, a hundredth of a millimetre for the ground, eight
-hundredths for the craft. Where the remainder of the runway comes from is not established yet. It is still several
-hundred times smaller than what stock does.
+**The runway of the KSC keeps a larger remainder than the grass.** A few tenths of a millimetre on the runway, with
+both instruments; on the grass, a few hundredths for the ground. Where the remainder of the runway comes from is not
+established yet. It is still several hundred times smaller than what stock does.
 
-**On the Mun, the first loading reads another surface.** Listing every collider under each craft at each
-loading ([`runway-mun-kk-colliders-fix.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/runway-mun-kk-colliders-fix.log.gz),
-four loadings with this fix): at the first loading of the session, one more collider of the runway is
-active under the craft, a section of the deck, `Section3_Mesh`, 21.3 mm above the deck's own
-`runway_collider`; from the second loading on, it is gone, and the craft rests on `runway_collider`,
-which comes back within eight thousandths of a millimetre at every loading, the first one included. The
-group of Kerbal Konstructs the runway hangs from comes back at the same height every time too, within a
-few micrometres. This is not a rounding, and this fix does not touch it. On stock, the first loading of
-this series does not stand apart from the five others: the deck comes back 0.1 mm above the highest of
-them, inside the spread of the stock draws. Why that section is only there at the first loading is not
-established; on the runway of the KSC on Kerbin, nothing of the kind shows.
+**On the Mun, the first load of a session reads another surface.** Kerbal Konstructs leaves two sections of the deck
+on at the first load and switches them off from the second on, on stock as with this fix: KSP Diag - Colliders lists
+them on, then off, at every series. This is not a rounding, and this fix does not touch it; with this fix, the deck
+comes back within 0.014 mm from the second load on. Why those sections are only on at the first load is not
+established ([Kerbal Konstructs: a section of the runway at the first
+loading](../work-in-progress/kerbal-konstructs/a-section-of-the-runway-at-the-first-loading.md)); on the runway of
+the KSC, nothing of the kind shows.
+
+## Played by a script
+
+The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods, those of other authors at the latest version it
+offers on the day of the run. They change the KSP install the environment variable `KSPDIR` points at (its mods, its
+`settings.cfg`, a game under `saves/`), and ask first: a clean stock install, kept for the tests, is best. They start
+KSP and quit it themselves. In
+[`ksp-auto-tests/ground/statics/automation/`](../../../../ksp-auto-tests/ground/statics/automation/):
+
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox game `statics`, and the saves made by hand put into it | `_setup` | `python setup.py --step 1` |
+| The save of Kerbin saved again with this fix | `_setup` | `python setup.py --step 2` |
+| The save of the Mun saved again with Kerbal Konstructs and this fix | `_setup` | `python setup.py --step 3` |
+| The install: on stock, with this fix, and the same with Kerbal Konstructs | `loading` | `python setup.py --install stock` (or `fix`, `kk-stock`, `kk-fix`) |
+| The protocol, on the same install | `loading` | `python run.py --install stock --log loads-stock.log.gz > loads-stock.txt` |
+
+`run.py` prints a raw log: two sections per load, one per craft, one line per reading of the game. From it and the
+`KSP.log` of the session, `extract.py` writes the tables of this page, and `validate.py --install stock` (or another
+install) checks what this page says of them, one PASS or FAIL per claim: on stock, that the step between the deck and
+the ground spreads over more than a tenth of a float step; with this fix, that the deck, the ground, the step and both
+craft stay within half a millimetre (on the Mun, from the second load on), that no part explodes and that KSP moves no
+craft itself; on the Mun, that two sections of the deck are on at the first load only. Each script tells how to run
+it. On the Mun, the setup of the install also merges the two files of the runway into `GameData`: the save alone does
+not hold it ([The same on the Mun](loading-protocol.md#the-same-on-the-mun-with-a-runway-placed-by-a-mod)).
+
+Steps 2 and 3 of `_setup` make the saves this page loads: each installs this fix (and Kerbal Konstructs on the Mun),
+loads the save made by hand, waits until both craft lie still, records both instruments, saves the game and takes out
+of the save what this fix wrote. It checks what it made, one PASS or FAIL per claim: this fix loaded, both craft at
+rest and moved by less than 200 mm, the save holding both craft landed, and nothing of this fix left in it. The saves
+it makes differ from those published by a fraction of a millimetre: where a craft comes to rest varies a little from
+one load to the next.
+
+The saves, the raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/ground/statics/checking/loading/`](../../../../ksp-auto-tests/ground/statics/checking/loading/):
+
+- the saves made by hand: [`statics-loading-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-kerbin.sfs.zip),
+  [`statics-loading-mun.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-mun.sfs.zip),
+  and the two files of the runway on the Mun, in
+  [`statics-loading-mun/GameData/`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-mun/GameData/KerbalKonstructs/NewInstances/);
+- the saves made again with this fix, which every run loads:
+  [`statics-loading-save-again-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-save-again-kerbin.sfs.zip),
+  [`statics-loading-save-again-mun.sfs.zip`](../../../../ksp-auto-tests/ground/statics/checking/loading/statics-loading-save-again-mun.sfs.zip);
+- saving them again (steps 2 and 3 of `_setup`):
+  [`kerbin-save-again.txt`](../../../../ksp-auto-tests/ground/statics/checking/loading/kerbin-save-again.txt),
+  [`kerbin-save-again.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/kerbin-save-again.log.gz),
+  [`mun-save-again.txt`](../../../../ksp-auto-tests/ground/statics/checking/loading/mun-save-again.txt),
+  [`mun-save-again.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/mun-save-again.log.gz);
+- on stock: [`loads-stock.txt`](../../../../ksp-auto-tests/ground/statics/checking/loading/loads-stock.txt),
+  [`loads-stock.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/loads-stock.log.gz);
+- this fix as installed: [`loads-fix.txt`](../../../../ksp-auto-tests/ground/statics/checking/loading/loads-fix.txt),
+  [`loads-fix.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/loads-fix.log.gz);
+- on the Mun, stock: [`loads-kk-stock.txt`](../../../../ksp-auto-tests/ground/statics/checking/loading/loads-kk-stock.txt),
+  [`loads-kk-stock.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/loads-kk-stock.log.gz);
+- on the Mun, this fix as installed: [`loads-kk-fix.txt`](../../../../ksp-auto-tests/ground/statics/checking/loading/loads-kk-fix.txt),
+  [`loads-kk-fix.log.gz`](../../../../ksp-auto-tests/ground/statics/checking/loading/loads-kk-fix.log.gz).

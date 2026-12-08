@@ -61,10 +61,10 @@ ModuleManager, KSP Community Fixes 1.41.1, the instruments and
 not. In each summary, the first figure is without this fix, the second with it.
 
 - **Loading the same save**, six times, two identical craft, one on a runway and one on the ground beside
-  it. On the runway of the KSC, its deck comes back over 116.5 mm, and within 0.177 mm with this fix. The
-  step between the deck and the grass beside it changes by up to 38.3 mm: the runway draws a rounding of
+  it. On the runway of the KSC, its deck comes back over 109.3 mm, and within 0.277 mm with this fix. The
+  step between the deck and the grass beside it changes by up to 90.9 mm: the runway draws a rounding of
   its own, apart from the ground. On the Mun, a runway placed by Kerbal Konstructs does the same, over
-  17.7 mm, and holds within 0.015 mm with this fix from the second loading on.
+  25.9 mm, and holds within 0.014 mm with this fix from the second load on.
 
   **→ Full chapter: [Checking the statics: loading the same save](checking/loading.md)**
 
@@ -238,9 +238,10 @@ at random, from the seed of the game.
 Its statics carry the same defect as the KSC's, and this fix corrects them: measured on a runway it placed
 on the Mun, in [Checking the statics: loading the same save](checking/loading.md).
 
-**A section of the runway at the first loading: planned — seen, not explained.** At the first loading of a
-session, a section of the runway 21.3 mm above the deck is still active under the craft; not a rounding,
-and this fix does not touch it.
+**A section of the runway at the first loading: planned — seen, not explained.** At the first load of a
+session, two sections of the deck have their collider on, the craft on the runway resting on them 21.3 mm
+above the deck; from the second load on they are off. Stock does the same: not a rounding, and this fix
+does not touch it.
 
 **→ Full chapter: [Kerbal Konstructs: a section of the runway at the first loading](work-in-progress/kerbal-konstructs/a-section-of-the-runway-at-the-first-loading.md)**
 

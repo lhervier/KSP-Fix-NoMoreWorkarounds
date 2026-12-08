@@ -45,7 +45,7 @@ They were made by hand, and another can be made the same way:
 2. **Launch the craft** — no anchor, no wheels, no landing legs — **and move it onto bare ground**:
    `Alt+F12 → Cheats → Set Position`, tick *Use middle click to set position*, and middle-click the spot. Not on the
    launchpad nor the runway: they are structures, not ground, and KSP puts them in place its own way
-   ([The craft on a runway](../../statics/checking/loading.md#the-craft-on-a-runway)).
+   ([The craft on a runway](../../statics/checking/loading.md)).
 3. **On a spot where it does not slide.** The ground need not be flat: what counts is that the craft stays put. A craft
    that slides does so slowly, a fraction of a millimetre per second, and *Settled* never stops moving. Turning SAS on
    can be enough to hold it; otherwise, pick another spot. Keep the throttle closed: open, even by a few percent, the

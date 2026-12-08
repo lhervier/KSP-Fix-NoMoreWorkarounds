@@ -7,37 +7,30 @@ Part of [No More Workarounds](../../../README.md#ground), [Ground](../../../docs
 
 ## The runway protocol
 
-The install of [The loading protocol](../terrain/README.md#loading-the-same-save): the six loadings of
-[the runway protocol](../../../docs/ground/statics/checking/loading-protocol.md), played by its script,
-[`run-runway.py`](automation/run-runway.py). Read in
-[Checking the statics: loading the same save](../../../docs/ground/statics/checking/loading.md).
+[Checking the statics: loading the same save](../../../docs/ground/statics/checking/loading.md), played by the scripts
+of [`automation/`](automation), on the model of every page "played by a script": `automation/_setup/setup.py` makes
+the game `statics` and the saves (steps 1 to 3), `automation/loading/` holds `setup.py`, `run.py`, `extract.py` and
+`validate.py`, and `statics.py` what they share. Four installs: `stock` and `fix` (`automation/mods-stock.txt`,
+`mods-fix.txt`) on Kerbin, `kk-stock` and `kk-fix` on the Mun, with Kerbal Konstructs, the two files of its runway
+merged into `GameData`, and KSP Diag - Colliders. The page tells how to run them.
 
-The saves:
+In [`checking/loading/`](checking/loading):
 
-- [`runway-kerbin.sfs.zip`](checking/loading/runway-kerbin.sfs.zip) — two identical craft, one on
-  the grass beside the runway of the KSC and one on the runway, 152 m apart;
-- [`runway-mun-kk.sfs.zip`](checking/loading/runway-mun-kk.sfs.zip) — the same on the Mun: one craft
-  on a runway placed by [Kerbal Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs) 1.12.3 and one
-  on the ground 42 m away. The runway itself is in the two files of
-  [`runway-mun-kk/GameData/KerbalKonstructs/NewInstances/`](checking/loading/runway-mun-kk/GameData/KerbalKonstructs/NewInstances/):
-  copy that `GameData` into the folder of KSP, over its own, before loading the save. Made by
-  [Making the save on the Mun](../../../docs/ground/statics/checking/making-the-mun-save.md).
-
-The logs, without this fix (`-stock`) and with it (`-fix`):
-
-- [`runway-stock.log.gz`](checking/loading/runway-stock.log.gz) and
-  [`runway-fix.log.gz`](checking/loading/runway-fix.log.gz) — on Kerbin, `runway-kerbin.sfs`; what
-  the script printed in [`runway-stock-script.txt`](checking/loading/runway-stock-script.txt)
-  and [`runway-fix-script.txt`](checking/loading/runway-fix-script.txt), and every line it
-  recorded, in both instruments, in [`runway-stock-lines.json`](checking/loading/runway-stock-lines.json)
-  and [`runway-fix-lines.json`](checking/loading/runway-fix-lines.json).
-- [`runway-mun-kk-stock.log.gz`](checking/loading/runway-mun-kk-stock.log.gz) and
-  [`runway-mun-kk-fix.log.gz`](checking/loading/runway-mun-kk-fix.log.gz) — on the Mun,
-  `runway-mun-kk.sfs`, Kerbal Konstructs 1.12.3 added to the install with CustomPreLaunchChecks 1.8.1;
-  what the script printed in [`runway-mun-kk-stock-script.txt`](checking/loading/runway-mun-kk-stock-script.txt)
-  and [`runway-mun-kk-fix-script.txt`](checking/loading/runway-mun-kk-fix-script.txt), and
-  every line it recorded in [`runway-mun-kk-stock-lines.json`](checking/loading/runway-mun-kk-stock-lines.json)
-  and [`runway-mun-kk-fix-lines.json`](checking/loading/runway-mun-kk-fix-lines.json).
+- the saves made by hand: [`statics-loading-kerbin.sfs.zip`](checking/loading/statics-loading-kerbin.sfs.zip), two
+  identical craft, one on the grass beside the runway of the KSC and one on the runway, 152 m apart;
+  [`statics-loading-mun.sfs.zip`](checking/loading/statics-loading-mun.sfs.zip), the same on the Mun, one craft on a
+  runway placed by [Kerbal Konstructs](https://github.com/KSP-RO/Kerbal-Konstructs) and one on the ground 42 m away,
+  made by [Making the save on the Mun](../../../docs/ground/statics/checking/making-the-mun-save.md); the runway itself
+  in the two files of
+  [`statics-loading-mun/GameData/KerbalKonstructs/NewInstances/`](checking/loading/statics-loading-mun/GameData/KerbalKonstructs/NewInstances/);
+- the saves made again with this fix, which the runs load:
+  [`statics-loading-save-again-kerbin.sfs.zip`](checking/loading/statics-loading-save-again-kerbin.sfs.zip),
+  [`statics-loading-save-again-mun.sfs.zip`](checking/loading/statics-loading-save-again-mun.sfs.zip), with the raw log
+  and the `KSP.log` of the steps that made them: [`kerbin-save-again.txt`](checking/loading/kerbin-save-again.txt),
+  [`.log.gz`](checking/loading/kerbin-save-again.log.gz), [`mun-save-again.txt`](checking/loading/mun-save-again.txt),
+  [`.log.gz`](checking/loading/mun-save-again.log.gz);
+- the runs, a raw log and a `KSP.log` per install: `loads-stock`, `loads-fix`, `loads-kk-stock`, `loads-kk-fix`
+  (`.txt`, `.log.gz`).
 
 ## The protocol of the runway and the grass while the world moves
 
@@ -237,11 +230,8 @@ warp at 10×. Played again without this fix. Read in
 
 ## On the stock system
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, this fix and one instrument.
+KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and this fix.
 
-- [`runway-mun-kk-colliders-fix.log.gz`](checking/loading/runway-mun-kk-colliders-fix.log.gz) — four loadings of
-  `runway-mun-kk.sfs`, every collider under each craft listed at each loading, with its height above the terrain
-  KSP computes there.
 - [`flight-basics-fix.log.gz`](non-regression/kerbal-konstructs/a-ground-station-opened-in-flight/flight-basics-fix.log.gz) — no instrument, this fix at
   `logLevel = Debug`: KSP started, then *Training → Flight Basics* from the main menu, straight into
   flight on the launchpad, and back to the main menu. Read in
