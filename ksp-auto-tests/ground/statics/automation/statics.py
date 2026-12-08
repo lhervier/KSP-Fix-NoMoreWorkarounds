@@ -130,6 +130,9 @@ GAMEDATA = {"kk-stock": [KK_RUNWAY, KK_LAUNCH_PAD], "kk-fix": [KK_RUNWAY, KK_LAU
 # this module into the game (CAREER_CRAFTS), not by ksptest.Group, which puts craft into its sandbox games alone.
 DESTROYED_BUILDINGS = "destroyed-buildings"
 SAVES[DESTROYED_BUILDINGS] = {"career-stock": [], "career-fix": []}
+# The page of facility levels too: it upgrades the launchpad and the runway of that game, level by level.
+FACILITY_LEVELS = "facility-levels"
+SAVES[FACILITY_LEVELS] = {"career-stock": [], "career-fix": []}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
 
@@ -1676,11 +1679,15 @@ def extract_time_warp_in_flight(raw, log, rover):
 # from it by put_career_game, at _setup and again at each setup of the page: a run spends funds on the repairs of the
 # VAB and leaves a quicksave behind.
 CAREER_SAVE = non_regression("stock", DESTROYED_BUILDINGS, "career-with-the-parts.sfs.zip")
-# The craft of the career game, by the folder of Ships they go into: the fairing dropped onto the VAB and the rocket,
-# built in the VAB, the rover in the SPH, which the page enters while the VAB is out of use.
-CAREER_CRAFTS = {"VAB": [non_regression("stock", DESTROYED_BUILDINGS, "VAB-Fairing.craft"),
-                         non_regression("stock", DESTROYED_BUILDINGS, "Diag3-Rocket.craft")],
-                 "SPH": [non_regression("stock", DESTROYED_BUILDINGS, "Diag3-Rover.craft")]}
+# The craft of the career game, by page, then by the folder of Ships they go into. Destroyed buildings: the fairing
+# dropped onto the VAB and the rocket, built in the VAB, the rover in the SPH, which the page enters while the VAB is
+# out of use. Facility levels: the same rocket and rover, its own copies, launched onto the launchpad and the runway.
+# Every page's craft go into the game, the copies of a craft over one another.
+CAREER_CRAFTS = {DESTROYED_BUILDINGS: {"VAB": [non_regression("stock", DESTROYED_BUILDINGS, "VAB-Fairing.craft"),
+                                               non_regression("stock", DESTROYED_BUILDINGS, "Diag3-Rocket.craft")],
+                                       "SPH": [non_regression("stock", DESTROYED_BUILDINGS, "Diag3-Rover.craft")]},
+                 FACILITY_LEVELS: {"VAB": [non_regression("stock", FACILITY_LEVELS, "Diag3-Rocket.craft")],
+                                   "SPH": [non_regression("stock", FACILITY_LEVELS, "Diag3-Rover.craft")]}}
 
 
 def put_career_game(ksp, folder=CAREER_GAME, again=False):
@@ -1699,12 +1706,13 @@ def put_career_game(ksp, folder=CAREER_GAME, again=False):
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(text)
         ksptest.say("game %s %s" % (folder, "written anew" if again else "created"))
-    for ships, crafts in CAREER_CRAFTS.items():
-        target = os.path.join(ksp, "saves", folder, "Ships", ships)
-        os.makedirs(target, exist_ok=True)
-        for craft in crafts:
-            shutil.copyfile(craft, os.path.join(target, os.path.basename(craft)))
-            ksptest.say("craft %s put into %s/Ships/%s" % (os.path.basename(craft), folder, ships))
+    for page in CAREER_CRAFTS.values():
+        for ships, crafts in page.items():
+            target = os.path.join(ksp, "saves", folder, "Ships", ships)
+            os.makedirs(target, exist_ok=True)
+            for craft in crafts:
+                shutil.copyfile(craft, os.path.join(target, os.path.basename(craft)))
+                ksptest.say("craft %s put into %s/Ships/%s" % (os.path.basename(craft), folder, ships))
 
 
 def setup_career_page(description, page):
@@ -2195,3 +2203,238 @@ def extract_destroyed_buildings(raw, log):
         [l["section"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("situation") or "none",
          "—" if l["rest"] is None else l["rest"], mm3(difference(l)), "none" if l["digits"] is None else l["digits"],
          vab_word(l["vab"])] for l in arrivals]))
+
+
+# --- Facility levels ---------------------------------------------------------------------------------------------
+
+# The facilities launched onto, in the order the protocol plays them at each level: the facility as facility_menu
+# names it, as the page names it, the building the craft is built in, the craft, and its site for launch_vessel.
+LEVEL_SITES = [("LaunchPad", "launchpad", "VAB", "the rocket", "VAB/Diag3-Rocket.craft"),
+               ("Runway", "runway", "SPH", "the rover", "SPH/Diag3-Rover.craft")]
+LEVELS = (1, 2, 3)
+# The arrivals of each craft at each level, in order: launched from its building, reverted to launch twice, and loaded
+# again from a quicksave.
+LEVEL_ARRIVALS = ("launched", "reverted to launch (1)", "reverted to launch (2)", "quickloaded")
+LEVELS_QUICKSAVE = "statics-facility-levels-quicksave"
+
+
+def level_title(level, what):
+    """The title of a section of the raw log: "level 2, the rover quickloaded"."""
+    return "level %d, %s" % (level, what)
+
+
+def level_sections():
+    """The sections of the raw log, in order: (title, level, the facility the craft stands on as the page names it, or
+    None, and the arrival, or None)."""
+    found = []
+    for level in LEVELS:
+        found.append((level_title(level, "the menus"), level, None, None))
+        for _, on, _, craft, _ in LEVEL_SITES:
+            for arrival in LEVEL_ARRIVALS:
+                found.append((level_title(level, "%s %s" % (craft, arrival)), level, on, arrival))
+    return found
+
+
+def play_facility_levels(options):
+    """Plays the protocol of facility levels: opens the career game of the install at the space centre; then, at each
+    level of the launchpad and the runway, from the first: from the second on, upgrades both from their menus, as
+    their Upgrade button does, and reads the menus of both ("level n, the menus"); enters the VAB, launches
+    Diag3-Rocket onto the launchpad ("level n, the rocket launched"), reverts to launch twice ("... reverted to launch
+    (1)", "(2)"), saves the game and loads it again, as F5 and F9 do ("... quickloaded"), and recovers it; the same
+    with Diag3-Rover from the SPH onto the runway, its brakes put on at once and after each revert.
+
+    A reading, at each arrival: once the craft lies still (two minutes at most, read all the same after that, the raw
+    log saying so) and the digits of KSP Diag - Terrain Height have stopped moving, it records the launchpad or the
+    runway under it, then its situation (the entry "vessel")."""
+    def reading():
+        rest_or_note()
+        ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+        ksptest.read("terrainheight_record")
+        state = ksptest.call("get_state")
+        vessel = state["vessel"]
+        ksptest.entry("vessel", {"ut": state["ut"], "name": vessel.get("name"), "situation": vessel.get("situation"),
+                                 "latitude": vessel.get("latitude"), "longitude": vessel.get("longitude")})
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.entry("protocol", {"install": options.install, "levels": list(LEVELS)})
+    ksptest.call("open_game", folder=folder)
+    close_dialogs()
+    cleared = False
+    for level in LEVELS:
+        ksptest.section(level_title(level, "the menus"))
+        if level > 1:
+            for facility, _, _, _, _ in LEVEL_SITES:
+                ksptest.read("facility_menu", facility=facility, button="Upgrade")
+                close_dialogs(dialogs_only=False)
+        for facility, _, _, _, _ in LEVEL_SITES:
+            ksptest.read("facility_menu", facility=facility)
+            close_dialogs(dialogs_only=False)
+        for facility, _, building, craft, path in LEVEL_SITES:
+            rover = facility == "Runway"
+            for arrival in LEVEL_ARRIVALS:
+                ksptest.section(level_title(level, "%s %s" % (craft, arrival)))
+                if arrival == "launched":
+                    ksptest.read("open_facility", facility=building)
+                    close_dialogs()
+                    ksptest.read("launch_vessel", craft=path, site=facility)
+                    ksptest.hide_diag_windows()
+                    if not cleared:
+                        ksptest.call("terrainheight_clear")
+                        cleared = True
+                elif arrival == "quickloaded":
+                    ksptest.save_game(folder, LEVELS_QUICKSAVE)
+                    ksptest.read("load_save", folder=folder, save=LEVELS_QUICKSAVE)
+                else:
+                    ksptest.read("revert_to_launch")
+                # The brakes of the rover, off as it is launched and after each revert; the quicksave keeps them on.
+                if rover and arrival != "quickloaded":
+                    ksptest.read("set_controls", brakes=True)
+                reading()
+            # Recovered before the next launch, or the upgrade: the Upgrade button asks first when a craft stands on
+            # the facility.
+            ksptest.read("recover_vessel")
+            close_dialogs(dialogs_only=False)
+    ksptest.finish(options)
+
+
+def levels_lines(raw):
+    """The sections of the facility levels protocol, in order, and the flights the run entered. Each section: a dict
+    with section, level, on, arrival (see level_sections), ground (the record), vessel, digits, rest (seconds, or "not
+    at rest"), menus ([(facility, button or None, answer)]) and recovered. Each flight, in the order the run entered
+    them (a launch, a revert, a quickload): its section."""
+    known = {title: (level, on, arrival) for title, level, on, arrival in level_sections()}
+    found, flights = [], []
+    for title, entries in ksptest.parse_log(raw):
+        if title not in known:
+            continue
+        level, on, arrival = known[title]
+        line = {"section": title, "level": level, "on": on, "arrival": arrival, "ground": None, "vessel": None,
+                "digits": None, "rest": None, "menus": [], "recovered": None}
+        for e in entries:
+            data = e["data"] if e["data"] is not None else {}
+            if e["source"] in ("launch_vessel", "revert_to_launch", "load_save"):
+                flights.append(title)
+            elif e["source"] == "terrainheight_record":
+                line["ground"] = data
+            elif e["source"] == "vessel":
+                line["vessel"] = data
+            elif e["source"] == "digits":
+                line["digits"] = data.get("terrainheight")
+            elif e["source"] == "rest":
+                line["rest"] = "not at rest" if data.get("timeout") else data.get("seconds")
+            elif e["source"] == "facility_menu":
+                args = e["args"] or {}
+                line["menus"].append((args.get("facility"), args.get("button"), data))
+            elif e["source"] == "recover_vessel":
+                line["recovered"] = data
+        found.append(line)
+    return found, flights
+
+
+def level_menu_cell(answer):
+    """What the menu of a facility says of its level: "level 2 of 3, upgrade 28,200 funds"."""
+    if not isinstance(answer, dict) or "level" not in answer:
+        return "not read"
+    text = "level %d of %d" % (answer["level"], answer["levels"])
+    if answer["level"] < answer["levels"] and answer.get("upgradeCost") is not None:
+        text += ", upgrade %s funds" % format(answer["upgradeCost"], ",.0f")
+    return text
+
+
+def extract_facility_levels(raw, log):
+    """Prints the Markdown of the facility levels protocol, from the raw log of play_facility_levels and the KSP.log
+    of its session. First the tables the page shows: the menus of the launchpad and the runway at each level; the
+    launchpad or the runway under the craft at each arrival (Difference, the collision surface minus the height KSP
+    computes, in millimetres); the spread on each, level by level. Then a section the page does not show, for the
+    non-regression tests only: what KSP.log says, flight by flight, its errors, and each reading as it was read."""
+    found, entered = levels_lines(raw)
+
+    def difference(l):
+        a, b = value(l["ground"], "CollisionSurfaceMm"), value(l["ground"], "ComputedTerrainMm")
+        return None if a is None or b is None else a - b
+
+    print("## The menus")
+    print()
+    rows = []
+    for level in LEVELS:
+        menus = next((l["menus"] for l in found if l["level"] == level and l["on"] is None), [])
+        upgrades = {f: a for f, b, a in menus if b == "Upgrade"}
+        read = {f: a for f, b, a in menus if b is None}
+        funds = (read.get("Runway") or {}).get("funds")
+        rows.append([level, "upgraded" if upgrades else "—"] +
+                    [level_menu_cell(read.get(facility)) for facility, _, _, _, _ in LEVEL_SITES] +
+                    [format(funds, ",.0f") if funds is not None else "not read"])
+    print(ksptest.table(["level", "from its menu", "the launchpad's menu", "the runway's menu", "funds left"], rows))
+    print()
+
+    arrivals = [l for l in found if l["on"]]
+    print("## The arrivals (mm)")
+    print()
+    print(ksptest.table(["level", "on", "arrival", "*Difference*"], [
+        [l["level"], l["on"], l["arrival"], mm3(difference(l))] for l in arrivals]))
+    print()
+
+    print("## Over the arrivals")
+    print()
+    rows = []
+    for _, on, _, _, _ in LEVEL_SITES:
+        for level in LEVELS:
+            values = [difference(l) for l in arrivals if l["on"] == on and l["level"] == level]
+            values = [v for v in values if v is not None]
+            rows.append([on, level, len(values), mm3(min(values)) if values else "none",
+                         mm3(max(values)) if values else "none", "%.3f mm" % spread(values) if values else "none"])
+    print(ksptest.table(["on", "level", "arrivals", "*Difference*, lowest", "*Difference*, highest", "spread"], rows))
+    print()
+    computed = sorted({value(l["ground"], "ComputedTerrainMm") for l in arrivals if l["ground"]})
+    distance = KERBIN_RADIUS_M * 1000.0 + computed[0] if computed else None
+    print(ksptest.table(["what", "value"], [
+        ["distance to the centre", "%s km" % format(distance / 1e6, ",.1f") if distance else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(distance) if distance else "none"]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    faults, quitting = faults_before_quitting(log)
+    flights = destroyed_flights(log)
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["Kerbin: statics placed in double precision, first one 'KSC'", len(ksptest.log_lines(log, KERBIN_PLACED))],
+        ["the run quits KSP", len(ksptest.log_lines(log, QUITTING))],
+        ["flights the run entered (launches, reverts, quickloads)", len(entered)],
+        ["flights in KSP.log", len(flights)],
+        ["warnings of the Statics fix", len(ksptest.log_lines(log, STATICS_WARNING))],
+        ["errors, before the run quits KSP", sum(1 for l, _ in faults if l.startswith("[ERR "))],
+        ["exceptions, before the run quits KSP", sum(1 for l, _ in faults if l.startswith("[EXC "))],
+        ["errors and exceptions with this mod in their stack", sum(1 for _, mine in faults if mine)],
+        ["errors and exceptions as KSP quits", quitting]]))
+    print()
+    print("### The KSC, flight by flight")
+    print()
+    # The flights of KSP.log, named after those the raw log entered, in the same order.
+    print(ksptest.table(["flight", "KSC out of its sphere (Debug)", "KSC back under its sphere (Debug)",
+                         "parts exploded"], [
+        [entered[i] if i < len(entered) else "flight %d, not in the raw log" % (i + 1), f["out"], f["back"],
+         f["exploded"]] for i, f in enumerate(flights)]))
+    print()
+    print("### Errors and exceptions before the run quits KSP")
+    print()
+    print(ksptest.table(["line", "this mod in its stack"], [
+        [re.sub(r"^\[(ERR|EXC) [\d:.]+\] ", r"[\1] ", l).replace("|", "\\|")[:200], "yes" if mine else "no"]
+        for l, mine in faults]))
+    print()
+    print("### The menus, as read")
+    print()
+    print(ksptest.table(["section", "facility", "button", "level", "levels", "upgrade cost", "funds"], [
+        [l["section"], f, b or "—", (a or {}).get("level", "not read"), (a or {}).get("levels", "not read"),
+         (a or {}).get("upgradeCost", "—"), (a or {}).get("funds", "not read")]
+        for l in found if l["on"] is None for f, b, a in l["menus"]]))
+    print()
+    print("### Readings")
+    print()
+    print(ksptest.table(["section", "craft", "situation", "rest (s)", "*Difference* (mm)", "digits (s)"], [
+        [l["section"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("situation") or "none",
+         "—" if l["rest"] is None else l["rest"], mm3(difference(l)), "none" if l["digits"] is None else l["digits"]]
+        for l in arrivals]))

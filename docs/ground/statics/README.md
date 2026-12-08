@@ -119,7 +119,7 @@ quickload, and stands again once repaired, as without this fix; the launchpad an
 
 **Facility levels: checked on Kerbin.** Each level of a facility is a model of its own, built below the
 KSC. At each of their three levels, a craft stands on the launchpad and on the runway of that level, as
-without this fix, and stays within 0.24 mm through its arrivals, against up to 174 mm without it.
+without this fix, and stays within 0.226 mm over its arrivals at a level, against 35 to 162 mm without it.
 
 **→ Full chapter: [Facility levels](non-regression/stock/facility-levels.md)**
 

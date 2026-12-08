@@ -11,8 +11,9 @@ The steps, KSP closed at the start of each (a step that plays starts KSP from KS
         pages launch, in Ships/VAB: Diag2-Rover (driving, the runway fix, time warp), Capsule (the launch pad); and the
         game statics-rss of Real Solar System, its persistent.sfs from statics-the-runway-fix-earth (no craft in it
         either), the same craft in Ships/VAB; and the career game statics-career, its persistent.sfs from
-        career-with-the-parts, the craft of destroyed buildings in Ships/VAB (VAB-Fairing, Diag3-Rocket) and Ships/SPH
-        (Diag3-Rover). A game already there is kept, its saves written again. It changes nothing but saves/.
+        career-with-the-parts, the craft of destroyed buildings and facility levels in Ships/VAB (VAB-Fairing,
+        Diag3-Rocket) and Ships/SPH (Diag3-Rover). A game already there is kept, its saves written again. It changes
+        nothing but saves/.
     2   with this mod (../mods-fix.txt): statics-loading-save-again-kerbin, the two craft by the runway of the KSC
         saved again once at rest on this mod's ground, what this mod wrote into the save taken out
         (run-save-again.py)

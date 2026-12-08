@@ -123,28 +123,17 @@ of each run: `career-stock`, `career-fix` (`.txt`, `.log.gz`).
 
 ## The facility levels protocol
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), this fix at
-`logLevel = Debug`,
-and KSP-Util-MCPServer, which plays the test through
-[`automation/run-facility-levels.py`](automation/run-facility-levels.py): a new career at the Custom
-difficulty (the same as [`career-with-the-parts.sfs.zip`](non-regression/stock/destroyed-buildings/career-with-the-parts.sfs.zip)), `Diag3-Rocket.craft` launched onto the launchpad and `Diag3-Rover.craft` onto the runway, four
-arrivals on each at each of their three levels. Played again without this fix. Read in
-[Facility levels](../../../docs/ground/statics/non-regression/stock/facility-levels.md).
-
-- [`facility-levels-kerbin-fix.log.gz`](non-regression/stock/facility-levels/facility-levels-kerbin-fix.log.gz) and
-  [`facility-levels-kerbin-without-this-mod.log.gz`](non-regression/stock/facility-levels/facility-levels-kerbin-without-this-mod.log.gz);
-  what the script printed in
-  [`facility-levels-kerbin-fix-script.txt`](non-regression/stock/facility-levels/facility-levels-kerbin-fix-script.txt) and
-  [`facility-levels-kerbin-without-this-mod-script.txt`](non-regression/stock/facility-levels/facility-levels-kerbin-without-this-mod-script.txt),
-  every line of Diag Terrain Height in
-  [`facility-levels-kerbin-fix-readings.json`](non-regression/stock/facility-levels/facility-levels-kerbin-fix-readings.json) and
-  [`facility-levels-kerbin-without-this-mod-readings.json`](non-regression/stock/facility-levels/facility-levels-kerbin-without-this-mod-readings.json),
-  and the screenshots of its table, every twelve arrivals, in
-  [`facility-levels-kerbin-fix-table-1.jpg`](non-regression/stock/facility-levels/facility-levels-kerbin-fix-table-1.jpg),
-  [`facility-levels-kerbin-fix-table-2.jpg`](non-regression/stock/facility-levels/facility-levels-kerbin-fix-table-2.jpg),
-  [`facility-levels-kerbin-without-this-mod-table-1.jpg`](non-regression/stock/facility-levels/facility-levels-kerbin-without-this-mod-table-1.jpg) and
-  [`facility-levels-kerbin-without-this-mod-table-2.jpg`](non-regression/stock/facility-levels/facility-levels-kerbin-without-this-mod-table-2.jpg).
+[Facility levels](../../../docs/ground/statics/non-regression/stock/facility-levels.md), played by the scripts of
+[`automation/facility-levels/`](automation/facility-levels), on `career-stock` and `career-fix`, in the career game
+`statics-career` of [destroyed buildings](#the-destroyed-buildings-protocol), the launchpad and the runway at their
+first level; [`Diag3-Rocket.craft`](non-regression/stock/facility-levels/Diag3-Rocket.craft) in its `Ships/VAB` and
+[`Diag3-Rover.craft`](non-regression/stock/facility-levels/Diag3-Rover.craft) in its `Ships/SPH`; the `setup.py` of the
+page writes its `persistent.sfs` anew, and on `career-fix` sets the Statics fix at `logLevel = Debug`, so that
+`KSP.log` says when the KSC goes out of its sphere and back under it. At each of the three levels, the second and the
+third upgraded from the menus (`facility_menu`), `run.py` launches the rocket onto the launchpad and the rover onto the
+runway, reverts each twice, saves and loads the game again, and recovers it: four arrivals on each facility at each
+level, 24 in all. In [`non-regression/stock/facility-levels/`](non-regression/stock/facility-levels), the raw log and
+the `KSP.log` of each run: `career-stock`, `career-fix` (`.txt`, `.log.gz`).
 
 ## The time warp protocol
 
