@@ -11,6 +11,11 @@ still draws between its sections.** The runway is a static, placed
 like the buildings of the KSC ([The culprit: the statics](../../the-culprit.md)), and this fix
 places it in double while a craft is near ([The fix: the statics](../../the-fix.md)).
 
+**This mod now turns the runway fix off** when the statics fix is on (the `RealSolarSystemCompat` node of
+[the settings](../../../../common/settings.md)): the readings below show why it has nothing left to do, and were
+taken before; the test is to be played again by a script, with the runway fix as released, on its own and turned off
+by this mod.
+
 ## What Real Solar System does
 
 Real Solar System ships a component of its own for the runway of the KSC, `RSSRunwayFix`
@@ -200,6 +205,44 @@ runway, and, by its source, gives it back only when the craft stops being landed
 grass too, 1.5 km from where it started, the rover is still under it. In both sessions, the rover stayed
 on its wheels, and `KSP.log` holds no error from Real Solar System.
 
+### Driving by the runway, without the runway fix
+
+A rover alone on the grass by the north edge of the runway, near its western end, about 65 m north of its
+axis, Real Solar System built without its runway fix, reads a spot on the grass, G, and a spot on the deck, P,
+two or three times each before a move of the floating origin and twice after it, two moves a run. A script
+drives the rover through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) and parks it on
+the same spots to within a few centimetres:
+[`run-driving-runway.py`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/run-driving-runway.py), `--save driving-runway-earth-rss --radius 6371000 --moves 2`,
+from [`driving-runway-earth-rss.sfs.zip`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss.sfs.zip). Across each move, the mean of
+the lines after minus the mean of the lines before, in millimetres:
+
+| | move | the grass, G | the deck, P | the step, P − G | spread at a spot, at most |
+|---|---|---|---|---|---|
+| without this fix | 1 | **−231.864** | **−231.835** | +0.028 | 0.223 |
+| | 2 | **+34.188** | **+33.838** | −0.350 | 0.273 |
+| with this fix | 1 | +0.053 | +0.034 | −0.020 | 0.137 |
+| | 2 | +0.119 | −0.001 | −0.119 | 0.282 |
+
+**Without this fix**, logged in
+[`driving-runway-earth-rss-stock.log.gz`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-stock.log.gz); what the script printed is
+in [`driving-runway-earth-rss-stock-script.txt`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-stock-script.txt), and every line it
+recorded in [`driving-runway-earth-rss-stock-lines.json`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-stock-lines.json). G stood
+475 to 477 m from the origin of the world before each move, and the rover stopped 13 to 16 cm from each spot.
+
+![On Earth, without this fix, the first move, read by Diag TerrainHeight](../../imgs/non-regression/real-solar-system/the-runway-fix/driving-earth-stock-move1-diag2.png)
+
+**With this fix**, logged in
+[`driving-runway-earth-rss-diag2-fix.log.gz`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-diag2-fix.log.gz), what the script
+printed in [`driving-runway-earth-rss-diag2-fix-script.txt`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-diag2-fix-script.txt)
+and every line it recorded in
+[`driving-runway-earth-rss-diag2-fix-lines.json`](../../../../../ksp-auto-tests/ground/statics/non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-diag2-fix-lines.json). Diag
+FloatingOrigin reads a move of 500.0 m, to within three centimetres, on the first line after each.
+
+![On Earth, with this fix, the first move, read by Diag TerrainHeight](../../imgs/non-regression/real-solar-system/the-runway-fix/driving-earth-fix-move1-diag2.jpg)
+
+The other screenshots, read by both instruments, are `driving-earth-*` in
+[`docs/ground/statics/imgs/non-regression/real-solar-system/the-runway-fix/`](../../imgs/non-regression/real-solar-system/the-runway-fix).
+
 ## What the results show
 
 **Without this fix, the runway is not where it is drawn, and not in the same place twice.** Without the
@@ -222,8 +265,8 @@ grass beside it just before and just after each move of the origin, two moves a 
 of the runway and the grass while the world moves of KSP Diag - Terrain Height. Without this fix, the
 deck moves by −231.84 and +33.84 mm, together with the grass: what the runway fix holds the origin
 against. With this fix, the deck moves by 0.034 mm at most, and the grass by 0.119 mm, within the spread
-of the lines taken at the same spot. The readings are in
-[Checking the statics: driving on while the world moves](../../checking/driving.md#by-the-runway-of-the-ksc-at-cape-canaveral).
+of the lines taken at the same spot ([Driving by the runway, without the runway
+fix](#driving-by-the-runway-without-the-runway-fix)).
 For this defect, the hold has nothing left to correct either.
 
 The logs, what the script printed, every line of Diag Terrain Height and the screenshots of its table, for

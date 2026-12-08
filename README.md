@@ -65,7 +65,10 @@ did:
 
 When they are installed, both are patched (the `KopernicusCompat` and `KerbalKonstructsCompat` nodes of the
 settings). Their pages give the small change in each mod's own code that would make the patch unnecessary; it will be
-proposed to them as a pull request if this mod finds its players. The fixes of the ground were tried with Kopernicus,
+proposed to them as a pull request if this mod finds its players. Real Solar System's own runway fix, a workaround
+for a runway that moved under a craft, has nothing left to do with the statics fix: it is turned off (the
+`RealSolarSystemCompat` node; [the runway fix](docs/ground/statics/non-regression/real-solar-system/the-runway-fix.md)).
+The fixes of the ground were tried with Kopernicus,
 Kerbal Konstructs, Real Solar System, Parallax and BurstPQS; other mods were not.
 
 **If you find another mod it breaks, [open an issue](https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/issues)

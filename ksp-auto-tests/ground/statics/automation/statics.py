@@ -5,7 +5,8 @@ KSP Diag - Landed Vessel and KSP Diag - Terrain Height, and their tables when th
 One game, statics, four installs: Kerbin and the runway of the KSC on stock (without this mod) and fix (with it); the
 Mun and a runway placed there by Kerbal Konstructs on kk-stock and kk-fix, the same installs plus Kerbal Konstructs,
 the two files of that runway merged into GameData, and KSP Diag - Colliders, which lists the colliders of the statics
-near the craft.
+near the craft. Then the shifts of the floating origin under a rover driving along the runway of the KSC, read by KSP
+Diag - Terrain Height and KSP Diag - Floating Origin, and their tables.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -55,16 +56,24 @@ LOADING_STARTS = {"kerbin": "statics-loading-kerbin", "mun": "statics-loading-mu
 # The two files of the runway Kerbal Konstructs places on the Mun: not in the save, merged into GameData.
 KK_RUNWAY = os.path.join(checking("loading", "statics-loading-mun"), "GameData")
 
+# The game the driving page launches its rover into: the sandbox save of Kerbin with no craft in it. Another landed
+# craft within reach would keep KSP from moving the floating origin at all (Krakensbane.SafeToEngage).
+DRIVING_GAME = "statics-driving-kerbin"
 # The saves no script makes, by game; the first is a sandbox save, the persistent.sfs of the game is made from it.
-PROVIDED = {GAME: [checking("loading", s + ".sfs.zip") for s in LOADING_STARTS.values()]}
+PROVIDED = {GAME: [checking("driving", DRIVING_GAME + ".sfs.zip")] +
+            [checking("loading", s + ".sfs.zip") for s in LOADING_STARTS.values()]}
 # The saves each page loads, by install: a page is played in these installs alone.
 SAVES = {
     "loading": {"stock": [saved_again(LOADING_STARTS["kerbin"])], "fix": [saved_again(LOADING_STARTS["kerbin"])],
                 "kk-stock": [saved_again(LOADING_STARTS["mun"])], "kk-fix": [saved_again(LOADING_STARTS["mun"])]},
 }
+# The driving page launches a rover onto the runway of the KSC rather than loading a save: it names no save, and is
+# played on stock and fix.
+SAVES["driving"] = {"stock": [], "fix": []}
+LAUNCHED = {"driving": [checking("driving", "Diag2-Rover.craft")]}
 GAMEDATA = {"kk-stock": [KK_RUNWAY], "kk-fix": [KK_RUNWAY]}
 
-GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA)
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
 
 
 def series_of(save):
@@ -422,3 +431,186 @@ def extract_loads(raw, log, versions=()):
                           "none" if r["rest"] is None else r["rest"], "yes" if r["colliders"] is not None else "no",
                           "yes" if r["replaced"] else "no", ", ".join(r["exploded"]) or "—",
                           r["moved by KSP"] or "—"] for r in found]))
+
+
+# --- Driving along the runway ------------------------------------------------------------------------------------
+
+# The radius of Kerbin, to turn the positions of the rover into metres between them.
+KERBIN_RADIUS_M = 600000.0
+# The runway of the KSC runs east from where a craft is launched onto it.
+RUNWAY_HEADING = 90.0
+
+
+def play_shifts(options, craft):
+    """Plays the driving protocol: launches craft (a .craft of Ships/VAB) onto the runway of the KSC, turns on Infinite
+    Electricity, brakes it, and never changes scene again. Then, for each shift of the floating origin (--shifts): line 1, it
+    drives east along the deck until the rover is --before metres from the origin, the last 20 m at a walking pace,
+    waits for the digits of KSP Diag - Terrain Height to stop moving, and records in both instruments, KSP Diag -
+    Terrain Height and KSP Diag - Floating Origin; line 2, it creeps on until the origin shifts, drives back to the spot
+    of line 1 (within --tolerance metres), waits for the digits, and records again. One section per line, "shift <n>
+    line <k>", with the position and the situation of the rover. It never saves the game."""
+
+    def record(shift, line):
+        ksptest.section("shift %d line %d" % (shift, line))
+        ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+        ksptest.read("terrainheight_record")
+        ksptest.read("floatingorigin_record")
+        vessel = ksptest.call("get_state")["vessel"]
+        position = {"latitude": vessel["latitude"], "longitude": vessel["longitude"]}
+        ksptest.entry("position", dict(position, situation=vessel.get("situation")))
+        return position
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.section("launch")
+    # From the space centre, whatever the scene: a craft is launched from there.
+    ksptest.call("open_game", folder=folder)
+    ksptest.read("launch_vessel", craft="VAB/" + os.path.basename(craft), site="Runway")
+    ksptest.read("set_cheats", infinite_electricity=True)
+    ksptest.hide_diag_windows()
+    # The rover is launched with its brakes off, and rolls: a metre east, then the brakes, until it lies still.
+    ksptest.read("drive", heading=RUNWAY_HEADING, speed=1, distance=1)
+    others = [v["name"] for v in ksptest.call("list_vessels") if v["loaded"] and not v["active"]]
+    if others:
+        raise SystemExit("other craft within reach, which keep the origin from moving: %s" % ", ".join(others))
+    ksptest.read("get_floating_origin")
+    for instrument in ("terrainheight", "floatingorigin"):
+        ksptest.call(instrument + "_clear")
+
+    for shift in range(1, options.shifts + 1):
+        # Line 1: east along the deck until the origin, behind the rover, is --before metres away. The last 20 m at a
+        # walking pace: the rover does not stop within a metre from 15 m/s.
+        distance = ksptest.call("get_floating_origin")["distance"]
+        if distance < options.before - 20:
+            ksptest.call("drive", heading=RUNWAY_HEADING, speed=15, distance=options.before - 20 - distance)
+        distance = ksptest.call("get_floating_origin")["distance"]
+        if distance < options.before:
+            ksptest.call("drive", heading=RUNWAY_HEADING, speed=1, distance=options.before - distance)
+        spot = record(shift, 1)
+
+        # Line 2: on until the origin shifts, then back onto the spot of line 1.
+        ksptest.section("shift %d drive" % shift)
+        moved = ksptest.read("drive", heading=RUNWAY_HEADING, speed=1, distance=50, until_shift=True)
+        if moved.get("stoppedBecause") != "shift":
+            raise SystemExit("the origin of the world did not shift")
+        ksptest.read("drive_to", latitude=spot["latitude"], longitude=spot["longitude"], speed=1,
+                     tolerance=options.tolerance)
+        record(shift, 2)
+    ksptest.finish(options)
+
+
+def shift_lines(raw):
+    """The lines of the driving protocol in order: dicts with shift, line, the two records (ground, origin), the
+    position and situation of the rover, and the seconds the digits took to stop moving."""
+    found = []
+    for title, entries in ksptest.parse_log(raw):
+        match = re.match(r"^shift (\d+) line (\d+)$", title or "")
+        if not match:
+            continue
+        line = {"shift": int(match.group(1)), "line": int(match.group(2)), "ground": None, "origin": None,
+                "position": None, "digits": None}
+        for e in entries:
+            if e["source"] == "terrainheight_record":
+                line["ground"] = e["data"]
+            elif e["source"] == "floatingorigin_record":
+                line["origin"] = e["data"]
+            elif e["source"] == "position":
+                line["position"] = e["data"]
+            elif e["source"] == "digits":
+                line["digits"] = e["data"].get("terrainheight")
+        found.append(line)
+    return found
+
+
+def metres_between(a, b, radius=KERBIN_RADIUS_M):
+    """The distance between two positions on the ground, in metres: short enough for a flat map."""
+    if a is None or b is None:
+        return None
+    north = math.radians(b["latitude"] - a["latitude"]) * radius
+    east = math.radians(b["longitude"] - a["longitude"]) * radius * math.cos(math.radians(a["latitude"]))
+    return math.hypot(north, east)
+
+
+def extract_shifts(raw, log):
+    """Prints the Markdown of the shifts of play_shifts, from its raw log and the KSP.log of its session. First the
+    tables the page shows: across each shift of the floating origin, on the same spot of the deck, how much the deck
+    under the rover moved (the collision surface a ray hits), how much the height KSP computes for the ground there
+    changed, and Difference (the first minus the second); then the figures over the series, against the step of a float
+    there. Then a section the page does not show, for the non-regression tests only: what KSP.log says of this mod,
+    and each line of the protocol as Diag FloatingOrigin read it."""
+    found = shift_lines(raw)
+    shifts = sorted({l["shift"] for l in found})
+
+    def at(shift, line):
+        return next((l for l in found if l["shift"] == shift and l["line"] == line), None)
+
+    def collision(l):
+        return value(l and l["ground"], "CollisionSurfaceMm")
+
+    def computed(l):
+        return value(l and l["ground"], "ComputedTerrainMm")
+
+    def difference(l):
+        a, b = collision(l), computed(l)
+        return None if a is None or b is None else a - b
+
+    def origin(l, key):
+        return value(l and l["origin"], key)
+
+    def across(read, s):
+        """How much a reading changed across shift s, from line 1 to line 2, on the same spot."""
+        before, after = read(at(s, 1)), read(at(s, 2))
+        return None if before is None or after is None else after - before
+
+    def apart(s):
+        a, b = at(s, 1), at(s, 2)
+        return metres_between(a and a["position"], b and b["position"])
+
+    def most(read):
+        values = [abs(across(read, s)) for s in shifts if across(read, s) is not None]
+        return max(values) if values else None
+
+    print("## Across each shift (mm)")
+    print()
+    print(ksptest.table(["shift", "the deck", "the height KSP computes", "*Difference*"],
+                        [[s, "**%s**" % mm3(across(collision, s)), mm3(across(computed, s)),
+                          mm3(across(difference, s))] for s in shifts]))
+    print()
+
+    print("## Over the series")
+    print()
+    decks = [abs(across(collision, s)) for s in shifts if across(collision, s) is not None]
+    heights = [collision(l) for l in found if collision(l) is not None]
+    distance = KERBIN_RADIUS_M * 1000.0 + heights[0] if heights else None
+    gaps = [apart(s) for s in shifts if apart(s) is not None]
+
+    def length(v):
+        return "none" if v is None else "%.3f mm" % v
+
+    print(ksptest.table(["what", "value"], [
+        ["distance to the centre", "%s km" % format(distance / 1e6, ",.1f") if distance else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(distance) if distance else "none"],
+        ["the deck, across a shift, at most", length(max(decks) if decks else None)],
+        ["the deck, across a shift, at least", length(min(decks) if decks else None)],
+        ["the height KSP computes, across a shift, at most", length(most(computed))],
+        ["line 2 from the spot of line 1, at most", "%.3f m" % max(gaps) if gaps else "none"]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["Exploded", len(ksptest.log_lines(log, r"\) Exploded!!"))]]))
+    print()
+    print("### Lines")
+    print()
+    print(ksptest.table(["shift", "line", "situation", "*Difference* (mm)", "origin distance (m)", "shifts",
+                         "last shift (m)", "from line 1 (m)", "digits (s)"], [
+        [l["shift"], l["line"], (l["position"] or {}).get("situation") or "none", mm3(difference(l)),
+         "none" if origin(l, "OriginDistance") is None else "%.1f" % origin(l, "OriginDistance"),
+         "none" if origin(l, "Shifts") is None else origin(l, "Shifts"),
+         "none" if origin(l, "LastShift") is None else "%.1f" % origin(l, "LastShift"),
+         "%.3f" % apart(l["shift"]) if l["line"] == 2 and apart(l["shift"]) is not None else "—",
+         "none" if l["digits"] is None else l["digits"]] for l in found]))

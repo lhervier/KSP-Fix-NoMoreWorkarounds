@@ -32,31 +32,14 @@ In [`checking/loading/`](checking/loading):
 - the runs, a raw log and a `KSP.log` per install: `loads-stock`, `loads-fix`, `loads-kk-stock`, `loads-kk-fix`
   (`.txt`, `.log.gz`).
 
-## The protocol of the runway and the grass while the world moves
+## On the runway, while the world moves
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Terrain Height, KSP Diag - Floating
-Origin and KSP-Util-MCPServer, without this fix and with it, at `logLevel = Debug`: the moves of the origin of
-[the protocol of the runway and the grass while the world moves](../../../docs/ground/statics/checking/driving-protocol.md),
-played by its script, [`run-driving-runway.py`](automation/run-driving-runway.py), from
-[`driving-runway-kerbin.sfs.zip`](checking/driving/driving-runway-kerbin.sfs.zip), `Diag2-Rover`
-alone on the grass by the north edge of the runway of the KSC. Read in
-[Checking the statics: driving on while the world moves](../../../docs/ground/statics/checking/driving.md#by-the-runway-of-the-ksc). Earth is under
-[On Real Solar System](#on-real-solar-system).
-
-- [`driving-runway-stock.log.gz`](checking/driving/driving-runway-stock.log.gz) — without this fix,
-  three moves; what the script printed in
-  [`driving-runway-stock-script.txt`](checking/driving/driving-runway-stock-script.txt), and
-  every line it recorded in [`driving-runway-stock-lines.json`](checking/driving/driving-runway-stock-lines.json).
-- [`driving-runway-diag2-fix.log.gz`](checking/driving/driving-runway-diag2-fix.log.gz) — this fix as it is
-  installed; what the script printed in
-  [`driving-runway-diag2-fix-script.txt`](checking/driving/driving-runway-diag2-fix-script.txt), and every
-  line it recorded in [`driving-runway-diag2-fix-lines.json`](checking/driving/driving-runway-diag2-fix-lines.json).
-- [`driving-runway-diag2-fix-terrain-only.log.gz`](checking/driving/driving-runway-diag2-fix-terrain-only.log.gz) —
-  an earlier run, with an earlier version of the script, this mod with `enabled = false` in the `Statics` node; what the
-  script printed in
-  [`driving-runway-diag2-fix-terrain-only-script.txt`](checking/driving/driving-runway-diag2-fix-terrain-only-script.txt),
-  and every line it recorded in
-  [`driving-runway-diag2-fix-terrain-only-lines.json`](checking/driving/driving-runway-diag2-fix-terrain-only-lines.json).
+[Checking the statics: driving on while the world moves](../../../docs/ground/statics/checking/driving.md), played by
+the scripts of [`automation/driving/`](automation/driving), on `stock` and `fix`, with KSP Diag - Floating Origin
+added to both installs. No save: `run.py` launches
+[`Diag2-Rover`](checking/driving/Diag2-Rover.craft) onto the runway of the KSC (`automation/_setup/setup.py`, step 1,
+puts it into the game `statics`). In [`checking/driving/`](checking/driving), the raw log and the `KSP.log` of each
+run: `shifts-stock`, `shifts-fix` (`.txt`, `.log.gz`). Earth is under [On Real Solar System](#on-real-solar-system).
 
 ## The launch pad protocol
 
@@ -322,25 +305,27 @@ a fixed metre, and hold the line where it refused part of Earth's terrain.
   what the script printed in [`runway-earth-rss-as-released-fix-script.txt`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-fix-script.txt), every line of Diag Terrain Height in
   [`runway-earth-rss-as-released-fix-readings.json`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-fix-readings.json), and the screenshots of its table in
   [`runway-earth-rss-as-released-fix-tables/`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-fix-tables/).
-- [`driving-runway-earth-rss-stock.log.gz`](checking/driving/driving-runway-earth-rss-stock.log.gz) — without
+- [`driving-runway-earth-rss-stock.log.gz`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-stock.log.gz) — without
   this fix,
   [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), Diag FloatingOrigin and
   KSP-Util-MCPServer added, Real Solar System built without its runway fix as above: the protocol of the
-  runway and the grass while the world moves, from `driving-runway-earth-rss.sfs`, two moves of the
-  origin; what the script printed in
-  [`driving-runway-earth-rss-stock-script.txt`](checking/driving/driving-runway-earth-rss-stock-script.txt),
+  runway and the grass while the world moves, played by
+  [`run-driving-runway.py`](non-regression/real-solar-system/the-runway-fix/run-driving-runway.py) from
+  [`driving-runway-earth-rss.sfs.zip`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss.sfs.zip),
+  two moves of the origin; what the script printed in
+  [`driving-runway-earth-rss-stock-script.txt`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-stock-script.txt),
   and every line it recorded in
-  [`driving-runway-earth-rss-stock-lines.json`](checking/driving/driving-runway-earth-rss-stock-lines.json).
-  Read in [Checking the statics: driving on while the world moves](../../../docs/ground/statics/checking/driving.md#by-the-runway-of-the-ksc-at-cape-canaveral).
-- [`driving-runway-earth-rss-diag2-fix.log.gz`](checking/driving/driving-runway-earth-rss-diag2-fix.log.gz) — the same with this fix,
+  [`driving-runway-earth-rss-stock-lines.json`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-stock-lines.json).
+  Read in [Real Solar System: the runway fix](../../../docs/ground/statics/non-regression/real-solar-system/the-runway-fix.md#driving-by-the-runway-without-the-runway-fix).
+- [`driving-runway-earth-rss-diag2-fix.log.gz`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-diag2-fix.log.gz) — the same with this fix,
   [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), Diag FloatingOrigin and
   [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added, Real Solar System built without its
   runway fix as above: the protocol of the runway and the grass while the world moves, played by its
   script from `driving-runway-earth-rss.sfs`, two moves of the origin; what the script printed in
-  [`driving-runway-earth-rss-diag2-fix-script.txt`](checking/driving/driving-runway-earth-rss-diag2-fix-script.txt),
+  [`driving-runway-earth-rss-diag2-fix-script.txt`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-diag2-fix-script.txt),
   and every line it recorded in
-  [`driving-runway-earth-rss-diag2-fix-lines.json`](checking/driving/driving-runway-earth-rss-diag2-fix-lines.json).
-  Read in [Checking the statics: driving on while the world moves](../../../docs/ground/statics/checking/driving.md#by-the-runway-of-the-ksc-at-cape-canaveral).
+  [`driving-runway-earth-rss-diag2-fix-lines.json`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-diag2-fix-lines.json).
+  Read in [Real Solar System: the runway fix](../../../docs/ground/statics/non-regression/real-solar-system/the-runway-fix.md#driving-by-the-runway-without-the-runway-fix).
 - [`station-kourou-rss-fix.log.gz`](non-regression/real-solar-system/a-commnet-ground-station/station-kourou-rss-fix.log.gz) —
   [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added: one session, a rover driven by its `drive_to` tool
   in 500 m legs toward the CommNet ground station of Kourou, from 28.86 km to 27.30 km, then

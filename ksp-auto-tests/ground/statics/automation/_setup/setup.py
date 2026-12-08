@@ -6,9 +6,9 @@ the saves a script makes again with this mod, validated.
 
 The steps, KSP closed at the start of each (a step that plays starts KSP from KSPDIR and quits it at its end):
 
-    1   the game statics, its persistent.sfs from statics-loading-kerbin, and the saves made by hand (no script makes
-        them): statics-loading-kerbin, statics-loading-mun. A game already there is kept, its saves written again. It
-        changes nothing but saves/.
+    1   the game statics, its persistent.sfs from statics-driving-kerbin (no craft in it), and the saves made by hand
+        (no script makes them): statics-loading-kerbin, statics-loading-mun; and the rover the driving page launches,
+        Diag2-Rover, in Ships/VAB. A game already there is kept, its saves written again. It changes nothing but saves/.
     2   with this mod (../mods-fix.txt): statics-loading-save-again-kerbin, the two craft by the runway of the KSC
         saved again once at rest on this mod's ground, what this mod wrote into the save taken out
         (run-save-again.py)
@@ -105,7 +105,7 @@ def main():
 
     lines = []
     if 1 in steps:
-        lines.append("the game %s, and its saves" % ", ".join(statics.PROVIDED))
+        lines.append("the game %s, its saves and its craft" % ", ".join(statics.PROVIDED))
     lines += statics.GROUP.describe([PLAYED[s][0] for s in steps if s in PLAYED], options)
     ksptest.confirm(ksp, lines, options.yes)
     if ksptest.ksp_running():

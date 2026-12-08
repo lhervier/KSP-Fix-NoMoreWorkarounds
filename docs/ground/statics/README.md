@@ -20,8 +20,8 @@ checked, what keeps working, what it makes worse, and what is still to check.
 
 It throws crafts into the air, as the ground does, where every launch starts. A craft left on the launchpad
 or on the runway is put back on a deck that is no longer where it was: lower, the craft drops a little;
-higher, it starts inside the deck, and the physics engine pushes it out, upwards. A rover driving by the
-runway finds it at a new height every 500 m, and the step between the runway and the grass beside it is
+higher, it starts inside the deck, and the physics engine pushes it out, upwards. A rover driving on the
+runway finds its deck at a new height every 500 m, and the step between the runway and the grass beside it is
 not the same from one load to the next. The coin toss is told in
 [Why the moving ground matters](../how-ksp-builds-the-ground/README.md#why-the-moving-ground-matters).
 
@@ -68,9 +68,9 @@ not. In each summary, the first figure is without this fix, the second with it.
 
   **→ Full chapter: [Checking the statics: loading the same save](checking/loading.md)**
 
-- **Driving on while the world moves**, by the runway of the KSC: every 500 m, its deck moves with the
-  grass, by up to 54.8 mm on Kerbin and 231.8 mm on Earth. With the terrain fix alone, the grass holds and
-  the deck still moves, by up to 41.6 mm; with this mod as installed, neither does, within 0.07 mm.
+- **Driving on while the world moves**, along the runway of the KSC: every 500 m, the deck under the
+  rover moves on its own, by up to 15.4 mm, the ground KSP computes under it staying put; with this fix,
+  within 0.071 mm.
 
   **→ Full chapter: [Checking the statics: driving on while the world moves](checking/driving.md)**
 

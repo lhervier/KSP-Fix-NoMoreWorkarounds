@@ -2,7 +2,8 @@ namespace com.github.lhervier.ksp.nmw.ground.statics
 {
     /// <summary>
     /// Reads, for the statics fix, the switches of the patches it installs in other mods, each from the node of its
-    /// compatibility (the Settings of compat.kopernicuscompat and compat.kerbalkonstructscompat).
+    /// compatibility (the Settings of compat.kopernicuscompat, compat.kerbalkonstructscompat and
+    /// compat.realsolarsystemcompat).
     /// </summary>
     internal static class ReadSwitch
     {
@@ -16,6 +17,12 @@ namespace com.github.lhervier.ksp.nmw.ground.statics
         {
             compat.kerbalkonstructscompat.Settings.Load();
             return compat.kerbalkonstructscompat.Settings.Enabled;
+        }
+
+        public static bool RealSolarSystem()
+        {
+            compat.realsolarsystemcompat.Settings.Load();
+            return compat.realsolarsystemcompat.Settings.Enabled;
         }
     }
 }

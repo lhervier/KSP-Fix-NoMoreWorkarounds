@@ -5,6 +5,7 @@ using HarmonyLib;
 using UnityEngine;
 using com.github.lhervier.ksp.nmw.compat.kopernicuscompat;
 using com.github.lhervier.ksp.nmw.compat.kerbalkonstructscompat;
+using com.github.lhervier.ksp.nmw.compat.realsolarsystemcompat;
 using com.github.lhervier.ksp.nmw.common.planetframe;
 
 namespace com.github.lhervier.ksp.nmw.ground.statics
@@ -121,6 +122,8 @@ namespace com.github.lhervier.ksp.nmw.ground.statics
                 return;
             }
             _active = true;
+            // Only once the fix is active: its runway fix is what Real Solar System needs without it.
+            RealSolarSystemCompat.Install(harmony, ReadSwitch.RealSolarSystem());
         }
 
         // ==========================================================================
