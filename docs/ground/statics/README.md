@@ -75,8 +75,8 @@ not. In each summary, the first figure is without this fix, the second with it.
   **→ Full chapter: [Checking the statics: driving on while the world moves](checking/driving.md)**
 
 - **Launching from a launch pad of Making History**, the Desert Launch Site, in six sessions of the game:
-  the deck the craft stands on spreads over 592.8 mm, and 0.001 mm with this fix; its feet stand on the
-  ground either way.
+  the deck the craft stands on spreads over 592.8 mm, the launch pad lifting itself in two sessions, and
+  holds to the thousandth of a millimetre with this fix, never lifting itself.
 
   **→ Full chapter: [Checking the culprit: launching from a launch pad of Making History](checking/launch-pad.md)**
 

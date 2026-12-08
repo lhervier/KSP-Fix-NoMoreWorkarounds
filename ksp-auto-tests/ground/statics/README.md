@@ -43,23 +43,13 @@ run: `shifts-stock`, `shifts-fix` (`.txt`, `.log.gz`). Earth is under [On Real S
 
 ## The launch pad protocol
 
-KSP 1.12.5 with the Making History expansion, Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and KSP-Util-MCPServer,
-without this fix and with it: six launches of
-[`Capsule.craft`](checking/launch-pad/Capsule.craft), a Mk1 command pod on an FL-T100 tank,
-from the Desert Launch Site, one session of the game each, by the script of
-[the launch pad protocol](../../../docs/ground/statics/checking/launch-pad-protocol.md),
-[`run-launch-pad.py`](automation/run-launch-pad.py). Read in
-[Launching from a launch pad of Making History](../../../docs/ground/statics/checking/launch-pad.md).
-
-- [`launch-pad-stock-1.log.gz`](checking/launch-pad/launch-pad-stock-1.log.gz), [`launch-pad-stock-2.log.gz`](checking/launch-pad/launch-pad-stock-2.log.gz), [`launch-pad-stock-3.log.gz`](checking/launch-pad/launch-pad-stock-3.log.gz), [`launch-pad-stock-4.log.gz`](checking/launch-pad/launch-pad-stock-4.log.gz), [`launch-pad-stock-5.log.gz`](checking/launch-pad/launch-pad-stock-5.log.gz) and [`launch-pad-stock-6.log.gz`](checking/launch-pad/launch-pad-stock-6.log.gz) — the `KSP.log`
-  of each session without this fix; what the script printed in
-  [`launch-pad-stock-script.txt`](checking/launch-pad/launch-pad-stock-script.txt), and every
-  line it recorded in [`launch-pad-stock-lines.json`](checking/launch-pad/launch-pad-stock-lines.json).
-- [`launch-pad-fix-1.log.gz`](checking/launch-pad/launch-pad-fix-1.log.gz), [`launch-pad-fix-2.log.gz`](checking/launch-pad/launch-pad-fix-2.log.gz), [`launch-pad-fix-3.log.gz`](checking/launch-pad/launch-pad-fix-3.log.gz), [`launch-pad-fix-4.log.gz`](checking/launch-pad/launch-pad-fix-4.log.gz), [`launch-pad-fix-5.log.gz`](checking/launch-pad/launch-pad-fix-5.log.gz) and [`launch-pad-fix-6.log.gz`](checking/launch-pad/launch-pad-fix-6.log.gz) — the same
-  with this fix; what the
-  script printed in [`launch-pad-fix-script.txt`](checking/launch-pad/launch-pad-fix-script.txt), and every line
-  it recorded in [`launch-pad-fix-lines.json`](checking/launch-pad/launch-pad-fix-lines.json).
+[Checking the culprit: launching from a launch pad of Making History](../../../docs/ground/statics/checking/launch-pad.md),
+played by the scripts of [`automation/launch-pad/`](automation/launch-pad), on `stock` and `fix`, in an install with
+the Making History expansion. No save: `run.py` launches [`Capsule.craft`](checking/launch-pad/Capsule.craft), a Mk1
+command pod on an FL-T100 tank, from the Desert Launch Site, in six sessions of KSP, one launch each
+(`automation/_setup/setup.py`, step 1, puts it into the game `statics`). In [`checking/launch-pad/`](checking/launch-pad),
+the raw log of each run and the `KSP.log` of its six sessions, one after the other: `launches-stock`, `launches-fix`
+(`.txt`, `.log.gz`).
 
 ## The altitude where KSP turns the body
 

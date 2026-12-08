@@ -89,7 +89,11 @@ SAVES["driving"] = {"stock": [], "fix": []}
 # The page of the runway fix of Real Solar System launches the same rover onto the runway at Cape Canaveral, and saves
 # the game itself before loading it again: no save of its own is provided.
 SAVES[RUNWAY_FIX] = {"rss-stock": [], "rss-fix": []}
+# The page of the launch pad launches a capsule from the Desert Launch Site of Making History, once in each of several
+# sessions of KSP: no save either.
+SAVES["launch-pad"] = {"stock": [], "fix": []}
 LAUNCHED = {"driving": [checking("driving", "Diag2-Rover.craft")],
+            "launch-pad": [checking("launch-pad", "Capsule.craft")],
             RUNWAY_FIX: [non_regression("real-solar-system", RUNWAY_FIX, "Diag2-Rover.craft")]}
 GAMEDATA = {"kk-stock": [KK_RUNWAY], "kk-fix": [KK_RUNWAY]}
 
@@ -909,3 +913,161 @@ def extract_runway_fix(raw, log):
          "none" if origin(l, "Shifts") is None else origin(l, "Shifts"), spot_gap(l),
          "yes" if l["colliders"] is not None else "no",
          "none" if l["digits"] is None else l["digits"]] for l in found]))
+
+
+# --- A launch pad of Making History ------------------------------------------------------------------------------
+
+LAUNCH_PAD_SITE = "Desert_Launch_Site"
+# What KSP.log says when a launch pad of Making History lifts itself so that its legs are above the ground, as it sets
+# itself on the ground at the first launch from it in a session.
+PAD_LIFTED = r"\[PositionMobileLaunchPad\] Moving City (\S+) Up ([-\d.eE]+) so legs are above ground"
+# The line the run writes into the KSP.log it keeps between two sessions.
+SESSION_MARK = "===== KSP session %d ====="
+
+
+def play_launch_pad(options, craft):
+    """Plays the launch pad protocol: --sessions times, starts KSP from KSPDIR, opens the game of the install at the
+    space centre, sets the time (--ut, then --step seconds later at each session), launches craft (a .craft of
+    Ships/VAB) from the Desert Launch Site, waits three seconds and for the digits of KSP Diag - Terrain Height to stop
+    moving, records the deck under the craft, recovers the craft (so that the game holds no craft at the next session)
+    and quits KSP. One section per session, "session <n>". The KSP.log of every session is kept, one after the other,
+    each after the line SESSION_MARK, in the file --log names: the launch pad sets itself on the ground once in a
+    session, and says so in it."""
+    logs = []
+    folder = GROUP.folder(options)
+
+    def keep_log(ksp):
+        with open(os.path.join(ksp, "KSP.log"), encoding="utf-8", errors="replace") as f:
+            logs.append(f.read())
+
+    def write_logs():
+        if options.log and logs:
+            import gzip
+            opener = gzip.open if options.log.endswith(".gz") else open
+            with opener(options.log, "wt", encoding="utf-8", newline="") as out:
+                for n, text in enumerate(logs, 1):
+                    out.write(SESSION_MARK % n + "\n")
+                    out.write(text)
+
+    ksp = None
+    try:
+        for session in range(1, options.sessions + 1):
+            ksp = ksptest.begin(options)
+            ksptest.section("session %d" % session)
+            ksptest.call("open_game", folder=folder)
+            ksptest.read("set_time", ut=options.ut + (session - 1) * options.step)
+            ksptest.read("launch_vessel", craft="VAB/" + os.path.basename(craft), site=LAUNCH_PAD_SITE)
+            ksptest.hide_diag_windows()
+            ksptest.call("terrainheight_clear")
+            ksptest.wait(3)
+            ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+            ksptest.read("terrainheight_record")
+            vessel = ksptest.call("get_state")["vessel"]
+            ksptest.entry("vessel", {"name": vessel.get("name"), "situation": vessel.get("situation"),
+                                     "latitude": vessel.get("latitude"), "longitude": vessel.get("longitude")})
+            ksptest.read("recover_vessel")
+            if session < options.sessions or not options.keep_running:
+                ksptest.quit_ksp()
+            keep_log(ksp)
+    except BaseException:
+        # The sessions played so far keep their log, the one that stopped included, KSP quit.
+        ksptest._unfinished = None
+        try:
+            if ksptest.ksp_running() and not options.keep_running:
+                ksptest.quit_ksp()
+            if ksp and len(logs) < options.sessions:
+                keep_log(ksp)
+        finally:
+            write_logs()
+        raise
+    # Every session ended, its log kept: nothing left for the exit to quit or copy.
+    ksptest._unfinished = None
+    write_logs()
+    ksptest.section("end")
+
+
+def session_logs(log):
+    """The KSP.log of each session, from the file play_launch_pad wrote: {session: [lines]}."""
+    import gzip
+    opener = gzip.open if log.endswith(".gz") else open
+    sessions, current = {}, None
+    with opener(log, "rt", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            match = re.match(r"^===== KSP session (\d+) =====$", line.strip())
+            if match:
+                current = int(match.group(1))
+                sessions[current] = []
+            elif current is not None:
+                sessions[current].append(line)
+    return sessions
+
+
+def extract_launch_pad(raw, log):
+    """Prints the Markdown of the launch pad protocol, from the raw log of play_launch_pad and the KSP.log of its
+    sessions. First the tables the page shows: by launch, the deck under the craft (Difference, the collision surface
+    minus the height KSP computes, in millimetres) and how far the launch pad lifted itself, as KSP.log says; then the
+    spread over the launches. Then a section the page does not show, for the non-regression tests only: what each
+    session's KSP.log says, and each launch as it was read."""
+    found = []
+    for title, entries in ksptest.parse_log(raw):
+        match = re.match(r"^session (\d+)$", title or "")
+        if not match:
+            continue
+        line = {"session": int(match.group(1)), "ground": None, "vessel": None, "digits": None}
+        for e in entries:
+            if e["source"] == "terrainheight_record":
+                line["ground"] = e["data"]
+            elif e["source"] == "vessel":
+                line["vessel"] = e["data"]
+            elif e["source"] == "digits":
+                line["digits"] = e["data"].get("terrainheight")
+        found.append(line)
+    logs = session_logs(log)
+
+    def difference(l):
+        a, b = value(l["ground"], "CollisionSurfaceMm"), value(l["ground"], "ComputedTerrainMm")
+        return None if a is None or b is None else a - b
+
+    def lifted(session):
+        ups = [m.group(2) for m in (re.search(PAD_LIFTED, x) for x in logs.get(session, []))
+               if m and m.group(1) == LAUNCH_PAD_SITE]
+        return ups
+
+    print("## The deck, launch by launch (mm)")
+    print()
+    rows = []
+    for l in found:
+        ups = lifted(l["session"])
+        rows.append([l["session"], mm3(difference(l)), ", ".join("%s m" % u for u in ups) or "—"])
+    print(ksptest.table(["launch", "*Difference*", "the launch pad lifted itself"], rows))
+    print()
+
+    print("## Over the launches")
+    print()
+    values = [difference(l) for l in found if difference(l) is not None]
+    computed = sorted({value(l["ground"], "ComputedTerrainMm") for l in found if l["ground"]})
+    distance = KERBIN_RADIUS_M * 1000.0 + computed[0] if computed else None
+    print(ksptest.table(["what", "value"], [
+        ["*Difference*, lowest", mm3(min(values)) if values else "none"],
+        ["*Difference*, highest", mm3(max(values)) if values else "none"],
+        ["*Difference*, spread", "%.3f mm" % spread(values) if values else "none"],
+        ["the height KSP computes", ", ".join("%s mm" % mm(c) for c in computed) or "none"],
+        ["distance to the centre", "%s km" % format(distance / 1e6, ",.1f") if distance else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(distance) if distance else "none"],
+        ["launches the launch pad lifted itself", sum(1 for l in found if lifted(l["session"]))]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["session", "Statics installed", "launch pad lifted", "Exploded"], [
+        [n, sum(1 for x in lines if re.search(STATICS_INSTALLED, x)),
+         sum(1 for x in lines if re.search(PAD_LIFTED, x)),
+         sum(1 for x in lines if re.search(r"\) Exploded!!", x))] for n, lines in sorted(logs.items())]))
+    print()
+    print("### Launches")
+    print()
+    print(ksptest.table(["session", "craft", "situation", "*Difference* (mm)", "digits (s)"], [
+        [l["session"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("situation") or "none",
+         mm3(difference(l)), "none" if l["digits"] is None else l["digits"]] for l in found]))
