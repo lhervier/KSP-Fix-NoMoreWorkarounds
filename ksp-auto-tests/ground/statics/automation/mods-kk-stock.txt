@@ -1,7 +1,7 @@
 # The mods of "Checking the statics" on a runway placed by Kerbal Konstructs, without this mod: those of
 # mods-stock.txt, Kerbal Konstructs and what it requires, at the latest version CKAN offers, and KSP Diag - Colliders,
-# which lists the colliders of the statics near the craft. The runway itself is not a mod: statics.py merges its two
-# files into GameData (ksptest.Group, gamedata).
+# which lists the colliders of the statics near the craft. The runway itself is not a mod, nor the launch pad of time
+# warp: statics.py merges their files into GameData (ksptest.Group, gamedata).
 include mods-stock.txt
 ckan    CustomPreLaunchChecks            latest
 ckan    KerbalKonstructs                 latest

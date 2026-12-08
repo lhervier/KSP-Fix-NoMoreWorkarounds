@@ -7,8 +7,8 @@ the saves a script makes again with this mod, validated.
 The steps, KSP closed at the start of each (a step that plays starts KSP from KSPDIR and quits it at its end):
 
     1   the game statics, its persistent.sfs from statics-driving-kerbin (no craft in it), and the saves made by hand
-        (no script makes them): statics-loading-kerbin, statics-loading-mun; and the craft the pages launch, in
-        Ships/VAB: Diag2-Rover (driving, the runway fix, time warp on the ground), Capsule (the launch pad); and the
+        (no script makes them): statics-loading-kerbin, statics-loading-mun, statics-time-warp-mun; and the craft the
+        pages launch, in Ships/VAB: Diag2-Rover (driving, the runway fix, time warp), Capsule (the launch pad); and the
         game statics-rss of Real Solar System, its persistent.sfs from statics-the-runway-fix-earth (no craft in it
         either), the same craft in Ships/VAB. A game already there is
         kept, its saves written again. It changes nothing but saves/.
@@ -21,7 +21,8 @@ The steps, KSP closed at the start of each (a step that plays starts KSP from KS
 With --pages (run-all.py gives the pages it plays, each on its install), a step whose saves none of them loads is
 skipped. Steps 2 and 3 write the settings.cfg of the tests and put the mods of their install into GameData: CKAN's by
 its command line, ours built from their clone when it lies next to the clone of this mod, taken from their GitHub
-release otherwise (--from-github: always); step 3 also merges the two files of the runway into GameData. With
+release otherwise (--from-github: always); step 3 also merges the files of the statics of Kerbal Konstructs on the
+Mun into GameData, the runway and the launch pad of time warp. With
 --no-install, a step only checks that GameData holds ours as its list says. Each page's setup.py then puts the mods of
 its own install. It asks before changing anything (--yes: it does not).
 

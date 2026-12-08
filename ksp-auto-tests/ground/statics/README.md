@@ -12,7 +12,8 @@ of [`automation/`](automation), on the model of every page "played by a script":
 the game `statics` and the saves (steps 1 to 3), `automation/loading/` holds `setup.py`, `run.py`, `extract.py` and
 `validate.py`, and `statics.py` what they share. Four installs: `stock` and `fix` (`automation/mods-stock.txt`,
 `mods-fix.txt`) on Kerbin, `kk-stock` and `kk-fix` on the Mun, with Kerbal Konstructs, the two files of its runway
-merged into `GameData`, and KSP Diag - Colliders. The page tells how to run them.
+merged into `GameData` (and those of the launch pad of [the time warp flyover](#the-time-warp-flyover-protocol), 200 km
+away), and KSP Diag - Colliders. The page tells how to run them.
 
 In [`checking/loading/`](checking/loading):
 
@@ -169,28 +170,19 @@ the night and the next noon at the KSC; four readings, and a screenshot of the l
 
 ## The time warp flyover protocol
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, Kerbal Konstructs 1.12.3 with the launch
-pad of [`non-regression/stock/time-warp/warp-static-mun-kk/`](non-regression/stock/time-warp/warp-static-mun-kk/) and its CustomPreLaunchChecks,
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), this fix at
-`logLevel = Debug`,
-and KSP-Util-MCPServer, which plays the test through
-[`automation/run-time-warp-flyover.py`](automation/run-time-warp-flyover.py): the capsule of
-[`warp-static-mun-kk.sfs.zip`](non-regression/stock/time-warp/warp-static-mun-kk.sfs.zip) on that launch pad, near the highest point of the Mun's
-equator, read before and after `Diag3-Rover.craft`, put on a low orbit of the Mun, passes over it in time
-warp at 10×. Played again without this fix. Read in
-[Time warp](../../../docs/ground/statics/non-regression/stock/time-warp.md#in-flight-low-over-a-static).
-
-- [`time-warp-flyover-mun-kk-fix.log.gz`](non-regression/stock/time-warp/time-warp-flyover-mun-kk-fix.log.gz) and
-  [`time-warp-flyover-mun-kk-without-this-mod.log.gz`](non-regression/stock/time-warp/time-warp-flyover-mun-kk-without-this-mod.log.gz);
-  what the script printed in
-  [`time-warp-flyover-mun-kk-fix-script.txt`](non-regression/stock/time-warp/time-warp-flyover-mun-kk-fix-script.txt) and
-  [`time-warp-flyover-mun-kk-without-this-mod-script.txt`](non-regression/stock/time-warp/time-warp-flyover-mun-kk-without-this-mod-script.txt),
-  every line of Diag Terrain Height in
-  [`time-warp-flyover-mun-kk-fix-readings.json`](non-regression/stock/time-warp/time-warp-flyover-mun-kk-fix-readings.json) and
-  [`time-warp-flyover-mun-kk-without-this-mod-readings.json`](non-regression/stock/time-warp/time-warp-flyover-mun-kk-without-this-mod-readings.json),
-  and a screenshot of its table in
-  [`time-warp-flyover-mun-kk-fix-table.jpg`](non-regression/stock/time-warp/time-warp-flyover-mun-kk-fix-table.jpg) and
-  [`time-warp-flyover-mun-kk-without-this-mod-table.jpg`](non-regression/stock/time-warp/time-warp-flyover-mun-kk-without-this-mod-table.jpg).
+[Time warp](../../../docs/ground/statics/non-regression/stock/time-warp.md#in-flight-low-over-a-static), in flight,
+played by the scripts of [`automation/time-warp-in-flight/`](automation/time-warp-in-flight), on `kk-stock` and
+`kk-fix`; on `kk-fix`, its `setup.py` sets the Statics fix at `logLevel = Debug`, so that `KSP.log` says when the launch
+pad goes out of its sphere and back under it. The save,
+[`statics-time-warp-mun.sfs.zip`](non-regression/stock/time-warp/statics-time-warp-mun.sfs.zip), made by hand: a
+capsule landed on a launch pad Kerbal Konstructs places near the highest point of the Mun's equator, whose two files,
+in [`non-regression/stock/time-warp/statics-time-warp-mun/`](non-regression/stock/time-warp/statics-time-warp-mun),
+the setup of `kk-stock` and `kk-fix` merges into `GameData` (`automation/_setup/setup.py`, step 1, puts the save into
+the game `statics`). `run.py` reads the capsule, launches
+[`Diag2-Rover`](non-regression/stock/time-warp/Diag2-Rover.craft) onto the runway of the KSC, puts it on a low orbit
+of the Mun, warps at 10× as it passes over the capsule, then *Switch To* the capsule and reads it again. In
+[`non-regression/stock/time-warp/`](non-regression/stock/time-warp), the raw log and the `KSP.log` of each run:
+`in-flight-kk-stock`, `in-flight-kk-fix` (`.txt`, `.log.gz`).
 
 ## On the stock system
 

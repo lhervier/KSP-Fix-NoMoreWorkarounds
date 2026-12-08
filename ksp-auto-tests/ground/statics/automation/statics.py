@@ -4,13 +4,15 @@ KSP Diag - Landed Vessel and KSP Diag - Terrain Height, and their tables when th
 
 One game, statics, four installs: Kerbin and the runway of the KSC on stock (without this mod) and fix (with it); the
 Mun and a runway placed there by Kerbal Konstructs on kk-stock and kk-fix, the same installs plus Kerbal Konstructs,
-the two files of that runway merged into GameData, and KSP Diag - Colliders, which lists the colliders of the statics
+the files of that runway (and of a launch pad, far from it) merged into GameData, and KSP Diag - Colliders, which lists the colliders of the statics
 near the craft. Then the shifts of the floating origin under a rover driving along the runway of the KSC, read by KSP
 Diag - Terrain Height and KSP Diag - Floating Origin, and their tables. And on rss-stock and rss-fix, in a game of
 their own, statics-rss, the runway of Cape Canaveral under Real Solar System, whose runway fix this mod turns off: a
 rover launched onto it, the deck read at the edge between two of its pieces at each load, then across the moves of
 the world. Then a capsule launched from a launch pad of Making History in several sessions of KSP; and a rover on the
-runway of the KSC through days of time warp, a night and a day, the deck read under it and the lights of the KSC shot.
+runway of the KSC through days of time warp, a night and a day, the deck read under it and the lights of the KSC shot;
+and, on kk-stock and kk-fix, a capsule on a launch pad Kerbal Konstructs places on the Mun, read before and after that
+rover passes low over it in time warp on rails.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -78,8 +80,14 @@ DRIVING_GAME = "statics-driving-kerbin"
 # the runway fix launches.
 RUNWAY_FIX = "the-runway-fix"
 RUNWAY_FIX_GAME = "statics-the-runway-fix-earth"
+# The page of time warp, in flight, loads a save of a capsule landed on a launch pad Kerbal Konstructs places on the
+# Mun, made by hand; the two files of that launch pad are not in the save either, merged into GameData.
+TIME_WARP_IN_FLIGHT = "time-warp-in-flight"
+TIME_WARP_SAVE = "statics-time-warp-mun"
+KK_LAUNCH_PAD = os.path.join(non_regression("stock", "time-warp", TIME_WARP_SAVE), "GameData")
 PROVIDED = {GAME: [checking("driving", DRIVING_GAME + ".sfs.zip")] +
-            [checking("loading", s + ".sfs.zip") for s in LOADING_STARTS.values()],
+            [checking("loading", s + ".sfs.zip") for s in LOADING_STARTS.values()] +
+            [non_regression("stock", "time-warp", TIME_WARP_SAVE + ".sfs.zip")],
             RSS_GAME: [non_regression("real-solar-system", RUNWAY_FIX, RUNWAY_FIX_GAME + ".sfs.zip")]}
 # The saves each page loads, by install: a page is played in these installs alone.
 SAVES = {
@@ -98,11 +106,17 @@ SAVES["launch-pad"] = {"stock": [], "fix": []}
 # The page of time warp, on the ground, launches the rover of the driving page onto the runway of the KSC: no save.
 TIME_WARP = "time-warp-on-the-ground"
 SAVES[TIME_WARP] = {"stock": [], "fix": []}
+# The page of time warp, in flight, loads the save of the capsule on the launch pad of the Mun, on the installs of
+# Kerbal Konstructs, and launches the same rover onto the runway of the KSC before putting it on an orbit of the Mun.
+SAVES[TIME_WARP_IN_FLIGHT] = {"kk-stock": [TIME_WARP_SAVE], "kk-fix": [TIME_WARP_SAVE]}
 LAUNCHED = {"driving": [checking("driving", "Diag2-Rover.craft")],
             "launch-pad": [checking("launch-pad", "Capsule.craft")],
             RUNWAY_FIX: [non_regression("real-solar-system", RUNWAY_FIX, "Diag2-Rover.craft")],
-            TIME_WARP: [non_regression("stock", "time-warp", "Diag2-Rover.craft")]}
-GAMEDATA = {"kk-stock": [KK_RUNWAY], "kk-fix": [KK_RUNWAY]}
+            TIME_WARP: [non_regression("stock", "time-warp", "Diag2-Rover.craft")],
+            TIME_WARP_IN_FLIGHT: [non_regression("stock", "time-warp", "Diag2-Rover.craft")]}
+# The runway of the loading page and the launch pad of time warp lie some 200 km apart on the Mun's equator, far
+# beyond the reach of each other's craft.
+GAMEDATA = {"kk-stock": [KK_RUNWAY, KK_LAUNCH_PAD], "kk-fix": [KK_RUNWAY, KK_LAUNCH_PAD]}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
 
@@ -1368,3 +1382,275 @@ def extract_time_warp(raw, log, images=None):
          mm3(difference(l)), "%.4f" % l["vessel"]["localTime"] if l["vessel"] else "none",
          "none" if l["digits"] is None else l["digits"],
          l["screenshot"]["kind"] if l["screenshot"] else "—"] for l in found]))
+
+
+# --- Time warp, in flight ----------------------------------------------------------------------------------------
+
+# The radius of the Mun, for the orbit the rover is put on.
+MUN_RADIUS_M = 200000.0
+# How close to the craft flown this mod takes a static out of its sphere (StaticsFix.ReachRange: the largest unload
+# range of a craft, 22.5 km, and 5 km for the extent of a static), and how far it lets it go before putting it back
+# (PutBackRangeFactor, 1.1).
+REACH_M = 27500.0
+PUT_BACK_M = REACH_M * 1.1
+# The rate of time warp on rails of the pass, as an index into KSP's rates (10x).
+FLYOVER_RATE = 2
+# The orbit of the pass, circular, its altitude above the Mun's radius: above the 8,300 m of its highest relief and
+# the 250 m KSP asks for over it, it allows every rate on rails; where it starts, before the capsule, and how far past
+# the capsule the time warp stops, both beyond PUT_BACK_M; the longest a pass may last, in seconds of real time.
+FLYOVER_ALTITUDE_M = 9000.0
+FLYOVER_LEAD_M = 60000.0
+FLYOVER_AWAY_M = 40000.0
+FLYOVER_TIMEOUT_S = 300.0
+# The readings of the protocol, by the title of their section in the raw log, in order, and as the page names them.
+IN_FLIGHT_READINGS = [("loaded", "the save loaded"), ("after the pass", "after the pass, *Switch To* the capsule")]
+# What KSP.log says when the craft flown changes ("Switching To Vessel <name>"), and the lines of the Statics fix at
+# logLevel = Debug for a static of the Mun.
+SWITCHING_TO = r"\[FLIGHT GLOBALS\]: Switching To Vessel (.+?) -+\s*$"
+MUN_STATIC = r"\[NMW/Statics\] \[DEBUG\] Mun static '([^']+)': (out of its sphere|back under its sphere)"
+
+
+def play_time_warp_in_flight(options, craft):
+    """Plays the time warp protocol, in flight: opens the game of the install, loads the save of the capsule on the
+    launch pad of the Mun and reads it ("loaded"). Then ("the pass") the space centre, craft (a .craft of Ships/VAB) launched
+    onto the runway of the KSC (not from the launchpad: KSP clears every launch pad before a launch, recovering whatever
+    stands on one, the capsule on the launch pad of Kerbal Konstructs included), and put by Set Orbit on a circular
+    orbit of the Mun, FLYOVER_ALTITUDE_M up, inclined by the capsule's latitude, its southernmost point over the
+    capsule, FLYOVER_LEAD_M before it; time warp on rails at 10x, as the . key does, until the rover has passed the
+    capsule and is FLYOVER_AWAY_M from it, then back to normal time, as the , key does. Then ("after the pass") Switch
+    To the capsule, as from the map view, and reads it again.
+
+    A reading: once the capsule lies still (two minutes at most, read all the same after that, the raw log saying so)
+    and the digits of KSP Diag - Terrain Height have stopped moving, it records the launch pad under the capsule, then
+    the time and the capsule's situation (the entry "vessel"). The pass: the distance from the rover to the capsule and
+    the rate of time warp, read about seven times a second (the entry "pass")."""
+    def reading():
+        rest_or_note()
+        ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+        ksptest.read("terrainheight_record")
+        state = ksptest.call("get_state")
+        vessel = state["vessel"]
+        ksptest.entry("vessel", {"ut": state["ut"], "id": vessel.get("id"), "name": vessel.get("name"),
+                                 "situation": vessel.get("situation"), "altitude": vessel.get("altitude"),
+                                 "latitude": vessel.get("latitude"), "longitude": vessel.get("longitude")})
+        return vessel
+
+    def put_on_orbit(capsule):
+        sma = MUN_RADIUS_M + FLYOVER_ALTITUDE_M
+        inclination = abs(capsule["latitude"])
+        # Where the northernmost point falls with the ascending node at 0; the southernmost one is opposite.
+        north = ksptest.read("set_orbit", body="Mun", sma=sma, inclination=inclination, lan=0,
+                             argument_of_periapsis=90, mean_anomaly=0)["vessel"]
+        lan = (capsule["longitude"] - (north["longitude"] + 180.0) + 540.0) % 360.0 - 180.0
+        ksptest.read("set_orbit", body="Mun", sma=sma, inclination=inclination, lan=lan, argument_of_periapsis=270,
+                     mean_anomaly=-FLYOVER_LEAD_M / sma)
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.entry("protocol", {"install": options.install, "altitude": FLYOVER_ALTITUDE_M, "rate_index": FLYOVER_RATE,
+                               "lead": FLYOVER_LEAD_M, "away": FLYOVER_AWAY_M})
+    ksptest.section("loaded")
+    ksptest.open_game(folder)
+    ksptest.read("load_save", folder=folder, save=TIME_WARP_SAVE)
+    ksptest.call("terrainheight_clear")
+    ksptest.hide_diag_windows()
+    others = [v["name"] for v in ksptest.call("list_vessels") if v["loaded"] and not v["active"]]
+    if others:
+        raise SystemExit("other craft within reach: %s" % ", ".join(others))
+    capsule = reading()
+
+    ksptest.section("the pass")
+    ksptest.call("go_to_scene", scene="SPACECENTER")
+    ksptest.read("launch_vessel", craft="VAB/" + os.path.basename(craft), site="Runway")
+    put_on_orbit(capsule)
+    ksptest.read("set_warp", rate_index=FLYOVER_RATE)
+    samples, closest, start = [], None, time.time()
+    while time.time() - start < FLYOVER_TIMEOUT_S:
+        distance = next(v["distance"] for v in ksptest.call("list_vessels") if v["id"] == capsule["id"])
+        state = ksptest.call("get_state")
+        samples.append([round(time.time() - start, 2), round(distance, 1), state["warpRate"]])
+        if closest is None or distance < closest["distance"]:
+            closest = {"distance": distance, "ut": state["ut"], "altitude": state["vessel"].get("altitude"),
+                       "surfaceSpeed": state["vessel"].get("surfaceSpeed"), "warpRate": state["warpRate"]}
+        if closest["distance"] < REACH_M and distance > FLYOVER_AWAY_M:
+            break
+        time.sleep(0.1)
+    ksptest.read("set_warp", rate_index=0)
+    ksptest.entry("pass", {"closest": closest, "samples": samples})
+    if closest is None or closest["distance"] >= REACH_M:
+        raise SystemExit("the rover never came within %.0f m of the capsule" % REACH_M)
+
+    ksptest.section("after the pass")
+    ksptest.read("switch_vessel", vessel=capsule["id"])
+    ksptest.hide_diag_windows()
+    reading()
+    ksptest.finish(options)
+
+
+def in_flight_lines(raw):
+    """The readings of the time warp protocol in flight, in order: dicts with section, ground (the record), vessel,
+    digits, rest (seconds, or "not at rest"); and the pass: closest (distance, ut, altitude, surfaceSpeed, warpRate of
+    the rover there), samples ([seconds, distance, rate]) and rate (the rate set_warp reached)."""
+    found, flown = [], {"closest": None, "samples": [], "rate": None}
+    for title, entries in ksptest.parse_log(raw):
+        line = {"section": title, "ground": None, "vessel": None, "digits": None, "rest": None}
+        for e in entries:
+            data = e["data"] or {}
+            if e["source"] == "terrainheight_record":
+                line["ground"] = data
+            elif e["source"] == "vessel":
+                line["vessel"] = data
+            elif e["source"] == "digits":
+                line["digits"] = data.get("terrainheight")
+            elif e["source"] == "rest":
+                line["rest"] = "not at rest" if data.get("timeout") else data.get("seconds")
+            elif e["source"] == "set_warp" and (e["args"] or {}).get("rate_index"):
+                flown["rate"] = data.get("rate")
+            elif e["source"] == "pass":
+                flown["closest"], flown["samples"] = data.get("closest"), data.get("samples") or []
+        if title in dict(IN_FLIGHT_READINGS):
+            found.append(line)
+    return found, flown
+
+
+def mun_static_phases(log, rover, capsule):
+    """The lines of the Statics fix at Debug for the statics of the Mun, by phase of the run: before the rover is
+    launched (KSP.log switching to it for the first time), the pass (up to switching to the capsule again), after it
+    (up to the run quitting KSP), as KSP quits. {phase: [(static, "out" or "back")]}, in the order KSP wrote them."""
+    phases = {"before": [], "pass": [], "after": [], "quitting": []}
+    phase = "before"
+    for line in ksptest.log_lines(log, "|".join((SWITCHING_TO, MUN_STATIC, QUITTING))):
+        switched = re.search(SWITCHING_TO, line)
+        if switched:
+            name = switched.group(1).strip()
+            if phase == "before" and name == rover:
+                phase = "pass"
+            elif phase == "pass" and name == capsule:
+                phase = "after"
+            continue
+        if re.search(QUITTING, line):
+            phase = "quitting"
+            continue
+        static = re.search(MUN_STATIC, line)
+        phases[phase].append((static.group(1), "out" if static.group(2).startswith("out") else "back"))
+    return phases
+
+
+def fault_phases(log, rover):
+    """The errors and exceptions of KSP.log, by phase: before the rover is launched, from then until the run quits
+    KSP, as KSP quits. {phase: [line]}."""
+    phases = {"before": [], "flight": [], "quitting": []}
+    phase = "before"
+    for line in ksptest.log_lines(log, r"^\[(ERR|EXC) |" + SWITCHING_TO + "|" + QUITTING):
+        switched = re.search(SWITCHING_TO, line)
+        if switched:
+            if phase == "before" and switched.group(1).strip() == rover:
+                phase = "flight"
+            continue
+        if re.search(QUITTING, line):
+            phase = "quitting"
+            continue
+        phases[phase].append(line)
+    return phases
+
+
+def extract_time_warp_in_flight(raw, log, rover):
+    """Prints the Markdown of the time warp protocol, in flight, from the raw log of play_time_warp_in_flight and the
+    KSP.log of its session; rover is the name of the craft flown over the capsule. First the tables the page shows:
+    the launch pad under the capsule at each reading (Difference, the collision surface minus the height KSP computes,
+    in millimetres) and how far it moved between them; the pass. Then a section the page does not show, for the
+    non-regression tests only: what KSP.log says, by phase of the run, the versions of the mods of Kerbal Konstructs,
+    and each reading as it was read."""
+    found, flown = in_flight_lines(raw)
+    names = dict(IN_FLIGHT_READINGS)
+    capsule = next((l["vessel"]["name"] for l in found if l["vessel"]), "")
+
+    def difference(l):
+        a, b = value(l["ground"], "CollisionSurfaceMm"), value(l["ground"], "ComputedTerrainMm")
+        return None if a is None or b is None else a - b
+
+    print("## The launch pad under the capsule (mm)")
+    print()
+    print(ksptest.table(["reading", "universal time", "*Difference*"], [
+        [names[l["section"]], "%s s" % format(l["vessel"]["ut"], ",.0f") if l["vessel"] else "none",
+         mm3(difference(l))] for l in found]))
+    print()
+    values = [difference(l) for l in found]
+    moved = values[1] - values[0] if len(values) == 2 and None not in values else None
+    computed = sorted({value(l["ground"], "ComputedTerrainMm") for l in found if l["ground"]})
+    distance = MUN_RADIUS_M * 1000.0 + computed[0] if computed else None
+    print(ksptest.table(["what", "value"], [
+        ["*Difference*, after minus before", mm3(moved)],
+        ["distance to the centre", "%s km" % format(distance / 1e6, ",.1f") if distance else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(distance) if distance else "none"]]))
+    print()
+
+    print("## The pass")
+    print()
+    closest = flown["closest"] or {}
+    samples = flown["samples"]
+    near = [s for s in samples if s[1] <= PUT_BACK_M]
+    heights = [l["vessel"].get("altitude") for l in found if l["vessel"] and l["vessel"].get("altitude") is not None]
+    print(ksptest.table(["what", "value"], [
+        ["the rate", "%s×" % format(flown["rate"], ",.0f") if flown["rate"] else "none"],
+        ["the rover's altitude at the closest", "%s m" % format(closest["altitude"], ",.0f")
+         if closest.get("altitude") is not None else "none"],
+        ["the capsule's altitude", "%s m" % format(heights[0], ",.0f") if heights else "none"],
+        ["the rover's speed over the ground", "%s m/s" % format(closest["surfaceSpeed"], ",.0f")
+         if closest.get("surfaceSpeed") is not None else "none"],
+        ["the closest to the capsule", "%s m" % format(closest["distance"], ",.0f")
+         if closest.get("distance") is not None else "none"],
+        ["from the capsule as the time warp starts", "%s m" % format(samples[0][1], ",.0f") if samples else "none"],
+        ["from the capsule as it stops", "%s m" % format(samples[-1][1], ",.0f") if samples else "none"],
+        ["the time warp, in real time", "%.1f s" % samples[-1][0] if samples else "none"],
+        ["within %s km of the capsule" % format(PUT_BACK_M / 1000.0, ".2f"),
+         "%.1f s, %d readings" % (near[-1][0] - near[0][0], len(near)) if near else "none"],
+        ["the lowest rate within %s km" % format(PUT_BACK_M / 1000.0, ".2f"),
+         "%s×" % format(min(s[2] for s in near), ",.0f") if near else "none"]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    statics = mun_static_phases(log, rover, capsule)
+    faults = fault_phases(log, rover)
+
+    def sequence(phase):
+        return ", ".join("%s %s" % (s, what) for s, what in statics[phase]) or "—"
+
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["Mun: statics placed in double precision, first one",
+         ", ".join(re.search(r"first one, '([^']+)'", l).group(1) for l in
+                   ksptest.log_lines(log, r"\[NMW/Statics\] Mun: statics placed in double precision")) or "—"],
+        ["statics of the Mun (Debug), before the rover", sequence("before")],
+        ["statics of the Mun (Debug), the pass", sequence("pass")],
+        ["statics of the Mun (Debug), after the pass", sequence("after")],
+        ["statics of the Mun (Debug), as KSP quits", sequence("quitting")],
+        ["the run quits KSP", len(ksptest.log_lines(log, QUITTING))],
+        ["warnings of the Statics fix", len(ksptest.log_lines(log, STATICS_WARNING))],
+        ["Exploded", len(ksptest.log_lines(log, r"\) Exploded!!"))],
+        ["errors, before the rover", sum(1 for l in faults["before"] if l.startswith("[ERR "))],
+        ["exceptions, before the rover", sum(1 for l in faults["before"] if l.startswith("[EXC "))],
+        ["errors, from the rover until the run quits KSP", sum(1 for l in faults["flight"] if l.startswith("[ERR "))],
+        ["exceptions, from the rover until the run quits KSP",
+         sum(1 for l in faults["flight"] if l.startswith("[EXC "))],
+        ["errors and exceptions as KSP quits", len(faults["quitting"])]]))
+    print()
+    print("### Errors before the rover")
+    print()
+    print(ksptest.table(["line"], [[re.sub(r"^\[(ERR|EXC) [\d:.]+\] ", r"[\1] ", l).replace("|", "\\|")]
+                                   for l in faults["before"]]))
+    print()
+    print("### Versions")
+    print()
+    print(ksptest.table(["assembly", "version"], [[name, version or "not loaded"] for name, version
+                                                  in ksptest.log_versions(log, KK_VERSIONS).items()]))
+    print()
+    print("### Readings")
+    print()
+    print(ksptest.table(["section", "craft", "situation", "rest (s)", "*Difference* (mm)", "digits (s)"], [
+        [l["section"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("situation") or "none",
+         "—" if l["rest"] is None else l["rest"], mm3(difference(l)),
+         "none" if l["digits"] is None else l["digits"]] for l in found]))
