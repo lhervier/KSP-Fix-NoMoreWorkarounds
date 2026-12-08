@@ -1,0 +1,2 @@
+# The mods of "Checking the statics" in the career game, with this mod as installed: those of fix.
+include mods-fix.txt

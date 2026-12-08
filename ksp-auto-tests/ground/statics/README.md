@@ -105,29 +105,21 @@ KSPTextureLoader, the RSS textures). Each one played again without this fix. Rea
 
 ## The destroyed buildings protocol
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), this fix at
-`logLevel = Debug`,
-and KSP-Util-MCPServer, which plays the test through
-[`automation/run-destroyed-buildings.py`](automation/run-destroyed-buildings.py): a new career at the Custom
-difficulty (the same as [`career-with-the-parts.sfs.zip`](non-regression/stock/destroyed-buildings/career-with-the-parts.sfs.zip), which a player can start
-from), [`VAB-Dropper.craft`](non-regression/stock/destroyed-buildings/VAB-Dropper.craft) dropped twice onto the VAB from the
-launchpad, `Diag3-Rover.craft` launched from the SPH onto the runway around the VAB in ruins, the VAB
-repaired, and `Diag3-Rocket.craft` launched from it; three arrivals on the launchpad, two on the runway.
-Played again without this fix. Read in
-[Destroyed buildings](../../../docs/ground/statics/non-regression/stock/destroyed-buildings.md).
-
-- [`destroyed-buildings-kerbin-fix.log.gz`](non-regression/stock/destroyed-buildings/destroyed-buildings-kerbin-fix.log.gz) and
-  [`destroyed-buildings-kerbin-without-this-mod.log.gz`](non-regression/stock/destroyed-buildings/destroyed-buildings-kerbin-without-this-mod.log.gz);
-  what the script printed in
-  [`destroyed-buildings-kerbin-fix-script.txt`](non-regression/stock/destroyed-buildings/destroyed-buildings-kerbin-fix-script.txt) and
-  [`destroyed-buildings-kerbin-without-this-mod-script.txt`](non-regression/stock/destroyed-buildings/destroyed-buildings-kerbin-without-this-mod-script.txt),
-  every line of Diag Terrain Height in
-  [`destroyed-buildings-kerbin-fix-readings.json`](non-regression/stock/destroyed-buildings/destroyed-buildings-kerbin-fix-readings.json) and
-  [`destroyed-buildings-kerbin-without-this-mod-readings.json`](non-regression/stock/destroyed-buildings/destroyed-buildings-kerbin-without-this-mod-readings.json),
-  and a screenshot of its table in
-  [`destroyed-buildings-kerbin-fix-table.jpg`](non-regression/stock/destroyed-buildings/destroyed-buildings-kerbin-fix-table.jpg) and
-  [`destroyed-buildings-kerbin-without-this-mod-table.jpg`](non-regression/stock/destroyed-buildings/destroyed-buildings-kerbin-without-this-mod-table.jpg).
+[Destroyed buildings](../../../docs/ground/statics/non-regression/stock/destroyed-buildings.md), played by the scripts
+of [`automation/destroyed-buildings/`](automation/destroyed-buildings), on `career-stock` and `career-fix`: the mods of
+`stock` and `fix`, in the career game `statics-career`, which `automation/_setup/setup.py`, step 1, makes from
+[`career-with-the-parts.sfs.zip`](non-regression/stock/destroyed-buildings/career-with-the-parts.sfs.zip) (a new career
+at the Custom difficulty, the Research and Development at its last level and the nodes of the craft researched),
+[`VAB-Fairing.craft`](non-regression/stock/destroyed-buildings/VAB-Fairing.craft) and
+[`Diag3-Rocket.craft`](non-regression/stock/destroyed-buildings/Diag3-Rocket.craft) in its `Ships/VAB`,
+[`Diag3-Rover.craft`](non-regression/stock/destroyed-buildings/Diag3-Rover.craft) in its `Ships/SPH`; the `setup.py`
+of the page writes its `persistent.sfs` anew, and on `career-fix` sets the Statics fix at `logLevel = Debug`, so that
+`KSP.log` says when the KSC goes out of its sphere and back under it. `run.py` drops VAB-Fairing onto the VAB twice
+(three drops at most each time, until the VAB collapses), launches the rover from the SPH onto the runway around the
+VAB in ruins, saves and loads the game again, repairs the VAB and launches the rocket from it; three arrivals on the
+launchpad, two on the runway, the VAB read in flight and in its menu (`list_buildings`, `facility_menu`). In
+[`non-regression/stock/destroyed-buildings/`](non-regression/stock/destroyed-buildings), the raw log and the `KSP.log`
+of each run: `career-stock`, `career-fix` (`.txt`, `.log.gz`).
 
 ## The facility levels protocol
 

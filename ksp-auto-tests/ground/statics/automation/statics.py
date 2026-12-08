@@ -12,7 +12,9 @@ rover launched onto it, the deck read at the edge between two of its pieces at e
 the world. Then a capsule launched from a launch pad of Making History in several sessions of KSP; and a rover on the
 runway of the KSC through days of time warp, a night and a day, the deck read under it and the lights of the KSC shot;
 and, on kk-stock and kk-fix, a capsule on a launch pad Kerbal Konstructs places on the Mun, read before and after that
-rover passes low over it in time warp on rails.
+rover passes low over it in time warp on rails. And on career-stock and career-fix, the installs of stock and fix in
+a career game of their own, statics-career: the VAB brought down by a heavy craft dropped onto it, flights around it
+in ruins, then repaired, the launchpad and the runway read at each arrival.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -20,6 +22,7 @@ A script of a page, in a folder of automation/, imports it from there:
     import statics
     from statics import ksptest
 """
+import gzip
 import math
 import os
 import re
@@ -35,11 +38,17 @@ CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
 # The mods of each install, stock first.
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "kk-stock": "mods-kk-stock.txt", "kk-fix": "mods-kk-fix.txt",
-            "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt"}
+            "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt",
+            "career-stock": "mods-career-stock.txt", "career-fix": "mods-career-fix.txt"}
 GAME = "statics"
 # Real Solar System has a game of its own: its saves are of Earth, and no install without it loads them.
 RSS_GAME = "statics-rss"
-GAMES = {install: RSS_GAME if install.startswith("rss") else GAME for install in INSTALLS}
+# The pages that need a career (a building brought down and repaired for funds, a facility upgraded) have a game of
+# their own too, on installs of their own with the mods of stock and fix: ksptest.Group makes sandbox games alone, and
+# this module makes that one (put_career_game).
+CAREER_GAME = "statics-career"
+GAMES = {install: RSS_GAME if install.startswith("rss") else CAREER_GAME if install.startswith("career") else GAME
+         for install in INSTALLS}
 NON_REGRESSION = os.path.join(os.path.dirname(AUTOMATION), "non-regression")
 
 
@@ -117,6 +126,10 @@ LAUNCHED = {"driving": [checking("driving", "Diag2-Rover.craft")],
 # The runway of the loading page and the launch pad of time warp lie some 200 km apart on the Mun's equator, far
 # beyond the reach of each other's craft.
 GAMEDATA = {"kk-stock": [KK_RUNWAY, KK_LAUNCH_PAD], "kk-fix": [KK_RUNWAY, KK_LAUNCH_PAD]}
+# The page of destroyed buildings plays in the career game, on career-stock and career-fix: no save, its craft put by
+# this module into the game (CAREER_CRAFTS), not by ksptest.Group, which puts craft into its sandbox games alone.
+DESTROYED_BUILDINGS = "destroyed-buildings"
+SAVES[DESTROYED_BUILDINGS] = {"career-stock": [], "career-fix": []}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
 
@@ -124,7 +137,7 @@ GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gameda
 # The installs with this mod, and its settings file there. A page that reads the lines the Statics fix writes at
 # logLevel = Debug (each static taken out of its sphere or put back under it) sets that level in its setup.py, after
 # its mods are put: every setup of a page puts this mod again, its settings at their defaults.
-WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix")
+WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix", "career-fix")
 THIS_MOD_SETTINGS = os.path.join("GameData", "KSPFixNoMoreWorkarounds", "PluginData", "settings.cfg")
 
 
@@ -1654,3 +1667,531 @@ def extract_time_warp_in_flight(raw, log, rover):
         [l["section"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("situation") or "none",
          "—" if l["rest"] is None else l["rest"], mm3(difference(l)),
          "none" if l["digits"] is None else l["digits"]] for l in found]))
+
+
+# --- Destroyed buildings -----------------------------------------------------------------------------------------
+
+# The career the page plays in: a new career at the Custom difficulty, the Research and Development at its last
+# level and the nodes the craft need researched, every other facility at its first level. Its persistent.sfs is made
+# from it by put_career_game, at _setup and again at each setup of the page: a run spends funds on the repairs of the
+# VAB and leaves a quicksave behind.
+CAREER_SAVE = non_regression("stock", DESTROYED_BUILDINGS, "career-with-the-parts.sfs.zip")
+# The craft of the career game, by the folder of Ships they go into: the fairing dropped onto the VAB and the rocket,
+# built in the VAB, the rover in the SPH, which the page enters while the VAB is out of use.
+CAREER_CRAFTS = {"VAB": [non_regression("stock", DESTROYED_BUILDINGS, "VAB-Fairing.craft"),
+                         non_regression("stock", DESTROYED_BUILDINGS, "Diag3-Rocket.craft")],
+                 "SPH": [non_regression("stock", DESTROYED_BUILDINGS, "Diag3-Rover.craft")]}
+
+
+def put_career_game(ksp, folder=CAREER_GAME, again=False):
+    """Creates the career game under saves/ of ksp, its persistent.sfs from CAREER_SAVE titled after the folder, and
+    puts its craft into Ships/VAB and Ships/SPH. A game already there is kept, unless again: its persistent.sfs is
+    then written anew, and its craft put again."""
+    path = os.path.join(ksp, "saves", folder, "persistent.sfs")
+    if os.path.exists(path) and not again:
+        ksptest.say("game %s already there" % folder)
+    else:
+        text = ksptest.read_save(CAREER_SAVE).decode("utf-8")
+        if not re.search(r"^\s*Mode = CAREER\s*$", text, re.M):
+            raise SystemExit("%s is not a career save" % CAREER_SAVE)
+        text = re.sub(r"^(\s*Title = ).*$", lambda m: m.group(1) + folder + " (CAREER)", text, count=1, flags=re.M)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+        ksptest.say("game %s %s" % (folder, "written anew" if again else "created"))
+    for ships, crafts in CAREER_CRAFTS.items():
+        target = os.path.join(ksp, "saves", folder, "Ships", ships)
+        os.makedirs(target, exist_ok=True)
+        for craft in crafts:
+            shutil.copyfile(craft, os.path.join(target, os.path.basename(craft)))
+            ksptest.say("craft %s put into %s/Ships/%s" % (os.path.basename(craft), folder, ships))
+
+
+def setup_career_page(description, page):
+    """The setup of a page played in the career game: setup_page_with_statics_debug (the mods of the install, the
+    Statics fix at logLevel = Debug with this mod), then the persistent.sfs of the game written anew from CAREER_SAVE
+    and its craft put again. Stops before anything when the game is not there: _setup/setup.py makes it."""
+    if "--list-installs" not in sys.argv[1:]:
+        import argparse
+        parser = argparse.ArgumentParser(add_help=False)
+        parser.add_argument("--install")
+        parser.add_argument("--folder")
+        known = parser.parse_known_args()[0]
+        folder = known.folder or GAMES.get(known.install)
+        if folder and not os.path.isfile(os.path.join(ksptest.ksp_folder(), "saves", folder, "persistent.sfs")):
+            raise SystemExit("the game %s is not there: run _setup/setup.py first" % folder)
+    setup_page_with_statics_debug(description, page)
+    if "--list-installs" not in sys.argv[1:]:
+        put_career_game(ksptest.ksp_folder(), folder, again=True)
+
+
+# The craft dropped onto the VAB: VAB-Fairing, an empty clamshell fairing of 13 m on its AE-FF2 base, a probe on top,
+# 3.06 t. Let go 350 m above the middle of the roof of the VAB, it hits it at some 74 m/s: the base explodes, and the
+# three panels of the fairing, of 0.96 t each, are jettisoned onto the roof at full speed. A part that hits a building
+# counts for its speed once the hit is solved (DestructibleBuilding.OnCollisionEnter), next to nothing when the roof
+# stops it; a jettisoned panel has no part above it and counts for the square of its speed: the VAB comes down. A
+# heavier craft of tanks does so a few times in ten.
+DROP_CRAFT = "VAB-Fairing.craft"
+DROP_LATITUDE, DROP_LONGITUDE, DROP_HEIGHT_M = -0.0964, -74.6237, 350.0
+# The fairing brought the VAB down at every drop when it was found (5 out of 5, 2026-12-08); a drop that leaves it
+# standing is followed by another, DROPS at most, as a safety net. How long a drop may take to bring the VAB down,
+# from Set Position asked, and how long the protocol waits for the VAB to be in ruins once it collapses.
+DROPS, FALL_S, DESTROYED_S = 3, 40.0, 120.0
+# The attitude of the fairing as Set Position lets it go (pitch, heading, roll of its control point): as it stands on
+# the launchpad, upright.
+DROP_ATTITUDE = {}
+# The facility of the VAB, as list_buildings of KSP-Util-MCPServer names it: at its first level, the VAB is one
+# destructible building, .../VehicleAssemblyBuilding/Facility/VAB2.
+VAB_FACILITY = "VehicleAssemblyBuilding"
+QUICKSAVE = "statics-destroyed-buildings-quicksave"
+# The sections of the raw log, in order: (title, where the craft stands when the section reads it, or None).
+DESTROYED_SECTIONS = [("the space centre", None), ("the fairing launched", "launchpad"), ("the first drop", None),
+                      ("reverted to launch", "launchpad"), ("the second drop", None),
+                      ("back at the space centre", None), ("the rover launched", "runway"),
+                      ("the quickload", "runway"), ("recovered and repaired", None),
+                      ("the rocket launched", "launchpad")]
+
+
+def vab_buildings():
+    """The destructible buildings of the VAB, as list_buildings of KSP-Util-MCPServer reads them, in flight or at the
+    space centre: [{id, facility, state}], the state as the player sees it (intact, collapsing, destroyed, repairing)."""
+    answer = ksptest.call("list_buildings", facility=VAB_FACILITY)
+    return answer.get("buildings", []) if isinstance(answer, dict) else answer
+
+
+def vab_state():
+    """Reads the buildings of the VAB and writes them to the raw log (the entry "vab")."""
+    buildings = vab_buildings()
+    ksptest.entry("vab", buildings)
+    return buildings
+
+
+def close_dialogs(dialogs_only=True):
+    """Closes what is open over the scene, one thing at a time, until nothing is: the guide of a new career shows a
+    dialog the first time the game enters an editor; with dialogs_only False, a building's menu and the recovery
+    report too. Each thing closed goes to the raw log (the entry "closed")."""
+    for _ in range(10):
+        answer = ksptest.call("close_screen", dialogs_only=dialogs_only)
+        if answer.get("closed") == "nothing":
+            return
+        ksptest.entry("closed", answer)
+    raise RuntimeError("still something open over the scene after ten closings")
+
+
+def set_position_and_let_go(latitude, longitude, altitude, **attitude):
+    """Calls set_position of KSP-Util-MCPServer with its own timeout at one second: the tool waits that long for the
+    craft to settle once let go, then answers. ksptest.call takes a timeout of its own, that of the HTTP request, and
+    cannot pass the tool's: this sends the request itself, as ksptest.call does. attitude: pitch, heading, roll of the
+    control point, as the tool takes them."""
+    import json
+    import urllib.request
+    if ksptest._url is None:
+        ksptest.connect()
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+        "name": "set_position", "arguments": {"latitude": latitude, "longitude": longitude, "altitude": altitude,
+                                              "timeout": 1, **attitude}}}).encode()
+    request = urllib.request.Request(ksptest._url, body, {"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=900) as response:
+        result = json.loads(response.read())["result"]
+    text = result["content"][0].get("text", "") if result["content"] else ""
+    if result.get("isError"):
+        raise RuntimeError("set_position: " + text)
+
+
+def read_vab():
+    """The state of the VAB, read once: see vab_word."""
+    return vab_word(vab_buildings())
+
+
+def wait_for_vab(until, most):
+    """Reads the VAB four times a second until its state is one of until, most seconds at most. Returns the seconds it
+    took, or None, and the state last read."""
+    start, state = time.time(), None
+    while time.time() - start < most:
+        state = read_vab()
+        if state in until:
+            return round(time.time() - start, 1), state
+        time.sleep(0.25)
+    return None, state
+
+
+def drops():
+    """Drops the fairing onto the roof of the VAB until the VAB starts collapsing, DROPS times at most: each drop moves
+    the active craft DROP_HEIGHT_M above the roof, as Set Position of Alt+F12 does (the tool first holds it until the
+    ground under it is built), and waits FALL_S at most for the VAB to be no longer intact; a drop that leaves it
+    standing is followed by Revert to Launch, and the next drop. Each drop goes to the raw log (the entry "fall": its
+    number, the seconds from Set Position asked to the VAB no longer intact, or None, and the state read). Returns the
+    state of the VAB after the last drop."""
+    state = None
+    for number in range(1, DROPS + 1):
+        if number > 1:
+            ksptest.read("revert_to_launch")
+        start = time.time()
+        try:
+            set_position_and_let_go(DROP_LATITUDE, DROP_LONGITUDE, DROP_HEIGHT_M, **DROP_ATTITUDE)
+        except RuntimeError as e:
+            # Set Position lets the craft go at once; the tool waits for it to settle, which it does not do up there,
+            # and the fairing breaks up on the roof within that wait.
+            if "had not settled" not in str(e) and "was destroyed while it was put down" not in str(e):
+                raise
+        seconds, state = wait_for_vab(("collapsing", "destroyed"), FALL_S - (time.time() - start))
+        ksptest.entry("fall", {"drop": number, "seconds": None if seconds is None else round(time.time() - start, 1),
+                               "state": state})
+        if seconds is not None:
+            break
+    return state
+
+
+def play_destroyed_buildings(options):
+    """Plays the protocol of destroyed buildings: opens the career game of the install at the space centre and reads the
+    menu of the VAB ("the space centre"). Enters the VAB, launches VAB-Fairing onto the launchpad and reads it ("the
+    fairing launched"); drops it onto the roof of the VAB until the VAB starts collapsing (drops), reads the VAB a
+    second later ("the first drop"), and reverts to launch while it collapses ("reverted to launch"). Drops it again until the VAB collapses, and waits until it is in ruins ("the
+    second drop"); goes to the space centre and reads the menu of the VAB ("back at the space centre"). Enters the
+    SPH, launches Diag3-Rover onto the runway, brakes on at once ("the rover launched"); saves the game and loads it
+    again, as F5 and F9 do ("the quickload"); recovers it, repairs the VAB from its menu when it has a Repair button,
+    and reads that menu again ("recovered and repaired"). Enters the VAB, launches Diag3-Rocket onto the launchpad
+    ("the rocket launched").
+
+    A reading, at each arrival: once the craft lies still (two minutes at most, read all the same after that, the raw
+    log saying so) and the digits of KSP Diag - Terrain Height have stopped moving, it records the launchpad or the
+    runway under it, then its situation (the entry "vessel") and the VAB (the entry "vab")."""
+    def reading():
+        rest_or_note()
+        ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+        ksptest.read("terrainheight_record")
+        state = ksptest.call("get_state")
+        vessel = state["vessel"]
+        ksptest.entry("vessel", {"ut": state["ut"], "name": vessel.get("name"), "situation": vessel.get("situation"),
+                                 "latitude": vessel.get("latitude"), "longitude": vessel.get("longitude")})
+        vab_state()
+
+    def launch(building, craft, site):
+        ksptest.read("open_facility", facility=building)
+        close_dialogs()
+        ksptest.read("launch_vessel", craft=craft, site=site)
+        ksptest.hide_diag_windows()
+
+    def menu(facility, button=None):
+        ksptest.read("facility_menu", facility=facility, **({"button": button} if button else {}))
+        if not button:
+            close_dialogs(dialogs_only=False)
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.entry("protocol", {"install": options.install, "drop": [DROP_LATITUDE, DROP_LONGITUDE, DROP_HEIGHT_M]})
+    ksptest.section("the space centre")
+    ksptest.call("open_game", folder=folder)
+    close_dialogs()
+    menu("VAB")
+
+    ksptest.section("the fairing launched")
+    launch("VAB", "VAB/" + DROP_CRAFT, "LaunchPad")
+    ksptest.call("terrainheight_clear")
+    reading()
+
+    ksptest.section("the first drop")
+    drops()
+    ksptest.wait(1)
+    vab_state()
+
+    ksptest.section("reverted to launch")
+    ksptest.read("revert_to_launch")
+    reading()
+
+    ksptest.section("the second drop")
+    if drops() != "intact":
+        seconds, state = wait_for_vab(("destroyed",), DESTROYED_S)
+        ksptest.entry("ruins", {"seconds": seconds, "state": state})
+    vab_state()
+
+    ksptest.section("back at the space centre")
+    ksptest.read("go_to_scene", scene="SPACECENTER")
+    close_dialogs()
+    menu("VAB")
+
+    ksptest.section("the rover launched")
+    launch("SPH", "SPH/Diag3-Rover.craft", "Runway")
+    ksptest.read("set_controls", brakes=True)
+    reading()
+
+    ksptest.section("the quickload")
+    ksptest.save_game(folder, QUICKSAVE)
+    ksptest.read("load_save", folder=folder, save=QUICKSAVE)
+    reading()
+
+    ksptest.section("recovered and repaired")
+    ksptest.read("recover_vessel")
+    close_dialogs(dialogs_only=False)
+    # A VAB the drops left standing has nothing to repair: its menu has no Repair button, and the run goes on.
+    if "Repair" in ksptest.call("facility_menu", facility="VAB").get("buttons", []):
+        close_dialogs(dialogs_only=False)
+        menu("VAB", "Repair")
+    else:
+        close_dialogs(dialogs_only=False)
+        ksptest.entry("repair", {"skipped": "no Repair button in the menu of the VAB"})
+    menu("VAB")
+
+    ksptest.section("the rocket launched")
+    launch("VAB", "VAB/Diag3-Rocket.craft", "LaunchPad")
+    reading()
+    ksptest.finish(options)
+
+
+def destroyed_lines(raw):
+    """The sections of the destroyed buildings protocol, in order, and the flights the run entered. Each section: a
+    dict with section, ground (the record), vessel, digits, rest (seconds, or "not at rest"), vab (the last reading of
+    the pieces of the VAB in the section), menus ([(facility, button or None, answer)]), falls (the entries "fall":
+    drop, seconds, state), ruins (seconds, state), repair (why it was skipped, or None) and recovered (the answer of
+    recover_vessel). Each flight, in the order the run entered them (a launch, a revert, a quickload): a dict with
+    name (its section, and for a revert before another drop, which drop) and drops (how many in that flight)."""
+    found, flights = [], []
+    for title, entries in ksptest.parse_log(raw):
+        if title not in dict(DESTROYED_SECTIONS):
+            continue
+        line = {"section": title, "ground": None, "vessel": None, "digits": None, "rest": None, "vab": None,
+                "menus": [], "falls": [], "ruins": None, "repair": None, "recovered": None}
+        for e in entries:
+            data = e["data"] if e["data"] is not None else {}
+            if e["source"] in ("launch_vessel", "revert_to_launch", "load_save"):
+                # In the sections of the drops, a revert comes before another drop only.
+                name = "%s: reverted for drop %d" % (title, len(line["falls"]) + 1) if line["falls"] else title
+                flights.append({"name": name, "drops": 0})
+            elif e["source"] == "terrainheight_record":
+                line["ground"] = data
+            elif e["source"] == "vessel":
+                line["vessel"] = data
+            elif e["source"] == "digits":
+                line["digits"] = data.get("terrainheight")
+            elif e["source"] == "rest":
+                line["rest"] = "not at rest" if data.get("timeout") else data.get("seconds")
+            elif e["source"] == "vab":
+                line["vab"] = data
+            elif e["source"] == "facility_menu":
+                args = e["args"] or {}
+                line["menus"].append((args.get("facility"), args.get("button"), data))
+            elif e["source"] == "fall":
+                line["falls"].append(data)
+                if flights:
+                    flights[-1]["drops"] += 1
+            elif e["source"] == "ruins":
+                line["ruins"] = data
+            elif e["source"] == "repair":
+                line["repair"] = data.get("skipped")
+            elif e["source"] == "recover_vessel":
+                line["recovered"] = data
+        found.append(line)
+    return found, flights
+
+
+def drops_cell(line):
+    """What the raw log says of the drops of a step: how many it took to bring the VAB down, and when; then, for the
+    second, when the VAB was in ruins."""
+    falls = line.get("falls") or []
+    if not falls:
+        return "no drop"
+    last = falls[-1]
+    if last.get("seconds") is None:
+        text = "still %s after %d drop(s)" % (last.get("state"), len(falls))
+    else:
+        text = "drop %d of at most %d: %s %s s after *Set Position*" % (
+            last.get("drop", len(falls)), DROPS, last.get("state"), last["seconds"])
+    ruins = line.get("ruins")
+    if ruins and ruins.get("seconds") is not None:
+        text += ", in ruins %s s later" % ruins["seconds"]
+    elif ruins:
+        text += ", still %s %g s later" % (ruins.get("state"), DESTROYED_S)
+    return text
+
+
+def vab_word(buildings):
+    """The state of the VAB from its buildings as list_buildings reads them: the state they share, or each one's
+    when they differ; "not read" when none was read."""
+    if not buildings or not isinstance(buildings, list):
+        return "not read"
+    states = {b.get("id", "?").rsplit("/", 1)[-1]: b.get("state", "not read") for b in buildings}
+    if len(set(states.values())) == 1:
+        return next(iter(states.values()))
+    return ", ".join("%s %s" % (name, state) for name, state in states.items())
+
+
+def menu_cell(answer):
+    """What the menu of a facility says: its level, its damage, the cost of its repairs, the funds."""
+    if not isinstance(answer, dict) or "level" not in answer:
+        return "not read"
+    parts = ["level %d of %d" % (answer["level"], answer["levels"])]
+    if "damage" in answer:
+        parts.append("damage %s %%" % format(answer["damage"], ".0f"))
+    if answer.get("repairCost"):
+        parts.append("repairs %s funds" % format(answer["repairCost"], ",.1f"))
+    if answer.get("funds") is not None:
+        parts.append("%s funds left" % format(answer["funds"], ",.0f"))
+    return ", ".join(parts)
+
+
+# KSP.log enters each flight with "Scene Change : From <scene> to FLIGHT".
+SCENE_CHANGE = r"\[HighLogic\]: =+ Scene Change : From (\w+) to (\w+)"
+EXPLODED = r"\) Exploded!!| Exploded!! - blast awesomeness"
+
+
+def destroyed_flights(log):
+    """What KSP.log says in each flight of the protocol, from the scene change that enters it to the next one (or to
+    the run quitting KSP): [{"out", "back", "exploded", "out before the first explosion"}], in order; the lines
+    before the first flight and those after the run quits KSP are left out."""
+    flights, current = [], None
+    pattern = "|".join((SCENE_CHANGE, KSC_OUT, KSC_BACK, EXPLODED, QUITTING))
+    for line in ksptest.log_lines(log, pattern):
+        scene = re.search(SCENE_CHANGE, line)
+        if scene:
+            current = None
+            if scene.group(2) == "FLIGHT":
+                current = {"out": 0, "back": 0, "exploded": 0, "first out": None, "first explosion": None, "n": 0}
+                flights.append(current)
+            continue
+        if re.search(QUITTING, line):
+            current = None
+            continue
+        if current is None:
+            continue
+        current["n"] += 1
+        if re.search(KSC_OUT, line):
+            current["out"] += 1
+            current["first out"] = current["first out"] or current["n"]
+        elif re.search(KSC_BACK, line):
+            current["back"] += 1
+        else:
+            current["exploded"] += 1
+            current["first explosion"] = current["first explosion"] or current["n"]
+    return flights
+
+
+def faults_before_quitting(log):
+    """The errors and exceptions of KSP.log before the run quits KSP, each with whether this mod's code shows in the
+    lines that follow it (its stack): [(line, this mod in its stack)]; and how many come as KSP quits."""
+    opener = gzip.open if log.endswith(".gz") else open
+    faults, quitting, after, current = [], 0, False, None
+    with opener(log, "rt", encoding="utf-8", errors="replace") as f:
+        for raw_line in f:
+            line = raw_line.rstrip("\r\n")
+            if re.search(QUITTING, line):
+                after, current = True, None
+                continue
+            if re.match(r"^\[(ERR|EXC) ", line):
+                if after:
+                    quitting += 1
+                    current = None
+                else:
+                    current = [line, False]
+                    faults.append(current)
+                continue
+            if re.match(r"^\[(LOG|WRN|ERR|EXC) ", line) or not line.strip():
+                current = None
+            elif current is not None and re.search(r"NoMoreWorkarounds|NMW", line):
+                current[1] = True
+    return [tuple(f) for f in faults], quitting
+
+
+def extract_destroyed_buildings(raw, log):
+    """Prints the Markdown of the destroyed buildings protocol, from the raw log of play_destroyed_buildings and the
+    KSP.log of its session. First the tables the page shows: the launchpad or the runway under the craft at each
+    arrival (Difference, the collision surface minus the height KSP computes, in millimetres) and the VAB then; the
+    spread on each; the VAB and its menu step by step. Then a section the page does not show, for the non-regression
+    tests only: what KSP.log says, flight by flight, its errors, and each reading as it was read."""
+    found, entered = destroyed_lines(raw)
+    where = dict(DESTROYED_SECTIONS)
+
+    def difference(l):
+        a, b = value(l["ground"], "CollisionSurfaceMm"), value(l["ground"], "ComputedTerrainMm")
+        return None if a is None or b is None else a - b
+
+    def at(title):
+        return next((l for l in found if l["section"] == title), {})
+
+    arrivals = [l for l in found if where[l["section"]]]
+    print("## The arrivals (mm)")
+    print()
+    print(ksptest.table(["arrival", "on", "*Difference*", "the VAB"], [
+        [l["section"], where[l["section"]], mm3(difference(l)), vab_word(l["vab"])] for l in arrivals]))
+    print()
+
+    print("## Over the arrivals")
+    print()
+    rows = []
+    for facility in ("launchpad", "runway"):
+        values = [difference(l) for l in arrivals if where[l["section"]] == facility]
+        values = [v for v in values if v is not None]
+        rows.append([facility, len(values), mm3(min(values)) if values else "none",
+                     mm3(max(values)) if values else "none", "%.3f mm" % spread(values) if values else "none"])
+    print(ksptest.table(["on", "arrivals", "*Difference*, lowest", "*Difference*, highest", "spread"], rows))
+    print()
+    computed = sorted({value(l["ground"], "ComputedTerrainMm") for l in arrivals if l["ground"]})
+    distance = KERBIN_RADIUS_M * 1000.0 + computed[0] if computed else None
+    print(ksptest.table(["what", "value"], [
+        ["distance to the centre", "%s km" % format(distance / 1e6, ",.1f") if distance else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(distance) if distance else "none"]]))
+    print()
+
+    print("## The VAB, step by step")
+    print()
+
+    def menu_of(title, facility, button=None):
+        return next((menu_cell(a) for f, b, a in at(title).get("menus", []) if f == facility and b == button),
+                    "not read")
+
+    first, second = at("the first drop"), at("the second drop")
+    print(ksptest.table(["step", "the VAB", "what it reads"], [
+        ["its menu, at the start", "—", menu_of("the space centre", "VAB")],
+        ["a second after the first drop brings it down", vab_word(first.get("vab")), drops_cell(first)],
+        ["reverted to launch", vab_word(at("reverted to launch").get("vab")), "—"],
+        ["once the second drop has brought it down", vab_word(second.get("vab")), drops_cell(second)],
+        ["its menu, back at the space centre", "—", menu_of("back at the space centre", "VAB")],
+        ["the rover launched", vab_word(at("the rover launched").get("vab")), "—"],
+        ["the quickload", vab_word(at("the quickload").get("vab")), "—"],
+        ["repaired from its menu", "—", "skipped: %s" % at("recovered and repaired")["repair"]
+         if at("recovered and repaired").get("repair") else menu_of("recovered and repaired", "VAB", "Repair")],
+        ["its menu, once repaired", "—", menu_of("recovered and repaired", "VAB")],
+        ["the rocket launched", vab_word(at("the rocket launched").get("vab")), "—"]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    faults, quitting = faults_before_quitting(log)
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["Kerbin: statics placed in double precision, first one 'KSC'", len(ksptest.log_lines(log, KERBIN_PLACED))],
+        ["the run quits KSP", len(ksptest.log_lines(log, QUITTING))],
+        ["flights the run entered (launches, reverts, quickload)", len(entered)],
+        ["flights in KSP.log", len(destroyed_flights(log))],
+        ["warnings of the Statics fix", len(ksptest.log_lines(log, STATICS_WARNING))],
+        ["errors, before the run quits KSP", sum(1 for l, _ in faults if l.startswith("[ERR "))],
+        ["exceptions, before the run quits KSP", sum(1 for l, _ in faults if l.startswith("[EXC "))],
+        ["errors and exceptions with this mod in their stack", sum(1 for _, mine in faults if mine)],
+        ["errors and exceptions as KSP quits", quitting]]))
+    print()
+    print("### The KSC, flight by flight")
+    print()
+    flights = destroyed_flights(log)
+    rows = []
+    # The flights of KSP.log, named after those the raw log entered, in the same order.
+    for i, f in enumerate(flights):
+        before = ("yes" if f["first out"] and f["first out"] < f["first explosion"] else "no") \
+            if f["first explosion"] else "—"
+        rows.append([entered[i]["name"] if i < len(entered) else "flight %d, not in the raw log" % (i + 1),
+                     entered[i]["drops"] if i < len(entered) else "—", f["out"], f["back"], f["exploded"], before])
+    print(ksptest.table(["flight", "drops", "KSC out of its sphere (Debug)", "KSC back under its sphere (Debug)",
+                         "parts exploded", "KSC out before the first explosion"], rows))
+    print()
+    print("### Errors and exceptions before the run quits KSP")
+    print()
+    print(ksptest.table(["line", "this mod in its stack"], [
+        [re.sub(r"^\[(ERR|EXC) [\d:.]+\] ", r"[\1] ", l).replace("|", "\\|")[:200], "yes" if mine else "no"]
+        for l, mine in faults]))
+    print()
+    print("### Readings")
+    print()
+    print(ksptest.table(["section", "craft", "situation", "rest (s)", "*Difference* (mm)", "digits (s)", "the VAB"], [
+        [l["section"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("situation") or "none",
+         "—" if l["rest"] is None else l["rest"], mm3(difference(l)), "none" if l["digits"] is None else l["digits"],
+         vab_word(l["vab"])] for l in arrivals]))

@@ -110,10 +110,10 @@ where the loading puts it, 33 to 34 mm away in three runs out of four.
 **→ Full chapter: [Time warp](non-regression/stock/time-warp.md)**
 
 **Destroyed buildings: checked on Kerbin.** KSP finds a destructible building by its path below the KSC,
-which this fix moves in flight. The VAB, brought down by a heavy craft dropped onto it while the KSC is out
-of its sphere, collapses, shows as destroyed at the space centre, stays in ruins through the next flights,
-and stands again once repaired, as without this fix; the launchpad and the runway stay within 0.22 mm,
-against 71 and 87 mm without it.
+which this fix moves in flight. The VAB, brought down by a fairing dropped onto it while the KSC is out of its
+sphere, collapses, shows as destroyed at the space centre, stays in ruins through the next flight and a
+quickload, and stands again once repaired, as without this fix; the launchpad and the runway stay within
+0.122 mm, where without it the launchpad moves by 42 to 127 mm.
 
 **→ Full chapter: [Destroyed buildings](non-regression/stock/destroyed-buildings.md)**
 
