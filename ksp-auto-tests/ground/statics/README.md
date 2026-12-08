@@ -155,26 +155,17 @@ arrivals on each at each of their three levels. Played again without this fix. R
 
 ## The time warp protocol
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), this fix at
-`logLevel = Debug`, and KSP-Util-MCPServer, which plays the test through
-[`automation/run-time-warp.py`](automation/run-time-warp.py): a new sandbox game, `Diag3-Rover.craft`
-launched from the SPH onto the runway, three days of time warp at 100 000×, then *Warp To* the night and
-the next noon at the KSC; four readings, a screenshot at each. Played again without this fix. Read in
-[Time warp](../../../docs/ground/statics/non-regression/stock/time-warp.md) and
-[The lights of the KSC](../../../docs/ground/statics/non-regression/stock/the-lights-of-the-ksc.md).
-
-- [`time-warp-kerbin-fix.log.gz`](non-regression/stock/time-warp/time-warp-kerbin-fix.log.gz) and
-  [`time-warp-kerbin-without-this-mod.log.gz`](non-regression/stock/time-warp/time-warp-kerbin-without-this-mod.log.gz);
-  what the script printed in
-  [`time-warp-kerbin-fix-script.txt`](non-regression/stock/time-warp/time-warp-kerbin-fix-script.txt) and
-  [`time-warp-kerbin-without-this-mod-script.txt`](non-regression/stock/time-warp/time-warp-kerbin-without-this-mod-script.txt),
-  every line of Diag Terrain Height in
-  [`time-warp-kerbin-fix-readings.json`](non-regression/stock/time-warp/time-warp-kerbin-fix-readings.json) and
-  [`time-warp-kerbin-without-this-mod-readings.json`](non-regression/stock/time-warp/time-warp-kerbin-without-this-mod-readings.json),
-  and a screenshot of its table in
-  [`time-warp-kerbin-fix-table.jpg`](non-regression/stock/time-warp/time-warp-kerbin-fix-table.jpg) and
-  [`time-warp-kerbin-without-this-mod-table.jpg`](non-regression/stock/time-warp/time-warp-kerbin-without-this-mod-table.jpg).
+[Time warp](../../../docs/ground/statics/non-regression/stock/time-warp.md#on-the-ground), on the ground, and [The
+lights of the KSC](../../../docs/ground/statics/non-regression/stock/the-lights-of-the-ksc.md), played by the scripts of
+[`automation/time-warp-on-the-ground/`](automation/time-warp-on-the-ground), on `stock` and `fix`; on `fix`, its
+`setup.py` sets the Statics fix at `logLevel = Debug`, so that `KSP.log` says when the KSC goes out of its sphere and
+back under it. No save: `run.py`
+launches [`Diag2-Rover`](non-regression/stock/time-warp/Diag2-Rover.craft) onto the runway of the KSC
+(`automation/_setup/setup.py`, step 1, puts it into the game `statics`), warps three days at 100 000×, then *Warp To*
+the night and the next noon at the KSC; four readings, and a screenshot of the lights at night and at noon, which
+`extract.py --images` puts next to the page of the lights. In
+[`non-regression/stock/time-warp/`](non-regression/stock/time-warp), the raw log and the `KSP.log` of each run:
+`on-the-ground-stock`, `on-the-ground-fix` (`.txt`, `.log.gz`).
 
 ## The time warp flyover protocol
 

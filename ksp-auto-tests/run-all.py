@@ -119,12 +119,11 @@ TESTS += [
     ("ground", "scatter-driving", SCATTER + "run-scatter-driving.py", "--loads 6 " + K),
     ("ground", "scatter-flight", SCATTER + "run-scatter-flight.py", K),
     ("ground", "scatter-holders-flight", SCATTER + "run-scatter-holders.py", "flight " + K),
-    # These four start a new game: run-all.py gives each its own folder, emptied first, with only the crafts in it.
+    # These three start a new game: run-all.py gives each its own folder, emptied first, with only the crafts in it.
     ("ground", "statics-scene-changes", STATICS + "run-scene-changes.py",
      "--new-game CAREER --craft VAB/Diag3-Rocket.craft " + K),
     ("ground", "statics-destroyed-buildings", STATICS + "run-destroyed-buildings.py", K),
     ("ground", "statics-facility-levels", STATICS + "run-facility-levels.py", K),
-    ("ground", "statics-time-warp", STATICS + "run-time-warp.py", "--ut 3600 " + K),
     # The long ones last.
     # The rivet only matters below 50 frames per second: its page plays it with Frame Limit at 30 (see FRAME_RATE).
     ("construction", "anchor-base", "construction/ground-anchor/automation/run-anchor-on-a-static.py",
@@ -133,7 +132,7 @@ TESTS += [
 ]
 # The frame rate a test is played at, capped by run-all.py for that test alone.
 FRAME_RATE = {"anchor-base": 30}
-NEW_GAME = {"statics-scene-changes", "statics-destroyed-buildings", "statics-facility-levels", "statics-time-warp"}
+NEW_GAME = {"statics-scene-changes", "statics-destroyed-buildings", "statics-facility-levels"}
 
 # The loading tests --settled plays a second time, from their save written again once everything in it has come to
 # rest: the first loading measures a game saved before this mod (or before a fix moved a part's colliders), the second

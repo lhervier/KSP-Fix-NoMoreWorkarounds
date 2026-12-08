@@ -9,7 +9,8 @@ near the craft. Then the shifts of the floating origin under a rover driving alo
 Diag - Terrain Height and KSP Diag - Floating Origin, and their tables. And on rss-stock and rss-fix, in a game of
 their own, statics-rss, the runway of Cape Canaveral under Real Solar System, whose runway fix this mod turns off: a
 rover launched onto it, the deck read at the edge between two of its pieces at each load, then across the moves of
-the world.
+the world. Then a capsule launched from a launch pad of Making History in several sessions of KSP; and a rover on the
+runway of the KSC through days of time warp, a night and a day, the deck read under it and the lights of the KSC shot.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -20,7 +21,9 @@ A script of a page, in a folder of automation/, imports it from there:
 import math
 import os
 import re
+import shutil
 import sys
+import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 import ksptest  # noqa: E402
@@ -92,12 +95,63 @@ SAVES[RUNWAY_FIX] = {"rss-stock": [], "rss-fix": []}
 # The page of the launch pad launches a capsule from the Desert Launch Site of Making History, once in each of several
 # sessions of KSP: no save either.
 SAVES["launch-pad"] = {"stock": [], "fix": []}
+# The page of time warp, on the ground, launches the rover of the driving page onto the runway of the KSC: no save.
+TIME_WARP = "time-warp-on-the-ground"
+SAVES[TIME_WARP] = {"stock": [], "fix": []}
 LAUNCHED = {"driving": [checking("driving", "Diag2-Rover.craft")],
             "launch-pad": [checking("launch-pad", "Capsule.craft")],
-            RUNWAY_FIX: [non_regression("real-solar-system", RUNWAY_FIX, "Diag2-Rover.craft")]}
+            RUNWAY_FIX: [non_regression("real-solar-system", RUNWAY_FIX, "Diag2-Rover.craft")],
+            TIME_WARP: [non_regression("stock", "time-warp", "Diag2-Rover.craft")]}
 GAMEDATA = {"kk-stock": [KK_RUNWAY], "kk-fix": [KK_RUNWAY]}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
+
+
+# The installs with this mod, and its settings file there. A page that reads the lines the Statics fix writes at
+# logLevel = Debug (each static taken out of its sphere or put back under it) sets that level in its setup.py, after
+# its mods are put: every setup of a page puts this mod again, its settings at their defaults.
+WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix")
+THIS_MOD_SETTINGS = os.path.join("GameData", "KSPFixNoMoreWorkarounds", "PluginData", "settings.cfg")
+
+
+def set_statics_log_level(ksp, level="Debug"):
+    """Sets logLevel in the Statics node of this mod's settings.cfg in ksp, KSP closed, and leaves every other node and
+    line as it is. Stops when the file, the node or its logLevel is not found."""
+    path = os.path.join(ksp, THIS_MOD_SETTINGS)
+    if not os.path.isfile(path):
+        raise SystemExit("no %s: this mod is not installed" % path)
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.readlines()
+    node = next((i for i, line in enumerate(lines) if line.strip() == "Statics"), None)
+    if node is None or node + 1 >= len(lines) or lines[node + 1].strip() != "{":
+        raise SystemExit("%s: no Statics node" % path)
+    for i in range(node + 2, len(lines)):
+        if lines[i].strip() == "}":
+            break
+        match = re.match(r"^(\s*logLevel\s*=\s*)(\S+)(\s*)$", lines[i])
+        if match:
+            lines[i] = match.group(1) + level + match.group(3)
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.writelines(lines)
+            ksptest.say("%s: logLevel = %s in the Statics node (was %s)" % (THIS_MOD_SETTINGS.replace(os.sep, "/"),
+                                                                              level, match.group(2)))
+            return
+    raise SystemExit("%s: no logLevel in the Statics node" % path)
+
+
+def setup_page_with_statics_debug(description, page):
+    """The setup of a page that reads the Debug lines of the Statics fix: GROUP.setup_page, then, on an install with
+    this mod, logLevel = Debug in its Statics node. With --no-install too: the mods are those another page put, its
+    settings maybe at their defaults, and the page needs Debug all the same."""
+    GROUP.setup_page(description, page)
+    if "--list-installs" in sys.argv[1:]:
+        return
+    import argparse
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--install")
+    install = parser.parse_known_args()[0].install
+    if install in WITH_THIS_MOD:
+        set_statics_log_level(ksptest.ksp_folder())
 
 
 def series_of(save):
@@ -1071,3 +1125,246 @@ def extract_launch_pad(raw, log):
     print(ksptest.table(["session", "craft", "situation", "*Difference* (mm)", "digits (s)"], [
         [l["session"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("situation") or "none",
          mm3(difference(l)), "none" if l["digits"] is None else l["digits"]] for l in found]))
+
+
+# --- Time warp, on the ground ------------------------------------------------------------------------------------
+
+# The highest rate of time warp on rails, as an index into KSP's rates (100,000x).
+HIGHEST_RATE = 7
+# The local times at the KSC the protocol warps to, as fractions of its solar day, noon being half: the day and night
+# switches of the KSC (DayNightGameObjectSwitch) turn its lights on before 0.25 and after 0.7, and read the time every
+# ten seconds.
+NIGHT, NOON = 0.9, 0.5
+SWITCH_PERIOD_S = 10.0
+# The readings of the protocol, by the title of their section in the raw log, in order, and as the page names them.
+TIME_WARP_READINGS = [("launched", "launched onto the runway"), ("after the warp", "after the days at the highest rate"),
+                      ("at night", "*Warp To* the night"), ("at noon", "*Warp To* noon")]
+# Where the camera stands for the screenshots of the lights: 30 m behind the rover, looking east along the runway,
+# aimed 12 degrees to its right, between the rover and the VAB, which lies 1 km away at a heading of 119 degrees.
+LIGHTS_CAMERA = {"distance": 30.0, "heading": 95.0, "pitch": 5.0, "aim_heading": 12.0, "aim_pitch": 0.0}
+LIGHTS_QUALITY = 85
+# The folder of images of the page of the lights of the KSC, and the same seen from that page.
+LIGHTS_IMAGES = os.path.join(AUTOMATION, "..", "..", "..", "..", "docs", "ground", "statics", "imgs", "non-regression",
+                             "stock", "the-lights-of-the-ksc")
+LIGHTS_FROM_THE_PAGE = "../../imgs/non-regression/stock/the-lights-of-the-ksc/"
+# What KSP.log says when this mod takes the first static of a body out of its sphere, once a session at defaults: its
+# lines for each static taken out or put back are written at logLevel = Debug only.
+KERBIN_PLACED = r"\[NMW/Statics\] Kerbin: statics placed in double precision \(first one, 'KSC'"
+STATICS_WARNING = r"\[WRN [^]]*\] \[NMW/Statics\]"
+# What the Statics fix writes at logLevel = Debug (StaticsFix.TakeOut and PutBack) when it takes the KSC out of its
+# sphere and puts it back under it; and what KSP-Util-MCPServer writes as the run quits KSP, the end of the flight.
+KSC_OUT = r"\[NMW/Statics\] \[DEBUG\] Kerbin static 'KSC': out of its sphere"
+KSC_BACK = r"\[NMW/Statics\] \[DEBUG\] Kerbin static 'KSC': back under its sphere"
+QUITTING = r"\[KSPUtilMCPServer\] Quitting KSP, as asked"
+WARPING_TO = r"Warping to UT:"
+REAL_TIME = r"Real-time resumed\."
+
+
+def play_time_warp(options, craft):
+    """Plays the time warp protocol, on the ground: opens the game of the install at the space centre, sets the time
+    (--ut, daylight at the KSC), launches craft (a .craft of Ships/VAB) onto the runway and puts its brakes on at once,
+    as the B key does; reads it ("launched"). Warps on rails at the highest rate, as the . key does, for --days solar
+    days of Kerbin, then back to normal time, as the , key does; reads it ("after the warp"). Warps to the night at the
+    KSC, as Warp To does, waits for its lights to switch, reads it and shoots the lights ("at night"); the same to the
+    next noon ("at noon").
+
+    A reading: once the rover lies still (two minutes at most, read all the same after that, the raw log saying so)
+    and the digits of KSP Diag - Terrain Height have stopped moving, it records the deck under the rover, then the
+    time and the rover's situation (the entry "vessel"). A screenshot: the camera along the runway towards the VAB,
+    the game's interface hidden, into the Screenshots folder of KSP, its name alone in the raw log."""
+    def reading(shot=None):
+        rest_or_note()
+        ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+        ksptest.read("terrainheight_record")
+        state = ksptest.call("get_state")
+        vessel = state["vessel"]
+        ksptest.entry("vessel", {"ut": state["ut"], "name": vessel.get("name"), "situation": vessel.get("situation"),
+                                 "localTime": vessel.get("localTime"), "solarDay": vessel.get("solarDay"),
+                                 "latitude": vessel.get("latitude"), "longitude": vessel.get("longitude")})
+        if shot:
+            ksptest.call("set_camera", **LIGHTS_CAMERA)
+            ksptest.call("set_ui", visible=False)
+            ksptest.wait(1)
+            name = "time-warp-%s-%s.jpg" % (options.install, shot)
+            # Only the name goes to the raw log: the folder is that of the KSP the run played in.
+            ksptest.call("screenshot", path=os.path.join("Screenshots", name), quality=LIGHTS_QUALITY,
+                         return_image=False)
+            ksptest.entry("screenshot", {"kind": shot, "file": name})
+            ksptest.call("set_ui", visible=True)
+        return state
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.entry("protocol", {"install": options.install, "days": options.days, "ut": options.ut})
+    ksptest.section("launched")
+    ksptest.call("open_game", folder=folder)
+    ksptest.read("set_time", ut=options.ut)
+    ksptest.read("launch_vessel", craft="VAB/" + os.path.basename(craft), site="Runway")
+    ksptest.read("set_controls", brakes=True)
+    ksptest.hide_diag_windows()
+    others = [v["name"] for v in ksptest.call("list_vessels") if v["loaded"] and not v["active"]]
+    if others:
+        raise SystemExit("other craft within reach: %s" % ", ".join(others))
+    ksptest.call("terrainheight_clear")
+    state = reading()
+
+    ksptest.section("after the warp")
+    start, day = state["ut"], state["vessel"]["solarDay"]
+    ksptest.read("set_warp", rate_index=HIGHEST_RATE)
+    while ksptest.call("get_state")["ut"] < start + options.days * day:
+        time.sleep(0.1)
+    ksptest.read("set_warp", rate_index=0)
+    end = ksptest.call("get_state")["ut"]
+    ksptest.entry("warped", {"from": start, "to": end, "days": (end - start) / day})
+    reading()
+
+    for title, target, shot in (("at night", NIGHT, "night"), ("at noon", NOON, "noon")):
+        ksptest.section(title)
+        vessel = ksptest.call("get_state")["vessel"]
+        seconds = ((target - vessel["localTime"]) % 1.0) * vessel["solarDay"]
+        ksptest.read("warp_to", seconds=seconds)
+        ksptest.wait(SWITCH_PERIOD_S + 2)
+        reading(shot)
+    ksptest.finish(options)
+
+
+def time_warp_lines(raw):
+    """The readings of the time warp protocol, in order: dicts with section, ground (the record), vessel, digits, rest
+    (seconds, or "not at rest"), screenshot (kind, file), rate (the rate set_warp reached, the highest), warped (from,
+    to, days) and warp_to (the seconds asked, and the local time it stopped at)."""
+    found = []
+    for title, entries in ksptest.parse_log(raw):
+        if title not in dict(TIME_WARP_READINGS):
+            continue
+        line = {"section": title, "ground": None, "vessel": None, "digits": None, "rest": None, "screenshot": None,
+                "rate": None, "warped": None, "warp_to": None}
+        for e in entries:
+            data = e["data"] or {}
+            if e["source"] == "terrainheight_record":
+                line["ground"] = data
+            elif e["source"] == "vessel":
+                line["vessel"] = data
+            elif e["source"] == "digits":
+                line["digits"] = data.get("terrainheight")
+            elif e["source"] == "rest":
+                line["rest"] = "not at rest" if data.get("timeout") else data.get("seconds")
+            elif e["source"] == "screenshot":
+                line["screenshot"] = data
+            elif e["source"] == "set_warp" and (e["args"] or {}).get("rate_index"):
+                line["rate"] = data.get("rate")
+            elif e["source"] == "warped":
+                line["warped"] = data
+            elif e["source"] == "warp_to":
+                line["warp_to"] = {"seconds": (e["args"] or {}).get("seconds"),
+                                   "localTime": (data.get("vessel") or {}).get("localTime")}
+        found.append(line)
+    return found
+
+
+def extract_time_warp(raw, log, images=None):
+    """Prints the Markdown of the time warp protocol, on the ground, from the raw log of play_time_warp and the KSP.log
+    of its session. First the tables the page of time warp shows: the deck under the rover at each reading (Difference,
+    the collision surface minus the height KSP computes, in millimetres) with the time, the spread over the readings,
+    and the time warp itself; then the screenshots the page of the lights of the KSC shows, copied from images (the
+    Screenshots folder of the KSP the run played in) into its folder of images when given. Then a section the pages do
+    not show, for the non-regression tests only: what KSP.log says, and each reading as it was read."""
+    found = time_warp_lines(raw)
+    names = dict(TIME_WARP_READINGS)
+    protocol = next((e["data"] for _, entries in ksptest.parse_log(raw) for e in entries
+                     if e["source"] == "protocol"), {})
+    install = protocol.get("install", "")
+
+    def difference(l):
+        a, b = value(l["ground"], "CollisionSurfaceMm"), value(l["ground"], "ComputedTerrainMm")
+        return None if a is None or b is None else a - b
+
+    def at(title):
+        return next((l for l in found if l["section"] == title), {})
+
+    print("## The deck under the rover (mm)")
+    print()
+    print(ksptest.table(["reading", "universal time", "local time at the KSC", "*Difference*"], [
+        [names[l["section"]], "%s s" % format(l["vessel"]["ut"], ",.0f") if l["vessel"] else "none",
+         "%.3f" % l["vessel"]["localTime"] if l["vessel"] else "none", mm3(difference(l))] for l in found]))
+    print()
+
+    print("## Over the readings")
+    print()
+    values = [difference(l) for l in found if difference(l) is not None]
+    computed = sorted({value(l["ground"], "ComputedTerrainMm") for l in found if l["ground"]})
+    distance = KERBIN_RADIUS_M * 1000.0 + computed[0] if computed else None
+    print(ksptest.table(["what", "value"], [
+        ["*Difference*, lowest", mm3(min(values)) if values else "none"],
+        ["*Difference*, highest", mm3(max(values)) if values else "none"],
+        ["*Difference*, spread", "%.3f mm" % spread(values) if values else "none"],
+        ["distance to the centre", "%s km" % format(distance / 1e6, ",.1f") if distance else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(distance) if distance else "none"]]))
+    print()
+
+    print("## The time warp")
+    print()
+    warp = at("after the warp")
+    warped = warp.get("warped") or {}
+    rows = [["the highest rate", "%s×" % format(warp["rate"], ",.0f") if warp.get("rate") else "none"],
+            ["at that rate", "%.2f days of Kerbin, %s s" % (warped["days"], format(warped["to"] - warped["from"], ",.0f"))
+             if warped else "none"]]
+    for title, what in (("at night", "*Warp To* the night"), ("at noon", "*Warp To* noon")):
+        l = at(title)
+        to = l.get("warp_to") or {}
+        rows.append([what, "%s s, to local time %.4f" % (format(to["seconds"], ",.0f"), to["localTime"])
+                     if to.get("seconds") is not None and to.get("localTime") is not None else "none"])
+    print(ksptest.table(["what", "value"], rows))
+    print()
+
+    print("## The lights of the KSC")
+    print()
+    shots = [l["screenshot"] for l in found if l["screenshot"]]
+    if images:
+        os.makedirs(LIGHTS_IMAGES, exist_ok=True)
+        for s in shots:
+            shutil.copy2(os.path.join(images, s["file"]), os.path.join(LIGHTS_IMAGES, s["file"]))
+    fix = "without this fix" if install.endswith("stock") else "with this fix"
+    lines = []
+    for s in shots:
+        what = {"night": "at night", "noon": "at noon"}.get(s["kind"], s["kind"])
+        if os.path.isfile(os.path.join(LIGHTS_IMAGES, s["file"])):
+            lines.append("![The KSC %s, from the runway, %s](%s%s)" % (what, fix, LIGHTS_FROM_THE_PAGE, s["file"]))
+        else:
+            lines.append("*%s: not in the folder of images of the page*" % s["file"])
+    print("\n\n".join(lines) or "No screenshot.")
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    # The lines of the KSC, before and after the run quits KSP, in the order KSP wrote them.
+    order = ksptest.log_lines(log, "|".join((KSC_OUT, KSC_BACK, QUITTING)))
+    end = next((i for i, line in enumerate(order) if re.search(QUITTING, line)), len(order))
+    # The errors and exceptions, and those KSP writes as it quits from the flight (its user interface torn down).
+    faults = ksptest.log_lines(log, r"^\[(ERR|EXC) |" + QUITTING)
+    quit_at = next((i for i, line in enumerate(faults) if re.search(QUITTING, line)), len(faults))
+    faults = faults[:quit_at] + faults[quit_at + 1:]
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["Kerbin: statics placed in double precision, first one 'KSC'", len(ksptest.log_lines(log, KERBIN_PLACED))],
+        ["KSC out of its sphere (Debug)", sum(1 for line in order if re.search(KSC_OUT, line))],
+        ["KSC back under its sphere (Debug), in flight", sum(1 for line in order[:end] if re.search(KSC_BACK, line))],
+        ["KSC back under its sphere (Debug), as KSP quits", sum(1 for line in order[end:] if re.search(KSC_BACK, line))],
+        ["the run quits KSP", sum(1 for line in order if re.search(QUITTING, line))],
+        ["warnings of the Statics fix", len(ksptest.log_lines(log, STATICS_WARNING))],
+        ["Warping to UT", len(ksptest.log_lines(log, WARPING_TO))],
+        ["Real-time resumed", len(ksptest.log_lines(log, REAL_TIME))],
+        ["Exploded", len(ksptest.log_lines(log, r"\) Exploded!!"))],
+        ["errors, before the run quits KSP", sum(1 for line in faults[:quit_at] if line.startswith("[ERR "))],
+        ["exceptions, before the run quits KSP", sum(1 for line in faults[:quit_at] if line.startswith("[EXC "))],
+        ["errors and exceptions as KSP quits", len(faults[quit_at:])]]))
+    print()
+    print("### Readings")
+    print()
+    print(ksptest.table(["section", "situation", "rest (s)", "*Difference* (mm)", "local time", "digits (s)",
+                         "screenshot"], [
+        [l["section"], (l["vessel"] or {}).get("situation") or "none", "—" if l["rest"] is None else l["rest"],
+         mm3(difference(l)), "%.4f" % l["vessel"]["localTime"] if l["vessel"] else "none",
+         "none" if l["digits"] is None else l["digits"],
+         l["screenshot"]["kind"] if l["screenshot"] else "—"] for l in found]))

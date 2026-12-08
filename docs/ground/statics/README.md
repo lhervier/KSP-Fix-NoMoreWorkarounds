@@ -101,9 +101,10 @@ the VAB stands on the launchpad, one from the SPH on the runway, and every build
 
 **→ Full chapter: [Scene changes](non-regression/stock/scene-changes.md)**
 
-**Time warp: checked on Kerbin and on the Mun.** A craft on the runway through three days at 100 000×: the
-runway stays within 0.12 mm under it. A craft passing 3 km over a static of the Mun in time warp on rails:
-a capsule standing on the static reads it within 0.008 mm, against 10.7 mm without this fix.
+**Time warp: checked on Kerbin and on the Mun.** A rover on the runway through days at 100 000×, a night and a
+day: the KSC stays out of its sphere throughout, and the runway within 0.089 mm under it, as without this fix. A
+craft passing 3 km over a static of the Mun in time warp on rails: a capsule standing on the static reads it within
+0.008 mm, against 10.7 mm without this fix.
 
 **→ Full chapter: [Time warp](non-regression/stock/time-warp.md)**
 
