@@ -269,63 +269,15 @@ a fixed metre, and hold the line where it refused part of Earth's terrain.
   it, then with its statics fix turned off. Read in
   [The flag glitch](../../../docs/ground/statics/limits/kopernicus/the-flag-fix.md#the-flag-glitch).
 
-- [`runway-earth-rss-without-runway-fix.log.gz`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-without-runway-fix.log.gz) —
-  without this fix,
-  [KSP Diag - Colliders](https://github.com/lhervier/KSP-Diag-Colliders),
-  [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) and
-  [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added, and Real Solar System built from the
-  sources of its release 20.1.3.0 with the change
-  [`rss-20.1.3-without-its-runway-fix.diff`](non-regression/real-solar-system/the-runway-fix/rss-20.1.3-without-its-runway-fix.diff),
-  which keeps its runway fix from doing anything: the protocol of
-  [The test](../../../docs/ground/statics/non-regression/real-solar-system/the-runway-fix.md#the-test), played by
-  [`automation/run-runway-fix.py`](automation/run-runway-fix.py), three launches, thirty loads;
-  what the script printed in [`runway-earth-rss-without-runway-fix-script.txt`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-without-runway-fix-script.txt), every line of Diag Terrain Height in
-  [`runway-earth-rss-without-runway-fix-readings.json`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-without-runway-fix-readings.json), and the screenshots of its table, every four loads, in
-  [`runway-earth-rss-without-runway-fix-tables/`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-without-runway-fix-tables/).
-- [`runway-earth-rss-without-runway-fix-fix.log.gz`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-without-runway-fix-fix.log.gz) —
-  the same install, with this fix;
-  what the script printed in [`runway-earth-rss-without-runway-fix-fix-script.txt`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-without-runway-fix-fix-script.txt), every line of Diag Terrain Height in
-  [`runway-earth-rss-without-runway-fix-fix-readings.json`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-without-runway-fix-fix-readings.json), and the screenshots of its table in
-  [`runway-earth-rss-without-runway-fix-fix-tables/`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-without-runway-fix-fix-tables/).
-- [`runway-earth-rss-as-released.log.gz`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released.log.gz) —
-  the same instruments, Real Solar System as released, without this fix: one launch of the same protocol,
-  six loads (`--launches 1 --reloads 6`); its last two readings, a taxi played with the witness still
-  parked, which keeps the floating origin from moving, are not used;
-  what the script printed in [`runway-earth-rss-as-released-script.txt`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-script.txt), every line of Diag Terrain Height in
-  [`runway-earth-rss-as-released-readings.json`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-readings.json), and the screenshots of its table in
-  [`runway-earth-rss-as-released-tables/`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-tables/).
-- [`runway-earth-rss-as-released-taxi.log.gz`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-taxi.log.gz) —
-  the same install: the taxi alone, before any witness is parked (`--launches 0 --taxi 1500`);
-  what the script printed in [`runway-earth-rss-as-released-taxi-script.txt`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-taxi-script.txt), every line of Diag Terrain Height in
-  [`runway-earth-rss-as-released-taxi-readings.json`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-taxi-readings.json), and the screenshot of its table in
-  [`runway-earth-rss-as-released-taxi-tables/`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-taxi-tables/).
-- [`runway-earth-rss-as-released-fix.log.gz`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-fix.log.gz) —
-  the same install, with this fix: the taxi first, then the six loads
-  (`--launches 1 --reloads 6 --taxi 1500`);
-  what the script printed in [`runway-earth-rss-as-released-fix-script.txt`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-fix-script.txt), every line of Diag Terrain Height in
-  [`runway-earth-rss-as-released-fix-readings.json`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-fix-readings.json), and the screenshots of its table in
-  [`runway-earth-rss-as-released-fix-tables/`](non-regression/real-solar-system/the-runway-fix/runway-earth-rss-as-released-fix-tables/).
-- [`driving-runway-earth-rss-stock.log.gz`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-stock.log.gz) — without
-  this fix,
-  [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), Diag FloatingOrigin and
-  KSP-Util-MCPServer added, Real Solar System built without its runway fix as above: the protocol of the
-  runway and the grass while the world moves, played by
-  [`run-driving-runway.py`](non-regression/real-solar-system/the-runway-fix/run-driving-runway.py) from
-  [`driving-runway-earth-rss.sfs.zip`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss.sfs.zip),
-  two moves of the origin; what the script printed in
-  [`driving-runway-earth-rss-stock-script.txt`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-stock-script.txt),
-  and every line it recorded in
-  [`driving-runway-earth-rss-stock-lines.json`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-stock-lines.json).
-  Read in [Real Solar System: the runway fix](../../../docs/ground/statics/non-regression/real-solar-system/the-runway-fix.md#driving-by-the-runway-without-the-runway-fix).
-- [`driving-runway-earth-rss-diag2-fix.log.gz`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-diag2-fix.log.gz) — the same with this fix,
-  [KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), Diag FloatingOrigin and
-  [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added, Real Solar System built without its
-  runway fix as above: the protocol of the runway and the grass while the world moves, played by its
-  script from `driving-runway-earth-rss.sfs`, two moves of the origin; what the script printed in
-  [`driving-runway-earth-rss-diag2-fix-script.txt`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-diag2-fix-script.txt),
-  and every line it recorded in
-  [`driving-runway-earth-rss-diag2-fix-lines.json`](non-regression/real-solar-system/the-runway-fix/driving-runway-earth-rss-diag2-fix-lines.json).
-  Read in [Real Solar System: the runway fix](../../../docs/ground/statics/non-regression/real-solar-system/the-runway-fix.md#driving-by-the-runway-without-the-runway-fix).
+- [Real Solar System: the runway fix](../../../docs/ground/statics/non-regression/real-solar-system/the-runway-fix.md),
+  played by the scripts of [`automation/the-runway-fix/`](automation/the-runway-fix) on `rss-stock` and `rss-fix`
+  (`automation/mods-rss-stock.txt`, `mods-rss-fix.txt`: Real Solar System and what it requires at the latest version
+  CKAN offers, KSP Diag - Colliders added), in the game `statics-rss`, which `automation/_setup/setup.py` makes from
+  [`statics-the-runway-fix-earth.sfs.zip`](non-regression/real-solar-system/the-runway-fix/statics-the-runway-fix-earth.sfs.zip),
+  a sandbox game of Earth with no craft in it. No save: `run.py` launches
+  [`Diag2-Rover`](non-regression/real-solar-system/the-runway-fix/Diag2-Rover.craft) onto the runway and saves the
+  game itself. In [`non-regression/real-solar-system/the-runway-fix/`](non-regression/real-solar-system/the-runway-fix),
+  the raw log and the `KSP.log` of each run: `runway-rss-stock`, `runway-rss-fix` (`.txt`, `.log.gz`).
 - [`station-kourou-rss-fix.log.gz`](non-regression/real-solar-system/a-commnet-ground-station/station-kourou-rss-fix.log.gz) —
   [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added: one session, a rover driven by its `drive_to` tool
   in 500 m legs toward the CommNet ground station of Kourou, from 28.86 km to 27.30 km, then

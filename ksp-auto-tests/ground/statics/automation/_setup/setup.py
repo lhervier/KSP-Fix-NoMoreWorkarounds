@@ -8,7 +8,9 @@ The steps, KSP closed at the start of each (a step that plays starts KSP from KS
 
     1   the game statics, its persistent.sfs from statics-driving-kerbin (no craft in it), and the saves made by hand
         (no script makes them): statics-loading-kerbin, statics-loading-mun; and the rover the driving page launches,
-        Diag2-Rover, in Ships/VAB. A game already there is kept, its saves written again. It changes nothing but saves/.
+        Diag2-Rover, in Ships/VAB; and the game statics-rss of Real Solar System, its persistent.sfs from
+        statics-the-runway-fix-earth (no craft in it either), the same rover in Ships/VAB. A game already there is
+        kept, its saves written again. It changes nothing but saves/.
     2   with this mod (../mods-fix.txt): statics-loading-save-again-kerbin, the two craft by the runway of the KSC
         saved again once at rest on this mod's ground, what this mod wrote into the save taken out
         (run-save-again.py)

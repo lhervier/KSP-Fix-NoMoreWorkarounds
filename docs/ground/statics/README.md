@@ -154,11 +154,11 @@ the launchpad comes back to the same place through every way of leaving a flight
 
 ### Real Solar System
 
-**The runway fix: checked on Earth — with this fix, the runway is where it is drawn, with no step.** Real
-Solar System turns off the colliders of the runway's sections and holds the floating origin on it. Built
-without that fix, with this fix, the runway stood within 0.3 mm over thirty loads, and a move of the origin
-moved nothing. As released, the runway fix leaves the runway at another height at each load, 381 mm over
-six, and the step still drawn between its sections: with this fix, 0.3 mm, and the sections drawn flush.
+**The runway fix: checked on Earth, turned off by this mod.** Real Solar System turns off the colliders of the
+runway's pieces and keeps the floating origin from moving while a craft rolls on it: as released, no step and no
+move, but the runway comes back at another height at each load, over 558.6 mm in six. With this mod, the runway fix is
+turned off and the runway holds without it: no step, within 0.175 mm over six loads, and 0.010 mm across each move
+of the origin, every 500 m.
 
 **→ Full chapter: [Real Solar System: the runway fix](non-regression/real-solar-system/the-runway-fix.md)**
 

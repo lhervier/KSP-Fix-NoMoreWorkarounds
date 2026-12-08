@@ -6,7 +6,10 @@ One game, statics, four installs: Kerbin and the runway of the KSC on stock (wit
 Mun and a runway placed there by Kerbal Konstructs on kk-stock and kk-fix, the same installs plus Kerbal Konstructs,
 the two files of that runway merged into GameData, and KSP Diag - Colliders, which lists the colliders of the statics
 near the craft. Then the shifts of the floating origin under a rover driving along the runway of the KSC, read by KSP
-Diag - Terrain Height and KSP Diag - Floating Origin, and their tables.
+Diag - Terrain Height and KSP Diag - Floating Origin, and their tables. And on rss-stock and rss-fix, in a game of
+their own, statics-rss, the runway of Cape Canaveral under Real Solar System, whose runway fix this mod turns off: a
+rover launched onto it, the deck read at the edge between two of its pieces at each load, then across the moves of
+the world.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -26,13 +29,21 @@ AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
 # The mods of each install, stock first.
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
-            "kk-stock": "mods-kk-stock.txt", "kk-fix": "mods-kk-fix.txt"}
+            "kk-stock": "mods-kk-stock.txt", "kk-fix": "mods-kk-fix.txt",
+            "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt"}
 GAME = "statics"
-GAMES = {install: GAME for install in INSTALLS}
+# Real Solar System has a game of its own: its saves are of Earth, and no install without it loads them.
+RSS_GAME = "statics-rss"
+GAMES = {install: RSS_GAME if install.startswith("rss") else GAME for install in INSTALLS}
+NON_REGRESSION = os.path.join(os.path.dirname(AUTOMATION), "non-regression")
 
 
 def checking(page, name):
     return os.path.join(CHECKING, page, name)
+
+
+def non_regression(mod, page, name):
+    return os.path.join(NON_REGRESSION, mod, page, name)
 
 
 # The series of the loading page, by the body its save ends with: the body as the page names it, and the two craft,
@@ -60,8 +71,13 @@ KK_RUNWAY = os.path.join(checking("loading", "statics-loading-mun"), "GameData")
 # craft within reach would keep KSP from moving the floating origin at all (Krakensbane.SafeToEngage).
 DRIVING_GAME = "statics-driving-kerbin"
 # The saves no script makes, by game; the first is a sandbox save, the persistent.sfs of the game is made from it.
+# The game of Real Solar System, the same: its sandbox save of Earth with no craft in it, for the rover the page of
+# the runway fix launches.
+RUNWAY_FIX = "the-runway-fix"
+RUNWAY_FIX_GAME = "statics-the-runway-fix-earth"
 PROVIDED = {GAME: [checking("driving", DRIVING_GAME + ".sfs.zip")] +
-            [checking("loading", s + ".sfs.zip") for s in LOADING_STARTS.values()]}
+            [checking("loading", s + ".sfs.zip") for s in LOADING_STARTS.values()],
+            RSS_GAME: [non_regression("real-solar-system", RUNWAY_FIX, RUNWAY_FIX_GAME + ".sfs.zip")]}
 # The saves each page loads, by install: a page is played in these installs alone.
 SAVES = {
     "loading": {"stock": [saved_again(LOADING_STARTS["kerbin"])], "fix": [saved_again(LOADING_STARTS["kerbin"])],
@@ -70,7 +86,11 @@ SAVES = {
 # The driving page launches a rover onto the runway of the KSC rather than loading a save: it names no save, and is
 # played on stock and fix.
 SAVES["driving"] = {"stock": [], "fix": []}
-LAUNCHED = {"driving": [checking("driving", "Diag2-Rover.craft")]}
+# The page of the runway fix of Real Solar System launches the same rover onto the runway at Cape Canaveral, and saves
+# the game itself before loading it again: no save of its own is provided.
+SAVES[RUNWAY_FIX] = {"rss-stock": [], "rss-fix": []}
+LAUNCHED = {"driving": [checking("driving", "Diag2-Rover.craft")],
+            RUNWAY_FIX: [non_regression("real-solar-system", RUNWAY_FIX, "Diag2-Rover.craft")]}
 GAMEDATA = {"kk-stock": [KK_RUNWAY], "kk-fix": [KK_RUNWAY]}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
@@ -613,4 +633,279 @@ def extract_shifts(raw, log):
          "none" if origin(l, "Shifts") is None else origin(l, "Shifts"),
          "none" if origin(l, "LastShift") is None else "%.1f" % origin(l, "LastShift"),
          "%.3f" % apart(l["shift"]) if l["line"] == 2 and apart(l["shift"]) is not None else "—",
+         "none" if l["digits"] is None else l["digits"]] for l in found]))
+
+
+# --- The runway fix of Real Solar System -------------------------------------------------------------------------
+
+EARTH_RADIUS_M = 6371000.0
+# The runway at Cape Canaveral runs east along this latitude from its 09 end, where a craft launched onto it appears.
+# Read with KSP Diag - Colliders under Real Solar System 20.1.3: with the rover's centre at EDGE_LONGITUDE, its wheels
+# stand on both End09, the end of the runway, and Section4, its fourth section.
+RSS_RUNWAY_LATITUDE = 28.612855
+RSS_EDGE_LONGITUDE = -80.615353
+# Where the rover reads the deck, in metres east of the edge: before it, all its wheels on End09; past it, all on
+# Section4. The rover is about 4 m long.
+BEFORE_EDGE_M, PAST_EDGE_M = -8.0, 10.0
+# The save the run makes once the rover stands before the edge, and loads again.
+RUNWAY_FIX_SAVE = "statics-the-runway-fix-before-the-edge"
+# The collider of the whole runway, which Real Solar System's runway fix leaves alone to hold a craft; it turns off
+# those of the sections.
+WHOLE_RUNWAY = "runway_collider"
+
+
+def longitude_past_edge(metres):
+    """The longitude of the point of the runway at Cape Canaveral <metres> east of the edge between End09 and
+    Section4."""
+    return RSS_EDGE_LONGITUDE + math.degrees(metres / (EARTH_RADIUS_M * math.cos(math.radians(RSS_RUNWAY_LATITUDE))))
+
+
+def rest_or_note():
+    """Waits until the rover lies still, two minutes at most. Without this mod, on the runway as released, the rover
+    may still creep by a few millimetres a second after two minutes: the protocol goes on all the same, as a player
+    would, and the raw log says it was not at rest (the entry "rest" with "timeout")."""
+    try:
+        ksptest.wait_for_rest(speed=0.005, least=5, most=120)
+    except RuntimeError as e:
+        ksptest.note("not at rest: %s" % e)
+
+
+def play_runway_fix(options, craft):
+    """Plays the protocol of the runway fix of Real Solar System: launches craft (a .craft of Ships/VAB) onto the
+    runway at Cape Canaveral, turns on Infinite Electricity, brakes it, drives it to 8 m before the edge between End09
+    and Section4, and saves the game there (RUNWAY_FIX_SAVE). Then, for each load (--loads): loads that save, waits
+    until the rover lies still, records the deck under it and reads the colliders of the runway ("load <n> before"),
+    drives 18 m east across the edge, and records again ("load <n> past"); a rover still moving after two minutes is
+    read all the same, the raw log saying so. Then, from the last load, the moves of the
+    world, as play_shifts plays them (--shifts): east along the deck to --before metres from the origin, line 1; on
+    until the origin moves, back onto the spot, line 2. With Real Solar System's runway fix running, the origin does
+    not move on the runway: the rover then creeps 50 m on, comes back and records line 2 all the same, and the next
+    line 1 lies 500 m further from the origin. It never saves the game but once."""
+    radius = EARTH_RADIUS_M
+
+    def wait_and_record(colliders=False):
+        ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+        ksptest.read("terrainheight_record")
+        ksptest.read("floatingorigin_record")
+        if colliders:
+            ksptest.read("colliders_read")
+        vessel = ksptest.call("get_state")["vessel"]
+        position = {"latitude": vessel["latitude"], "longitude": vessel["longitude"]}
+        ksptest.entry("position", dict(position, situation=vessel.get("situation")))
+        return position
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.section("launch")
+    ksptest.call("open_game", folder=folder)
+    ksptest.read("launch_vessel", craft="VAB/" + os.path.basename(craft), site="Runway")
+    ksptest.read("set_cheats", infinite_electricity=True)
+    ksptest.hide_diag_windows()
+    # The rover is launched with its brakes off, and rolls: a metre east, then the brakes, until it lies still.
+    ksptest.read("drive", heading=RUNWAY_HEADING, speed=1, distance=1)
+    others = [v["name"] for v in ksptest.call("list_vessels") if v["loaded"] and not v["active"]]
+    if others:
+        raise SystemExit("other craft within reach, which keep the origin from moving: %s" % ", ".join(others))
+    ksptest.read("drive_to", latitude=RSS_RUNWAY_LATITUDE, longitude=longitude_past_edge(BEFORE_EDGE_M), speed=2)
+    rest_or_note()
+    ksptest.save_game(folder, RUNWAY_FIX_SAVE)
+
+    for load in range(1, options.loads + 1):
+        ksptest.section("load %d before" % load)
+        ksptest.read("load_save", folder=folder, save=RUNWAY_FIX_SAVE)
+        for instrument in ("terrainheight", "floatingorigin"):
+            ksptest.call(instrument + "_clear")
+        ksptest.hide_diag_windows()
+        rest_or_note()
+        wait_and_record(colliders=True)
+        ksptest.section("load %d past" % load)
+        ksptest.read("drive", heading=RUNWAY_HEADING, speed=2, distance=PAST_EDGE_M - BEFORE_EDGE_M)
+        wait_and_record()
+
+    missed = 0
+    for shift in range(1, options.shifts + 1):
+        target = options.before + SHIFT_M * missed
+        distance = ksptest.call("get_floating_origin")["distance"]
+        if distance < target - 20:
+            ksptest.call("drive", heading=RUNWAY_HEADING, speed=15, distance=target - 20 - distance)
+        distance = ksptest.call("get_floating_origin")["distance"]
+        if distance < target:
+            ksptest.call("drive", heading=RUNWAY_HEADING, speed=1, distance=target - distance)
+        ksptest.section("shift %d line 1" % shift)
+        spot = wait_and_record()
+        ksptest.section("shift %d drive" % shift)
+        moved = ksptest.read("drive", heading=RUNWAY_HEADING, speed=1, distance=50, until_shift=True)
+        if moved.get("stoppedBecause") != "shift":
+            missed += 1
+        ksptest.read("drive_to", latitude=spot["latitude"], longitude=spot["longitude"], speed=1,
+                     tolerance=options.tolerance)
+        ksptest.section("shift %d line 2" % shift)
+        wait_and_record()
+    ksptest.finish(options)
+
+
+# KSP moves the floating origin back onto the craft flown once it is 500 m away (FloatingOrigin.threshold).
+SHIFT_M = 500.0
+RSS_RUNWAY_FIX_OFF = r"\[NMW/RealSolarSystemCompat\] Real Solar System: its runway fix turned off"
+RSS_VERSIONS = ["RealSolarSystem", "Kopernicus", "ModularFlightIntegrator", "KSPTextureLoader", "KSPDiagColliders"]
+
+
+def runway_lines(raw):
+    """The lines of the protocol of the runway fix, in order: dicts with section (the title), the two records (ground,
+    origin), the colliders read, the position and situation of the rover, the seconds the digits took to stop moving,
+    and the stoppedBecause of the drive of the section before (shifts)."""
+    found, stopped = [], {}
+    for title, entries in ksptest.parse_log(raw):
+        if title is None:
+            continue
+        match = re.match(r"^shift (\d+) drive$", title)
+        if match:
+            for e in entries:
+                if e["source"] == "drive":
+                    stopped[int(match.group(1))] = (e["data"] or {}).get("stoppedBecause")
+            continue
+        if not re.match(r"^(load \d+ (before|past)|shift \d+ line \d+)$", title):
+            continue
+        line = {"section": title, "ground": None, "origin": None, "colliders": None, "position": None,
+                "digits": None, "rest": None}
+        for e in entries:
+            if e["source"] == "rest":
+                line["rest"] = "not at rest" if e["data"].get("timeout") else e["data"].get("seconds")
+            elif e["source"] == "terrainheight_record":
+                line["ground"] = e["data"]
+            elif e["source"] == "floatingorigin_record":
+                line["origin"] = e["data"]
+            elif e["source"] == "colliders_read":
+                line["colliders"] = e["data"]
+            elif e["source"] == "position":
+                line["position"] = e["data"]
+            elif e["source"] == "digits":
+                line["digits"] = e["data"].get("terrainheight")
+        found.append(line)
+    return found, stopped
+
+
+def runway_colliders(listing):
+    """The colliders of the runway in a listing of KSP Diag - Colliders: {name: on}, the whole runway's and those of
+    its sections and ends, by the name of the object that holds each (Section4/Section4_Mesh → Section4_Mesh)."""
+    names = {}
+    for c in (listing or {}).get("colliders", []):
+        name = (c.get("name") or "").rsplit("/", 1)[-1]
+        if name == WHOLE_RUNWAY or re.match(r"^(Section|End)\w*_Mesh$", name):
+            names[name] = bool(c.get("on"))
+    return names
+
+
+def extract_runway_fix(raw, log):
+    """Prints the Markdown of the protocol of the runway fix, from the raw log of play_runway_fix and the KSP.log of
+    its session. First the tables the page shows: by load, the deck before the edge and past it (Difference, in
+    millimetres), the step between them, and the colliders of the runway that were on; the spread over the loads;
+    then, across each move of the world, how much the deck under the rover moved, and whether the world moved. Then a
+    section the page does not show, for the non-regression tests only: what KSP.log says of this mod and of Real Solar
+    System, the versions, and each line of the protocol."""
+    found, stopped = runway_lines(raw)
+
+    def collision(l):
+        return value(l and l["ground"], "CollisionSurfaceMm")
+
+    def computed(l):
+        return value(l and l["ground"], "ComputedTerrainMm")
+
+    def difference(l):
+        a, b = collision(l), computed(l)
+        return None if a is None or b is None else a - b
+
+    def origin(l, key):
+        return value(l and l["origin"], key)
+
+    def at(title):
+        return next((l for l in found if l["section"] == title), None)
+
+    loads = sorted({int(l["section"].split()[1]) for l in found if l["section"].startswith("load ")})
+    shifts = sorted({int(l["section"].split()[1]) for l in found if l["section"].startswith("shift ")})
+
+    print("## The deck at each load (mm)")
+    print()
+    rows, befores, pasts, steps = [], [], [], []
+    for n in loads:
+        before, past = at("load %d before" % n), at("load %d past" % n)
+        b, p = difference(before), difference(past)
+        step = None if b is None or p is None else p - b
+        befores += [b] if b is not None else []
+        pasts += [p] if p is not None else []
+        steps += [step] if step is not None else []
+        names = runway_colliders(before and before["colliders"])
+        on = sorted(n2 for n2, o in names.items() if o)
+        rows.append([n, mm3(b), mm3(p), mm3(step), ", ".join(on) or "none"])
+    print(ksptest.table(["load", "8 m before the edge", "10 m past it", "the step, past − before",
+                         "colliders of the runway on"], rows))
+    print()
+
+    print("## Over the loads (mm)")
+    print()
+    print(ksptest.table(["what", "lowest", "highest", "spread"], [
+        [w, mm3(min(v)) if v else "none", mm3(max(v)) if v else "none", mm(spread(v)) if v else "none"]
+        for w, v in (("8 m before the edge", befores), ("10 m past it", pasts), ("the step", steps))]))
+    print()
+
+    print("## Across each move of the world (mm)")
+    print()
+    rows = []
+    for n in shifts:
+        a, b = at("shift %d line 1" % n), at("shift %d line 2" % n)
+        moved = stopped.get(n) == "shift"
+        deck = None if collision(a) is None or collision(b) is None else collision(b) - collision(a)
+        rows.append([n, "yes" if moved else "no", "**%s**" % mm3(deck),
+                     "none" if origin(a, "OriginDistance") is None else "%.1f m" % origin(a, "OriginDistance")])
+    print(ksptest.table(["move", "the world moved", "the deck", "line 1 from the origin"], rows))
+    print()
+
+    heights = [collision(l) for l in found if collision(l) is not None]
+    distance = EARTH_RADIUS_M * 1000.0 + heights[0] if heights else None
+    print(ksptest.table(["what", "value"], [
+        ["distance to the centre", "%s km" % format(distance / 1e6, ",.1f") if distance else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(distance) if distance else "none"]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["runway fix turned off", len(ksptest.log_lines(log, RSS_RUNWAY_FIX_OFF))],
+        ["Exploded", len(ksptest.log_lines(log, r"\) Exploded!!"))]]))
+    print()
+    print("### Versions")
+    print()
+    print(ksptest.table(["assembly", "version"], [[name, version or "not loaded"] for name, version
+                                                  in ksptest.log_versions(log, RSS_VERSIONS).items()]))
+    print()
+    print("### Lines")
+    print()
+    edge = {"latitude": RSS_RUNWAY_LATITUDE, "longitude": RSS_EDGE_LONGITUDE}
+
+    def east_of_edge(l):
+        p = l["position"]
+        if p is None:
+            return None
+        d = metres_between(edge, dict(p, latitude=RSS_RUNWAY_LATITUDE), EARTH_RADIUS_M)
+        return d if p["longitude"] >= RSS_EDGE_LONGITUDE else -d
+
+    def spot_gap(l):
+        match = re.match(r"^shift (\d+) line 2$", l["section"])
+        if not match:
+            return "—"
+        a = at("shift %s line 1" % match.group(1))
+        d = metres_between(a and a["position"], l["position"], EARTH_RADIUS_M)
+        return "none" if d is None else "%.3f" % d
+
+    print(ksptest.table(["section", "situation", "rest (s)", "*Difference* (mm)", "east of the edge (m)",
+                         "origin distance (m)", "shifts", "from line 1 (m)", "colliders read", "digits (s)"], [
+        [l["section"], (l["position"] or {}).get("situation") or "none", "—" if l["rest"] is None else l["rest"],
+         mm3(difference(l)),
+         "none" if east_of_edge(l) is None else "%.1f" % east_of_edge(l),
+         "none" if origin(l, "OriginDistance") is None else "%.1f" % origin(l, "OriginDistance"),
+         "none" if origin(l, "Shifts") is None else origin(l, "Shifts"), spot_gap(l),
+         "yes" if l["colliders"] is not None else "no",
          "none" if l["digits"] is None else l["digits"]] for l in found]))
