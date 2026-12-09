@@ -14,7 +14,10 @@ runway of the KSC through days of time warp, a night and a day, the deck read un
 and, on kk-stock and kk-fix, a capsule on a launch pad Kerbal Konstructs places on the Mun, read before and after that
 rover passes low over it in time warp on rails. And on career-stock and career-fix, the installs of stock and fix in
 a career game of their own, statics-career: the VAB brought down by a heavy craft dropped onto it, flights around it
-in ruins, then repaired, the launchpad and the runway read at each arrival.
+in ruins, then repaired, the launchpad and the runway read at each arrival; the launchpad and the runway at each of
+their levels; and a craft on the launchpad through every way of leaving the flight and coming back to it, a trip of a
+second craft to the Mun included. The same scene changes on Earth, on rss-career-stock and rss-career-fix, the installs
+of rss-stock and rss-fix in a career game of their own, statics-rss-career.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -39,7 +42,8 @@ CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "kk-stock": "mods-kk-stock.txt", "kk-fix": "mods-kk-fix.txt",
             "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt",
-            "career-stock": "mods-career-stock.txt", "career-fix": "mods-career-fix.txt"}
+            "career-stock": "mods-career-stock.txt", "career-fix": "mods-career-fix.txt",
+            "rss-career-stock": "mods-rss-career-stock.txt", "rss-career-fix": "mods-rss-career-fix.txt"}
 GAME = "statics"
 # Real Solar System has a game of its own: its saves are of Earth, and no install without it loads them.
 RSS_GAME = "statics-rss"
@@ -47,8 +51,19 @@ RSS_GAME = "statics-rss"
 # their own too, on installs of their own with the mods of stock and fix: ksptest.Group makes sandbox games alone, and
 # this module makes that one (put_career_game).
 CAREER_GAME = "statics-career"
-GAMES = {install: RSS_GAME if install.startswith("rss") else CAREER_GAME if install.startswith("career") else GAME
-         for install in INSTALLS}
+# The career on Earth, for the page of scene changes: the same career, in a game of its own on installs of their own
+# with the mods of rss-stock and rss-fix.
+RSS_CAREER_GAME = "statics-rss-career"
+
+
+def game_of(install):
+    """The game an install plays in: a career on the career installs, the game of Real Solar System on its installs."""
+    if "career" in install:
+        return RSS_CAREER_GAME if install.startswith("rss") else CAREER_GAME
+    return RSS_GAME if install.startswith("rss") else GAME
+
+
+GAMES = {install: game_of(install) for install in INSTALLS}
 NON_REGRESSION = os.path.join(os.path.dirname(AUTOMATION), "non-regression")
 
 
@@ -133,6 +148,10 @@ SAVES[DESTROYED_BUILDINGS] = {"career-stock": [], "career-fix": []}
 # The page of facility levels too: it upgrades the launchpad and the runway of that game, level by level.
 FACILITY_LEVELS = "facility-levels"
 SAVES[FACILITY_LEVELS] = {"career-stock": [], "career-fix": []}
+# The page of scene changes too, on Kerbin and on Earth: in a sandbox, three buildings of the space centre only show
+# a dialog saying they are closed in that mode.
+SCENE_CHANGES = "scene-changes"
+SAVES[SCENE_CHANGES] = {"career-stock": [], "career-fix": [], "rss-career-stock": [], "rss-career-fix": []}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
 
@@ -140,7 +159,7 @@ GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gameda
 # The installs with this mod, and its settings file there. A page that reads the lines the Statics fix writes at
 # logLevel = Debug (each static taken out of its sphere or put back under it) sets that level in its setup.py, after
 # its mods are put: every setup of a page puts this mod again, its settings at their defaults.
-WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix", "career-fix")
+WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix", "career-fix", "rss-career-fix")
 THIS_MOD_SETTINGS = os.path.join("GameData", "KSPFixNoMoreWorkarounds", "PluginData", "settings.cfg")
 
 
@@ -1682,12 +1701,15 @@ CAREER_SAVE = non_regression("stock", DESTROYED_BUILDINGS, "career-with-the-part
 # The craft of the career game, by page, then by the folder of Ships they go into. Destroyed buildings: the fairing
 # dropped onto the VAB and the rocket, built in the VAB, the rover in the SPH, which the page enters while the VAB is
 # out of use. Facility levels: the same rocket and rover, its own copies, launched onto the launchpad and the runway.
+# Scene changes: the same again, its own copies.
 # Every page's craft go into the game, the copies of a craft over one another.
 CAREER_CRAFTS = {DESTROYED_BUILDINGS: {"VAB": [non_regression("stock", DESTROYED_BUILDINGS, "VAB-Fairing.craft"),
                                                non_regression("stock", DESTROYED_BUILDINGS, "Diag3-Rocket.craft")],
                                        "SPH": [non_regression("stock", DESTROYED_BUILDINGS, "Diag3-Rover.craft")]},
                  FACILITY_LEVELS: {"VAB": [non_regression("stock", FACILITY_LEVELS, "Diag3-Rocket.craft")],
-                                   "SPH": [non_regression("stock", FACILITY_LEVELS, "Diag3-Rover.craft")]}}
+                                   "SPH": [non_regression("stock", FACILITY_LEVELS, "Diag3-Rover.craft")]},
+                 SCENE_CHANGES: {"VAB": [non_regression("stock", SCENE_CHANGES, "Diag3-Rocket.craft")],
+                                 "SPH": [non_regression("stock", SCENE_CHANGES, "Diag3-Rover.craft")]}}
 
 
 def put_career_game(ksp, folder=CAREER_GAME, again=False):
@@ -2073,9 +2095,10 @@ def destroyed_flights(log):
     return flights
 
 
-def faults_before_quitting(log):
+def faults_before_quitting(log, frames=False):
     """The errors and exceptions of KSP.log before the run quits KSP, each with whether this mod's code shows in the
-    lines that follow it (its stack): [(line, this mod in its stack)]; and how many come as KSP quits."""
+    lines that follow it (its stack): [(line, this mod in its stack)], and with frames the first line of its stack
+    that is not a wrapper of Harmony ([(line, this mod in its stack, frame)]); and how many come as KSP quits."""
     opener = gzip.open if log.endswith(".gz") else open
     faults, quitting, after, current = [], 0, False, None
     with opener(log, "rt", encoding="utf-8", errors="replace") as f:
@@ -2089,14 +2112,17 @@ def faults_before_quitting(log):
                     quitting += 1
                     current = None
                 else:
-                    current = [line, False]
+                    current = [line, False, None]
                     faults.append(current)
                 continue
             if re.match(r"^\[(LOG|WRN|ERR|EXC) ", line) or not line.strip():
                 current = None
-            elif current is not None and re.search(r"NoMoreWorkarounds|NMW", line):
-                current[1] = True
-    return [tuple(f) for f in faults], quitting
+            elif current is not None:
+                if re.search(r"NoMoreWorkarounds|NMW", line):
+                    current[1] = True
+                if current[2] is None and not line.strip().startswith("(wrapper"):
+                    current[2] = re.sub(r" \(at <[0-9a-f]+>:0\)$", "", line.strip())
+    return [tuple(f) if frames else tuple(f[:2]) for f in faults], quitting
 
 
 def extract_destroyed_buildings(raw, log):
@@ -2438,3 +2464,327 @@ def extract_facility_levels(raw, log):
         [l["section"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("situation") or "none",
          "—" if l["rest"] is None else l["rest"], mm3(difference(l)), "none" if l["digits"] is None else l["digits"]]
         for l in arrivals]))
+
+
+# --- Scene changes -----------------------------------------------------------------------------------------------
+
+# The craft on the launchpad and the rover launched onto the runway, as launch_vessel takes them.
+SCENE_ROCKET = "VAB/Diag3-Rocket.craft"
+SCENE_ROVER = "SPH/Diag3-Rover.craft"
+# The buildings that open a screen over the space centre, as KSP names them: in a sandbox, the three after the
+# Astronaut Complex only show a dialog saying they are closed in that mode.
+SCREENS = ["AstronautComplex", "RnD", "MissionControl", "Administration"]
+# The body the rover is sent around, by install, and the altitude of its circular orbit: above its highest peak,
+# within its sphere of influence; there, the KSC is out of the rover's reach.
+OTHER_BODY = {"career-stock": "Mun", "career-fix": "Mun", "rss-career-stock": "Moon", "rss-career-fix": "Moon"}
+OTHER_ALTITUDE_M = 100000.0
+SCENE_QUICKSAVE = "statics-scene-changes-quicksave"
+# The radius of each home body, for the float step at the launchpad.
+HOME_RADIUS_M = {"Kerbin": KERBIN_RADIUS_M, "Earth": EARTH_RADIUS_M}
+# The sections of the raw log, in order: (title, where the craft stands when the section reads it, or None).
+SCENE_SECTIONS = [("launched from the space centre", "launchpad"), ("reverted to launch (1)", "launchpad"),
+                  ("reverted to launch (2)", "launchpad"), ("quickloaded (1)", "launchpad"),
+                  ("quickloaded (2)", "launchpad"), ("the buildings of the space centre", None),
+                  ("flown from the tracking station", "launchpad"), ("launched from the VAB", "launchpad"),
+                  ("launched after a revert to the VAB", "launchpad"), ("launched after a recovery", "launchpad"),
+                  ("loaded after the main menu", "launchpad"), ("the rover launched from the SPH", "runway"),
+                  ("switched back from the other body", "launchpad")]
+# The home body's statics this fix takes out of their sphere or puts back, at logLevel = Debug, and the line KSP writes
+# as a craft enters the sphere of influence of another body.
+HOME_STATIC = r"\[NMW/Statics\] \[DEBUG\] (Kerbin|Earth) static '([^']+)': (out of its sphere|back under its sphere)"
+HOME_PLACED = r"\[NMW/Statics\] (Kerbin|Earth): statics placed in double precision \(first one, 'KSC'"
+NEW_DOMINANT_BODY = r"setting new dominant body: (\w+)"
+
+
+def play_scene_changes(options):
+    """Plays the protocol of scene changes: opens the career game of the install at the space centre, launches
+    Diag3-Rocket from there onto the launchpad ("launched from the space centre"); reverts to launch twice ("reverted to
+    launch (1)", "(2)"); saves the game, as F5 does, and loads it again twice, as F9 does ("quickloaded (1)", "(2)");
+    goes to the space centre and opens and closes each building of SCREENS, then enters the tracking station ("the
+    buildings of the space centre") and flies the craft from there ("flown from the tracking station"); goes to the
+    space centre, enters the VAB and launches it again ("launched from the VAB"); reverts to the VAB and launches it
+    again ("launched after a revert to the VAB"); recovers it and launches it from the space centre ("launched after a
+    recovery"); quits to the main menu, opens the game again and loads its persistent save into the flight ("loaded
+    after the main menu"); goes to the space centre, enters the SPH and launches Diag3-Rover onto the runway, its
+    brakes put on at once ("the rover launched from the SPH"); puts the rover on a circular orbit of the other body
+    (OTHER_BODY), as Set Orbit of Alt+F12 does, and switches back to the craft on the launchpad, as Switch To of the
+    map view does ("switched back from the other body").
+
+    A reading, at each arrival: once the craft lies still (two minutes at most, read all the same after that, the raw
+    log saying so) and the digits of KSP Diag - Terrain Height have stopped moving, it records the launchpad or the
+    runway under it, then its situation (the entry "vessel"). Returns nothing."""
+    rocket = {}
+
+    def reading(on):
+        rest_or_note()
+        ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+        ksptest.read("terrainheight_record")
+        state = ksptest.call("get_state")
+        vessel = state["vessel"]
+        ksptest.entry("vessel", {"ut": state["ut"], "id": vessel.get("id"), "name": vessel.get("name"),
+                                 "body": vessel.get("body"), "situation": vessel.get("situation"),
+                                 "latitude": vessel.get("latitude"), "longitude": vessel.get("longitude")})
+        if on == "launchpad":
+            rocket["id"] = vessel.get("id")
+
+    def launch(craft, site, building=None):
+        if building:
+            ksptest.read("open_facility", facility=building)
+            close_dialogs()
+        ksptest.read("launch_vessel", craft=craft, site=site)
+        ksptest.hide_diag_windows()
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    other = OTHER_BODY[options.install]
+    ksptest.entry("protocol", {"install": options.install, "other body": other, "altitude": OTHER_ALTITUDE_M})
+    ksptest.call("open_game", folder=folder)
+    close_dialogs()
+
+    ksptest.section("launched from the space centre")
+    launch(SCENE_ROCKET, "LaunchPad")
+    ksptest.call("terrainheight_clear")
+    reading("launchpad")
+
+    for n in (1, 2):
+        ksptest.section("reverted to launch (%d)" % n)
+        ksptest.read("revert_to_launch")
+        reading("launchpad")
+
+    ksptest.save_game(folder, SCENE_QUICKSAVE)
+    for n in (1, 2):
+        ksptest.section("quickloaded (%d)" % n)
+        ksptest.read("load_save", folder=folder, save=SCENE_QUICKSAVE)
+        reading("launchpad")
+
+    ksptest.section("the buildings of the space centre")
+    ksptest.read("go_to_scene", scene="SPACECENTER")
+    close_dialogs()
+    for facility in SCREENS:
+        ksptest.read("open_facility", facility=facility)
+        close_dialogs(dialogs_only=False)
+    ksptest.read("open_facility", facility="TrackingStation")
+    close_dialogs()
+
+    ksptest.section("flown from the tracking station")
+    ksptest.read("fly_vessel", vessel=rocket["id"])
+    reading("launchpad")
+
+    ksptest.section("launched from the VAB")
+    ksptest.read("go_to_scene", scene="SPACECENTER")
+    close_dialogs()
+    launch(SCENE_ROCKET, "LaunchPad", "VAB")
+    reading("launchpad")
+
+    ksptest.section("launched after a revert to the VAB")
+    ksptest.read("revert_to_editor", facility="VAB")
+    close_dialogs()
+    launch(SCENE_ROCKET, "LaunchPad")
+    reading("launchpad")
+
+    ksptest.section("launched after a recovery")
+    ksptest.read("recover_vessel")
+    close_dialogs(dialogs_only=False)
+    launch(SCENE_ROCKET, "LaunchPad")
+    reading("launchpad")
+
+    ksptest.section("loaded after the main menu")
+    ksptest.read("go_to_scene", scene="MAINMENU")
+    ksptest.call("open_game", folder=folder)
+    close_dialogs()
+    ksptest.read("load_save", folder=folder, save="persistent")
+    reading("launchpad")
+
+    ksptest.section("the rover launched from the SPH")
+    ksptest.read("go_to_scene", scene="SPACECENTER")
+    close_dialogs()
+    launch(SCENE_ROVER, "Runway", "SPH")
+    ksptest.read("set_controls", brakes=True)
+    reading("runway")
+
+    ksptest.section("switched back from the other body")
+    ksptest.read("set_orbit", body=other, altitude=OTHER_ALTITUDE_M)
+    ksptest.read("switch_vessel", vessel=rocket["id"])
+    reading("launchpad")
+    ksptest.finish(options)
+
+
+def scene_lines(raw):
+    """The sections of the scene changes protocol, in order, and the flights the run entered. Each section: a dict with
+    section, on (see SCENE_SECTIONS), ground (the record), vessel, digits, rest (seconds, or "not at rest"), opened
+    ([(facility, [what close_screen closed after it, in order])]) and recovered (the answer of recover_vessel). Each
+    flight, in the order the run entered them (a launch, a revert, a quickload, a load, a flight from the tracking
+    station, a switch): its section."""
+    where = dict(SCENE_SECTIONS)
+    found, flights = [], []
+    for title, entries in ksptest.parse_log(raw):
+        if title not in where:
+            continue
+        line = {"section": title, "on": where[title], "ground": None, "vessel": None, "digits": None, "rest": None,
+                "opened": [], "recovered": None}
+        for e in entries:
+            data = e["data"] if e["data"] is not None else {}
+            if e["source"] in ("launch_vessel", "revert_to_launch", "load_save", "fly_vessel", "switch_vessel"):
+                flights.append(title)
+            elif e["source"] == "open_facility":
+                line["opened"].append(((e["args"] or {}).get("facility"), []))
+            elif e["source"] == "closed" and line["opened"]:
+                line["opened"][-1][1].append(data.get("closed"))
+            elif e["source"] == "terrainheight_record":
+                line["ground"] = data
+            elif e["source"] == "vessel":
+                line["vessel"] = data
+            elif e["source"] == "digits":
+                line["digits"] = data.get("terrainheight")
+            elif e["source"] == "rest":
+                line["rest"] = "not at rest" if data.get("timeout") else data.get("seconds")
+            elif e["source"] == "recover_vessel":
+                line["recovered"] = data
+        found.append(line)
+    return found, flights
+
+
+def scene_flights(log):
+    """What KSP.log says in each flight of the protocol, from the scene change that enters it to the next one (or to
+    the run quitting KSP): [{"out", "back", "back after the other body", "statics out": {name: count}}], in order; the
+    lines before the first flight and those after the run quits KSP are left out. "back after the other body": the KSC
+    put back under its sphere after a craft entered the sphere of influence of another body, before the flight ends."""
+    flights, current = [], None
+    pattern = "|".join((SCENE_CHANGE, HOME_STATIC, NEW_DOMINANT_BODY, QUITTING))
+    for line in ksptest.log_lines(log, pattern):
+        scene = re.search(SCENE_CHANGE, line)
+        if scene:
+            current = None
+            if scene.group(2) == "FLIGHT":
+                current = {"out": 0, "back": 0, "back after the other body": 0, "statics out": {}, "away": False}
+                flights.append(current)
+            continue
+        if re.search(QUITTING, line):
+            current = None
+            continue
+        if current is None:
+            continue
+        dominant = re.search(NEW_DOMINANT_BODY, line)
+        if dominant:
+            current["away"] = dominant.group(1) not in HOME_RADIUS_M
+            continue
+        static = re.search(HOME_STATIC, line)
+        if static.group(3) == "out of its sphere":
+            current["statics out"][static.group(2)] = current["statics out"].get(static.group(2), 0) + 1
+        if static.group(2) != "KSC":
+            continue
+        if static.group(3) == "out of its sphere":
+            current["out"] += 1
+        else:
+            current["back"] += 1
+            if current["away"]:
+                current["back after the other body"] += 1
+    return flights
+
+
+def extract_scene_changes(raw, log):
+    """Prints the Markdown of the scene changes protocol, from the raw log of play_scene_changes and the KSP.log of its
+    session. First the tables the page shows: the launchpad or the runway under the craft at each arrival
+    (Difference, the collision surface minus the height KSP computes, in millimetres); the spread on each; the
+    buildings of the space centre, each opened and what closed it. Then a section the page does not show, for the
+    non-regression tests only: what KSP.log says, flight by flight, its errors, and each reading as it was read."""
+    found, entered = scene_lines(raw)
+
+    def difference(l):
+        a, b = value(l["ground"], "CollisionSurfaceMm"), value(l["ground"], "ComputedTerrainMm")
+        return None if a is None or b is None else a - b
+
+    arrivals = [l for l in found if l["on"]]
+    print("## The arrivals (mm)")
+    print()
+    rows, before = [], None
+    for l in arrivals:
+        d = difference(l)
+        change = "—" if l["on"] != "launchpad" or before is None or d is None else mm3(d - before)
+        rows.append([l["section"], l["on"], mm3(d), change])
+        if l["on"] == "launchpad" and d is not None:
+            before = d
+    print(ksptest.table(["arrival", "on", "*Difference*", "since the arrival on the launchpad before"], rows))
+    print()
+
+    print("## Over the arrivals")
+    print()
+    rows = []
+    for facility in ("launchpad", "runway"):
+        values = [difference(l) for l in arrivals if l["on"] == facility]
+        values = [v for v in values if v is not None]
+        rows.append([facility, len(values), mm3(min(values)) if values else "none",
+                     mm3(max(values)) if values else "none", "%.3f mm" % spread(values) if values else "none"])
+    print(ksptest.table(["on", "arrivals", "*Difference*, lowest", "*Difference*, highest", "spread"], rows))
+    print()
+    home = next(((l["vessel"] or {}).get("body") for l in arrivals if l["vessel"]), None)
+    computed = sorted({value(l["ground"], "ComputedTerrainMm") for l in arrivals if l["ground"]})
+    distance = HOME_RADIUS_M[home] * 1000.0 + computed[0] if computed and home in HOME_RADIUS_M else None
+    print(ksptest.table(["what", "value"], [
+        ["home body", home or "not read"],
+        ["distance to the centre", "%s km" % format(distance / 1e6, ",.1f") if distance else "none"],
+        ["float step there", "%.3g mm" % float_step_mm(distance) if distance else "none"]]))
+    print()
+
+    print("## The buildings of the space centre")
+    print()
+    buildings = next((l["opened"] for l in found if l["section"] == "the buildings of the space centre"), [])
+    recovered = next((l["recovered"] for l in found if l["section"] == "launched after a recovery"), None)
+    recovery = (recovered or {}).get("recovery") or {}
+    print(ksptest.table(["building", "closed after it"], [[f, ", ".join(c) or "nothing"] for f, c in buildings] +
+                        [["the recovery report", "%s, %s" % (recovery.get("location", "not read"),
+                                                             (recovery.get("factor") or "not read").strip())]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    faults, quitting = faults_before_quitting(log, frames=True)
+    flights = scene_flights(log)
+    placed = ksptest.log_lines(log, HOME_PLACED)
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["home body: statics placed in double precision, first one 'KSC'", len(placed)],
+        ["the run quits KSP", len(ksptest.log_lines(log, QUITTING))],
+        ["flights the run entered (launches, reverts, loads, the tracking station, the switch)", len(entered)],
+        ["flights in KSP.log", len(flights)],
+        ["warnings of the Statics fix", len(ksptest.log_lines(log, STATICS_WARNING))],
+        ["errors, before the run quits KSP", sum(1 for l, _, _ in faults if l.startswith("[ERR "))],
+        ["exceptions, before the run quits KSP", sum(1 for l, _, _ in faults if l.startswith("[EXC "))],
+        ["errors and exceptions with this mod in their stack", sum(1 for _, mine, _ in faults if mine)],
+        ["errors and exceptions as KSP quits", quitting]]))
+    print()
+    if home == "Earth":
+        print("### Versions")
+        print()
+        print(ksptest.table(["assembly", "version"], [[name, version or "not loaded"] for name, version
+                                                      in ksptest.log_versions(log, RSS_VERSIONS).items()]))
+        print()
+    print("### The KSC, flight by flight")
+    print()
+    # The flights of KSP.log, named after those the raw log entered, in the same order.
+    print(ksptest.table(["flight", "KSC out of its sphere (Debug)", "KSC back under its sphere (Debug)",
+                         "KSC back, a craft at another body", "statics out of their sphere (Debug)"], [
+        [entered[i] if i < len(entered) else "flight %d, not in the raw log" % (i + 1), f["out"], f["back"],
+         f["back after the other body"],
+         ", ".join("%s %d" % (n, c) for n, c in sorted(f["statics out"].items())) or "none"]
+        for i, f in enumerate(flights)]))
+    print()
+    print("### Errors and exceptions before the run quits KSP")
+    print()
+    # Each one once, with its count: the same exception comes back each time the pointer passes over a part.
+    counted = {}
+    for l, mine, frame in faults:
+        key = (re.sub(r"^\[(ERR|EXC) [\d:.]+\] ", r"[\1] ", l).replace("|", "\\|")[:200],
+               (frame or "none").replace("|", "\\|")[:160], "yes" if mine else "no")
+        counted[key] = counted.get(key, 0) + 1
+    print(ksptest.table(["line", "first frame of its stack", "this mod in its stack", "count"],
+                        [list(k) + [c] for k, c in counted.items()]))
+    print()
+    print("### Readings")
+    print()
+    print(ksptest.table(["section", "craft", "body", "situation", "rest (s)", "*Difference* (mm)", "digits (s)"], [
+        [l["section"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("body") or "none",
+         (l["vessel"] or {}).get("situation") or "none", "—" if l["rest"] is None else l["rest"], mm3(difference(l)),
+         "none" if l["digits"] is None else l["digits"]] for l in arrivals]))

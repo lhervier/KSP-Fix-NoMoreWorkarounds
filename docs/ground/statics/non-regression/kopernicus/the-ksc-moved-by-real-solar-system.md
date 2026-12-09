@@ -11,10 +11,11 @@ through the KSC's own `PQSCity`, before any flight, and this fix places a static
 
 ## Checked on Earth
 
-With Kopernicus 248, in the Earth session of [Scene changes](../stock/scene-changes.md): a craft on the
+With Kopernicus 248, in a session on Earth of [Scene changes](../stock/scene-changes.md), played before its scripts
+with Real Solar System 20.1.3.0: a craft on the
 launchpad at Cape Canaveral, through every way of leaving the flight and coming back, a trip to the Moon
 included, logged in
-[`scene-changes-earth-rss-fix.log.gz`](../../../../../ksp-auto-tests/ground/statics/non-regression/stock/scene-changes/scene-changes-earth-rss-fix.log.gz).
+[`scene-changes-earth-rss-fix.log.gz`](../../../../../ksp-auto-tests/ground/statics/non-regression/kopernicus/the-ksc-moved-by-real-solar-system/scene-changes-earth-rss-fix.log.gz).
 
 The KSC is taken out of its sphere at Cape Canaveral at each of the twelve arrivals of a craft in flight
 near it, corrected each time by a different amount, from 147 to 1 086 mm, and put back under it before

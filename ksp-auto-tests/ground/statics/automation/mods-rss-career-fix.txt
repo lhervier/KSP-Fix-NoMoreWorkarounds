@@ -1,0 +1,3 @@
+# The mods of "Checking the statics" on Real Solar System in the career game, with this mod as installed: those of
+# rss-fix.
+include mods-rss-fix.txt

@@ -96,7 +96,8 @@ the instrument and the mods it names. Two tests cover every fix at once:
 
 **Scene changes: checked on Kerbin and on Earth in Real Solar System.** This fix has to put the KSC back
 before every scene change. Through every way of leaving a flight and coming back, a trip to another body
-included, the launchpad stays within 0.14 mm, against up to 599 mm without this fix. A craft launched from
+included, the launchpad stays within 0.107 mm on Kerbin and 0.079 mm on Earth, against 134 to 1 863 mm without this
+fix. A craft launched from
 the VAB stands on the launchpad, one from the SPH on the runway, and every building opens.
 
 **→ Full chapter: [Scene changes](non-regression/stock/scene-changes.md)**

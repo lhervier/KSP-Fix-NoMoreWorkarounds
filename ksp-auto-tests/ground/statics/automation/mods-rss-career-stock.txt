@@ -1,0 +1,3 @@
+# The mods of "Checking the statics" on Real Solar System in the career game, without this mod: those of rss-stock. An
+# install of its own all the same, for its game of its own (statics.py, RSS_CAREER_GAME).
+include mods-rss-stock.txt

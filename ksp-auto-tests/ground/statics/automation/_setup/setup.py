@@ -11,9 +11,9 @@ The steps, KSP closed at the start of each (a step that plays starts KSP from KS
         pages launch, in Ships/VAB: Diag2-Rover (driving, the runway fix, time warp), Capsule (the launch pad); and the
         game statics-rss of Real Solar System, its persistent.sfs from statics-the-runway-fix-earth (no craft in it
         either), the same craft in Ships/VAB; and the career game statics-career, its persistent.sfs from
-        career-with-the-parts, the craft of destroyed buildings and facility levels in Ships/VAB (VAB-Fairing,
-        Diag3-Rocket) and Ships/SPH (Diag3-Rover). A game already there is kept, its saves written again. It changes
-        nothing but saves/.
+        career-with-the-parts, the craft of destroyed buildings, facility levels and scene changes in Ships/VAB
+        (VAB-Fairing, Diag3-Rocket) and Ships/SPH (Diag3-Rover); and the career game statics-rss-career of Real Solar
+        System, the same. A game already there is kept, its saves written again. It changes nothing but saves/.
     2   with this mod (../mods-fix.txt): statics-loading-save-again-kerbin, the two craft by the runway of the KSC
         saved again once at rest on this mod's ground, what this mod wrote into the save taken out
         (run-save-again.py)
@@ -112,7 +112,8 @@ def main():
     lines = []
     if 1 in steps:
         lines.append("the games %s, their saves and their craft" % ", ".join(list(statics.PROVIDED) +
-                                                                           [statics.CAREER_GAME]))
+                                                                           [statics.CAREER_GAME,
+                                                                            statics.RSS_CAREER_GAME]))
     lines += statics.GROUP.describe([PLAYED[s][0] for s in steps if s in PLAYED], options)
     ksptest.confirm(ksp, lines, options.yes)
     if ksptest.ksp_running():
@@ -122,6 +123,7 @@ def main():
         ksptest.say("--- step 1: the game and the saves no script makes")
         statics.GROUP.put_games(ksp)
         statics.put_career_game(ksp)
+        statics.put_career_game(ksp, statics.RSS_CAREER_GAME)
     for step in steps:
         if step in PLAYED:
             play(ksp, options, step)

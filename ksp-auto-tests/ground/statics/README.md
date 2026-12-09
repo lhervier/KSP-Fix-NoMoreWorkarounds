@@ -68,40 +68,26 @@ Integrator and KSPTextureLoader as for Real Solar System, and the Community Terr
 
 ## The scene changes protocol
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), this fix at
-`logLevel = Debug`,
-and KSP-Util-MCPServer, which plays the test through [`automation/run-scene-changes.py`](automation/run-scene-changes.py):
-a new career at the Custom difficulty (on Kerbin, the same as [`career-with-the-parts.sfs.zip`](non-regression/stock/destroyed-buildings/career-with-the-parts.sfs.zip)),
-`Diag3-Rocket.craft` on the launchpad, eleven arrivals in flight through every way of leaving
-it, and `Diag3-Rover.craft` launched from the SPH onto the runway; one script per way in
-[`automation/scene-changes/`](automation/scene-changes/). On Earth, Real Solar System 20.1.3.0 and what it
-requires (Kopernicus 248, Modular Flight Integrator,
-KSPTextureLoader, the RSS textures). Each one played again without this fix. Read in
-[Scene changes](../../../docs/ground/statics/non-regression/stock/scene-changes.md).
-
-- [`scene-changes-kerbin-fix.log.gz`](non-regression/stock/scene-changes/scene-changes-kerbin-fix.log.gz) and
-  [`scene-changes-kerbin-without-this-mod.log.gz`](non-regression/stock/scene-changes/scene-changes-kerbin-without-this-mod.log.gz) — on
-  Kerbin; what the script printed in
-  [`scene-changes-kerbin-fix-script.txt`](non-regression/stock/scene-changes/scene-changes-kerbin-fix-script.txt) and
-  [`scene-changes-kerbin-without-this-mod-script.txt`](non-regression/stock/scene-changes/scene-changes-kerbin-without-this-mod-script.txt),
-  every line of Diag Terrain Height in
-  [`scene-changes-kerbin-fix-readings.json`](non-regression/stock/scene-changes/scene-changes-kerbin-fix-readings.json) and
-  [`scene-changes-kerbin-without-this-mod-readings.json`](non-regression/stock/scene-changes/scene-changes-kerbin-without-this-mod-readings.json),
-  and a screenshot of its table in
-  [`scene-changes-kerbin-fix-table.jpg`](non-regression/stock/scene-changes/scene-changes-kerbin-fix-table.jpg) and
-  [`scene-changes-kerbin-without-this-mod-table.jpg`](non-regression/stock/scene-changes/scene-changes-kerbin-without-this-mod-table.jpg).
-- [`scene-changes-earth-rss-fix.log.gz`](non-regression/stock/scene-changes/scene-changes-earth-rss-fix.log.gz) and
-  [`scene-changes-earth-rss-without-this-mod.log.gz`](non-regression/stock/scene-changes/scene-changes-earth-rss-without-this-mod.log.gz)
-  — on Earth; the same in
-  [`scene-changes-earth-rss-fix-script.txt`](non-regression/stock/scene-changes/scene-changes-earth-rss-fix-script.txt),
-  [`scene-changes-earth-rss-without-this-mod-script.txt`](non-regression/stock/scene-changes/scene-changes-earth-rss-without-this-mod-script.txt),
-  [`scene-changes-earth-rss-fix-readings.json`](non-regression/stock/scene-changes/scene-changes-earth-rss-fix-readings.json) and
-  [`scene-changes-earth-rss-without-this-mod-readings.json`](non-regression/stock/scene-changes/scene-changes-earth-rss-without-this-mod-readings.json),
-  [`scene-changes-earth-rss-fix-table.jpg`](non-regression/stock/scene-changes/scene-changes-earth-rss-fix-table.jpg) and
-  [`scene-changes-earth-rss-without-this-mod-table.jpg`](non-regression/stock/scene-changes/scene-changes-earth-rss-without-this-mod-table.jpg).
-- [`scene-changes-earth-rss-without-this-mod-earlier.log.gz`](non-regression/stock/scene-changes/scene-changes-earth-rss-without-this-mod-earlier.log.gz)
-  — an earlier session on Earth without this fix, kept for the error of the Knowledge Base it shows.
+[Scene changes](../../../docs/ground/statics/non-regression/stock/scene-changes.md), played by the scripts of
+[`automation/scene-changes/`](automation/scene-changes), on Kerbin on `career-stock` and `career-fix`, in the career
+game `statics-career` of [destroyed buildings](#the-destroyed-buildings-protocol), and on Earth on `rss-career-stock`
+and `rss-career-fix`, the mods of `rss-stock` and `rss-fix`, in a career game of their own, `statics-rss-career`,
+which `automation/_setup/setup.py`, step 1, makes from the same
+[`career-with-the-parts.sfs.zip`](non-regression/stock/destroyed-buildings/career-with-the-parts.sfs.zip) (in a
+sandbox, three buildings of the space centre only show a dialog saying they are closed);
+[`Diag3-Rocket.craft`](non-regression/stock/scene-changes/Diag3-Rocket.craft) in their `Ships/VAB` and
+[`Diag3-Rover.craft`](non-regression/stock/scene-changes/Diag3-Rover.craft) in their `Ships/SPH`; the `setup.py` of
+the page writes the `persistent.sfs` anew, and with this mod sets the Statics fix at `logLevel = Debug`, so that
+`KSP.log` says when the KSC goes out of its sphere and back under it. `run.py` launches the rocket onto the launchpad,
+then leaves the flight and comes back to it every way the page lists (reverts, quickloads, the buildings of the space
+centre and the tracking station, the VAB, a recovery, the main menu), and launches the rover from the SPH onto the
+runway, puts it around the Mun (on Earth, the Moon) and switches back to the rocket: eleven arrivals on the
+launchpad, one on the runway. In [`non-regression/stock/scene-changes/`](non-regression/stock/scene-changes), the raw
+log and the `KSP.log` of each run: `career-stock`, `career-fix`, `rss-career-stock`, `rss-career-fix` (`.txt`,
+`.log.gz`). The `KSP.log` of a session on Earth with this fix played before the scripts, which
+[The KSC moved by Real Solar System](../../../docs/ground/statics/non-regression/kopernicus/the-ksc-moved-by-real-solar-system.md)
+reads, is in
+[`non-regression/kopernicus/the-ksc-moved-by-real-solar-system/`](non-regression/kopernicus/the-ksc-moved-by-real-solar-system).
 
 ## The destroyed buildings protocol
 

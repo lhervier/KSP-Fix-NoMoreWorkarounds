@@ -106,9 +106,8 @@ for case, trials in [("probe", 3), ("leg-kerbin", 3), ("lander", 3), ("lander-dr
     TESTS.append(("wheels", "check-" + case, CHECK,
                   "%s --trials %d --label modded --ksp {ksp} %s" % (case, trials, K)))
 
-# The ground, the statics and the scatter: what Terrain Precision Fix published, in stock KSP only (the tests on
-# Real Solar System, Kerbal Konstructs, Parallax or BurstPQS need those mods).
-STATICS = "ground/statics/automation/"
+# The ground and the scatter: what Terrain Precision Fix published, in stock KSP only (the tests on Real Solar System,
+# Kerbal Konstructs, Parallax or BurstPQS need those mods). The statics: the group statics, with its _setup.
 SCATTER = "ground/scatter/automation/"
 # The loading of the same save: the group terrain, with its _setup (without --folder).
 TESTS += [
@@ -119,9 +118,6 @@ TESTS += [
     ("ground", "scatter-driving", SCATTER + "run-scatter-driving.py", "--loads 6 " + K),
     ("ground", "scatter-flight", SCATTER + "run-scatter-flight.py", K),
     ("ground", "scatter-holders-flight", SCATTER + "run-scatter-holders.py", "flight " + K),
-    # This one starts a new game: run-all.py gives it its own folder, emptied first, with only the crafts in it.
-    ("ground", "statics-scene-changes", STATICS + "run-scene-changes.py",
-     "--new-game CAREER --craft VAB/Diag3-Rocket.craft " + K),
     # The long ones last.
     # The rivet only matters below 50 frames per second: its page plays it with Frame Limit at 30 (see FRAME_RATE).
     ("construction", "anchor-base", "construction/ground-anchor/automation/run-anchor-on-a-static.py",
@@ -130,7 +126,8 @@ TESTS += [
 ]
 # The frame rate a test is played at, capped by run-all.py for that test alone.
 FRAME_RATE = {"anchor-base": 30}
-NEW_GAME = {"statics-scene-changes"}
+# The tests that start a new game: run-all.py gives each its own folder, emptied first, with only the crafts in it.
+NEW_GAME = set()
 
 # The loading tests --settled plays a second time, from their save written again once everything in it has come to
 # rest: the first loading measures a game saved before this mod (or before a fix moved a part's colliders), the second
