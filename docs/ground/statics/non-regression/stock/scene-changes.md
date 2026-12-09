@@ -232,7 +232,9 @@ prints a raw log: one section per step, one line per reading of the game. From i
 what this page says of them, one PASS or FAIL per claim: a flight in `KSP.log` for each of the twelve arrivals; the
 four buildings each opened and closed as their screen, the tracking station entered, the craft recovered at 100 %;
 twelve arrivals in the order of the protocol, the craft landed on the launchpad or the runway of the home body and at
-rest; no warning of this fix, and no error or exception with it in its stack; without this mod, the launchpad moving
+rest; at each arrival on the launchpad, the craft within a kilometre of the first spawn point of the launchpad, where
+the KSC of the home body places it (on Earth, at Cape Canaveral, where Kopernicus moves the KSC for Real Solar System:
+[The KSC moved by Real Solar System](../kopernicus/the-ksc-moved-by-real-solar-system.md)); no warning of this fix, and no error or exception with it in its stack; without this mod, the launchpad moving
 by more than a tenth of a float step over its arrivals; and, with this mod, the KSC taken out of its sphere once in
 every flight and put back under it before each scene change, already back once the rover reached the other body,
 only the statics within reach taken out, and the launchpad within half a millimetre over its arrivals. Each script

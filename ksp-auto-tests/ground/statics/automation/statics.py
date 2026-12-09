@@ -2538,6 +2538,8 @@ SCENE_SECTIONS = [("launched from the space centre", "launchpad"), ("reverted to
 HOME_STATIC = r"\[NMW/Statics\] \[DEBUG\] (Kerbin|Earth) static '([^']+)': (out of its sphere|back under its sphere)"
 HOME_PLACED = r"\[NMW/Statics\] (Kerbin|Earth): statics placed in double precision \(first one, 'KSC'"
 NEW_DOMINANT_BODY = r"setting new dominant body: (\w+)"
+# How far this fix moved the KSC as it took it out of its sphere, as the line at Debug writes it.
+KSC_CORRECTED = r"static 'KSC': out of its sphere, corrected by ([-\d.]+) mm"
 
 
 def play_scene_changes(options):
@@ -2690,9 +2692,10 @@ def scene_lines(raw):
 
 def scene_flights(log):
     """What KSP.log says in each flight of the protocol, from the scene change that enters it to the next one (or to
-    the run quitting KSP): [{"out", "back", "back after the other body", "statics out": {name: count}}], in order; the
-    lines before the first flight and those after the run quits KSP are left out. "back after the other body": the KSC
-    put back under its sphere after a craft entered the sphere of influence of another body, before the flight ends."""
+    the run quitting KSP): [{"out", "back", "back after the other body", "statics out": {name: count}, "corrections"}],
+    in order; the lines before the first flight and those after the run quits KSP are left out. "back after the other
+    body": the KSC put back under its sphere after a craft entered the sphere of influence of another body, before the
+    flight ends. "corrections": how far the KSC was moved each time it was taken out, in millimetres, as written."""
     flights, current = [], None
     pattern = "|".join((SCENE_CHANGE, HOME_STATIC, NEW_DOMINANT_BODY, QUITTING))
     for line in ksptest.log_lines(log, pattern):
@@ -2700,7 +2703,8 @@ def scene_flights(log):
         if scene:
             current = None
             if scene.group(2) == "FLIGHT":
-                current = {"out": 0, "back": 0, "back after the other body": 0, "statics out": {}, "away": False}
+                current = {"out": 0, "back": 0, "back after the other body": 0, "statics out": {}, "away": False,
+                           "corrections": []}
                 flights.append(current)
             continue
         if re.search(QUITTING, line):
@@ -2719,6 +2723,9 @@ def scene_flights(log):
             continue
         if static.group(3) == "out of its sphere":
             current["out"] += 1
+            corrected = re.search(KSC_CORRECTED, line)
+            if corrected:
+                current["corrections"].append(corrected.group(1))
         else:
             current["back"] += 1
             if current["away"]:
@@ -2731,7 +2738,8 @@ def extract_scene_changes(raw, log):
     session. First the tables the page shows: the launchpad or the runway under the craft at each arrival
     (Difference, the collision surface minus the height KSP computes, in millimetres); the spread on each; the
     buildings of the space centre, each opened and what closed it. Then a section the page does not show, for the
-    non-regression tests only: what KSP.log says, flight by flight, its errors, and each reading as it was read."""
+    non-regression tests only: what KSP.log says, flight by flight, how far the KSC was moved each time it was taken
+    out, its errors, and each reading as it was read, where the craft lay included."""
     found, entered = scene_lines(raw)
 
     def difference(l):
@@ -2815,6 +2823,15 @@ def extract_scene_changes(raw, log):
          ", ".join("%s %d" % (n, c) for n, c in sorted(f["statics out"].items())) or "none"]
         for i, f in enumerate(flights)]))
     print()
+    print("### The corrections of the KSC (Debug)")
+    print()
+    # How far this fix moved the KSC each time it took it out of its sphere, over the flights, as KSP.log writes it.
+    corrections = sorted((c for f in flights for c in f["corrections"]), key=float)
+    print(ksptest.table(["what", "value"], [
+        ["KSC taken out of its sphere, with its correction", len(corrections)],
+        ["correction, lowest", "%s mm" % corrections[0] if corrections else "none"],
+        ["correction, highest", "%s mm" % corrections[-1] if corrections else "none"]]))
+    print()
     print("### Errors and exceptions before the run quits KSP")
     print()
     # Each one once, with its count: the same exception comes back each time the pointer passes over a part.
@@ -2828,10 +2845,16 @@ def extract_scene_changes(raw, log):
     print()
     print("### Readings")
     print()
-    print(ksptest.table(["section", "craft", "body", "situation", "rest (s)", "*Difference* (mm)", "digits (s)"], [
+    def degrees(l, key):
+        v = (l["vessel"] or {}).get(key)
+        return "none" if v is None else "%.6f" % v
+
+    print(ksptest.table(["section", "craft", "body", "latitude", "longitude", "situation", "rest (s)",
+                         "*Difference* (mm)", "digits (s)"], [
         [l["section"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("body") or "none",
-         (l["vessel"] or {}).get("situation") or "none", "—" if l["rest"] is None else l["rest"], mm3(difference(l)),
-         "none" if l["digits"] is None else l["digits"]] for l in arrivals]))
+         degrees(l, "latitude"), degrees(l, "longitude"), (l["vessel"] or {}).get("situation") or "none",
+         "—" if l["rest"] is None else l["rest"], mm3(difference(l)), "none" if l["digits"] is None else l["digits"]]
+        for l in arrivals]))
 
 
 # --- A static turning with its body: the altitude where KSP turns the body ----------------------------------------

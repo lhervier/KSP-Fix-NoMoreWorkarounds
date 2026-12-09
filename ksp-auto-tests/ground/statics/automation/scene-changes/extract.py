@@ -5,8 +5,8 @@
 First the tables the page shows: the launchpad or the runway under the craft at each arrival (Difference, the
 collision surface minus the height KSP computes, in millimetres), the spread on each, and the buildings of the space
 centre, each opened and what closed it. Then a section the page does not show, for the non-regression tests only
-(validate.py reads both): what KSP.log says, flight by flight, its errors, and each reading as it was read. Python 3
-alone.
+(validate.py reads both): what KSP.log says, flight by flight, how far the KSC was moved each time it was taken out of
+its sphere, its errors, and each reading as it was read, with where the craft lay. Python 3 alone.
 """
 import argparse
 import os

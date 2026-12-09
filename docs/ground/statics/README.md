@@ -152,7 +152,7 @@ of its sphere at any reading while KSP turns its body.
 
 **The KSC moved to Cape Canaveral: checked, no problem.** Kopernicus moves the KSC for Real Solar System, so
 this fix has to handle it at its new place. It takes the KSC out of its sphere there and puts it back, and
-the launchpad comes back to the same place through every way of leaving a flight, within 0.2 mm.
+the launchpad comes back to the same place through every way of leaving a flight, within 0.079 mm.
 
 **→ Full chapter: [Kopernicus: the KSC moved by Real Solar System](non-regression/kopernicus/the-ksc-moved-by-real-solar-system.md)**
 

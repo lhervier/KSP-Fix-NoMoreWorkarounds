@@ -6,12 +6,14 @@
 --install names the install the run was played in, and so the claims checked:
 
     career-stock      on Kerbin, without this mod: the protocol played as it says, every building of the space centre
-                      opened and closed, the craft on the launchpad at eleven arrivals and the rover on the runway, and
-                      the launchpad moving from one arrival to the next
+                      opened and closed, the craft on the launchpad at eleven arrivals, within a kilometre of where the
+                      KSC of the home body places it, the rover on the runway, and the launchpad moving from one
+                      arrival to the next
     career-fix        on Kerbin, with this mod as installed, its Statics fix at logLevel = Debug (setup.py): the same,
                       the KSC out of its sphere in every flight and back under it as each flight ends, or as the rover
                       reaches the Mun, the KSC alone taken out, and the launchpad where it was at every arrival
-    rss-career-stock  the same as career-stock, on Earth in Real Solar System
+    rss-career-stock  the same as career-stock, on Earth in Real Solar System, the launchpad at Cape Canaveral, where
+                      Kopernicus moves the KSC for it
     rss-career-fix    the same as career-fix, on Earth, the KSC and the tracking station of Cape Canaveral taken out
 
 One PASS or FAIL per claim, exit code 0 when every claim passes. The claims marked (fix) are what this mod promises:
@@ -23,6 +25,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import statics  # noqa: E402
 from statics import ksptest  # noqa: E402
 
 ARRIVALS = [("launched from the space centre", "launchpad"), ("reverted to launch (1)", "launchpad"),
@@ -50,6 +53,16 @@ FIX_MM = 0.5
 # moved over its eleven arrivals by 120.5 mm on Kerbin (the float step there 62.5 mm) and 599.1 mm on Earth (500 mm)
 # in the runs before the scripts (2026-10-12): by more than a tenth of a step.
 STOCK_STEPS = 0.1
+# Where the KSC of each home body places its launchpad: the first spawn point of LaunchPad, (latitude, longitude), as
+# list_launch_sites of KSP-Util-MCPServer reads it (KSP 1.12.5, 2026-12-09) and as KSP gives it to the point "Launch Pad"
+# of Waypoint Manager (SiteNode.SetupWaypoint). On Kerbin, stock. On Earth, Real Solar System 20.2.0.0 on Kopernicus
+# 257: 448 m east of the SpaceCenter node of its Earth.cfg (28.608389, -80.604333), where Kopernicus puts the KSC's
+# PQSCity (Components/KSC.cs, Start).
+KSC_LAUNCHPAD = {"Kerbin": (-0.097207789347344531, -74.557681229243173),
+                 "Earth": (28.608386174772491, -80.59974604543514)}
+# A craft on the launchpad lies within a few metres of that point; the launchpad of another KSC lies thousands of
+# kilometres away.
+KSC_WITHIN_M = 1000.0
 
 
 def first(cell):
@@ -137,6 +150,19 @@ def main():
            or r["body"] != home]
     checks.check("every arrival on the launchpad or the runway of %s, the craft landed: Difference above %g mm"
                  % (home, DECK_MM), bool(readings) and not off, detail=", ".join(off) or "all")
+    pad = dict(zip(("latitude", "longitude"), KSC_LAUNCHPAD[home]))
+    at, far = [], []
+    for r in readings:
+        if r["section"] not in [a for a, on in ARRIVALS if on == "launchpad"]:
+            continue
+        where = {k: ksptest.number(r.get(k)) for k in ("latitude", "longitude")}
+        d = None if None in where.values() else statics.metres_between(where, pad, statics.HOME_RADIUS_M[home])
+        at.append(d)
+        if d is None or d > KSC_WITHIN_M:
+            far.append("%s (%s)" % (r["section"], "not read" if d is None else "%.0f m" % d))
+    checks.check("every arrival on the launchpad within %g km of the KSC of the home body" % (KSC_WITHIN_M / 1000),
+                 len(at) == len([a for a in ARRIVALS if a[1] == "launchpad"]) and not far,
+                 detail=", ".join(far) or "%d, at %.1f m at most" % (len(at), max(at)))
     restless = [r["section"] for r in readings if r["rest (s)"] == "not at rest"]
     checks.check("the craft at rest at every arrival", not restless,
                  detail="not at rest at %s" % ", ".join(restless) if restless else "all")

@@ -87,10 +87,9 @@ centre and the tracking station, the VAB, a recovery, the main menu), and launch
 runway, puts it around the Mun (on Earth, the Moon) and switches back to the rocket: eleven arrivals on the
 launchpad, one on the runway. In [`non-regression/stock/scene-changes/`](non-regression/stock/scene-changes), the raw
 log and the `KSP.log` of each run: `career-stock`, `career-fix`, `rss-career-stock`, `rss-career-fix` (`.txt`,
-`.log.gz`). The `KSP.log` of a session on Earth with this fix played before the scripts, which
-[The KSC moved by Real Solar System](../../../docs/ground/statics/non-regression/kopernicus/the-ksc-moved-by-real-solar-system.md)
-reads, is in
-[`non-regression/kopernicus/the-ksc-moved-by-real-solar-system/`](non-regression/kopernicus/the-ksc-moved-by-real-solar-system).
+`.log.gz`). The runs on Earth also check
+[The KSC moved by Real Solar System](../../../docs/ground/statics/non-regression/kopernicus/the-ksc-moved-by-real-solar-system.md),
+which has no script of its own: the craft on the launchpad where Kopernicus moves the KSC for Real Solar System.
 
 ## The destroyed buildings protocol
 
