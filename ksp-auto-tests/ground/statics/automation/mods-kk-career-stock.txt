@@ -1,0 +1,4 @@
+# The mods of "Checking the statics" in the career game of Kerbal Konstructs, without this mod: those of kk-stock. An
+# install of its own all the same, for its game of its own (statics.py, KK_CAREER_GAME), and the files of its ground
+# station, merged into GameData by statics.py (ksptest.Group, gamedata).
+include mods-kk-stock.txt

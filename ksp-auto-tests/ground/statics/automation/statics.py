@@ -22,7 +22,9 @@ rss-fix, and opm-stock and opm-fix (the mods of stock and fix, Outer Planets Mod
 their own, statics-opm), a rover moved from orbit to orbit, body by body, to read the altitude above which KSP turns
 the body rather than the world around the craft. And, on rss-stock and rss-fix, a rover driven toward the CommNet
 ground station of Kourou, a static of Real Solar System, its first CommNet hop read on either side of the distance at
-which this mod takes the station out of its sphere.
+which this mod takes the station out of its sphere. And, on kk-career-stock and kk-career-fix, the installs of kk-stock
+and kk-fix in a career game of their own, statics-kk-career: a ground station of Kerbal Konstructs beside a pod on the
+launchpad, opened for funds in flight, the pod's first CommNet hop read before and after.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -49,7 +51,8 @@ INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt",
             "career-stock": "mods-career-stock.txt", "career-fix": "mods-career-fix.txt",
             "rss-career-stock": "mods-rss-career-stock.txt", "rss-career-fix": "mods-rss-career-fix.txt",
-            "opm-stock": "mods-opm-stock.txt", "opm-fix": "mods-opm-fix.txt"}
+            "opm-stock": "mods-opm-stock.txt", "opm-fix": "mods-opm-fix.txt",
+            "kk-career-stock": "mods-kk-career-stock.txt", "kk-career-fix": "mods-kk-career-fix.txt"}
 GAME = "statics"
 # Real Solar System has a game of its own: its saves are of Earth, and no install without it loads them.
 RSS_GAME = "statics-rss"
@@ -63,10 +66,16 @@ RSS_CAREER_GAME = "statics-rss-career"
 # Outer Planets Mod has a game of its own too, for the page of a static turning with its body: a sandbox of Kerbin, on
 # installs of their own with the mods of stock and fix, Outer Planets Mod and Kopernicus.
 OPM_GAME = "statics-opm"
+# Kerbal Konstructs in a career, for the page of a ground station opened in flight: a station of Kerbal Konstructs opens
+# for funds in a career alone (in a sandbox, every station is open from the start). A game of its own, on installs of
+# their own with the mods of kk-stock and kk-fix, made by this module from the save of that page (put_kk_career_game).
+KK_CAREER_GAME = "statics-kk-career"
 
 
 def game_of(install):
     """The game an install plays in: a career on the career installs, the game of Real Solar System on its installs."""
+    if install.startswith("kk-career"):
+        return KK_CAREER_GAME
     if "career" in install:
         return RSS_CAREER_GAME if install.startswith("rss") else CAREER_GAME
     if install.startswith("opm"):
@@ -177,6 +186,16 @@ COMMNET_STATION = "a-commnet-ground-station"
 COMMNET_SAVE = "statics-a-commnet-ground-station-earth"
 PROVIDED[RSS_GAME].append(non_regression("real-solar-system", COMMNET_STATION, COMMNET_SAVE + ".sfs.zip"))
 SAVES[COMMNET_STATION] = {"rss-stock": [COMMNET_SAVE], "rss-fix": [COMMNET_SAVE]}
+# The page of a ground station opened in flight loads a save made by hand in the career of Kerbal Konstructs: a Mk1 pod
+# on the launchpad of the KSC. The station is a water tower of Kerbal Konstructs 31 m east of it, a group of its own,
+# closed until the player pays to open it: its two files, not in the save, merged into GameData of kk-career-stock and
+# kk-career-fix alone. No craft launched.
+GROUND_STATION_OPENED = "a-ground-station-opened-in-flight"
+GROUND_STATION_SAVE = "statics-a-ground-station-opened-in-flight"
+SAVES[GROUND_STATION_OPENED] = {"kk-career-stock": [GROUND_STATION_SAVE], "kk-career-fix": [GROUND_STATION_SAVE]}
+# The folder of the station is short: its files lie deep enough to pass the 260 characters of a Windows path.
+KK_GROUND_STATION = os.path.join(non_regression("kerbal-konstructs", GROUND_STATION_OPENED, "station"), "GameData")
+GAMEDATA.update({"kk-career-stock": [KK_GROUND_STATION], "kk-career-fix": [KK_GROUND_STATION]})
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
 
@@ -184,7 +203,7 @@ GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gameda
 # The installs with this mod, and its settings file there. A page that reads the lines the Statics fix writes at
 # logLevel = Debug (each static taken out of its sphere or put back under it) sets that level in its setup.py, after
 # its mods are put: every setup of a page puts this mod again, its settings at their defaults.
-WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix", "career-fix", "rss-career-fix", "opm-fix")
+WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix", "career-fix", "rss-career-fix", "opm-fix", "kk-career-fix")
 THIS_MOD_SETTINGS = os.path.join("GameData", "KSPFixNoMoreWorkarounds", "PluginData", "settings.cfg")
 
 
@@ -3440,3 +3459,268 @@ def extract_commnet_station(raw, log):
          "yes" if (l["reading"] or {}).get("connected") else "no",
          "none" if (l["reading"] or {}).get("firstHop") is None else "%.3f" % l["reading"]["firstHop"]]
         for l in found]))
+
+
+# --- Kerbal Konstructs: a ground station opened in flight ---------------------------------------------------------
+
+# The static of the station: the PQSCity Kerbal Konstructs makes for its group, named after the group, which this mod
+# takes out of its sphere near a craft and the lines of the Statics fix name.
+GROUND_STATION_STATIC = "PadGroundStation"
+# The button "Open for 1000 funds" of the facility manager of Kerbal Konstructs, in pixels of the game's window from
+# its top left corner: the manager is a window of Unity's immediate interface (OnGUI), which no tool reads, drawn at
+# 150, 75 the first time it opens in a session of KSP (FacilityManager.facilityManagerRect), whatever the size of the
+# game's window; the button lies 109 to 139 pixels below its top, 5 to 395 pixels right of its left edge (seen on a
+# screenshot, 2026-12-09).
+OPEN_BUTTON = {"x": 252, "y": 199}
+# The camera turned round the pod until the station shows, clear of the interface: the headings tried, in degrees, at
+# a pitch and a distance that show the water tower whole beyond the pod.
+STATION_VIEW_HEADINGS = (None, 0, 90, 180, 270)
+STATION_VIEW = {"pitch": 5, "distance": 12}
+# How long the protocol lets the flight run once the save is loaded before it reads the pod, and once Open is clicked
+# before it reads it again, in seconds of real time.
+STATION_SETTLE_S = 5
+STATION_OPENED_S = 3
+# The sections of the raw log, in order.
+STATION_SECTIONS = ("the save loaded", "the station clicked", "Open clicked", "the station open")
+# What Kerbal Konstructs writes as it adds a ground station of CommNet (ConnectionManager.AddCommNetStation), and the
+# lines of the Statics fix at logLevel = Debug for a static of Kerbin, with the time KSP wrote them.
+ADDING_STATION = r"^\[LOG (\d\d):(\d\d):(\d\d\.\d+)\] KK: \[ConnectionManager\] AddCommNetStation: Adding Groundstation: (.*)$"
+KERBIN_STATIC = (r"^\[LOG (\d\d):(\d\d):(\d\d\.\d+)\] \[NMW/Statics\] \[DEBUG\] Kerbin static '([^']+)': "
+                 r"(out of its sphere|back under its sphere)(?:, corrected by ([-\d.]+) mm)?")
+
+
+def put_kk_career_game(ksp, again=False):
+    """Creates the career game of Kerbal Konstructs under saves/ of ksp, KK_CAREER_GAME: its persistent.sfs from the
+    save of the page of a ground station opened in flight, titled after the folder (a career, with the options of
+    Kerbal Konstructs the page needs), and that save itself. A game already there is kept, unless again: its
+    persistent.sfs is then written anew, the save put again."""
+    source = non_regression("kerbal-konstructs", GROUND_STATION_OPENED, GROUND_STATION_SAVE + ".sfs.zip")
+    path = os.path.join(ksp, "saves", KK_CAREER_GAME, "persistent.sfs")
+    if os.path.exists(path) and not again:
+        ksptest.say("game %s already there" % KK_CAREER_GAME)
+    else:
+        text = ksptest.read_save(source).decode("utf-8")
+        if not re.search(r"^\s*Mode = CAREER\s*$", text, re.M):
+            raise SystemExit("%s is not a career save" % source)
+        text = re.sub(r"^(\s*Title = ).*$", lambda m: m.group(1) + KK_CAREER_GAME + " (CAREER)", text, count=1,
+                      flags=re.M)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+        ksptest.say("game %s %s" % (KK_CAREER_GAME, "written anew" if again else "created"))
+    ksptest.put_save(ksp, KK_CAREER_GAME, source)
+
+
+def setup_kk_career_page(description, page):
+    """The setup of a page played in the career of Kerbal Konstructs: setup_page_with_statics_debug (the mods of the
+    install and the files of the station, the Statics fix at logLevel = Debug with this mod), then the game written
+    anew from the save of the page: a run spends funds to open the station. Stops before anything when the game is not
+    there: _setup/setup.py makes it."""
+    if "--list-installs" not in sys.argv[1:]:
+        if not os.path.isfile(os.path.join(ksptest.ksp_folder(), "saves", KK_CAREER_GAME, "persistent.sfs")):
+            raise SystemExit("the game %s is not there: run _setup/setup.py first" % KK_CAREER_GAME)
+    setup_page_with_statics_debug(description, page)
+    if "--list-installs" not in sys.argv[1:]:
+        put_kk_career_game(ksptest.ksp_folder(), again=True)
+
+
+def station_reading():
+    """Reads the pod: the entry "reading", with the time of day (wall_clock, to place it among the lines of KSP.log),
+    the universal time, its name, body and situation, whether CommNet links it, and each hop of its control path (from,
+    to, length), the first of which the part action window of its cabin shows."""
+    state = ksptest.call("get_state")
+    vessel = state["vessel"]
+    net = vessel.get("commNet") or {}
+    ksptest.entry("reading", {"clock": wall_clock(), "ut": state["ut"], "name": vessel.get("name"),
+                              "body": vessel.get("body"), "situation": vessel.get("situation"),
+                              "connected": net.get("connected"), "hops": net.get("controlPath") or []})
+
+
+def station_on_screen():
+    """Turns the camera round the pod until the station shows on screen clear of the interface (STATION_VIEW_HEADINGS,
+    the camera left as it is first), each try read by locate_static of KSP-Util-MCPServer and written to the raw log.
+    Returns the point where the game's mouse would be over the station."""
+    for heading in STATION_VIEW_HEADINGS:
+        if heading is not None:
+            ksptest.read("set_camera", heading=heading, **STATION_VIEW)
+            ksptest.wait(1)
+        found = ksptest.read("locate_static", static=GROUND_STATION_STATIC)
+        if found.get("point") and found.get("raysShowingStaticClearOfInterface", 0) > 0:
+            return found["point"]
+    raise SystemExit("the station %s shows nowhere round the pod" % GROUND_STATION_STATIC)
+
+
+def play_ground_station_opened(options):
+    """Plays the protocol of a ground station opened in flight: opens the career game of the install, loads the save of
+    the pod on the launchpad and reads it ("the save loaded"); clicks the water tower of the station, which opens the
+    facility manager of Kerbal Konstructs ("the station clicked"); clicks its button Open for 1000 funds ("Open
+    clicked"), the time of day noted before and after; and reads the pod again ("the station open")."""
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.entry("protocol", {"install": options.install, "station": GROUND_STATION_STATIC, "open": OPEN_BUTTON})
+    ksptest.section(STATION_SECTIONS[0])
+    ksptest.open_game(folder)
+    ksptest.read("load_save", folder=folder, save=GROUND_STATION_SAVE)
+    ksptest.hide_diag_windows()
+    ksptest.wait(STATION_SETTLE_S)
+    station_reading()
+    ksptest.section(STATION_SECTIONS[1])
+    point = station_on_screen()
+    ksptest.read("mouse_click", x=point["x"], y=point["y"])
+    ksptest.wait(1)
+    ksptest.section(STATION_SECTIONS[2])
+    ksptest.entry("clock", {"clock": wall_clock()})
+    ksptest.read("mouse_click", **OPEN_BUTTON)
+    ksptest.entry("clock", {"clock": wall_clock()})
+    ksptest.wait(STATION_OPENED_S)
+    ksptest.section(STATION_SECTIONS[3])
+    station_reading()
+    ksptest.finish(options)
+
+
+def station_lines(raw):
+    """The steps of the protocol of a ground station opened in flight: {section: {"reading", "located" (the last
+    locate_static), "clicked" (the last mouse_click), "clocks" (the entries "clock")}}, and the protocol entry."""
+    found, protocol = {}, {}
+    for title, entries in ksptest.parse_log(raw):
+        if title is None:
+            protocol = next((e["data"] for e in entries if e["source"] == "protocol"), protocol)
+            continue
+        if title not in STATION_SECTIONS:
+            continue
+        step = found.setdefault(title, {"reading": None, "located": None, "clicked": None, "clocks": []})
+        for e in entries:
+            if e["source"] == "reading":
+                step["reading"] = e["data"]
+            elif e["source"] == "locate_static":
+                step["located"] = e["data"]
+            elif e["source"] == "mouse_click":
+                step["clicked"] = e["data"]
+            elif e["source"] == "clock":
+                step["clocks"].append(e["data"]["clock"])
+    return found, protocol
+
+
+def kerbin_statics(log):
+    """The lines of the Statics fix at Debug for the statics of Kerbin, up to the run quitting KSP: [(seconds of the
+    day, static, "out" or "back")], in order."""
+    found = []
+    for line in ksptest.log_lines(log, KERBIN_STATIC + "|" + QUITTING):
+        if re.search(QUITTING, line):
+            break
+        m = re.match(KERBIN_STATIC, line)
+        found.append((int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)), m.group(4),
+                      "out" if m.group(5).startswith("out") else "back"))
+    return found
+
+
+def first_hop(reading):
+    """The first hop of a reading: (where it goes, its length in metres), (None, None) when there is none."""
+    hops = (reading or {}).get("hops") or []
+    return (hops[0].get("to"), hops[0].get("distance")) if hops else (None, None)
+
+
+def extract_ground_station_opened(raw, log):
+    """Prints the Markdown of the protocol of a ground station opened in flight, from the raw log of
+    play_ground_station_opened and the KSP.log of its session. First the tables the page shows: the first CommNet hop
+    of the pod before the station is opened and once it is; what Kerbal Konstructs and this mod did as the station
+    opened. Then a section the page does not show, for the non-regression tests only: the protocol, what KSP.log says,
+    its errors after the station was added, and the versions of Kerbal Konstructs."""
+    found, protocol = station_lines(raw)
+    before = (found.get(STATION_SECTIONS[0]) or {}).get("reading")
+    after = (found.get(STATION_SECTIONS[3]) or {}).get("reading")
+    located = (found.get(STATION_SECTIONS[1]) or {}).get("located") or {}
+    clicks = (found.get(STATION_SECTIONS[2]) or {}).get("clocks") or []
+    statics = kerbin_statics(log)
+    station = [s for s in statics if s[1] == GROUND_STATION_STATIC]
+    ksc = [s for s in statics if s[1] == "KSC"]
+    added = []
+    for line in ksptest.log_lines(log, ADDING_STATION):
+        m = re.match(ADDING_STATION, line)
+        added.append((int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)), m.group(4).strip()))
+    at = added[0][0] if added else None
+
+    print("## The first hop")
+    print()
+    rows = []
+    for title, r in ((STATION_SECTIONS[0], before), (STATION_SECTIONS[3], after)):
+        to, length = first_hop(r)
+        rows.append([title, to or "none", "none" if length is None else "%.1f m" % length])
+    print(ksptest.table(["reading", "the first hop goes to", "its length"], rows))
+    print()
+
+    def state_at(seconds):
+        """Whether the station's static was out of its sphere just before a time of day, by the last line before it."""
+        last = [s for s in station if s[0] < seconds]
+        return "out of its sphere" if last and last[-1][2] == "out" else "under its sphere"
+
+    lend = [s for s in station if at is not None and at <= s[0] <= at + 1.0]
+    print("## The station opened")
+    print()
+    print(ksptest.table(["what", "value"], [
+        ["the station from the pod", "none" if located.get("distance") is None else "%.1f m" % located["distance"]],
+        ["Kerbal Konstructs adds it to CommNet", "; ".join(
+            ("between the clicks" if len(clicks) == 2 and seconds_of_day(clicks[0]) <= s <= seconds_of_day(clicks[1])
+             else "not between the clicks") + ", as %s" % name for s, name in added) or "never"],
+        ["its static, as it is added", "not read" if at is None else state_at(at)],
+        ["its static, within a second after", ", then ".join(
+            "%s (%+.0f ms)" % ("back under its sphere" if s[2] == "back" else "out of it", (s[0] - at) * 1000)
+            for s in lend) or "no line"],
+        ["the KSC, before the run quits KSP", ", then ".join(
+            "out of its sphere" if s[2] == "out" else "back under it" for s in ksc) or "under its sphere"]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### The protocol")
+    print()
+    clicked = (found.get(STATION_SECTIONS[1]) or {}).get("clicked") or {}
+    print(ksptest.table(["what", "value"], [
+        ["install", protocol.get("install", "not read")],
+        ["the pod loaded", "not read" if not before else "%s on %s" % (before.get("situation"), before.get("body"))],
+        ["steps", ", ".join(t for t in STATION_SECTIONS if t in found) or "none"],
+        ["the pod linked by CommNet, before and after", "%s, %s" % ((before or {}).get("connected"),
+                                                                  (after or {}).get("connected"))],
+        ["the station located on screen, the mouse over", located.get("objectHitAtPoint") or "nothing"],
+        ["its rays clear of the interface", located.get("raysShowingStaticClearOfInterface", "not read")],
+        ["the station clicked at", "%s, %s" % (clicked.get("x"), clicked.get("y")) if clicked else "not clicked"],
+        ["Open clicked between", " and ".join(clicks) or "not clicked"],
+        ["the first hop minus the station from the pod", "not read" if first_hop(after)[1] is None
+         or located.get("distance") is None else "%+.2f m" % (first_hop(after)[1] - located["distance"])]]))
+    print()
+    print("### KSP.log")
+    print()
+    faults, quitting = faults_before_quitting(log, frames=True)
+
+    def time_of(line):
+        m = re.match(r"^\[(?:ERR|EXC) (\d\d):(\d\d):(\d\d\.\d+)\]", line)
+        return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else None
+
+    later = [f for f in faults if at is not None and time_of(f[0]) is not None and time_of(f[0]) >= at]
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["the run quits KSP", len(ksptest.log_lines(log, QUITTING))],
+        ["Kerbal Konstructs adds a ground station", len(added)],
+        ["statics of Kerbin taken out of their sphere (Debug)", sum(1 for s in statics if s[2] == "out")],
+        ["the station taken out of its sphere (Debug)", sum(1 for s in station if s[2] == "out")],
+        ["the station put back under its sphere (Debug)", sum(1 for s in station if s[2] == "back")],
+        ["the KSC taken out of its sphere (Debug)", sum(1 for s in ksc if s[2] == "out")],
+        ["the KSC put back under its sphere (Debug)", sum(1 for s in ksc if s[2] == "back")],
+        ["warnings of the Statics fix", len(ksptest.log_lines(log, STATICS_WARNING))],
+        ["errors, from the station added until the run quits KSP", sum(1 for l, _, _ in later if l.startswith("[ERR "))],
+        ["exceptions, from the station added until the run quits KSP",
+         sum(1 for l, _, _ in later if l.startswith("[EXC "))],
+        ["errors and exceptions with this mod in their stack", sum(1 for _, mine, _ in faults if mine)],
+        ["errors and exceptions as KSP quits", quitting]]))
+    print()
+    print("### Errors from the station added until the run quits KSP")
+    print()
+    print(ksptest.table(["line", "first frame of its stack"], [
+        [re.sub(r"^\[(ERR|EXC) [\d:.]+\] ", r"[\1] ", l).replace("|", "\\|")[:200],
+         (frame or "none").replace("|", "\\|")[:160]] for l, _, frame in later]))
+    print()
+    print("### Versions")
+    print()
+    print(ksptest.table(["assembly", "version"], [[name, version or "not loaded"] for name, version
+                                                  in ksptest.log_versions(log, KK_VERSIONS[:-1]).items()]))
+    print()

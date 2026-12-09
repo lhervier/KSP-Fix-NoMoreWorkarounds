@@ -1,0 +1,3 @@
+# The mods of "Checking the statics" in the career game of Kerbal Konstructs, with this mod as installed: those of
+# kk-fix.
+include mods-kk-fix.txt

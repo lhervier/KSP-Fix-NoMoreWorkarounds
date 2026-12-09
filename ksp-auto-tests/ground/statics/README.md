@@ -154,14 +154,23 @@ of the Mun, warps at 10× as it passes over the capsule, then *Switch To* the ca
 [`non-regression/stock/time-warp/`](non-regression/stock/time-warp), the raw log and the `KSP.log` of each run:
 `in-flight-kk-stock`, `in-flight-kk-fix` (`.txt`, `.log.gz`).
 
-## On the stock system
+## The ground station of Kerbal Konstructs protocol
 
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and this fix.
-
-- [`flight-basics-fix.log.gz`](non-regression/kerbal-konstructs/a-ground-station-opened-in-flight/flight-basics-fix.log.gz) — no instrument, this fix at
-  `logLevel = Debug`: KSP started, then *Training → Flight Basics* from the main menu, straight into
-  flight on the launchpad, and back to the main menu. Read in
-  [Kerbal Konstructs: a ground station opened in flight](../../../docs/ground/statics/non-regression/kerbal-konstructs/a-ground-station-opened-in-flight.md#why).
+[Kerbal Konstructs: a ground station opened in flight](../../../docs/ground/statics/non-regression/kerbal-konstructs/a-ground-station-opened-in-flight.md),
+played by the scripts of [`automation/a-ground-station-opened-in-flight/`](automation/a-ground-station-opened-in-flight),
+on `kk-career-stock` and `kk-career-fix` (`automation/mods-kk-career-stock.txt`, `mods-kk-career-fix.txt`: the mods of
+`kk-stock` and `kk-fix`), in the career game `statics-kk-career`, which `automation/_setup/setup.py`, step 1, makes from
+the save of the page and puts that save into; the `setup.py` of the page writes it anew, and on `kk-career-fix` sets the
+Statics fix at `logLevel = Debug`, so that `KSP.log` says when a static goes out of its sphere and back under it. The
+save, [`statics-a-ground-station-opened-in-flight.sfs.zip`](non-regression/kerbal-konstructs/a-ground-station-opened-in-flight/statics-a-ground-station-opened-in-flight.sfs.zip),
+made by hand: a Mk1 pod on the launchpad. The station, a water tower of Kerbal Konstructs 31 m east of it, closed, is in
+the two files of
+[`non-regression/kerbal-konstructs/a-ground-station-opened-in-flight/station/`](non-regression/kerbal-konstructs/a-ground-station-opened-in-flight/station),
+which the setup of those two installs alone merges into `GameData`. `run.py` reads the pod's CommNet link, clicks the
+tower, found on screen by `locate_static`, then the button *Open* of the facility manager of Kerbal Konstructs, and
+reads the link again. In
+[`non-regression/kerbal-konstructs/a-ground-station-opened-in-flight/`](non-regression/kerbal-konstructs/a-ground-station-opened-in-flight),
+the raw log and the `KSP.log` of each run: `kk-career-stock`, `kk-career-fix` (`.txt`, `.log.gz`).
 
 ## With Kerbal Konstructs
 
@@ -173,11 +182,6 @@ which it requires, no instrument, this fix at `logLevel = Debug`.
   runway in `GameData/KerbalKonstructs/NewInstances`: the group moved with the gizmo of the group editor,
   saved with *Save&Close*, then the save loaded again. Read in
   [Kerbal Konstructs: the group editor](../../../docs/ground/statics/limits/kerbal-konstructs/the-group-editor.md).
-- [`kk-ground-station-fix.log.gz`](non-regression/kerbal-konstructs/a-ground-station-opened-in-flight/kk-ground-station-fix.log.gz) —
-  [`kk-ground-station.sfs.zip`](non-regression/kerbal-konstructs/a-ground-station-opened-in-flight/kk-ground-station.sfs.zip), a career game, a pod on the launchpad: a water tower
-  of Kerbal Konstructs set up beside it, in flight, as a closed CommNet ground station, then opened from
-  the facility manager of Kerbal Konstructs. Read in
-  [Kerbal Konstructs: a ground station opened in flight](../../../docs/ground/statics/non-regression/kerbal-konstructs/a-ground-station-opened-in-flight.md).
 
 ## With Kopernicus
 
