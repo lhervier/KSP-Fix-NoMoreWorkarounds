@@ -1,0 +1,9 @@
+# The mods of "A static turning with its body" with Outer Planets Mod, without this mod: those of mods-stock.txt, Outer
+# Planets Mod and what it requires, at the latest version CKAN offers. An install of its own, for its game of its own
+# (statics.py, OPM_GAME).
+include mods-stock.txt
+ckan    OuterPlanetsMod                  latest
+ckan    Kopernicus                       latest
+ckan    ModularFlightIntegrator          latest
+ckan    KSPTextureLoader                 latest
+ckan    CommunityTerrainTexturePack      latest

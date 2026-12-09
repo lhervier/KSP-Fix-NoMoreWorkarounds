@@ -17,7 +17,10 @@ a career game of their own, statics-career: the VAB brought down by a heavy craf
 in ruins, then repaired, the launchpad and the runway read at each arrival; the launchpad and the runway at each of
 their levels; and a craft on the launchpad through every way of leaving the flight and coming back to it, a trip of a
 second craft to the Mun included. The same scene changes on Earth, on rss-career-stock and rss-career-fix, the installs
-of rss-stock and rss-fix in a career game of their own, statics-rss-career.
+of rss-stock and rss-fix in a career game of their own, statics-rss-career. And, on stock and fix, rss-stock and
+rss-fix, and opm-stock and opm-fix (the mods of stock and fix, Outer Planets Mod and Kopernicus, in a sandbox game of
+their own, statics-opm), a rover moved from orbit to orbit, body by body, to read the altitude above which KSP turns
+the body rather than the world around the craft.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -43,7 +46,8 @@ INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "kk-stock": "mods-kk-stock.txt", "kk-fix": "mods-kk-fix.txt",
             "rss-stock": "mods-rss-stock.txt", "rss-fix": "mods-rss-fix.txt",
             "career-stock": "mods-career-stock.txt", "career-fix": "mods-career-fix.txt",
-            "rss-career-stock": "mods-rss-career-stock.txt", "rss-career-fix": "mods-rss-career-fix.txt"}
+            "rss-career-stock": "mods-rss-career-stock.txt", "rss-career-fix": "mods-rss-career-fix.txt",
+            "opm-stock": "mods-opm-stock.txt", "opm-fix": "mods-opm-fix.txt"}
 GAME = "statics"
 # Real Solar System has a game of its own: its saves are of Earth, and no install without it loads them.
 RSS_GAME = "statics-rss"
@@ -54,12 +58,17 @@ CAREER_GAME = "statics-career"
 # The career on Earth, for the page of scene changes: the same career, in a game of its own on installs of their own
 # with the mods of rss-stock and rss-fix.
 RSS_CAREER_GAME = "statics-rss-career"
+# Outer Planets Mod has a game of its own too, for the page of a static turning with its body: a sandbox of Kerbin, on
+# installs of their own with the mods of stock and fix, Outer Planets Mod and Kopernicus.
+OPM_GAME = "statics-opm"
 
 
 def game_of(install):
     """The game an install plays in: a career on the career installs, the game of Real Solar System on its installs."""
     if "career" in install:
         return RSS_CAREER_GAME if install.startswith("rss") else CAREER_GAME
+    if install.startswith("opm"):
+        return OPM_GAME
     return RSS_GAME if install.startswith("rss") else GAME
 
 
@@ -112,7 +121,9 @@ KK_LAUNCH_PAD = os.path.join(non_regression("stock", "time-warp", TIME_WARP_SAVE
 PROVIDED = {GAME: [checking("driving", DRIVING_GAME + ".sfs.zip")] +
             [checking("loading", s + ".sfs.zip") for s in LOADING_STARTS.values()] +
             [non_regression("stock", "time-warp", TIME_WARP_SAVE + ".sfs.zip")],
-            RSS_GAME: [non_regression("real-solar-system", RUNWAY_FIX, RUNWAY_FIX_GAME + ".sfs.zip")]}
+            RSS_GAME: [non_regression("real-solar-system", RUNWAY_FIX, RUNWAY_FIX_GAME + ".sfs.zip")],
+            # The game of Outer Planets Mod: the same sandbox save of Kerbin as the game statics, no craft in it.
+            OPM_GAME: [checking("driving", DRIVING_GAME + ".sfs.zip")]}
 # The saves each page loads, by install: a page is played in these installs alone.
 SAVES = {
     "loading": {"stock": [saved_again(LOADING_STARTS["kerbin"])], "fix": [saved_again(LOADING_STARTS["kerbin"])],
@@ -152,6 +163,12 @@ SAVES[FACILITY_LEVELS] = {"career-stock": [], "career-fix": []}
 # a dialog saying they are closed in that mode.
 SCENE_CHANGES = "scene-changes"
 SAVES[SCENE_CHANGES] = {"career-stock": [], "career-fix": [], "rss-career-stock": [], "rss-career-fix": []}
+# The page of a static turning with its body launches the rover of the driving page onto the runway, then moves it from
+# orbit to orbit: on the stock system, in Real Solar System and with Outer Planets Mod, each without this mod and with
+# it.
+TURNING = "a-static-turning-with-its-body"
+SAVES[TURNING] = {"stock": [], "fix": [], "rss-stock": [], "rss-fix": [], "opm-stock": [], "opm-fix": []}
+LAUNCHED[TURNING] = [non_regression("stock", TURNING, "Diag2-Rover.craft")]
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
 
@@ -159,7 +176,7 @@ GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gameda
 # The installs with this mod, and its settings file there. A page that reads the lines the Statics fix writes at
 # logLevel = Debug (each static taken out of its sphere or put back under it) sets that level in its setup.py, after
 # its mods are put: every setup of a page puts this mod again, its settings at their defaults.
-WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix", "career-fix", "rss-career-fix")
+WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix", "career-fix", "rss-career-fix", "opm-fix")
 THIS_MOD_SETTINGS = os.path.join("GameData", "KSPFixNoMoreWorkarounds", "PluginData", "settings.cfg")
 
 
@@ -2788,3 +2805,310 @@ def extract_scene_changes(raw, log):
         [l["section"], (l["vessel"] or {}).get("name") or "none", (l["vessel"] or {}).get("body") or "none",
          (l["vessel"] or {}).get("situation") or "none", "—" if l["rest"] is None else l["rest"], mm3(difference(l)),
          "none" if l["digits"] is None else l["digits"]] for l in arrivals]))
+
+
+# --- A static turning with its body: the altitude where KSP turns the body ----------------------------------------
+
+# The bodies read on each system, the home body first: a craft launched onto its runway has the KSC out of its sphere
+# (with this mod), which has to be back under it before KSP turns the body. The gas giants and the Sun, where nothing
+# stands, are not read; with Outer Planets Mod, its own bodies alone (Eeloo moved around Sarnus), the stock ones read
+# on stock.
+TURNING_BODIES = {
+    "stock": ["Kerbin", "Mun", "Minmus", "Moho", "Eve", "Gilly", "Duna", "Ike", "Dres", "Laythe", "Vall", "Tylo", "Bop",
+              "Pol", "Eeloo"],
+    "rss": ["Earth", "Moon", "Mercury", "Venus", "Mars", "Phobos", "Deimos", "Vesta", "Ceres", "Io", "Europa",
+            "Ganymede", "Callisto", "Mimas", "Enceladus", "Tethys", "Dione", "Rhea", "Titan", "Iapetus", "Miranda",
+            "Ariel", "Umbriel", "Titania", "Oberon", "Triton", "Pluto", "Charon"],
+    "opm": ["Kerbin", "Hale", "Ovok", "Eeloo", "Slate", "Tekto", "Polta", "Priax", "Wal", "Tal", "Thatmo", "Nissee",
+            "Plock", "Karen"]}
+# The system each install reads, as the page names it.
+TURNING_SYSTEMS = {"stock": "the stock system", "rss": "Real Solar System", "opm": "Outer Planets Mod"}
+# The lowest altitude read on each body, in metres: above its relief, and 2 km above the top of its atmosphere if it
+# has one (KSP never turns a body below that top: CelestialBody.SetupConstants). Any other starts at 40 km.
+TURNING_START_M = {"Kerbin": 72000, "Eve": 92000, "Duna": 52000, "Laythe": 52000,
+                   "Vesta": 60000, "Phobos": 30000, "Deimos": 30000, "Earth": 142000, "Venus": 147000, "Mars": 127000,
+                   "Titan": 602000, "Triton": 112000, "Pluto": 112000,
+                   "Hale": 15000, "Ovok": 30000, "Polta": 50000, "Priax": 50000, "Tekto": 97000, "Thatmo": 37000}
+TURNING_DEFAULT_START_M = 40000
+# The highest altitude read, kept under the body's sphere of influence where that is small: past it, the craft would be
+# around another body.
+TURNING_CAP_M = {"Gilly": 120000,
+                 "Phobos": 38000, "Deimos": 38000, "Mimas": 190000, "Enceladus": 230000, "Miranda": 200000,
+                 "Hale": 33000, "Ovok": 65000, "Priax": 360000, "Tal": 110000, "Karen": 800000}
+TURNING_DEFAULT_CAP_M = 2000000
+# How close the search brings the altitude where the frame changes, in metres.
+TURNING_PRECISION_M = 500
+# How long the craft flies on each orbit before the frame is read: KSP checks the altitude at every physics frame.
+TURNING_WAIT_S = 2
+TURNING_CRAFT = "VAB/Diag2-Rover.craft"
+
+
+def system_of(install):
+    """The system an install reads: rss-stock → rss, opm-fix → opm, stock and fix → stock."""
+    family = install.rpartition("-")[0]
+    return family if family in TURNING_BODIES else "stock"
+
+
+def play_turning(options):
+    """Plays the protocol of a static turning with its body: opens the game of the install at the space centre,
+    launches Diag2-Rover onto the runway, puts its brakes on at once, and waits until it lies still ("launched"); turns
+    on the cheats Ignore Max Temperature and No Crash Damage. Then, body by body (TURNING_BODIES, one section each),
+    puts the rover on a circular equatorial orbit of the body, as Set Orbit of Alt+F12 does, lets it fly TURNING_WAIT_S
+    and reads the Frame column of KSP Diag - Floating Origin: Rotating while KSP turns the world with the body,
+    Inertial once it turns the body. It starts at TURNING_START_M, doubles the altitude until the frame is inertial,
+    never past TURNING_CAP_M, then halves the interval down to TURNING_PRECISION_M. Stops when the rover is lost or
+    leaves the body. Returns nothing."""
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    system = system_of(options.install)
+    ksptest.entry("protocol", {"install": options.install, "system": system, "bodies": TURNING_BODIES[system],
+                               "precision": TURNING_PRECISION_M, "wait": TURNING_WAIT_S})
+    ksptest.section("launched")
+    ksptest.call("open_game", folder=folder)
+    close_dialogs()
+    ksptest.read("launch_vessel", craft=TURNING_CRAFT, site="Runway")
+    ksptest.read("set_controls", brakes=True)
+    ksptest.hide_diag_windows()
+    rest_or_note()
+    craft = ksptest.read("get_state")["vessel"]["name"]
+    ksptest.read("set_cheats", ignore_max_temperature=True, no_crash_damage=True)
+    ksptest.call("floatingorigin_clear")
+
+    def rotating(body, altitude):
+        vessel = ksptest.read("set_orbit", body=body, altitude=altitude).get("vessel") or {}
+        if vessel.get("name") != craft or vessel.get("destroyed"):
+            raise SystemExit("the rover was lost around %s at %d m" % (body, altitude))
+        if vessel.get("body") != body:
+            raise SystemExit("the rover left %s for %s at %d m" % (body, vessel.get("body"), altitude))
+        ksptest.wait(TURNING_WAIT_S)
+        return ksptest.read("floatingorigin_read")["live"]["RotatingFrame"]
+
+    for body in TURNING_BODIES[system]:
+        ksptest.section(body)
+        start = TURNING_START_M.get(body, TURNING_DEFAULT_START_M)
+        cap = TURNING_CAP_M.get(body, TURNING_DEFAULT_CAP_M)
+        if not rotating(body, start):
+            continue
+        low, high, altitude = start, None, start
+        while altitude < cap:
+            altitude = min(altitude * 2, cap)
+            if rotating(body, altitude):
+                low = altitude
+            else:
+                high = altitude
+                break
+        if high is None:
+            continue
+        while high - low > TURNING_PRECISION_M:
+            middle = (low + high) // 2
+            if rotating(body, middle):
+                low = middle
+            else:
+                high = middle
+    ksptest.finish(options)
+
+
+def turning_lines(raw):
+    """The readings of the protocol, body by body, in order: [(body, [reading])], each reading a dict with altitude
+    (asked, in metres), vessel (as set_orbit answered: its name, body, altitude, situation) and rotating (the Frame
+    column, True for Rotating; None when not read). And the protocol entry, and the rover as launched."""
+    protocol, launched, bodies = {}, {}, []
+    for title, entries in ksptest.parse_log(raw):
+        if title is None:
+            for e in entries:
+                if e["source"] == "protocol":
+                    protocol = e["data"]
+            continue
+        if title == "launched":
+            for e in entries:
+                if e["source"] == "get_state":
+                    launched = (e["data"] or {}).get("vessel") or {}
+            continue
+        if title == "end":
+            continue
+        readings = []
+        for e in entries:
+            if e["source"] == "set_orbit":
+                readings.append({"altitude": (e["args"] or {}).get("altitude"),
+                                 "vessel": (e["data"] or {}).get("vessel") or {}, "rotating": None})
+            elif e["source"] == "floatingorigin_read" and readings:
+                readings[-1]["rotating"] = ((e["data"] or {}).get("live") or {}).get("RotatingFrame")
+        bodies.append((title, readings))
+    return protocol, launched, bodies
+
+
+def km(metres):
+    """An altitude as the page writes it: 99.92 km."""
+    return "none" if metres is None else "%.2f km" % (metres / 1000.0)
+
+
+def turning_summary(readings):
+    """What a body's readings say: (highest altitude read Rotating, lowest read Inertial, the sentence of the page)."""
+    rotating = [r["altitude"] for r in readings if r["rotating"] is True]
+    inertial = [r["altitude"] for r in readings if r["rotating"] is False]
+    high = max(rotating) if rotating else None
+    low = min(inertial) if inertial else None
+    if low is None:
+        sentence = "never: still rotating at %s" % km(high) if high is not None else "not read"
+    elif high is None:
+        sentence = "at %s already, its lowest reading" % km(low)
+    else:
+        sentence = "between %s and %s" % (km(high), km(low))
+    return high, low, sentence
+
+
+# The lines of KSP.log the walk of the frame reads: the body KSP keeps still, the frame it turns, the statics of every
+# body this mod takes out of their sphere or puts back (at logLevel = Debug).
+REFERENCE_FRAME = r"Reference Frame: (Rotating|Inertial)"
+ANY_STATIC = r"\[NMW/Statics\] \[DEBUG\] (\S+) static '([^']+)': (out of its sphere|back under its sphere)"
+OPM_VERSIONS = ["Kopernicus", "ModularFlightIntegrator", "KSPTextureLoader"]
+
+
+def turning_frames(log):
+    """Walks KSP.log, its lines in order, up to the run quitting KSP, cut at each line "setting new dominant body": the
+    flight beginning, then each Set Orbit of the run, which first sets every body Inertial and keeps the new orbit's
+    body still (FlightGlobals.PrepForOrbitSet), then checks the frame at once (PostOrbitSet): Reference Frame: Rotating
+    when the craft is below the altitude where KSP turns the body. Returns [segment], in order, each a dict: body (the
+    body KSP keeps still), rotating (its frame at the end of the segment, when the next Set Orbit comes: what the
+    reading of that orbit saw), out (the statics out of their sphere then, "<body> '<static>'"), turning (those of
+    them whose body KSP turns: another body than the one kept still, or that one in an Inertial frame), taken out
+    (the statics taken out in the segment) and taken while turning (each taken out while KSP turns its body)."""
+    segments, out = [], set()
+    current = None
+    pattern = "|".join((NEW_DOMINANT_BODY, REFERENCE_FRAME, ANY_STATIC, QUITTING))
+
+    def close():
+        if current is not None:
+            current["out"] = sorted(out)
+            current["turning"] = [n for n in current["out"]
+                                  if n.split(" ", 1)[0] != current["body"] or not current["rotating"]]
+
+    for line in ksptest.log_lines(log, pattern):
+        if re.search(QUITTING, line):
+            break
+        new = re.search(NEW_DOMINANT_BODY, line)
+        frame = re.search(REFERENCE_FRAME, line)
+        static = re.search(ANY_STATIC, line)
+        if new:
+            close()
+            current = {"body": new.group(1), "rotating": False, "taken out": [], "taken while turning": []}
+            segments.append(current)
+        elif current is None:
+            continue
+        elif frame:
+            current["rotating"] = frame.group(1) == "Rotating"
+        elif static:
+            name = "%s '%s'" % (static.group(1), static.group(2))
+            if static.group(3) == "out of its sphere":
+                out.add(name)
+                current["taken out"].append(name)
+                if static.group(1) != current["body"] or not current["rotating"]:
+                    current["taken while turning"].append(name)
+            else:
+                out.discard(name)
+    close()
+    return segments
+
+
+def extract_turning(raw, log):
+    """Prints the Markdown of the protocol of a static turning with its body, from the raw log of play_turning and the
+    KSP.log of its session. First the table the page shows: body by body, the highest altitude read where KSP still
+    turns the world, the lowest where it turns the body, and what that says. Then a section the page does not show,
+    for the non-regression tests only: the protocol, what KSP.log says (the statics of this mod as the flight begins
+    and at each reading), its errors, the versions of the mods of the system, and each reading as it was read, with
+    the frame and the statics out of their sphere KSP.log gives for it."""
+    protocol, launched, bodies = turning_lines(raw)
+    system = protocol.get("system")
+    print("## The altitude where KSP turns the body: %s" % TURNING_SYSTEMS.get(system, "not read"))
+    print()
+    rows = []
+    for body, readings in bodies:
+        high, low, sentence = turning_summary(readings)
+        rows.append([body, len(readings), km(high), km(low), sentence])
+    print(ksptest.table(["body", "readings", "highest read *Rotating*", "lowest read *Inertial*",
+                         "KSP turns the body from"], rows))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### The protocol")
+    print()
+    lows = [turning_summary(r)[1] for _, r in bodies]
+    lows = [l for l in lows if l is not None]
+    readings = [(b, r) for b, rs in bodies for r in rs]
+    print(ksptest.table(["what", "value"], [
+        ["install", protocol.get("install", "not read")],
+        ["bodies the protocol names", ", ".join(protocol.get("bodies", [])) or "none"],
+        ["bodies read", ", ".join(b for b, _ in bodies) or "none"],
+        ["the rover launched", "%s, %s on %s" % (launched.get("name", "not read"), launched.get("situation", "not read"),
+                                                 launched.get("body", "not read"))],
+        ["readings", len(readings)],
+        ["readings lost (the rover not on its orbit, or the frame not read)",
+         sum(1 for b, r in readings if r["rotating"] is None or r["vessel"].get("body") != b)],
+        ["lowest altitude read *Inertial*, over the bodies", km(min(lows)) if lows else "none"]]))
+    print()
+    print("### KSP.log")
+    print()
+    faults, quitting = faults_before_quitting(log, frames=True)
+    segments = turning_frames(log)
+    # The first segment is the flight beginning, the rover on the runway; each next one, a Set Orbit of the run.
+    start, orbits = (segments[0] if segments else {}), segments[1:]
+    taken = sorted({n for s in segments for n in s["taken out"]})
+    disagree = [i for i, (_, r) in enumerate(readings) if i >= len(orbits) or orbits[i]["rotating"] != r["rotating"]]
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["the run quits KSP", len(ksptest.log_lines(log, QUITTING))],
+        ["Set Orbit in KSP.log (setting new dominant body, the flight beginning left out)", len(orbits)],
+        ["readings whose frame KSP.log does not give as KSP Diag - Floating Origin read it", len(disagree)],
+        ["statics taken out of their sphere (Debug)", sum(len(s["taken out"]) for s in segments)],
+        ["readings with a static out of its sphere while KSP turns its body", sum(1 for s in orbits if s["turning"])],
+        ["readings with a static out of its sphere, KSP turning the body (Inertial)",
+         sum(1 for s in orbits if s["out"] and not s["rotating"])],
+        ["statics taken out while KSP turns their body", sum(len(s["taken while turning"]) for s in segments)],
+        ["warnings of the Statics fix", len(ksptest.log_lines(log, STATICS_WARNING))],
+        ["errors, before the run quits KSP", sum(1 for l, _, _ in faults if l.startswith("[ERR "))],
+        ["exceptions, before the run quits KSP", sum(1 for l, _, _ in faults if l.startswith("[EXC "))],
+        ["errors and exceptions with this mod in their stack", sum(1 for _, mine, _ in faults if mine)],
+        ["errors and exceptions as KSP quits", quitting]]))
+    print()
+    print("### The statics of this mod")
+    print()
+    print(ksptest.table(["what", "statics"], [
+        ["taken out as the flight begins, the rover on the runway", ", ".join(start.get("taken out", [])) or "none"],
+        ["out as the rover leaves the runway", ", ".join(start.get("out", [])) or "none"],
+        ["taken out over the run", ", ".join(taken) or "none"],
+        ["out at a reading while KSP turns their body", "; ".join(
+            "%s at %s m: %s" % (b, r["altitude"], ", ".join(orbits[i]["turning"]))
+            for i, (b, r) in enumerate(readings) if i < len(orbits) and orbits[i]["turning"]) or "none"],
+        ["taken out while KSP turns their body", ", ".join(n for s in segments for n in s["taken while turning"])
+         or "none"],
+        ["out as the run quits KSP", ", ".join(segments[-1]["out"]) if segments and segments[-1]["out"] else "none"]]))
+    print()
+    if system in ("rss", "opm"):
+        print("### Versions")
+        print()
+        names = RSS_VERSIONS if system == "rss" else OPM_VERSIONS
+        print(ksptest.table(["assembly", "version"], [[name, version or "not loaded"] for name, version
+                                                      in ksptest.log_versions(log, names).items()]))
+        print()
+    print("### Errors and exceptions before the run quits KSP")
+    print()
+    counted = {}
+    for l, mine, frame in faults:
+        key = (re.sub(r"^\[(ERR|EXC) [\d:.]+\] ", r"[\1] ", l).replace("|", "\\|")[:200],
+               (frame or "none").replace("|", "\\|")[:160], "yes" if mine else "no")
+        counted[key] = counted.get(key, 0) + 1
+    print(ksptest.table(["line", "first frame of its stack", "this mod in its stack", "count"],
+                        [list(k) + [c] for k, c in counted.items()]))
+    print()
+    print("### Readings")
+    print()
+    frame_name = {True: "Rotating", False: "Inertial", None: "not read"}
+    print(ksptest.table(["body", "altitude asked (m)", "around", "altitude (m)", "situation", "frame",
+                         "frame in KSP.log", "statics out (Debug)"], [
+        [body, r["altitude"], r["vessel"].get("body") or "none",
+         "none" if r["vessel"].get("altitude") is None else "%.0f" % r["vessel"]["altitude"],
+         r["vessel"].get("situation") or "none", frame_name[r["rotating"]],
+         "%s, %s" % (orbits[i]["body"], frame_name[orbits[i]["rotating"]]) if i < len(orbits) else "not in KSP.log",
+         ", ".join(orbits[i]["out"]) if i < len(orbits) and orbits[i]["out"] else "none"]
+        for i, (body, r) in enumerate(readings)]))

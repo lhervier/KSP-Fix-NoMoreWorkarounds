@@ -52,8 +52,6 @@ In no particular order:
   go through the published protocols to find those without a script yet, or whose published figures do not come
   from a script yet.
 - **Check that the scripts driving the game use introspection as little as possible** (`get_member`, `set_member`,
-  `call_method` of KSP-Util-MCPServer). Known cases:
-  `ksp-auto-tests/ground/statics/automation/run-rotation-threshold.py` turns on two `CheatOptions`
-  (`IgnoreMaxTemperature`, `NoCrashDamage`) with `set_member`, which `set_cheats` does not cover (infinite
-  electricity and fuel only); `ksp-auto-tests/ground/statics/automation/run-station-approach.py` reads the cost of the
-  CommNet link with `get_member`.
+  `call_method` of KSP-Util-MCPServer). Known case:
+  `ksp-auto-tests/ground/statics/automation/run-station-approach.py` reads the cost of the CommNet link with
+  `get_member`.

@@ -54,17 +54,20 @@ the raw log of each run and the `KSP.log` of its six sessions, one after the oth
 
 ## The altitude where KSP turns the body
 
-Without this fix: KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-FloatingOrigin) and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer); on the stock system, then with Real Solar
-System 20.1.3.0 and what it requires, then with Outer Planets Mod 2.2.12, Kopernicus 248, Modular Flight
-Integrator and KSPTextureLoader as for Real Solar System, and the Community Terrain Texture Pack 1.0.5.
-
-- [`rotation-thresholds.txt`](non-regression/stock/a-static-turning-with-its-body/rotation-thresholds.txt) — what
-  [`automation/run-rotation-threshold.py`](automation/run-rotation-threshold.py) printed, body by body:
-  a craft moved from orbit to orbit, the altitude above which KSP turns the body rather than the world.
-  No log kept: the readings are the script's. Read in
-  [A static turning with its body](../../../docs/ground/statics/non-regression/stock/a-static-turning-with-its-body.md).
+[A static turning with its body](../../../docs/ground/statics/non-regression/stock/a-static-turning-with-its-body.md),
+played by the scripts of [`automation/a-static-turning-with-its-body/`](automation/a-static-turning-with-its-body), on
+the stock system on `stock` and `fix`, in the game `statics`; in Real Solar System on `rss-stock` and `rss-fix`, in
+the game `statics-rss`; with Outer Planets Mod on `opm-stock` and `opm-fix` (`automation/mods-opm-stock.txt`,
+`mods-opm-fix.txt`: the mods of `stock` and `fix`, Outer Planets Mod and what it requires at the latest version CKAN
+offers), in a sandbox game of their own, `statics-opm`, which `automation/_setup/setup.py`, step 1, makes from the same
+save as `statics`. On the installs with this mod, the `setup.py` of the page sets the Statics fix at
+`logLevel = Debug`, so that `KSP.log` says when a static goes out of its sphere and back under it. No save: `run.py`
+launches [`Diag2-Rover`](non-regression/stock/a-static-turning-with-its-body/Diag2-Rover.craft) onto the runway, then
+moves it from orbit to orbit with Set Orbit, body by body, and reads the *Frame* column of KSP Diag - Floating Origin,
+down to the altitude above which KSP turns the body rather than the world. In
+[`non-regression/stock/a-static-turning-with-its-body/`](non-regression/stock/a-static-turning-with-its-body), the raw
+log and the `KSP.log` of each run: `stock`, `fix`, `rss-stock`, `rss-fix`, `opm-stock`, `opm-fix` (`.txt`,
+`.log.gz`).
 
 ## The scene changes protocol
 

@@ -143,7 +143,8 @@ flight, where this fix moves statics; no way was found to launch from such a pad
 
 **A static turning with its body: cannot happen on stock, in Real Solar System or with Outer Planets Mod.**
 This fix has to turn a static out of its sphere when KSP turns the body. Measured body by body, no body
-turns lower than 100 km, far above any craft near a static this fix has moved.
+turns lower than about 100 km, far above any craft near a static this fix has moved; with this fix, no static is out
+of its sphere at any reading while KSP turns its body.
 
 **→ Full chapter: [A static turning with its body](non-regression/stock/a-static-turning-with-its-body.md)**
 
