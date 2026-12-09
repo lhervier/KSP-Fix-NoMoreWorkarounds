@@ -10,7 +10,7 @@ The steps, KSP closed at the start of each (a step that plays starts KSP from KS
         (no script makes them): statics-loading-kerbin, statics-loading-mun, statics-time-warp-mun; and the craft the
         pages launch, in Ships/VAB: Diag2-Rover (driving, the runway fix, time warp), Capsule (the launch pad); and the
         game statics-rss of Real Solar System, its persistent.sfs from statics-the-runway-fix-earth (no craft in it
-        either), the same craft in Ships/VAB; and the career game statics-career, its persistent.sfs from
+        either), the save made by hand statics-a-commnet-ground-station-earth, the same craft in Ships/VAB; and the career game statics-career, its persistent.sfs from
         career-with-the-parts, the craft of destroyed buildings, facility levels and scene changes in Ships/VAB
         (VAB-Fairing, Diag3-Rocket) and Ships/SPH (Diag3-Rover); and the career game statics-rss-career of Real Solar
         System, the same; and the game statics-opm of Outer Planets Mod, its persistent.sfs from

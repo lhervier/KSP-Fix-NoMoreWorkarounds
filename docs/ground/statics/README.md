@@ -168,7 +168,8 @@ of the origin, every 500 m.
 
 **A CommNet ground station: checked on Earth, no problem.** Real Solar System adds 63 CommNet ground
 stations, statics this fix takes out of their sphere. Driven toward the one of Kourou, a rover sees it
-taken out on the way, and CommNet keeps linking the rover to it.
+taken out on the way and put back as the flight is left, and CommNet keeps linking the rover to it: the first hop
+follows the rover alone, within 0.02 m, as without this mod.
 
 **→ Full chapter: [Real Solar System: a CommNet ground station](non-regression/real-solar-system/a-commnet-ground-station.md)**
 

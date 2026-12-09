@@ -20,7 +20,9 @@ second craft to the Mun included. The same scene changes on Earth, on rss-career
 of rss-stock and rss-fix in a career game of their own, statics-rss-career. And, on stock and fix, rss-stock and
 rss-fix, and opm-stock and opm-fix (the mods of stock and fix, Outer Planets Mod and Kopernicus, in a sandbox game of
 their own, statics-opm), a rover moved from orbit to orbit, body by body, to read the altitude above which KSP turns
-the body rather than the world around the craft.
+the body rather than the world around the craft. And, on rss-stock and rss-fix, a rover driven toward the CommNet
+ground station of Kourou, a static of Real Solar System, its first CommNet hop read on either side of the distance at
+which this mod takes the station out of its sphere.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -169,6 +171,12 @@ SAVES[SCENE_CHANGES] = {"career-stock": [], "career-fix": [], "rss-career-stock"
 TURNING = "a-static-turning-with-its-body"
 SAVES[TURNING] = {"stock": [], "fix": [], "rss-stock": [], "rss-fix": [], "opm-stock": [], "opm-fix": []}
 LAUNCHED[TURNING] = [non_regression("stock", TURNING, "Diag2-Rover.craft")]
+# The page of a CommNet ground station loads a save made by hand in the game of Real Solar System: a rover landed on
+# Earth, 27.83 km due west of the ground station of Kourou, which Real Solar System adds as a static. No craft launched.
+COMMNET_STATION = "a-commnet-ground-station"
+COMMNET_SAVE = "statics-a-commnet-ground-station-earth"
+PROVIDED[RSS_GAME].append(non_regression("real-solar-system", COMMNET_STATION, COMMNET_SAVE + ".sfs.zip"))
+SAVES[COMMNET_STATION] = {"rss-stock": [COMMNET_SAVE], "rss-fix": [COMMNET_SAVE]}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
 
@@ -3112,3 +3120,323 @@ def extract_turning(raw, log):
          "%s, %s" % (orbits[i]["body"], frame_name[orbits[i]["rotating"]]) if i < len(orbits) else "not in KSP.log",
          ", ".join(orbits[i]["out"]) if i < len(orbits) and orbits[i]["out"] else "none"]
         for i, (body, r) in enumerate(readings)]))
+
+
+# --- Real Solar System: a CommNet ground station -----------------------------------------------------------------
+
+# The ground station of Kourou, as Real Solar System places it (RSS_CommNet_Stations.cfg): the static this mod takes out
+# of its sphere when the rover of the save comes within REACH_M of it, under the name every ground station of Real Solar
+# System has.
+KOUROU = {"latitude": 5.23938, "longitude": -52.768487}
+STATION_STATIC = "LaunchSiteTrackingStation"
+# Where the rover stops, in metres due west of the station, on the latitude of the save: two stops either side of
+# REACH_M, 100 m from it, then the end of the drive. The rover starts 27.83 km from the station, beyond REACH_M.
+COMMNET_LEGS_M = (27600.0, 27400.0, 27300.0)
+# How long the rover stands at the end before it is read again, in seconds of real time.
+COMMNET_STANDING_S = 30
+COMMNET_SPEED = 2
+COMMNET_TOLERANCE_M = 2
+# How many times the rover may be driven toward a stop when the ground throws it (drive_to_stop).
+COMMNET_TRIES = 3
+# The readings of the protocol, by the title of their section in the raw log, in order.
+COMMNET_READINGS = (["the save loaded"] + ["driven to %.1f km" % (d / 1000.0) for d in COMMNET_LEGS_M] +
+                    ["standing %d s" % COMMNET_STANDING_S])
+COMMNET_LEFT = "the flight left"
+# The lines of the Statics fix at logLevel = Debug for a static of Earth, with the time KSP wrote them.
+EARTH_STATIC = (r"^\[LOG (\d\d):(\d\d):(\d\d\.\d+)\] \[NMW/Statics\] \[DEBUG\] Earth static '([^']+)': "
+                r"(out of its sphere|back under its sphere)(?:, corrected by ([-\d.]+) mm)?")
+
+
+def longitude_west_of_station(metres, latitude):
+    """The longitude of the point <metres> due west of the station of Kourou, on latitude."""
+    return KOUROU["longitude"] - math.degrees(metres / (EARTH_RADIUS_M * math.cos(math.radians(latitude))))
+
+
+def wall_clock():
+    """The time of day of this computer, as KSP.log writes it: 11:25:36.509. KSP.log stamps its lines with the same
+    clock, which places each reading of the raw log among them."""
+    now = time.time()
+    return time.strftime("%H:%M:%S", time.localtime(now)) + ".%03d" % int(now % 1 * 1000)
+
+
+def seconds_of_day(clock):
+    """11:25:36.509 → 41136.509."""
+    hours, minutes, seconds = clock.split(":")
+    return int(hours) * 3600 + int(minutes) * 60 + float(seconds)
+
+
+def drive_to_stop(latitude, longitude):
+    """Drives the rover to a stop, as drive_to does. Without this mod, the ground under the rover may jump when the
+    floating origin moves, some 500 m from where the save was loaded, and throw it: drive_to then stops, the rover
+    "ran away". The protocol goes on, as a player would: the entry "ran away" (what drive_to said, and where the rover
+    lies once still), then drive_to again, COMMNET_TRIES drives at most."""
+    for _ in range(COMMNET_TRIES):
+        try:
+            return ksptest.read("drive_to", latitude=latitude, longitude=longitude, speed=COMMNET_SPEED,
+                                tolerance=COMMNET_TOLERANCE_M)
+        except RuntimeError as e:
+            if "ran away" not in str(e):
+                raise
+            rest_or_note()
+            vessel = ksptest.call("get_state")["vessel"]
+            ksptest.entry("ran away", {"message": str(e).split(" {", 1)[0], "latitude": vessel.get("latitude"),
+                                       "longitude": vessel.get("longitude")})
+    raise SystemExit("the rover ran away at each of %d drives toward a stop" % COMMNET_TRIES)
+
+
+def play_commnet_station(options):
+    """Plays the protocol of a CommNet ground station: opens the game of the install, loads the save of the rover west
+    of the ground station of Kourou and reads it ("the save loaded"). Then drives it due east, at COMMNET_SPEED, to
+    each stop of COMMNET_LEGS_M, and reads it there ("driven to <km> km"), driven again when the ground throws it on
+    the way (drive_to_stop); lets it stand COMMNET_STANDING_S seconds and reads it again ("standing <s> s"); and leaves the flight for the space centre (COMMNET_LEFT), where this mod
+    puts back under its sphere a static it took out.
+
+    A reading: once the rover lies still (two minutes at most, read all the same after that, the raw log saying so),
+    the entry "reading": the time of day (wall_clock, to place it among the lines of KSP.log), the universal time, the
+    rover's name, body, situation, latitude and longitude, whether CommNet links it, and the length of its first
+    CommNet hop, the distance the part action window of its cabin shows."""
+    def reading():
+        rest_or_note()
+        state = ksptest.call("get_state")
+        vessel = state["vessel"]
+        net = vessel.get("commNet") or {}
+        hops = net.get("controlPath") or []
+        ksptest.entry("reading", {"clock": wall_clock(), "ut": state["ut"], "name": vessel.get("name"),
+                                  "body": vessel.get("body"), "situation": vessel.get("situation"),
+                                  "latitude": vessel.get("latitude"), "longitude": vessel.get("longitude"),
+                                  "connected": net.get("connected"),
+                                  "firstHop": hops[0].get("distance") if hops else None})
+        return vessel
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.entry("protocol", {"install": options.install, "station": KOUROU, "legs": list(COMMNET_LEGS_M),
+                               "standing": COMMNET_STANDING_S, "speed": COMMNET_SPEED})
+    ksptest.section(COMMNET_READINGS[0])
+    ksptest.open_game(folder)
+    ksptest.read("load_save", folder=folder, save=COMMNET_SAVE)
+    ksptest.hide_diag_windows()
+    others = [v["name"] for v in ksptest.call("list_vessels") if v["loaded"] and not v["active"]]
+    if others:
+        raise SystemExit("other craft within reach: %s" % ", ".join(others))
+    latitude = reading()["latitude"]
+    for title, metres in zip(COMMNET_READINGS[1:], COMMNET_LEGS_M):
+        ksptest.section(title)
+        drive_to_stop(latitude, longitude_west_of_station(metres, latitude))
+        reading()
+    ksptest.section(COMMNET_READINGS[-1])
+    ksptest.wait(COMMNET_STANDING_S)
+    reading()
+    ksptest.section(COMMNET_LEFT)
+    ksptest.read("go_to_scene", scene="SPACECENTER")
+    ksptest.entry("clock", {"clock": wall_clock()})
+    ksptest.finish(options)
+
+
+def commnet_lines(raw):
+    """The readings of the protocol, in order: dicts with section, reading (the entry, None when not read), rest
+    (seconds, or "not at rest"), ran away (the entries of the drives to it the ground stopped) and drive (the answer
+    of the last drive_to to it, None for none); the protocol entry; and the time of day the flight was left (None when it was not)."""
+    found, protocol, left = [], {}, None
+    for title, entries in ksptest.parse_log(raw):
+        if title is None:
+            for e in entries:
+                if e["source"] == "protocol":
+                    protocol = e["data"]
+            continue
+        if title == COMMNET_LEFT:
+            for e in entries:
+                if e["source"] == "clock":
+                    left = e["data"].get("clock")
+            continue
+        if title not in COMMNET_READINGS:
+            continue
+        line = {"section": title, "reading": None, "rest": None, "ran away": [], "drive": None}
+        for e in entries:
+            if e["source"] == "reading":
+                line["reading"] = e["data"]
+            elif e["source"] == "drive_to":
+                line["drive"] = e["data"]
+            elif e["source"] == "ran away":
+                line["ran away"].append(e["data"])
+            elif e["source"] == "rest":
+                line["rest"] = "not at rest" if e["data"].get("timeout") else e["data"].get("seconds")
+        found.append(line)
+    return found, protocol, left
+
+
+def earth_statics(log):
+    """The lines of the Statics fix at Debug for the statics of Earth, up to the run quitting KSP: [(seconds of the day,
+    static, "out" or "back", correction in mm or None)], in order."""
+    found = []
+    for line in ksptest.log_lines(log, EARTH_STATIC + "|" + QUITTING):
+        if re.search(QUITTING, line):
+            break
+        m = re.match(EARTH_STATIC, line)
+        seconds = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+        found.append((seconds, m.group(4), "out" if m.group(5).startswith("out") else "back",
+                      float(m.group(6)) if m.group(6) else None))
+    return found
+
+
+def drive_after_throw(drive):
+    """What the drive_to after the ground threw the rover said, as the page writes it: "arrived", or "stalled 26.5 m
+    short, upside down (roll -179.8°)"; the rover upside down when its roll is beyond 90°."""
+    if not drive:
+        return "not read"
+    vessel = drive.get("vessel") or {}
+    words = drive.get("stoppedBecause") or "not read"
+    missed = (drive.get("missedBy") or {}).get("metres")
+    if words != "arrived" and missed is not None:
+        words += " %.1f m short" % missed
+    roll = vessel.get("roll")
+    if roll is not None:
+        words += ", upside down (roll %.1f°)" % roll if abs(roll) > 90 else ", upright"
+    return words
+
+
+def extract_commnet_station(raw, log):
+    """Prints the Markdown of the protocol of a CommNet ground station, from the raw log of play_commnet_station and the
+    KSP.log of its session. First the tables the page shows: at each reading, how far the rover stands from the
+    station, the length of its first CommNet hop, the first minus the second, and whether this mod has the station
+    out of its sphere then (the last line of the Statics fix at Debug before the reading, by the time of day); then
+    when the station was taken out and put back; whether the ground threw the rover on the way, where, and how the
+    drive after it ended. Then a section the page does not show, for the non-regression tests
+    only: the protocol, what KSP.log says, its errors, the versions of the mods of Real Solar System, and each reading
+    as it was read."""
+    found, protocol, left = commnet_lines(raw)
+    statics = earth_statics(log)
+    station = [s for s in statics if s[1] == STATION_STATIC]
+
+    def at(seconds):
+        last = [s for s in station if s[0] <= seconds]
+        return "out of it" if last and last[-1][2] == "out" else "under its sphere"
+
+    def where(r):
+        return None if r is None or r.get("latitude") is None else {"latitude": r["latitude"],
+                                                                     "longitude": r["longitude"]}
+
+    def hop_minus(r):
+        d = metres_between(where(r), KOUROU, EARTH_RADIUS_M)
+        return None if d is None or r.get("firstHop") is None else r["firstHop"] - d
+
+    clocks = [seconds_of_day(l["reading"]["clock"]) if l["reading"] else None for l in found]
+    print("## The first hop at each reading")
+    print()
+    rows = []
+    for l, seconds in zip(found, clocks):
+        r = l["reading"]
+        d = metres_between(where(r), KOUROU, EARTH_RADIUS_M)
+        rows.append([l["section"], "none" if d is None else "%s m" % format(d, ",.1f"),
+                     "none" if not r or r.get("firstHop") is None else "%s m" % format(r["firstHop"], ",.1f"),
+                     "none" if hop_minus(r) is None else "%+.2f m" % hop_minus(r),
+                     "not read" if seconds is None else at(seconds)])
+    print(ksptest.table(["reading", "the rover from the station", "the first hop", "the first hop minus that",
+                         "the station"], rows))
+    print()
+
+    def between(seconds):
+        """The readings a time of day falls between, as the page says it."""
+        before = [l["section"] for l, c in zip(found, clocks) if c is not None and c <= seconds]
+        after = [l["section"] for l, c in zip(found, clocks) if c is not None and c > seconds]
+        if not after:
+            return "after %s" % (before[-1] if before else "none")
+        return "between %s and %s" % (before[-1], after[0]) if before else "before %s" % after[0]
+
+    outs = [s for s in station if s[2] == "out"]
+    backs = [s for s in station if s[2] == "back"]
+    left_s = seconds_of_day(left) if left else None
+    print("## The station of this mod")
+    print()
+    print(ksptest.table(["what", "value"], [
+        ["taken out of its sphere", "; ".join(between(s[0]) for s in outs) or "never"],
+        ["corrected by", "; ".join("%.2f mm" % s[3] for s in outs if s[3] is not None) or "none"],
+        ["put back under its sphere", "; ".join(
+            "as the flight is left" if left_s is not None and clocks[-1] is not None and clocks[-1] < s[0] <= left_s
+            + 1 else between(s[0]) for s in backs) or "never"]]))
+    print()
+
+    print("## The ground under the rover")
+    print()
+    print(ksptest.table(["what", "value"], [
+        ["drives stopped, the rover thrown by the ground (ran away)", "; ".join(
+            "%s, at %s m" % (l["section"], format(metres_between(r, KOUROU, EARTH_RADIUS_M), ",.1f"))
+            for l in found for r in l["ran away"]) or "none"],
+        ["the drive after the ground threw the rover", "; ".join(
+            "%s: %s" % (l["section"], drive_after_throw(l["drive"])) for l in found if l["ran away"]) or "none"],
+        ["stops reached after the ground threw the rover", ", ".join(
+            l["section"] for l in found if l["ran away"]) or "none"]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### The protocol")
+    print()
+    first = found[0]["reading"] if found and found[0]["reading"] else {}
+    hops = [hop_minus(l["reading"]) for l in found if hop_minus(l["reading"]) is not None]
+    legs = []
+    for l, metres in zip(found[1:], protocol.get("legs", [])):
+        d = metres_between(where(l["reading"]), KOUROU, EARTH_RADIUS_M)
+        legs.append("none" if d is None else "%+.1f" % (d - metres))
+    ends = [l["reading"] for l in found[-2:] if l["reading"]]
+    print(ksptest.table(["what", "value"], [
+        ["install", protocol.get("install", "not read")],
+        ["the rover loaded", "%s, %s on %s" % (first.get("name", "not read"), first.get("situation", "not read"),
+                                               first.get("body", "not read"))],
+        ["readings", ", ".join(l["section"] for l in found if l["reading"]) or "none"],
+        ["readings in the order of the clock", "yes" if None not in clocks and clocks == sorted(clocks) else "no"],
+        ["readings not at rest", sum(1 for l in found if l["rest"] == "not at rest")],
+        ["readings not linked by CommNet", sum(1 for l in found if not (l["reading"] or {}).get("connected"))],
+        ["each stop from its distance to the station (m)", ", ".join(legs) or "none"],
+        ["the first hop minus the distance to the station, spread over the readings",
+         "%.2f m" % (max(hops) - min(hops)) if len(hops) == len(found) and hops else "not read"],
+        ["the first hop while the rover stands", "%+.3f m" % (ends[1]["firstHop"] - ends[0]["firstHop"])
+         if len(ends) == 2 and None not in (ends[0]["firstHop"], ends[1]["firstHop"]) else "not read"],
+        ["the flight left", left or "not read"]]))
+    print()
+    print("### KSP.log")
+    print()
+    faults, quitting = faults_before_quitting(log, frames=True)
+    others = sorted({s[1] for s in statics if s[1] != STATION_STATIC})
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["the run quits KSP", len(ksptest.log_lines(log, QUITTING))],
+        ["statics of Earth taken out of their sphere (Debug)", sum(1 for s in statics if s[2] == "out")],
+        ["the station taken out of its sphere (Debug)", len(outs)],
+        ["the station put back under its sphere (Debug)", len(backs)],
+        ["the station put back as the flight is left", sum(
+            1 for s in backs if left_s is not None and clocks[-1] is not None and clocks[-1] < s[0] <= left_s + 1)],
+        ["other statics of Earth taken out", ", ".join(others) or "none"],
+        ["warnings of the Statics fix", len(ksptest.log_lines(log, STATICS_WARNING))],
+        ["errors, before the run quits KSP", sum(1 for l, _, _ in faults if l.startswith("[ERR "))],
+        ["exceptions, before the run quits KSP", sum(1 for l, _, _ in faults if l.startswith("[EXC "))],
+        ["errors and exceptions with this mod in their stack", sum(1 for _, mine, _ in faults if mine)],
+        ["errors and exceptions as KSP quits", quitting]]))
+    print()
+    print("### Versions")
+    print()
+    print(ksptest.table(["assembly", "version"], [[name, version or "not loaded"] for name, version
+                                                  in ksptest.log_versions(log, RSS_VERSIONS[:-1]).items()]))
+    print()
+    print("### Errors and exceptions before the run quits KSP")
+    print()
+    counted = {}
+    for l, mine, frame in faults:
+        key = (re.sub(r"^\[(ERR|EXC) [\d:.]+\] ", r"[\1] ", l).replace("|", "\\|")[:200],
+               (frame or "none").replace("|", "\\|")[:160], "yes" if mine else "no")
+        counted[key] = counted.get(key, 0) + 1
+    print(ksptest.table(["line", "first frame of its stack", "this mod in its stack", "count"],
+                        [list(k) + [c] for k, c in counted.items()]))
+    print()
+    print("### Readings")
+    print()
+    print(ksptest.table(["section", "time of day", "craft", "body", "situation", "rest (s)", "latitude", "longitude",
+                         "linked", "first hop (m)"], [
+        [l["section"], (l["reading"] or {}).get("clock") or "none", (l["reading"] or {}).get("name") or "none",
+         (l["reading"] or {}).get("body") or "none", (l["reading"] or {}).get("situation") or "none",
+         "—" if l["rest"] is None else l["rest"],
+         "none" if not l["reading"] else "%.7f" % l["reading"]["latitude"],
+         "none" if not l["reading"] else "%.7f" % l["reading"]["longitude"],
+         "yes" if (l["reading"] or {}).get("connected") else "no",
+         "none" if (l["reading"] or {}).get("firstHop") is None else "%.3f" % l["reading"]["firstHop"]]
+        for l in found]))

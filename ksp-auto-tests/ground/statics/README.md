@@ -221,9 +221,13 @@ a fixed metre, and hold the line where it refused part of Earth's terrain.
   [`Diag2-Rover`](non-regression/real-solar-system/the-runway-fix/Diag2-Rover.craft) onto the runway and saves the
   game itself. In [`non-regression/real-solar-system/the-runway-fix/`](non-regression/real-solar-system/the-runway-fix),
   the raw log and the `KSP.log` of each run: `runway-rss-stock`, `runway-rss-fix` (`.txt`, `.log.gz`).
-- [`station-kourou-rss-fix.log.gz`](non-regression/real-solar-system/a-commnet-ground-station/station-kourou-rss-fix.log.gz) —
-  [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) added: one session, a rover driven by its `drive_to` tool
-  in 500 m legs toward the CommNet ground station of Kourou, from 28.86 km to 27.30 km, then
-  [`station-kourou-rss.sfs.zip`](non-regression/real-solar-system/a-commnet-ground-station/station-kourou-rss.sfs.zip) loaded and driven from 27.83 km to 27.30 km by
-  [`automation/run-station-approach.py`](automation/run-station-approach.py). Read in
-  [A CommNet ground station from a planet pack](../../../docs/ground/statics/non-regression/real-solar-system/a-commnet-ground-station.md).
+- [Real Solar System: a CommNet ground station](../../../docs/ground/statics/non-regression/real-solar-system/a-commnet-ground-station.md),
+  played by the scripts of [`automation/a-commnet-ground-station/`](automation/a-commnet-ground-station) on `rss-stock`
+  and `rss-fix`, in the game `statics-rss`. On `rss-fix`, the `setup.py` of the page sets the Statics fix at
+  `logLevel = Debug`, so that `KSP.log` says when the station goes out of its sphere and back under it. `run.py` loads
+  [`statics-a-commnet-ground-station-earth.sfs.zip`](non-regression/real-solar-system/a-commnet-ground-station/statics-a-commnet-ground-station-earth.sfs.zip),
+  a rover on Earth 27.83 km due west of the CommNet ground station of Kourou, made by hand, which
+  `automation/_setup/setup.py`, step 1, puts into the game; drives it east to 27.6, 27.4 and 27.3 km of the station;
+  and reads its first CommNet hop at each stop, with the time of day, which places each reading among the lines of
+  `KSP.log`. In [`non-regression/real-solar-system/a-commnet-ground-station/`](non-regression/real-solar-system/a-commnet-ground-station),
+  the raw log and the `KSP.log` of each run: `rss-stock`, `rss-fix` (`.txt`, `.log.gz`).
