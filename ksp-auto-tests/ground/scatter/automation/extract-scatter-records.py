@@ -3,7 +3,7 @@
     python extract-scatter-records.py --log KSP.log --lines out/lines.json --out <folder> --name kerbin-fix
     python extract-scatter-records.py --holders --one-file --log KSP.log --lines out/lines.json --out <folder> --name mun-5km-fix-holders
 
-For each line of lines.json (written by run-scatter-loading.py or run-scatter-driving.py), it writes
+For each line of lines.json (written by run-scatter-loading.py or run-scatter-holders.py), it writes
 <name>-load<n>.log, or <name>-load<n>-<tag>.log when the line has a tag: the record whose number lines.json
 gives, as KSP.log holds it, without the time stamp KSP puts before its first line. With --holders, the records
 are those of the holder pools; with --one-file, every record of lines.json goes, in its order, into <name>.log.

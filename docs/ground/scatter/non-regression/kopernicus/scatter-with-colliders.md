@@ -64,7 +64,7 @@ carry a collider on the quad read, `Kerbin Xn0131000203`: one `boulder` and five
 
 Three configurations: on stock, that install without this mod; *scatter fix off*, this mod with
 `enabled = false` in the `Scatter` node, its terrain fix alone; and *with this mod*, as installed. The records and the pictures
-of the three series are listed below and in [`diag`](../../../../../ksp-auto-tests/ground/scatter/README.md#the-scatter-the-colliders).
+of the three series are listed below and in [`diag`](../../../../../ksp-auto-tests/ground/scatter/README.md#the-colliders).
 
 | the collider against the object drawn, over 36 readings | on stock | scatter fix off | with this fix |
 |---|---|---|---|

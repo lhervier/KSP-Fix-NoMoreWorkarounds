@@ -1,0 +1,3 @@
+# The mods of "Checking the scatter" with this mod as installed.
+include mods-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

@@ -107,16 +107,13 @@ for case, trials in [("probe", 3), ("leg-kerbin", 3), ("lander", 3), ("lander-dr
                   "%s --trials %d --label modded --ksp {ksp} %s" % (case, trials, K)))
 
 # The ground and the scatter: what Terrain Precision Fix published, in stock KSP only (the tests on Real Solar System,
-# Kerbal Konstructs, Parallax or BurstPQS need those mods). The statics: the group statics, with its _setup.
+# Kerbal Konstructs, Parallax or BurstPQS need those mods). The statics: the group statics, with its _setup. The
+# checking pages of the scatter: the group scatter, with its _setup; its non-regression tests below.
 SCATTER = "ground/scatter/automation/"
 # The loading of the same save: the group terrain, with its _setup (without --folder).
 TESTS += [
     ("ground", "rocs-loading", "common/automation/run-loading.py", "--save roc-mune-jeb --loads 6 " + K),
-    ("ground", "scatter-loading-kerbin", SCATTER + "run-scatter-loading.py", "--save reference-kerbin --loads 12 " + K),
-    ("ground", "scatter-loading-mun", SCATTER + "run-scatter-loading.py", "--save reference-mune --loads 12 " + K),
     ("ground", "scatter-holders-scenes", SCATTER + "run-scatter-holders.py", "scenes " + K),
-    ("ground", "scatter-driving", SCATTER + "run-scatter-driving.py", "--loads 6 " + K),
-    ("ground", "scatter-flight", SCATTER + "run-scatter-flight.py", K),
     ("ground", "scatter-holders-flight", SCATTER + "run-scatter-holders.py", "flight " + K),
     # The long ones last.
     # The rivet only matters below 50 frames per second: its page plays it with Frame Limit at 30 (see FRAME_RATE).

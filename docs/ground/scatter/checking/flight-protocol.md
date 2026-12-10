@@ -2,19 +2,19 @@
 
 Part of [No More Workarounds](../../../../README.md#ground), [Scatter](../README.md#checked), for
 [Checking the scatter: in flight](flight.md): how the scatter is read by
-[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) along a flight low over the Mun. What each reading
-is, and what a record holds, are in
-[its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md). The protocol is the same on
-stock and with this fix.
+[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) along a flight low over the Mun: the object of
+scatter nearest to the pod, read at its root point, where the origin of its model is drawn
+([its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#the-root-point-of-an-object)),
+and followed for a few seconds. The protocol is the same on stock and with this mod.
 
 [The protocol load after load](loading-protocol.md) reads scatter
 built right after a load, around a craft that does not move. Over a flight, the world origin follows the
-craft, and the terrain keeps building the quads ahead of it and destroying those behind it: reading the
-rocks along a flight shows where they are drawn once they have come through that.
+craft, moving the whole world back under it every few hundred metres it flies: following one object for a few
+seconds of flight shows whether it stays on its ground through those moves.
 
 ## The save
 
-[`ref-mune-5km.sfs.zip`](../../../../ksp-auto-tests/ground/scatter/checking/flight/ref-mune-5km.sfs.zip), a sandbox game of
+[`scatter-flight.sfs.zip`](../../../../ksp-auto-tests/ground/scatter/checking/flight/scatter-flight.sfs.zip), a sandbox game of
 KSP 1.12.5: a single Mk1 command pod in a circular equatorial orbit 5 km over the Mun, the same save as
 [PQSBench's](https://github.com/lhervier/KSP-Util-PQSBench/blob/main/perfs/README.md). Some of the Mun's
 relief rises above that orbit, so the pod crashes into it after a while. Copy it into the folder of a
@@ -22,31 +22,23 @@ sandbox game and load it from that game.
 
 ## The protocol
 
-1. **Scatter on, and the log written at once**: steps 1 and 2 of
-   [the protocol load after load](loading-protocol.md#the-protocol).
-2. **Load the save.**
-3. **Press *Record the rocks*** 30 s into the flight, then again every two minutes, and once more after
-   the crash.
-4. **Copy `KSP.log`** before relaunching KSP.
+1. **Terrain scatter must be on**: *Settings → Graphics → Terrain Scatters*.
+2. **Load the save**, and open the window of Diag Scatter (`Alt+F6`).
+3. **30 s into the flight, press *Pin* on the first line**, the object nearest to the pod, **then *Record***;
+   press *Record* again 1 s later, and 4 s later: three lines of the same object, while the pod flew on by some
+   2 km.
+4. **Play step 3 again every two minutes**, five times in all, before the pod crashes into the relief.
 
-Each record reads on its own: the heights of every quad and of its holders, as after a load. To compare
-two installs, fly the same save in each and press at the same moments after the load: the pod then passes
-over the same ground, and each record names the same quads as its counterpart, or quads next to them when
-the two presses are a second apart.
+*Above ground* answers on its own: the same in the three lines, the object stayed on its ground as the world
+moved; changing, it moved against it.
+
+## What the lines are worth
+
+The pod flies 5 km above the ground, so the object followed stands kilometres from the world origin: its heights
+carry the precision of that distance, a quarter of a millimetre at 3 km, where the landed saves resolve them to a
+few micrometres
+([precision](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#precision)).
 
 ## Played by a script
 
-[`run-scatter-flight.py`](../../../../ksp-auto-tests/ground/scatter/automation/run-scatter-flight.py) plays this protocol through
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), with nothing but Python 3: start KSP with
-KSP-Util-MCPServer and Diag Scatter installed, unzip the save into a sandbox game, wait for the main menu, then
-run `python run-scatter-flight.py --folder <your sandbox game> --out out`. It presses *Record the rocks* at
-30 s and every two minutes after it, counted from the end of the load, five times, then once more after the
-crash. The game keeps the wrecked pod as the craft flown, frozen where it hit the relief, and pauses a
-minute later: the script takes the crash for one when the pod stops moving while the game runs, and lets
-the game run again. It writes the number and the closing line of each record to `lines.json`; the records
-stay in `KSP.log`.
-
-The pod flies 5 km above the ground, so every quad, the nearest included, stands 5 km or more from the
-world origin: its heights carry the precision of that distance, about a millimetre, where the landed saves
-resolve the nearest quad to a few micrometres
-([precision](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#precision)).
+See [Checking the scatter: in flight, played by a script](flight.md#played-by-a-script).

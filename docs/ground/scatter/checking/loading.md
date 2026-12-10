@@ -1,119 +1,169 @@
 # Checking the scatter: loading the same save
 
 Part of [No More Workarounds](../../../../README.md#ground), [Scatter](../README.md#checked): the measurements that
-check [its culprit](../the-culprit.md), around a craft handed back by a save, on stock, with this mod as installed, and
-with its scatter fix turned off.
+check [its culprit](../the-culprit.md), around a craft handed back by a save, on stock and with this mod.
 
-[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) measures the terrain scatter against
-the ground. Its page carries its method; the protocol is
+[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) lists the objects of scatter nearest to a craft,
+and reads each at its *root point*, where the origin of its model is drawn: its distance to the centre of the body,
+the distance to the ground right under it, and the difference, how far the root point stands above the ground
+([its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#the-root-point-of-an-object)).
+Stock sinks scatter into the ground on purpose, so that last distance says little by itself: what matters is whether
+it comes back the same at every load. The protocol, step by step:
 [The protocol: the scatter, load after load](loading-protocol.md).
-For every quad carrying scatter around a landed craft, it reads the height of the quad, of each of its
-holders, and of the matrices they are drawn with; for every object of the quad nearest to the craft, the
-height above the ground right under them of up to 10 of its vertices, spread over the whole object.
-Scatter is sunk into the ground on purpose, so that last height says little by itself: what matters is
-whether it comes back the same at every load.
 
-**→ Full chapter: [The protocol: the scatter, load after load](loading-protocol.md)**
+This mod is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
+players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager,
+KSP Community Fixes 1.41.1, the instrument, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
+which plays the protocol — and this mod as installed, or not.
 
-This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
-the base most players run, so every campaign on this page is run in an install that has it: KSP 1.12.5
-with Harmony, ModuleManager, KSP Community Fixes 1.41.1, the instrument, and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol. Three configurations:
-*on stock*, that install without this mod; *scatter fix off*, with this mod and `enabled = false` in the `Scatter` node, its
-terrain fix alone; *with this mod*, as installed, its scatter fix on ([The fix: the
-scatter](../the-fix.md)).
+## The saves
 
-Each save is loaded twelve times per configuration, in a single session of KSP, by the script of the
-protocol, [`run-scatter-loading.py`](../../../../ksp-auto-tests/ground/scatter/automation/run-scatter-loading.py), which records once all
-the holders are built and the counts have settled. The records, one file per load, are listed in
-[`diag`](../../../../ksp-auto-tests/ground/scatter/README.md#the-scatter-the-objects-over-twelve-loads), with what the script printed:
+Two saves of a sandbox game, made by hand, each a single Mk1 command pod:
 
-- a Mk1 command pod landed on Kerbin, about 8 km north-west of the KSC, where the scatter is grass and
-  trees: every record holds the same 64 quads and 118 holders, all of them built, and names the same
-  nearest quad, `Kerbin Zn3010000130`, with the same 218 objects, 200 `Grass00` and 18 `Tree00`, and 1,780
-  measured vertices;
-- a Mk1 command pod landed on the Mun, where the scatter is rocks: 128 quads and 128 holders, and the same
-  nearest quad, `Mun Zp211333000`, with 20 `Rock00` and 200 measured vertices.
+- `scatter-loading-kerbin`, landed on Kerbin, about 8 km north-west of the KSC (latitude 0.2696°, longitude
+  −75.2783°), where the scatter is grass and trees;
+- `scatter-loading-mun`, landed on the Mun (latitude −12.4124°, longitude 91.7314°), where it is rocks.
 
-The *range* of a reading is its largest value minus its smallest over the twelve loads. The *shape* of an
-object is the height of each of its vertices minus the height of its first vertex in the log, the lowest of
-its model.
+They are loaded as they are, on stock and with this mod: the page reads the scatter, which the game builds from the
+terrain whatever the craft does. Each save is loaded twelve times, in a single session of KSP; after each load, the
+object of scatter nearest to the pod is pinned and its line recorded. The same save puts the same object first at
+every load: its name — its quad, its kind of scatter, its rank on that quad — is the same in every line. Terrain
+scatter is on, at the density of the settings of the tests, 50%.
 
-## The objects, over twelve loads
+## On stock
 
-**Kerbin**
+### The object followed
 
-| | on stock | scatter fix off | with this fix |
+| series | the nearest object, pinned at every load | from the craft (m) |
+|---|---|---|
+| Kerbin | `Kerbin Zn3010000130 / Grass00 #73` | 84.04 |
+| the Mun | `Mun Zp211333000 / Rock00 #12` | 71.35 |
+
+### Kerbin
+
+| load | root point, from the centre of the body (mm) | ground under it, from the centre of the body (mm) | root point above the ground (mm) |
 |---|---|---|---|
-| centre of the nearest quad, range | 133.7 mm | 0.001 mm | 0.002 mm |
-| matrix of each quad against its centre | *up* and *across* 0.000 mm everywhere | the same | the same |
-| centre of each holder against its quad's | the same height, to the micrometre | range 168 mm (median over the holders), from 129 to 231 mm | the same height, to the micrometre |
-| *up* of the holders' matrices | −60 to +61 mm, 0.000 mm 39% of the time | −80 to +148 mm, never 0 | 0.000 mm everywhere, and *across* as well |
-| each vertex above the ground, range | **61 mm** (median over the vertices), from 48 to 122 mm | **178 mm** (median), from 176 to 182 mm | **0.034 mm** (median), 0.132 mm at most |
-| the same minus its holder's *up*, range | 4.8 mm (median), but over 10 mm for 77 objects, up to 92 mm | 2.1 mm (median), 8.0 mm at most | 0.034 mm (median), 0.132 mm at most |
-| shape of each object, range | 0.014 mm (median over the vertices), 0.064 mm at most | 0.013 mm (median), 0.064 mm at most | 0.014 mm (median), 0.065 mm at most |
+| 1 | 600,188,543.306 | 600,188,564.053 | -20.747 |
+| 2 | 600,188,616.541 | 600,188,639.705 | -23.164 |
+| 3 | 600,188,552.647 | 600,188,589.329 | -36.682 |
+| 4 | 600,188,561.101 | 600,188,595.606 | -34.505 |
+| 5 | 600,188,581.427 | 600,188,646.175 | -64.747 |
+| 6 | 600,188,515.319 | 600,188,524.691 | -9.373 |
+| 7 | 600,188,511.699 | 600,188,567.688 | -55.989 |
+| 8 | 600,188,496.511 | 600,188,527.788 | -31.277 |
+| 9 | 600,188,515.659 | 600,188,580.575 | -64.916 |
+| 10 | 600,188,478.559 | 600,188,541.959 | -63.400 |
+| 11 | 600,188,684.998 | 600,188,685.137 | -0.138 |
+| 12 | 600,188,516.642 | 600,188,536.513 | -19.871 |
+| **range** | **206.440** | **160.445** | **64.778** |
 
-**The Mun**
+### The Mun
 
-| | on stock | scatter fix off | with this fix |
+| load | root point, from the centre of the body (mm) | ground under it, from the centre of the body (mm) | root point above the ground (mm) |
 |---|---|---|---|
-| centre of the nearest quad, range | 29.3 mm | 0.002 mm | 0.002 mm |
-| matrix of each quad against its centre | *up* and *across* 0.000 mm everywhere | the same | the same |
-| centre of each holder against its quad's | the same height, to the micrometre | range 25 mm (median over the holders), from 14 to 39 mm | the same height, to the micrometre |
-| *up* of the holders' matrices | within 0.1 mm of 0 three times out of four, otherwise ±15.3 mm | −27 to +32 mm, never 0 | 0.000 mm everywhere, and *across* as well |
-| each vertex above the ground, range | **31 mm** (median over the vertices), from 21 to 39 mm | **23 mm** (median), from 22 to 23 mm | **0.008 mm** (median), 0.039 mm at most |
-| the same minus its holder's *up*, range | 2.3 mm (median), but over 10 mm for 3 rocks out of 20, up to 19.2 mm | 0.15 mm (median), 0.53 mm at most | 0.008 mm (median), 0.039 mm at most |
-| shape of each object, range | 0.003 mm (median over the vertices), 0.013 mm at most | 0.003 mm (median), 0.012 mm at most | 0.002 mm (median), 0.013 mm at most |
+| 1 | 202,143,078.698 | 202,142,285.762 | +792.936 |
+| 2 | 202,143,092.748 | 202,142,294.063 | +798.684 |
+| 3 | 202,143,068.747 | 202,142,275.749 | +792.997 |
+| 4 | 202,143,087.970 | 202,142,289.248 | +798.722 |
+| 5 | 202,143,084.185 | 202,142,279.614 | +804.571 |
+| 6 | 202,143,083.676 | 202,142,290.726 | +792.949 |
+| 7 | 202,143,079.944 | 202,142,281.088 | +798.857 |
+| 8 | 202,143,089.515 | 202,142,290.680 | +798.835 |
+| 9 | 202,143,067.375 | 202,142,274.398 | +792.977 |
+| 10 | 202,143,060.885 | 202,142,282.965 | +777.920 |
+| 11 | 202,143,080.613 | 202,142,287.588 | +793.024 |
+| 12 | 202,143,082.957 | 202,142,289.931 | +793.026 |
+| **range** | **31.862** | **19.665** | **26.652** |
 
-**No object changes shape from one load to the next**, in any configuration. Within an object, the
-heights of its vertices against each other come back the same at every load to within 0.065 mm, trees 20 m
-tall included, while the whole object moves by centimetres: none of them comes back leaning another way,
-sunk deeper at one end or stretched.
+**The ground comes back elsewhere, and the object does not come back with it.** From one load to the next, the root
+point of the tuft of grass on Kerbin moves by 206.440 mm, and the ground under it by 160.445 mm: not the same amount,
+so the tuft comes back 0.138 mm to 64.916 mm below the ground, 64.778 mm apart. On the Mun, the rock comes back
+26.652 mm apart against its ground. The ground moving is the first culprit, which the terrain fix of this mod corrects
+([Terrain](../../terrain/README.md)); the object moving against it is the holder of its scatter, drawn a little off
+its quad by a draw of its own at every load ([The culprit](../the-culprit.md)).
 
-**On stock**, the holders stand where their quads are, but are not drawn there, and most of what moves
-the objects against the ground is that gap. Not all of it: once their holder's offset is taken off, 77
-objects out of 218 keep more than 10 mm on Kerbin, up to 92 mm, and 3 rocks out of 20 on the Mun, up to
-19.2 mm. In stock the ground itself moves against the centre of its quad from one load to the next, by
-77 mm under half of the vertices on Kerbin and 27 mm on the Mun: that is the first culprit, which the
-terrain fix corrects.
+## This mod as installed
 
-**With the scatter fix off**, the quads stop moving, and the ground under each vertex moves by 8.0 mm at
-most against
-its quad on Kerbin, 0.5 mm on the Mun. The holders do not follow the quads: their centres no longer stand
-on their quads', the offset of their matrices is never 0, and once it is taken off, no vertex moves by more
-than 8.0 mm on Kerbin, 0.53 mm on the Mun. The ground is fixed, the holders are not, and now all of what
-moves the objects is the holders.
+### The object followed
 
-**With this fix**, on all 118 holders of Kerbin and 128 of the Mun, at every one of the twelve
-loads, the centre of the holder and the matrix it is drawn with stand at the height of its quad's centre,
-to the micrometre, and neither is shifted from it, up or across. Every measured vertex of the nearest quad
-comes back at the same height against the ground at every load: within 0.034 mm for half of them on Kerbin,
-0.132 mm at most, and within 0.008 mm on the Mun. A vertex's height above the ground with the scatter fix
-off, minus its
-holder's *up*, is where that vertex would stand without the holder's offset: averaged over the twelve
-loads, vertex by vertex, it agrees with the height measured with this fix to 0.53 mm (median),
-1.9 mm at most, on Kerbin, and to 0.06 mm (median), 0.21 mm at most, on the Mun.
+| series | the nearest object, pinned at every load | from the craft (m) |
+|---|---|---|
+| Kerbin | `Kerbin Zn3010000130 / Grass00 #73` | 84.03 |
+| the Mun | `Mun Zp211333000 / Rock00 #12` | 71.35 |
 
-**How much the objects move is a draw.** The *up* of a holder changes at every load, and the range of a
-dozen draws can come out small or large: split in two halves of six loads, the Kerbin series with the
-scatter fix off gives 106 mm for one half and 171 mm for the other. Over all the holders and all the loads,
-the *up* of
-their matrices is 19 mm on average (root mean square) on stock and 61 mm with the scatter fix off on Kerbin,
-5.7 mm and
-9.7 mm on the Mun.
+### Kerbin
 
-**How deep the scatter is sunk.** Stock scatter is sunk into the ground on purpose: on the nearest quad,
-the lowest vertex of each object's model sits between 20 and 38 cm below the ground on average on Kerbin,
-and about 2 m on the Mun, depending on the load; 316.8 mm and 1,979.8 mm at every load with this fix. What a
-shift of a few centimetres changes in play, with and without a mod that gives the scatter
-colliders, is in [On by default: when to turn it off](../the-fix.md#on-by-default-when-to-turn-it-off)
+| load | root point, from the centre of the body (mm) | ground under it, from the centre of the body (mm) | root point above the ground (mm) |
+|---|---|---|---|
+| 1 | 600,188,516.820 | 600,188,557.981 | -41.161 |
+| 2 | 600,188,516.820 | 600,188,557.981 | -41.161 |
+| 3 | 600,188,516.823 | 600,188,557.992 | -41.169 |
+| 4 | 600,188,516.820 | 600,188,557.986 | -41.166 |
+| 5 | 600,188,516.824 | 600,188,557.986 | -41.163 |
+| 6 | 600,188,516.821 | 600,188,557.984 | -41.163 |
+| 7 | 600,188,516.824 | 600,188,557.991 | -41.166 |
+| 8 | 600,188,516.821 | 600,188,557.984 | -41.163 |
+| 9 | 600,188,516.821 | 600,188,557.987 | -41.166 |
+| 10 | 600,188,516.818 | 600,188,557.983 | -41.165 |
+| 11 | 600,188,516.822 | 600,188,557.994 | -41.172 |
+| 12 | 600,188,516.822 | 600,188,557.984 | -41.162 |
+| **range** | **0.006** | **0.013** | **0.011** |
+
+### The Mun
+
+| load | root point, from the centre of the body (mm) | ground under it, from the centre of the body (mm) | root point above the ground (mm) |
+|---|---|---|---|
+| 1 | 202,143,077.826 | 202,142,282.777 | +795.049 |
+| 2 | 202,143,077.827 | 202,142,282.777 | +795.051 |
+| 3 | 202,143,077.831 | 202,142,282.780 | +795.051 |
+| 4 | 202,143,077.829 | 202,142,282.775 | +795.054 |
+| 5 | 202,143,077.830 | 202,142,282.778 | +795.052 |
+| 6 | 202,143,077.828 | 202,142,282.777 | +795.051 |
+| 7 | 202,143,077.829 | 202,142,282.782 | +795.047 |
+| 8 | 202,143,077.831 | 202,142,282.779 | +795.052 |
+| 9 | 202,143,077.830 | 202,142,282.778 | +795.052 |
+| 10 | 202,143,077.827 | 202,142,282.775 | +795.052 |
+| 11 | 202,143,077.829 | 202,142,282.775 | +795.055 |
+| 12 | 202,143,077.829 | 202,142,282.779 | +795.050 |
+| **range** | **0.004** | **0.008** | **0.008** |
+
+**Everything comes back.** The root point, the ground under it and the gap between them come back within 0.013 mm on
+Kerbin and 0.008 mm on the Mun, at every one of the twelve loads: the same object, on the same ground, at the same
+place against it.
 
 ## What the measurements say
 
-**The scatter is drawn off its quad; the terrain fix alone widens that on Kerbin, and this mod closes it.** On
-stock, the holders of the scatter stand on their quads but are not drawn there, and the objects come back
-61 mm apart against the ground for half of their vertices on Kerbin; with the scatter fix off, the ground no
-longer moves
-but the holders do, and that range grows to 178 mm — a limit of the terrain fix,
-[The scatter](../limits/stock/the-scatter.md). With this fix as installed, every holder is drawn exactly on its quad, and no vertex moves by more than 0.132 mm: reload the same save as many times as you
-like, and the scatter comes back at the same place, on ground that is in the same place.
+**Stock draws the scatter off its ground, differently at every load; this mod draws it at the same place, on the same
+ground.** On stock, a tuft of grass comes back up to 65 mm higher or lower against the ground under it, and the ground
+itself up to 160 mm elsewhere. With this mod, neither moves by more than a hundredth of a millimetre: reload the same
+save as many times as you like, and the scatter comes back at the same place, on ground that is in the same place.
+
+## Played by a script
+
+The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
+install, kept for the tests, is best. They start KSP and quit it themselves. In
+[`ksp-auto-tests/ground/scatter/automation/`](../../../../ksp-auto-tests/ground/scatter/automation/):
+
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox game `scatter`, and the saves made by hand put into it | `_setup` | `python setup.py` |
+| The install: on stock, or with this mod | `loading` | `python setup.py --install stock` (or `fix`) |
+| The protocol, on the same install | `loading` | `python run.py --install stock --log loads-stock.log.gz > loads-stock.txt` |
+
+`run.py` loads each save twelve times; after each load, it waits until the first line of the list of the nearest
+objects names the same object, at the same root point, twice a second apart, then pins it and records its line. It
+prints a raw log, one section per load. From it and the `KSP.log` of the session, `extract.py` writes the tables of
+this page, and `validate.py --install stock` (or `fix`) checks what this page says of them, one PASS or FAIL per
+claim: a line after each load, the same object at every load; on stock, that the ground and the object against it
+both come back more than 1 mm apart; with this mod, that the root point, the ground and the gap come back within
+0.5 mm. Each script tells how to run it. A run takes about four minutes.
+
+The saves, the raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/ground/scatter/checking/loading/`](../../../../ksp-auto-tests/ground/scatter/checking/loading/):
+
+- the saves: [`scatter-loading-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/scatter/checking/loading/scatter-loading-kerbin.sfs.zip),
+  [`scatter-loading-mun.sfs.zip`](../../../../ksp-auto-tests/ground/scatter/checking/loading/scatter-loading-mun.sfs.zip);
+- on stock: [`loads-stock.txt`](../../../../ksp-auto-tests/ground/scatter/checking/loading/loads-stock.txt), [`loads-stock.log.gz`](../../../../ksp-auto-tests/ground/scatter/checking/loading/loads-stock.log.gz);
+- this mod as installed: [`loads-fix.txt`](../../../../ksp-auto-tests/ground/scatter/checking/loading/loads-fix.txt), [`loads-fix.log.gz`](../../../../ksp-auto-tests/ground/scatter/checking/loading/loads-fix.log.gz).

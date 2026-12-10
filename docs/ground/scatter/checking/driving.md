@@ -2,109 +2,95 @@
 
 Part of [No More Workarounds](../../../../README.md#ground), [Scatter](../README.md#checked): the measurements that
 check [its culprit](../the-culprit.md), around a rover that keeps driving while the game moves its whole world, on
-stock, with this mod as installed, and with its scatter fix turned off.
+stock and with this mod.
 
-[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) measures the terrain scatter against
-the ground: for every quad carrying scatter around the craft, the height of its holders and of the matrices
-they are drawn with, and for the objects of the quad nearest to the craft, the height of their vertices above
-the ground. After a load, it is read in
-[Checking the scatter: loading the same save](loading.md).
+[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) lists the objects of scatter nearest to a craft,
+and reads each at its *root point*, where the origin of its model is drawn: its distance to the centre of the body,
+the distance to the ground right under it, and the difference
+([its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#the-root-point-of-an-object)).
+After a load, it is read in [Checking the scatter: loading the same save](loading.md). The protocol, step by step:
+[The protocol: the scatter, while the world moves](driving-protocol.md).
 
-This fix is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
-the base most players run, so every campaign on this page is run in an install that has it: KSP 1.12.5
-with Harmony, ModuleManager, KSP Community Fixes 1.41.1, the instrument, and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which drives the rover. Three configurations:
-*on stock*, that install without this mod; *scatter fix off*, with this mod and `enabled = false` in the `Scatter` node, its
-terrain fix alone; *with this mod*, as installed, its scatter fix on ([The fix: the
-scatter](../the-fix.md)).
+This mod is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
+players run, so every run on this page is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager,
+KSP Community Fixes 1.41.1, the instrument, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
+which drives the rover — and this mod as installed, or not.
 
-Every 500 m the craft you fly travels, KSP moves the floating origin back onto it, and with it the terrain
-sphere, which carries the ground and the holders of the scatter alike. A rover alone on the grass south of
-the runway of the KSC records the scatter just before a move of the origin, just after it, and the same few
-metres farther on with no move: [The protocol: the scatter, while the world moves](driving-protocol.md),
-played by its script, [`run-scatter-driving.py`](../../../../ksp-auto-tests/ground/scatter/automation/run-scatter-driving.py). One move per
-load, six loads per configuration. Every record holds the same 8 quads and 13 holders, all of them built,
-and names the same nearest quad, `Kerbin Zn3010001020`, with 50 `Grass00` and 400 measured vertices. The
-records are listed in [`diag`](../../../../ksp-auto-tests/ground/scatter/README.md#the-scatter-the-objects-across-a-move-of-the-world).
+Every 500 m the craft you fly travels, KSP moves the floating origin back onto it, and with it the terrain sphere,
+which carries the ground and the holders of the scatter alike. A rover alone on the grass south of the runway of the
+KSC, the save `scatter-driving-kerbin`, stops just before a move of the origin; there, the object of scatter nearest
+to it is pinned and recorded; then once more just after the move, and once more as far on again, with no move. One
+move per load, six loads per install. The grass around the runway is mown: the nearest object of scatter is a tuft
+of grass 4.9 km away, the same at every load. Terrain scatter is on, at the density of the settings of the tests,
+50%.
 
-**→ Full chapter: [The protocol: the scatter, while the world moves](driving-protocol.md)**
+Across each move, in millimetres: how the root point of the object, the ground under it and the gap between them
+changed; in the last column, the largest change of the three between the record just after the move and the one as
+far on again, with no move.
 
-## The objects, across a move of the world
+## On stock
 
-Across each move, in millimetres: the centre of the nearest quad, the *up* of every holder's matrix, and
-the height of every measured vertex above the ground under it. Between the record just after the move and
-the one a few metres farther on, with no move, none of these readings changes, in any configuration: 0.000
-mm everywhere.
+| load | the nearest object, pinned | from the rover (m) | root point (mm) | ground under it (mm) | root point above the ground (mm) | with no move, largest change (mm) |
+|---|---|---|---|---|---|---|
+| 1 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.58 | -33.659 | -33.697 | +0.038 | 0.000 |
+| 2 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.73 | +11.831 | +11.861 | -0.030 | 0.000 |
+| 3 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.77 | -20.378 | -20.371 | -0.007 | 0.000 |
+| 4 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.66 | +23.269 | +23.309 | -0.039 | 0.000 |
+| 5 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.67 | -34.257 | -34.243 | -0.015 | 0.000 |
+| 6 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.62 | -18.523 | -18.503 | -0.020 | 0.000 |
 
-| | load | centre of the nearest quad | *up* of the holders | each vertex above the ground |
-|---|---|---|---|---|
-| on stock | 1 | **−11.53** | 0.00 | −0.12 to +0.10 |
-| | 2 | **−49.51** | 0.00 | −0.13 to +0.12 |
-| | 3 | **−7.94** | 0.00 | −0.09 to +0.09 |
-| | 4 | **+0.51** | 0.00 | −0.05 to +0.12 |
-| | 5 | **+4.00** | 0.00 | −0.06 to +0.09 |
-| | 6 | **−0.88** | 0.00 | −0.06 to +0.06 |
-| scatter fix off | 1 | +0.02 | **+19.10 to +19.25** | **+18.28 to +19.71** |
-| | 2 | −0.01 | **−7.60 to −7.54** | **−8.54 to −6.21** |
-| | 3 | +0.01 | **+8.24 to +8.33** | **+8.12 to +8.39** |
-| | 4 | −0.02 | **−42.63 to −42.56** | **−43.25 to −41.49** |
-| | 5 | +0.01 | **−53.82 to −53.71** | **−54.27 to −52.99** |
-| | 6 | +0.00 | **+4.20 to +4.24** | **+3.59 to +4.70** |
-| with this fix | 1 | −0.04 | 0.00 | −0.12 to +0.10 |
-| | 2 | +0.01 | 0.00 | −0.12 to +0.18 |
-| | 3 | −0.04 | 0.00 | −0.12 to +0.15 |
-| | 4 | +0.02 | 0.00 | −0.08 to +0.12 |
-| | 5 | −0.01 | 0.00 | −0.12 to +0.12 |
-| | 6 | +0.01 | 0.00 | −0.10 to +0.14 |
+**The ground jumps at the move, and the object with it**: by 11.831 to 34.257 mm, the root point and the ground under
+it by the same amount, within 0.039 mm. The ground and the holders of the scatter hang from the same sphere, through
+the same frame, and round the same way when it moves.
 
-The rover is 500 m from the origin of the world, where a reading has a precision of a little over a
-tenth of a millimetre: the spread of the last column on stock and with this fix is that, and
-nothing more.
+## This mod as installed
 
-**On stock**, the ground jumps at the move, by up to 49.5 mm, and the scatter jumps with it: every holder
-keeps the same offset from its quad, and every object stays where it was against the ground. The quad and
-its holders hang from the same sphere, through the same frame, and round the same way when it moves.
+| load | the nearest object, pinned | from the rover (m) | root point (mm) | ground under it (mm) | root point above the ground (mm) | with no move, largest change (mm) |
+|---|---|---|---|---|---|---|
+| 1 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.67 | +0.033 | +0.004 | +0.029 | 0.000 |
+| 2 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.66 | +0.018 | +0.048 | -0.030 | 0.000 |
+| 3 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.76 | +0.023 | +0.023 | 0.000 | 0.000 |
+| 4 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.68 | -0.013 | +0.001 | -0.015 | 0.000 |
+| 5 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.70 | -0.011 | -0.011 | 0.000 | 0.000 |
+| 6 | `Kerbin Zn3010001020 / Grass00 #8` | 4944.61 | -0.002 | -0.010 | +0.008 | 0.000 |
 
-**With the scatter fix off**, the ground holds, and the scatter jumps against it: every holder of the record
-at once, by
-the same amount, from 4 to 54 mm depending on the load. The terrain fix took the quad out of that frame;
-the holder is still in it, and draws a new rounding at every move of the world.
-
-**With this fix**, the holders hang from their quads, and nothing jumps: neither the ground nor
-the scatter.
-
-## Seen in the game
-
-The same jump, filmed on a cactus in a desert of Kerbin, with this mod and its scatter fix turned off. A rover
-stops a metre short of the cactus, 495.8 m from the origin, then creeps on at 0.15 m/s until the origin
-moves: slowly, so that the camera, which follows the rover, keeps the scene still. Below, the frame just
-before the move and the frame just after it, in turn, cropped around the foot of the cactus and enlarged
-three times; inlaid in the corner, *Origin distance* from the window of
-[KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-FloatingOrigin), which drops from 500.0 m
-to 0.1 m at the move.
-
-![The foot of a cactus, before and after a move of the world, in turn: the cactus sinks into the sand and shifts sideways, while the sand and the rover behind it stay put](../imgs/checking/driving/cactus-fix-no-scatter.gif)
-
-*Watch the foot of the cactus, where it meets the sand, and its shadow: at each switch, the cactus sinks
-into the sand by almost 5 cm and shifts sideways, while the sand around it and the rover behind it do not
-move. Nothing else changed between the two frames, a sixth of a second apart: the rover crept on by about
-2 cm.*
-
-[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) recorded the scatter right before and
-right after this move: the 148 holders around the rover jumped by −47.2 to −48.1 mm, and the 50 vertices
-measured on the 5 cactus of the nearest quad by −44.9 to −46.7 mm against the ground, which moved by
-0.3 mm at most
-([`cactus-fix-no-scatter-before.log.gz`](../../../../ksp-auto-tests/ground/scatter/checking/driving/cactus-fix-no-scatter-before.log.gz),
-[`cactus-fix-no-scatter-after.log.gz`](../../../../ksp-auto-tests/ground/scatter/checking/driving/cactus-fix-no-scatter-after.log.gz)). Each load
-draws its own jump, small or large; this take was kept for being one of the largest. How it was filmed is
-in [the protocol](driving-protocol.md#filming-it).
+**Nothing jumps**: the root point and the ground under it stay where they are, within 0.048 mm, and the gap between
+them within 0.030 mm. The object is 4.9 km from the rover, where single precision steps by half a millimetre: what is
+left is that, and nothing more.
 
 ## What the measurements say
 
-**While you drive, the terrain fix alone makes the scatter jump against the ground; neither stock nor this
-fix as installed does.** On stock, the ground jumps at every move of the world, and the scatter with it, so
-the scatter
-stays on its ground. With the scatter fix off, the ground no longer jumps, but the scatter still does, by up
-to 54 mm in these
-six moves: a limit of the terrain fix,
-[The scatter](../limits/stock/the-scatter.md). With this fix as installed, neither moves.
+**While you drive, the scatter stays on its ground, on stock and with this mod.** On stock, the ground jumps at every
+move of the world, and the scatter with it. With this mod, neither moves. This mod with its scatter fix turned off
+would leave the scatter jumping against a ground that holds: [The scatter](../limits/stock/the-scatter.md), a limit of
+its terrain fix alone, which the scatter fix, on by default, closes.
+
+## Played by a script
+
+The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
+install, kept for the tests, is best. They start KSP and quit it themselves. In
+[`ksp-auto-tests/ground/scatter/automation/`](../../../../ksp-auto-tests/ground/scatter/automation/):
+
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox game `scatter`, and the saves made by hand put into it | `_setup` | `python setup.py` |
+| The install: on stock, or with this mod | `driving` | `python setup.py --install stock` (or `fix`) |
+| The protocol, on the same install | `driving` | `python run.py --install stock --log moves-stock.log.gz > moves-stock.txt` |
+
+`run.py` drives the rover as the protocol says, pins the nearest object before the move and records it at the three
+stops; it prints a raw log, one section per stop, with the distance to the origin and the position of the rover. From
+it and the `KSP.log` of the session, `extract.py` writes the table of this page, and `validate.py --install stock` (or
+`fix`) checks what this page says of it, one PASS or FAIL per claim: each stop where the protocol puts it, the same
+object at the three stops of a load, nothing changing with no move, the object staying against its ground within
+0.5 mm across a move; on stock, that a move moves the ground by more than 1 mm; with this mod, that it moves neither
+the ground nor the object by more than 0.1 mm. Each script tells how to run it. A run takes about nine minutes.
+
+The save, the raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/ground/scatter/checking/driving/`](../../../../ksp-auto-tests/ground/scatter/checking/driving/):
+
+- the save: [`scatter-driving-kerbin.sfs.zip`](../../../../ksp-auto-tests/ground/scatter/checking/driving/scatter-driving-kerbin.sfs.zip),
+  the rover of [Checking the ground: driving on while the world moves](../../terrain/checking/driving.md#the-saves);
+- on stock: [`moves-stock.txt`](../../../../ksp-auto-tests/ground/scatter/checking/driving/moves-stock.txt), [`moves-stock.log.gz`](../../../../ksp-auto-tests/ground/scatter/checking/driving/moves-stock.log.gz);
+- this mod as installed: [`moves-fix.txt`](../../../../ksp-auto-tests/ground/scatter/checking/driving/moves-fix.txt), [`moves-fix.log.gz`](../../../../ksp-auto-tests/ground/scatter/checking/driving/moves-fix.log.gz).

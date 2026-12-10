@@ -48,29 +48,26 @@ misbehaves around rocks, grass or trees, one line of the settings file turns it 
 
 ## Checked
 
-Each situation is measured three times: on stock, with this mod and its scatter fix turned off, and with
-this mod as installed, in an install with
+Each situation is measured twice: on stock, and with this mod as installed, in an install with
 [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): KSP 1.12.5 with Harmony,
 ModuleManager, KSP Community Fixes 1.41.1, [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter),
 which reads the scatter against the ground, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
-which plays the protocols.
+which plays the protocols, by scripts.
 
-- **Loading the same save**, twelve times on Kerbin and on the Mun: half of the points measured on the
-  scatter come back more than 61 mm apart against the ground on Kerbin, 178 mm with this mod and its scatter
-  fix turned off; with this mod as installed, none more than 0.132 mm.
+- **Loading the same save**, twelve times on Kerbin and on the Mun, the object of scatter nearest to the craft
+  followed: on stock, the ground under it comes back up to 160 mm elsewhere, and the object up to 65 mm apart
+  against it on Kerbin, 27 mm on the Mun; with this mod, both within 0.013 mm.
 
   **→ Full chapter: [Checking the scatter: loading the same save](checking/loading.md)**
 
-- **Driving on while the world moves**, every 500 m a rover drives on Kerbin: on stock, the grass jumps with
-  the ground, within 0.13 mm of it; with this mod and its scatter fix turned off, the ground holds and the
-  grass jumps against it, by up to 54 mm; with this mod as installed, nothing jumps, within 0.18 mm. Filmed
-  on a cactus, too.
+- **Driving on while the world moves**, every 500 m a rover drives on Kerbin: on stock, the ground jumps by up to
+  34 mm, and the scatter with it, within 0.04 mm of it; with this mod, nothing jumps, within 0.05 mm. What the
+  terrain fix alone would do, filmed on a cactus, is in [The scatter](limits/stock/the-scatter.md).
 
   **→ Full chapter: [Checking the scatter: driving on while the world moves](checking/driving.md)**
 
-- **In flight**, a pod in orbit 5 km over the Mun, read every two minutes until it crashes into the relief:
-  on stock, no holder of the scatter is drawn on its quad, by up to 21.9 mm; with this fix, every holder is
-  drawn exactly on its quad, along the whole flight.
+- **In flight**, a pod in orbit 5 km over the Mun, a rock followed for 4 s every two minutes: on stock, it moves
+  against the ground under it by 6 to 12 mm; with this mod, by 0.12 mm at most.
 
   **→ Full chapter: [Checking the scatter: in flight](checking/flight.md)**
 

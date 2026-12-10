@@ -28,9 +28,7 @@ scatterPos += scatterUp * verticalOffset;
 
 That line needs no patch. A vertical is a direction, and the vector it is drawn from is the same double at
 every load, but for the few centimetres the vertices of the quad move: 10 cm over 600 km turns it by less
-than two ten-millionths of a radian, which moves the top of a tree 20 m tall by a few micrometres. An
-object comes back leaning the same way at every load
-([measured](checking/loading.md#the-objects-over-twelve-loads)).
+than two ten-millionths of a radian, which moves the top of a tree 20 m tall by a few micrometres.
 
 Both are placed from the same double precision vector, the origin of the quad relative to the centre of
 the body, hundreds of kilometres long, stored in a float `localPosition` under the terrain sphere, whose

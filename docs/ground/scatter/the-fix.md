@@ -114,9 +114,9 @@ unread: [Mods that look for a scatter holder under its sphere](work-in-progress/
 
 The terrain fix alone leaves the scatter behind. At loading, the scatter comes back further off the corrected
 ground than on stock, on Kerbin
-([measured](checking/loading.md#the-objects-over-twelve-loads)); and while you
+([measured](limits/stock/the-scatter.md#measured)); and while you
 drive, every 500 m, it jumps against the ground by up to a few centimetres, where on stock it moves with the
-ground ([measured](checking/driving.md)). Stock scatter has no collider, so neither
+ground ([measured](limits/stock/the-scatter.md#measured)). Stock scatter has no collider, so neither
 changes anything for the game, and most of the gap stays out of sight, since the scatter is sunk into the
 ground on purpose, tens of centimetres on Kerbin and about 2 m on the Mun. But the jump can be seen, at a
 walking pace and up close, on a rock or a cactus: a defect this mod would add to stock, which its scatter
