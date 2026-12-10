@@ -135,9 +135,9 @@ follow their statics wherever this fix places them.
 
 **→ Full chapter: [The map view](non-regression/stock/the-map-view.md)**
 
-**A launch pad placed by a mission: impossible to reproduce.** A mission of Making History can place a
-launch pad of its own, which stock looks for under its sphere once. Read in the code, that never happens in
-flight, where this fix moves statics; no way was found to launch from such a pad on stock.
+**A launch pad placed by a mission: nothing to test, read in the code.** A mission of Making History can place a
+launch pad of its own, which stock looks for under its sphere once, while the game of the mission is set up, never
+in flight, where this fix moves statics; and on stock, no craft can be launched from such a pad.
 
 **→ Full chapter: [A launch pad placed by a mission](non-regression/stock/a-launch-pad-placed-by-a-mission.md)**
 
