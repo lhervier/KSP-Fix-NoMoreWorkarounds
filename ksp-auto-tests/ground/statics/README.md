@@ -182,6 +182,30 @@ reads the link again. In
 [`non-regression/kerbal-konstructs/a-ground-station-opened-in-flight/`](non-regression/kerbal-konstructs/a-ground-station-opened-in-flight),
 the raw log and the `KSP.log` of each run: `kk-career-stock`, `kk-career-fix` (`.txt`, `.log.gz`).
 
+## The campaigns of BurstPQS
+
+[BurstPQS: the campaigns, the statics](../../../docs/ground/statics/non-regression/burst-pqs/the-campaigns.md): five
+protocols of the pages above played again with [BurstPQS](https://github.com/Phantomical/BurstPQS) installed, by the
+scripts of `automation/the-campaigns-loading/`, `-driving/`, `-time-warp-in-flight/`, `-facility-levels/` and
+`-scene-changes/`, each with the claims of its page. Six installs: `burstpqs-stock` and `burstpqs-fix`
+(`automation/mods-burstpqs-stock.txt`, `mods-burstpqs-fix.txt`: the mods of `stock` and `fix`, BurstPQS and what it
+requires, Kopernicus and KSPBurst among them, at the latest version CKAN offers) in the game `statics`, for loading on
+Kerbin and driving; `burstpqs-kk-stock` and `burstpqs-kk-fix` (the same and the mods of `kk-stock`, the files of the
+runway and of the launch pad of Kerbal Konstructs merged into `GameData`) in the same game, for loading on the Mun and
+time warp in flight; `burstpqs-career-stock` and `burstpqs-career-fix` in the career game `statics-career`, for facility
+levels and scene changes. The `setup.py` of time warp, facility levels and scene changes sets the Statics fix at
+`logLevel = Debug` on the installs with this fix, as on their pages. In
+[`non-regression/burst-pqs/the-campaigns/`](non-regression/burst-pqs/the-campaigns):
+
+- the saves: `statics-the-campaigns-loading-kerbin` and `-loading-mun`, copies of the saves the loading page loads as
+  published (made again with this fix by its `_setup`), and `statics-the-campaigns-time-warp-mun`, a copy of the save of
+  the time warp flyover (`.sfs.zip`); the craft: `Diag2-Rover`, `Diag3-Rocket` and `Diag3-Rover` (`.craft`), copies of
+  those of the pages, which `automation/_setup/setup.py`, step 1, puts into the games;
+- the runs, a raw log and a `KSP.log` per install: `loads-burstpqs-stock`, `loads-burstpqs-fix`,
+  `loads-burstpqs-kk-stock`, `loads-burstpqs-kk-fix`, `shifts-burstpqs-stock`, `shifts-burstpqs-fix`,
+  `in-flight-burstpqs-kk-stock`, `in-flight-burstpqs-kk-fix`, `levels-burstpqs-career-stock`,
+  `levels-burstpqs-career-fix`, `scenes-burstpqs-career-stock`, `scenes-burstpqs-career-fix` (`.txt`, `.log.gz`).
+
 ## With Kerbal Konstructs
 
 KSP 1.12.5 with the Making History expansion, Harmony, ModuleManager, KSP Community Fixes 1.41.1,

@@ -45,16 +45,12 @@ def cells(row):
     return [ksptest.number((c or "").strip("*").split(" ")[0]) for c in list(row.values())[1:4]]
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("markdown", help="what extract.py wrote")
-    parser.add_argument("--install", required=True, choices=sorted(statics.INSTALLS))
-    options = parser.parse_args()
-    with open(options.markdown, encoding="utf-8") as f:
-        tables = ksptest.read_tables(f.read())
-    checks = ksptest.Checks()
-    fixed = not options.install.endswith("stock")
-    kk = options.install.startswith("kk-")
+def validate(tables, install, checks):
+    """Checks the claims of this page on tables, the Markdown of extract.py read by ksptest.read_tables, for a run
+    played on install (one of --install), into checks. The page of BurstPQS checks the same claims on its runs
+    (statics.page_validation)."""
+    fixed = not install.endswith("stock")
+    kk = install.startswith("kk-")
 
     log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
     wanted = "1" if fixed else "0"
@@ -132,6 +128,17 @@ def main():
                      detail="%s part(s) exploded" % log.get("Exploded", "not read"))
         checks.check("KSP moved no craft itself", not moves, fix=True,
                      detail=", ".join("load %s %s" % (r["load"], r["moved by KSP"]) for r in moves) or "none")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("markdown", help="what extract.py wrote")
+    parser.add_argument("--install", required=True, choices=sorted(statics.INSTALLS))
+    options = parser.parse_args()
+    with open(options.markdown, encoding="utf-8") as f:
+        tables = ksptest.read_tables(f.read())
+    checks = ksptest.Checks()
+    validate(tables, options.install, checks)
     checks.exit()
 
 

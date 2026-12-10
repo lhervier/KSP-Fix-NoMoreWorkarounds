@@ -24,7 +24,11 @@ the body rather than the world around the craft. And, on rss-stock and rss-fix, 
 ground station of Kourou, a static of Real Solar System, its first CommNet hop read on either side of the distance at
 which this mod takes the station out of its sphere. And, on kk-career-stock and kk-career-fix, the installs of kk-stock
 and kk-fix in a career game of their own, statics-kk-career: a ground station of Kerbal Konstructs beside a pod on the
-launchpad, opened for funds in flight, the pod's first CommNet hop read before and after.
+launchpad, opened for funds in flight, the pod's first CommNet hop read before and after. And the campaigns of
+BurstPQS: loading, driving, time warp in flight, facility levels and scene changes played again with BurstPQS installed,
+on burstpqs-stock and burstpqs-fix (the mods of stock and fix, Kopernicus and BurstPQS) in the game statics,
+burstpqs-kk-stock and burstpqs-kk-fix (the same and Kerbal Konstructs) in the same game, burstpqs-career-stock and
+burstpqs-career-fix in statics-career.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -52,7 +56,11 @@ INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "career-stock": "mods-career-stock.txt", "career-fix": "mods-career-fix.txt",
             "rss-career-stock": "mods-rss-career-stock.txt", "rss-career-fix": "mods-rss-career-fix.txt",
             "opm-stock": "mods-opm-stock.txt", "opm-fix": "mods-opm-fix.txt",
-            "kk-career-stock": "mods-kk-career-stock.txt", "kk-career-fix": "mods-kk-career-fix.txt"}
+            "kk-career-stock": "mods-kk-career-stock.txt", "kk-career-fix": "mods-kk-career-fix.txt",
+            "burstpqs-stock": "mods-burstpqs-stock.txt", "burstpqs-fix": "mods-burstpqs-fix.txt",
+            "burstpqs-kk-stock": "mods-burstpqs-kk-stock.txt", "burstpqs-kk-fix": "mods-burstpqs-kk-fix.txt",
+            "burstpqs-career-stock": "mods-burstpqs-career-stock.txt",
+            "burstpqs-career-fix": "mods-burstpqs-career-fix.txt"}
 GAME = "statics"
 # Real Solar System has a game of its own: its saves are of Earth, and no install without it loads them.
 RSS_GAME = "statics-rss"
@@ -196,6 +204,44 @@ SAVES[GROUND_STATION_OPENED] = {"kk-career-stock": [GROUND_STATION_SAVE], "kk-ca
 # The folder of the station is short: its files lie deep enough to pass the 260 characters of a Windows path.
 KK_GROUND_STATION = os.path.join(non_regression("kerbal-konstructs", GROUND_STATION_OPENED, "station"), "GameData")
 GAMEDATA.update({"kk-career-stock": [KK_GROUND_STATION], "kk-career-fix": [KK_GROUND_STATION]})
+# The non-regression test of BurstPQS, its campaigns: five protocols of the statics on the stock worlds, each its
+# folder, BurstPQS installed, without this mod (burstpqs-...-stock) and with it (burstpqs-...-fix), each on its own
+# copies of the saves and craft of its page, in the folder of the test. Loading the same save and driving, on
+# burstpqs-stock and burstpqs-fix (the mods of stock, Kopernicus, BurstPQS and what it requires), in the game statics;
+# loading the save of the Mun and time warp in flight, on burstpqs-kk-stock and burstpqs-kk-fix (the same, Kerbal
+# Konstructs and its statics), in the same game; facility levels and scene changes, on burstpqs-career-stock and
+# burstpqs-career-fix, in the career game statics-career. The saves of loading are copies of those the loading page
+# loads as published, saved again with this mod by its _setup: the ground of BurstPQS lies within 0.04 mm of this
+# mod's.
+CAMPAIGNS = "the-campaigns"
+CAMPAIGNS_LOADING, CAMPAIGNS_DRIVING, CAMPAIGNS_TIME_WARP, CAMPAIGNS_LEVELS, CAMPAIGNS_SCENES = (
+    CAMPAIGNS + "-" + p for p in ("loading", "driving", TIME_WARP_IN_FLIGHT, FACILITY_LEVELS, SCENE_CHANGES))
+# The page each of them plays the protocol of, its claims checked on their runs (page_validation).
+CAMPAIGNS_OF = {CAMPAIGNS_LOADING: "loading", CAMPAIGNS_DRIVING: "driving", CAMPAIGNS_TIME_WARP: TIME_WARP_IN_FLIGHT,
+                CAMPAIGNS_LEVELS: FACILITY_LEVELS, CAMPAIGNS_SCENES: SCENE_CHANGES}
+# The thresholds a campaign checks in place of those of its page, as arguments of its validate. Driving: without this
+# mod, a shift moved the deck by 4.5, 25.5 and 13.6 mm at most in three runs (BurstPQS 1.0.36, 2026-12-10), the tenth
+# of a float step of the driving page (6.25 mm) crossed twice; the defect, a deck that moves at all, by more than 1 mm
+# at one shift at least (Lionel). With this mod, 0.021 mm.
+CAMPAIGNS_THRESHOLDS = {CAMPAIGNS_DRIVING: {"stock_mm": 1.0}}
+
+
+def campaigns(name):
+    return non_regression("burst-pqs", CAMPAIGNS, name)
+
+
+CAMPAIGNS_SAVES = {"kerbin": "statics-%s-loading-kerbin" % CAMPAIGNS, "mun": "statics-%s-loading-mun" % CAMPAIGNS,
+                   "time-warp": "statics-%s-time-warp-mun" % CAMPAIGNS}
+CAMPAIGNS_ROVER = campaigns("Diag2-Rover.craft")
+PROVIDED[GAME] += [campaigns(s + ".sfs.zip") for s in CAMPAIGNS_SAVES.values()]
+SAVES[CAMPAIGNS_LOADING] = {"burstpqs-stock": [CAMPAIGNS_SAVES["kerbin"]], "burstpqs-fix": [CAMPAIGNS_SAVES["kerbin"]],
+                            "burstpqs-kk-stock": [CAMPAIGNS_SAVES["mun"]], "burstpqs-kk-fix": [CAMPAIGNS_SAVES["mun"]]}
+SAVES[CAMPAIGNS_DRIVING] = {"burstpqs-stock": [], "burstpqs-fix": []}
+SAVES[CAMPAIGNS_TIME_WARP] = {i: [CAMPAIGNS_SAVES["time-warp"]] for i in ("burstpqs-kk-stock", "burstpqs-kk-fix")}
+SAVES[CAMPAIGNS_LEVELS] = {"burstpqs-career-stock": [], "burstpqs-career-fix": []}
+SAVES[CAMPAIGNS_SCENES] = {"burstpqs-career-stock": [], "burstpqs-career-fix": []}
+LAUNCHED.update({CAMPAIGNS_DRIVING: [CAMPAIGNS_ROVER], CAMPAIGNS_TIME_WARP: [CAMPAIGNS_ROVER]})
+GAMEDATA.update({"burstpqs-kk-stock": [KK_RUNWAY, KK_LAUNCH_PAD], "burstpqs-kk-fix": [KK_RUNWAY, KK_LAUNCH_PAD]})
 # The page of the map view launches the rover of time warp onto the runway of the KSC, in the game statics: no save.
 MAP_VIEW = "the-map-view"
 SAVES[MAP_VIEW] = {"stock": [], "fix": []}
@@ -207,7 +253,8 @@ GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gameda
 # The installs with this mod, and its settings file there. A page that reads the lines the Statics fix writes at
 # logLevel = Debug (each static taken out of its sphere or put back under it) sets that level in its setup.py, after
 # its mods are put: every setup of a page puts this mod again, its settings at their defaults.
-WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix", "career-fix", "rss-career-fix", "opm-fix", "kk-career-fix")
+WITH_THIS_MOD = ("fix", "kk-fix", "rss-fix", "career-fix", "rss-career-fix", "opm-fix", "kk-career-fix",
+                 "burstpqs-fix", "burstpqs-kk-fix", "burstpqs-career-fix")
 THIS_MOD_SETTINGS = os.path.join("GameData", "KSPFixNoMoreWorkarounds", "PluginData", "settings.cfg")
 
 
@@ -1493,13 +1540,13 @@ SWITCHING_TO = r"\[FLIGHT GLOBALS\]: Switching To Vessel (.+?) -+\s*$"
 MUN_STATIC = r"\[NMW/Statics\] \[DEBUG\] Mun static '([^']+)': (out of its sphere|back under its sphere)"
 
 
-def play_time_warp_in_flight(options, craft):
-    """Plays the time warp protocol, in flight: opens the game of the install, loads the save of the capsule on the
-    launch pad of the Mun and reads it ("loaded"). Then ("the pass") the space centre, craft (a .craft of Ships/VAB) launched
-    onto the runway of the KSC (not from the launchpad: KSP clears every launch pad before a launch, recovering whatever
-    stands on one, the capsule on the launch pad of Kerbal Konstructs included), and put by Set Orbit on a circular
-    orbit of the Mun, FLYOVER_ALTITUDE_M up, inclined by the capsule's latitude, its southernmost point over the
-    capsule, FLYOVER_LEAD_M before it; time warp on rails at 10x, as the . key does, until the rover has passed the
+def play_time_warp_in_flight(options, craft, save=TIME_WARP_SAVE):
+    """Plays the time warp protocol, in flight: opens the game of the install, loads save, the save of the capsule on
+    the launch pad of the Mun, and reads it ("loaded"). Then ("the pass") the space centre, craft (a .craft of
+    Ships/VAB) launched onto the runway of the KSC (not from the launchpad: KSP clears every launch pad before a
+    launch, recovering whatever stands on one, the capsule on the launch pad of Kerbal Konstructs included), and put
+    by Set Orbit on a circular orbit of the Mun, FLYOVER_ALTITUDE_M up, inclined by the capsule's latitude, its
+    southernmost point over the capsule, FLYOVER_LEAD_M before it; time warp on rails at 10x, as the . key does, until the rover has passed the
     capsule and is FLYOVER_AWAY_M from it, then back to normal time, as the , key does. Then ("after the pass") Switch
     To the capsule, as from the map view, and reads it again.
 
@@ -1534,7 +1581,7 @@ def play_time_warp_in_flight(options, craft):
                                "lead": FLYOVER_LEAD_M, "away": FLYOVER_AWAY_M})
     ksptest.section("loaded")
     ksptest.open_game(folder)
-    ksptest.read("load_save", folder=folder, save=TIME_WARP_SAVE)
+    ksptest.read("load_save", folder=folder, save=save)
     ksptest.call("terrainheight_clear")
     ksptest.hide_diag_windows()
     others = [v["name"] for v in ksptest.call("list_vessels") if v["loaded"] and not v["active"]]
@@ -1739,6 +1786,99 @@ def extract_time_warp_in_flight(raw, log, rover):
          "none" if l["digits"] is None else l["digits"]] for l in found]))
 
 
+# --- BurstPQS: the campaigns -------------------------------------------------------------------------------------
+
+def terrain_group():
+    """The module of the group of the terrain (ground/terrain/automation/terrain.py), which reads what BurstPQS and
+    this mod's Terrain fix write in KSP.log: the campaigns of the statics check the same."""
+    path = os.path.normpath(os.path.join(AUTOMATION, "..", "..", "terrain", "automation"))
+    if path not in sys.path:
+        sys.path.append(path)
+    import terrain
+    return terrain
+
+
+def campaigns_install(install):
+    """The install of the page a campaign plays, whose claims its runs are checked against: burstpqs-kk-fix gives
+    kk-fix."""
+    return install[len("burstpqs-"):]
+
+
+# The bodies whose terrain the extraction of a campaign reads in KSP.log.
+CAMPAIGNS_BODIES = ["Kerbin", "Mun"]
+
+
+def campaigns_bodies(page, install):
+    """The bodies a campaign plays on, which BurstPQS must build: the Mun on the installs of Kerbal Konstructs (the
+    loading of its runway, and the capsule of time warp, the rover launched from Kerbin), Kerbin everywhere else."""
+    if not install.startswith("burstpqs-kk"):
+        return ["Kerbin"]
+    return ["Kerbin", "Mun"] if page == CAMPAIGNS_TIME_WARP else ["Mun"]
+
+
+def extract_burstpqs(log, bodies):
+    """Prints the tables of KSP.log a campaign of BurstPQS adds to the section the page does not show: what BurstPQS
+    and this mod's Terrain fix say of the terrain of each body (terrain.burstpqs_log), the version of BurstPQS and of
+    what it requires, and each error or exception before the run quits KSP, with whether this mod shows in its stack."""
+    terrain = terrain_group()
+    print()
+    print("### BurstPQS: KSP.log")
+    print()
+    installed = len(ksptest.log_lines(log, terrain.TERRAIN_INSTALLED))
+    print(ksptest.table(["line", "count"], [["Terrain installed", installed]] +
+                        [[name, len(ksptest.log_lines(log, pattern))]
+                         for name, pattern in terrain.burstpqs_log([(b, b) for b in bodies])]))
+    print()
+    print("### BurstPQS: versions")
+    print()
+    print(ksptest.table(["assembly", "version"], [[name, version or "not loaded"] for name, version
+                                                  in ksptest.log_versions(log, terrain.BURSTPQS_VERSIONS).items()]))
+    print()
+    faults, quitting = faults_before_quitting(log)
+    counted = {}
+    for line, mine in faults:
+        text = re.sub(r"^\[(ERR|EXC) [\d:.]+\] ", r"[\1] ", line)
+        counted.setdefault(text, [0, False])
+        counted[text][0] += 1
+        counted[text][1] = counted[text][1] or mine
+    print("### Errors and exceptions before the run quits KSP")
+    print()
+    print(ksptest.table(["line", "count", "this mod in its stack"],
+                        [[t.replace("|", "\\|")[:200], n, "yes" if mine else "no"]
+                         for t, (n, mine) in counted.items()] or [["none", 0, "no"]]))
+    print()
+
+
+def page_validation(page):
+    """The validate.py of a page of this group, as a module: its validate(tables, install, checks)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("validate_" + page.replace("-", "_"),
+                                                  os.path.join(AUTOMATION, page, "validate.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def validate_campaign(page, description):
+    """The validation of a campaign of BurstPQS, from the Markdown of its extract.py alone: the claims of the page it
+    plays the protocol of, on the install of that page (campaigns_install), then those of terrain.check_burstpqs on
+    the tables extract_burstpqs added. One PASS or FAIL per claim, the exit code 0 when every claim passes."""
+    import argparse
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("markdown", help="what extract.py wrote")
+    parser.add_argument("--install", required=True, choices=sorted(SAVES[page], key=ksptest.install_order))
+    options = parser.parse_args()
+    with open(options.markdown, encoding="utf-8") as f:
+        tables = ksptest.read_tables(f.read())
+    checks = ksptest.Checks()
+    page_validation(CAMPAIGNS_OF[page]).validate(tables, campaigns_install(options.install), checks,
+                                                 **CAMPAIGNS_THRESHOLDS.get(page, {}))
+    terrain_group().check_burstpqs(checks, {"KSP.log": tables.get("BurstPQS: KSP.log", [[]]),
+                                            "Versions": tables.get("BurstPQS: versions", [[]])},
+                                   campaigns_bodies(page, options.install), options.install.endswith("fix"))
+    checks.exit()
+
+
 # --- Destroyed buildings -----------------------------------------------------------------------------------------
 
 # The career the page plays in: a new career at the Custom difficulty, the Research and Development at its last
@@ -1757,7 +1897,9 @@ CAREER_CRAFTS = {DESTROYED_BUILDINGS: {"VAB": [non_regression("stock", DESTROYED
                  FACILITY_LEVELS: {"VAB": [non_regression("stock", FACILITY_LEVELS, "Diag3-Rocket.craft")],
                                    "SPH": [non_regression("stock", FACILITY_LEVELS, "Diag3-Rover.craft")]},
                  SCENE_CHANGES: {"VAB": [non_regression("stock", SCENE_CHANGES, "Diag3-Rocket.craft")],
-                                 "SPH": [non_regression("stock", SCENE_CHANGES, "Diag3-Rover.craft")]}}
+                                 "SPH": [non_regression("stock", SCENE_CHANGES, "Diag3-Rover.craft")]},
+                 # The campaigns of BurstPQS, facility levels and scene changes: their copies, in the folder of the test.
+                 CAMPAIGNS: {"VAB": [campaigns("Diag3-Rocket.craft")], "SPH": [campaigns("Diag3-Rover.craft")]}}
 
 
 def put_career_game(ksp, folder=CAREER_GAME, again=False):
@@ -2524,7 +2666,8 @@ SCENE_ROVER = "SPH/Diag3-Rover.craft"
 SCREENS = ["AstronautComplex", "RnD", "MissionControl", "Administration"]
 # The body the rover is sent around, by install, and the altitude of its circular orbit: above its highest peak,
 # within its sphere of influence; there, the KSC is out of the rover's reach.
-OTHER_BODY = {"career-stock": "Mun", "career-fix": "Mun", "rss-career-stock": "Moon", "rss-career-fix": "Moon"}
+OTHER_BODY = {"career-stock": "Mun", "career-fix": "Mun", "rss-career-stock": "Moon", "rss-career-fix": "Moon",
+              "burstpqs-career-stock": "Mun", "burstpqs-career-fix": "Mun"}
 OTHER_ALTITUDE_M = 100000.0
 SCENE_QUICKSAVE = "statics-scene-changes-quicksave"
 # The radius of each home body, for the float step at the launchpad.

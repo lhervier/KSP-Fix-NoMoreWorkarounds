@@ -1,0 +1,10 @@
+# The mods of "BurstPQS: the campaigns, the statics" without this mod: those of mods-stock.txt, BurstPQS and what it
+# requires, at the latest version CKAN offers, as in the group of the terrain (ground/terrain/automation/). KSPBurst, the
+# compiler, is listed apart: CKAN installs BurstPQS with KSPBurst-Lite alone, and KSP then does not load BurstPQS.
+include mods-stock.txt
+ckan    Kopernicus                       latest
+ckan    ModularFlightIntegrator          latest
+ckan    KSPTextureLoader                 latest
+ckan    KSPBurst-Lite                    latest
+ckan    KSPBurst                         latest
+ckan    BurstPQS                         latest

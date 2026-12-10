@@ -70,16 +70,12 @@ def first(cell):
     return ksptest.number((cell or "").split(" ")[0])
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("markdown", help="what extract.py wrote")
-    parser.add_argument("--install", required=True, choices=sorted(HOME))
-    options = parser.parse_args()
-    with open(options.markdown, encoding="utf-8") as f:
-        tables = ksptest.read_tables(f.read())
-    checks = ksptest.Checks()
-    fixed = not options.install.endswith("stock")
-    home = HOME[options.install]
+def validate(tables, install, checks):
+    """Checks the claims of this page on tables, the Markdown of extract.py read by ksptest.read_tables, for a run
+    played on install (one of --install), into checks. The page of BurstPQS checks the same claims on its runs
+    (statics.page_validation)."""
+    fixed = not install.endswith("stock")
+    home = HOME[install]
 
     log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
     wanted = "1" if fixed else "0"
@@ -178,6 +174,17 @@ def main():
         checks.check("the launchpad moves over its arrivals: by more than %g float step" % STOCK_STEPS,
                      None not in (pad, step) and pad > STOCK_STEPS * step,
                      detail="%s mm (step %s mm)" % (pad, step))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("markdown", help="what extract.py wrote")
+    parser.add_argument("--install", required=True, choices=sorted(HOME))
+    options = parser.parse_args()
+    with open(options.markdown, encoding="utf-8") as f:
+        tables = ksptest.read_tables(f.read())
+    checks = ksptest.Checks()
+    validate(tables, options.install, checks)
     checks.exit()
 
 

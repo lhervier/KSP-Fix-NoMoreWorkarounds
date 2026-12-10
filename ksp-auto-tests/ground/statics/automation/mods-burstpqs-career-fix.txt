@@ -1,0 +1,3 @@
+# The mods of "BurstPQS: the campaigns, the statics" in the career game, with this mod as installed: those of
+# burstpqs-fix.
+include mods-burstpqs-fix.txt

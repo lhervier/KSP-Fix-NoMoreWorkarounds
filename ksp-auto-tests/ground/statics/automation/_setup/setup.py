@@ -7,16 +7,19 @@ the saves a script makes again with this mod, validated.
 The steps, KSP closed at the start of each (a step that plays starts KSP from KSPDIR and quits it at its end):
 
     1   the game statics, its persistent.sfs from statics-driving-kerbin (no craft in it), and the saves made by hand
-        (no script makes them): statics-loading-kerbin, statics-loading-mun, statics-time-warp-mun; and the craft the
-        pages launch, in Ships/VAB: Diag2-Rover (driving, the runway fix, time warp), Capsule (the launch pad); and the
-        game statics-rss of Real Solar System, its persistent.sfs from statics-the-runway-fix-earth (no craft in it
-        either), the save made by hand statics-a-commnet-ground-station-earth, the same craft in Ships/VAB; and the career game statics-career, its persistent.sfs from
-        career-with-the-parts, the craft of destroyed buildings, facility levels and scene changes in Ships/VAB
-        (VAB-Fairing, Diag3-Rocket) and Ships/SPH (Diag3-Rover); and the career game statics-rss-career of Real Solar
-        System, the same; and the game statics-opm of Outer Planets Mod, its persistent.sfs from
-        statics-driving-kerbin, the same craft as statics in Ships/VAB; and the career game statics-kk-career of
-        Kerbal Konstructs, its persistent.sfs from the save made by hand statics-a-ground-station-opened-in-flight,
-        and that save. A game already there is kept, its saves written again. It changes nothing but saves/.
+        (no script makes them): statics-loading-kerbin, statics-loading-mun, statics-time-warp-mun, and the copies the
+        campaigns of BurstPQS load, statics-the-campaigns-loading-kerbin, -loading-mun and -time-warp-mun; and the craft
+        the pages launch, in Ships/VAB: Diag2-Rover (driving, the runway fix, time warp, the campaigns of BurstPQS),
+        Capsule (the launch pad); and the game statics-rss of Real Solar System, its persistent.sfs from
+        statics-the-runway-fix-earth (no craft in it either), the save made by hand
+        statics-a-commnet-ground-station-earth, the same craft in Ships/VAB; and the career game statics-career, its
+        persistent.sfs from career-with-the-parts, the craft of destroyed buildings, facility levels and scene changes
+        in Ships/VAB (VAB-Fairing, Diag3-Rocket) and Ships/SPH (Diag3-Rover), the campaigns of BurstPQS too; and the
+        career game statics-rss-career of Real Solar System, the same; and the game statics-opm of Outer Planets Mod,
+        its persistent.sfs from statics-driving-kerbin, the same craft as statics in Ships/VAB; and the career game
+        statics-kk-career of Kerbal Konstructs, its persistent.sfs from the save made by hand
+        statics-a-ground-station-opened-in-flight, and that save. A game already there is kept, its saves written again.
+        It changes nothing but saves/.
     2   with this mod (../mods-fix.txt): statics-loading-save-again-kerbin, the two craft by the runway of the KSC
         saved again once at rest on this mod's ground, what this mod wrote into the save taken out
         (run-save-again.py)

@@ -184,8 +184,9 @@ in flight, beside a craft, finds its body while its static is out of its sphere,
 ### BurstPQS
 
 **The campaigns: checked, nothing worse with this fix.** [BurstPQS](https://github.com/Phantomical/BurstPQS)
-places the ground in double on the bodies it builds, and has no code for `PQSCity` or `PQSCity2`: the statics
-still move without this fix, and now against a ground that holds; with it, they hold.
+places the ground in double on the bodies it builds, and has no code for `PQSCity` or `PQSCity2`: loading, driving,
+time warp, facility levels and scene changes, played again with it, show the statics still moving without this fix,
+now against a ground that holds; with it, they hold.
 
 **→ Full chapter: [BurstPQS: the campaigns, the statics](non-regression/burst-pqs/the-campaigns.md)**
 

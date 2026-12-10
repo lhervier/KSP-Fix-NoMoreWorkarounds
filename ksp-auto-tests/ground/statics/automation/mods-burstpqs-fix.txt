@@ -1,0 +1,3 @@
+# The mods of "BurstPQS: the campaigns, the statics" with this mod as installed.
+include mods-burstpqs-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

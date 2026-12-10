@@ -1,0 +1,5 @@
+# The mods of "BurstPQS: the campaigns, the statics" on the statics of Kerbal Konstructs, without this mod: those of
+# mods-kk-stock.txt and of mods-burstpqs-stock.txt. The runway and the launch pad of Kerbal Konstructs on the Mun are not
+# mods either: statics.py merges their files into GameData (ksptest.Group, gamedata).
+include mods-kk-stock.txt
+include mods-burstpqs-stock.txt
