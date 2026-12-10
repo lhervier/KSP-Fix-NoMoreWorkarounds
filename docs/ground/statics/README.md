@@ -130,8 +130,9 @@ sphere, the runway lights and the windows come on at night and go off by day, as
 
 **→ Full chapter: [The lights of the KSC](non-regression/stock/the-lights-of-the-ksc.md)**
 
-**The map view: nothing to test, read in the code.** While the map is open, the markers of the launch sites
-follow their statics wherever this fix places them.
+**The map view: checked on Kerbin.** A rover on the runway, the map opened and closed three times: the KSC
+does not move when the map opens or closes, as without this fix; the deck under the rover stays within
+0.055 mm. The markers of the launch sites follow their statics wherever this fix places them, read in the code.
 
 **→ Full chapter: [The map view](non-regression/stock/the-map-view.md)**
 

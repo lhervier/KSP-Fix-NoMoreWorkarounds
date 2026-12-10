@@ -206,6 +206,13 @@ namespace com.github.lhervier.ksp.nmw.ground.statics
             {
                 return false;
             }
+
+            // The map view deactivates the spheres and keeps them inactive while it is open, though the
+            // craft and the ground under them do not move: a static stays where it is until the map closes.
+            if (MapView.MapIsEnabled)
+            {
+                return isOut;
+            }
             PQS sphere = city.sphere;
             if (sphere == null || !sphere.isActive || sphere.target == null || !sphere.gameObject.activeInHierarchy)
             {
@@ -529,7 +536,8 @@ namespace com.github.lhervier.ksp.nmw.ground.statics
         /// </summary>
         private static void GiveBack(PQSSurfaceObject city, bool wasOut)
         {
-            if (wasOut && city != null && Find(city) == null && IsWithinReach(city, false))
+            // Judged as a static that is out, which it was before being borrowed.
+            if (wasOut && city != null && Find(city) == null && IsWithinReach(city, true))
             {
                 TakeOut(city);
             }

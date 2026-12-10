@@ -137,6 +137,17 @@ the night and the next noon at the KSC; four readings, and a screenshot of the l
 [`non-regression/stock/time-warp/`](non-regression/stock/time-warp), the raw log and the `KSP.log` of each run:
 `on-the-ground-stock`, `on-the-ground-fix` (`.txt`, `.log.gz`).
 
+## The map view protocol
+
+[The map view](../../../docs/ground/statics/non-regression/stock/the-map-view.md), played by the scripts of
+[`automation/the-map-view/`](automation/the-map-view), on `stock` and `fix`; on `fix`, its `setup.py` sets the Statics
+fix at `logLevel = Debug`. No save: `run.py` launches the rover of [the time warp protocol](#the-time-warp-protocol)
+onto the runway of the KSC, then opens the map three times for ten seconds, the deck under the rover read before,
+about once a second while the map is open, and after it is closed; on `fix`, `KSP.log` says that the KSC, taken out
+of its sphere as the rover arrives, is neither put back under it nor taken out again as the map opens or closes. In
+[`non-regression/stock/the-map-view/`](non-regression/stock/the-map-view), the raw log and the `KSP.log` of each run:
+`stock`, `fix` (`.txt`, `.log.gz`).
+
 ## The time warp flyover protocol
 
 [Time warp](../../../docs/ground/statics/non-regression/stock/time-warp.md#in-flight-low-over-a-static), in flight,

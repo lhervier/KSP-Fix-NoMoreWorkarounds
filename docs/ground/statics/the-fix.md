@@ -74,6 +74,11 @@ asked for — it:
 - puts back under its sphere, exactly where stock left it, a static that has gone out of reach — 10 %
   farther than where it was taken out, so that a craft hovering at the limit does not move it back and
   forth at every frame;
+- puts back under its sphere, the same way, every static of a terrain sphere KSP has switched off
+  (`PQS.isActive`), and takes it out again once the sphere is switched back on: KSP switches off the sphere
+  of a body when the craft climbs high enough above it. It switches it off too while the map is open, but
+  leaves the craft and the ground under it where they are: then a static out of its sphere stays out, and
+  none is taken out, until the map closes ([The map view](non-regression/stock/the-map-view.md));
 - places again a static already out, if its body moved since it was last placed in a way none of the
   patches below saw.
 

@@ -196,6 +196,10 @@ SAVES[GROUND_STATION_OPENED] = {"kk-career-stock": [GROUND_STATION_SAVE], "kk-ca
 # The folder of the station is short: its files lie deep enough to pass the 260 characters of a Windows path.
 KK_GROUND_STATION = os.path.join(non_regression("kerbal-konstructs", GROUND_STATION_OPENED, "station"), "GameData")
 GAMEDATA.update({"kk-career-stock": [KK_GROUND_STATION], "kk-career-fix": [KK_GROUND_STATION]})
+# The page of the map view launches the rover of time warp onto the runway of the KSC, in the game statics: no save.
+MAP_VIEW = "the-map-view"
+SAVES[MAP_VIEW] = {"stock": [], "fix": []}
+LAUNCHED[MAP_VIEW] = LAUNCHED[TIME_WARP]
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES, gamedata=GAMEDATA, crafts=LAUNCHED)
 
@@ -3746,4 +3750,249 @@ def extract_ground_station_opened(raw, log):
     print()
     print(ksptest.table(["assembly", "version"], [[name, version or "not loaded"] for name, version
                                                   in ksptest.log_versions(log, KK_VERSIONS[:-1]).items()]))
+    print()
+
+
+# --- The map view ------------------------------------------------------------------------------------------------
+
+# How many times the protocol opens the map, and for how long, in seconds of real time: the deck and the rover are
+# read about once a second while it is open.
+MAP_CYCLES = 3
+MAP_OPEN_S = 10.0
+# The lines of the Statics fix at logLevel = Debug for a static of Kerbin, with the time KSP wrote them.
+# The exception KSP Community Fixes throws on purpose as KSP starts, to end the stock loader: not an error.
+KSPCF_LOADER = r"Terminating stock loader coroutine, this is intended and not an error"
+KERBIN_STATIC = (r"^\[LOG (\d\d):(\d\d):(\d\d\.\d+)\] \[NMW/Statics\] \[DEBUG\] Kerbin static '([^']+)': "
+                 r"(out of its sphere|back under its sphere)(?:, corrected by ([-\d.]+) mm)?")
+
+
+def play_map_view(options, craft):
+    """Plays the protocol of the map view: opens the game of the install at the space centre, sets the time (--ut,
+    daylight at the KSC), launches craft (a .craft of Ships/VAB) onto the runway and puts its brakes on at once, as
+    the B key does; reads it ("launched"). Then, --cycles times: reads the deck and the rover once, opens the map, as
+    the M key does, reads them about once a second for --seconds, and the state of the game once ("map open <n>");
+    closes the map, as the M key does, and reads the rover once it lies still ("map closed <n>").
+
+    A reading at rest: once the rover lies still (two minutes at most, read all the same after that, the raw log
+    saying so) and the digits of KSP Diag - Terrain Height have stopped moving, it records the deck under the rover,
+    then the time and the rover's situation (the entry "vessel"). A reading with the map open (the entry "live"): the
+    live line of KSP Diag - Terrain Height, which measures at every frame, map or not, and where the rover lies in the
+    frame of its body (list_vessels), with its speed. The entry "clock" gives the time of day of this computer as the
+    map is opened and closed: KSP.log stamps its lines with the same clock."""
+    def reading():
+        rest_or_note()
+        ksptest.entry("digits", {"terrainheight": wait_for_digits("terrainheight")})
+        ksptest.read("terrainheight_record")
+        state = ksptest.call("get_state")
+        vessel = state["vessel"]
+        ksptest.entry("vessel", {"ut": state["ut"], "name": vessel.get("name"), "situation": vessel.get("situation"),
+                                 "latitude": vessel.get("latitude"), "longitude": vessel.get("longitude"),
+                                 "altitude": vessel.get("altitude")})
+
+    def live(before=False):
+        line = ksptest.call("terrainheight_read")["live"]
+        rover = next(v for v in ksptest.call("list_vessels") if v["active"])
+        ksptest.entry("live", {"before": before, "clock": wall_clock(),
+                               "collision": line.get("CollisionSurfaceMm"), "computed": line.get("ComputedTerrainMm"),
+                               "position": rover.get("surfacePosition"), "srfSpeed": rover.get("srfSpeed"),
+                               "situation": rover.get("situation")})
+
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.entry("protocol", {"install": options.install, "cycles": options.cycles, "seconds": options.seconds,
+                               "ut": options.ut})
+    ksptest.section("launched")
+    ksptest.call("open_game", folder=folder)
+    ksptest.read("set_time", ut=options.ut)
+    ksptest.read("launch_vessel", craft="VAB/" + os.path.basename(craft), site="Runway")
+    ksptest.read("set_controls", brakes=True)
+    ksptest.hide_diag_windows()
+    others = [v["name"] for v in ksptest.call("list_vessels") if v["loaded"] and not v["active"]]
+    if others:
+        raise SystemExit("other craft within reach: %s" % ", ".join(others))
+    ksptest.call("terrainheight_clear")
+    reading()
+
+    for n in range(1, options.cycles + 1):
+        ksptest.section("map open %d" % n)
+        live(before=True)
+        ksptest.entry("clock", {"map": "open", "at": wall_clock()})
+        ksptest.read("map_view", enabled=True)
+        start = time.time()
+        while time.time() - start < options.seconds:
+            ksptest.wait(1)
+            live()
+        state = ksptest.call("get_state")
+        vessel = state["vessel"]
+        ksptest.entry("vessel", {"ut": state["ut"], "scene": state.get("scene"), "name": vessel.get("name"),
+                                 "situation": vessel.get("situation"), "altitude": vessel.get("altitude"),
+                                 "heightFromTerrain": vessel.get("heightFromTerrain"),
+                                 "srfSpeed": vessel.get("srfSpeed")})
+        ksptest.section("map closed %d" % n)
+        ksptest.entry("clock", {"map": "closed", "at": wall_clock()})
+        ksptest.read("map_view", enabled=False)
+        reading()
+    ksptest.finish(options)
+
+
+def map_view_lines(raw):
+    """The sections of the map view protocol, in order: dicts with section, ground (the record), vessel, digits, rest
+    (seconds, or "not at rest"), live (the readings with the map open, the one before it first), clock (the time of
+    day as the map was opened or closed), map (what map_view answered, or None)."""
+    found = []
+    for title, entries in ksptest.parse_log(raw):
+        if title is None or title == "end":
+            continue
+        line = {"section": title, "ground": None, "vessel": None, "digits": None, "rest": None, "live": [],
+                "clock": None, "map": None}
+        for e in entries:
+            data = e["data"] or {}
+            if e["source"] == "terrainheight_record":
+                line["ground"] = data
+            elif e["source"] == "vessel":
+                line["vessel"] = data
+            elif e["source"] == "digits":
+                line["digits"] = data.get("terrainheight")
+            elif e["source"] == "rest":
+                line["rest"] = "not at rest" if data.get("timeout") else data.get("seconds")
+            elif e["source"] == "live":
+                line["live"].append(data)
+            elif e["source"] == "clock":
+                line["clock"] = data.get("at")
+            elif e["source"] == "map_view":
+                line["map"] = data
+        found.append(line)
+    return found
+
+
+def extract_map_view(raw, log):
+    """Prints the Markdown of the map view protocol, from the raw log of play_map_view and the KSP.log of its session.
+    First the tables the page shows: the deck under the rover (Difference, the collision surface minus the height KSP
+    computes, in millimetres) before each opening of the map, while it is open and after it is closed; how far the
+    rover moved while it was open; the spread over the readings. Then a section the page does not show, for the
+    non-regression tests only: what KSP.log says, the lines of the KSC at logLevel = Debug by opening of the map, and
+    each reading as it was read."""
+    found = map_view_lines(raw)
+    launched = next((l for l in found if l["section"] == "launched"), None)
+    opens = [l for l in found if l["section"].startswith("map open ")]
+    closes = {l["section"].split()[-1]: l for l in found if l["section"].startswith("map closed ")}
+
+    def difference(record):
+        a, b = value(record, "CollisionSurfaceMm"), value(record, "ComputedTerrainMm")
+        return None if a is None or b is None else a - b
+
+    def live_difference(d):
+        return None if d.get("collision") is None or d.get("computed") is None else d["collision"] - d["computed"]
+
+    def moved_mm(a, b):
+        if not a or not b:
+            return None
+        return math.dist([a[k] for k in "xyz"], [b[k] for k in "xyz"]) * 1000.0
+
+    at_launch = difference(launched["ground"]) if launched else None
+    cycles = []
+    for o in opens:
+        n = o["section"].split()[-1]
+        before = next((d for d in o["live"] if d.get("before")), None)
+        during = [d for d in o["live"] if not d.get("before")]
+        base = live_difference(before) if before else None
+        values = [live_difference(d) for d in during if live_difference(d) is not None]
+        moves = [moved_mm(before.get("position"), d.get("position")) for d in during] if before else []
+        moves = [m for m in moves if m is not None]
+        speeds = [d["srfSpeed"] for d in during if d.get("srfSpeed") is not None]
+        closed = closes.get(n, {})
+        after = difference(closed.get("ground"))
+        cycles.append({"n": n, "base": base, "values": values, "moves": moves, "speeds": speeds, "after": after,
+                       "open": o, "closed": closed,
+                       "deck": max((abs(v - base) for v in values), default=None) if base is not None else None})
+
+    print("## The deck under the rover (mm)")
+    print()
+    print(ksptest.table(["map", "before opening", "map open, lowest", "map open, highest", "map open, farthest from "
+                         "before", "after closing", "after closing, from the launch"], [
+        [c["n"], mm3(c["base"]), mm3(min(c["values"])) if c["values"] else "none",
+         mm3(max(c["values"])) if c["values"] else "none", mm(c["deck"]), mm3(c["after"]),
+         mm3(c["after"] - at_launch) if c["after"] is not None and at_launch is not None else "none"]
+        for c in cycles]))
+    print()
+
+    print("## The rover with the map open")
+    print()
+    print(ksptest.table(["map", "readings", "farthest from where it lay (mm)", "highest speed (m/s)"], [
+        [c["n"], len(c["values"]), mm(max(c["moves"])) if c["moves"] else "none",
+         "%.4f" % max(c["speeds"]) if c["speeds"] else "none"] for c in cycles]))
+    print()
+
+    print("## Over the readings")
+    print()
+    rests = [at_launch] + [c["after"] for c in cycles]
+    rests = [v for v in rests if v is not None]
+    decks = [c["deck"] for c in cycles if c["deck"] is not None]
+    moves = [m for c in cycles for m in c["moves"]]
+    statics = [m for m in (re.match(KERBIN_STATIC, l) for l in ksptest.log_lines(log, KERBIN_STATIC)) if m]
+    corrections = ["%.2f mm" % float(m.group(6)) for m in statics if m.group(4) == "KSC" and m.group(6)]
+    print(ksptest.table(["what", "value"], [
+        ["*Difference* at the launch", mm3(at_launch)],
+        ["*Difference* at rest, spread over the launch and each closing",
+         "%.3f mm" % spread(rests) if rests else "none"],
+        ["the deck with the map open, farthest from before opening",
+         "%.3f mm" % max(decks) if decks else "none"],
+        ["the rover with the map open, farthest from where it lay", "%.3f mm" % max(moves) if moves else "none"],
+        ["the KSC taken out of its sphere, corrected by (Debug)", "; ".join(corrections) or "none"]]))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    quits = ksptest.log_lines(log, QUITTING)
+    quit_at = seconds_of_day(re.match(r"^\[\w+ ([\d:.]+)\]", quits[0]).group(1)) if quits else None
+
+    def at(m):
+        return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+
+    ksc = [(at(m), m.group(5)) for m in statics if m.group(4) == "KSC"]
+    in_flight = [k for k in ksc if quit_at is None or k[0] < quit_at]
+    faults, quitting = faults_before_quitting(log)
+    print(ksptest.table(["line", "count"], [
+        ["Statics installed", len(ksptest.log_lines(log, STATICS_INSTALLED))],
+        ["Kerbin: statics placed in double precision, first one 'KSC'", len(ksptest.log_lines(log, KERBIN_PLACED))],
+        ["KSC out of its sphere (Debug), before the run quits KSP",
+         sum(1 for _, w in in_flight if w.startswith("out"))],
+        ["KSC back under its sphere (Debug), before the run quits KSP",
+         sum(1 for _, w in in_flight if w.startswith("back"))],
+        ["the run quits KSP", len(quits)],
+        ["warnings of the Statics fix", len(ksptest.log_lines(log, STATICS_WARNING))],
+        ["Exploded", len(ksptest.log_lines(log, r"\) Exploded!!"))],
+        ["errors, before the run quits KSP", sum(1 for f in faults if f[0].startswith("[ERR "))],
+        ["exceptions, before the run quits KSP", sum(1 for f in faults if f[0].startswith("[EXC "))],
+        ["exceptions, but KSP Community Fixes ending the stock loader as KSP starts",
+         sum(1 for f in faults if f[0].startswith("[EXC ") and not re.search(KSPCF_LOADER, f[0]))],
+        ["errors and exceptions as KSP quits", quitting]]))
+    print()
+    print("### The KSC at Debug, by opening of the map")
+    print()
+    # The windows of time: from the launch to the first opening, then each opening to its closing, and each closing to
+    # the next opening (the last one to the run quitting KSP).
+    marks = [("launched", None)]
+    for c in cycles:
+        marks.append(("map open %s" % c["n"], c["open"]["clock"]))
+        marks.append(("map closed %s" % c["n"], c["closed"].get("clock")))
+    rows = []
+    for i, (name, start) in enumerate(marks):
+        begin = seconds_of_day(start) if start else None
+        end_mark = marks[i + 1][1] if i + 1 < len(marks) else None
+        end = seconds_of_day(end_mark) if end_mark else quit_at
+        inside = [w for t, w in in_flight if (begin is None or t >= begin) and (end is None or t < end)]
+        rows.append([name, sum(1 for w in inside if w.startswith("out")), sum(1 for w in inside if w.startswith("back"))])
+    print(ksptest.table(["from", "KSC out of its sphere", "KSC back under its sphere"], rows))
+    print()
+    print("### Readings")
+    print()
+    print(ksptest.table(["section", "situation", "rest (s)", "*Difference* (mm)", "digits (s)", "map", "readings"], [
+        [l["section"], (l["vessel"] or {}).get("situation") or "none", "—" if l["rest"] is None else l["rest"],
+         mm3(difference(l["ground"])) if l["ground"] else "—",
+         "—" if not l["ground"] else "none" if l["digits"] is None else l["digits"],
+         "—" if l["map"] is None else ("open" if l["section"].startswith("map open") else "closed"),
+         len([d for d in l["live"] if not d.get("before")])] for l in found]))
     print()
