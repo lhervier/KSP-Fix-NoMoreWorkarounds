@@ -5,7 +5,7 @@ Python 3: no AI, no package to install. Start KSP with KSP-Util-MCPServer and KS
 scatter on and LOG_INSTANT_FLUSH = True in settings.cfg, copy the save into a sandbox game, wait for the main
 menu, then run:
 
-    python run-scatter-loading.py --folder <your sandbox game> --save reference-kerbin --loads 12 --out out
+    python run-scatter-loading.py --folder <your game> --save ref-kerbin-scatter-collider-eva --loads 6 --out out
 
 For each loading it does what the protocol asks a player to do, in the same order: load the save, press Record
 the rocks, and press it again while holders are not built yet or the counts still change. The records go to

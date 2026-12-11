@@ -89,10 +89,10 @@ the instrument and the mods it names. Two tests cover every fix at once:
 
 ### Stock
 
-**The scatter holders: checked with the scatter fix on, no problem — no holder lost.** The scatter fix takes
-each holder out of its pool's container while its quad is in use. Over a flight over the Mun and across
-scene switches, every holder went back to its pool, none was left on a quad, and the pools counted as in
-stock.
+**The scatter holders: checked with this mod, no problem — every object of scatter comes back where it stood.**
+The scatter fix takes each holder out of its pool's container while its quad is in use. A pod put down home, 40 km
+away, home and away again finds the same twenty trees and tufts of grass, each within 0.116 mm of where it stood; on
+stock, one tree of home is lost, to [the scatter density](../scatter-density/README.md).
 
 **→ Full chapter: [The scatter holders](non-regression/stock/the-scatter-holders.md)**
 

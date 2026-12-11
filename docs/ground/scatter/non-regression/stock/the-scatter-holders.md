@@ -3,18 +3,19 @@
 Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#non-regression-tests): one
 non-regression test, on stock.
 
-**Status: checked with the scatter fix on, no problem — no holder lost, and every pool works as in
-stock, over a flight and across scene switches.** The scatter fix, on by default, hangs each holder of
-terrain scatter from its own quad, and hangs it back in its pool's container when the quad is destroyed
-([The fix: the scatter](../../the-fix.md)). A holder missed on the way would be left on a quad that
-stock sends back to its cache of quads, to be reused elsewhere, or on another body: nothing would show on
-screen.
+**Status: checked with this mod as installed, no problem — every tree and every tuft of grass comes back where it
+stood, once its holder has been through its pool.** The scatter fix, on by default, hangs each holder of terrain
+scatter from its own quad, and hangs it back in its pool's container when the quad is destroyed
+([The fix: the scatter](../../the-fix.md)). A holder hung back wrong would draw the whole scatter of a quad away from
+its ground, hundreds of metres off; a holder lost would leave a quad bare. On stock, one tree of home does not come
+back: not a holder, but [the scatter density](../../../scatter-density/README.md), which this mod fixes too.
 
-Both series are played on stock and with this mod as installed, its scatter fix on, in an install with
-[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run:
-KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1, the instrument, and
+The test is played on stock and with this mod as installed, its scatter fix and its scatter density fix on, in an
+install with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run:
+KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
+[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter), the instrument, and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol. *On stock* means that
-install without this fix.
+install without this mod.
 
 ## What stock does with the holders
 
@@ -32,94 +33,140 @@ Read in the stock code: stock relies neither on the hierarchy nor on where a hol
 
 ## The protocol
 
-[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) reads every pool of holders through
-stock's own bookkeeping, on its button *Record the holder pools*, in any scene; what it counts, and what a
-record holds, are in [its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#6-the-pools-of-holders). Before either
-series: terrain scatter on, and the log written at once, steps 1 and 2 of
-[the protocol load after load](../../checking/loading-protocol.md#the-protocol).
+[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) lists the ten objects of scatter nearest to a
+craft, the nearest first, each named after its terrain quad, its kind and its rank among the objects of its quad, with
+how high it stands against the ground right under it. Stock grows the scatter of a quad from a seed: the same object
+comes back under the same name, at the same place, every time its quad is built, whatever holder its pool hands out.
 
-**Over a flight.** Load [`ref-mune-5km.sfs.zip`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/ref-mune-5km.sfs.zip), copied into the folder of a sandbox
-game: a Mk1 command pod in a circular equatorial orbit 5 km over the Mun. Flying that low, the terrain
-keeps building the quads ahead of the pod and destroying those behind it, sending their holders through
-the pool all the way, and some of the Mun's relief rises above the orbit, so the pod crashes after a
-while. Press *Record the holder pools* 30 s into the flight, then again about every two minutes, and once
-more after the crash. The moments do not need to be exact: each record is a check of its own. Copy
-`KSP.log` before relaunching KSP. The script
-[`run-scatter-holders.py`](../../../../../ksp-auto-tests/ground/scatter/automation/run-scatter-holders.py) plays it through KSP-Util-MCPServer:
-`python run-scatter-holders.py flight --folder <your sandbox game> --out out`. The game keeps the wrecked pod
-as the craft flown, frozen where it hit the relief, and pauses a minute later: the script takes the crash
-for one when the pod stops moving while the game runs.
+The save `scatter-the-scatter-holders`: a single Mk1 command pod landed on Kerbin, about 8 km north-west of the KSC,
+where the scatter is grass and trees. In a sandbox game, terrain scatter on (*Settings → Graphics → Terrain
+Scatters*), the window of Diag Scatter open (`Alt+F6`), load the save, then with *Set Position* of the cheat menu
+(`Alt+F12`) put the pod down four times, and note the list of the nearest objects each time, once it stops changing:
 
-**Across scene switches.** Leaving a body switches its terrain off, and stock then destroys that body's
-holders. Load [`reference-mune.sfs.zip`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/reference-mune.sfs.zip) from the Space Center, copied
-into the folder of a sandbox game, and press *Record the holder pools* once the terrain has settled; go
-back to the Space Center, and press it there; load [`reference-kerbin.sfs.zip`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/reference-kerbin.sfs.zip),
-and press it once the terrain has settled. Copy `KSP.log` before relaunching KSP. Expected: the Mun's pool
-in the first record only, Kerbin's from the second on, and `0 broken rules` in all three. The same script
-plays it: `python run-scatter-holders.py scenes --folder <your sandbox game> --out out`.
+1. **home**, where the pod stands, its latitude and longitude as the save gives them;
+2. **the plateau**, latitude 0.86°, longitude −78.84°, a grassy plateau in the mountains about 40 km west;
+3. **home** again;
+4. **the plateau** again.
 
-## The holder pools, over a flight
+Each move takes the pod far enough for stock to destroy the terrain quads it leaves, handing their holders back to
+their pools, and to build the quads where it lands, with holders taken from those pools. At the second visit of each
+point, the objects of the first must all be back, each as high against the ground as before.
 
-[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) keeps a second reading,
-[the holder pools](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#6-the-pools-of-holders).
-It reads every pool of holders through stock's own bookkeeping, and counts the holders that break a rule
-stock keeps: a holder in use that no longer exists or stands on a quad that is not active, a free holder
-that does not hang from its pool's container or still has a quad, a count that disagrees with its list, a
-holder in no pool.
+## The visits
 
-It is taken during a flight, where the terrain keeps building quads ahead of the craft and destroying
-those behind it: the save [`ref-mune-5km.sfs.zip`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/ref-mune-5km.sfs.zip),
-a Mk1 command pod in a circular equatorial orbit 5 km over the Mun, loaded once, one record 30 s into the
-flight, then every two minutes, and one after the pod crashed into the relief, about 617 s into the flight.
-Once on stock, once with this fix ([The protocol](#the-protocol)). The records are in
-[`mun-5km-stock-holders.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-stock-holders.log.gz) and
-[`mun-5km-fix-holders.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-fix-holders.log.gz), six each,
-with what the script printed beside them
-([`mun-5km-stock-script.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-stock-script.txt),
-[`mun-5km-fix-script.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-fix-script.txt)) and what it
-recorded ([`mun-5km-stock-lines.json`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-stock-lines.json),
-[`mun-5km-fix-lines.json`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/mun-5km-fix-lines.json)).
+### On stock
 
-| record | in use, on stock | free, on stock | broken rules, on stock | in use, with this fix | free, with this fix | broken rules, with this fix |
-|---|---|---|---|---|---|---|
-| 1, 30 s | 352 | 32 | 0 | 352 | 32 | 0 |
-| 2, 150 s | 176 | 208 | 0 | 168 | 216 | 0 |
-| 3, 270 s | 160 | 224 | 0 | 152 | 232 | 0 |
-| 4, 390 s | 224 | 160 | 0 | 216 | 168 | 0 |
-| 5, 510 s | 152 | 232 | 0 | 152 | 232 | 0 |
-| 6, after the crash | 568 | 40 | 0 | 568 | 40 | 0 |
+| visit | where | pod at (latitude, longitude) | objects listed | the nearest, from the pod (m) | kinds |
+|---|---|---|---|---|---|
+| 1 | home | 0.26965, -75.27827 | 10 | 84.0 | 9 `Grass00`, 1 `Tree00` |
+| 2 | the plateau | 0.86000, -78.84000 | 10 | 31.0 | 10 `Grass00` |
+| 3 | home | 0.26965, -75.27827 | 10 | 84.0 | 10 `Grass00` |
+| 4 | the plateau | 0.86000, -78.84000 | 10 | 31.0 | 10 `Grass00` |
 
-**No holder is lost.** With this fix, every holder handed back hangs in its pool's container, without a
-quad, and every holder in use stands on a live quad of the Mun, at every record, the one after the crash
-included.
+#### Home: the objects of the first visit
 
-**The pool works as in stock.** It holds as many holders on stock as with this fix, 384 until the crash
-and 608 after it, as stock makes new ones when it has none free left, and those go through the fix as
-well. Where the counts in use differ by 8, at records 2 to 4, the two pods passed over neighbouring quads,
-their clocks a second apart: the two flights do not take their records over the very same ground.
+| object | first visit, from the pod (m) | second visit | above the ground, change (mm) |
+|---|---|---|---|
+| `Kerbin Zn3010000130 / Grass00 #73` | 84.0 | found, 84.0 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #26` | 85.8 | found, 85.8 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #37` | 91.2 | found, 91.2 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #36` | 141.3 | found, 141.3 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #5` | 144.6 | found, 144.6 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #94` | 156.1 | found, 156.1 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #10` | 161.1 | found, 161.2 m | 0.000 |
+| `Kerbin Zn3010000130 / Tree00 #1` | 171.9 | gone | none |
+| `Kerbin Zn3010000130 / Grass00 #7` | 171.1 | found, 171.1 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #101` | 174.0 | found, 174.0 m | 0.000 |
 
-## The holder pools, across scene switches
+#### The plateau: the objects of the first visit
 
-The quads of the most detailed level are shared by every body, and leaving a body switches its terrain
-off. This series checks that its holders go back to their pools before stock destroys them, and that
-none travels on a quad to the next body.
+| object | first visit, from the pod (m) | second visit | above the ground, change (mm) |
+|---|---|---|---|
+| `Kerbin Zn3001100323 / Grass00 #58` | 31.0 | found, 31.0 m | 0.057 |
+| `Kerbin Zn3001100322 / Grass00 #45` | 85.8 | found, 85.8 m | 0.020 |
+| `Kerbin Zn3001100323 / Grass00 #41` | 95.6 | found, 95.6 m | 0.004 |
+| `Kerbin Zn3001100322 / Grass00 #24` | 102.0 | found, 102.0 m | 0.003 |
+| `Kerbin Zn3001100323 / Grass00 #38` | 102.9 | found, 102.9 m | 0.044 |
+| `Kerbin Zn3001100323 / Grass00 #80` | 113.0 | found, 113.0 m | 0.006 |
+| `Kerbin Zn3001100323 / Grass00 #43` | 142.1 | found, 142.1 m | 0.024 |
+| `Kerbin Zn3001100323 / Grass00 #46` | 170.1 | found, 170.1 m | 0.062 |
+| `Kerbin Zn3001100323 / Grass00 #53` | 194.6 | found, 194.6 m | 0.048 |
+| `Kerbin Zn3001100323 / Grass00 #64` | 196.7 | found, 196.7 m | 0.049 |
 
-The same install, on stock and with this fix, one session each, following [the protocol](#the-protocol):
-`reference-mune.sfs` loaded from the Space Center, back to the Space Center, then `reference-kerbin.sfs`,
-with a record in each of the three scenes. The records are in
-[`scenes-stock-holders.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/scenes-stock-holders.log.gz) and
-[`scenes-fix-holders.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/scenes-fix-holders.log.gz), with what the
-script printed ([`scenes-stock-script.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/scenes-stock-script.txt),
-[`scenes-fix-script.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/scenes-fix-script.txt)) and what it
-recorded ([`scenes-stock-lines.json`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/scenes-stock-lines.json),
-[`scenes-fix-lines.json`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/scenes-fix-lines.json)). Every record
-ends on `0 in no pool` and `0 broken rules`:
+**One tree of home does not come back**, `Tree00 #1`; the nineteen other objects do, each within 0.062 mm of where it
+stood against the ground. Stock carries what the beaches near home take off the trees to the quads it builds next,
+and the quad of that tree pays for them ([The culprit: the scatter density](../../../scatter-density/the-culprit.md)):
+a matter of how many trees grow, not of where its holders hang.
 
-| record | scene | pools | holders in use | free |
-|---|---|---|---|---|
-| 1 | the Mun | the Mun's `Rock00` | 128 | 32 |
-| 2 | the Space Center | Kerbin's `Tree00`, `Grass00`, `boulder`, `Pine00`, `cactus` | 3 | 317 |
-| 3 | Kerbin | the same five | 118 | 202 |
+### This mod as installed
 
-Those are, pool for pool, the counts of the session on stock. The Mun's pool is gone from the second record
-on, and no holder of the Mun turned up under a quad of Kerbin.
+| visit | where | pod at (latitude, longitude) | objects listed | the nearest, from the pod (m) | kinds |
+|---|---|---|---|---|---|
+| 1 | home | 0.26965, -75.27827 | 10 | 84.0 | 9 `Grass00`, 1 `Tree00` |
+| 2 | the plateau | 0.86000, -78.84000 | 10 | 31.0 | 8 `Grass00`, 2 `Tree00` |
+| 3 | home | 0.26965, -75.27827 | 10 | 84.0 | 9 `Grass00`, 1 `Tree00` |
+| 4 | the plateau | 0.86000, -78.84000 | 10 | 31.0 | 8 `Grass00`, 2 `Tree00` |
+
+#### Home: the objects of the first visit
+
+| object | first visit, from the pod (m) | second visit | above the ground, change (mm) |
+|---|---|---|---|
+| `Kerbin Zn3010000130 / Grass00 #73` | 84.0 | found, 84.0 m | 0.003 |
+| `Kerbin Zn3010000130 / Grass00 #26` | 85.8 | found, 85.8 m | 0.001 |
+| `Kerbin Zn3010000130 / Grass00 #37` | 91.2 | found, 91.2 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #36` | 141.3 | found, 141.3 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #5` | 144.6 | found, 144.6 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #94` | 156.1 | found, 156.1 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #10` | 161.1 | found, 161.2 m | 0.001 |
+| `Kerbin Zn3010000130 / Tree00 #1` | 171.9 | found, 171.8 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #7` | 171.1 | found, 171.1 m | 0.000 |
+| `Kerbin Zn3010000130 / Grass00 #101` | 174.0 | found, 174.0 m | 0.002 |
+
+#### The plateau: the objects of the first visit
+
+| object | first visit, from the pod (m) | second visit | above the ground, change (mm) |
+|---|---|---|---|
+| `Kerbin Zn3001100323 / Grass00 #58` | 31.0 | found, 31.0 m | 0.102 |
+| `Kerbin Zn3001100323 / Tree00 #13` | 62.4 | found, 62.4 m | 0.083 |
+| `Kerbin Zn3001100322 / Grass00 #45` | 85.8 | found, 85.8 m | 0.005 |
+| `Kerbin Zn3001100323 / Grass00 #41` | 95.6 | found, 95.6 m | 0.059 |
+| `Kerbin Zn3001100322 / Grass00 #24` | 102.0 | found, 102.0 m | 0.004 |
+| `Kerbin Zn3001100323 / Grass00 #38` | 102.9 | found, 102.9 m | 0.060 |
+| `Kerbin Zn3001100323 / Grass00 #80` | 113.0 | found, 113.0 m | 0.097 |
+| `Kerbin Zn3001100323 / Grass00 #43` | 142.1 | found, 142.1 m | 0.082 |
+| `Kerbin Zn3001100323 / Grass00 #46` | 170.1 | found, 170.1 m | 0.067 |
+| `Kerbin Zn3001100323 / Tree00 #14` | 176.3 | found, 176.3 m | 0.116 |
+
+**Every object comes back**, the twenty of them, each within 0.116 mm of where it stood against the ground: no holder
+is lost, none is hung back on the wrong quad, and the tree that stock loses grows again, the scatter density fix on.
+
+## Played by a script
+
+The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
+install, kept for the tests, is best. They start KSP and quit it themselves. In
+[`ksp-auto-tests/ground/scatter/automation/`](../../../../../ksp-auto-tests/ground/scatter/automation/):
+
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox game `scatter`, and the saves made by hand put into it | `_setup` | `python setup.py` |
+| The install: on stock, or with this mod | `the-scatter-holders` | `python setup.py --install stock` (or `fix`) |
+| The protocol, on the same install | `the-scatter-holders` | `python run.py --install stock --log holders-stock.log.gz > holders-stock.txt` |
+
+`run.py` puts the pod down four times, as *Set Position* does, and at each visit waits for the list of the nearest
+objects to name the same objects three seconds in a row; it prints a raw log, one section per visit. From it and the
+`KSP.log` of the session, `extract.py` writes the tables of this page, and `validate.py --install stock` (or `fix`)
+checks what this page says of them, one PASS or FAIL per claim: four visits, the pod put down and the list read at
+each, the second visit of each point within 5 m of the first, ten objects listed at the first; on stock, that some
+object of home is gone at the second visit, and that every object found again stands within 100 mm of where it stood
+against the ground; with this mod, that every object of both points is found again, within 1 mm. Each script tells how
+to run it. A run takes about two minutes.
+
+The save, the raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/):
+
+- the save: [`scatter-the-scatter-holders.sfs.zip`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/scatter-the-scatter-holders.sfs.zip), the same as
+  [the loading page's](../../checking/loading.md);
+- on stock: [`holders-stock.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/holders-stock.txt), [`holders-stock.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/holders-stock.log.gz);
+- this mod as installed: [`holders-fix.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/holders-fix.txt), [`holders-fix.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/stock/the-scatter-holders/holders-fix.log.gz).

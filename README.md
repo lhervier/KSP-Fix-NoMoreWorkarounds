@@ -166,14 +166,16 @@ are fixed, they do more harm than good.
 KSP builds the ground in single precision, in a frame that moves with your craft: at the scale of a planet, it
 lands a few centimetres off, and differently at each load ([How KSP builds the
 ground](docs/ground/how-ksp-builds-the-ground/README.md)). These fixes place the ground, the buildings, the rocks
-and the surface features where their own coordinates say they are, the same way every time. What they share, and
-the mods they were tried with: [the ground](docs/ground/README.md).
+and the surface features where their own coordinates say they are, the same way every time, and grow the
+scatter the same wherever your craft has been. What they share, and the mods they were tried with: [the
+ground](docs/ground/README.md).
 
 | Fix | The bug | |
 |---|---|---|
 | [Terrain](docs/ground/terrain/README.md) | The ground under a craft is never built at the same height twice: what stands on it is set down a little off at every load. | |
 | [Statics](docs/ground/statics/README.md) | The runway, the launchpad and the KSC buildings are never placed at the same height twice either, each apart from the ground beside it. | |
 | [Scatter](docs/ground/scatter/README.md) | Rocks, grass and trees float above the ground or sink into it, and jump every 500 m as you drive. | |
+| [Scatter Density](docs/ground/scatter-density/README.md) | Back from a beach, the trees and the grass around your craft are gone, until you load the game again. | |
 | [Rocs](docs/ground/rocs/README.md) | Breaking Ground's surface features come back at another height at each load, and nudge whatever rests on them. | |
 
 ### Construction: EVA construction and the ground anchor

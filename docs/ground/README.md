@@ -54,6 +54,14 @@ them from the quads they grow on: against the ground at a load, 0.132 mm instead
 
 **→ Full chapter: [The scatter](scatter/README.md)**
 
+## The scatter density
+
+Not a rounding: stock carries what a beach takes off the trees and the grass to the next terrain it builds, which grows
+none until that is paid back. The mod lets each quad grow its own scatter: back home from an island, the ten objects
+nearest to a pod all come back, where none does on stock. Setting: `ScatterDensity`.
+
+**→ Full chapter: [The scatter density](scatter-density/README.md)**
+
 ## The ROCs
 
 Breaking Ground's surface features are placed like the scatter, with a collider a kerbal can stand on. The mod

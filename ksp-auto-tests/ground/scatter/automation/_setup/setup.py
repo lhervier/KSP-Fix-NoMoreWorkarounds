@@ -1,12 +1,13 @@
-"""Sets up the install of KSPDIR for every page of "Checking the scatter": the sandbox game and the saves made by hand.
+"""Sets up the install of KSPDIR for every page of "Checking the scatter" and its scripted non-regression tests: the
+sandbox game and the saves made by hand.
 
     python setup.py
 
 One step, KSP closed: the game scatter, its persistent.sfs from scatter-loading-kerbin, and the saves made by hand (no
 script makes them): scatter-loading-kerbin and scatter-loading-mun (the loading page), scatter-driving-kerbin (the
-driving page), scatter-flight (the flight page). A game already there is kept, its saves written again. It changes
-nothing but saves/, and installs no mod: each page's setup.py puts the mods of its install. It asks before changing
-anything (--yes: it does not). Python 3 alone.
+driving page), scatter-flight (the flight page), scatter-the-scatter-holders (The scatter holders). A game already
+there is kept, its saves written again. It changes nothing but saves/, and installs no mod: each page's setup.py puts
+the mods of its install. It asks before changing anything (--yes: it does not). Python 3 alone.
 """
 import os
 import sys

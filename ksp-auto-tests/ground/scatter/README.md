@@ -67,9 +67,8 @@ record it took (`-lines.json`).
 **Loading the same save**, in [`loading/`](limits/stock/the-scatter/loading): each save loaded twelve times per
 configuration, in a single session of KSP, *Record the rocks* pressed every 3 s after each load until every holder was
 built and the counts were the same twice in a row; one file per load, holding the last record taken after it. The saves
-then were [`reference-kerbin`](non-regression/stock/the-scatter-holders/reference-kerbin.sfs.zip) and
-[`reference-mune`](non-regression/stock/the-scatter-holders/reference-mune.sfs.zip), the same as those of the checking
-page.
+then were those of the checking page, [`scatter-loading-kerbin`](checking/loading/scatter-loading-kerbin.sfs.zip) and
+[`scatter-loading-mun`](checking/loading/scatter-loading-mun.sfs.zip), under other names.
 
 | load | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -118,83 +117,27 @@ and just after the move that was kept,
 [`cactus-fix-no-scatter-after.log.gz`](limits/stock/the-scatter/film/cactus-fix-no-scatter-after.log.gz): 148 holders,
 all of them `cactus`, and on the nearest quad, `Kerbin Zn2101001033`, 5 cactus and 50 vertices.
 
-## The scatter holders and the colliders
+## The scatter holders
 
-The readings of the non-regression tests [The scatter
-holders](../../../docs/ground/scatter/non-regression/stock/the-scatter-holders.md) and [Kopernicus: scatter with
+[The scatter holders](../../../docs/ground/scatter/non-regression/stock/the-scatter-holders.md), a non-regression test
+on stock, played by the scripts of [`automation/the-scatter-holders/`](automation/the-scatter-holders) on `stock` and
+`fix`. The pod is put down four times, home, on a mountain 40 km away, home, the mountain, and at each visit the list
+of the ten objects of scatter nearest to it, read by KSP Diag - Scatter, goes into the raw log as the tool returns it.
+In [`non-regression/stock/the-scatter-holders/`](non-regression/stock/the-scatter-holders):
+
+- the save: `scatter-the-scatter-holders.sfs.zip`, a copy of `scatter-loading-kerbin`;
+- the runs, a raw log and a `KSP.log` per install: `holders-stock`, `holders-fix` (`.txt`, `.log.gz`).
+
+## The colliders
+
+The readings of the non-regression test [Kopernicus: scatter with
 colliders](../../../docs/ground/scatter/non-regression/kopernicus/scatter-with-colliders.md), not played by the
-scripts of the checking pages yet. Their protocols are in the chapters *The protocol* of [The scatter
-holders](../../../docs/ground/scatter/non-regression/stock/the-scatter-holders.md#the-protocol) and [Kopernicus:
-scatter with colliders](../../../docs/ground/scatter/non-regression/kopernicus/scatter-with-colliders.md#the-protocol).
-Their saves: [`reference-kerbin.sfs.zip`](non-regression/stock/the-scatter-holders/reference-kerbin.sfs.zip),
-[`reference-mune.sfs.zip`](non-regression/stock/the-scatter-holders/reference-mune.sfs.zip) and
-[`ref-mune-5km.sfs.zip`](non-regression/stock/the-scatter-holders/ref-mune-5km.sfs.zip), copies of those of the
-checking pages; [`ref-kerbin-scatter-collider-eva.sfs.zip`](non-regression/kopernicus/scatter-with-colliders/ref-kerbin-scatter-collider-eva.sfs.zip),
-a Mk1 command pod landed in a desert of Kerbin, with Jebediah out on EVA, standing on a boulder next to it.
-
-**The holder pools and the colliders** were read earlier, in three configurations: on stock, with this mod without
-its scatter fix (`tpf` in the names of the files), and with the scatter fix as well (`both`), whose lines
-in these logs are tagged `[RockPrecisionFix]`, its log prefix then.
-
-### The holder pools, over a flight
-
-The install of [the limit's records](#the-limit-the-scatter), `stock` and `fix`, by
-[`run-scatter-holders.py`](automation/run-scatter-holders.py) with `flight`: `ref-mune-5km.sfs` loaded once,
-then *Record the holder pools* pressed 30 s into the flight, again every two minutes, and once more after the
-pod crashed.
-
-| flight | records | what the script printed | what it recorded |
-|---|---|---|---|
-| `stock` | [`mun-5km-stock-holders.log.gz`](non-regression/stock/the-scatter-holders/mun-5km-stock-holders.log.gz) | [`mun-5km-stock-script.txt`](non-regression/stock/the-scatter-holders/mun-5km-stock-script.txt) | [`mun-5km-stock-lines.json`](non-regression/stock/the-scatter-holders/mun-5km-stock-lines.json) |
-| `fix` | [`mun-5km-fix-holders.log.gz`](non-regression/stock/the-scatter-holders/mun-5km-fix-holders.log.gz) | [`mun-5km-fix-script.txt`](non-regression/stock/the-scatter-holders/mun-5km-fix-script.txt) | [`mun-5km-fix-lines.json`](non-regression/stock/the-scatter-holders/mun-5km-fix-lines.json) |
-
-With this fix, it wrote to `KSP.log` that it had acted on the Mun before the first record:
-
-```
-[TerrainPrecisionFix] Mun: terrain placed in double precision (first quad corrected by 3.32 mm)
-[TerrainPrecisionFix] Mun: scatter drawn from its terrain quads (first holder was +1.65 mm off)
-```
-
-Each file holds the six records. Every record of both flights ends on `0 broken rules`:
-
-| record | in use, `stock` | free, `stock` | in use, `fix` | free, `fix` |
-|---|---|---|---|---|
-| 1 | 352 | 32 | 352 | 32 |
-| 2 | 176 | 208 | 168 | 216 |
-| 3 | 160 | 224 | 152 | 232 |
-| 4 | 224 | 160 | 216 | 168 |
-| 5 | 152 | 232 | 152 | 232 |
-| 6, after the crash | 568 | 40 | 568 | 40 |
-
-### The holder pools, across scene switches
-
-The same install, `stock` and `fix`, by [`run-scatter-holders.py`](automation/run-scatter-holders.py) with
-`scenes`. One session each: `reference-mune.sfs` loaded from the Space Center, back to the Space Center, then
-`reference-kerbin.sfs`, with *Record the holder pools* pressed in each of the three scenes.
-
-| session | records | what the script printed | what it recorded |
-|---|---|---|---|
-| `stock` | [`scenes-stock-holders.log.gz`](non-regression/stock/the-scatter-holders/scenes-stock-holders.log.gz) | [`scenes-stock-script.txt`](non-regression/stock/the-scatter-holders/scenes-stock-script.txt) | [`scenes-stock-lines.json`](non-regression/stock/the-scatter-holders/scenes-stock-lines.json) |
-| `fix` | [`scenes-fix-holders.log.gz`](non-regression/stock/the-scatter-holders/scenes-fix-holders.log.gz) | [`scenes-fix-script.txt`](non-regression/stock/the-scatter-holders/scenes-fix-script.txt) | [`scenes-fix-lines.json`](non-regression/stock/the-scatter-holders/scenes-fix-lines.json) |
-
-With this fix, it wrote to `KSP.log` that it had acted on each body before its first record:
-
-```
-[TerrainPrecisionFix] Kerbin: terrain placed in double precision (first quad corrected by 11.32 mm)
-[TerrainPrecisionFix] Kerbin: scatter drawn from its terrain quads (first holder was +19.08 mm off)
-[TerrainPrecisionFix] Mun: terrain placed in double precision (first quad corrected by 8.57 mm)
-[TerrainPrecisionFix] Mun: scatter drawn from its terrain quads (first holder was +7.86 mm off)
-```
-
-Every record of both sessions ends on `0 in no pool` and `0 broken rules`, with the same counts:
-
-| record | scene | pools | holders in use | free |
-|---|---|---|---|---|
-| 1 | the Mun | the Mun's `Rock00` | 128 | 32 |
-| 2 | the Space Center | Kerbin's `Tree00`, `Grass00`, `boulder`, `Pine00`, `cactus` | 3 | 317 |
-| 3 | Kerbin | the same five | 118 | 202 |
-
-### The colliders
+scripts of the checking pages yet; its protocol is in [its chapter *The
+protocol*](../../../docs/ground/scatter/non-regression/kopernicus/scatter-with-colliders.md#the-protocol). Its save:
+[`ref-kerbin-scatter-collider-eva.sfs.zip`](non-regression/kopernicus/scatter-with-colliders/ref-kerbin-scatter-collider-eva.sfs.zip),
+a Mk1 command pod landed in a desert of Kerbin, with Jebediah out on EVA, standing on a boulder next to it. It was read
+in three configurations: on stock, with this mod without its scatter fix (`tpf` in the names of the files), and with
+the scatter fix as well (`both`), whose lines in these logs are tagged `[RockPrecisionFix]`, its log prefix then.
 
 A different install, because stock scatter has no collider: the one of
 [the limit's records](#the-limit-the-scatter), plus

@@ -7,6 +7,7 @@ saves, the scripts and the `KSP.log` of every session, without this mod and with
 - [Terrain](../../ground/terrain/README.md), read in [Terrain](../../../docs/ground/terrain/README.md);
 - [Statics](../../ground/statics/README.md), read in [Statics](../../../docs/ground/statics/README.md);
 - [Scatter](../../ground/scatter/README.md), read in [Scatter](../../../docs/ground/scatter/README.md);
+- [Scatter Density](../../ground/scatter-density/README.md), read in [Scatter Density](../../../docs/ground/scatter-density/README.md);
 - [Rocs](../../ground/rocs/README.md), read in [Rocs](../../../docs/ground/rocs/README.md);
 - [Ground Anchor](../../construction/ground-anchor/README.md), read in [Ground Anchor](../../../docs/construction/ground-anchor/README.md);
 - [Lone Part Mass](../../stock-workarounds/lone-parts/README.md), read in [Lone Part Mass](../../../docs/stock-workarounds/lone-parts/README.md);
