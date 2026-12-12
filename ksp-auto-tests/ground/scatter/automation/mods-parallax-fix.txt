@@ -1,0 +1,3 @@
+# The mods of "Checking the scatter: a rock of Parallax" with this mod as installed.
+include mods-parallax-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

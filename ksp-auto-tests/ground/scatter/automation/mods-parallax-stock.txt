@@ -1,0 +1,18 @@
+# The mods of "Checking the scatter: a rock of Parallax" without this mod: those of mods-stock.txt, the instruments of the
+# ground it reads, Parallax Continued with its stock textures and what it requires (Kopernicus, KSPBurst), and
+# Deferred, which nobody plays Parallax without; the mods of other authors at the latest version CKAN offers (the page
+# gives the versions of its runs).
+include mods-stock.txt
+github  lhervier/KSP-Diag-LandedVessel   0.1.1
+github  lhervier/KSP-Diag-TerrainHeight  0.1.1
+ckan    Kopernicus                          latest
+ckan    ModularFlightIntegrator             latest
+ckan    KSPTextureLoader                    latest
+ckan    Shabby                              latest
+ckan    Deferred                            latest
+ckan    KSPBurst-Lite                       latest
+ckan    KSPBurst                            latest
+ckan    ParallaxContinued                   latest
+ckan    ParallaxContinued-Terrain-Textures  latest
+ckan    ParallaxContinued-Scatter-Textures  latest
+ckan    ParallaxContinued-Planet-Textures   latest

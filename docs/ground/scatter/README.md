@@ -78,6 +78,22 @@ where the objects are drawn.
 The saves, the scripts and the readings of every session are in
 [the runs of the scatter](../../../ksp-auto-tests/ground/scatter/README.md).
 
+### Parallax
+
+Not the same install: [Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) 1.1.2 with its stock
+textures and what it requires (Kopernicus among them), and Deferred, on top of the one above, with
+[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel) and
+[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight) as instruments. Parallax adds a
+scatter of its own, rocks and trees a craft can hit, and places each object on the mesh stock builds for its terrain
+quad, in single precision: on stock, its objects come back at another height at every load. This is a bug of
+Parallax, and this mod corrects it by building the quad at the same place.
+
+- **A rock of Parallax**, a capsule resting on a rock of the Mun, loaded twelve times an hour of time warp apart, then
+  again after a restart: on stock, the top of the rock comes back 54 mm apart, and once in 24 loads it threw the
+  capsule off; with this mod, within 3.6 mm, and the capsule stays on it.
+
+  **→ Full chapter: [Checking the scatter: a rock of Parallax](checking/parallax-rocks.md)**
+
 ## Non-regression tests
 
 What works without this fix still works with it, one mod at a time: played in game with this fix, and
@@ -110,11 +126,8 @@ this mod, from −0.015 to +0.029 mm with it.
 rocks and trees a craft can hit, standing right on the ground this fix places, and hangs them from the
 terrain quads. What it does with the ground is in [the ground](../terrain/README.md#parallax).
 
-**A craft on one of its rocks: checked on the Mun.** A capsule resting on one of its rocks stays on it, load
-after load, an hour of time warp before each, and after a restart of KSP: within 30 mm without this fix,
-within 3 mm with it.
-
-**→ Full chapter: [Parallax: a craft on one of its rocks](non-regression/parallax/a-craft-on-one-of-its-rocks.md)**
+Where its rocks come back, a capsule resting on one of them: [Checking the scatter: a rock of
+Parallax](#parallax).
 
 **Its scatter grows the same at every load: checked on Eve.** Parallax decides where its objects grow from
 the mesh of the terrain, which stock builds a little differently at every load: a plant showed at 3 loads

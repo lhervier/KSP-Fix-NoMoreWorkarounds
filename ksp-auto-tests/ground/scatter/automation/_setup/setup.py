@@ -6,9 +6,10 @@ sandbox game and the saves made by hand.
 One step, KSP closed: the game scatter, its persistent.sfs from scatter-loading-kerbin, and the saves made by hand (no
 script makes them): scatter-loading-kerbin and scatter-loading-mun (the loading page), scatter-driving-kerbin (the
 driving page), scatter-flight (the flight page), scatter-the-scatter-holders (The scatter holders); and the game
-scatter-kopernicus, played under Kopernicus, with scatter-scatter-with-colliders (Scatter with colliders), its
-persistent.sfs from it. A game already there is kept, its saves written again. It changes nothing but saves/, and installs no mod: each page's setup.py puts
-the mods of its install. It asks before changing anything (--yes: it does not). Python 3 alone.
+scatter-kopernicus, played under Kopernicus and under Parallax Continued, with scatter-scatter-with-colliders
+(Scatter with colliders), its persistent.sfs from it, and scatter-parallax-rocks (the page of a rock of Parallax). A
+game already there is kept, its saves written again. It changes nothing but saves/, and installs no mod: each page's
+setup.py puts the mods of its install. It asks before changing anything (--yes: it does not). Python 3 alone.
 """
 import os
 import sys

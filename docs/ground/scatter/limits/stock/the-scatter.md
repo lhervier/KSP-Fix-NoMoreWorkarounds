@@ -114,4 +114,4 @@ of the world ([Checking the scatter: driving on while the world moves](../../che
 0.123 mm along a flight ([Checking the scatter: in flight](../../checking/flight.md)).
 
 Parallax's own scatter is not stock scatter, and is checked on its own:
-[the non-regression tests on Parallax](../../README.md#parallax).
+[Checking the scatter: a rock of Parallax](../../checking/parallax-rocks.md).

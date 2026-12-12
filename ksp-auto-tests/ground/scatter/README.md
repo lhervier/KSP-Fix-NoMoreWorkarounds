@@ -48,6 +48,21 @@ the scripts of [`automation/driving/`](automation/driving), on `stock` and `fix`
   [PQSBench's](https://github.com/lhervier/KSP-Util-PQSBench/blob/main/perfs/README.md);
 - the runs, a raw log and a `KSP.log` per install: `flight-stock`, `flight-fix` (`.txt`, `.log.gz`).
 
+## A rock of Parallax
+
+[Checking the scatter: a rock of Parallax](../../../docs/ground/scatter/checking/parallax-rocks.md), played by the
+scripts of [`automation/parallax-rocks/`](automation/parallax-rocks) on two installs of their own, `parallax-stock`
+and `parallax-fix` (`automation/mods-parallax-stock.txt`, `mods-parallax-fix.txt`): those of `stock` and `fix`, plus
+[Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) with its stock textures and what it requires,
+and Deferred, all at their latest version on CKAN, with KSP Diag - Landed Vessel and KSP Diag - Terrain Height as
+instruments. They play the game `scatter-kopernicus`, twelve loads an hour of time warp apart, then the same after a
+restart of KSP. In [`checking/parallax-rocks/`](checking/parallax-rocks):
+
+- the save: `scatter-parallax-rocks.sfs.zip`, a Mk1 command pod on an empty FL-T100 fuel tank, landed on top of a
+  rock of the Mun, made with Parallax 1.1.2;
+- the runs, a raw log and a `KSP.log` of both sessions per install: `rocks-parallax-stock`, `rocks-parallax-fix`
+  (`.txt`, `.log.gz`).
+
 ## The limit: the scatter
 
 The records read by [The scatter](../../../docs/ground/scatter/limits/stock/the-scatter.md), a limit of the terrain fix
@@ -173,20 +188,8 @@ Every record ends on the same line, but for its number: 173 quads with rocks, 30
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
 [Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) with its stock textures and what it
 requires, Deferred, and this fix at `logLevel = Debug`, or not: each session is here twice,
-`-without-this-mod` and `-fix`. Read in
-[the non-regression tests on Parallax](../../../docs/ground/scatter/README.md#parallax).
-
-On Parallax Continued 1.0.5, with both instruments and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer):
-
-- [`capsule-on-a-rock-mun.sfs.zip`](non-regression/parallax/a-craft-on-one-of-its-rocks/capsule-on-a-rock-mun.sfs.zip) — a Mk1
-  capsule on an empty FL-T100 fuel tank, landed on top of a rock of the Mun. Loaded twelve times by
-  `run-loading.py` with an hour of time warp before each load, then the same in a KSP started again:
-  `rock-session1-*` and `rock-session2-*` in
-  [`a-craft-on-one-of-its-rocks/`](non-regression/parallax/a-craft-on-one-of-its-rocks/), each with its `KSP.log`
-  (`.log.gz`), what the script printed (`-script.txt`) and every line it recorded (`-lines.json`); the
-  screenshots of the tables in
-  [`docs/ground/scatter/imgs/non-regression/parallax/a-craft-on-one-of-its-rocks/`](../../../docs/ground/scatter/imgs/non-regression/parallax/a-craft-on-one-of-its-rocks).
+`without-this-mod` and `with-this-mod`. Read in
+[the non-regression tests on Parallax](../../../docs/ground/scatter/README.md#parallax-1).
 
 On Parallax Continued 1.0.4 rebuilt to orient its objects as 1.0.5 does, with
 [KSP Diag - Colliders](https://github.com/lhervier/KSP-Diag-Colliders) and

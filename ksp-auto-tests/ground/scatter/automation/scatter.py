@@ -1,17 +1,21 @@
 """What the scripts of "Checking the scatter" share, on top of ksptest.py: the installs, the game and its saves, the
-protocols played with KSP Diag - Scatter, and the tables of the three checked pages and of the non-regression tests,
-"The scatter holders" on stock and "Scatter with colliders" under Kopernicus.
+protocols played with KSP Diag - Scatter, and the tables of the checked pages, three on stock and "A rock of Parallax"
+under Parallax Continued, and of the non-regression tests, "The scatter holders" on stock and "Scatter with colliders"
+under Kopernicus.
 
 Two installs, one game: stock (without this mod) and fix (with it, as installed), both playing the sandbox game
 scatter. Under Kopernicus, two more: kopernicus-stock and kopernicus-fix, with Kopernicus and the patch that gives the
-stock scatter colliders, playing the sandbox game scatter-kopernicus. This mod is checked whole: no install turns its
-scatter fix off.
+stock scatter colliders, playing the sandbox game scatter-kopernicus; under Parallax Continued, which requires
+Kopernicus, two more, parallax-stock and parallax-fix, playing the same game. This mod is checked whole: no install
+turns its scatter fix off.
 
 KSP Diag - Scatter lists the objects of scatter nearest to the craft, each read at its root point, where the origin of
 its model is drawn: its distance to the centre of the body (RootMm), that of the ground right under it (GroundMm), and
 the difference (AboveGroundMm). A checked page pins the nearest object, the first of the list, and records its line:
 the same save gives the same nearest object at every load. The holders page reads the whole list, the ten nearest.
-Everything read goes to the raw log; KSP.log is only read for what this mod writes, and for the versions.
+Everything read goes to the raw log; KSP.log is only read for what this mod writes, and for the versions. The page on
+Parallax's rocks reads no scatter of stock: it plays the loading protocol of the ground, with the instruments of the
+ground and the tables of terrain.py (terrain_module).
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -19,6 +23,7 @@ A script of a page, in a folder of automation/, imports it from there:
     import scatter
     from scatter import ksptest
 """
+import gzip
 import math
 import os
 import re
@@ -33,13 +38,17 @@ CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
 NON_REGRESSION = os.path.join(os.path.dirname(AUTOMATION), "non-regression")
 # The installs: without this mod, then with it; on stock, then under Kopernicus.
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
-            "kopernicus-stock": "mods-kopernicus-stock.txt", "kopernicus-fix": "mods-kopernicus-fix.txt"}
+            "kopernicus-stock": "mods-kopernicus-stock.txt", "kopernicus-fix": "mods-kopernicus-fix.txt",
+            "parallax-stock": "mods-parallax-stock.txt", "parallax-fix": "mods-parallax-fix.txt"}
 STOCK_INSTALLS = ["stock", "fix"]
 KOPERNICUS_INSTALLS = ["kopernicus-stock", "kopernicus-fix"]
+PARALLAX_INSTALLS = ["parallax-stock", "parallax-fix"]
 GAME = "scatter"
-# A game of its own under Kopernicus, which writes its own scenario into the saves it plays.
+# A game of its own under Kopernicus, which writes its own scenario into the saves it plays; Parallax, which requires
+# Kopernicus, plays it too.
 KOPERNICUS_GAME = "scatter-kopernicus"
-GAMES = dict([(i, GAME) for i in STOCK_INSTALLS] + [(i, KOPERNICUS_GAME) for i in KOPERNICUS_INSTALLS])
+GAMES = dict([(i, GAME) for i in STOCK_INSTALLS] +
+             [(i, KOPERNICUS_GAME) for i in KOPERNICUS_INSTALLS + PARALLAX_INSTALLS])
 
 
 def checking(page, save):
@@ -71,18 +80,30 @@ COLLIDERS = "scatter-with-colliders"
 COLLIDERS_SAVE = "scatter-" + COLLIDERS
 COLLIDERS_SCATTER_FACTOR = "1"
 
+# The checked page under Parallax Continued "A rock of Parallax": its save, a Mk1 command pod on an empty
+# FL-T100 fuel tank resting on top of a rock of Parallax on the Mun; two parts, because KSP puts a craft of one
+# part back down onto whatever lies under it at every load, which would hide where the rock came back. Loaded twelve
+# times, an hour of time warp before each load, in two sessions of KSP.
+ROCK = "parallax-rocks"
+ROCK_SAVE = "scatter-" + ROCK
+ROCK_LOADS = 12
+ROCK_WARP_S = 3600
+ROCK_SESSIONS = 2
+
 
 # The saves no script makes; the first is a sandbox save, the persistent.sfs of the game is made from it.
 PROVIDED = {GAME: [checking("loading", s) for s in LOADING_SAVES] +
                   [checking("driving", DRIVING_SAVE), checking("flight", FLIGHT_SAVE)] +
                   [non_regression("stock", HOLDERS, HOLDERS_SAVE)],
-            KOPERNICUS_GAME: [non_regression("kopernicus", COLLIDERS, COLLIDERS_SAVE)]}
+            KOPERNICUS_GAME: [non_regression("kopernicus", COLLIDERS, COLLIDERS_SAVE),
+                              checking(ROCK, ROCK_SAVE)]}
 # The saves each page loads, by install.
 SAVES = {"loading": {i: list(LOADING_SAVES) for i in STOCK_INSTALLS},
          "driving": {i: [DRIVING_SAVE] for i in STOCK_INSTALLS},
          "flight": {i: [FLIGHT_SAVE] for i in STOCK_INSTALLS},
          HOLDERS: {i: [HOLDERS_SAVE] for i in STOCK_INSTALLS},
-         COLLIDERS: {i: [COLLIDERS_SAVE] for i in KOPERNICUS_INSTALLS}}
+         COLLIDERS: {i: [COLLIDERS_SAVE] for i in KOPERNICUS_INSTALLS},
+         ROCK: {i: [ROCK_SAVE] for i in PARALLAX_INSTALLS}}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES)
 
@@ -867,3 +888,157 @@ def validate_colliders(tables, install, checks):
         checks.check("every object drawn at the same place, within %g mm, at every load" % FIX_ROOT_MM,
                      bool(roots) and None not in roots and max(roots) <= FIX_ROOT_MM, fix=True,
                      detail="largest range %s mm" % moved)
+
+
+# --- Checking the scatter: a rock of Parallax --------------------------------------------------------------------
+
+def terrain_module():
+    """terrain.py, the module of the tests of the ground: its loading protocol, the instruments it reads (KSP Diag -
+    Landed Vessel and KSP Diag - Terrain Height) and its tables. The page on Parallax's rocks plays them as they are,
+    on a craft resting on a rock instead of on the ground."""
+    folder = os.path.join(AUTOMATION, "..", "..", "terrain", "automation")
+    if folder not in sys.path:
+        sys.path.insert(0, folder)
+    import terrain
+    return terrain
+
+
+def read_text_log(path):
+    """The text of a KSP.log copied by ksptest.copy_log: gzipped when path ends with .gz."""
+    if path.endswith(".gz"):
+        with gzip.open(path, "rb") as f:
+            return f.read()
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def play_rock(options, save):
+    """Plays the protocol of "A rock of Parallax": the loading protocol of the ground (terrain.play_loads), in
+    --sessions sessions of KSP, each loading the save --loads times and warping --warp seconds of game time after each
+    load but the last. For each load: load the save, wait until the craft lies still, watch the live line of both
+    instruments until their digits stop moving, record in both. One section per load, "session<s> load <n>". Between
+    two sessions KSP is quit and started again; --log then holds the KSP.log of every session, one after the other.
+    It never saves the game."""
+    terrain = terrain_module()
+    ksp = ksptest.begin(options)
+    folder = GROUP.folder(options)
+    earlier = b""
+    for session in range(1, options.sessions + 1):
+        if session > 1:
+            ksptest.section("restart %d" % session)
+            ksptest.quit_ksp()
+            earlier += read_text_log(os.path.join(ksp, "KSP.log"))
+            ksptest.start_ksp(ksp)
+            ksptest.hide_diag_windows()
+        ksptest.open_game(folder)
+        for load in range(1, options.loads + 1):
+            ksptest.section("session%d load %d" % (session, load))
+            ksptest.read("load_save", folder=folder, save=save)
+            for instrument in terrain.INSTRUMENTS:
+                ksptest.call(instrument + "_clear")
+                ksptest.call(instrument + "_show_window", visible=False)
+            ksptest.wait_for_rest(speed=0.005, least=5, most=120)
+            ksptest.entry("digits", {i: terrain.wait_for_digits(i) for i in terrain.INSTRUMENTS})
+            for instrument in terrain.INSTRUMENTS:
+                ksptest.read(instrument + "_record")
+            if options.warp and load < options.loads:
+                # The time played between two loads, as a player who warps before loading the save again: the save
+                # itself comes back at its own time.
+                ksptest.read("warp_to", seconds=options.warp)
+    ksptest.finish(options)
+    if options.log and earlier:
+        last = read_text_log(options.log)
+        if options.log.endswith(".gz"):
+            with gzip.open(options.log, "wb") as f:
+                f.write(earlier + last)
+        else:
+            with open(options.log, "wb") as f:
+                f.write(earlier + last)
+
+
+# How the tables of terrain.py name the series of this page: its two sessions.
+ROCK_SESSION_NAMES = {"session1": "first session", "session2": "after a restart"}
+
+
+def extract_rock(raw, log):
+    """The page "A rock of Parallax": the tables of the loading page of the ground (terrain.extract_loads),
+    one column per session, then its section for the non-regression tests, with the versions of Parallax and what it
+    requires."""
+    terrain = terrain_module()
+    terrain.LOADING.update(ROCK_SESSION_NAMES)
+    terrain.extract_loads(raw, log, log_counts=terrain.PARALLAX_LOG, versions=terrain.PARALLAX_VERSIONS)
+
+
+# The craft stays on its rock, with this mod: it moved by 3.7 mm at most over the 24 loads (Parallax 1.1.2,
+# 2026-12-12). A craft that slides off the rock, some 3 m above the ground, ends metres away: a tenth of a metre tells
+# the two apart. Without this mod nothing is claimed: the rock comes back at another height at every load, and once in
+# 24 loads it threw the craft off (Moved -1,921.6 mm).
+ROCK_STAY_MM = 100.0
+# Without this mod, the top of the rock under the craft came back 54 mm apart over twelve loads, where a float steps by
+# 15.6 mm: a tenth of a step, as on the loading page of the ground, is far below it.
+ROCK_STOCK_STEPS = 0.1
+# With this mod, the top of the rock came back at one of two heights 3.6 mm apart, the craft settled within 3.8 mm,
+# and the ground KSP computes stayed within 0.009 mm (Parallax 1.1.2, 2026-12-12). Why the rock comes back at two
+# heights is not known; it is no worse than that.
+ROCK_FIX_MM = 5.0
+ROCK_FIX_COMPUTED_MM = 0.1
+
+
+def validate_rock(tables, install, checks):
+    """The claims of "A rock of Parallax", from the Markdown of its extraction."""
+    fixed = not install.endswith("stock")
+    sessions = list(ROCK_SESSION_NAMES.values())
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    versions = {row["assembly"]: row["version"] for row in tables.get("Versions", [[]])[0]}
+    for name in ("ParallaxContinued", "Kopernicus"):
+        version = versions.get(name, "not read")
+        checks.check("KSP.log: %s loaded" % name, version not in ("not read", "not loaded"), detail=version)
+    wanted = str(ROCK_SESSIONS) if fixed else "0"
+    checks.check("KSP.log: Terrain fix installed %s time(s), once a session" % wanted,
+                 log.get("Terrain installed") == wanted, fix=fixed, detail=log.get("Terrain installed", "not read"))
+
+    rows = tables.get("Loads", [[]])[0]
+    loads = ROCK_SESSIONS * ROCK_LOADS
+    checks.check("%d loads in each of %d sessions, KSP.log saying the same" % (ROCK_LOADS, ROCK_SESSIONS),
+                 len(rows) == loads and log.get("initializing flight mode") == str(loads),
+                 detail="%d loads read, %s in KSP.log" % (len(rows), log.get("initializing flight mode", "none")))
+    landed = [r for r in rows if r["situation"] == "LANDED"]
+    checks.check("the craft is landed at every load", bool(rows) and len(landed) == len(rows),
+                 detail="%d of %d" % (len(landed), len(rows)))
+
+    moved = tables.get("Moved (mm)", [[]])[0]
+    values = [ksptest.number(r.get(s, "").split(" *")[0]) for r in moved for s in sessions]
+    checks.check("both instruments recorded at every load", len(moved) == ROCK_LOADS and None not in values,
+                 detail="%d values read" % len([v for v in values if v is not None]))
+    if fixed:
+        far = [v for v in values if v is not None and abs(v) > ROCK_STAY_MM]
+        checks.check("the craft stays on its rock: Moved within %g mm at every load" % ROCK_STAY_MM, not far, fix=True,
+                     detail="largest %s mm" % (max([abs(v) for v in values if v is not None] or [0])))
+
+    def first(cell):
+        return ksptest.number((cell or "").split(" ")[0].strip("*"))
+
+    settled = {r["series"]: r for r in tables.get("Settled", [[]])[0]}
+    ground = {r["load"]: r for r in tables.get("Difference (mm)", [[]])[0]}
+    rock = {s: first(ground.get("**lowest to highest**", {}).get(s)) for s in sessions}
+    computed = {s: first(ground.get("*the same, for the height KSP computes*", {}).get(s)) for s in sessions}
+    spread_settled = {s: first(settled.get(s, {}).get("spread of *Settled*")) for s in sessions}
+    steps = {s: first(settled.get(s, {}).get("float step there")) for s in sessions}
+    if not fixed:
+        low = [s for s in sessions if rock[s] is None or not steps[s] or rock[s] < ROCK_STOCK_STEPS * steps[s]]
+        checks.check("the rock comes back somewhere else: Difference spreads over more than %g float step in each "
+                     "session" % ROCK_STOCK_STEPS, not low,
+                     detail=", ".join("%s %s mm (step %s)" % (s, rock[s], steps[s]) for s in sessions))
+    else:
+        checks.check("the rock comes back at the same place: Difference within %g mm in each session" % ROCK_FIX_MM,
+                     all(v is not None and v <= ROCK_FIX_MM for v in rock.values()), fix=True,
+                     detail=", ".join("%s %s mm" % (s, v) for s, v in rock.items()))
+        checks.check("the craft comes to rest at the same place: Settled within %g mm in each session" % ROCK_FIX_MM,
+                     all(v is not None and v <= ROCK_FIX_MM for v in spread_settled.values()), fix=True,
+                     detail=", ".join("%s %s mm" % (s, v) for s, v in spread_settled.items()))
+        checks.check("the ground KSP computes under the craft stays within %g mm in each session"
+                     % ROCK_FIX_COMPUTED_MM,
+                     all(v is not None and v <= ROCK_FIX_COMPUTED_MM for v in computed.values()), fix=True,
+                     detail=", ".join("%s %s mm" % (s, v) for s, v in computed.items()))
+        checks.check("KSP.log: its safeguard never left a terrain as stock builds it",
+                     log.get("correction refused") == "0", fix=True, detail=log.get("correction refused", "not read"))
