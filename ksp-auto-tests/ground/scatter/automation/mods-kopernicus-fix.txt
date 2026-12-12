@@ -1,0 +1,3 @@
+# The mods of "Kopernicus: scatter with colliders" with this mod as installed.
+include mods-kopernicus-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

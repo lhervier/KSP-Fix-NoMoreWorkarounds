@@ -1,9 +1,11 @@
 """What the scripts of "Checking the scatter" share, on top of ksptest.py: the installs, the game and its saves, the
-protocols played with KSP Diag - Scatter, and the tables of the three checked pages and of the non-regression test on
-stock, "The scatter holders".
+protocols played with KSP Diag - Scatter, and the tables of the three checked pages and of the non-regression tests,
+"The scatter holders" on stock and "Scatter with colliders" under Kopernicus.
 
 Two installs, one game: stock (without this mod) and fix (with it, as installed), both playing the sandbox game
-scatter. This mod is checked whole: no install turns its scatter fix off.
+scatter. Under Kopernicus, two more: kopernicus-stock and kopernicus-fix, with Kopernicus and the patch that gives the
+stock scatter colliders, playing the sandbox game scatter-kopernicus. This mod is checked whole: no install turns its
+scatter fix off.
 
 KSP Diag - Scatter lists the objects of scatter nearest to the craft, each read at its root point, where the origin of
 its model is drawn: its distance to the centre of the body (RootMm), that of the ground right under it (GroundMm), and
@@ -29,8 +31,15 @@ import ksptest  # noqa: E402
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
 NON_REGRESSION = os.path.join(os.path.dirname(AUTOMATION), "non-regression")
-INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt"}
+# The installs: without this mod, then with it; on stock, then under Kopernicus.
+INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
+            "kopernicus-stock": "mods-kopernicus-stock.txt", "kopernicus-fix": "mods-kopernicus-fix.txt"}
+STOCK_INSTALLS = ["stock", "fix"]
+KOPERNICUS_INSTALLS = ["kopernicus-stock", "kopernicus-fix"]
 GAME = "scatter"
+# A game of its own under Kopernicus, which writes its own scenario into the saves it plays.
+KOPERNICUS_GAME = "scatter-kopernicus"
+GAMES = dict([(i, GAME) for i in STOCK_INSTALLS] + [(i, KOPERNICUS_GAME) for i in KOPERNICUS_INSTALLS])
 
 
 def checking(page, save):
@@ -55,17 +64,55 @@ def non_regression(mod, page, save):
     return os.path.join(NON_REGRESSION, mod, page, save + ".sfs.zip")
 
 
+# The non-regression test under Kopernicus "Scatter with colliders": its save, Jebediah on EVA standing on a boulder
+# in a desert of Kerbin, next to his pod. Made with the scatter at full density: at the density of the tests, half of
+# it, that boulder does not grow, and the page plays it at full density.
+COLLIDERS = "scatter-with-colliders"
+COLLIDERS_SAVE = "scatter-" + COLLIDERS
+COLLIDERS_SCATTER_FACTOR = "1"
+
+
 # The saves no script makes; the first is a sandbox save, the persistent.sfs of the game is made from it.
 PROVIDED = {GAME: [checking("loading", s) for s in LOADING_SAVES] +
                   [checking("driving", DRIVING_SAVE), checking("flight", FLIGHT_SAVE)] +
-                  [non_regression("stock", HOLDERS, HOLDERS_SAVE)]}
+                  [non_regression("stock", HOLDERS, HOLDERS_SAVE)],
+            KOPERNICUS_GAME: [non_regression("kopernicus", COLLIDERS, COLLIDERS_SAVE)]}
 # The saves each page loads, by install.
-SAVES = {"loading": {i: list(LOADING_SAVES) for i in INSTALLS},
-         "driving": {i: [DRIVING_SAVE] for i in INSTALLS},
-         "flight": {i: [FLIGHT_SAVE] for i in INSTALLS},
-         HOLDERS: {i: [HOLDERS_SAVE] for i in INSTALLS}}
+SAVES = {"loading": {i: list(LOADING_SAVES) for i in STOCK_INSTALLS},
+         "driving": {i: [DRIVING_SAVE] for i in STOCK_INSTALLS},
+         "flight": {i: [FLIGHT_SAVE] for i in STOCK_INSTALLS},
+         HOLDERS: {i: [HOLDERS_SAVE] for i in STOCK_INSTALLS},
+         COLLIDERS: {i: [COLLIDERS_SAVE] for i in KOPERNICUS_INSTALLS}}
 
-GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES)
+
+def set_scatter_factor(ksp, factor):
+    """Sets PLANET_SCATTER_FACTOR, the density of the scatter, in the settings.cfg of ksp, KSP closed, and leaves
+    every other line as it is. Stops when the line is not found."""
+    if ksptest.ksp_running():
+        raise SystemExit("quit KSP first: it writes settings.cfg back as it quits")
+    path = os.path.join(ksp, "settings.cfg")
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.readlines()
+    for i, line in enumerate(lines):
+        match = re.match(r"^(PLANET_SCATTER_FACTOR\s*=\s*)(\S+)(\s*)$", line)
+        if match:
+            lines[i] = match.group(1) + factor + match.group(3)
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.writelines(lines)
+            ksptest.say("settings.cfg: PLANET_SCATTER_FACTOR = %s (was %s)" % (factor, match.group(2)))
+            return
+    raise SystemExit("%s: no PLANET_SCATTER_FACTOR" % path)
+
+
+def setup_page_with_scatter_factor(description, page, factor):
+    """The setup of a page played at a density of scatter of its own: GROUP.setup_page, then PLANET_SCATTER_FACTOR in
+    the settings.cfg it wrote. With --no-install too: setup_page writes the settings.cfg of the tests either way."""
+    GROUP.setup_page(description, page)
+    if "--list-installs" in sys.argv[1:]:
+        return
+    set_scatter_factor(ksptest.ksp_folder(), factor)
+
 
 # --- Playing -----------------------------------------------------------------------------------------------------
 
@@ -632,3 +679,191 @@ def validate_holders(tables, install, checks):
                      detail="%d found again, largest change %s mm" % (len(changes),
                                                                      mm(max(changes)) if changes else "none"))
     return rows
+
+
+# --- Scatter with colliders, under Kopernicus ---------------------------------------------------------------------
+
+def collides(line):
+    """Whether a line of KSP Diag - Scatter is that of an object with a collider."""
+    return line.get("ColliderUpMm") is not None
+
+
+def play_colliders(options, save):
+    """Plays the protocol of "Scatter with colliders": loads the save again and again (--loads); after each load, waits
+    for the list of the nearest objects to settle, then pins each object of the list that carries a collider, the
+    nearest first, and records its line: its root point, and where the physics engine holds its collider against
+    where it is drawn. One section per load, "load <n>". It never saves the game."""
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.open_game(folder)
+    for load in range(1, options.loads + 1):
+        ksptest.section("load %d" % load)
+        ksptest.read("load_save", folder=folder, save=save)
+        ksptest.call("scatter_show_window", visible=False)
+        nearby = wait_for_list()
+        for rank, line in enumerate(nearby, 1):
+            if not collides(line):
+                continue
+            pinned = ksptest.read("scatter_pin", rank=rank)
+            if pinned["Scatter"] != line["Scatter"]:
+                raise SystemExit("rank %d names %s, not %s: the list changed" % (rank, pinned["Scatter"],
+                                                                                 line["Scatter"]))
+            ksptest.read("scatter_record")
+        ksptest.call("scatter_unpin")
+    ksptest.finish(options)
+
+
+def collider_loads(raw):
+    """The loads of a raw log of "Scatter with colliders", in order: [(load, list read or None, lines recorded)]."""
+    found = []
+    for match, entries in sections(raw, r"^load (\d+)$"):
+        lists = [e["data"]["nearby"] for e in entries if e["source"] == "scatter_list"]
+        found.append((int(match.group(1)), lists[-1] if lists else None, lines_of(entries)))
+    return found
+
+
+def rms(values):
+    return math.sqrt(sum(v * v for v in values) / len(values)) if values else None
+
+
+def span(values, decimals=3):
+    """The range of signed values: "−71.300 to +59.900"; "none" when there are none."""
+    values = [v for v in values if v is not None]
+    if not values:
+        return "none"
+    return "%s to %s" % (signed(min(values), decimals), signed(max(values), decimals))
+
+
+# Kopernicus and what it requires, by the name of their assembly in KSP.log.
+KOPERNICUS_VERSIONS = ["Kopernicus", "ModularFlightIntegrator", "KSPTextureLoader"]
+# What ModuleManager writes in KSP.log when it applies the Stock Scatter Collider Enabler Patch, a config file only.
+COLLIDER_PATCH = r"Config\(@Kopernicus:AFTER\[Kopernicus\]\) SSCEP/"
+
+
+def extract_colliders(raw, log):
+    """The page "Scatter with colliders": every reading of a collider against its object over the loads, load by load,
+    then object by object, with how far its root point moved over the loads."""
+    loads = collider_loads(raw)
+    readings = [l for _, _, lines in loads for l in lines if collides(l)]
+    ups = [l["ColliderUpMm"] for l in readings]
+    acrosses = [l["ColliderAcrossMm"] for l in readings]
+    print("## Over every reading")
+    print()
+    print(ksptest.table(["readings", "*up*", "*up*, root mean square", "*across*, at most"],
+                        [[len(readings), span(ups) + " mm", "%s mm" % mm(rms(ups)),
+                          "%s mm" % mm(max(acrosses) if acrosses else None)]]))
+    print()
+    print("## Load by load")
+    print()
+    rows = []
+    for load, _, lines in loads:
+        lines = [l for l in lines if collides(l)]
+        rows.append([load, len(lines), span([l["ColliderUpMm"] for l in lines]),
+                     mm(max(l["ColliderAcrossMm"] for l in lines)) if lines else "none"])
+    print(ksptest.table(["load", "objects with a collider", "*up* (mm)", "largest *across* (mm)"], rows))
+    print()
+    print("## Object by object")
+    print()
+    by_name = {}
+    for l in readings:
+        by_name.setdefault(l["Scatter"], []).append(l)
+    rows = []
+    for name, lines in by_name.items():
+        rows.append([object_name(name), len(lines), metres(lines[0]["DistanceM"]),
+                     span([l["ColliderUpMm"] for l in lines]), mm(max(l["ColliderAcrossMm"] for l in lines)),
+                     mm(spread([l["RootMm"] for l in lines]))])
+    print(ksptest.table(["object", "loads", "from the kerbal, first load (m)", "*up* (mm)", "largest *across* (mm)",
+                         "root point, range over the loads (mm)"], rows))
+    print()
+    print("## Non-regression only")
+    print()
+    print("### Loads")
+    print()
+    print(ksptest.table(["load", "list read", "objects listed", "objects with a collider listed", "lines recorded"],
+                        [[load, "yes" if nearby is not None else "no", len(nearby or []),
+                          sum(1 for n in nearby or [] if collides(n)), len(lines)] for load, nearby, lines in loads]))
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [
+        ["Scatter installed", len(ksptest.log_lines(log, SCATTER_INSTALLED))],
+        ["Scatter warnings and errors", len(ksptest.log_lines(log, SCATTER_WARNING))],
+        ["Stock Scatter Collider Enabler Patch applied", len(ksptest.log_lines(log, COLLIDER_PATCH))]]))
+    print()
+    print("### Versions")
+    print()
+    found = ksptest.log_versions(log, ["KSPFixNoMoreWorkarounds", "KSPDiagScatter", "KSPUtilMCPServer"] +
+                                 KOPERNICUS_VERSIONS)
+    print(ksptest.table(["assembly", "version"], [[n, v or "none"] for n, v in found.items()]))
+
+
+# Loads of the protocol.
+COLLIDER_LOADS = 6
+# Without this mod, the collider stood up to 71 mm off the object drawn, and every object of the quad was drawn 112 to
+# 182 mm apart over six loads (KSP 1.12.5, Kopernicus 1.12.1-247, 2026-10). A centimetre is far below either: six
+# loads reading less is not a draw, but the fault gone.
+STOCK_COLLIDER_MM = 10.0
+# With this mod, the collider stood within 0.022 mm of the object up and 0.065 mm across, and no object moved. The
+# objects are a few metres from the kerbal, where single precision resolves a few micrometres: a tenth of a
+# millimetre leaves room for the gap, half a millimetre for the root point, as on the checked pages.
+FIX_COLLIDER_MM = 0.1
+FIX_ROOT_MM = 0.5
+
+
+def validate_colliders(tables, install, checks):
+    """The claims of "Scatter with colliders", from the Markdown of its extraction."""
+    fixed = not install.endswith("stock")
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    wanted = "1" if fixed else "0"
+    checks.check("KSP.log: Scatter fix installed %s time(s)" % wanted, log.get("Scatter installed") == wanted,
+                 fix=fixed, detail=log.get("Scatter installed", "not read"))
+    checks.check("KSP.log: no warning or error of the scatter fix", log.get("Scatter warnings and errors") == "0",
+                 detail=log.get("Scatter warnings and errors", "not read"))
+    patch = log.get("Stock Scatter Collider Enabler Patch applied", "not read")
+    checks.check("KSP.log: the Stock Scatter Collider Enabler Patch applied", patch not in ("0", "not read"),
+                 detail=patch)
+    versions = {row["assembly"]: row["version"] for row in tables.get("Versions", [[]])[0]}
+    checks.check("Kopernicus and what it requires loaded",
+                 all(versions.get(n, "none") != "none" for n in KOPERNICUS_VERSIONS),
+                 detail=", ".join("%s %s" % (n, versions.get(n, "none")) for n in KOPERNICUS_VERSIONS))
+    loads = tables.get("Loads", [[]])[0]
+    checks.check("%d loads, the list read at each" % COLLIDER_LOADS,
+                 len(loads) == COLLIDER_LOADS and all(r["list read"] == "yes" for r in loads),
+                 detail="%d loads" % len(loads))
+    # No collider listed means Kopernicus gave the scatter none: the patch is missing, or Kopernicus did not run.
+    checks.check("every load: some object with a collider listed, each one recorded",
+                 bool(loads) and all(r["objects with a collider listed"] not in ("0", "") and
+                                     r["objects with a collider listed"] == r["lines recorded"] for r in loads),
+                 detail="; ".join("%s: %s listed, %s recorded" % (r["load"], r["objects with a collider listed"],
+                                                                 r["lines recorded"]) for r in loads) or "none")
+    objects = tables.get("Object by object", [[]])[0]
+    checks.check("every object with a collider read at every load",
+                 bool(objects) and all(r["loads"] == str(COLLIDER_LOADS) for r in objects),
+                 detail="; ".join("%s: %s" % (r["object"], r["loads"]) for r in objects) or "none")
+
+    def largest_gap(row):
+        ends = [ksptest.number(v) for v in row["*up* (mm)"].split(" to ")]
+        across = ksptest.number(row["largest *across* (mm)"])
+        if None in ends or across is None:
+            return None
+        return max(abs(ends[0]), abs(ends[1]), across)
+
+    gaps = [largest_gap(r) for r in objects]
+    roots = [ksptest.number(r["root point, range over the loads (mm)"]) for r in objects]
+    largest = "none" if not gaps or None in gaps else mm(max(gaps))
+    moved = "none" if not roots or None in roots else mm(max(roots))
+    if not fixed:
+        checks.check("some collider stands more than %g mm off its object" % STOCK_COLLIDER_MM,
+                     bool(gaps) and None not in gaps and max(gaps) > STOCK_COLLIDER_MM,
+                     detail="largest gap %s mm" % largest)
+        checks.check("every object drawn more than %g mm apart over the loads" % STOCK_COLLIDER_MM,
+                     bool(roots) and None not in roots and min(roots) > STOCK_COLLIDER_MM,
+                     detail="root points, from %s to %s mm" % (mm(min(roots)) if roots and None not in roots
+                                                               else "none", moved))
+    else:
+        checks.check("every collider within %g mm of its object, up and across" % FIX_COLLIDER_MM,
+                     bool(gaps) and None not in gaps and max(gaps) <= FIX_COLLIDER_MM, fix=True,
+                     detail="largest gap %s mm" % largest)
+        checks.check("every object drawn at the same place, within %g mm, at every load" % FIX_ROOT_MM,
+                     bool(roots) and None not in roots and max(roots) <= FIX_ROOT_MM, fix=True,
+                     detail="largest range %s mm" % moved)

@@ -98,10 +98,9 @@ stock, one tree of home is lost, to [the scatter density](../scatter-density/REA
 
 ### Kopernicus
 
-**Scatter with colliders: checked — the terrain fix alone narrows a stock gap a little; the scatter fix, on
-by default, closes it.** Kopernicus can give rocks a collider, which stock places apart from the rock drawn:
-over six loads, −71.3 to +59.9 mm without this mod, −58.6 to +54.5 mm with its scatter fix off, −0.022 to
-+0.022 mm with this mod.
+**Scatter with colliders: checked with this mod as installed, no problem.** Kopernicus can give the scatter colliders,
+which stock places apart from the objects drawn: over six loads, ten objects, *up* from −94.4 to +82.3 mm without
+this mod, from −0.015 to +0.029 mm with it.
 
 **→ Full chapter: [Kopernicus: scatter with colliders](non-regression/kopernicus/scatter-with-colliders.md)**
 

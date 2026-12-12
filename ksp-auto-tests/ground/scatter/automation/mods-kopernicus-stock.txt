@@ -1,0 +1,8 @@
+# The mods of "Kopernicus: scatter with colliders" without this mod: those of mods-stock.txt, Kopernicus and what it
+# requires, and the Stock Scatter Collider Enabler Patch, a config file that has Kopernicus give the stock scatter
+# colliders; at the latest version CKAN offers (the page gives the versions of its runs).
+include mods-stock.txt
+ckan    Kopernicus                       latest
+ckan    ModularFlightIntegrator          latest
+ckan    KSPTextureLoader                 latest
+ckan    StockScatterColliderEnablerPatch latest

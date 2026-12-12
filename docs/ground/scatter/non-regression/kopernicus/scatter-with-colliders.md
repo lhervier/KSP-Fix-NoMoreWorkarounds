@@ -3,114 +3,128 @@
 Part of [No More Workarounds](../../../../../README.md#ground), [Scatter](../../README.md#non-regression-tests): one
 non-regression test, on Kopernicus.
 
-**Status: checked, no problem — the terrain fix alone narrows a stock gap a little, and does not close
-it; the scatter fix of this mod, on by default, closes it.** Stock scatter has no collider, but Kopernicus can give it one: Kopernicus with the
-[Stock Scatter Collider Enabler Patch](https://github.com/Poodmund/Stock-Scatter-Collider-Enabler-Patch),
-both on CKAN, do. The offset described in [The culprit: the scatter](../../the-culprit.md) then
-stops being visual: the physics engine is handed the holder's position, while the pilot sees what is
-drawn from the holder's matrix, and those are the two numbers that round differently. The rock a craft
-hits is not the rock its pilot sees. Kopernicus replaces the stock scatter holder with its own subclass,
-`PQSMod_KopernicusLandClassScatterQuad`, which is the one measured here.
+**Status: checked with this mod as installed, no problem — the rock a craft hits is the rock its pilot sees.** Stock
+scatter has no collider, but Kopernicus can give it one: Kopernicus with the
+[Stock Scatter Collider Enabler Patch](https://github.com/Poodmund/Stock-Scatter-Collider-Enabler-Patch), both on
+CKAN, do. The offset described in [The culprit: the scatter](../../the-culprit.md) then stops being visual: the
+physics engine is handed the position of each object, while the pilot sees what is drawn from its holder's matrix, and
+those are the two numbers that round differently. On stock, the collider of an object stands up to 9 cm off the
+object drawn, another way at every load; with this mod, within a few hundredths of a millimetre. Kopernicus replaces
+the stock scatter holder with its own subclass, `PQSMod_KopernicusLandClassScatterQuad`, which is the one measured
+here.
+
+The test is played without this mod and with it as installed, its scatter fix on, in an install with
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most players run: KSP 1.12.5 with
+Harmony, ModuleManager, KSP Community Fixes 1.41.1, [Kopernicus](https://github.com/Kopernicus/Kopernicus) (assembly
+1.0.257), ModularFlightIntegrator 1.3.0.0 and KSPTextureLoader 1.0.47, which it requires, the Stock Scatter Collider
+Enabler Patch, [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter), the instrument, and
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol. *On stock* means that
+install without this mod. With this mod's scatter fix turned off, its terrain fix alone, the gap narrows a little and
+stays: [the limit *The scatter*](../../limits/stock/the-scatter.md).
 
 ## The protocol
 
-[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) needs a mod that gives the scatter
-colliders: here the [Stock Scatter Collider Enabler Patch](https://github.com/Poodmund/Stock-Scatter-Collider-Enabler-Patch),
-a single config file that asks [Kopernicus](https://github.com/Kopernicus/Kopernicus) to give every stock
-object of scatter a collision mesh of its own shape, on most stock bodies. It is on CKAN. Its own version
-file says KSP 1.8 to 1.11, but it holds no code, and it works on 1.12.5. What the instrument reads, and
-what a record holds, are in
-[its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#7-the-collider-of-each-object).
+[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) lists the ten objects of scatter nearest to the
+craft, each named after its terrain quad, its kind and its rank among the objects of its quad: stock grows the scatter
+of a quad from a seed, so the same object comes back under the same name at every load. For an object with a collider,
+its line gives where the physics engine holds that collider against where the object is drawn, the centre of the same
+box on both sides: *up*, along the vertical, positive when the collider stands above the object one sees, and
+*across*, what is left ([its page](https://github.com/lhervier/KSP-Diag-Scatter/blob/main/docs/what-it-measures.md#7-the-collider-of-each-object)).
+It also gives its root point, where the origin of its model is drawn, from the centre of the body.
 
-The save: [`ref-kerbin-scatter-collider-eva.sfs.zip`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/ref-kerbin-scatter-collider-eva.sfs.zip), a Mk1
-command pod landed in a desert of Kerbin (latitude −5.6080°, longitude −143.5447°), with Jebediah out on
-EVA, standing on a boulder next to it. Copy it into the folder of a sandbox game and load it from that
-game.
+The Stock Scatter Collider Enabler Patch is a single config file that asks Kopernicus to give every stock object of
+scatter a collision mesh of its own shape, on most stock bodies. Its own version file says KSP 1.8 to 1.11, but it
+holds no code, and it works on 1.12.5. Kopernicus needs ModularFlightIntegrator and KSPTextureLoader: without the
+second, KSP loads Kopernicus without running it (`KSP.log`: *has not met dependency 'KSPTextureLoader'*), and no
+object has a collider.
 
-1. **Scatter on, and the log written at once**: steps 1 and 2 of
-   [the protocol load after load](../../checking/loading-protocol.md#the-protocol).
-2. **Install Kopernicus, then that patch.** Note the version of each: they belong with the readings.
-   Kopernicus needs ModularFlightIntegrator and KSPTextureLoader: without the second, KSP loads Kopernicus
-   without running it (`KSP.log`: *has not met dependency 'KSPTextureLoader'*), and no record measures a
-   collider.
-3. **Load the save and press *Record the rocks*.** The closing line of the record ends on how many
-   colliders were measured: 0 means nothing gave the scatter around the craft a collider.
-4. **Take a picture of the kerbal's feet**, from as near the same viewpoint as you can. A kerbal always
-   sinks a little into whatever it stands on, so one picture proves nothing: what shows is how much it
-   changes from one load to the next. The kerbal stands on the collider, so it sinks into the rock one
-   sees, or floats above it; the reading itself does not need it.
-5. **Load the same save again, press *Record the rocks* and take the picture again.** Six times in all.
+The save `scatter-scatter-with-colliders`: a Mk1 command pod landed in a desert of Kerbin (latitude −5.6080°,
+longitude −143.5447°), with Jebediah out on EVA, standing on a boulder next to it. It was made with the scatter at full
+density, and that boulder grows at no other: *Settings → Graphics → Terrain Scatters* on, density at 100 %
+(`PLANET_SCATTER_FACTOR = 1`; the other tests of the scatter play it at half). In a sandbox game, the window of Diag
+Scatter open (`Alt+F6`), load the save six times; after each load, once the list of the nearest objects stops
+changing, press *Pin*, then *Record*, on each object with a collider.
 
-[`run-scatter-loading.py`](../../../../../ksp-auto-tests/ground/scatter/automation/run-scatter-loading.py), the script of
-[the protocol load after load](../../checking/loading-protocol.md#played-by-a-script),
-plays it through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer):
-`python run-scatter-loading.py --folder <your sandbox game> --save ref-kerbin-scatter-collider-eva --loads 6
---scene-shots --camera 0.75 75.63 -6.42 60 --out out`. The last option puts the flight camera 0.75 m from the
-kerbal, looking at its feet, before each picture, so that the six pictures are taken from the same
-viewpoint.
+## The gap between an object and its collider
 
-To make your own save: land a craft where there are rocks — on Kerbin, boulders stand in the deserts —
-walk a kerbal up a rock with the jetpack, and save there.
+Six loads, the same ten objects with a collider listed at each: the boulder under Jebediah, 3 m from him, another
+boulder, and eight cactus, up to 672 m away.
 
-## The gap between a rock and its collider
+### On stock
 
-[KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter) measures, object by object, where the
-physics engine holds the collider of an object of scatter against where the object is drawn, following
-[the protocol](#the-protocol), in KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-Kopernicus 1.12.1-247, ModularFlightIntegrator 1.2.10, KSPTextureLoader 1.0.36, the Stock Scatter Collider
-Enabler Patch 1.0.1 and KSP-Util-MCPServer: one save, a kerbal standing on a boulder in a desert of Kerbin,
-loaded six times per configuration, one record and one picture of the kerbal's feet per load. Six objects
-carry a collider on the quad read, `Kerbin Xn0131000203`: one `boulder` and five `cactus`.
+#### Over every reading
 
-Three configurations: on stock, that install without this mod; *scatter fix off*, this mod with
-`enabled = false` in the `Scatter` node, its terrain fix alone; and *with this mod*, as installed. The records and the pictures
-of the three series are listed below and in [`diag`](../../../../../ksp-auto-tests/ground/scatter/README.md#the-colliders).
-
-| the collider against the object drawn, over 36 readings | on stock | scatter fix off | with this fix |
+| readings | *up* | *up*, root mean square | *across*, at most |
 |---|---|---|---|
-| *up* | −71.3 to +59.9 mm | −58.6 to +54.5 mm | −0.022 to +0.022 mm |
-| *up*, root mean square | 36.8 mm | 30.4 mm | 0.012 mm |
-| *across*, at most | 63.9 mm | 49.0 mm | 0.065 mm |
+| 60 | -94.399 to +82.262 mm | 40.318 mm | 60.346 mm |
 
-Load by load, on stock, then with the scatter fix off; *up* is positive when the collider stands above
-the object one sees:
+#### Load by load
 
-| load | *up* of the six colliders, on stock | largest *across* | *up* of their holder's matrix | *up* of the six colliders, scatter fix off | largest *across* | *up* of their holder's matrix |
-|---|---|---|---|---|---|---|
-| 1 | −71.3 to +30.3 mm | 57.1 mm | 0.000 mm | −25.9 to +14.3 mm | 49.0 mm | +117.2 mm |
-| 2 | −28.1 to +59.9 mm | 39.0 mm | −4.3 mm | −15.5 to +17.5 mm | 23.4 mm | +11.6 mm |
-| 3 | −31.9 to +50.8 mm | 24.8 mm | 0.000 mm | −7.2 to +48.4 mm | 35.0 mm | −31.8 mm |
-| 4 | −56.4 to +29.6 mm | 62.8 mm | +57.2 mm | −58.6 to +54.5 mm | 22.5 mm | +51.6 mm |
-| 5 | −64.1 to +1.7 mm | 49.2 mm | 0.000 mm | −51.6 to +27.8 mm | 31.1 mm | −7.3 mm |
-| 6 | +22.8 to +55.3 mm | 63.9 mm | +4.6 mm | −51.9 to +19.0 mm | 34.5 mm | +112.4 mm |
+| load | objects with a collider | *up* (mm) | largest *across* (mm) |
+|---|---|---|---|
+| 1 | 10 | -94.399 to +69.453 | 60.346 |
+| 2 | 10 | -36.056 to +44.896 | 35.935 |
+| 3 | 10 | -65.491 to +30.771 | 44.691 |
+| 4 | 10 | -45.139 to +82.262 | 55.408 |
+| 5 | 10 | -45.726 to +60.907 | 47.261 |
+| 6 | 10 | -71.348 to +70.658 | 30.861 |
 
-Each object is drawn afresh at every load: over its six loads, each object of the quad covers from 112 to
-182 mm on stock, and 149 mm with the scatter fix off, all of them by the same amount; with this mod, none
-moves.
+#### Object by object
 
-The records and the pictures of the kerbal's feet, load by load:
+| object | loads | from the kerbal, first load (m) | *up* (mm) | largest *across* (mm) | root point, range over the loads (mm) |
+|---|---|---|---|---|---|
+| `Kerbin Xn0131000203 / boulder #0` | 6 | 2.8 | -78.669 to +15.362 | 30.861 | 108.947 |
+| `Kerbin Xn0131000203 / cactus #1` | 6 | 72.6 | -62.193 to +29.233 | 46.426 | 156.726 |
+| `Kerbin Xn0131000203 / cactus #2` | 6 | 92.6 | -60.970 to +26.779 | 31.258 | 158.539 |
+| `Kerbin Xn0131000203 / cactus #3` | 6 | 250.6 | -42.502 to +45.352 | 35.935 | 140.556 |
+| `Kerbin Xn0131000221 / boulder #0` | 6 | 298.2 | -36.056 to +82.262 | 22.428 | 148.141 |
+| `Kerbin Xn0131000203 / cactus #0` | 6 | 443.7 | -45.139 to +60.907 | 33.054 | 147.873 |
+| `Kerbin Xn0131000212 / cactus #1` | 6 | 509.6 | -12.137 to +54.725 | 60.346 | 172.939 |
+| `Kerbin Xn0131000212 / cactus #3` | 6 | 648.3 | -71.348 to +44.896 | 31.187 | 201.279 |
+| `Kerbin Xn0131000203 / cactus #4` | 6 | 650.0 | -94.399 to +16.283 | 31.601 | 211.305 |
+| `Kerbin Xn0131000202 / cactus #0` | 6 | 671.5 | -44.647 to +70.658 | 55.408 | 193.578 |
 
-| series | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| on stock | [1](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-stock-load1.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load1.jpg) | [2](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-stock-load2.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load2.jpg) | [3](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-stock-load3.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load3.jpg) | [4](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-stock-load4.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load4.jpg) | [5](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-stock-load5.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load5.jpg) | [6](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-stock-load6.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load6.jpg) |
-| scatter fix off | [1](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load1.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load1.jpg) | [2](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load2.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load2.jpg) | [3](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load3.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load3.jpg) | [4](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load4.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load4.jpg) | [5](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load5.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load5.jpg) | [6](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load6.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load6.jpg) |
-| with this fix | [1](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-load1.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load1.jpg) | [2](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-load2.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load2.jpg) | [3](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-load3.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load3.jpg) | [4](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-load4.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load4.jpg) | [5](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-load5.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load5.jpg) | [6](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-load6.log.gz) · [picture](../../imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load6.jpg) |
+**The collider of every object stands centimetres off the object drawn, another way at every load**: *up* from −94.4
+to +82.3 mm, *across* up to 60.3 mm. The boulder Jebediah stands on reads from −78.7 to +15.4 mm: his boots sink into
+the rock at one load and stand clear of it at the next. Every object is drawn elsewhere at every load, its root point
+109 to 211 mm apart over the six.
 
-What the script printed, and what it recorded: [`collider-stock-script.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-stock-script.txt), [`collider-stock-lines.json`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-stock-lines.json) | [`collider-fix-no-scatter-script.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-script.txt), [`collider-fix-no-scatter-lines.json`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-lines.json) | [`collider-fix-script.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-script.txt), [`collider-fix-lines.json`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/collider-fix-lines.json).
+### This mod as installed
 
-**With the scatter fix off, the gap is narrowed a little, not closed.** The collider and the object stay
-centimetres apart, drawn afresh at every load: the terrain fix leaves the holder hanging from the sphere,
-over the 600 km vector the culprit is about.
+#### Over every reading
 
-**The gap does not follow the holder.** In three of the stock loads, the holder of those six objects sits
-exactly on its quad, *up* 0.000 mm, and its colliders still stand up to 71 mm from the objects they belong
-to. Whatever separates them happens below the holder, where each object carries its own position under it
-— which is why hanging the holder from its quad settles it for the objects as well.
+| readings | *up* | *up*, root mean square | *across*, at most |
+|---|---|---|---|
+| 60 | -0.015 to +0.029 mm | 0.010 mm | 0.032 mm |
 
-**And it is visible.** On the boulder the kerbal stands on, the gap reads +19.2, +59.9, +50.8, −30.8, −47.4
-and +55.3 mm over the stock loads: its boots sink into the rock at one load and stand clear of it at the
-next. With this fix, the gap stays within 0.022 mm, and the six pictures are interchangeable. They are
-illustrations, not measurements: a kerbal sinks a little into whatever it stands on.
+#### Load by load
+
+| load | objects with a collider | *up* (mm) | largest *across* (mm) |
+|---|---|---|---|
+| 1 | 10 | -0.015 to +0.022 | 0.032 |
+| 2 | 10 | -0.015 to +0.017 | 0.030 |
+| 3 | 10 | -0.003 to +0.015 | 0.032 |
+| 4 | 10 | -0.011 to +0.029 | 0.031 |
+| 5 | 10 | -0.015 to 0.000 | 0.030 |
+| 6 | 10 | -0.010 to +0.026 | 0.015 |
+
+#### Object by object
+
+| object | loads | from the kerbal, first load (m) | *up* (mm) | largest *across* (mm) | root point, range over the loads (mm) |
+|---|---|---|---|---|---|
+| `Kerbin Xn0131000203 / boulder #0` | 6 | 2.9 | -0.006 to +0.022 | 0.011 | 0.020 |
+| `Kerbin Xn0131000203 / cactus #1` | 6 | 72.6 | -0.012 to +0.026 | 0.012 | 0.010 |
+| `Kerbin Xn0131000203 / cactus #2` | 6 | 92.6 | -0.010 to +0.010 | 0.015 | 0.013 |
+| `Kerbin Xn0131000203 / cactus #3` | 6 | 250.6 | -0.006 to +0.006 | 0.008 | 0.021 |
+| `Kerbin Xn0131000221 / boulder #0` | 6 | 298.2 | -0.015 to +0.007 | 0.031 | 0.013 |
+| `Kerbin Xn0131000203 / cactus #0` | 6 | 443.7 | -0.002 to +0.002 | 0.015 | 0.024 |
+| `Kerbin Xn0131000212 / cactus #1` | 6 | 509.6 | 0.000 to +0.007 | 0.007 | 0.028 |
+| `Kerbin Xn0131000212 / cactus #3` | 6 | 648.3 | -0.007 to +0.015 | 0.030 | 0.012 |
+| `Kerbin Xn0131000203 / cactus #4` | 6 | 650.0 | -0.015 to +0.029 | 0.008 | 0.018 |
+| `Kerbin Xn0131000202 / cactus #0` | 6 | 671.5 | -0.011 to +0.007 | 0.032 | 0.013 |
+
+**Every collider is on its object**, within 0.029 mm up and 0.032 mm across, and every object is drawn at the same
+place at every load, its root point within 0.028 mm.
 
 ## What Kopernicus does with the holders
 
@@ -124,9 +138,34 @@ up below the quad: they are the ones measured above, and the fix brings each of 
 belongs to. Stock's `GetComponent<PQ>()` still finds no quad on them, which is what the instrument relies
 on to tell the ground from a rock when it casts a ray at them.
 
-## Solution
+## Played by a script
 
-The scatter fix of this mod, on by default (`enabled = false` in the `Scatter` node turns it off), and only with the terrain
-fix as well: the same series reads −0.022 to +0.022 mm with this fix. The collider and the object are the
-same object again, to a hundredth of a millimetre, at every load. Why it is on by default, and when to
-turn it off: [On by default: when to turn it off](../../the-fix.md#on-by-default-when-to-turn-it-off)
+The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
+[CKAN](https://github.com/KSP-CKAN/CKAN), which installs the mods. They change the KSP install the environment
+variable `KSPDIR` points at (its mods, its `settings.cfg`, a game under `saves/`), and ask first: a clean stock
+install, kept for the tests, is best. They start KSP and quit it themselves. In
+[`ksp-auto-tests/ground/scatter/automation/`](../../../../../ksp-auto-tests/ground/scatter/automation/):
+
+| Step | Folder | Script |
+|---|---|---|
+| The sandbox game `scatter-kopernicus`, and the save put into it | `_setup` | `python setup.py` |
+| The install: Kopernicus and the patch, without this mod or with it; the scatter at full density | `scatter-with-colliders` | `python setup.py --install kopernicus-stock` (or `kopernicus-fix`) |
+| The protocol, on the same install | `scatter-with-colliders` | `python run.py --install kopernicus-stock --log colliders-kopernicus-stock.log.gz > colliders-kopernicus-stock.txt` |
+
+Kopernicus, what it requires and the patch are installed at their latest version on CKAN; the versions of a run are
+read from its `KSP.log`. `run.py` loads the save six times, waits each time for the list of the nearest objects to
+name the same objects three seconds in a row, then pins and records each one with a collider; it prints a raw log, one
+section per load. From it and the `KSP.log` of the session, `extract.py` writes the tables of this page, and
+`validate.py --install kopernicus-stock` (or `kopernicus-fix`) checks what this page says of them, one PASS or FAIL per
+claim: Kopernicus and what it requires loaded, the patch applied, six loads, some object with a collider listed and
+recorded at each, every one of them at every load; on stock, that some collider stands more than 10 mm off its object
+and that every object is drawn more than 10 mm apart over the loads; with this mod, that every collider is within
+0.1 mm of its object, up and across, and every object drawn at the same place within 0.5 mm. Each script tells how to
+run it. A run takes about three minutes.
+
+The save, the raw logs and the `KSP.log` of the runs on this page, in
+[`ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/):
+
+- the save: [`scatter-scatter-with-colliders.sfs.zip`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/scatter-scatter-with-colliders.sfs.zip);
+- on stock: [`colliders-kopernicus-stock.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/colliders-kopernicus-stock.txt), [`colliders-kopernicus-stock.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/colliders-kopernicus-stock.log.gz);
+- this mod as installed: [`colliders-kopernicus-fix.txt`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/colliders-kopernicus-fix.txt), [`colliders-kopernicus-fix.log.gz`](../../../../../ksp-auto-tests/ground/scatter/non-regression/kopernicus/scatter-with-colliders/colliders-kopernicus-fix.log.gz).

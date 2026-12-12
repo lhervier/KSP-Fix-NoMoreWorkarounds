@@ -108,7 +108,8 @@ for case, trials in [("probe", 3), ("leg-kerbin", 3), ("lander", 3), ("lander-dr
 
 # The ground and the scatter: what Terrain Precision Fix published, in stock KSP only (the tests on Real Solar System,
 # Kerbal Konstructs, Parallax or BurstPQS need those mods). The statics: the group statics, with its _setup. The
-# checking pages of the scatter and its non-regression test on stock: the group scatter, with its _setup.
+# checking pages of the scatter and its non-regression tests, on stock and under Kopernicus: the group scatter, with its
+# _setup.
 # The loading of the same save: the group terrain, with its _setup (without --folder).
 TESTS += [
     ("ground", "rocs-loading", "common/automation/run-loading.py", "--save roc-mune-jeb --loads 6 " + K),

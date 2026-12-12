@@ -43,9 +43,22 @@ its checking pages compare stock with this mod alone.
   on stock, the ground jumps by up to 49.5 mm and the scatter with it, within 0.13 mm; with the terrain fix alone, the ground holds and the scatter jumps against it, every holder at once, by −54 to +19 mm depending on the
   load.
 
+- **Scatter with colliders**, under [Kopernicus](https://github.com/Kopernicus/Kopernicus) 1.12.1-247 with the
+  [Stock Scatter Collider Enabler Patch](https://github.com/Poodmund/Stock-Scatter-Collider-Enabler-Patch) 1.0.1, a
+  kerbal on a boulder of a desert of Kerbin, the save of
+  [the non-regression test under Kopernicus](../../non-regression/kopernicus/scatter-with-colliders.md) under its
+  name then, `ref-kerbin-scatter-collider-eva`, loaded six times
+  ([the records](../../../../../ksp-auto-tests/ground/scatter/limits/stock/the-scatter/colliders/), one file per load,
+  *Record the rocks*; six objects with a collider on the nearest quad, one `boulder` and five `cactus`): where the
+  physics engine holds the collider of an object against where the object is drawn, over 36 readings, *up* from
+  −71.3 to +59.9 mm on stock (root mean square 36.8 mm, *across* up to 63.9 mm), from −58.6 to +54.5 mm with the
+  terrain fix alone (30.4 mm, 49.0 mm). Narrowed a little, not closed: the holder still hangs from the sphere. In
+  three of the stock loads, that holder sat exactly on its quad, and its colliders still stood up to 71 mm off their
+  objects: what separates them happens below the holder, where each object carries its own position.
+
 Stock scatter has no collider, so on a stock install this is visual only. A mod that gives the scatter
-colliders makes it a physical gap, between the rock a craft hits and the rock its pilot sees: what that
-changes, and when to turn the scatter fix off, is in
+colliders makes it a physical gap, between the rock a craft hits and the rock its pilot sees (the last series above):
+what that changes, and when to turn the scatter fix off, is in
 [On by default: when to turn it off](../../the-fix.md#on-by-default-when-to-turn-it-off)
 
 ## Seen in the game

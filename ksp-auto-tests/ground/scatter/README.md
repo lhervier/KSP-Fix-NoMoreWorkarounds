@@ -57,8 +57,7 @@ play them again: the tests play this mod whole, as installed. Two configurations
 `GameData` holding Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Scatter and KSP-Util-MCPServer, and
 this mod at `logLevel = Debug` for `fix-no-scatter`. Each series was played by a script through
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), with the protocols of the checking pages, and its
-records copied out of `KSP.log` by [`extract-scatter-records.py`](automation/extract-scatter-records.py), one file per
-record; each series keeps beside them what its script printed (`-script.txt`) and the number and closing line of every
+records copied out of `KSP.log` by a script since retired, one file per record; each series keeps beside them what its script printed (`-script.txt`) and the number and closing line of every
 record it took (`-lines.json`).
 
 *The log lines in these files come from runs of an earlier version of this mod, when its log prefix was
@@ -117,6 +116,9 @@ and just after the move that was kept,
 [`cactus-fix-no-scatter-after.log.gz`](limits/stock/the-scatter/film/cactus-fix-no-scatter-after.log.gz): 148 holders,
 all of them `cactus`, and on the nearest quad, `Kerbin Zn2101001033`, 5 cactus and 50 vertices.
 
+**Scatter with colliders**, in [`colliders/`](limits/stock/the-scatter/colliders), under Kopernicus: listed with
+[the non-regression test they come from](#scatter-with-colliders).
+
 ## The scatter holders
 
 [The scatter holders](../../../docs/ground/scatter/non-regression/stock/the-scatter-holders.md), a non-regression test
@@ -128,51 +130,43 @@ In [`non-regression/stock/the-scatter-holders/`](non-regression/stock/the-scatte
 - the save: `scatter-the-scatter-holders.sfs.zip`, a copy of `scatter-loading-kerbin`;
 - the runs, a raw log and a `KSP.log` per install: `holders-stock`, `holders-fix` (`.txt`, `.log.gz`).
 
-## The colliders
+## Scatter with colliders
 
-The readings of the non-regression test [Kopernicus: scatter with
-colliders](../../../docs/ground/scatter/non-regression/kopernicus/scatter-with-colliders.md), not played by the
-scripts of the checking pages yet; its protocol is in [its chapter *The
-protocol*](../../../docs/ground/scatter/non-regression/kopernicus/scatter-with-colliders.md#the-protocol). Its save:
-[`ref-kerbin-scatter-collider-eva.sfs.zip`](non-regression/kopernicus/scatter-with-colliders/ref-kerbin-scatter-collider-eva.sfs.zip),
-a Mk1 command pod landed in a desert of Kerbin, with Jebediah out on EVA, standing on a boulder next to it. It was read
-in three configurations: on stock, with this mod without its scatter fix (`tpf` in the names of the files), and with
-the scatter fix as well (`both`), whose lines in these logs are tagged `[RockPrecisionFix]`, its log prefix then.
+[Kopernicus: scatter with colliders](../../../docs/ground/scatter/non-regression/kopernicus/scatter-with-colliders.md),
+a non-regression test under Kopernicus, played by the scripts of
+[`automation/scatter-with-colliders/`](automation/scatter-with-colliders) on two installs of their own,
+`kopernicus-stock` and `kopernicus-fix` (`automation/mods-kopernicus-stock.txt`, `mods-kopernicus-fix.txt`): those of
+`stock` and `fix`, plus [Kopernicus](https://github.com/Kopernicus/Kopernicus), what it requires, and the
+[Stock Scatter Collider Enabler Patch](https://github.com/Poodmund/Stock-Scatter-Collider-Enabler-Patch), which gives
+every stock object of scatter a collision mesh of its own shape, all at their latest version on CKAN. They play the
+game `scatter-kopernicus`, with the scatter at full density (`PLANET_SCATTER_FACTOR = 1`, set by the page's
+`setup.py`), at which the save was made. After each load, every object with a collider among the ten nearest is
+pinned and recorded: its line in the window of KSP Diag - Scatter gives the gap between its collider and the object
+drawn. In [`non-regression/kopernicus/scatter-with-colliders/`](non-regression/kopernicus/scatter-with-colliders):
 
-A different install, because stock scatter has no collider: the one of
-[the limit's records](#the-limit-the-scatter), plus
-[Kopernicus](https://github.com/Kopernicus/Kopernicus) 1.12.1-247, ModularFlightIntegrator 1.2.10 and
-KSPTextureLoader 1.0.36, which it needs, and the
-[Stock Scatter Collider Enabler Patch](https://github.com/Poodmund/Stock-Scatter-Collider-Enabler-Patch)
-1.0.1, which gives every stock object of scatter a collision mesh of its own shape. Three series, `stock`,
-`fix-no-scatter` and `fix`, by [`run-scatter-loading.py`](automation/run-scatter-loading.py):
-`ref-kerbin-scatter-collider-eva.sfs` loaded six times in one session each, each load with a record and a
-picture of the kerbal's feet, the camera set to the same viewpoint before each (`--camera 0.75 75.63 -6.42
-60`).
+- the save: `scatter-scatter-with-colliders.sfs.zip`, a Mk1 command pod landed in a desert of Kerbin, with Jebediah
+  out on EVA, standing on a boulder next to it;
+- the runs, a raw log and a `KSP.log` per install: `colliders-kopernicus-stock`, `colliders-kopernicus-fix` (`.txt`,
+  `.log.gz`).
+
+The records of the same save read on stock and with the terrain fix alone, for
+[the limit](#the-limit-the-scatter), are in [`limits/stock/the-scatter/colliders/`](limits/stock/the-scatter/colliders/), kept as they were published: Kopernicus 1.12.1-247,
+ModularFlightIntegrator 1.2.10, KSPTextureLoader 1.0.36 and the patch 1.0.1 on top of the limit's install; the save
+then named `ref-kerbin-scatter-collider-eva`, loaded six times in one session per configuration, *Record the rocks*
+pressed after each load until its counts held.
 
 | load | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
-| `stock` | [`1`](non-regression/kopernicus/scatter-with-colliders/collider-stock-load1.log.gz) | [`2`](non-regression/kopernicus/scatter-with-colliders/collider-stock-load2.log.gz) | [`3`](non-regression/kopernicus/scatter-with-colliders/collider-stock-load3.log.gz) | [`4`](non-regression/kopernicus/scatter-with-colliders/collider-stock-load4.log.gz) | [`5`](non-regression/kopernicus/scatter-with-colliders/collider-stock-load5.log.gz) | [`6`](non-regression/kopernicus/scatter-with-colliders/collider-stock-load6.log.gz) |
-| its pictures | [`1`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load1.jpg) | [`2`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load2.jpg) | [`3`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load3.jpg) | [`4`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load4.jpg) | [`5`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load5.jpg) | [`6`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-stock-load6.jpg) |
-| `fix-no-scatter` | [`1`](non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load1.log.gz) | [`2`](non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load2.log.gz) | [`3`](non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load3.log.gz) | [`4`](non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load4.log.gz) | [`5`](non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load5.log.gz) | [`6`](non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load6.log.gz) |
-| its pictures | [`1`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load1.jpg) | [`2`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load2.jpg) | [`3`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load3.jpg) | [`4`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load4.jpg) | [`5`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load5.jpg) | [`6`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-load6.jpg) |
-| `fix` | [`1`](non-regression/kopernicus/scatter-with-colliders/collider-fix-load1.log.gz) | [`2`](non-regression/kopernicus/scatter-with-colliders/collider-fix-load2.log.gz) | [`3`](non-regression/kopernicus/scatter-with-colliders/collider-fix-load3.log.gz) | [`4`](non-regression/kopernicus/scatter-with-colliders/collider-fix-load4.log.gz) | [`5`](non-regression/kopernicus/scatter-with-colliders/collider-fix-load5.log.gz) | [`6`](non-regression/kopernicus/scatter-with-colliders/collider-fix-load6.log.gz) |
-| its pictures | [`1`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load1.jpg) | [`2`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load2.jpg) | [`3`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load3.jpg) | [`4`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load4.jpg) | [`5`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load5.jpg) | [`6`](../../../docs/ground/scatter/imgs/non-regression/kopernicus/scatter-with-colliders/collider-fix-load6.jpg) |
+| `stock` | [`1`](limits/stock/the-scatter/colliders/collider-stock-load1.log.gz) | [`2`](limits/stock/the-scatter/colliders/collider-stock-load2.log.gz) | [`3`](limits/stock/the-scatter/colliders/collider-stock-load3.log.gz) | [`4`](limits/stock/the-scatter/colliders/collider-stock-load4.log.gz) | [`5`](limits/stock/the-scatter/colliders/collider-stock-load5.log.gz) | [`6`](limits/stock/the-scatter/colliders/collider-stock-load6.log.gz) |
+| `fix-no-scatter` | [`1`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load1.log.gz) | [`2`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load2.log.gz) | [`3`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load3.log.gz) | [`4`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load4.log.gz) | [`5`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load5.log.gz) | [`6`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load6.log.gz) |
 
 | series | what the script printed | what it recorded |
 |---|---|---|
-| `stock` | [`collider-stock-script.txt`](non-regression/kopernicus/scatter-with-colliders/collider-stock-script.txt) | [`collider-stock-lines.json`](non-regression/kopernicus/scatter-with-colliders/collider-stock-lines.json) |
-| `fix-no-scatter` | [`collider-fix-no-scatter-script.txt`](non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-script.txt) | [`collider-fix-no-scatter-lines.json`](non-regression/kopernicus/scatter-with-colliders/collider-fix-no-scatter-lines.json) |
-| `fix` | [`collider-fix-script.txt`](non-regression/kopernicus/scatter-with-colliders/collider-fix-script.txt) | [`collider-fix-lines.json`](non-regression/kopernicus/scatter-with-colliders/collider-fix-lines.json) |
+| `stock` | [`collider-stock-script.txt`](limits/stock/the-scatter/colliders/collider-stock-script.txt) | [`collider-stock-lines.json`](limits/stock/the-scatter/colliders/collider-stock-lines.json) |
+| `fix-no-scatter` | [`collider-fix-no-scatter-script.txt`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-script.txt) | [`collider-fix-no-scatter-lines.json`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-lines.json) |
 
-Every record of the three series ends on the same line, but for its number:
-
-```
-End of record 2: 173 quads with rocks, 306 holders (0 not built yet); nearest quad 'Kerbin Xn0131000203': 6 rocks, 60 vertices measured, 0 without ground under them, 6 colliders measured
-```
-
-The same nearest quad throughout, carrying the same six objects with a collider — one `boulder` and five
-`cactus` — so they compare one by one from one load to the next, and from one series to another.
+Every record ends on the same line, but for its number: 173 quads with rocks, 306 holders, all built; the nearest quad
+`Kerbin Xn0131000203`, with 6 rocks and 6 colliders measured, one `boulder` and five `cactus`.
 
 ## With Parallax
 
