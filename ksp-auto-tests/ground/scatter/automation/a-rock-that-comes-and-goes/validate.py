@@ -1,15 +1,18 @@
 """Validates the results of "Parallax: a rock that comes and goes" from the Markdown of extract.py alone.
 
-    python extract.py flips-parallax-fix.txt flips-parallax-fix.log.gz > out.md
+    python extract.py flips-parallax-colliders-fix.txt flips-parallax-colliders-fix.log.gz > out.md
     python validate.py out.md --install parallax-colliders-fix
 
---install names the install the run was played in; both claim the limit, Parallax Continued as released:
+--install names the install the run was played in, both saves played in it, Parallax Continued as released:
 
-    parallax-colliders-stock    without this mod: the rock under the kerbal grows at some loads and not at others
-    parallax-colliders-fix      with this mod as installed: the same, this mod alone is not enough
+    parallax-colliders-stock    without this mod: the rock under the kerbal of both saves grows at some loads and not
+                                at others
+    parallax-colliders-fix      with this mod as installed: the rock of rock-flips-mun-bob there at every load (fix);
+                                the rock of rock-flips-nmw still at some loads and not at others: this mod alone is
+                                not enough
 
-Once pull request #175 of Parallax is in a release, the page moves to Checked and the claim with this mod turns round:
-the rock there at every load.
+Once pull request #175 of Parallax is in a release, the page moves to Checked and the claim on rock-flips-nmw with this
+mod turns round: the rock there at every load.
 
 One PASS or FAIL per claim, exit code 0 when every claim passes. Python 3 alone.
 """

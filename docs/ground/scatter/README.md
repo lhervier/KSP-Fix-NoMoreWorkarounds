@@ -152,8 +152,9 @@ not at the next, a kerbal standing on one finding bare ground at some loads. Par
 the quad's vertices from the center of the body, which it takes in single precision from the scene, and stock builds
 those vertices a few centimetres off at every load. This mod, or BurstPQS, takes away the second cause; the first one
 takes a change to Parallax we proposed ([pull request #175](https://github.com/Gameslinx/Parallax-Continued/pull/175),
-not accepted yet). Three saves: one for each cause, and one where this mod alone is not enough; two of them played by a script, 48 loads
-each (without this mod, the rock missing at 21; with it, at 7).
+not accepted yet). Three saves: one for each cause, and one where this mod alone is not enough; two of them played by a script on both
+installs, 48 loads each: `rock-flips-mun-bob` missing at 13 without this mod and at none with it, `rock-flips-nmw`
+missing at 3 without this mod and still at 2 with it.
 
 **→ Full chapter: [Parallax: a rock that comes and goes](limits/parallax/a-rock-that-comes-and-goes.md)**
 

@@ -1,145 +1,289 @@
-===== load 1 =====
-{"t": 72.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 82.3, "source": "colliders", "data": {"parallax": 7}}
-===== load 2 =====
-{"t": 87.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 97.4, "source": "colliders", "data": {"parallax": 7}}
-===== load 3 =====
-{"t": 102.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 112.6, "source": "colliders", "data": {"parallax": 7}}
-===== load 4 =====
-{"t": 117.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 127.7, "source": "colliders", "data": {"parallax": 7}}
-===== load 5 =====
-{"t": 132.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 142.8, "source": "colliders", "data": {"parallax": 7}}
-===== load 6 =====
-{"t": 147.7, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 158.0, "source": "colliders", "data": {"parallax": 7}}
-===== load 7 =====
-{"t": 162.9, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 173.2, "source": "colliders", "data": {"parallax": 7}}
-===== load 8 =====
-{"t": 178.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 188.4, "source": "colliders", "data": {"parallax": 7}}
-===== load 9 =====
-{"t": 193.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 203.6, "source": "colliders", "data": {"parallax": 7}}
-===== load 10 =====
-{"t": 208.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 218.7, "source": "colliders", "data": {"parallax": 7}}
-===== load 11 =====
-{"t": 223.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 233.9, "source": "colliders", "data": {"parallax": 7}}
-===== load 12 =====
-{"t": 238.7, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 249.1, "source": "colliders", "data": {"parallax": 6}}
-===== load 13 =====
-{"t": 254.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 264.4, "source": "colliders", "data": {"parallax": 7}}
-===== load 14 =====
-{"t": 269.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 279.6, "source": "colliders", "data": {"parallax": 7}}
-===== load 15 =====
-{"t": 284.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 294.7, "source": "colliders", "data": {"parallax": 7}}
-===== load 16 =====
-{"t": 299.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 309.9, "source": "colliders", "data": {"parallax": 7}}
-===== load 17 =====
-{"t": 314.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 325.1, "source": "colliders", "data": {"parallax": 7}}
-===== load 18 =====
-{"t": 330.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 340.3, "source": "colliders", "data": {"parallax": 6}}
-===== load 19 =====
-{"t": 345.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 355.5, "source": "colliders", "data": {"parallax": 7}}
-===== load 20 =====
-{"t": 360.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 370.7, "source": "colliders", "data": {"parallax": 7}}
-===== load 21 =====
-{"t": 375.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 385.9, "source": "colliders", "data": {"parallax": 7}}
-===== load 22 =====
-{"t": 390.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 401.1, "source": "colliders", "data": {"parallax": 7}}
-===== load 23 =====
-{"t": 406.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 416.3, "source": "colliders", "data": {"parallax": 7}}
-===== load 24 =====
-{"t": 421.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 431.5, "source": "colliders", "data": {"parallax": 7}}
-===== load 25 =====
-{"t": 436.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 446.7, "source": "colliders", "data": {"parallax": 7}}
-===== load 26 =====
-{"t": 451.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 461.9, "source": "colliders", "data": {"parallax": 7}}
-===== load 27 =====
-{"t": 466.9, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 477.2, "source": "colliders", "data": {"parallax": 7}}
-===== load 28 =====
-{"t": 482.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 492.5, "source": "colliders", "data": {"parallax": 7}}
-===== load 29 =====
-{"t": 497.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 507.7, "source": "colliders", "data": {"parallax": 7}}
-===== load 30 =====
-{"t": 512.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 522.9, "source": "colliders", "data": {"parallax": 7}}
-===== load 31 =====
-{"t": 527.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 538.1, "source": "colliders", "data": {"parallax": 6}}
-===== load 32 =====
-{"t": 542.9, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 553.3, "source": "colliders", "data": {"parallax": 7}}
-===== load 33 =====
-{"t": 558.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 568.5, "source": "colliders", "data": {"parallax": 6}}
-===== load 34 =====
-{"t": 573.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 583.7, "source": "colliders", "data": {"parallax": 7}}
-===== load 35 =====
-{"t": 588.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 598.9, "source": "colliders", "data": {"parallax": 7}}
-===== load 36 =====
-{"t": 603.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 614.1, "source": "colliders", "data": {"parallax": 6}}
-===== load 37 =====
-{"t": 619.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 629.3, "source": "colliders", "data": {"parallax": 7}}
-===== load 38 =====
-{"t": 634.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 644.6, "source": "colliders", "data": {"parallax": 7}}
-===== load 39 =====
-{"t": 649.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 659.7, "source": "colliders", "data": {"parallax": 7}}
-===== load 40 =====
-{"t": 664.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 675.0, "source": "colliders", "data": {"parallax": 7}}
-===== load 41 =====
-{"t": 679.9, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 690.2, "source": "colliders", "data": {"parallax": 7}}
-===== load 42 =====
-{"t": 695.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 705.4, "source": "colliders", "data": {"parallax": 7}}
-===== load 43 =====
-{"t": 710.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 720.6, "source": "colliders", "data": {"parallax": 7}}
-===== load 44 =====
-{"t": 725.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 735.9, "source": "colliders", "data": {"parallax": 6}}
-===== load 45 =====
-{"t": 740.7, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 751.1, "source": "colliders", "data": {"parallax": 7}}
-===== load 46 =====
-{"t": 756.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 766.6, "source": "colliders", "data": {"parallax": 7}}
-===== load 47 =====
-{"t": 771.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 781.8, "source": "colliders", "data": {"parallax": 7}}
-===== load 48 =====
-{"t": 786.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
-{"t": 796.9, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 1 =====
+{"t": 71.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 81.5, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 2 =====
+{"t": 86.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 96.7, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 3 =====
+{"t": 101.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 111.9, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 4 =====
+{"t": 116.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 127.2, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 5 =====
+{"t": 132.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 142.4, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 6 =====
+{"t": 147.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 157.6, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 7 =====
+{"t": 162.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 172.8, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 8 =====
+{"t": 177.7, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 188.0, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 9 =====
+{"t": 192.9, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 203.3, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 10 =====
+{"t": 208.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 218.4, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 11 =====
+{"t": 223.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 233.6, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 12 =====
+{"t": 238.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 248.8, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 13 =====
+{"t": 253.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 264.0, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 14 =====
+{"t": 268.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 279.1, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 15 =====
+{"t": 284.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 294.3, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 16 =====
+{"t": 299.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 309.5, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 17 =====
+{"t": 314.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 324.7, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 18 =====
+{"t": 329.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 339.8, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 19 =====
+{"t": 344.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 355.0, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 20 =====
+{"t": 359.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 370.2, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 21 =====
+{"t": 375.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 385.4, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 22 =====
+{"t": 390.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 400.5, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 23 =====
+{"t": 405.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 415.7, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 24 =====
+{"t": 420.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 430.9, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 25 =====
+{"t": 435.7, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 446.0, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 26 =====
+{"t": 450.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 461.2, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 27 =====
+{"t": 466.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 476.3, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 28 =====
+{"t": 481.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 491.5, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 29 =====
+{"t": 496.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 506.6, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 30 =====
+{"t": 511.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 521.7, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 31 =====
+{"t": 526.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 537.0, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 32 =====
+{"t": 541.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 552.1, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 33 =====
+{"t": 556.9, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 567.3, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 34 =====
+{"t": 572.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 582.5, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 35 =====
+{"t": 587.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 597.6, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 36 =====
+{"t": 602.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 612.9, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 37 =====
+{"t": 617.7, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 628.0, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 38 =====
+{"t": 632.9, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 643.2, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 39 =====
+{"t": 648.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 658.4, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 40 =====
+{"t": 663.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 673.5, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 41 =====
+{"t": 678.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 688.7, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 42 =====
+{"t": 693.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 703.9, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 43 =====
+{"t": 708.7, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 719.1, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 44 =====
+{"t": 723.9, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 734.3, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 45 =====
+{"t": 739.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 749.4, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 46 =====
+{"t": 754.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 764.5, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 47 =====
+{"t": 769.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 779.7, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-mun-bob load 48 =====
+{"t": 784.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-mun-bob"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 794.9, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-nmw load 1 =====
+{"t": 799.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 810.1, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 2 =====
+{"t": 815.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 825.3, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 3 =====
+{"t": 830.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 840.5, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 4 =====
+{"t": 845.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 855.7, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 5 =====
+{"t": 860.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 870.9, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 6 =====
+{"t": 875.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 886.1, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-nmw load 7 =====
+{"t": 891.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 901.4, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 8 =====
+{"t": 906.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 916.6, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 9 =====
+{"t": 921.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 931.8, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 10 =====
+{"t": 936.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 947.0, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 11 =====
+{"t": 951.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 962.2, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 12 =====
+{"t": 967.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 977.4, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 13 =====
+{"t": 982.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 992.6, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 14 =====
+{"t": 997.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1007.8, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 15 =====
+{"t": 1012.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1022.9, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 16 =====
+{"t": 1027.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1038.1, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 17 =====
+{"t": 1043.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1053.3, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 18 =====
+{"t": 1058.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1068.5, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 19 =====
+{"t": 1073.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1083.8, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 20 =====
+{"t": 1088.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1098.9, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 21 =====
+{"t": 1103.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1114.2, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 22 =====
+{"t": 1119.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1129.3, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 23 =====
+{"t": 1134.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1144.6, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 24 =====
+{"t": 1149.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1159.7, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 25 =====
+{"t": 1164.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1174.9, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 26 =====
+{"t": 1179.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1190.2, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 27 =====
+{"t": 1195.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1205.4, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 28 =====
+{"t": 1210.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1220.6, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 29 =====
+{"t": 1225.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1235.8, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 30 =====
+{"t": 1240.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1250.9, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 31 =====
+{"t": 1255.7, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1266.1, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 32 =====
+{"t": 1271.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1281.3, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 33 =====
+{"t": 1286.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1296.5, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 34 =====
+{"t": 1301.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1311.8, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 35 =====
+{"t": 1316.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1327.0, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 36 =====
+{"t": 1331.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1342.2, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 37 =====
+{"t": 1347.0, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1357.3, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 38 =====
+{"t": 1362.2, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1372.5, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 39 =====
+{"t": 1377.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1387.7, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 40 =====
+{"t": 1392.6, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1403.0, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 41 =====
+{"t": 1407.8, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1418.2, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 42 =====
+{"t": 1423.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1433.4, "source": "colliders", "data": {"parallax": 6}}
+===== rock-flips-nmw load 43 =====
+{"t": 1438.3, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1448.6, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 44 =====
+{"t": 1453.5, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1463.8, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 45 =====
+{"t": 1468.7, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1479.0, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 46 =====
+{"t": 1483.9, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1494.3, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 47 =====
+{"t": 1499.1, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1509.5, "source": "colliders", "data": {"parallax": 7}}
+===== rock-flips-nmw load 48 =====
+{"t": 1514.4, "source": "load_save", "args": {"folder": "scatter-kopernicus", "save": "rock-flips-nmw"}, "data": {"vessel": "Bob Kerman", "situation": "LANDED"}}
+{"t": 1524.7, "source": "colliders", "data": {"parallax": 7}}
 ===== end =====

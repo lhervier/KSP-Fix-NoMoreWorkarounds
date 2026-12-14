@@ -200,15 +200,16 @@ requires, Deferred and Shabby (this mod as well for the third save). In
 - `rock-flips-nmw.sfs.zip` — Bob Kerman on EVA standing on a rock of the Mun that still comes and goes with this mod
   and Parallax 1.1.2, and stays with this mod and pull request #175.
 
-The script, [`automation/a-rock-that-comes-and-goes/`](automation/a-rock-that-comes-and-goes), plays two installs:
+The script, [`automation/a-rock-that-comes-and-goes/`](automation/a-rock-that-comes-and-goes), plays two installs,
 `parallax-colliders-stock` (the mods of `parallax-stock` and
-[KSP Diag - Colliders](https://github.com/lhervier/KSP-Diag-Colliders)) loads `rock-flips-mun-bob`,
-`parallax-colliders-fix` (the same, with this mod) loads `rock-flips-nmw`; 48 loads each, nothing played in between,
-and after each the colliders of Parallax near Bob counted once the count holds for 10 s. `rock-flips-stock-ground` is
+[KSP Diag - Colliders](https://github.com/lhervier/KSP-Diag-Colliders)) and `parallax-colliders-fix` (the same, with
+this mod); each loads `rock-flips-mun-bob` 48 times, then `rock-flips-nmw` 48 times, in the same session, nothing
+played in between, and after each load the colliders of Parallax near Bob counted once the count holds for 10 s. `rock-flips-stock-ground` is
 not played: its rock grows only with pull request #175. It follows the model of the pages above, its saves put into
-the game `scatter-kopernicus` by `automation/_setup/setup.py`. It claims the limit for both installs: the rock under Bob there at some loads and missing at others. Once pull request
-#175 is in a release of Parallax, the claim with this mod turns round (the rock there at every load) and the page moves
-to Checked. The files of the run, next to the saves:
+the game `scatter-kopernicus` by `automation/_setup/setup.py`. It claims, without this mod, the rock of both saves there at some loads and missing at others; with this mod, the rock
+of `rock-flips-mun-bob` there at every load (fix), and the rock of `rock-flips-nmw` still missing at some loads: the
+limit. Once pull request #175 is in a release of Parallax, that last claim turns round (the rock there at every load)
+and the page moves to Checked. The files of the run, next to the saves:
 
 | install | raw log | `KSP.log` |
 |---|---|---|

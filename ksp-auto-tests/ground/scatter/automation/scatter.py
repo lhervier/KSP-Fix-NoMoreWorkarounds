@@ -101,12 +101,17 @@ def limit(mod, page, save):
 
 
 # The limit "Parallax: a rock that comes and goes": a kerbal standing on a rock of Parallax on the Mun, loaded again
-# and again with nothing played in between; at some loads the rock does not grow. Without this mod, rock-flips-mun-bob
-# shows it; with this mod, rock-flips-nmw: Parallax computes in float the direction its noise is drawn from, which this
-# mod cannot fix (pull request #175 of Parallax does). The third save of the page, rock-flips-stock-ground, is not
-# played: its rock grows only with that pull request, which no release of Parallax holds yet.
+# and again with nothing played in between; at some loads the rock does not grow. Each install plays both saves, one
+# after the other in the same session: rock-flips-mun-bob, whose rock this mod holds, and rock-flips-nmw, whose rock
+# still comes and goes with this mod (Parallax computes in float the direction its noise is drawn from, which pull
+# request #175 of Parallax fixes, not this mod). The third save of the page, rock-flips-stock-ground, is not played:
+# its rock grows only with that pull request, which no release of Parallax holds yet.
 FLIPS = "a-rock-that-comes-and-goes"
-FLIPS_SAVES = {"parallax-colliders-stock": "rock-flips-mun-bob", "parallax-colliders-fix": "rock-flips-nmw"}
+FLIPS_SAVES = ["rock-flips-mun-bob", "rock-flips-nmw"]
+# What each save shows with this mod: True when its rock is there at every load (this mod fixes it), False when it
+# still comes and goes (the limit). Without this mod, the rock of both comes and goes. Once pull request #175 is in a
+# release of Parallax, rock-flips-nmw turns round too.
+FLIPS_FIXED = {"rock-flips-mun-bob": True, "rock-flips-nmw": False}
 FLIPS_LOADS = 48
 # Parallax places its objects, then gives the nearest their colliders, over the first seconds after a load: the count
 # is read once it has not changed for that long.
@@ -119,7 +124,7 @@ PROVIDED = {GAME: [checking("loading", s) for s in LOADING_SAVES] +
                   [non_regression("stock", HOLDERS, HOLDERS_SAVE)],
             KOPERNICUS_GAME: [non_regression("kopernicus", COLLIDERS, COLLIDERS_SAVE),
                               checking(ROCK, ROCK_SAVE)] +
-                             [limit("parallax", FLIPS, s) for s in FLIPS_SAVES.values()]}
+                             [limit("parallax", FLIPS, s) for s in FLIPS_SAVES]}
 # The saves each page loads, by install.
 SAVES = {"loading": {i: list(LOADING_SAVES) for i in STOCK_INSTALLS},
          "driving": {i: [DRIVING_SAVE] for i in STOCK_INSTALLS},
@@ -127,7 +132,7 @@ SAVES = {"loading": {i: list(LOADING_SAVES) for i in STOCK_INSTALLS},
          HOLDERS: {i: [HOLDERS_SAVE] for i in STOCK_INSTALLS},
          COLLIDERS: {i: [COLLIDERS_SAVE] for i in KOPERNICUS_INSTALLS},
          ROCK: {i: [ROCK_SAVE] for i in PARALLAX_INSTALLS},
-         FLIPS: {i: [s] for i, s in FLIPS_SAVES.items()}}
+         FLIPS: {i: list(FLIPS_SAVES) for i in PARALLAX_COLLIDERS_INSTALLS}}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES)
 
@@ -1091,27 +1096,29 @@ def settled_colliders(seconds, most=120):
     raise SystemExit("the colliders of Parallax kept changing for %d s" % most)
 
 
-def play_flips(options, save):
-    """Plays the protocol of "Parallax: a rock that comes and goes": loads the save --loads times, nothing played in
-    between; after each load, waits until the count of the colliders of Parallax near the kerbal has not changed for
-    --settle seconds, and writes it. One section per load, "load <n>". It never saves the game."""
+def play_flips(options, saves):
+    """Plays the protocol of "Parallax: a rock that comes and goes": loads each save --loads times, one save after
+    the other in the same session, nothing played in between; after each load, waits until the count of the colliders
+    of Parallax near the kerbal has not changed for --settle seconds, and writes it. One section per load,
+    "<save> load <n>". It never saves the game."""
     ksptest.begin(options)
     folder = GROUP.folder(options)
     ksptest.open_game(folder)
-    for load in range(1, options.loads + 1):
-        ksptest.section("load %d" % load)
-        state = ksptest.call("load_save", folder=folder, save=save)
-        vessel = state["vessel"]
-        ksptest.entry("load_save", {"vessel": vessel["name"], "situation": vessel["situation"]},
-                      {"folder": folder, "save": save})
-        ksptest.entry("colliders", {"parallax": settled_colliders(options.settle)})
+    for save in saves:
+        for load in range(1, options.loads + 1):
+            ksptest.section("%s load %d" % (save, load))
+            state = ksptest.call("load_save", folder=folder, save=save)
+            vessel = state["vessel"]
+            ksptest.entry("load_save", {"vessel": vessel["name"], "situation": vessel["situation"]},
+                          {"folder": folder, "save": save})
+            ksptest.entry("colliders", {"parallax": settled_colliders(options.settle)})
     ksptest.finish(options)
 
 
-def flip_loads(raw):
-    """The loads of a raw log of the page: [(load, vessel, situation, colliders of Parallax or None)]."""
+def flip_loads(raw, save):
+    """The loads of one save in a raw log of the page: [(load, vessel, situation, colliders of Parallax or None)]."""
     found = []
-    for match, entries in sections(raw, r"^load (\d+)$"):
+    for match, entries in sections(raw, r"^%s load (\d+)$" % re.escape(save)):
         state = next((e["data"] for e in entries if e["source"] == "load_save"), {})
         count = next((e["data"]["parallax"] for e in entries if e["source"] == "colliders"), None)
         found.append((int(match.group(1)), state.get("vessel"), state.get("situation"), count))
@@ -1124,32 +1131,38 @@ TERRAIN_INSTALLED = r"\[NMW/Terrain\] Terrain fix installed"
 
 
 def extract_flips(raw, log):
-    """The page "Parallax: a rock that comes and goes": the colliders of Parallax near the kerbal load by load, the
-    rock there when they are as many as at most, missing when one or more fewer; then what KSP.log says and the
-    versions."""
-    loads = flip_loads(raw)
-    counts = [c for _, _, _, c in loads if c is not None]
-    most = max(counts) if counts else None
-    missing = [l for l, _, _, c in loads if c is not None and c < most]
-    print("## Over the loads")
-    print()
-    print(ksptest.table(["loads", "colliders of Parallax, at most", "loads with the rock", "loads without it",
-                         "missing at loads"],
-                        [[len(loads), most if most is not None else "none", len(counts) - len(missing), len(missing),
-                          ", ".join(map(str, missing)) or "none"]]))
-    print()
-    print("## Load by load")
-    print()
-    print(ksptest.table(["load", "colliders of Parallax", "the rock"],
-                        [[l, "none" if c is None else c,
-                          "none" if c is None else ("missing" if c < most else "there")] for l, _, _, c in loads]))
-    print()
+    """The page "Parallax: a rock that comes and goes", save by save: the colliders of Parallax near the kerbal load by
+    load, the rock there when they are as many as at most for that save, missing when one or more fewer; then what
+    KSP.log says and the versions. The titles of the tables name the save, which validate.py reads."""
+    every = []
+    for save in FLIPS_SAVES:
+        loads = flip_loads(raw, save)
+        every += [(save, l, v, st) for l, v, st, _ in loads]
+        counts = [c for _, _, _, c in loads if c is not None]
+        most = max(counts) if counts else None
+        missing = [l for l, _, _, c in loads if c is not None and c < most]
+        print("## %s" % save)
+        print()
+        print("### Over the loads: %s" % save)
+        print()
+        print(ksptest.table(["loads", "colliders of Parallax, at most", "loads with the rock", "loads without it",
+                             "missing at loads"],
+                            [[len(loads), most if most is not None else "none", len(counts) - len(missing),
+                              len(missing), ", ".join(map(str, missing)) or "none"]]))
+        print()
+        print("### Load by load: %s" % save)
+        print()
+        print(ksptest.table(["load", "colliders of Parallax", "the rock"],
+                            [[l, "none" if c is None else c,
+                              "none" if c is None else ("missing" if c < most else "there")]
+                             for l, _, _, c in loads]))
+        print()
     print("## Non-regression only")
     print()
     print("### Loads")
     print()
-    print(ksptest.table(["load", "vessel", "situation"],
-                        [[l, v or "none", s or "none"] for l, v, s, _ in loads]))
+    print(ksptest.table(["save", "load", "vessel", "situation"],
+                        [[sv, l, v or "none", st or "none"] for sv, l, v, st in every]))
     print()
     print("### KSP.log")
     print()
@@ -1164,9 +1177,11 @@ def extract_flips(raw, log):
 
 
 def validate_flips(tables, install, checks):
-    """The claims of "Parallax: a rock that comes and goes", from the Markdown of its extraction. Both installs claim
-    the same: the rock under the kerbal there at some loads and missing at others; with this mod too, which is the
-    limit. Nothing is marked (fix): this mod promises nothing here."""
+    """The claims of "Parallax: a rock that comes and goes", from the Markdown of its extraction, save by save. Without
+    this mod, the rock of both saves grows at some loads and not at others. With this mod, the rock of
+    rock-flips-mun-bob is there at every load, marked (fix): what this mod promises; the rock of rock-flips-nmw still
+    comes and goes, the limit: this mod alone is not enough. Once pull request #175 is in a release of Parallax, that
+    last claim turns round."""
     fixed = not install.endswith("stock")
     versions = {row["assembly"]: row["version"] for row in tables.get("Versions", [[]])[0]}
     for name in ("ParallaxContinued", "Kopernicus", "KSPDiagColliders"):
@@ -1177,20 +1192,30 @@ def validate_flips(tables, install, checks):
     checks.check("KSP.log: Terrain fix installed %s time(s): this mod %s" % (wanted, "there" if fixed else "absent"),
                  log.get("Terrain installed") == wanted, detail=log.get("Terrain installed", "not read"))
     loads = tables.get("Loads", [[]])[0]
-    checks.check("%d loads, KSP.log saying the same" % FLIPS_LOADS,
-                 len(loads) == FLIPS_LOADS and log.get("initializing flight mode") == str(FLIPS_LOADS),
-                 detail="%d loads read, %s in KSP.log" % (len(loads), log.get("initializing flight mode", "none")))
+    total = FLIPS_LOADS * len(FLIPS_SAVES)
+    checks.check("%d loads of each save, KSP.log saying %d in all" % (FLIPS_LOADS, total),
+                 all(len([r for r in loads if r["save"] == s]) == FLIPS_LOADS for s in FLIPS_SAVES)
+                 and log.get("initializing flight mode") == str(total),
+                 detail="%s, %s in KSP.log" % (", ".join("%s %d" % (s, len([r for r in loads if r["save"] == s]))
+                                                         for s in FLIPS_SAVES),
+                                               log.get("initializing flight mode", "none")))
     kerbal = [r for r in loads if r["situation"] == "LANDED" and r["vessel"].endswith("Kerman")]
     checks.check("the kerbal is the active craft, landed, at every load", bool(loads) and len(kerbal) == len(loads),
                  detail="%d of %d" % (len(kerbal), len(loads)))
-    over, = tables.get("Over the loads", [[{}]])[0] or [{}]
-    there = ksptest.number(over.get("loads with the rock"))
-    missing = ksptest.number(over.get("loads without it"))
-    checks.check("the colliders of Parallax read at every load",
-                 there is not None and missing is not None and there + missing == FLIPS_LOADS,
-                 detail="%s with the rock, %s without" % (over.get("loads with the rock", "none"),
-                                                         over.get("loads without it", "none")))
-    checks.check("the rock under the kerbal grows at some loads", bool(there),
-                 detail="%s of %d" % (over.get("loads with the rock", "none"), FLIPS_LOADS))
-    checks.check("and is missing at others%s" % (": this mod alone is not enough" if fixed else ""), bool(missing),
-                 detail="missing at loads %s" % over.get("missing at loads", "none"))
+    for save in FLIPS_SAVES:
+        over, = tables.get("Over the loads: %s" % save, [[{}]])[0] or [{}]
+        there = ksptest.number(over.get("loads with the rock"))
+        missing = ksptest.number(over.get("loads without it"))
+        read = there is not None and missing is not None and there + missing == FLIPS_LOADS
+        checks.check("%s: the colliders of Parallax read at every load" % save, read,
+                     detail="%s with the rock, %s without" % (over.get("loads with the rock", "none"),
+                                                             over.get("loads without it", "none")))
+        detail = "missing at loads %s" % over.get("missing at loads", "none")
+        if fixed and FLIPS_FIXED[save]:
+            checks.check("%s: the rock under the kerbal is there at every load" % save, read and missing == 0,
+                         fix=True, detail=detail)
+            continue
+        checks.check("%s: the rock under the kerbal grows at some loads" % save, bool(there),
+                     detail="%s of %d" % (over.get("loads with the rock", "none"), FLIPS_LOADS))
+        checks.check("%s: and is missing at others%s" % (save, ": this mod alone is not enough" if fixed else ""),
+                     bool(missing), detail=detail)
