@@ -45,4 +45,4 @@ the script of the page says when.
 still places through the sphere, rounded at planet scale: the rocks, grass and trees move against the ground BurstPQS
 holds. This mod's scatter fix hangs them on their quads.
 
-**→ Full chapter: [BurstPQS: the scatter](../../../scatter/limits/burst-pqs/the-scatter.md)**
+**→ Full chapter: [Checking the scatter: under BurstPQS](../../../scatter/checking/burst-pqs.md)**

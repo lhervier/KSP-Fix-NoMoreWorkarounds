@@ -220,7 +220,7 @@ BurstPQS ([in flight](../../checking/flight.md#what-the-measurements-say)).
 
 BurstPQS does not touch the statics, and lets stock spawn the scatter: this mod's fixes of the statics and of the
 scatter still correct them, see [BurstPQS: the campaigns, the statics](../../../statics/non-regression/burst-pqs/the-campaigns.md)
-and [BurstPQS: the scatter](../../../scatter/limits/burst-pqs/the-scatter.md). Nothing to play for the anchor: the
+and [Checking the scatter: under BurstPQS](../../../scatter/checking/burst-pqs.md). Nothing to play for the anchor: the
 three stock behaviours this mod's anchor fix corrects lie in the anchor's part and in the loading of a vessel, and
 BurstPQS has no code for either.
 

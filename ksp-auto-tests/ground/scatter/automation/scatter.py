@@ -1,14 +1,15 @@
 """What the scripts of "Checking the scatter" share, on top of ksptest.py: the installs, the game and its saves, the
-protocols played with KSP Diag - Scatter, and the tables of the checked pages, three on stock and "A rock of Parallax"
-under Parallax Continued, of the non-regression tests, "The scatter holders" and "A cactus across a move of the world"
+protocols played with KSP Diag - Scatter, and the tables of the checked pages, three on stock, "A rock of Parallax"
+under Parallax Continued and "Under BurstPQS" (the loading and driving protocols again), of the non-regression tests, "The scatter holders" and "A cactus across a move of the world"
 on stock and "Scatter with colliders" under Kopernicus, and of the limit "Parallax: a rock that comes and goes".
 
 Two installs, one game: stock (without this mod) and fix (with it, as installed), both playing the sandbox game
 scatter. Under Kopernicus, two more: kopernicus-stock and kopernicus-fix, with Kopernicus and the patch that gives the
 stock scatter colliders, playing the sandbox game scatter-kopernicus; under Parallax Continued, which requires
 Kopernicus, two more, parallax-stock and parallax-fix, playing the same game, and the same again with KSP Diag -
-Colliders for the limit, parallax-colliders-stock and parallax-colliders-fix. This mod is checked whole: no install
-turns its scatter fix off.
+Colliders for the limit, parallax-colliders-stock and parallax-colliders-fix; under BurstPQS, which requires Kopernicus
+too, burstpqs-stock (BurstPQS without this mod) and burstpqs-fix, playing the same game. This mod is checked whole: no
+install turns its scatter fix off.
 
 KSP Diag - Scatter lists the objects of scatter nearest to the craft, each read at its root point, where the origin of
 its model is drawn: its distance to the centre of the body (RootMm), that of the ground right under it (GroundMm), and
@@ -43,17 +44,20 @@ INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
             "kopernicus-stock": "mods-kopernicus-stock.txt", "kopernicus-fix": "mods-kopernicus-fix.txt",
             "parallax-stock": "mods-parallax-stock.txt", "parallax-fix": "mods-parallax-fix.txt",
             "parallax-colliders-stock": "mods-parallax-colliders-stock.txt",
-            "parallax-colliders-fix": "mods-parallax-colliders-fix.txt"}
+            "parallax-colliders-fix": "mods-parallax-colliders-fix.txt",
+            "burstpqs-stock": "mods-burstpqs-stock.txt", "burstpqs-fix": "mods-burstpqs-fix.txt"}
 STOCK_INSTALLS = ["stock", "fix"]
 KOPERNICUS_INSTALLS = ["kopernicus-stock", "kopernicus-fix"]
 PARALLAX_INSTALLS = ["parallax-stock", "parallax-fix"]
 PARALLAX_COLLIDERS_INSTALLS = ["parallax-colliders-stock", "parallax-colliders-fix"]
+BURSTPQS_INSTALLS = ["burstpqs-stock", "burstpqs-fix"]
 GAME = "scatter"
-# A game of its own under Kopernicus, which writes its own scenario into the saves it plays; Parallax, which requires
-# Kopernicus, plays it too.
+# A game of its own under Kopernicus, which writes its own scenario into the saves it plays; Parallax and BurstPQS,
+# which require Kopernicus, play it too.
 KOPERNICUS_GAME = "scatter-kopernicus"
 GAMES = dict([(i, GAME) for i in STOCK_INSTALLS] +
-             [(i, KOPERNICUS_GAME) for i in KOPERNICUS_INSTALLS + PARALLAX_INSTALLS + PARALLAX_COLLIDERS_INSTALLS])
+             [(i, KOPERNICUS_GAME) for i in KOPERNICUS_INSTALLS + PARALLAX_INSTALLS + PARALLAX_COLLIDERS_INSTALLS +
+              BURSTPQS_INSTALLS])
 
 
 def checking(page, save):
@@ -129,6 +133,17 @@ FLIPS_LOADS = 48
 # is read once it has not changed for that long.
 FLIPS_SETTLE_S = 10
 
+# The checked page under BurstPQS "Checking the scatter: under BurstPQS": the protocols of loading and driving, each
+# its folder of automation/, BurstPQS installed, on copies of the saves of their pages under other names (the game
+# scatter-kopernicus holds the copies only: Kopernicus writes its scenario into the saves it plays). Not the flight
+# protocol: above 500 m/s of surface speed, BurstPQS builds the terrain one level short of its finest
+# (PrepareSubdivisionTargetsJob.DropLevelSpeed), and the Mun grows its rocks only on that level; the pod of the
+# flight page, at 554 m/s, has no scatter around it once the quads of the scene's opening are gone.
+BURSTPQS = "burst-pqs"
+BURSTPQS_LOADING, BURSTPQS_DRIVING = (BURSTPQS + "-" + p for p in ("loading", "driving"))
+BURSTPQS_LOADING_SAVES = ["scatter-%s-loading-%s" % (BURSTPQS, s) for s in LOADING]
+BURSTPQS_DRIVING_SAVE = "scatter-%s-driving-kerbin" % BURSTPQS
+
 
 # The saves no script makes; the first is a sandbox save, the persistent.sfs of the game is made from it.
 PROVIDED = {GAME: [checking("loading", s) for s in LOADING_SAVES] +
@@ -136,7 +151,9 @@ PROVIDED = {GAME: [checking("loading", s) for s in LOADING_SAVES] +
                   [non_regression("stock", HOLDERS, HOLDERS_SAVE), non_regression("stock", CACTUS, CACTUS_SAVE)],
             KOPERNICUS_GAME: [non_regression("kopernicus", COLLIDERS, COLLIDERS_SAVE),
                               checking(ROCK, ROCK_SAVE)] +
-                             [limit("parallax", FLIPS, s) for s in FLIPS_SAVES]}
+                             [limit("parallax", FLIPS, s) for s in FLIPS_SAVES] +
+                             [checking(BURSTPQS, s) for s in
+                              BURSTPQS_LOADING_SAVES + [BURSTPQS_DRIVING_SAVE]]}
 # The saves each page loads, by install.
 SAVES = {"loading": {i: list(LOADING_SAVES) for i in STOCK_INSTALLS},
          "driving": {i: [DRIVING_SAVE] for i in STOCK_INSTALLS},
@@ -145,7 +162,9 @@ SAVES = {"loading": {i: list(LOADING_SAVES) for i in STOCK_INSTALLS},
          CACTUS: {i: [CACTUS_SAVE] for i in STOCK_INSTALLS},
          COLLIDERS: {i: [COLLIDERS_SAVE] for i in KOPERNICUS_INSTALLS},
          ROCK: {i: [ROCK_SAVE] for i in PARALLAX_INSTALLS},
-         FLIPS: {i: list(FLIPS_SAVES) for i in PARALLAX_COLLIDERS_INSTALLS}}
+         FLIPS: {i: list(FLIPS_SAVES) for i in PARALLAX_COLLIDERS_INSTALLS},
+         BURSTPQS_LOADING: {i: list(BURSTPQS_LOADING_SAVES) for i in BURSTPQS_INSTALLS},
+         BURSTPQS_DRIVING: {i: [BURSTPQS_DRIVING_SAVE] for i in BURSTPQS_INSTALLS}}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, games=GAMES)
 
@@ -421,8 +440,8 @@ def object_name(name):
     return "none" if name is None else "`%s`" % name
 
 
-def versions_table(log):
-    names = ["KSPFixNoMoreWorkarounds", "KSPDiagScatter", "KSPUtilMCPServer"]
+def versions_table(log, more=()):
+    names = ["KSPFixNoMoreWorkarounds", "KSPDiagScatter", "KSPUtilMCPServer"] + list(more)
     found = ksptest.log_versions(log, names)
     return ksptest.table(["assembly", "version"], [[n, v or "none"] for n, v in found.items()])
 
@@ -433,25 +452,84 @@ SCATTER_DRAWN = r"\[NMW/Scatter\] .*: scatter drawn from its terrain quads"
 SCATTER_WARNING = r"^\[(WRN|ERR|EXC) [^\]]*\] \[NMW/Scatter\]"
 
 
-def non_regression_tail(log):
-    """The end of the section for the non-regression tests every page shares: KSP.log and the versions."""
+def non_regression_tail(log, burstpqs=False):
+    """The end of the section for the non-regression tests every page shares: KSP.log and the versions. Under BurstPQS
+    (burstpqs), also what BurstPQS and this mod write of the terrain of Kerbin and the Mun, and the versions of
+    BurstPQS and what it requires."""
+    rows = [["Scatter installed", len(ksptest.log_lines(log, SCATTER_INSTALLED))],
+            ["scatter drawn from its terrain quads", len(ksptest.log_lines(log, SCATTER_DRAWN))],
+            ["Scatter warnings and errors", len(ksptest.log_lines(log, SCATTER_WARNING))]]
+    if burstpqs:
+        rows += [[line, len(ksptest.log_lines(log, pattern))] for line, pattern in burstpqs_log()]
     print("### KSP.log")
     print()
-    print(ksptest.table(["line", "count"], [
-        ["Scatter installed", len(ksptest.log_lines(log, SCATTER_INSTALLED))],
-        ["scatter drawn from its terrain quads", len(ksptest.log_lines(log, SCATTER_DRAWN))],
-        ["Scatter warnings and errors", len(ksptest.log_lines(log, SCATTER_WARNING))]]))
+    print(ksptest.table(["line", "count"], rows))
     print()
     print("### Versions")
     print()
-    print(versions_table(log))
+    print(versions_table(log, BURSTPQS_VERSIONS if burstpqs else ()))
+
+
+# --- Under BurstPQS ---------------------------------------------------------------------------------------------------
+
+# BurstPQS and what it requires, by the name of their assembly in KSP.log: Kopernicus, and KSPBurst with its compiler.
+BURSTPQS_VERSIONS = ["BurstPQS", "KSPBurst", "Kopernicus", "ModularFlightIntegrator", "KSPTextureLoader"]
+# The bodies the protocols play: by the name of their sphere, which BurstPQS writes and this mod too.
+BURSTPQS_BODIES = ["Kerbin", "Mun"]
+
+
+def burstpqs_log():
+    """What BurstPQS and this mod write in KSP.log of the terrain of each body played, once per body: [(line,
+    pattern)]. BurstPQS writes whether it builds a body or gives it back to stock; this mod, whether it leaves a body
+    to BurstPQS (its terrain placed by BurstPQS, and the holders of the scatter hung from their quads wherever the
+    quads hang)."""
+    found = []
+    for body in BURSTPQS_BODIES:
+        found += [("BurstPQS builds %s" % body, r"\[BurstPQS\] BatchPQS enabled for surface %s\b" % body),
+                  ("BurstPQS gives %s back to stock" % body,
+                   r"\[BurstPQS\] BatchPQS not supported for surface %s\. Falling back" % body),
+                  ("%s left to BurstPQS by this mod" % body,
+                   r"\[NMW/BurstPQSCompat\] %s: terrain placed by BurstPQS" % body)]
+    return found
+
+
+def check_burstpqs(checks, tables, bodies, fixed):
+    """The claims every page under BurstPQS checks on the KSP.log of its run, from the Markdown of its extraction:
+    BurstPQS loaded, building each body of bodies (those its protocol plays); this mod's scatter fix installed with it
+    (fixed) and not without, with no warning nor error; with it, each body left to BurstPQS, and the scatter drawn
+    from its quads."""
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    versions = {row["assembly"]: row["version"] for row in tables.get("Versions", [[]])[0]}
+
+    def count(line):
+        return ksptest.number(log.get(line)) or 0
+
+    checks.check("KSP.log: BurstPQS loaded", versions.get("BurstPQS", "none") != "none",
+                 detail="BurstPQS %s, KSPBurst %s, Kopernicus %s" % tuple(
+                     versions.get(n, "not read") for n in ("BurstPQS", "KSPBurst", "Kopernicus")))
+    for body in bodies:
+        builds, back = count("BurstPQS builds %s" % body), count("BurstPQS gives %s back to stock" % body)
+        checks.check("KSP.log: BurstPQS builds %s" % body, builds and not back,
+                     detail="built %d, given back %d" % (builds, back))
+    wanted = 1 if fixed else 0
+    checks.check("KSP.log: Scatter fix installed %d time(s)" % wanted, count("Scatter installed") == wanted,
+                 fix=fixed, detail=log.get("Scatter installed", "not read"))
+    checks.check("KSP.log: no warning or error of the Scatter fix", log.get("Scatter warnings and errors") == "0",
+                 detail=log.get("Scatter warnings and errors", "not read"))
+    if fixed:
+        left = {b: count("%s left to BurstPQS by this mod" % b) for b in bodies}
+        checks.check("KSP.log: this mod leaves %s to BurstPQS" % " and ".join(bodies), all(left.values()), fix=True,
+                     detail=", ".join("%s %d" % i for i in left.items()))
+        drawn = count("scatter drawn from its terrain quads")
+        checks.check("KSP.log: the scatter drawn from its terrain quads", drawn >= 1, fix=True,
+                     detail="%d bodies" % drawn)
 
 
 # --- The loading page --------------------------------------------------------------------------------------------
 
-def extract_loads(raw, log):
+def extract_loads(raw, log, burstpqs=False):
     """The loading page: for each series, the line recorded after each load, then the range of each column over the
-    loads; and which object was pinned."""
+    loads; and which object was pinned. Under BurstPQS (burstpqs), the same, with what non_regression_tail adds."""
     by_series = {}
     for match, entries in sections(raw, r"^(\S+) load (\d+)$"):
         lines = lines_of(entries)
@@ -493,7 +571,7 @@ def extract_loads(raw, log):
     print(ksptest.table(["series", "loads", "lines recorded"],
                         [[s, len(by_series[s]), sum(1 for l in by_series[s] if l)] for s in series]))
     print()
-    non_regression_tail(log)
+    non_regression_tail(log, burstpqs)
 
 
 # --- The driving page --------------------------------------------------------------------------------------------
@@ -504,9 +582,9 @@ def change(a, b, key):
     return b[key] - a[key]
 
 
-def extract_moves(raw, log):
+def extract_moves(raw, log, burstpqs=False):
     """The driving page: for each load, how the pinned object moved across the move of the origin of the world, and
-    between the record after it and the one as far on again, with no move."""
+    between the record after it and the one as far on again, with no move. burstpqs: as extract_loads."""
     stops = {}
     for match, entries in sections(raw, r"^load (\d+) (before|after|again)$"):
         lines = lines_of(entries)
@@ -542,7 +620,7 @@ def extract_moves(raw, log):
                           object_name(stops[(load, tag)][0]["Scatter"] if stops[(load, tag)][0] else None)]
                          for load in loads for tag in ("before", "after", "again") if (load, tag) in stops]))
     print()
-    non_regression_tail(log)
+    non_regression_tail(log, burstpqs)
 
 
 # --- The flight page ---------------------------------------------------------------------------------------------

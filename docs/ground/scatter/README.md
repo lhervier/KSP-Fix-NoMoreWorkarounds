@@ -93,6 +93,20 @@ Parallax, and this mod corrects it by building the quad at the same place.
 
   **→ Full chapter: [Checking the scatter: a rock of Parallax](checking/parallax-rocks.md)**
 
+### BurstPQS
+
+Not the same install: [BurstPQS](https://github.com/Phantomical/BurstPQS) 1.0.36 and what it requires (Kopernicus
+1.0.257 among them), on top of the one above. BurstPQS places the ground in double, but lets stock spawn the scatter, and
+stock still places each scatter holder through the sphere, rounded at planet scale: with BurstPQS alone, the rocks,
+grass and trees move against a ground that no longer does. This mod hangs every holder on its quad, including the
+quads BurstPQS builds as a scene opens.
+
+- **Loading and driving under BurstPQS**: with BurstPQS alone, a tuft of grass of Kerbin comes back 141 mm apart
+  against its ground from one load to the next, a rock of the Mun 15 mm, and the grass jumps against the ground by up
+  to 22.5 mm as the world moves; with this mod, within 0.05 mm.
+
+  **→ Full chapter: [Checking the scatter: under BurstPQS](checking/burst-pqs.md)**
+
 ## Non-regression tests
 
 What works without this fix still works with it, one mod at a time: played in game with this fix, and
@@ -130,16 +144,6 @@ this mod, from −0.015 to +0.029 mm with it.
 ## Limits and solutions
 
 What this fix makes worse, or would break without a patch of its own, with the solution to each.
-
-### BurstPQS
-
-**The scatter: a problem this mod fixes, the scatter fix on by default.**
-[BurstPQS](https://github.com/Phantomical/BurstPQS) places the ground in double, but lets stock spawn the
-scatter, and stock still places each scatter holder through the sphere, rounded at planet scale. Without a
-support of its own, the scatter fix would miss the holders built as a scene opens: it hangs every holder
-there.
-
-**→ Full chapter: [BurstPQS: the scatter](limits/burst-pqs/the-scatter.md)**
 
 ### Parallax
 

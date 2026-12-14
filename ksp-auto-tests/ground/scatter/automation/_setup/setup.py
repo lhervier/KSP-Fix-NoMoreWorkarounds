@@ -9,7 +9,9 @@ driving page), scatter-flight (the flight page), scatter-the-scatter-holders (Th
 scatter-a-cactus-across-a-move (A cactus across a move of the world); and the game
 scatter-kopernicus, played under Kopernicus and under Parallax Continued, with scatter-scatter-with-colliders
 (Scatter with colliders), its persistent.sfs from it, scatter-parallax-rocks (the page of a rock of Parallax),
-and rock-flips-mun-bob and rock-flips-nmw (the limit: a rock of Parallax that comes and goes). A
+rock-flips-mun-bob and rock-flips-nmw (the limit: a rock of Parallax that comes and goes), and the copies of the saves
+of the loading and driving pages played under BurstPQS, scatter-burst-pqs-loading-kerbin and -mun, and
+scatter-burst-pqs-driving-kerbin (the page under BurstPQS). A
 game already there is kept, its saves written again. It changes nothing but saves/, and installs no mod: each page's
 setup.py puts the mods of its install. It asks before changing anything (--yes: it does not). Python 3 alone.
 """

@@ -63,6 +63,26 @@ restart of KSP. In [`checking/parallax-rocks/`](checking/parallax-rocks):
 - the runs, a raw log and a `KSP.log` of both sessions per install: `rocks-parallax-stock`, `rocks-parallax-fix`
   (`.txt`, `.log.gz`).
 
+## Under BurstPQS
+
+[Checking the scatter: under BurstPQS](../../../docs/ground/scatter/checking/burst-pqs.md): the protocols of
+[loading](#loading-the-same-save) and [driving](#driving-on-while-the-world-moves) again, each played by the scripts
+of its folder, [`automation/burst-pqs-loading/`](automation/burst-pqs-loading) and
+[`burst-pqs-driving/`](automation/burst-pqs-driving), on two
+installs of their own, `burstpqs-stock` and `burstpqs-fix` (`automation/mods-burstpqs-stock.txt`,
+`mods-burstpqs-fix.txt`): those of `stock` and `fix`, plus [BurstPQS](https://github.com/Phantomical/BurstPQS) and
+what it requires, Kopernicus and KSPBurst among them, all at their latest version on CKAN. They play the game
+`scatter-kopernicus`. The extraction also reads in `KSP.log` what BurstPQS and this mod wrote of the terrain of each
+body played. In [`checking/burst-pqs/`](checking/burst-pqs):
+
+- the saves, copies of those of the two pages under other names: `scatter-burst-pqs-loading-kerbin.sfs.zip`,
+  `scatter-burst-pqs-loading-mun.sfs.zip`, `scatter-burst-pqs-driving-kerbin.sfs.zip`;
+- the runs, a raw log and a `KSP.log` per protocol and install: `loads-burstpqs-stock`, `loads-burstpqs-fix`,
+  `moves-burstpqs-stock`, `moves-burstpqs-fix` (`.txt`, `.log.gz`).
+
+The flight protocol is not played: above 500 m/s over the ground, BurstPQS builds the terrain one level short of its
+finest, and the Mun grows its rocks only there (the page says more).
+
 ## The scatter holders
 
 [The scatter holders](../../../docs/ground/scatter/non-regression/stock/the-scatter-holders.md), a non-regression test
