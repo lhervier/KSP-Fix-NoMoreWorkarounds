@@ -1,0 +1,3 @@
+# The mods of "Parallax: a rock that comes and goes" with this mod as installed.
+include mods-parallax-colliders-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

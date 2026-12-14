@@ -183,21 +183,34 @@ pressed after each load until its counts held.
 Every record ends on the same line, but for its number: 173 quads with rocks, 306 holders, all built; the nearest quad
 `Kerbin Xn0131000203`, with 6 rocks and 6 colliders measured, one `boulder` and five `cactus`.
 
-## With Parallax
+## The limit: a rock of Parallax that comes and goes
 
+[Parallax: a rock that comes and goes](../../../docs/ground/scatter/limits/parallax/a-rock-that-comes-and-goes.md):
+three saves, played by hand (load, then load again at once, a dozen times), the first and the third also by a script.
 KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) with its stock textures and what it
-requires, Deferred, and this fix at `logLevel = Debug`, or not: each session is here twice,
-`without-this-mod` and `with-this-mod`. Read in
-[the non-regression tests on Parallax](../../../docs/ground/scatter/README.md#parallax-1).
+[Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) 1.1.2 with its stock textures and what it
+requires, Deferred and Shabby (this mod as well for the third save). In
+[`limits/parallax/a-rock-that-comes-and-goes/`](limits/parallax/a-rock-that-comes-and-goes):
 
-On Parallax Continued 1.0.4 rebuilt to orient its objects as 1.0.5 does, with
-[KSP Diag - Colliders](https://github.com/lhervier/KSP-Diag-Colliders) and
-[KSP Diag - Floating Origin](https://github.com/lhervier/KSP-Diag-FloatingOrigin):
+- `rock-flips-mun-bob.sfs.zip` — Bob Kerman on EVA standing on a rock of the Mun that comes and goes with Parallax
+  1.1.2 without this mod, and stays with pull request #175 or this mod;
+- `rock-flips-stock-ground.sfs.zip` — Bob Kerman on EVA standing on another rock of the Mun, which grows only with
+  [pull request #175](https://github.com/Gameslinx/Parallax-Continued/pull/175) of Parallax, and then still comes and
+  goes on stock ground;
+- `rock-flips-nmw.sfs.zip` — Bob Kerman on EVA standing on a rock of the Mun that still comes and goes with this mod
+  and Parallax 1.1.2, and stays with this mod and pull request #175.
 
-- [`rocks-eve-jeb.sfs.zip`](non-regression/parallax/its-scatter-grows-the-same-at-every-load/rocks-eve-jeb.sfs.zip) —
-  Jebediah Kerman on EVA on the ground of Eve, among rocks and plants.
-- [`the-same-objects/`](non-regression/parallax/its-scatter-grows-the-same-at-every-load/the-same-objects/) — that
-  save loaded again at once, twelve times, without this fix (`without-this-mod/`) and with it
-  (`with-this-mod/`): the line of KSP Diag - Floating Origin at each load (`readings.json`), the output
-  of the script and the `KSP.log` of the session.
+The script, [`automation/a-rock-that-comes-and-goes/`](automation/a-rock-that-comes-and-goes), plays two installs:
+`parallax-colliders-stock` (the mods of `parallax-stock` and
+[KSP Diag - Colliders](https://github.com/lhervier/KSP-Diag-Colliders)) loads `rock-flips-mun-bob`,
+`parallax-colliders-fix` (the same, with this mod) loads `rock-flips-nmw`; 48 loads each, nothing played in between,
+and after each the colliders of Parallax near Bob counted once the count holds for 10 s. `rock-flips-stock-ground` is
+not played: its rock grows only with pull request #175. It follows the model of the pages above, its saves put into
+the game `scatter-kopernicus` by `automation/_setup/setup.py`. It claims the limit for both installs: the rock under Bob there at some loads and missing at others. Once pull request
+#175 is in a release of Parallax, the claim with this mod turns round (the rock there at every load) and the page moves
+to Checked. The files of the run, next to the saves:
+
+| install | raw log | `KSP.log` |
+|---|---|---|
+| `parallax-colliders-stock` | [`flips-parallax-colliders-stock.txt`](limits/parallax/a-rock-that-comes-and-goes/flips-parallax-colliders-stock.txt) | [`flips-parallax-colliders-stock.log.gz`](limits/parallax/a-rock-that-comes-and-goes/flips-parallax-colliders-stock.log.gz) |
+| `parallax-colliders-fix` | [`flips-parallax-colliders-fix.txt`](limits/parallax/a-rock-that-comes-and-goes/flips-parallax-colliders-fix.txt) | [`flips-parallax-colliders-fix.log.gz`](limits/parallax/a-rock-that-comes-and-goes/flips-parallax-colliders-fix.log.gz) |

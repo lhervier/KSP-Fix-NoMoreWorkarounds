@@ -1,0 +1,4 @@
+# The mods of "Parallax: a rock that comes and goes" without this mod: those of "Checking the scatter: a rock of
+# Parallax" without it, and KSP Diag - Colliders, which counts the colliders Parallax gives the rocks near the kerbal.
+include mods-parallax-stock.txt
+github  lhervier/KSP-Diag-Colliders        0.1

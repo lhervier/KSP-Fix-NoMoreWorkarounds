@@ -39,7 +39,8 @@ Parallax Continued 1.1.2, the release CKAN offered on the day of the runs of the
   fix widens on Kerbin ([The scatter](../../../scatter/limits/stock/the-scatter.md)), and the scatter
   fix acts on it as without Parallax. Its pines of Kerbin are of that stock scatter, and have no collider:
   a rover driven into one goes through it;
-- **where its scatter grows** — Parallax draws each object on a triangle of the quad's mesh, and checks the
-  slope and a noise there against thresholds: an object right at one of them follows the mesh stock builds
-  a little differently at every load, and this mod builds the same
-  ([Parallax: its scatter grows the same at every load](../../../scatter/non-regression/parallax/its-scatter-grows-the-same-at-every-load.md)).
+- **where its scatter grows** — Parallax decides whether each object grows from the quad's mesh, which stock builds
+  a few centimetres off at every load on the Mun, and from the direction of its vertices from the center of the
+  body, which Parallax itself takes in single precision: an object right at its threshold comes and goes, and this
+  mod alone takes away only the first cause
+  ([Parallax: a rock that comes and goes](../../../scatter/limits/parallax/a-rock-that-comes-and-goes.md)).

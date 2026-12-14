@@ -7,7 +7,8 @@ One step, KSP closed: the game scatter, its persistent.sfs from scatter-loading-
 script makes them): scatter-loading-kerbin and scatter-loading-mun (the loading page), scatter-driving-kerbin (the
 driving page), scatter-flight (the flight page), scatter-the-scatter-holders (The scatter holders); and the game
 scatter-kopernicus, played under Kopernicus and under Parallax Continued, with scatter-scatter-with-colliders
-(Scatter with colliders), its persistent.sfs from it, and scatter-parallax-rocks (the page of a rock of Parallax). A
+(Scatter with colliders), its persistent.sfs from it, scatter-parallax-rocks (the page of a rock of Parallax),
+and rock-flips-mun-bob and rock-flips-nmw (the limit: a rock of Parallax that comes and goes). A
 game already there is kept, its saves written again. It changes nothing but saves/, and installs no mod: each page's
 setup.py puts the mods of its install. It asks before changing anything (--yes: it does not). Python 3 alone.
 """

@@ -120,21 +120,6 @@ this mod, from −0.015 to +0.029 mm with it.
 
 **→ Full chapter: [Kopernicus: scatter with colliders](non-regression/kopernicus/scatter-with-colliders.md)**
 
-### Parallax
-
-[Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) adds a scatter of its own objects,
-rocks and trees a craft can hit, standing right on the ground this fix places, and hangs them from the
-terrain quads. What it does with the ground is in [the ground](../terrain/README.md#parallax).
-
-Where its rocks come back, a capsule resting on one of them: [Checking the scatter: a rock of
-Parallax](#parallax).
-
-**Its scatter grows the same at every load: checked on Eve.** Parallax decides where its objects grow from
-the mesh of the terrain, which stock builds a little differently at every load: a plant showed at 3 loads
-out of 12 without this fix, and at none with it.
-
-**→ Full chapter: [Parallax: its scatter grows the same at every load](non-regression/parallax/its-scatter-grows-the-same-at-every-load.md)**
-
 ## Limits and solutions
 
 What this fix makes worse, or would break without a patch of its own, with the solution to each.
@@ -158,6 +143,19 @@ support of its own, the scatter fix would miss the holders built as a scene open
 there.
 
 **→ Full chapter: [BurstPQS: the scatter](limits/burst-pqs/the-scatter.md)**
+
+### Parallax
+
+**A rock that comes and goes: a limit, two causes, one in Parallax.** With
+[Parallax Continued](https://github.com/Gameslinx/Parallax-Continued) 1.1.2, some of its rocks grow at one load and
+not at the next, a kerbal standing on one finding bare ground at some loads. Parallax decides from the direction of
+the quad's vertices from the center of the body, which it takes in single precision from the scene, and stock builds
+those vertices a few centimetres off at every load. This mod, or BurstPQS, takes away the second cause; the first one
+takes a change to Parallax we proposed ([pull request #175](https://github.com/Gameslinx/Parallax-Continued/pull/175),
+not accepted yet). Three saves: one for each cause, and one where this mod alone is not enough; two of them played by a script, 48 loads
+each (without this mod, the rock missing at 21; with it, at 7).
+
+**→ Full chapter: [Parallax: a rock that comes and goes](limits/parallax/a-rock-that-comes-and-goes.md)**
 
 ## Work in progress
 
