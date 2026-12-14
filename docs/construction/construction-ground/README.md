@@ -83,20 +83,6 @@ and loaded again.
 The saves, the scripts and the `KSP.log` of every session are in
 [the runs of Construction Ground](../../../ksp-auto-tests/construction/construction-ground/README.md).
 
-## Work in progress
-
-What is still to check: why it is a question, what is already known, and the test planned to answer it.
-
-### Stock
-
-**A part back slightly off after a reload: planned — reported by players, read in the code.** A part moved or
-rotated in EVA Construction Mode comes back slightly moved or turned after a reload, against the part it is
-attached to. The code points to three stock bugs, none measured yet, and none this fix touches: the bend of the
-structure written into the pose of the edited part, a frame without a joint when a part is released, and the
-snapping of the *Absolute* gizmo against the axes of the world.
-
-**→ Full chapter: [A part back slightly off after a reload](work-in-progress/stock/a-part-back-slightly-off.md)**
-
 ## Settings
 
 It only acts in EVA Construction Mode.
