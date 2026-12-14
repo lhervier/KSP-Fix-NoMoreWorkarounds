@@ -42,10 +42,11 @@ load to load.
 ## With the terrain fix
 
 On stock, both the ground and the holders move from load to load, and not always by the same amount, as
-measured on the scatter ([Checking the scatter: loading the same save](../scatter/checking/loading.md)).
-The terrain fix takes the quads out of that rounding, not the holders: the ground then stops moving, and
-the features go on moving against it, by centimetres, at every load
-([Checking the ROCs: loading the same save](checking/loading.md)).
+measured on the scatter ([Checking the scatter: loading the same save](../scatter/checking/loading.md)); a
+kerbal standing on a Mun stone settles over 28.5 mm in six loads
+([Checking the ROCs: loading the same save](checking/loading.md)). The terrain fix takes the quads out of
+that rounding, not the holders: the ground then stops moving, and the features would go on moving against
+it at every load.
 
 While you drive, the floating origin moves every 500 m, and with it the sphere, the ground and the holders
 alike. On stock they jump together; with the terrain fix alone, the ground holds and the holders jump

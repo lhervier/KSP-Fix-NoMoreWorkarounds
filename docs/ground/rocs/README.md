@@ -44,15 +44,16 @@ off, `enabled = false` in the `Rocs` node ([Settings](../../common/settings.md))
 
 ## Checked
 
-Measured with this mod and its fix of the surface features turned off, then with this fix as installed,
-in an install with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): KSP 1.12.5
-with the Breaking Ground expansion, Harmony, ModuleManager, KSP Community Fixes 1.41.1,
-[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel), and
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol.
+Measured on stock, then with this mod as installed, in an install with
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): KSP 1.12.5 with the Breaking Ground
+expansion, Harmony, ModuleManager, KSP Community Fixes 1.41.1,
+[KSP Diag - Landed Vessel](https://github.com/lhervier/KSP-Diag-LandedVessel),
+[KSP Diag - Terrain Height](https://github.com/lhervier/KSP-Diag-TerrainHeight), and
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol by scripts.
 
-- **Loading the same save**, six times, Jebediah Kerman standing on a Mun stone: with the fix of the
-  surface features off, the kerbal settles over a range of 10.04 mm, the ground under the stone held
-  still; with this fix as installed, 0.008 mm.
+- **Loading the same save**, six times, Jebediah Kerman standing on a Mun stone: on stock, the top of the stone
+  comes back over a range of 32 mm and the kerbal settles over 28.5 mm; with this mod as installed, 0.009 and
+  0.010 mm.
 
   **→ Full chapter: [Checking the ROCs: loading the same save](checking/loading.md)**
 

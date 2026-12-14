@@ -106,13 +106,8 @@ for case, trials in [("probe", 3), ("leg-kerbin", 3), ("lander", 3), ("lander-dr
     TESTS.append(("wheels", "check-" + case, CHECK,
                   "%s --trials %d --label modded --ksp {ksp} %s" % (case, trials, K)))
 
-# The ground and the scatter: what Terrain Precision Fix published, in stock KSP only (the tests on Real Solar System,
-# Kerbal Konstructs, Parallax or BurstPQS need those mods). The statics: the group statics, with its _setup. The
-# checking pages of the scatter and its non-regression tests, on stock and under Kopernicus: the group scatter, with its
-# _setup.
-# The loading of the same save: the group terrain, with its _setup (without --folder).
+# The ground, the statics, the scatter and the ROCs: their groups, each with its _setup (without --folder).
 TESTS += [
-    ("ground", "rocs-loading", "common/automation/run-loading.py", "--save roc-mune-jeb --loads 6 " + K),
     # The long ones last.
     # The rivet only matters below 50 frames per second: its page plays it with Frame Limit at 30 (see FRAME_RATE).
     ("construction", "anchor-base", "construction/ground-anchor/automation/run-anchor-on-a-static.py",
@@ -127,7 +122,7 @@ NEW_GAME = set()
 # The loading tests --settled plays a second time, from their save written again once everything in it has come to
 # rest: the first loading measures a game saved before this mod (or before a fix moved a part's colliders), the second
 # one a game saved with it. The other tests start from conditions their save sets on purpose.
-SETTLED = {"rocs-loading"}
+SETTLED = set()
 # At rest: every loaded vessel below this surface speed (m/s) for REST_HOLD seconds in a row, read once a second,
 # after REST_MIN seconds at least (the rest of the loading scripts) and REST_MAX at most.
 REST_SPEED, REST_HOLD, REST_MIN, REST_MAX = 0.005, 5, 15, 120
