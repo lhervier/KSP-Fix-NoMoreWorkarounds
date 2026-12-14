@@ -61,9 +61,9 @@ left is that, and nothing more.
 ## What the measurements say
 
 **While you drive, the scatter stays on its ground, on stock and with this mod.** On stock, the ground jumps at every
-move of the world, and the scatter with it. With this mod, neither moves. This mod with its scatter fix turned off
-would leave the scatter jumping against a ground that holds: [The scatter](../limits/stock/the-scatter.md), a limit of
-its terrain fix alone, which the scatter fix, on by default, closes.
+move of the world, and the scatter with it. With this mod, neither moves. That the scatter keeps to its ground across
+a move, on a cactus some 30 m from the rover, is a non-regression test of its own:
+[A cactus across a move of the world](../non-regression/stock/a-cactus-across-a-move.md).
 
 ## Played by a script
 

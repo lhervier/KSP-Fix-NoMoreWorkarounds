@@ -63,77 +63,6 @@ restart of KSP. In [`checking/parallax-rocks/`](checking/parallax-rocks):
 - the runs, a raw log and a `KSP.log` of both sessions per install: `rocks-parallax-stock`, `rocks-parallax-fix`
   (`.txt`, `.log.gz`).
 
-## The limit: the scatter
-
-The records read by [The scatter](../../../docs/ground/scatter/limits/stock/the-scatter.md), a limit of the terrain fix
-alone, in [`limits/stock/the-scatter/`](limits/stock/the-scatter), kept as they were published, with no script left to
-play them again: the tests play this mod whole, as installed. Two configurations: `stock`, without this mod, and
-`fix-no-scatter`, this mod with `enabled = false` in its `Scatter` node, its terrain fix alone. KSP 1.12.5 on Windows,
-`GameData` holding Harmony, ModuleManager, KSP Community Fixes 1.41.1, KSP Diag - Scatter and KSP-Util-MCPServer, and
-this mod at `logLevel = Debug` for `fix-no-scatter`. Each series was played by a script through
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), with the protocols of the checking pages, and its
-records copied out of `KSP.log` by a script since retired, one file per record; each series keeps beside them what its script printed (`-script.txt`) and the number and closing line of every
-record it took (`-lines.json`).
-
-*The log lines in these files come from runs of an earlier version of this mod, when its log prefix was
-`[TerrainPrecisionFix]`; it is now `[NMW/Scatter]`.*
-
-**Loading the same save**, in [`loading/`](limits/stock/the-scatter/loading): each save loaded twelve times per
-configuration, in a single session of KSP, *Record the rocks* pressed every 3 s after each load until every holder was
-built and the counts were the same twice in a row; one file per load, holding the last record taken after it. The saves
-then were those of the checking page, [`scatter-loading-kerbin`](checking/loading/scatter-loading-kerbin.sfs.zip) and
-[`scatter-loading-mun`](checking/loading/scatter-loading-mun.sfs.zip), under other names.
-
-| load | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kerbin, `stock` | [`1`](limits/stock/the-scatter/loading/kerbin-stock-load1.log.gz) | [`2`](limits/stock/the-scatter/loading/kerbin-stock-load2.log.gz) | [`3`](limits/stock/the-scatter/loading/kerbin-stock-load3.log.gz) | [`4`](limits/stock/the-scatter/loading/kerbin-stock-load4.log.gz) | [`5`](limits/stock/the-scatter/loading/kerbin-stock-load5.log.gz) | [`6`](limits/stock/the-scatter/loading/kerbin-stock-load6.log.gz) | [`7`](limits/stock/the-scatter/loading/kerbin-stock-load7.log.gz) | [`8`](limits/stock/the-scatter/loading/kerbin-stock-load8.log.gz) | [`9`](limits/stock/the-scatter/loading/kerbin-stock-load9.log.gz) | [`10`](limits/stock/the-scatter/loading/kerbin-stock-load10.log.gz) | [`11`](limits/stock/the-scatter/loading/kerbin-stock-load11.log.gz) | [`12`](limits/stock/the-scatter/loading/kerbin-stock-load12.log.gz) |
-| Kerbin, `fix-no-scatter` | [`1`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load1.log.gz) | [`2`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load2.log.gz) | [`3`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load3.log.gz) | [`4`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load4.log.gz) | [`5`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load5.log.gz) | [`6`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load6.log.gz) | [`7`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load7.log.gz) | [`8`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load8.log.gz) | [`9`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load9.log.gz) | [`10`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load10.log.gz) | [`11`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load11.log.gz) | [`12`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-load12.log.gz) |
-| the Mun, `stock` | [`1`](limits/stock/the-scatter/loading/mun-stock-load1.log.gz) | [`2`](limits/stock/the-scatter/loading/mun-stock-load2.log.gz) | [`3`](limits/stock/the-scatter/loading/mun-stock-load3.log.gz) | [`4`](limits/stock/the-scatter/loading/mun-stock-load4.log.gz) | [`5`](limits/stock/the-scatter/loading/mun-stock-load5.log.gz) | [`6`](limits/stock/the-scatter/loading/mun-stock-load6.log.gz) | [`7`](limits/stock/the-scatter/loading/mun-stock-load7.log.gz) | [`8`](limits/stock/the-scatter/loading/mun-stock-load8.log.gz) | [`9`](limits/stock/the-scatter/loading/mun-stock-load9.log.gz) | [`10`](limits/stock/the-scatter/loading/mun-stock-load10.log.gz) | [`11`](limits/stock/the-scatter/loading/mun-stock-load11.log.gz) | [`12`](limits/stock/the-scatter/loading/mun-stock-load12.log.gz) |
-| the Mun, `fix-no-scatter` | [`1`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load1.log.gz) | [`2`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load2.log.gz) | [`3`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load3.log.gz) | [`4`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load4.log.gz) | [`5`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load5.log.gz) | [`6`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load6.log.gz) | [`7`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load7.log.gz) | [`8`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load8.log.gz) | [`9`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load9.log.gz) | [`10`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load10.log.gz) | [`11`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load11.log.gz) | [`12`](limits/stock/the-scatter/loading/mun-fix-no-scatter-load12.log.gz) |
-
-| series | what the script printed | what it recorded |
-|---|---|---|
-| Kerbin, `stock` | [`kerbin-stock-script.txt`](limits/stock/the-scatter/loading/kerbin-stock-script.txt) | [`kerbin-stock-lines.json`](limits/stock/the-scatter/loading/kerbin-stock-lines.json) |
-| Kerbin, `fix-no-scatter` | [`kerbin-fix-no-scatter-script.txt`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-script.txt) | [`kerbin-fix-no-scatter-lines.json`](limits/stock/the-scatter/loading/kerbin-fix-no-scatter-lines.json) |
-| the Mun, `stock` | [`mun-stock-script.txt`](limits/stock/the-scatter/loading/mun-stock-script.txt) | [`mun-stock-lines.json`](limits/stock/the-scatter/loading/mun-stock-lines.json) |
-| the Mun, `fix-no-scatter` | [`mun-fix-no-scatter-script.txt`](limits/stock/the-scatter/loading/mun-fix-no-scatter-script.txt) | [`mun-fix-no-scatter-lines.json`](limits/stock/the-scatter/loading/mun-fix-no-scatter-lines.json) |
-
-**Driving on while the world moves**, in [`driving/`](limits/stock/the-scatter/driving): six loads per configuration,
-in a single session of KSP, one move of the origin per load, the rover stopped 498.6 m from the origin, then just after
-the move, then 2.6 m farther on with no move. Each record ends on the same counts: 8 quads with rocks, 13 holders, all
-built, the nearest quad `Kerbin Zn3010001020` with 50 rocks and 400 vertices.
-
-| load | before the move | after it | a few metres farther on |
-|---|---|---|---|
-| `stock`, 1 | [`before`](limits/stock/the-scatter/driving/kerbin-stock-load1-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-stock-load1-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-stock-load1-again.log.gz) |
-| `stock`, 2 | [`before`](limits/stock/the-scatter/driving/kerbin-stock-load2-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-stock-load2-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-stock-load2-again.log.gz) |
-| `stock`, 3 | [`before`](limits/stock/the-scatter/driving/kerbin-stock-load3-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-stock-load3-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-stock-load3-again.log.gz) |
-| `stock`, 4 | [`before`](limits/stock/the-scatter/driving/kerbin-stock-load4-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-stock-load4-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-stock-load4-again.log.gz) |
-| `stock`, 5 | [`before`](limits/stock/the-scatter/driving/kerbin-stock-load5-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-stock-load5-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-stock-load5-again.log.gz) |
-| `stock`, 6 | [`before`](limits/stock/the-scatter/driving/kerbin-stock-load6-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-stock-load6-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-stock-load6-again.log.gz) |
-| `fix-no-scatter`, 1 | [`before`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load1-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load1-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load1-again.log.gz) |
-| `fix-no-scatter`, 2 | [`before`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load2-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load2-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load2-again.log.gz) |
-| `fix-no-scatter`, 3 | [`before`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load3-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load3-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load3-again.log.gz) |
-| `fix-no-scatter`, 4 | [`before`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load4-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load4-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load4-again.log.gz) |
-| `fix-no-scatter`, 5 | [`before`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load5-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load5-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load5-again.log.gz) |
-| `fix-no-scatter`, 6 | [`before`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load6-before.log.gz) | [`after`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load6-after.log.gz) | [`again`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-load6-again.log.gz) |
-
-| series | what the script printed | what it recorded |
-|---|---|---|
-| `stock` | [`kerbin-stock-script.txt`](limits/stock/the-scatter/driving/kerbin-stock-script.txt) | [`kerbin-stock-lines.json`](limits/stock/the-scatter/driving/kerbin-stock-lines.json) |
-| `fix-no-scatter` | [`kerbin-fix-no-scatter-script.txt`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-script.txt) | [`kerbin-fix-no-scatter-lines.json`](limits/stock/the-scatter/driving/kerbin-fix-no-scatter-lines.json) |
-
-**The film**, in [`film/`](limits/stock/the-scatter/film), with `fix-no-scatter` and KSP Diag - Floating Origin as
-well, by a script that is not part of the tests: its save, [`cactus-kerbin.sfs.zip`](limits/stock/the-scatter/film/cactus-kerbin.sfs.zip),
-the rover of the driving page in a desert of Kerbin, 497 m north of a cactus, facing it; and the records just before
-and just after the move that was kept,
-[`cactus-fix-no-scatter-before.log.gz`](limits/stock/the-scatter/film/cactus-fix-no-scatter-before.log.gz) and
-[`cactus-fix-no-scatter-after.log.gz`](limits/stock/the-scatter/film/cactus-fix-no-scatter-after.log.gz): 148 holders,
-all of them `cactus`, and on the nearest quad, `Kerbin Zn2101001033`, 5 cactus and 50 vertices.
-
-**Scatter with colliders**, in [`colliders/`](limits/stock/the-scatter/colliders), under Kopernicus: listed with
-[the non-regression test they come from](#scatter-with-colliders).
-
 ## The scatter holders
 
 [The scatter holders](../../../docs/ground/scatter/non-regression/stock/the-scatter-holders.md), a non-regression test
@@ -144,6 +73,21 @@ In [`non-regression/stock/the-scatter-holders/`](non-regression/stock/the-scatte
 
 - the save: `scatter-the-scatter-holders.sfs.zip`, a copy of `scatter-loading-kerbin`;
 - the runs, a raw log and a `KSP.log` per install: `holders-stock`, `holders-fix` (`.txt`, `.log.gz`).
+
+## A cactus across a move of the world
+
+[A cactus across a move of the world](../../../docs/ground/scatter/non-regression/stock/a-cactus-across-a-move.md), a
+non-regression test on stock, played by the scripts of
+[`automation/a-cactus-across-a-move/`](automation/a-cactus-across-a-move) on `stock` and `fix`, with the protocol of
+[the driving page](#driving-on-while-the-world-moves): the rover drives past a cactus and stops some 30 m from it,
+just before a move of the origin of the world, and the cactus is recorded before the move, just after it, and as far
+on again with no move. They play the game `scatter` with the scatter at full density (`PLANET_SCATTER_FACTOR = 1`,
+set by the page's `setup.py`), at which the save was made: at half of it, the cactus does not grow. In
+[`non-regression/stock/a-cactus-across-a-move/`](non-regression/stock/a-cactus-across-a-move):
+
+- the save: `scatter-a-cactus-across-a-move.sfs.zip`, a rover in a desert of Kerbin, facing south, a cactus about
+  500 m ahead;
+- the runs, a raw log and a `KSP.log` per install: `cactus-stock`, `cactus-fix` (`.txt`, `.log.gz`).
 
 ## Scatter with colliders
 
@@ -163,25 +107,6 @@ drawn. In [`non-regression/kopernicus/scatter-with-colliders/`](non-regression/k
   out on EVA, standing on a boulder next to it;
 - the runs, a raw log and a `KSP.log` per install: `colliders-kopernicus-stock`, `colliders-kopernicus-fix` (`.txt`,
   `.log.gz`).
-
-The records of the same save read on stock and with the terrain fix alone, for
-[the limit](#the-limit-the-scatter), are in [`limits/stock/the-scatter/colliders/`](limits/stock/the-scatter/colliders/), kept as they were published: Kopernicus 1.12.1-247,
-ModularFlightIntegrator 1.2.10, KSPTextureLoader 1.0.36 and the patch 1.0.1 on top of the limit's install; the save
-then named `ref-kerbin-scatter-collider-eva`, loaded six times in one session per configuration, *Record the rocks*
-pressed after each load until its counts held.
-
-| load | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| `stock` | [`1`](limits/stock/the-scatter/colliders/collider-stock-load1.log.gz) | [`2`](limits/stock/the-scatter/colliders/collider-stock-load2.log.gz) | [`3`](limits/stock/the-scatter/colliders/collider-stock-load3.log.gz) | [`4`](limits/stock/the-scatter/colliders/collider-stock-load4.log.gz) | [`5`](limits/stock/the-scatter/colliders/collider-stock-load5.log.gz) | [`6`](limits/stock/the-scatter/colliders/collider-stock-load6.log.gz) |
-| `fix-no-scatter` | [`1`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load1.log.gz) | [`2`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load2.log.gz) | [`3`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load3.log.gz) | [`4`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load4.log.gz) | [`5`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load5.log.gz) | [`6`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-load6.log.gz) |
-
-| series | what the script printed | what it recorded |
-|---|---|---|
-| `stock` | [`collider-stock-script.txt`](limits/stock/the-scatter/colliders/collider-stock-script.txt) | [`collider-stock-lines.json`](limits/stock/the-scatter/colliders/collider-stock-lines.json) |
-| `fix-no-scatter` | [`collider-fix-no-scatter-script.txt`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-script.txt) | [`collider-fix-no-scatter-lines.json`](limits/stock/the-scatter/colliders/collider-fix-no-scatter-lines.json) |
-
-Every record ends on the same line, but for its number: 173 quads with rocks, 306 holders, all built; the nearest quad
-`Kerbin Xn0131000203`, with 6 rocks and 6 colliders measured, one `boulder` and five `cactus`.
 
 ## The limit: a rock of Parallax that comes and goes
 

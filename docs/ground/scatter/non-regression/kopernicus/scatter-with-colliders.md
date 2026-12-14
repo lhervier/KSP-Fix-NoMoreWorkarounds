@@ -19,8 +19,7 @@ Harmony, ModuleManager, KSP Community Fixes 1.41.1, [Kopernicus](https://github.
 1.0.257), ModularFlightIntegrator 1.3.0.0 and KSPTextureLoader 1.0.47, which it requires, the Stock Scatter Collider
 Enabler Patch, [KSP Diag - Scatter](https://github.com/lhervier/KSP-Diag-Scatter), the instrument, and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol. *On stock* means that
-install without this mod. With this mod's scatter fix turned off, its terrain fix alone, the gap narrows a little and
-stays: [the limit *The scatter*](../../limits/stock/the-scatter.md).
+install without this mod.
 
 ## The protocol
 

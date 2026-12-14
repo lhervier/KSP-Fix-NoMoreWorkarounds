@@ -17,9 +17,9 @@ takes it away, how that is checked, what keeps working, what it makes worse, and
 
 ## Why it matters
 
-Mostly, it shows. Stock scatter has no collider, so nothing rests on it; but while a rover drives, every
-500 m, the rocks and the grass around it jump against the ground. Not by much, a few centimetres at most,
-but it can be seen, on a rock or a cactus close to the rover. Give the scatter colliders, as some mods do,
+Mostly, it would show. Stock scatter has no collider, so nothing rests on it; but with the ground fixed alone,
+while a rover drives, every 500 m, the rocks and the grass around it would jump against the ground: a few
+centimetres at most, hard to see, but a defect stock does not have. Give the scatter colliders, as some mods do,
 and a part or a kerbal resting on a rock can be moved too, and thrown — a small matter next to the ground
 itself.
 
@@ -61,8 +61,7 @@ which plays the protocols, by scripts.
   **→ Full chapter: [Checking the scatter: loading the same save](checking/loading.md)**
 
 - **Driving on while the world moves**, every 500 m a rover drives on Kerbin: on stock, the ground jumps by up to
-  34 mm, and the scatter with it, within 0.04 mm of it; with this mod, nothing jumps, within 0.05 mm. What the
-  terrain fix alone would do, filmed on a cactus, is in [The scatter](limits/stock/the-scatter.md).
+  34 mm, and the scatter with it, within 0.04 mm of it; with this mod, nothing jumps, within 0.05 mm.
 
   **→ Full chapter: [Checking the scatter: driving on while the world moves](checking/driving.md)**
 
@@ -112,6 +111,14 @@ stock, one tree of home is lost, to [the scatter density](../scatter-density/REA
 
 **→ Full chapter: [The scatter holders](non-regression/stock/the-scatter-holders.md)**
 
+**A cactus across a move of the world: checked with this mod, no problem — the scatter stays on its ground as the
+world moves.** On stock, every 500 m a rover drives, the ground and the scatter jump together, by the same amount;
+this mod stops the ground from jumping, and a holder left where stock hangs it would jump against it. Six moves past
+a cactus of a desert of Kerbin: the gap between the cactus and the sand changes by 0.018 mm at most with this mod,
+0.016 mm on stock, while the ground jumps by up to 56.6 mm.
+
+**→ Full chapter: [A cactus across a move of the world](non-regression/stock/a-cactus-across-a-move.md)**
+
 ### Kopernicus
 
 **Scatter with colliders: checked with this mod as installed, no problem.** Kopernicus can give the scatter colliders,
@@ -123,16 +130,6 @@ this mod, from −0.015 to +0.029 mm with it.
 ## Limits and solutions
 
 What this fix makes worse, or would break without a patch of its own, with the solution to each.
-
-### Stock
-
-**The scatter: a stock defect the terrain fix widens on Kerbin, and a jump it adds while you drive, visual
-only; the scatter fix closes both, on by default.** Stock draws terrain scatter a few centimetres off the
-ground, differently at every load: 61 mm apart on Kerbin on stock, 178 mm with the terrain fix alone. And
-while you drive, the scatter now jumps against the ground every 500 m, by up to 54 mm, where on stock it
-moves with the ground.
-
-**→ Full chapter: [The scatter](limits/stock/the-scatter.md)**
 
 ### BurstPQS
 

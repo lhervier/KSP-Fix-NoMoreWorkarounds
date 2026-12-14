@@ -36,7 +36,7 @@ Parallax Continued 1.1.2, the release CKAN offered on the day of the runs of the
   ([Other mods that look for the holders](../../../scatter/the-fix.md#other-mods-that-look-for-the-holders));
 - **the stock scatter** — Parallax leaves the stock `LandControl` in place on every body but Eeloo, so on a
   body it does not strip, the stock scatter is still there, hanging from the same holders, with the gap this
-  fix widens on Kerbin ([The scatter](../../../scatter/limits/stock/the-scatter.md)), and the scatter
+  fix alone would widen ([The culprit: the scatter](../../../scatter/the-culprit.md#with-the-terrain-fix)), and the scatter
   fix acts on it as without Parallax. Its pines of Kerbin are of that stock scatter, and have no collider:
   a rover driven into one goes through it;
 - **where its scatter grows** — Parallax decides whether each object grows from the quad's mesh, which stock builds

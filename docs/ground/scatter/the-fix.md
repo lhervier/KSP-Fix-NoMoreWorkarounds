@@ -112,22 +112,21 @@ unread: [Mods that look for a scatter holder under its sphere](work-in-progress/
 
 ## On by default: when to turn it off
 
-The terrain fix alone leaves the scatter behind. At loading, the scatter comes back further off the corrected
-ground than on stock, on Kerbin
-([measured](limits/stock/the-scatter.md#measured)); and while you
-drive, every 500 m, it jumps against the ground by up to a few centimetres, where on stock it moves with the
-ground ([measured](limits/stock/the-scatter.md#measured)). Stock scatter has no collider, so neither
+The terrain fix alone leaves the scatter behind. At loading, the holder keeps the rounding of the quad's origin that
+the terrain fix took away from the ground; and while you drive, every 500 m, the holder draws a new rounding against a
+ground that no longer moves, where on stock the two move together
+([The culprit: the scatter](the-culprit.md#with-the-terrain-fix); that the scatter fix keeps the scatter on its
+ground across a move: [A cactus across a move of the world](non-regression/stock/a-cactus-across-a-move.md)).
+Stock scatter has no collider, so neither
 changes anything for the game, and most of the gap stays out of sight, since the scatter is sunk into the
-ground on purpose, tens of centimetres on Kerbin and about 2 m on the Mun. But the jump can be seen, at a
-walking pace and up close, on a rock or a cactus: a defect this mod would add to stock, which its scatter
-fix takes away. So the scatter fix is on by default, with the terrain fix it completes.
+ground on purpose, tens of centimetres on Kerbin and about 2 m on the Mun. The jump, a few centimetres, is hard
+to see even up close, but it is a defect this mod would add to stock, which its scatter fix takes away. So the scatter fix is on by default, with the terrain fix it completes.
 
 Give the scatter colliders — the
 [Stock Scatter Collider Enabler Patch](https://github.com/Poodmund/Stock-Scatter-Collider-Enabler-Patch)
 does, on top of Kopernicus, and it is on CKAN — and the gap stops being visual: the rock a craft hits
 stands up to 9 cm from the rock its pilot sees, and a kerbal left on a boulder sinks into it at one load
-and stands clear of it at the next. Only the scatter fix closes that gap; the terrain fix alone narrows it
-a little (see
+and stands clear of it at the next. The scatter fix closes that gap (see
 [Kopernicus: scatter with colliders](non-regression/kopernicus/scatter-with-colliders.md)).
 
 What it costs is a change to where stock objects hang, which another mod may rely on: a holder in use hangs

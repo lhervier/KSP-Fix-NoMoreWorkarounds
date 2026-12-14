@@ -5,7 +5,8 @@ sandbox game and the saves made by hand.
 
 One step, KSP closed: the game scatter, its persistent.sfs from scatter-loading-kerbin, and the saves made by hand (no
 script makes them): scatter-loading-kerbin and scatter-loading-mun (the loading page), scatter-driving-kerbin (the
-driving page), scatter-flight (the flight page), scatter-the-scatter-holders (The scatter holders); and the game
+driving page), scatter-flight (the flight page), scatter-the-scatter-holders (The scatter holders),
+scatter-a-cactus-across-a-move (A cactus across a move of the world); and the game
 scatter-kopernicus, played under Kopernicus and under Parallax Continued, with scatter-scatter-with-colliders
 (Scatter with colliders), its persistent.sfs from it, scatter-parallax-rocks (the page of a rock of Parallax),
 and rock-flips-mun-bob and rock-flips-nmw (the limit: a rock of Parallax that comes and goes). A

@@ -1,7 +1,7 @@
 """What the scripts of "Checking the scatter" share, on top of ksptest.py: the installs, the game and its saves, the
 protocols played with KSP Diag - Scatter, and the tables of the checked pages, three on stock and "A rock of Parallax"
-under Parallax Continued, of the non-regression tests, "The scatter holders" on stock and "Scatter with colliders"
-under Kopernicus, and of the limit "Parallax: a rock that comes and goes".
+under Parallax Continued, of the non-regression tests, "The scatter holders" and "A cactus across a move of the world"
+on stock and "Scatter with colliders" under Kopernicus, and of the limit "Parallax: a rock that comes and goes".
 
 Two installs, one game: stock (without this mod) and fix (with it, as installed), both playing the sandbox game
 scatter. Under Kopernicus, two more: kopernicus-stock and kopernicus-fix, with Kopernicus and the patch that gives the
@@ -78,6 +78,18 @@ def non_regression(mod, page, save):
     return os.path.join(NON_REGRESSION, mod, page, save + ".sfs.zip")
 
 
+# The non-regression test on stock "A cactus across a move of the world": its save, a rover in a desert of Kerbin, the
+# origin of the world on the rover, a cactus about 500 m south of it, a few degrees off due south. It plays the driving
+# protocol (play_moves), the rover stopping CACTUS_BEFORE_M metres from the origin before the move, some 30 m from the
+# cactus.
+# Made with the scatter at full density: at the density of the tests, half of it, that cactus does not grow (the
+# nearest is 637 m away, run of 2026-12-14), and the page plays it at full density.
+CACTUS = "a-cactus-across-a-move"
+CACTUS_SAVE = "scatter-" + CACTUS
+CACTUS_BEFORE_M = 496.0
+CACTUS_SCATTER_FACTOR = "1"
+
+
 # The non-regression test under Kopernicus "Scatter with colliders": its save, Jebediah on EVA standing on a boulder
 # in a desert of Kerbin, next to his pod. Made with the scatter at full density: at the density of the tests, half of
 # it, that boulder does not grow, and the page plays it at full density.
@@ -121,7 +133,7 @@ FLIPS_SETTLE_S = 10
 # The saves no script makes; the first is a sandbox save, the persistent.sfs of the game is made from it.
 PROVIDED = {GAME: [checking("loading", s) for s in LOADING_SAVES] +
                   [checking("driving", DRIVING_SAVE), checking("flight", FLIGHT_SAVE)] +
-                  [non_regression("stock", HOLDERS, HOLDERS_SAVE)],
+                  [non_regression("stock", HOLDERS, HOLDERS_SAVE), non_regression("stock", CACTUS, CACTUS_SAVE)],
             KOPERNICUS_GAME: [non_regression("kopernicus", COLLIDERS, COLLIDERS_SAVE),
                               checking(ROCK, ROCK_SAVE)] +
                              [limit("parallax", FLIPS, s) for s in FLIPS_SAVES]}
@@ -130,6 +142,7 @@ SAVES = {"loading": {i: list(LOADING_SAVES) for i in STOCK_INSTALLS},
          "driving": {i: [DRIVING_SAVE] for i in STOCK_INSTALLS},
          "flight": {i: [FLIGHT_SAVE] for i in STOCK_INSTALLS},
          HOLDERS: {i: [HOLDERS_SAVE] for i in STOCK_INSTALLS},
+         CACTUS: {i: [CACTUS_SAVE] for i in STOCK_INSTALLS},
          COLLIDERS: {i: [COLLIDERS_SAVE] for i in KOPERNICUS_INSTALLS},
          ROCK: {i: [ROCK_SAVE] for i in PARALLAX_INSTALLS},
          FLIPS: {i: list(FLIPS_SAVES) for i in PARALLAX_COLLIDERS_INSTALLS}}

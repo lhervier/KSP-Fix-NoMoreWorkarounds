@@ -69,15 +69,16 @@ the long vector the rounding is drawn from.
 The terrain fix places the quads of the highest level in double precision. It moves the quad, not its
 holder. The holder is still placed and drawn from a 600 km float, so it no longer shares even its
 position with the quad: the rounding of the quad's origin, which the terrain fix removed from the
-ground, is still in the holder, on top of the rounding of its matrix. On Kerbin, the gap between the scatter and the ground gets wider, and while a craft drives, the holder draws a new rounding at every move
-of the floating origin while the ground no longer does: that is a limit of the terrain fix,
-[The scatter](limits/stock/the-scatter.md).
+ground, is still in the holder, on top of the rounding of its matrix. While a craft drives, the holder would draw a
+new rounding at every move of the floating origin while the ground no longer does, and the scatter would jump against
+it: what [A cactus across a move of the world](non-regression/stock/a-cactus-across-a-move.md) checks does not
+happen.
 
 Both come from a transform holding a vector hundreds of kilometres long. The fix follows from that: hang
 the holder from its quad, so that no transform in its chain holds one. How exactly is in
 [The fix: the scatter](the-fix.md).
 
-That the scatter comes back somewhere else at every load, on stock and with the terrain fix alone, is
+That the scatter comes back somewhere else at every load on stock is
 checked in [Checking the scatter: loading the same save](checking/loading.md);
 what a move of the floating origin does to it, in
 [Checking the scatter: driving on while the world moves](checking/driving.md);
