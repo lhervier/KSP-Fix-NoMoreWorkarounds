@@ -17,7 +17,7 @@ stock*, without this mod; *with this mod*, as installed. Snapping is on.
 
 ## The protocol
 
-The arm of [Construction Drift](../../construction-drift/checking/edit.md#the-protocol), on the launch pad of Kerbin,
+The arm of [Construction Drift](../../construction-drift/checking/translate.md#the-protocol), on the launch pad of Kerbin,
 launched from
 [`Flex-Arm.craft`](../../../../ksp-auto-tests/construction/construction-snap/checking/click/Flex-Arm.craft): a full
 Kerbodyne S3-3600 standing, the root; a Rockomax HubMax on it; four Modular Girder Segments sticking out of the hub; a

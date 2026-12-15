@@ -4,7 +4,7 @@ with this mod, and saved again once every craft has come to rest. Step 2 of setu
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
 Python 3: no AI, no package to install. setup.py sets the install up (fix: this mod as installed), then runs:
 
-    python run-save-again.py --save construction-drift-edit --saved construction-drift-edit-save-again
+    python run-save-again.py --save construction-drift-translate --saved construction-drift-translate-save-again
         --log save-again.log.gz > save-again.txt
 
 It starts KSP from KSPDIR when none answers, and quits it at the end unless --keep-running is given.

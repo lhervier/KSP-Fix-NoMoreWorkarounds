@@ -1,7 +1,8 @@
 """What the scripts of "Checking Construction Drift" share, on top of ksptest.py: the installs, the game and its saves,
-the arm and its parts, and the protocols of its two pages, each played twice over, the game saved and loaded again
-after each round: edit, a part at the end of a sagging arm edited with the gizmo of EVA construction mode without
-moving it, then released; attach, the same part detached with the Place tool and attached again to its node.
+the arm and its parts, and the protocols of its three pages, each played twice over, the game saved and loaded again
+after each round: translate and rotate, a part at the end of a sagging arm edited with the gizmo of the Move or the
+Rotate tool of EVA construction mode without moving it (dragged, then dragged back), then released; attach, the same
+part detached with the Place tool and attached again to its node.
 
 Two installs, one game: stock (without this mod) and fix (with it, as installed), both playing the sandbox game
 construction-drift. This mod is checked whole: no install turns one of its fixes off. With this mod, the page sets
@@ -23,6 +24,7 @@ A script of a page, in a folder of automation/, imports it from there:
     import constructiondrift
     from constructiondrift import ksptest
 """
+import argparse
 import os
 import re
 import sys
@@ -36,11 +38,13 @@ INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt"}
 WITH_THIS_MOD = {"fix"}
 GAME = "construction-drift"
 
-# The pages, their save made by hand on stock (the starting point: the same scene, copied), and the save steps 2 and 3
+# The pages, their save made by hand on stock (the starting point: the same scene, copied), and the save steps 2 to 4
 # of _setup/setup.py make from it with this mod, which both installs load.
-EDIT = "edit"
+TRANSLATE = "translate"
+ROTATE = "rotate"
 ATTACH = "attach"
-START = {EDIT: "construction-drift-edit", ATTACH: "construction-drift-attach"}
+START = {TRANSLATE: "construction-drift-translate", ROTATE: "construction-drift-rotate",
+         ATTACH: "construction-drift-attach"}
 SAVE_AGAIN = {page: START[page] + "-save-again" for page in START}
 # The saves each run writes once the part is released, and loads again: in the game only.
 EDITS = 2
@@ -58,8 +62,13 @@ ARM_VESSEL = "Flex-Arm"
 TD12 = "Decoupler.1"      # the name of the TD-12, which the page attach finds it by
 # The camera once a save is loaded, around Bill: the TD-12 in view, clear of the tank and of the interface.
 CAMERA = dict(distance=6, heading=200, pitch=-5)
-# The edit: the TD-12 dragged with the Move gizmo along its axis y, then back by as much: it ends where it started.
-DRAG_M = 0.2
+# The edit of the pages translate and rotate: the TD-12 dragged with the gizmo of a tool along one of its axes, then
+# back by as much: it ends where it started. Move: 0.2 m along y, in the Absolute mode the tool opens in. Rotate:
+# 15 degrees around x, across the axis of its node, in the Local mode the tool opens in. (tool, axis, amount, the key of
+# construction_gizmo for the amount, the one of its answer for what was done, the unit.)
+EDITS_BY_PAGE = {TRANSLATE: ("move", "y", 0.2, "distance", "moved", "m"),
+                 ROTATE: ("rotate", "x", 15.0, "angle", "rotated", "°")}
+GIZMO_PAGES = tuple(EDITS_BY_PAGE)
 # The attach: once the TD-12 is held, the pointer moved this many pixels aside and back, for the game to draw the held
 # part again where the pointer is: on the node of the tank, where it snaps.
 NUDGE_PX = 2
@@ -196,14 +205,15 @@ def close_panel():
         ksptest.entry("close", {"error": str(error)})
 
 
-def edit_once(n):
-    """One round of the page edit: open the construction panel with the Move tool, click the TD-12, drag it with the
-    Move gizmo and back by as much; release it with the Place tool, wait until every craft lies still, read it."""
+def edit_once(n, page):
+    """One round of the page translate or rotate: open the construction panel with its tool, click the TD-12, drag it
+    with the gizmo and back by as much; release it with the Place tool, wait until every craft lies still, read it."""
+    tool, axis, amount, key = EDITS_BY_PAGE[page][:4]
     ksptest.section("edit %d" % n)
-    ksptest.read("construction_tool", panel="open", tool="move")
+    ksptest.read("construction_tool", panel="open", tool=tool)
     select(EDITED_PART)
-    ksptest.read("construction_gizmo", axis="y", distance=DRAG_M)
-    ksptest.read("construction_gizmo", axis="y", distance=-DRAG_M)
+    ksptest.read("construction_gizmo", axis=axis, **{key: amount})
+    ksptest.read("construction_gizmo", axis=axis, **{key: -amount})
 
     ksptest.section("released %d" % n)
     ksptest.read("construction_tool", tool="place")
@@ -264,7 +274,7 @@ def play(options, page):
         if page == ATTACH:
             part = attach_once(n)
         else:
-            edit_once(n)
+            edit_once(n, page)
         close_panel()
 
         ksptest.section("save %d" % n)
@@ -280,7 +290,8 @@ def play(options, page):
 # --- Extracting --------------------------------------------------------------------------------------------------
 
 # The sections read on each page, and their names in the tables.
-READ_TITLES = {EDIT: (("released %d", "edit %d, released"), ("reloaded %d", "edit %d, loaded again")),
+READ_TITLES = {TRANSLATE: (("released %d", "edit %d, released"), ("reloaded %d", "edit %d, loaded again")),
+               ROTATE: (("released %d", "edit %d, released"), ("reloaded %d", "edit %d, loaded again")),
                ATTACH: (("attached %d", "attach %d, attached"), ("reloaded %d", "attach %d, loaded again"))}
 READINGS = {page: [("start", "at the start")] + [(title % n, name % n) for n in range(1, EDITS + 1)
                                                  for title, name in READ_TITLES[page]] for page in READ_TITLES}
@@ -294,6 +305,11 @@ def located(entries, part=None):
                       else e.get("args", {}).get("part") != TANK)), None)
 
 
+def amount(value, unit):
+    """A distance of a gizmo in metres ("0.200 m"), or an angle in degrees ("15.00°")."""
+    return "%.3f m" % value if unit == "m" else "%.2f°" % value
+
+
 def millimetres(value):
     return "none" if value is None else "%.2f mm" % value
 
@@ -302,9 +318,9 @@ def degrees(value):
     return "none" if value is None else "%.2f°" % value
 
 
-def extract(raw, log, page=EDIT):
-    """The Markdown of a run of page: the gizmos (edit) or the clicks (attach), how the TD-12 sits on the tank at each
-    reading, the sag of the arm; then a section the page does not show, for the non-regression tests only
+def extract(raw, log, page):
+    """The Markdown of a run of page: the gizmos (translate, rotate) or the clicks (attach), how the TD-12 sits on the
+    tank at each reading, the sag of the arm; then a section the page does not show, for the non-regression tests only
     (validate.py reads every table)."""
     sections = dict(ksptest.parse_log(raw))
 
@@ -323,12 +339,13 @@ def extract(raw, log, page=EDIT):
     else:
         print("## The gizmos")
         print()
+        key, done, unit = EDITS_BY_PAGE[page][3:]
         rows = []
         for n in range(1, EDITS + 1):
             for e in sections.get("edit %d" % n, []):
                 if e["source"] == "construction_gizmo":
                     d, args = e["data"], e["args"]
-                    rows.append([str(n), args["axis"], "%.3f m" % args["distance"], "%.3f m" % d["moved"],
+                    rows.append([str(n), args["axis"], amount(args[key], unit), amount(d[done], unit),
                                  "on" if d["snap"] else "off"])
         print(ksptest.table(["edit", "axis", "asked", "done", "snapping"], rows))
         print()
@@ -352,7 +369,7 @@ def extract(raw, log, page=EDIT):
     print()
     print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in LOG]))
     print()
-    if page == EDIT:
+    if page in GIZMO_PAGES:
         print("### Selected")
         print()
         print(ksptest.table(["part", "selected"], [[e["data"]["part"], e["data"]["selected"]]
@@ -406,7 +423,7 @@ def first(cell):
     return ksptest.number((cell or "").split(" ")[0].rstrip("°"))
 
 
-def check_common(checks, tables, install, page=EDIT):
+def check_common(checks, tables, install, page):
     """The claims that do not depend on what this mod promises: the protocol of page ran as written."""
     fixed = install in WITH_THIS_MOD
     log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
@@ -429,11 +446,16 @@ def check_common(checks, tables, install, page=EDIT):
         checks.check("every click selects the TD-12",
                      len(selected) == EDITS and all(r["part"] == r["selected"] == str(EDITED_PART) for r in selected),
                      detail=", ".join("%s → %s" % (r["part"], r["selected"]) for r in selected) or "none")
+        tool, axis, size, _, _, unit = EDITS_BY_PAGE[page]
+        # What a drag may miss of what it asked: a millimetre, or a hundredth of a degree.
+        slack = 0.001 if unit == "m" else 0.01
         gizmos = tables.get("The gizmos", [[]])[0]
-        checks.check("each edit drags the Move gizmo %g m and back, without snapping" % DRAG_M,
+        checks.check("each edit drags the %s gizmo %g%s along %s and back, without snapping"
+                     % (tool.capitalize(), size, " m" if unit == "m" else unit, axis),
                      len(gizmos) == 2 * EDITS and all(r["snapping"] == "off" for r in gizmos)
-                     and all(abs(abs(first(r["asked"]) or 0) - DRAG_M) < 1e-6 for r in gizmos)
-                     and all(abs((first(r["done"]) or 0) - (first(r["asked"]) or 1)) < 0.001 for r in gizmos),
+                     and all(r["axis"] == axis for r in gizmos)
+                     and all(abs(abs(first(r["asked"]) or 0) - size) < 1e-6 for r in gizmos)
+                     and all(abs((first(r["done"]) or 0) - (first(r["asked"]) or 1)) < slack for r in gizmos),
                      detail="; ".join("%s %s→%s %s" % (r["edit"], r["asked"], r["done"], r["snapping"])
                                       for r in gizmos))
     attached = tables.get("Attached to", [[]])[0]
@@ -458,3 +480,71 @@ def readings(tables):
     """{reading: (gap mm, angle deg, sag deg)} from the table of the TD-12 on its tank (None where not read)."""
     return {r[""]: (first(r["gap between the nodes"]), first(r["angle between the nodes"]),
                     first(r["sag of the tank"])) for r in tables.get("The TD-12 on its tank", [[]])[0]}
+
+
+# The claims of the pages translate and rotate. The arm sags under its tank: the tank leans 1.6 degrees from the
+# horizontal, at every reading, on stock and with this mod alike. Below 1 degree, the arm would not be the one of the
+# pages.
+SAG_MIN_DEG = 1.0
+# At the start, the TD-12 sits on the node of its tank to a tenth of a millimetre, its joint holding it there.
+START_GAP_MAX_MM = 1
+# On stock, a released TD-12 is joined a frame after it is made physical, and falls in between when a physics step
+# runs in that frame: 3.9 mm below its node on Kerbin. Above 50 frames per second, many frames run none, and the
+# part then does not fall (0.08 mm at the first release of a run of translate, 3.98 mm at the second): no claim on
+# stock.
+# On stock, loaded again, the TD-12 comes back off its node by the sag of the arm when it was edited: 150 mm at the
+# end of this arm. A second edit adds as much again.
+DRIFT_MIN_MM = 100
+# With this mod, the TD-12 stays on its node, released and loaded again, edit after edit.
+STILL_MAX_MM = 1
+STILL_MAX_DEG = 0.1
+
+
+def validate_edits(description, page):
+    """The validation of the page translate or rotate (its validate.py, description its first line): the claims of
+    check_common, then those of the page on the install named by --install."""
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("markdown", help="what extract.py wrote")
+    parser.add_argument("--install", required=True, choices=sorted(INSTALLS))
+    options = parser.parse_args()
+    tables = read_markdown(options.markdown)
+    checks = ksptest.Checks()
+    fixed = options.install in WITH_THIS_MOD
+
+    log = check_common(checks, tables, options.install, page)
+    found = readings(tables)
+    names = [name for _, name in READINGS[page]]
+    unread = [n for n in names if n not in found or None in found[n]]
+    checks.check("the TD-12 and its tank read at every reading", not unread,
+                 detail="not read: %s" % (", ".join(unread) or "none"))
+    if unread:
+        checks.exit()
+    detail = "; ".join("%s %.2f mm %.2f° (sag %.2f°)" % (n, *found[n]) for n in names)
+    checks.check("the arm sags: its tank leans more than %g° at every reading" % SAG_MIN_DEG,
+                 all(found[n][2] > SAG_MIN_DEG for n in names), detail=detail)
+    start = found[names[0]]
+    checks.check("at the start, the TD-12 sits on its node: gap within %g mm" % START_GAP_MAX_MM,
+                 start[0] <= START_GAP_MAX_MM, detail="%.2f mm" % start[0])
+
+    released = [found[n] for n in names[1::2]]
+    reloaded = [found[n] for n in names[2::2]]
+    if not fixed:
+        checks.check("loaded again, the TD-12 comes back off its node: gap over %g mm" % DRIFT_MIN_MM,
+                     reloaded[0][0] > DRIFT_MIN_MM, detail="%.2f mm" % reloaded[0][0])
+        checks.check("after a second edit, loaded again, it is off by %g mm more" % DRIFT_MIN_MM,
+                     reloaded[1][0] > reloaded[0][0] + DRIFT_MIN_MM,
+                     detail="%.2f mm, then %.2f mm" % (reloaded[0][0], reloaded[1][0]))
+    else:
+        worst_gap = max(r[0] for r in released + reloaded)
+        worst_angle = max(r[1] for r in released + reloaded)
+        checks.check("released and loaded again, edit after edit, the TD-12 stays on its node: gap within %g mm, "
+                     "angle within %g°" % (STILL_MAX_MM, STILL_MAX_DEG),
+                     worst_gap <= STILL_MAX_MM and worst_angle <= STILL_MAX_DEG, fix=True, detail=detail)
+        poses = ksptest.number(log.get("saved pose taken from the parent"))
+        checks.check("KSP.log: this mod took the saved pose from the parent at each end of a drag (%d)"
+                     % (2 * EDITS),
+                     poses == 2 * EDITS, fix=True, detail=log.get("saved pose taken from the parent", "not read"))
+        held = ksptest.number(log.get("part held until its joint"))
+        checks.check("KSP.log: this mod held the part still at each release (%d)" % EDITS,
+                     held == EDITS, fix=True, detail=log.get("part held until its joint", "not read"))
+    checks.exit()

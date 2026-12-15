@@ -82,14 +82,20 @@ they carry, are left as they are.
 ## Checked
 
 Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, on a cantilevered arm on
-the launch pad: a TD-12 decoupler at its end edited without being moved and released, or detached and attached again,
-the game saved and loaded again, twice.
+the launch pad: a TD-12 decoupler at its end moved or rotated and brought back, then released, or detached and
+attached again, the game saved and loaded again, twice.
 
-- **A part edited at the end of a sagging arm**: on stock, the decoupler comes back 149.36 mm off its node, tilted by
-  1.59°, after one edit, and 298.55 mm, 3.18°, after two. With this mod, it stays on its node, within 0.29 mm and
-  0.00°, released and loaded again, edit after edit.
+- **A part moved at the end of a sagging arm**: on stock, the decoupler comes back 149.49 mm off its node, tilted by
+  1.59°, after one move, and 298.76 mm, 3.18°, after two. With this mod, it stays on its node, within 0.26 mm and
+  0.00°, released and loaded again, move after move.
 
-  **→ Full chapter: [Checking the drift: a part edited at the end of a sagging arm](checking/edit.md)**
+  **→ Full chapter: [Checking the drift: a part moved at the end of a sagging arm](checking/translate.md)**
+
+- **A part rotated at the end of a sagging arm**: on stock, the decoupler comes back 149.17 mm off its node, tilted by
+  1.59°, after one rotation, and 298.30 mm, 3.18°, after two. With this mod, it stays on its node, within 0.29 mm and
+  0.00°, released and loaded again, rotation after rotation.
+
+  **→ Full chapter: [Checking the drift: a part rotated at the end of a sagging arm](checking/rotate.md)**
 
 - **A part attached again at the end of a sagging arm**: on stock, the decoupler comes back 145.55 mm off its node,
   tilted by 1.60°, after one attach, and 145.39 mm, 1.55°, after a second: an attach starts again from the node. It

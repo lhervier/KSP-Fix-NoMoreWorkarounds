@@ -1,4 +1,4 @@
-# Checking the drift: a part edited at the end of a sagging arm
+# Checking the drift: a part moved at the end of a sagging arm
 
 Part of [No More Workarounds](../../../../README.md#construction-eva-construction-and-the-ground-anchor),
 [Construction Drift](../README.md#checked): a TD-12 decoupler at the end of a cantilevered arm edited with the gizmo of
@@ -18,7 +18,7 @@ the part at the first click, and the drag back would not bring it where it was.
 ## The protocol
 
 The arm, on the launch pad of Kerbin, launched from
-[`Flex-Arm.craft`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/Flex-Arm.craft): a full
+[`Flex-Arm.craft`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/Flex-Arm.craft): a full
 Kerbodyne S3-3600 standing, the root; a Rockomax HubMax on it; four Modular Girder Segments sticking out of the hub; a
 full FL-T400 at their end; a TD-12 decoupler at the end of the tank, 40 kg, light enough for an engineer alone on
 Kerbin; the Mk1 pod Bill Kerman came out of. Its end sags by 1.55° under the tank. Bill, an engineer, stands on the pad
@@ -32,10 +32,10 @@ under the arm.
 5. Steps 2 to 4 once more.
 
 The save made by hand on stock,
-[`construction-drift-edit.sfs.zip`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/construction-drift-edit.sfs.zip),
+[`construction-drift-translate.sfs.zip`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/construction-drift-translate.sfs.zip),
 is the starting point: loaded once with this mod, the game saved again once every craft has come to rest, and what
 this mod wrote into the save taken out,
-[`construction-drift-edit-save-again.sfs.zip`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/construction-drift-edit-save-again.sfs.zip)
+[`construction-drift-translate-save-again.sfs.zip`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/construction-drift-translate-save-again.sfs.zip)
 is the save both installs load. Unzip it into the folder of a sandbox game and load it from that game.
 
 ## The decoupler on its tank
@@ -45,10 +45,10 @@ On stock:
 | | gap between the nodes | angle between the nodes | sag of the tank |
 |---|---|---|---|
 | at the start | 0.09 mm | 0.00° | 1.55° |
-| edit 1, released | 0.08 mm | 0.00° | 1.56° |
-| edit 1, loaded again | 149.36 mm | 1.59° | 1.55° |
-| edit 2, released | 153.34 mm | 1.59° | 1.55° |
-| edit 2, loaded again | 298.55 mm | 3.18° | 1.55° |
+| edit 1, released | 4.10 mm | 0.00° | 1.56° |
+| edit 1, loaded again | 149.49 mm | 1.59° | 1.55° |
+| edit 2, released | 153.53 mm | 1.59° | 1.55° |
+| edit 2, loaded again | 298.76 mm | 3.18° | 1.55° |
 
 With this mod:
 
@@ -57,19 +57,19 @@ With this mod:
 | at the start | 0.09 mm | 0.00° | 1.55° |
 | edit 1, released | 0.20 mm | 0.00° | 1.55° |
 | edit 1, loaded again | 0.18 mm | 0.00° | 1.55° |
-| edit 2, released | 0.29 mm | 0.00° | 1.55° |
-| edit 2, loaded again | 0.17 mm | 0.00° | 1.55° |
+| edit 2, released | 0.26 mm | 0.00° | 1.55° |
+| edit 2, loaded again | 0.26 mm | 0.00° | 1.55° |
 
 ## What the measurements say
 
-**On stock, an edit that moves nothing takes the decoupler off its node at the next load, and a second edit takes it
-twice as far; with this mod as installed, it stays on its node.** On stock, nothing shows once the decoupler is
-released: its joint holds it where it was. Loaded again, it hangs 149 mm beside its node, tilted by 1.59°: the sag of
-the arm, recorded into its saved pose when it was edited. Edited again from there, released, it falls 4 mm before its
-joint is made (153.34 mm against 149.36 mm); loaded again, it is 299 mm off, 3.18°. The fall comes at random: it needs
-a physics step in the one frame the part waits for its joint, and the first release of this run had none (0.08 mm).
-With this mod, the decoupler stays within 0.3 mm of its node, at 0.00°, released and loaded again, edit after edit,
-while the arm sags just as much.
+**On stock, a move that moves nothing takes the decoupler off its node at the next load, and a second move takes it
+twice as far; with this mod as installed, it stays on its node.** On stock, released, the decoupler falls 4 mm before
+its joint is made (4.10 mm), and its joint then holds it there. Loaded again, it hangs 149 mm beside its node, tilted
+by 1.59°: the sag of the arm, recorded into its saved pose when it was moved. Moved again from there, released, it
+falls 4 mm again (153.53 mm against 149.49 mm); loaded again, it is 299 mm off, 3.18°. The fall comes at random: it
+needs a physics step in the one frame the part waits for its joint, and a run may have none at a release (0.08 mm at
+the first release of an earlier run). With this mod, the decoupler stays within 0.3 mm of its node, at 0.00°, released
+and loaded again, move after move, while the arm sags just as much. [The rotation](rotate.md) does the same.
 
 ## Played by a script
 
@@ -82,10 +82,10 @@ the mouse meanwhile. In
 
 | Step | Folder | Script |
 |---|---|---|
-| The sandbox game `construction-drift`, and the save made by hand put into it | `_setup` | `python setup.py --step 1` |
-| The save saved again with this mod | `_setup` | `python setup.py --step 2` |
-| The install: on stock, or with this mod | `edit` | `python setup.py --install stock` (or `fix`) |
-| The protocol, on the same install | `edit` | `python run.py --install stock --log edit-stock.log.gz > edit-stock.txt` |
+| The sandbox game `construction-drift`, and the saves made by hand put into it | `_setup` | `python setup.py --step 1` |
+| The save of this page saved again with this mod | `_setup` | `python setup.py --step 2` |
+| The install: on stock, or with this mod | `translate` | `python setup.py --install stock` (or `fix`) |
+| The protocol, on the same install | `translate` | `python run.py --install stock --log translate-stock.log.gz > translate-stock.txt` |
 
 `setup.py` turns snapping off in `settings.cfg`, and with this mod sets `logLevel = Debug` in its `ConstructionDrift`
 node, for `KSP.log` to tell each pose it took and each part it held. `run.py` prints a raw log: a section per step, one
@@ -104,16 +104,16 @@ made, one PASS or FAIL per claim: this mod running, every craft at rest, the dec
 0.1°, the save holding the arm and Bill as the save it started from, and nothing of this mod left in it.
 
 The saves, the raw logs and the `KSP.log` of the runs on this page, in
-[`ksp-auto-tests/construction/construction-drift/checking/edit/`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/):
+[`ksp-auto-tests/construction/construction-drift/checking/translate/`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/):
 
-- the craft of the arm: [`Flex-Arm.craft`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/Flex-Arm.craft);
-- the save made by hand: [`construction-drift-edit.sfs.zip`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/construction-drift-edit.sfs.zip);
+- the craft of the arm: [`Flex-Arm.craft`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/Flex-Arm.craft);
+- the save made by hand: [`construction-drift-translate.sfs.zip`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/construction-drift-translate.sfs.zip);
 - the save made again with this mod, which every run loads:
-  [`construction-drift-edit-save-again.sfs.zip`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/construction-drift-edit-save-again.sfs.zip);
+  [`construction-drift-translate-save-again.sfs.zip`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/construction-drift-translate-save-again.sfs.zip);
 - saving it again (step 2 of `_setup`):
-  [`save-again.txt`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/save-again.txt),
-  [`save-again.log.gz`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/save-again.log.gz);
-- on stock: [`edit-stock.txt`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/edit-stock.txt),
-  [`edit-stock.log.gz`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/edit-stock.log.gz);
-- this mod as installed: [`edit-fix.txt`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/edit-fix.txt),
-  [`edit-fix.log.gz`](../../../../ksp-auto-tests/construction/construction-drift/checking/edit/edit-fix.log.gz).
+  [`save-again.txt`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/save-again.txt),
+  [`save-again.log.gz`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/save-again.log.gz);
+- on stock: [`translate-stock.txt`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/translate-stock.txt),
+  [`translate-stock.log.gz`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/translate-stock.log.gz);
+- this mod as installed: [`translate-fix.txt`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/translate-fix.txt),
+  [`translate-fix.log.gz`](../../../../ksp-auto-tests/construction/construction-drift/checking/translate/translate-fix.log.gz).

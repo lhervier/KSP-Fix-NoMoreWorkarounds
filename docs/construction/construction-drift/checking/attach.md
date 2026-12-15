@@ -12,11 +12,11 @@ This mod is built on top of [KSP Community Fixes](https://github.com/KSPModdingL
 players run, so this campaign is run in an install that has it: KSP 1.12.5 with the Breaking Ground expansion,
 Harmony, ModuleManager, KSP Community Fixes 1.41.1, and
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the protocol. Two installs: *on
-stock*, without this mod; *with this mod*, as installed. Snapping is off, as on [the page of the edit](edit.md).
+stock*, without this mod; *with this mod*, as installed. Snapping is off, as on [the page of the move](translate.md).
 
 ## The protocol
 
-The arm of [the page of the edit](edit.md#the-protocol), on the launch pad of Kerbin, launched from
+The arm of [the page of the move](translate.md#the-protocol), on the launch pad of Kerbin, launched from
 [`Flex-Arm.craft`](../../../../ksp-auto-tests/construction/construction-drift/checking/attach/Flex-Arm.craft): a full
 Kerbodyne S3-3600 standing, the root; a Rockomax HubMax on it; four Modular Girder Segments sticking out of the hub; a
 full FL-T400 at their end; a TD-12 decoupler at the end of the tank, 40 kg, light enough for an engineer alone on
@@ -33,7 +33,7 @@ under the arm.
 Whether the part comes from the inventory, from the ground or, as here, from a detachment, the game attaches it the
 same way: the part held is destroyed, and a new one made in its place, joined to its parent.
 
-The save made by hand on stock, the one of the page of the edit under another name,
+The save made by hand on stock, the one of the page of the move under another name,
 [`construction-drift-attach.sfs.zip`](../../../../ksp-auto-tests/construction/construction-drift/checking/attach/construction-drift-attach.sfs.zip),
 is the starting point: loaded once with this mod, the game saved again once every craft has come to rest, and what
 this mod wrote into the save taken out,
@@ -68,7 +68,7 @@ With this mod:
 installed, it stays on its node.** On stock, the decoupler is attached on its node: the game puts it on the node of
 the tank as the tank is on screen, sagging. Loaded again, it hangs 146 mm beside its node, tilted by 1.60°: the sag of
 the arm, recorded into its saved pose when it was attached. Attached again from there, it is put back on the node
-first: the second attach records the sag once more, not on top of the first (145 mm both times), where a second edit
+first: the second attach records the sag once more, not on top of the first (145 mm both times), where a second move
 doubles it. With this mod, the decoupler stays within 0.4 mm of its node, at 0.05° at most, attached and loaded again,
 attach after attach.
 
@@ -102,7 +102,7 @@ and Bill; on stock, that the decoupler loaded again is more than 100 mm off its 
 again, within 30 mm of the first; with this mod, that it stays within 1 mm and 0.1° of its node at every reading,
 `KSP.log` telling a pose taken at each of the two attaches. Each script tells how to run it.
 
-Step 3 of `_setup` makes the save this page loads, as step 2 does for the page of the edit: it installs this mod,
+Step 3 of `_setup` makes the save this page loads, as step 2 does for the page of the move: it installs this mod,
 loads the save made by hand, waits until every craft lies still, reads the decoupler, saves the game and takes out of
 the save what this mod wrote, then checks what it made.
 
