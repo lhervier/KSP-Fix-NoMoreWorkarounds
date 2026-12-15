@@ -25,17 +25,21 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         [UI_Toggle(enabledText = "Aligning", disabledText = "Stopped", affectSymCounterparts = UI_Scene.None)]
         public bool aligning;
 
-        /// <summary>How fast the gap closes, in percent of the gap the capture left per second.</summary>
+        /// <summary>How fast the ports come into line, in percent of alignment (see <see cref="shownProgress"/>) per
+        /// second: a capture already well aligned has less to close, and closes sooner.</summary>
         [KSPField(isPersistant = true, guiActive = false, guiName = "Alignment speed", guiUnits = " %/s")]
         [UI_FloatRange(minValue = 1f, maxValue = 100f, stepIncrement = 1f, affectSymCounterparts = UI_Scene.None)]
         public float speed = 10f;
 
-        /// <summary>How far the alignment went, in percent of its course; the gap closes along an eased curve of it (see
-        /// <see cref="Aimed"/>). At 100 %, the ports may still be settling against each other.</summary>
+        /// <summary>How far the alignment went, in percent of its course, from the gap the capture left to ports against
+        /// each other; the gap closes along an eased curve of it (see <see cref="Aimed"/>). At 100 %, the ports may still
+        /// be settling against each other. Not shown: the player sees <see cref="shownProgress"/>.</summary>
         [KSPField(isPersistant = true)]
         public float progress;
 
-        /// <summary>The progress shown to the player: never 100 % before the ports are settled against each other.</summary>
+        /// <summary>How well the two ports stand in line, as they stand now (see <see cref="PortGeometry.Alignment"/>):
+        /// 0 % at the edge of what the ports capture, 100 % against each other. A good capture starts high. Never shown
+        /// 100 % before the docking in place has ended.</summary>
         [KSPField(guiActive = false, guiName = "Alignment", guiUnits = " %", guiFormat = "F0")]
         public float shownProgress;
 
@@ -172,11 +176,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                     other.speed = speed;
                 }
             };
-            shownProgress = Shown(progress);
             Show();
             if (active && HighLogic.LoadedSceneIsFlight)
             {
-                Log.Debug(string.Format(CultureInfo.InvariantCulture, "{0} ({1}) loaded docked in place, {2:F0} % aligned",
+                Log.Debug(string.Format(CultureInfo.InvariantCulture,
+                    "{0} ({1}) loaded docked in place, {2:F0} % of its alignment course done",
                     part.partInfo.title, part.persistentId, progress));
             }
         }
@@ -198,7 +202,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             nodeIndex = part.Modules.IndexOf(own);
             gap = g.Write();
             progress = 0f;
-            shownProgress = 0f;
+            shownProgress = Shown(PortGeometry.Alignment(g, own, otherNode));
             aligning = false;
             lagTime = 0f;
             settleTime = 0f;
@@ -324,7 +328,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             if (!TryPartner(out ModuleDockingSnap other))
             {
                 Log.Info($"{part.partInfo.title} ({part.persistentId}) no longer docked to its partner, alignment dropped " +
-                    $"at {progress:F0} %");
+                    $"at {progress:F0} % of its course");
                 End();
                 return;
             }
@@ -333,12 +337,22 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 Show();
             }
-            if (!driver || !aligning)
+            if (!driver)
             {
                 return;
             }
             ModuleDockingNode dn = Node;
             ModuleDockingNode en = other.Node;
+            if (dn != null && en != null)
+            {
+                // The alignment shown follows the ports as they stand, whatever moves them.
+                shownProgress = Shown(PortGeometry.Alignment(PortGeometry.LiveGap(dn, en), dn, en));
+                other.shownProgress = shownProgress;
+            }
+            if (!aligning)
+            {
+                return;
+            }
             if (dn == null || en == null || !Pose.TryRead(gap, out Pose g0))
             {
                 Log.Error($"{part.partInfo.title} ({part.persistentId}): docking node or gap lost, alignment dropped");
@@ -361,7 +375,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 Settle(other, liveGap, closed);
                 return;
             }
-            float now = Mathf.Min(1f, before + speed / 100f * TimeWarp.fixedDeltaTime);
+            // The speed is in percent of alignment per second: the course, from the alignment of the capture to 100 %,
+            // takes (100 - that alignment) / speed seconds. At least 1 % left, so that a capture all but perfect
+            // still takes a few steps.
+            float left = Mathf.Max(1f, 100f - PortGeometry.Alignment(g0, dn, en));
+            float now = Mathf.Min(1f, before + speed / left * TimeWarp.fixedDeltaTime);
             Pose aimed = Aimed(g0, closed, now);
 
             // The live gap lagging behind the one aimed at so far: the vessels cannot follow, the switch goes off
@@ -375,8 +393,9 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 SetAligning(false);
                 ScreenMessages.PostScreenMessage("Port alignment stopped: the vessels cannot follow", 5f);
                 Log.Info(string.Format(CultureInfo.InvariantCulture,
-                    "{0}: alignment stopped at {1:F1} %, the ports {2:F1} mm and {3:F2} degree(s) off the aimed gap",
-                    vessel.GetDisplayName(), progress, lagDistance * 1000f, lagAngle));
+                    "{0}: alignment stopped at {1:F0} % aligned ({2:F1} % of its course), the ports {3:F1} mm and " +
+                    "{4:F2} degree(s) off the aimed gap", vessel.GetDisplayName(), shownProgress, progress,
+                    lagDistance * 1000f, lagAngle));
                 return;
             }
 
@@ -390,8 +409,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             if (!PortGeometry.SetJointRest(dn, en, aimed))
             {
                 SetAligning(false);
-                Log.Warning($"{vessel.GetDisplayName()}: alignment stopped at {progress:F1} %, joint between the ports " +
-                    "missing or pose not a number");
+                Log.Warning($"{vessel.GetDisplayName()}: alignment stopped at {progress:F1} % of its course, joint " +
+                    "between the ports missing or pose not a number");
                 return;
             }
             PortGeometry.SetGeometry(dn, en, aimed);
@@ -401,8 +420,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 loggedTenth = Mathf.FloorToInt(now * 10f);
                 Log.Debug(string.Format(CultureInfo.InvariantCulture,
-                    "{0}: alignment {1:F0} %, ports {2:F1} mm and {3:F2} degree(s) off the aimed gap",
-                    vessel.GetDisplayName(), now * 100f, lagDistance * 1000f, lagAngle));
+                    "{0}: course {1:F0} %, {2:F0} % aligned, ports {3:F1} mm and {4:F2} degree(s) off the aimed gap",
+                    vessel.GetDisplayName(), now * 100f, shownProgress, lagDistance * 1000f, lagAngle));
             }
             SetProgress(other, now);
             settleTime = 0f;
@@ -498,16 +517,13 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         {
             progress = share * 100f;
             other.progress = progress;
-            shownProgress = Shown(progress);
-            other.shownProgress = shownProgress;
         }
 
-        /// <summary>The progress to show the player for a progress of the course: 100 % only once the docking in place
-        /// has ended.</summary>
-        private static float Shown(float course)
+        /// <summary>The alignment to show the player: 100 % only once the docking in place has ended.</summary>
+        private static float Shown(float alignment)
         {
             // Floored, as the field shows no decimals: 99.6 would read 100.
-            return Mathf.Min(99f, Mathf.Floor(course));
+            return Mathf.Min(99f, Mathf.Floor(alignment));
         }
     }
 }

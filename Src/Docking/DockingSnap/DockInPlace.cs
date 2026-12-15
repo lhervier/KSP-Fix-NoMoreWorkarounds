@@ -184,8 +184,9 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             a.Begin(dockerNode, b, dockeeNode, gap, true, formerRoots);
             b.Begin(dockeeNode, a, dockerNode, gap, false, formerRoots);
             Log.Info(string.Format(CultureInfo.InvariantCulture,
-                "{0} docked in place, nothing moved: ports {1:F1} mm and {2:F2} degree(s) apart",
-                Name(merged), gap.Pos.magnitude * 1000f, Pose.Angle(gap.Rot, PortGeometry.Closed(gap).Rot)));
+                "{0} docked in place, nothing moved: ports {1:F1} mm and {2:F2} degree(s) apart, {3:F0} % aligned",
+                Name(merged), gap.Pos.magnitude * 1000f, Pose.Angle(gap.Rot, PortGeometry.Closed(gap).Rot),
+                PortGeometry.Alignment(gap, dockerNode, dockeeNode)));
         }
 
         private static Exception DockToVesselFinalizer(Exception __exception)

@@ -13,7 +13,8 @@ docking-snap-aligning-mun. In the first three the lander, 70 cm from a port of t
 the load; it waits for that, and reads the ports and the autostruts. With this mod it then opens the window of the
 lander's port, turns Align ports on (at its default speed, 10 % per second) and reads the window every half second
 until the switch is gone, the ports aligned, or turned off, the alignment stopped; then the ports and the autostruts
-again. The fourth save loads the two docked in place, 30 % aligned, and goes on from there.
+again. The fourth save loads the two docked in place, the alignment 30 % through its course, and goes on
+from there.
 
 It never saves the game. Its output is the raw log of ksptest.py: one section per save and step (load, docking,
 aligning).

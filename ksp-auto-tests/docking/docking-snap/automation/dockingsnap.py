@@ -7,7 +7,7 @@ docking-snap. This mod is checked whole: no install turns one of its fixes off.
 The saves hold a station in orbit around the Mun and a lander about 70 cm from one of its ports, coming at 5 cm/s: the
 lander docks a few seconds after the load. They differ by the autostrut mode of the lander's parts that have one:
 heaviest part, root, grandparent. A fourth save holds the two already docked in place by this mod, the alignment
-stopped at 30 %, the lander's parts on heaviest part.
+30 % through its course, the lander's parts on heaviest part.
 
 What is read is what a player sees: the state of the ports and the window of the lander's port (the switch Align ports
 and the share aligned), the autostruts as Show Autostruts of the Alt+F12 menu draws them (list_autostruts), and the
@@ -121,7 +121,17 @@ def align():
                                   "switch": switch["value"] if switch else None,
                                   "shown": shown["text"] if shown else None,
                                   "nodeGapMm": gap[0].get("nodeGapMm") if gap else None})
-        if switch is None or not switch["value"]:
+        if switch is None:
+            break
+        if not switch["value"]:
+            # At the end the switch turns off a frame before the window drops it: read again before calling it a
+            # stop.
+            ksptest.wait(1)
+            again = item(port_window(), "aligning")
+            ksptest.entry("reading", {"seconds": round(time.time() - began, 2),
+                                      "switch": again["value"] if again else None,
+                                      "shown": shown["text"] if shown else None,
+                                      "nodeGapMm": gap[0].get("nodeGapMm") if gap else None})
             break
         if not halfway and shown and shown_percent(shown["text"]) >= 50:
             ksptest.read("list_autostruts", vessel=STATION)
@@ -234,7 +244,8 @@ def port_state(steps, step):
 
 
 # What this mod writes in KSP.log for a docking in place, its end, and an alignment stopped.
-DOCKED = r"\[NMW/DockingSnap\] .* docked in place, nothing moved: ports ([\d.]+) mm and ([\d.]+) degree"
+DOCKED = r"\[NMW/DockingSnap\] .* docked in place, nothing moved: ports ([\d.]+) mm and ([\d.]+) degree\(s\) apart" \
+         r"(?:, (\d+) % aligned)?"
 ALIGNED = r"\[NMW/DockingSnap\] .*: ports aligned( \(not settled\))? after [\d.]+ s, ([\d.]+) mm and ([\d.]+) " \
           r"degree\(s\) from the docked pose, (\d+) part\(s\) with autostruts across the ports cycled"
 STOPPED = r"\[NMW/DockingSnap\] .*: alignment stopped at"
@@ -258,11 +269,12 @@ def docking_table(found, lander, log):
         if case == ALIGNING:
             port = port_state(steps, "load")
             struts = struts_at(steps, "load", "last")
-            logged = "saved, 30 % aligned"
+            logged = "saved, its course 30 % done"
         else:
             port = port_state(steps, "docking")
             struts = struts_at(steps, "docking", "first")
-            logged = "%s mm, %s°" % docked[n] if n < len(docked) else "none"
+            logged = ("%s mm, %s°%s" % (docked[n][0], docked[n][1], ", %s %% aligned" % docked[n][2] if docked[n][2]
+                                         else "")) if n < len(docked) else "none"
             n += 1
         rows.append([case, port["state"] if port else "not docked", logged,
                      len(across(struts, lander)), lander_struts(struts, lander)])
@@ -429,6 +441,13 @@ def validate_autostruts(tables, install, checks):
         end = ksptest.number(gap.get(case, {}).get("at the end (mm)"))
         checks.check("%s: the ports within 2 mm at the end" % case, end is not None and end <= 2.0, fix=True,
                      detail="%s mm" % gap.get(case, {}).get("at the end (mm)"))
+    for case in ("heaviest", "root", "grandparent"):
+        logged = re.search(r"(\d+) % aligned", docking.get(case, {}).get("docked in place (KSP.log)", ""))
+        first = re.search(r"(\d+) %", alignments.get(case, {}).get("first shown", ""))
+        checks.check("%s: the window starts at the alignment of the capture, within 3 %%" % case,
+                     bool(logged and first) and abs(int(logged.group(1)) - int(first.group(1))) <= 3, fix=True,
+                     detail="captured %s %%, first shown %s" % (logged.group(1) if logged else "none",
+                                                                alignments.get(case, {}).get("first shown", "none")))
     heaviest = alignments.get("heaviest", {})
     checks.check("heaviest: the autostruts across the ports back at the end",
                  (ksptest.number(heaviest.get("parts strutted across, at the end")) or 0) > 0, fix=True,

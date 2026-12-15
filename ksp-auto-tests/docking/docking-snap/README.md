@@ -23,6 +23,6 @@ In [`checking/autostruts/`](checking/autostruts):
   ([`docking-snap-heaviest-mun.sfs.zip`](checking/autostruts/docking-snap-heaviest-mun.sfs.zip)), to the root
   ([`docking-snap-root-mun.sfs.zip`](checking/autostruts/docking-snap-root-mun.sfs.zip)) and to the grandparent
   ([`docking-snap-grandparent-mun.sfs.zip`](checking/autostruts/docking-snap-grandparent-mun.sfs.zip)); and the two
-  docked in place by this mod, 30 % aligned
+  docked in place by this mod, the alignment 30 % through its course
   ([`docking-snap-aligning-mun.sfs.zip`](checking/autostruts/docking-snap-aligning-mun.sfs.zip));
 - the runs, a raw log and a `KSP.log` per install: `autostruts-stock`, `autostruts-fix` (`.txt`, `.log.gz`).
