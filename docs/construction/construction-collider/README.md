@@ -6,6 +6,11 @@
 > with anything once released.** Its colliders stay triggers: whatever rests on it sinks through it, the ground
 > included, and so does a structure standing on it, until the game is loaded again.
 
+![On stock, on Minmus: the front foot of a stand of girders selected with the Move tool, the Rotate tool picked, the construction mode closed; the engineer then walks into the base, and the foot sinks into the ground](imgs/girder-stand.gif)
+
+*Once released, the foot looks in place, and the stand does not move: nothing unsettles it yet. It takes a nudge, the
+engineer walking into the base, to show that the foot no longer has a collider: it sinks into the ground.*
+
 ## Why it matters
 
 Placing the feet of a structure is a common gesture in EVA construction mode: an engineer turns a girder with the
@@ -13,35 +18,17 @@ Rotate tool, then, the girder still selected, picks the Move tool to bring it do
 structure is built and its weight presses on its feet, the feet pass through the ground and the structure sinks,
 leans or falls. Saving and loading the game puts things back, until the next foot placed the same way.
 
-The stand below is a Mk1 command pod on two XL girder segments, resting on three girder segments, its feet. Bill,
-an engineer, stands next to it:
-
-<img src="imgs/why-it-matters/00-the-tripod.jpg" width="640" alt="A Mk1 command pod on a frame of girders, standing on three girder feet, an engineer next to it">
-
-Bill opens the construction mode and selects the front foot with the Move tool:
-
-<img src="imgs/why-it-matters/10-ecm-offset-tool.jpg" width="640" alt="Construction mode open, the front foot selected, the arrows of the Move tool on it">
-
-The foot still selected, he picks the Rotate tool:
-
-<img src="imgs/why-it-matters/20-ecm-rotate-tool.jpg" width="640" alt="The same foot, now with the rings of the Rotate tool on it">
-
-He closes the construction mode. Nothing has moved, the foot still stands on the ground:
-
-<img src="imgs/why-it-matters/30-ecm-exit.jpg" width="640" alt="Construction mode closed, the stand unchanged on its three feet">
-
-The stand does not move until something unsettles it. Bill walks into its base: the foot sinks into the ground,
-and only its upper part is left above it:
-
-<img src="imgs/why-it-matters/40-punch.jpg" width="640" alt="Bill against the base of the stand, the front foot cut by the ground plane">
+The stand above is a Mk1 command pod on two XL girder segments, resting on three girder segments, its feet. Bill, an
+engineer, opens the construction mode, selects the front foot with the Move tool, then, the foot still selected, picks
+the Rotate tool, and closes the construction mode. Bill then walks into its base, and the front foot sinks into the
+ground.
 
 *KSP 1.12.5 without this fix, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
-1.41.1, on Minmus. Between the first and the last screenshots: the construction mode opened, the front foot selected
-with the Move tool, the Rotate tool picked, the construction mode closed, then the engineer walked into the base of
-the stand.*
+1.41.1, on Minmus.*
 
-To play it yourself, copy [girder-stand.sfs](../../../ksp-auto-tests/construction/construction-collider/girder-stand.sfs) into the folder of a sandbox game and load it:
-Bill is on EVA next to the stand, on Minmus.
+To play it yourself, unzip
+[construction-collider-tool-switch.sfs.zip](../../../ksp-auto-tests/construction/construction-collider/checking/tool-switch/construction-collider-tool-switch.sfs.zip)
+into the folder of a sandbox game and load it: Bill is on EVA next to the stand, on Minmus.
 
 ## The culprit
 
@@ -85,41 +72,21 @@ triggers while the player carries it.
 ground or detached with the Place tool: the fix before the recording covers every case where the construction mode
 records colliders that are still triggers, whichever way it got there.
 
-## Checked: a leg switched between tools
+## Checked
 
-A stand rests on three legs. One leg is selected with the Rotate tool then switched to the Move tool, or the other way
-round, then released; a third gesture selects a leg with the Rotate tool alone. Time then warps for a moment. On
-stock, the switched leg no longer holds and the stand falls over; with this fix, it stands.
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, on the stand of the GIF:
+its foot alone selected in EVA construction mode, the other tool picked while it is still selected, the foot released;
+then Bill steps into the stand from its side.
 
-**→ Full chapter: [Checking a leg switched between tools](checking-tool-switch.md)**
+- **A foot switched between tools**: on stock, the foot switched from Move to Rotate, or from Rotate to Move, is
+  released with its collider a trigger, and when Bill knocks the stand, it leans over that foot by 9.2°; the foot
+  selected with the Rotate tool alone holds, and the stand stays upright. With this mod, the foot is never released as
+  a trigger, and the stand stands after each knock.
 
-## Testing it automatically
+  **→ Full chapter: [Checking a foot switched between tools](checking/tool-switch.md)**
 
-[run-colliders.py](../../../ksp-auto-tests/construction/construction-collider/automation/run-colliders.py) plays the three gestures of the protocol above through
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), and checks their outcome. Python 3 only,
-nothing to install: start KSP with KSP-Util-MCPServer, copy [construction-collider.sfs](../../../ksp-auto-tests/construction/construction-collider/construction-collider.sfs)
-into a sandbox game, then run:
-
-```
-python run-colliders.py --folder <your sandbox game> --out out
-```
-
-It takes a couple of minutes, takes the screenshots the page shows, and ends with a list of checks, each printed
-PASS or FAIL, then exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this fix promises: they
-fail without it. The others hold on stock too.
-
-```
-PASS rotate-move the click with the Rotate tool selects the leg
-PASS rotate-move (fix) once released, none of the leg's colliders is a trigger
-PASS rotate-move (fix) after the warp, the pod leans less than 2 degrees
-PASS move-rotate the click with the Move tool selects the leg
-PASS move-rotate (fix) once released, none of the leg's colliders is a trigger
-PASS move-rotate (fix) after the warp, the pod leans less than 2 degrees
-PASS rotate      the click with the Rotate tool selects the leg
-PASS rotate      once released, none of the leg's colliders is a trigger
-PASS rotate      after the warp, the pod leans less than 2 degrees
-9 of 9 checks passed
-```
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Construction Collider](../../../ksp-auto-tests/construction/construction-collider/README.md).
 
 ## Work in progress
 
