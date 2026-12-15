@@ -8,7 +8,16 @@ fix keeps it in place, how that is checked.
 > drag.** It is rounded against a grid nothing on screen shows: the axes of the game's world, not those of the vessel
 > the arrows of the gizmo follow.
 
-![On stock, snapping on, a handle of the gizmo of a part clicked in Absolute mode: the part jumps before any drag](imgs/snap-jump.gif)
+<table>
+<tr>
+<td width="50%"><img src="imgs/snap-move.gif" alt="On stock, snapping on, a handle of the Move gizmo of a decoupler clicked in Absolute mode: the decoupler jumps aside before any drag"></td>
+<td width="50%"><img src="imgs/snap-rotate.gif" alt="On stock, snapping on, a handle of the Rotate gizmo of the same decoupler clicked in Absolute mode: the decoupler turns before any drag"></td>
+</tr>
+<tr>
+<td valign="top"><em>The Move tool: the decoupler jumps off the line of its tank at the first click.</em></td>
+<td valign="top"><em>The Rotate tool: the decoupler turns on its tank at the first click.</em></td>
+</tr>
+</table>
 
 ## Why it matters
 
