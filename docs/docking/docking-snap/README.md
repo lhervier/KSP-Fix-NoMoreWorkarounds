@@ -64,6 +64,12 @@ moves the base.
   tearing the joints, with a message on screen.
 - **Nothing goes through ports not aligned yet.** The resource transfer buttons are hidden between parts on either side
   of them, and a crew transfer does not offer the parts on the other side.
+- **The camera looks at the ports.** On stock, the docking sets the camera on the merged vessel, with the view angles
+  saved with it and backed away to fit it, then glides to its centre of mass, far from the ports; a part the camera
+  was aimed at (**Aim Camera**) is forgotten. With the fix, the view stays as it was, and glides from where it looked
+  to a port, as **Aim Camera** would; **Reset Camera**, in that port's window, goes back to the vessel. The port is
+  the one on the side of the part the vessel is controlled from: when the ports undock, the game keeps that side
+  active, and the camera stays on it. A part the camera was aimed at stays aimed at.
 - Undocking at any point is the game's own undocking.
 
 ## Checked

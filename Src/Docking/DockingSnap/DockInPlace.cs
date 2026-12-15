@@ -84,6 +84,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             }
             try
             {
+                // The view first: the docker's placing moves the camera's pivot with it.
+                DockingCamera.Note(__instance, node);
                 PlaceVessels(__instance, node, docker, dockee);
                 skipSnap = true;
             }
@@ -92,6 +94,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 Log.Error($"{Name(docker)} docks to {Name(dockee)} as in the stock game, could not dock in place: {e}");
                 livePoses = null;
                 skipSnap = false;
+                DockingCamera.Forget();
             }
         }
 
@@ -146,6 +149,14 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 Log.Error($"Could not finish docking {Name(dockerNode.vessel)} in place: {e}");
             }
+            try
+            {
+                DockingCamera.Aim(dockerNode, dockeeNode);
+            }
+            catch (Exception e)
+            {
+                Log.Error($"Could not aim the camera at the ports: {e}");
+            }
             finally
             {
                 livePoses = null;
@@ -199,6 +210,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 livePoses = null;
                 liveServoPoses = null;
             }
+            DockingCamera.Forget();
             return __exception;
         }
 
