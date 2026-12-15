@@ -1,0 +1,365 @@
+"""What the scripts of "Checking Construction Drift" share, on top of ksptest.py: the installs, the game and its saves,
+the arm and its parts, and the protocol: a part at the end of a sagging arm edited with the gizmo of EVA construction
+mode without moving it, released, the game saved and loaded again, twice.
+
+Two installs, one game: stock (without this mod) and fix (with it, as installed), both playing the sandbox game
+construction-drift. This mod is checked whole: no install turns one of its fixes off. With this mod, the page sets
+logLevel = Debug in its ConstructionDrift node, for KSP.log to tell each saved pose it took and each part it held.
+
+The arm, on the launch pad of Kerbin (Flex-Arm.craft): a full Kerbodyne S3-3600 standing (its root), a HubMax on it,
+four Modular Girder Segments sticking out of the hub, a full FL-T400 at their end, a TD-12 decoupler (40 kg, light
+enough for an engineer alone on Kerbin) at the end of the tank, and the Mk1 pod Bill Kerman came out of. The arm sags
+under the tank by about 150 mm at its end. Bill, an engineer, stands on the pad under it, the active vessel. The
+TD-12 is the part the page edits.
+
+What the scripts read: how the TD-12 sits on the tank (locate_part, attachment: the gap between their two nodes, and
+the angle between them), and the tilt of the tank (locate_part), which tells the sag of the arm.
+
+A script of a page, in a folder of automation/, imports it from there:
+
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import constructiondrift
+    from constructiondrift import ksptest
+"""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+import ksptest  # noqa: E402
+
+AUTOMATION = os.path.dirname(os.path.abspath(__file__))
+CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
+INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt"}
+WITH_THIS_MOD = {"fix"}
+GAME = "construction-drift"
+
+# The page, its save made by hand on stock (the starting point), and the save step 2 of _setup/setup.py makes from it
+# with this mod, which both installs load.
+EDIT = "edit"
+START = {EDIT: "construction-drift-edit"}
+SAVE_AGAIN = {page: START[page] + "-save-again" for page in START}
+# The saves each run writes once the part is released, and loads again: in the game only.
+EDITS = 2
+EDITED = {page: [START[page] + "-edited-%d" % n for n in range(1, EDITS + 1)] for page in START}
+
+PROVIDED = {GAME: [os.path.join(CHECKING, page, START[page] + ".sfs.zip") for page in START]}
+SAVES = {page: {i: [SAVE_AGAIN[page]] for i in INSTALLS} for page in START}
+
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
+
+# The parts read, by persistent id (list_parts): kept by every save made from the one made by hand.
+EDITED_PART = 391200107   # the TD-12
+TANK = 391200106          # the FL-T400 it sits on
+ARM_VESSEL = "Flex-Arm"
+# The camera once a save is loaded, around Bill: the TD-12 in view, clear of the tank and of the interface.
+CAMERA = dict(distance=6, heading=200, pitch=-5)
+# The edit: the TD-12 dragged with the Move gizmo along its axis y, then back by as much: it ends where it started.
+DRAG_M = 0.2
+
+# What this mod writes in KSP.log about this fix: once at startup, then at Debug, for each end of a drag and each part
+# held until its joint is made.
+LOG = [("Construction Drift on", r"\[NMW/ConstructionDrift\] enabled True"),
+       ("saved pose taken from the parent", r"\[NMW/ConstructionDrift\] \[DEBUG\] .* saved pose taken from its parent"),
+       ("part held until its joint", r"\[NMW/ConstructionDrift\] \[DEBUG\] .* held still until its joint is made"),
+       ("initializing flight mode", r"initializing flight mode")]
+
+THIS_MOD_SETTINGS = os.path.join("GameData", "KSPFixNoMoreWorkarounds", "PluginData", "settings.cfg")
+
+
+def terrain_module():
+    """terrain.py, the module of the tests of the ground: what it takes out of a save (strip_this_mod), for the save
+    _setup makes again with this mod."""
+    folder = os.path.join(AUTOMATION, "..", "..", "..", "ground", "terrain", "automation")
+    if folder not in sys.path:
+        sys.path.insert(0, folder)
+    import terrain
+    return terrain
+
+
+# --- Setting up --------------------------------------------------------------------------------------------------
+
+def set_log_level(ksp, level="Debug"):
+    """Sets logLevel in the ConstructionDrift node of this mod's settings.cfg in ksp, KSP closed, and leaves every
+    other node and line as it is. Stops when the file, the node or its logLevel is not found."""
+    path = os.path.join(ksp, THIS_MOD_SETTINGS)
+    if not os.path.isfile(path):
+        raise SystemExit("no %s: this mod is not installed" % path)
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.readlines()
+    node = next((i for i, line in enumerate(lines) if line.strip() == "ConstructionDrift"), None)
+    if node is None or node + 1 >= len(lines) or lines[node + 1].strip() != "{":
+        raise SystemExit("%s: no ConstructionDrift node" % path)
+    for i in range(node + 2, len(lines)):
+        if lines[i].strip() == "}":
+            break
+        match = re.match(r"^(\s*logLevel\s*=\s*)(\S+)(\s*)$", lines[i])
+        if match:
+            lines[i] = match.group(1) + level + match.group(3)
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.writelines(lines)
+            ksptest.say("%s: logLevel = %s in the ConstructionDrift node (was %s)"
+                        % (THIS_MOD_SETTINGS.replace(os.sep, "/"), level, match.group(2)))
+            return
+    raise SystemExit("%s: no logLevel in the ConstructionDrift node" % path)
+
+
+def set_snap(ksp, on):
+    """Sets VAB_USE_ANGLE_SNAP, the snapping of the gizmos (the editors' and EVA construction mode's alike), in the
+    settings.cfg of ksp, KSP closed, and leaves every other line as it is. Stops when the line is not found."""
+    if ksptest.ksp_running():
+        raise SystemExit("quit KSP first: it writes settings.cfg back as it quits")
+    path = os.path.join(ksp, "settings.cfg")
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.readlines()
+    for i, line in enumerate(lines):
+        match = re.match(r"^(VAB_USE_ANGLE_SNAP\s*=\s*)(\S+)(\s*)$", line)
+        if match:
+            lines[i] = match.group(1) + str(on) + match.group(3)
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.writelines(lines)
+            ksptest.say("settings.cfg: VAB_USE_ANGLE_SNAP = %s (was %s)" % (on, match.group(2)))
+            return
+    raise SystemExit("%s: no VAB_USE_ANGLE_SNAP" % path)
+
+
+def setup_page(description, page):
+    """The setup of a page: GROUP.setup_page; then snapping off in the settings.cfg it wrote: with it, the gizmo in
+    Absolute mode moves the part at the first click, against the axes of the world, and the drag back would not bring
+    it where it was; then, on an install with this mod, logLevel = Debug in its ConstructionDrift node."""
+    GROUP.setup_page(description, page)
+    if "--list-installs" in sys.argv[1:]:
+        return
+    set_snap(ksptest.ksp_folder(), False)
+    import argparse
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--install")
+    if parser.parse_known_args()[0].install in WITH_THIS_MOD:
+        set_log_level(ksptest.ksp_folder())
+
+
+# --- Playing -----------------------------------------------------------------------------------------------------
+
+def load(folder, save):
+    """Loads save, the windows of the Diags hidden, waits until every craft lies still, and turns the camera to the
+    arm."""
+    ksptest.read("load_save", folder=folder, save=save)
+    ksptest.hide_diag_windows()
+    ksptest.wait_for_rest(speed=0.005, least=10, most=120)
+    ksptest.call("set_camera", **CAMERA)
+
+
+def read_part():
+    """Reads the TD-12 (how it sits on the tank) and the tank (its tilt: the sag of the arm) with locate_part."""
+    ksptest.read("locate_part", part=EDITED_PART)
+    ksptest.read("locate_part", part=TANK)
+
+
+def select(part):
+    """Clicks the part with the mouse, as a player does, where locate_part says the game sees the pointer over it;
+    stops when it is not the part selected then."""
+    located = ksptest.call("locate_part", part=part)
+    if located["shown"] < 0.5 or not located.get("point"):
+        raise SystemExit("part %d hardly shows (%.2f): the camera does not see it" % (part, located["shown"]))
+    ksptest.call("mouse_click", x=located["point"]["x"], y=located["point"]["y"])
+    ksptest.wait(0.5)
+    selected = ksptest.call("construction_tool")["selectedPart"]
+    ksptest.entry("select", {"part": part, "point": located["point"], "selected": selected})
+    if selected != part:
+        raise SystemExit("clicked part %d, selected %s" % (part, selected))
+
+
+def close_panel():
+    """Closes the construction panel. After a gizmo, the game may have closed it already: the tool then answers an
+    error, and the part was released all the same."""
+    try:
+        ksptest.read("construction_tool", panel="close")
+    except RuntimeError as error:
+        ksptest.entry("close", {"error": str(error)})
+
+
+def play(options, page):
+    """Plays the protocol of the page on the save of its install, twice over: open the construction panel, click the
+    TD-12, drag it with the Move gizmo and back by as much; release it with the Place tool, wait until every craft lies
+    still, read it; close the panel, save the game, load that save, read it. The TD-12 is read at the start too."""
+    save, = SAVES[page][options.install]
+    folder = GROUP.folder(options)
+    ksptest.begin(options)
+    ksptest.open_game(folder)
+
+    ksptest.section("load")
+    load(folder, save)
+    ksptest.section("start")
+    read_part()
+
+    for n, edited in enumerate(EDITED[page], start=1):
+        ksptest.section("edit %d" % n)
+        ksptest.read("construction_tool", panel="open", tool="move")
+        select(EDITED_PART)
+        ksptest.read("construction_gizmo", axis="y", distance=DRAG_M)
+        ksptest.read("construction_gizmo", axis="y", distance=-DRAG_M)
+
+        ksptest.section("released %d" % n)
+        ksptest.read("construction_tool", tool="place")
+        ksptest.wait_for_rest(speed=0.005, least=5, most=120)
+        read_part()
+        close_panel()
+
+        ksptest.section("save %d" % n)
+        ksptest.save_game(folder, edited)
+
+        ksptest.section("reload %d" % n)
+        load(folder, edited)
+        ksptest.section("reloaded %d" % n)
+        read_part()
+    ksptest.finish(options)
+
+
+# --- Extracting --------------------------------------------------------------------------------------------------
+
+READINGS = [("start", "at the start")] + [
+    (title % n, name % n) for n in range(1, EDITS + 1)
+    for title, name in (("released %d", "edit %d, released"), ("reloaded %d", "edit %d, loaded again"))]
+
+
+def located(entries, part):
+    """The answer of locate_part for part in the entries of a section, None when not read."""
+    return next((e["data"] for e in entries
+                 if e["source"] == "locate_part" and e.get("args", {}).get("part") == part), None)
+
+
+def millimetres(value):
+    return "none" if value is None else "%.2f mm" % value
+
+
+def degrees(value):
+    return "none" if value is None else "%.2f°" % value
+
+
+def extract(raw, log):
+    """The Markdown of a run: the gizmos, how the TD-12 sits on the tank at each reading, the sag of the arm; then a
+    section the page does not show, for the non-regression tests only (validate.py reads every table)."""
+    sections = dict(ksptest.parse_log(raw))
+
+    print("## The gizmos")
+    print()
+    rows = []
+    for n in range(1, EDITS + 1):
+        for e in sections.get("edit %d" % n, []):
+            if e["source"] == "construction_gizmo":
+                d, args = e["data"], e["args"]
+                rows.append([str(n), args["axis"], "%.3f m" % args["distance"], "%.3f m" % d["moved"],
+                             "on" if d["snap"] else "off"])
+    print(ksptest.table(["edit", "axis", "asked", "done", "snapping"], rows))
+    print()
+
+    print("## The TD-12 on its tank")
+    print()
+    rows = []
+    for title, name in READINGS:
+        part = located(sections.get(title, []), EDITED_PART) or {}
+        tank = located(sections.get(title, []), TANK) or {}
+        attachment = part.get("attachment") or {}
+        gap = attachment.get("nodeGap")
+        rows.append([name, millimetres(None if gap is None else gap * 1000), degrees(attachment.get("nodeAngle")),
+                     degrees(None if tank.get("tilt") is None else tank["tilt"] - 90)])
+    print(ksptest.table(["", "gap between the nodes", "angle between the nodes", "sag of the tank"], rows))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in LOG]))
+    print()
+    print("### Selected")
+    print()
+    print(ksptest.table(["part", "selected"], [[e["data"]["part"], e["data"]["selected"]]
+                                                for n in range(1, EDITS + 1) for e in sections.get("edit %d" % n, [])
+                                                if e["source"] == "select"]))
+    print()
+    print("### Attached to")
+    print()
+    rows = []
+    for title, name in READINGS:
+        attachment = (located(sections.get(title, []), EDITED_PART) or {}).get("attachment") or {}
+        rows.append([name, attachment.get("parent", "none"), attachment.get("node", "none"),
+                     attachment.get("parentNode", "none")])
+    print(ksptest.table(["", "parent", "node", "parent's node"], rows))
+    print()
+    print("### Rest")
+    print()
+    rows = []
+    for title in ["load"] + [t % n for n in range(1, EDITS + 1) for t in ("released %d", "reload %d")]:
+        rest = [e["data"] for e in sections.get(title, []) if e["source"] == "rest"]
+        rows.append([title] + (["none" if rest[-1].get("timeout") else rest[-1]["seconds"]] if rest else ["none"]))
+    print(ksptest.table(["when", "seconds"], rows))
+    print()
+    print("### The edited saves on the disk")
+    print()
+    rows = []
+    for n in range(1, EDITS + 1):
+        saved = next((e["data"] for e in sections.get("save %d" % n, []) if e["source"] == "file"), {}) or {}
+        rows += [[str(n), v["name"], v.get("sit"), len(v["parts"])] for v in saved.get("vessels", [])
+                 if v.get("sit") in SITUATIONS]
+    print(ksptest.table(["save", "vessel", "situation", "parts"], rows))
+
+
+# --- Validating --------------------------------------------------------------------------------------------------
+
+REST_MAX_S = 120
+# The craft of every save, on the launch pad: Bill Kerman (one part) and the arm (nine).
+SITUATIONS = ("LANDED", "PRELAUNCH")
+CRAFT = {"Bill Kerman": 1, ARM_VESSEL: 9}
+
+
+def read_markdown(path):
+    with open(path, encoding="utf-8") as f:
+        return ksptest.read_tables(f.read())
+
+
+def first(cell):
+    """The number a cell starts with: "0.700 m" → 0.7, "12.30°" → 12.3; None when it holds none."""
+    return ksptest.number((cell or "").split(" ")[0].rstrip("°"))
+
+
+def check_common(checks, tables, install):
+    """The claims that do not depend on what this mod promises: the protocol ran as written."""
+    fixed = install in WITH_THIS_MOD
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    wanted = "1" if fixed else "0"
+    checks.check("KSP.log: Construction Drift on %s time(s)" % wanted, log.get("Construction Drift on") == wanted,
+                 fix=fixed, detail=log.get("Construction Drift on", "not read"))
+    checks.check("KSP.log: %d loads of a save" % (EDITS + 1), log.get("initializing flight mode") == str(EDITS + 1),
+                 detail=log.get("initializing flight mode", "not read"))
+    selected = tables.get("Selected", [[]])[0]
+    checks.check("every click selects the TD-12",
+                 len(selected) == EDITS and all(r["part"] == r["selected"] == str(EDITED_PART) for r in selected),
+                 detail=", ".join("%s → %s" % (r["part"], r["selected"]) for r in selected) or "none")
+    gizmos = tables.get("The gizmos", [[]])[0]
+    checks.check("each edit drags the Move gizmo %g m and back, without snapping" % DRAG_M,
+                 len(gizmos) == 2 * EDITS and all(r["snapping"] == "off" for r in gizmos)
+                 and all(abs(abs(first(r["asked"]) or 0) - DRAG_M) < 1e-6 for r in gizmos)
+                 and all(abs((first(r["done"]) or 0) - (first(r["asked"]) or 1)) < 0.001 for r in gizmos),
+                 detail="; ".join("%s %s→%s %s" % (r["edit"], r["asked"], r["done"], r["snapping"]) for r in gizmos))
+    attached = tables.get("Attached to", [[]])[0]
+    checks.check("the TD-12 hangs from the tank, node to node, at every reading",
+                 len(attached) == len(READINGS) and all(r["parent"] == str(TANK) and r["node"] == "bottom"
+                                                        and r["parent's node"] == "top" for r in attached),
+                 detail=str(attached))
+    rest = tables.get("Rest", [[]])[0]
+    slow = [r["when"] for r in rest if (ksptest.number(r["seconds"]) or REST_MAX_S + 1) > REST_MAX_S]
+    checks.check("every craft comes to rest at each wait", len(rest) == 1 + 2 * EDITS and not slow,
+                 detail="not at rest: %s" % (", ".join(slow) or "none"))
+    saved = tables.get("The edited saves on the disk", [[]])[0]
+    for n in range(1, EDITS + 1):
+        found = {r["vessel"]: r["parts"] for r in saved if r["save"] == str(n)}
+        checks.check("edited save %d holds the arm and Bill, on the pad" % n,
+                     found == {k: str(v) for k, v in CRAFT.items()}, detail=str(found))
+    return log
+
+
+def readings(tables):
+    """{reading: (gap mm, angle deg, sag deg)} from the table of the TD-12 on its tank (None where not read)."""
+    return {r[""]: (first(r["gap between the nodes"]), first(r["angle between the nodes"]),
+                    first(r["sag of the tank"])) for r in tables.get("The TD-12 on its tank", [[]])[0]}
