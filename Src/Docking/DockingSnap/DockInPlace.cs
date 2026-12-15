@@ -26,6 +26,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         private static Pose gap;
         private static ModuleDockingNode dockerNode;
         private static ModuleDockingNode dockeeNode;
+        private static string formerRoots;
 
         /// <summary>Applies the patches. Throws when they cannot all be applied, none being applied then.</summary>
         public static void Install(Harmony harmony)
@@ -112,6 +113,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 }
             }
             gap = PortGeometry.LiveGap(dn, en).Normalized();
+            // The roots before Part.Couple makes one vessel of the two: their parts with an autostrut to the root keep
+            // it on their side while the pair aligns.
+            formerRoots = string.Format(CultureInfo.InvariantCulture, "{0},{1}",
+                docker.rootPart != null ? docker.rootPart.persistentId : 0u,
+                dockee.rootPart != null ? dockee.rootPart.persistentId : 0u);
             dockerNode = dn;
             dockeeNode = en;
 
@@ -175,8 +181,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             Vessel merged = dockerNode.vessel;
             ModuleDockingSnap a = dockerNode.part.FindModuleImplementing<ModuleDockingSnap>();
             ModuleDockingSnap b = dockeeNode.part.FindModuleImplementing<ModuleDockingSnap>();
-            a.Begin(dockerNode, b, dockeeNode, gap, true);
-            b.Begin(dockeeNode, a, dockerNode, gap, false);
+            a.Begin(dockerNode, b, dockeeNode, gap, true, formerRoots);
+            b.Begin(dockeeNode, a, dockerNode, gap, false, formerRoots);
             Log.Info(string.Format(CultureInfo.InvariantCulture,
                 "{0} docked in place, nothing moved: ports {1:F1} mm and {2:F2} degree(s) apart",
                 Name(merged), gap.Pos.magnitude * 1000f, Pose.Angle(gap.Rot, PortGeometry.Closed(gap).Rot)));

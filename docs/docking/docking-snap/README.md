@@ -51,11 +51,35 @@ moves the base.
   on, the rest of the joint between the ports, and the geometry with it, moves from the gap the capture left to ports
   against each other, one way only: the joints pull the vessels after it, and what can move (an arm, suspensions)
   moves. At 100 %, the docking is the game's own, and the autostruts are built again on the aligned ports.
+- **Autostruts stay on their side of the ports until they are aligned.** Once docked, the two vessels are one, and an
+  autostrut to the heaviest part or to the root could go across the ports: born on the gap the capture left, it would
+  hold the two vessels apart, the alignment would stall, and the vessel would jump at 100 % when the game builds it
+  again. Until the ports are aligned, a part whose autostrut would go across them gets the one it had before the
+  docking instead: the heaviest part of its side, its former root, or its farthest grandparent on its side. Each
+  vessel stays as stiff as it was before the docking; at 100 %, these parts take the game's own autostruts again.
 - **When the vessels cannot follow**, the ports lagging behind the alignment, the switch turns itself off rather than
   tearing the joints, with a message on screen.
 - **Nothing goes through ports not aligned yet.** The resource transfer buttons are hidden between parts on either side
   of them, and a crew transfer does not offer the parts on the other side.
 - Undocking at any point is the game's own undocking.
+
+## Checked
+
+Measured on stock, and with this mod as installed, in an install with
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): KSP 1.12.5 with Harmony, ModuleManager,
+KSP Community Fixes 1.41.1, and [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), which plays the
+protocol, by a script.
+
+- **Autostruts across the ports**: a lander docks to a station around the Mun, its parts' autostruts set to the
+  heaviest part, to the root, then to the grandparent. On stock, the game snaps the ports together, and 10, 10 and 2
+  of the lander's parts take an autostrut to the station. With this mod, docked in place 29 to 41 mm apart, none does
+  until the ports are aligned: the lander's parts keep the autostruts they had before the docking, every alignment goes
+  to its end, and the autostruts across the ports come back once the ports are aligned.
+
+  **→ Full chapter: [Checking Docking Snap: autostruts across the ports](checking/autostruts.md)**
+
+The saves, the scripts and the readings of every session are in
+[the runs of Docking Snap](../../../ksp-auto-tests/docking/docking-snap/README.md).
 
 ## Limits
 
@@ -74,6 +98,9 @@ with the fix and without:
 - **Docking in orbit**: the two vessels should dock without a jolt, and the ports align when the switch is turned on.
 - **Two rovers docked on a slope, port to port with no robotic part between them**: they should dock without moving,
   then align, and stand still once aligned, with no autostrut left pulling them.
+- **An unlocked robotic part next to the ports, the vessel's autostruts on**: the ports should come together smoothly
+  as the alignment goes on, with no jump at 100 %. [Autostruts across the ports](checking/autostruts.md) were checked
+  with no robotic part.
 - **A vessel on wheels docked to a base on the ground**: it should not bounce on its wheels at the docking.
 - **A transfer of resources or of a Kerbal between the two docked vessels**: refused until the ports are aligned,
   allowed after.

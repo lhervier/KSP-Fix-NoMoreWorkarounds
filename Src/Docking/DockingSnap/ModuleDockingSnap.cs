@@ -59,6 +59,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         [KSPField(isPersistant = true)]
         public string gap = "";
 
+        /// <summary>The persistent ids of the two vessels' roots before the docking, "docker,dockee": the parts with an
+        /// autostrut to the root keep it on their side while the pair aligns (see <see cref="AutoStrutAnchor"/>).</summary>
+        [KSPField(isPersistant = true)]
+        public string formerRoots = "";
+
         // The vessels can no longer follow when the live gap lags this much behind the aimed one for this long.
         private const float StallDistance = 0.02f;
         private const float StallAngle = 1.5f;
@@ -87,6 +92,10 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         private Pose stillGap;
         private int steps;
         private int loggedTenth;
+
+        /// <summary>The parts given an anchor on their side of the ports while this pair aligns: cycled once it is
+        /// aligned, back to the game's anchors.</summary>
+        private readonly HashSet<Part> replaced = new HashSet<Part>();
 
         /// <summary>The driving modules of the pairs docked in place and not aligned yet, among the loaded vessels.</summary>
         internal static IEnumerable<ModuleDockingSnap> Drivers => drivers;
@@ -120,6 +129,38 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             return PortGeometry.HangsFrom(a, child) != PortGeometry.HangsFrom(b, child);
         }
 
+        /// <summary>Whether two parts stand on the same side of this pair's ports; true when the pair is no longer
+        /// docked.</summary>
+        internal bool SameSide(Part a, Part b)
+        {
+            if (!TryPartner(out ModuleDockingSnap other))
+            {
+                return true;
+            }
+            Part child = part.parent == other.part ? part : other.part;
+            return PortGeometry.HangsFrom(a, child) == PortGeometry.HangsFrom(b, child);
+        }
+
+        /// <summary>The persistent ids of the two vessels' roots before the docking; none for a pair saved by an older
+        /// version.</summary>
+        internal IEnumerable<uint> FormerRoots()
+        {
+            foreach (string s in (formerRoots ?? "").Split(','))
+            {
+                if (uint.TryParse(s.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out uint id))
+                {
+                    yield return id;
+                }
+            }
+        }
+
+        /// <summary>Notes a part given an anchor on its side of this pair's ports, to be cycled once the pair is
+        /// aligned.</summary>
+        internal void Replaced(Part p)
+        {
+            replaced.Add(p);
+        }
+
         public override void OnStart(StartState state)
         {
             base.OnStart(state);
@@ -146,9 +187,12 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         }
 
         /// <summary>Makes this port one of a pair just docked in place, <paramref name="g"/> apart, aligned at 0 %.</summary>
-        internal void Begin(ModuleDockingNode own, ModuleDockingSnap other, ModuleDockingNode otherNode, Pose g, bool isDriver)
+        internal void Begin(ModuleDockingNode own, ModuleDockingSnap other, ModuleDockingNode otherNode, Pose g, bool isDriver,
+            string roots)
         {
             active = true;
+            formerRoots = roots;
+            replaced.Clear();
             driver = isDriver;
             partner = other.part.persistentId;
             nodeIndex = part.Modules.IndexOf(own);
@@ -195,6 +239,18 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 other.aligning = on;
                 other.lagTime = 0f;
+                if (on && HighLogic.LoadedSceneIsFlight)
+                {
+                    // Autostruts across the ports built before this pair could keep them on their side (an older version,
+                    // a vessel loaded before the pair registered): built again, they go to their side.
+                    ModuleDockingSnap d = driver ? this : other;
+                    int cycled = d.CycleAutoStrutsAcross(driver ? other : this, null);
+                    if (cycled > 0)
+                    {
+                        Log.Info($"{vessel.GetDisplayName()}: {cycled} part(s) with an autostrut across the ports " +
+                            "aligning cycled, to their side");
+                    }
+                }
             }
         }
 
@@ -237,6 +293,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             active = false;
             aligning = false;
             gap = "";
+            formerRoots = "";
+            replaced.Clear();
             nodeIndex = -1;
             Show();
         }
@@ -386,9 +444,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 return;
             }
+            HashSet<Part> sided = new HashSet<Part>(replaced);
+            sided.UnionWith(other.replaced);
             other.End();
             End();
-            int cycled = CycleAutoStrutsAcross(other);
+            int cycled = CycleAutoStrutsAcross(other, sided);
             ScreenMessages.PostScreenMessage("Ports aligned: docking complete", 3f);
             Log.Info(string.Format(CultureInfo.InvariantCulture, "{0}: ports aligned{1} after {2:F2} s, {3:F1} mm and " +
                 "{4:F2} degree(s) from the docked pose, {5} part(s) with autostruts across the ports cycled",
@@ -396,11 +456,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         }
 
         /// <summary>
-        /// Builds again the autostruts that go across this pair's ports, born on the gap the capture left, on the
-        /// ports as they stand now. The other autostruts of the vessel are left alone. Returns the number of parts whose
-        /// autostruts were cycled.
+        /// Builds again the autostruts that go across this pair's ports, and those of the parts in
+        /// <paramref name="sided"/>, kept on their side while the pair aligned, on the ports as they stand now. The other
+        /// autostruts of the vessel are left alone. Returns the number of parts whose autostruts were cycled.
         /// </summary>
-        private int CycleAutoStrutsAcross(ModuleDockingSnap other)
+        private int CycleAutoStrutsAcross(ModuleDockingSnap other, HashSet<Part> sided)
         {
             // Cycling every autostrut of the vessel (Vessel.CycleAllAutoStrut) lets the whole vessel go for a physics
             // step before the coroutine builds them again: the structure sags and jerks. Only the parts holding an
@@ -409,6 +469,12 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             int cycled = 0;
             foreach (Part p in vessel.parts)
             {
+                if (sided != null && sided.Contains(p))
+                {
+                    p.CycleAutoStrut();
+                    cycled++;
+                    continue;
+                }
                 List<PartJoint> joints = autoStrutJoints(p);
                 if (joints == null)
                 {
