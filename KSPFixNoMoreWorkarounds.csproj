@@ -5,8 +5,9 @@
     <RootNamespace>com.github.lhervier.ksp.nmw</RootNamespace>
     <Version>0.1.0-dev</Version>
     <Description>The bugs of stock KSP 1.12 that players keep working around, fixed one by one, each with its own switch, on top of KSP Community Fixes</Description>
-    <!-- Straight into the folder that gets copied to the GameData of KSP. -->
-    <OutputPath>GameData\KSPFixNoMoreWorkarounds</OutputPath>
+    <!-- The shared build of KSP-Shared (build.bat) takes the DLL from Output\bin and packs it with GameData\<mod>. -->
+    <OutputPath>Output\bin</OutputPath>
+    <IntermediateOutputPath>Output\obj</IntermediateOutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>
     <!-- Only the code under Src: docs and ksp-auto-tests may hold sources of other tools. -->

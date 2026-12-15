@@ -696,9 +696,13 @@ def install_ours(ksp, mod, from_github=False):
         code = subprocess.run(["cmd", "/c", os.path.join(clone, "build.bat")], cwd=clone, env=dict(os.environ, KSPDIR=ksp)).returncode
         if code != 0:
             raise SystemExit("%s: build.bat failed (exit %d)" % (clone, code))
-        source = os.path.join(clone, "GameData", name)
+        # The shared build of KSP-Shared leaves the folder it zips in Release/; a mod that builds into GameData/
+        # is taken from there.
+        source = os.path.join(clone, "Release", name)
         if not os.path.isdir(source):
-            raise SystemExit("%s: no GameData/%s after the build" % (clone, name))
+            source = os.path.join(clone, "GameData", name)
+        if not os.path.isdir(source):
+            raise SystemExit("%s: no Release/%s nor GameData/%s after the build" % (clone, name, name))
         remove_entry(target)
         shutil.copytree(source, target, ignore=shutil.ignore_patterns("*.pdb"))
         say("%s copied from %s" % (name, clone))
@@ -717,13 +721,18 @@ def install_ours(ksp, mod, from_github=False):
         archive = os.path.join(folder, assets[0]["name"])
         urllib.request.urlretrieve(assets[0]["browser_download_url"], archive)
         with zipfile.ZipFile(archive) as z:
-            # The folder of the mod, wherever the zip puts it: GameData/<name>/ most often.
-            members = [n for n in z.namelist() if "/%s/" % name in "/" + n and not n.endswith("/")]
+            # The folder of the mod, wherever the zip puts it: GameData/<name>/ most often; the shared build of
+            # KSP-Shared zips the inside of the folder, with no folder around it.
+            files = [n for n in z.namelist() if not n.endswith("/")]
+            members = [n for n in files if "/%s/" % name in "/" + n]
+            rooted = bool(members)
+            if not rooted:
+                members = files
             if not members:
-                raise SystemExit("%s: no folder %s in %s" % (mod["id"], name, assets[0]["name"]))
+                raise SystemExit("%s: %s is empty" % (mod["id"], assets[0]["name"]))
             remove_entry(target)
             for member in members:
-                relative = ("/" + member).split("/%s/" % name, 1)[1]
+                relative = ("/" + member).split("/%s/" % name, 1)[1] if rooted else member
                 path = os.path.join(target, *relative.split("/"))
                 os.makedirs(os.path.dirname(path), exist_ok=True)
                 with open(path, "wb") as out:
