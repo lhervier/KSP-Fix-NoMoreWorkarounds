@@ -29,6 +29,8 @@ def main():
     parser = ksptest.arguments(__doc__.splitlines()[0], folder=constructionsnap.GAME)
     parser.add_argument("--save", required=True, help="the save it starts from, without .sfs")
     parser.add_argument("--saved", required=True, help="the save it writes, without .sfs")
+    parser.add_argument("--page", default=constructionsnap.CLICK, choices=sorted(constructionsnap.START),
+                        help="the page whose save it makes: which TD-12s it reads (default click)")
     options = parser.parse_args()
     terrain = constructionsnap.terrain_module()
     ksp = ksptest.begin(options)
@@ -36,7 +38,7 @@ def main():
     ksptest.section("load")
     ksptest.open_game(options.folder)
     constructionsnap.load(options.folder, options.save)
-    constructionsnap.read_part()
+    constructionsnap.read_part(options.page)
 
     ksptest.section("save")
     ksptest.save_game(options.folder, options.saved)

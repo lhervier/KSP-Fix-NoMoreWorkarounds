@@ -1,0 +1,347 @@
+ship = Flex-Arms
+version = 1.12.5
+description = Two cantilevered girder arms, one each side, with a full FL-T400 and a light part at the end, on a full S3-3600
+type = VAB
+size = 4,4,8
+steamPublishedFileId = 0
+persistentId = 3912000001
+rot = 0,0,0,0
+missionFlag = Squad/Flags/default
+vesselType = Ship
+OverrideDefault = False,False,False,False
+OverrideActionControl = 0,0,0,0
+OverrideAxisControl = 0,0,0,0
+OverrideGroupNames = ,,,
+PART
+{
+	part = Size3SmallTank_4291000000
+	partName = Part
+	persistentId = 391200100
+	pos = 0,1,0
+	attPos = 0,0,0
+	attPos0 = 0,1,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = stationHub_4291000001
+	attN = top,stationHub_4291000001_0|0.96|0_0|1|0_0|0.96|0_0|1|0
+	attN = bottom,Null_0_0|-0.967|0_0|-1|0_0|-0.967|0_0|-1|0
+}
+PART
+{
+	part = stationHub_4291000001
+	partName = Part
+	persistentId = 391200101
+	pos = 0,2.872154,0
+	attPos = 0,0,0
+	attPos0 = 0,1.872154,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = trussPiece1x_4291000002
+	link = trussPiece1x_4291000009
+	link = mk1pod.v2_4291000008
+	attN = bottom,Size3SmallTank_4291000000_0|-0.9121535|0_0|-1|0_0|-0.9121535|0_0|-1|0
+	attN = right,trussPiece1x_4291000002_0.9121535|0|0_1|0|0_0.9121535|0|0_1|0|0
+	attN = back,mk1pod.v2_4291000008_0|0|0.9121535_0|0|1_0|0|0.9121535_0|0|1
+	attN = top,Null_0_0|0.9121535|0_0|1|0_0|0.9121535|0_0|1|0
+	attN = left,trussPiece1x_4291000009_-0.9121535|0|0_-1|0|0_-0.9121535|0|0_-1|0|0
+	attN = front,Null_0_0|0|-0.9121535_0|0|-1_0|0|-0.9121535_0|0|-1
+}
+PART
+{
+	part = trussPiece1x_4291000002
+	partName = Part
+	persistentId = 391200102
+	pos = 1.471426,2.872154,0
+	attPos = 0,0,0
+	attPos0 = 1.471426,0,0
+	rot = 0,0,-0.7071068,0.7071068
+	attRot = 0,0,0,1
+	attRot0 = 0,0,-0.7071068,0.7071068
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = trussPiece1x_4291000003
+	attN = bottom,stationHub_4291000001_0|-0.5592728|0_0|-1|0_0|-0.5592728|0_0|-1|0
+	attN = top,trussPiece1x_4291000003_0|0.5592728|0_0|1|0_0|0.5592728|0_0|1|0
+}
+PART
+{
+	part = trussPiece1x_4291000003
+	partName = Part
+	persistentId = 391200103
+	pos = 2.589972,2.872154,0
+	attPos = 0,0,0
+	attPos0 = 1.118546,0,0
+	rot = 0,0,-0.7071068,0.7071068
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = fuelTank_4291000004
+	attN = bottom,trussPiece1x_4291000002_0|-0.5592728|0_0|-1|0_0|-0.5592728|0_0|-1|0
+	attN = top,fuelTank_4291000004_0|0.5592728|0_0|1|0_0|0.5592728|0_0|1|0
+}
+PART
+{
+	part = fuelTank_4291000004
+	partName = Part
+	persistentId = 391200104
+	pos = 4.061745,2.872154,0
+	attPos = 0,0,0
+	attPos0 = 1.471773,0,0
+	rot = 0,0,-0.7071068,0.7071068
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = Decoupler.1_4291000005
+	attN = bottom,trussPiece1x_4291000003_0|-0.9125|0_0|-1|0_0|-0.9125|0_0|-1|0
+	attN = top,Decoupler.1_4291000005_0|0.981725|0_0|1|0_0|0.981725|0_0|1|0
+}
+PART
+{
+	part = Decoupler.1_4291000005
+	partName = Part
+	persistentId = 391200105
+	pos = 5.09347,2.872154,0
+	attPos = 0,0,0
+	attPos0 = 1.031725,0,0
+	rot = 0,0,-0.7071068,0.7071068
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,fuelTank_4291000004_0|-0.05|0_0|-1|0_0|-0.05|0_0|-1|0
+	attN = top,Null_0_0|0.05|0_0|1|0_0|0.05|0_0|1|0
+}
+PART
+{
+	part = trussPiece1x_4291000009
+	partName = Part
+	persistentId = 391200109
+	pos = -1.471426,2.872154,0
+	attPos = 0,0,0
+	attPos0 = -1.471426,0,0
+	rot = 0,0,0.7071068,0.7071068
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0.7071068,0.7071068
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = trussPiece1x_4291000010
+	attN = bottom,stationHub_4291000001_0|-0.5592728|0_0|-1|0_0|-0.5592728|0_0|-1|0
+	attN = top,trussPiece1x_4291000010_0|0.5592728|0_0|1|0_0|0.5592728|0_0|1|0
+}
+PART
+{
+	part = trussPiece1x_4291000010
+	partName = Part
+	persistentId = 391200110
+	pos = -2.589972,2.872154,0
+	attPos = 0,0,0
+	attPos0 = -1.118546,0,0
+	rot = 0,0,0.7071068,0.7071068
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = fuelTank_4291000011
+	attN = bottom,trussPiece1x_4291000009_0|-0.5592728|0_0|-1|0_0|-0.5592728|0_0|-1|0
+	attN = top,fuelTank_4291000011_0|0.5592728|0_0|1|0_0|0.5592728|0_0|1|0
+}
+PART
+{
+	part = fuelTank_4291000011
+	partName = Part
+	persistentId = 391200111
+	pos = -4.061745,2.872154,0
+	attPos = 0,0,0
+	attPos0 = -1.471773,0,0
+	rot = 0,0,0.7071068,0.7071068
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = Decoupler.1_4291000012
+	attN = bottom,trussPiece1x_4291000010_0|-0.9125|0_0|-1|0_0|-0.9125|0_0|-1|0
+	attN = top,Decoupler.1_4291000012_0|0.981725|0_0|1|0_0|0.981725|0_0|1|0
+}
+PART
+{
+	part = Decoupler.1_4291000012
+	partName = Part
+	persistentId = 391200112
+	pos = -5.09347,2.872154,0
+	attPos = 0,0,0
+	attPos0 = -1.031725,0,0
+	rot = 0,0,0.7071068,0.7071068
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,fuelTank_4291000011_0|-0.05|0_0|-1|0_0|-0.05|0_0|-1|0
+	attN = top,Null_0_0|0.05|0_0|1|0_0|0.05|0_0|1|0
+}
+PART
+{
+	part = mk1pod.v2_4291000008
+	partName = Part
+	persistentId = 391200108
+	pos = 0,2.872154,1.317191
+	attPos = 0,0,0
+	attPos0 = 0,0,1.317191
+	rot = 0.7071068,0,0,0.7071068
+	attRot = 0,0,0,1
+	attRot0 = 0.7071068,0,0,0.7071068
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,stationHub_4291000001_0|-0.4050379|0_0|-1|0_0|-0.4050379|0_0|-1|0
+	attN = top,Null_0_0|0.6423756|0_0|1|0_0|0.6423756|0_0|1|0
+}

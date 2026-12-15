@@ -39,7 +39,8 @@ GAME = "construction-snap"
 # The page, its save made by hand on stock (the starting point), and the save step 2 of _setup/setup.py makes from it
 # with this mod, which both installs load.
 CLICK = "click"
-START = {CLICK: "construction-snap-click"}
+TWO_ARMS = "two-arms"
+START = {CLICK: "construction-snap-click", TWO_ARMS: "construction-snap-two-arms"}
 SAVE_AGAIN = {page: START[page] + "-save-again" for page in START}
 
 PROVIDED = {GAME: [os.path.join(CHECKING, page, START[page] + ".sfs.zip") for page in START]}
@@ -48,11 +49,17 @@ SAVES = {page: {i: [SAVE_AGAIN[page]] for i in INSTALLS} for page in START}
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
 
 # The parts read, by persistent id (list_parts): kept by every save made from the one made by hand.
-EDITED_PART = 391200107   # the TD-12
+EDITED_PART = 391200107   # the TD-12 of the page click
 TANK = 391200106          # the FL-T400 it sits on
 ARM_VESSEL = "Flex-Arm"
 # The camera once a save is loaded, around Bill: the TD-12 in view, clear of the tank and of the interface.
 CAMERA = dict(distance=6, heading=200, pitch=-5)
+# The page two-arms: Flex-Arms.craft, the same arm twice, two girders each, one each side of the hub (east, the
+# hub's right node; west, its left one): each sags about its own axis. (label, TD-12, its tank, camera to click it).
+ARMS = [("east", 391200105, 391200104, dict(distance=12, heading=300, pitch=10)),
+        ("west", 391200112, 391200111, dict(distance=12, heading=60, pitch=10))]
+# The TD-12s each page reads.
+READ = {CLICK: [EDITED_PART], TWO_ARMS: [part for _, part, _, _ in ARMS]}
 
 # What this mod writes in KSP.log about this fix: once at startup, then at Debug, for each part it snapped.
 LOG = [("Construction Snap on", r"\[NMW/ConstructionSnap\] enabled True"),
@@ -143,23 +150,45 @@ def load(folder, save):
     ksptest.call("set_camera", **CAMERA)
 
 
-def read_part():
-    """Reads how the TD-12 sits on the tank with locate_part."""
-    ksptest.read("locate_part", part=EDITED_PART)
+def read_part(page=CLICK):
+    """Reads how each TD-12 of the page sits on its tank with locate_part."""
+    for part in READ[page]:
+        ksptest.read("locate_part", part=part)
 
 
 def select(part):
-    """Clicks the part with the mouse, as a player does, where locate_part says the game sees the pointer over it;
-    stops when it is not the part selected then."""
-    located = ksptest.call("locate_part", part=part)
-    if located["shown"] < 0.5 or not located.get("point"):
-        raise SystemExit("part %d hardly shows (%.2f): the camera does not see it" % (part, located["shown"]))
-    ksptest.call("mouse_click", x=located["point"]["x"], y=located["point"]["y"])
-    ksptest.wait(0.5)
-    selected = ksptest.call("construction_tool")["selectedPart"]
-    ksptest.entry("select", {"part": part, "point": located["point"], "selected": selected})
+    """Clicks the part with the mouse, as a player does, where locate_part says the game sees the pointer over it, and
+    once more a second later when the game took no notice (a panel just opened again may let the first click through:
+    seen once in a run of two-arms, the same point selecting the part in the run before); each try is written to the
+    raw log. Stops when it is not the part selected then."""
+    for attempt in (1, 2):
+        located = ksptest.call("locate_part", part=part)
+        if located["shown"] < 0.5 or not located.get("point"):
+            raise SystemExit("part %d hardly shows (%.2f): the camera does not see it" % (part, located["shown"]))
+        ksptest.call("mouse_click", x=located["point"]["x"], y=located["point"]["y"])
+        ksptest.wait(0.5)
+        selected = ksptest.call("construction_tool")["selectedPart"]
+        if selected == part or attempt == 2:
+            break
+        ksptest.entry("select missed", {"part": part, "point": located["point"], "selected": selected})
+        ksptest.wait(1)
+    ksptest.entry("select", {"part": part, "point": located["point"], "selected": selected, "tries": attempt})
     if selected != part:
         raise SystemExit("clicked part %d, selected %s" % (part, selected))
+
+
+def open_tool(tool):
+    """Opens the construction panel, then picks tool, and checks the game took it. The game refuses Move and Rotate,
+    and puts its tools back on Place, while the gizmo tools are input-locked: seen in runs of two-arms, right after the
+    camera was turned, for over a second (the click then picked the part up instead of selecting it). Picks it again
+    every half second for 5 s at most; stops when it still does not take."""
+    ksptest.read("construction_tool", panel="open")
+    for attempt in range(10):
+        answer = ksptest.read("construction_tool", tool=tool)
+        if (answer.get("tool") or "").lower() == tool:
+            return
+        ksptest.wait(0.5)
+    raise SystemExit("the construction panel stays on %s: the %s tool did not take" % (answer.get("tool"), tool))
 
 
 def close_panel():
@@ -176,7 +205,7 @@ def click(tool, folder):
     dragging (twice with the Move tool: the second click shows whether the first left the part on the grid); release
     it with the Place tool, wait until every craft lies still, read it, close the panel."""
     ksptest.section(tool)
-    ksptest.read("construction_tool", panel="open", tool=tool)
+    open_tool(tool)
     select(EDITED_PART)
     ksptest.read("construction_tool", space="absolute")
     for _ in range(2 if tool == "move" else 1):
@@ -191,9 +220,56 @@ def click(tool, folder):
     close_panel()
 
 
+def click_arms(page, tool):
+    """For each TD-12 of the page two-arms, east then west: its own camera, the panel open with tool, a click on it, its
+    gizmo in Absolute mode, a handle clicked without dragging (twice with the Move tool, once with the Rotate tool);
+    released with the Place tool, every craft still, both read again, the panel closed."""
+    for label, part, _, camera in ARMS:
+        ksptest.section("%s %s" % (tool, label))
+        open_tool(tool)
+        ksptest.call("set_camera", **camera)
+        select(part)
+        ksptest.read("construction_tool", space="absolute")
+        for _ in range(2 if tool == "move" else 1):
+            if tool == "move":
+                ksptest.read("construction_gizmo", axis="y", distance=0)
+            else:
+                ksptest.read("construction_gizmo", axis="x", angle=0)
+        ksptest.section("released after %s %s" % (tool, label))
+        ksptest.read("construction_tool", tool="place")
+        ksptest.wait_for_rest(speed=0.005, least=5, most=120)
+        read_part(page)
+        close_panel()
+
+
+def play_two_arms(options, page):
+    """Plays the protocol of the page two-arms on the save of its install: read both TD-12s; click each with the Move
+    tool (click_arms); load the save again, read both; click each with the Rotate tool."""
+    save, = SAVES[page][options.install]
+    folder = GROUP.folder(options)
+    ksptest.begin(options)
+    ksptest.open_game(folder)
+
+    ksptest.section("load")
+    load(folder, save)
+    ksptest.section("start")
+    read_part(page)
+    click_arms(page, "move")
+
+    ksptest.section("reload")
+    load(folder, save)
+    ksptest.section("start again")
+    read_part(page)
+    click_arms(page, "rotate")
+    ksptest.finish(options)
+
+
 def play(options, page):
-    """Plays the protocol of the page on the save of its install: read the TD-12; click it with the Move tool; load the
-    save again; click it with the Rotate tool."""
+    """Plays the protocol of the page on the save of its install. The page click: read the TD-12; click it with the
+    Move tool; load the save again; click it with the Rotate tool. The page two-arms: play_two_arms."""
+    if page == TWO_ARMS:
+        play_two_arms(options, page)
+        return
     save, = SAVES[page][options.install]
     folder = GROUP.folder(options)
     ksptest.begin(options)
@@ -299,9 +375,10 @@ def extract(raw, log):
 # --- Validating --------------------------------------------------------------------------------------------------
 
 REST_MAX_S = 120
-# The craft of every save, on the launch pad: Bill Kerman (one part) and the arm (nine).
+# The craft of every save, on the launch pad: Bill Kerman (one part) and the arm (nine; two arms: eleven).
 SITUATIONS = ("LANDED", "PRELAUNCH")
 CRAFT = {"Bill Kerman": 1, ARM_VESSEL: 9}
+CRAFTS = {CLICK: CRAFT, TWO_ARMS: {"Bill Kerman": 1, "Flex-Arms": 11}}
 
 
 def read_markdown(path):
@@ -350,3 +427,119 @@ def readings(tables):
     """{reading: (along m, aside mm, angle deg)} from the table of the TD-12 on its tank (None where not read)."""
     return {r[""]: (first(r["along the arm"]), first(r["aside the axis"]), first(r["angle between the nodes"]))
             for r in tables.get("The TD-12 on its tank", [[]])[0]}
+
+
+# --- The page two-arms -------------------------------------------------------------------------------------------
+
+TWO_ARMS_READINGS = ([("start", "at the start")]
+                     + [("released after move " + label, "after the Move clicks on the %s TD-12" % label)
+                        for label, _, _, _ in ARMS]
+                     + [("start again", "loaded again")]
+                     + [("released after rotate " + label, "after the Rotate click on the %s TD-12" % label)
+                        for label, _, _, _ in ARMS])
+TOOLS = ("move", "rotate")
+
+
+def extract_two_arms(raw, log):
+    """The Markdown of a run of the page two-arms: the clicks, how each TD-12 sits on its tank at each reading; then a
+    section the page does not show, for the non-regression tests only."""
+    sections = dict(ksptest.parse_log(raw))
+
+    print("## The clicks")
+    print()
+    rows = []
+    for tool in TOOLS:
+        for label, _, _, _ in ARMS:
+            n = 0
+            for e in sections.get("%s %s" % (tool, label), []):
+                if e["source"] != "construction_gizmo":
+                    continue
+                n += 1
+                d = e["data"]
+                if d["tool"] == "Move":
+                    rows.append(["Move", label, str(n), d["coordSpace"], "on" if d["snap"] else "off",
+                                 text(math.hypot(d["moved"], d["movedOffAxis"]) * 1000, "mm"), "—"])
+                else:
+                    rows.append(["Rotate", label, str(n), d["coordSpace"], "on" if d["snap"] else "off", "—",
+                                 text(abs(d["rotated"]), "°")])
+    print(ksptest.table(["tool", "TD-12", "click", "gizmo", "snapping", "moved", "turned"], rows))
+    print()
+
+    print("## The TD-12s on their tanks")
+    print()
+    rows = []
+    for title, name in TWO_ARMS_READINGS:
+        for label, part, _, _ in ARMS:
+            along, aside, angle = sitting((located(sections.get(title, []), part) or {}).get("attachment"))
+            rows.append([name, label, text(along, "m", 4), text(aside, "mm"), text(angle, "°")])
+    print(ksptest.table(["", "TD-12", "along the arm", "aside the axis", "angle between the nodes"], rows))
+    print()
+
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in LOG]))
+    print()
+    print("### Selected")
+    print()
+    print(ksptest.table(["tool", "TD-12", "part", "selected", "space"], [
+        [tool, label, e["data"]["part"], e["data"]["selected"],
+         next((x["data"].get("space") for x in sections.get("%s %s" % (tool, label), [])
+               if x["source"] == "construction_tool" and x.get("args", {}).get("space")), "none")]
+        for tool in TOOLS for label, _, _, _ in ARMS for e in sections.get("%s %s" % (tool, label), [])
+        if e["source"] == "select"]))
+    print()
+    print("### Rest")
+    print()
+    rows = []
+    for title in (["load"] + ["released after move " + label for label, _, _, _ in ARMS] + ["reload"]
+                  + ["released after rotate " + label for label, _, _, _ in ARMS]):
+        rest = [e["data"] for e in sections.get(title, []) if e["source"] == "rest"]
+        rows.append([title] + (["none" if rest[-1].get("timeout") else rest[-1]["seconds"]] if rest else ["none"]))
+    print(ksptest.table(["when", "seconds"], rows))
+
+
+def check_two_arms_common(checks, tables, install):
+    """The claims of the page two-arms that do not depend on what this mod promises: the protocol ran as written."""
+    fixed = install in WITH_THIS_MOD
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    wanted = "1" if fixed else "0"
+    checks.check("KSP.log: Construction Snap on %s time(s)" % wanted, log.get("Construction Snap on") == wanted,
+                 fix=fixed, detail=log.get("Construction Snap on", "not read"))
+    checks.check("KSP.log: two loads of a save", log.get("initializing flight mode") == "2",
+                 detail=log.get("initializing flight mode", "not read"))
+    parts = {label: part for label, part, _, _ in ARMS}
+    selected = tables.get("Selected", [[]])[0]
+    checks.check("each click selects its TD-12, its gizmo in Absolute mode",
+                 len(selected) == len(TOOLS) * len(ARMS)
+                 and all(r["part"] == r["selected"] == str(parts[r["TD-12"]]) and r["space"] == "absolute"
+                         for r in selected),
+                 detail=", ".join("%s %s %s → %s %s" % (r["tool"], r["TD-12"], r["part"], r["selected"], r["space"])
+                                  for r in selected) or "none")
+    done = tables.get("The clicks", [[]])[0]
+    wanted_clicks = ([("Move", label, n) for label, _, _, _ in ARMS for n in "12"]
+                     + [("Rotate", label, "1") for label, _, _, _ in ARMS])
+    checks.check("two Move clicks then one Rotate click on each TD-12, without a drag, in Absolute mode, snapping on",
+                 [(r["tool"], r["TD-12"], r["click"]) for r in done] == wanted_clicks
+                 and all(r["gizmo"] == "World" and r["snapping"] == "on" for r in done),
+                 detail="; ".join("%s %s %s %s %s" % (r["tool"], r["TD-12"], r["click"], r["gizmo"], r["snapping"])
+                                  for r in done))
+    rest = tables.get("Rest", [[]])[0]
+    slow = [r["when"] for r in rest if (ksptest.number(r["seconds"]) or REST_MAX_S + 1) > REST_MAX_S]
+    checks.check("every craft comes to rest at each wait", len(rest) == 2 + 2 * len(ARMS) and not slow,
+                 detail="not at rest: %s" % (", ".join(slow) or "none"))
+    return log
+
+
+def two_arms_readings(tables):
+    """{(reading, TD-12): (along m, aside mm, angle deg)} from the table of the TD-12s on their tanks."""
+    return {(r[""], r["TD-12"]): (first(r["along the arm"]), first(r["aside the axis"]),
+                                  first(r["angle between the nodes"]))
+            for r in tables.get("The TD-12s on their tanks", [[]])[0]}
+
+
+def two_arms_clicks(tables):
+    """{(tool, TD-12, click): (moved mm, turned deg)} from the table of the clicks."""
+    return {(r["tool"], r["TD-12"], r["click"]): (first(r["moved"]), first(r["turned"]))
+            for r in tables.get("The clicks", [[]])[0]}

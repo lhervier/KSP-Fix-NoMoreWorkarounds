@@ -1,7 +1,7 @@
 """Extracts the results of the save of "Checking Construction Snap" made again with this mod, from the raw log of
 run-save-again.py and the KSP.log of its session, as Markdown.
 
-    python extract-save-again.py save-again.txt save-again.log.gz > out.md
+    python extract-save-again.py save-again.txt save-again.log.gz [page] > out.md
 
 First the table the page shows: how the TD-12 sits on its tank. Then a section the page does
 not show (validate-save-again.py reads it): what KSP.log says, the time every craft took to come to rest, what was
@@ -18,17 +18,19 @@ from constructionsnap import ksptest  # noqa: E402
 
 def main():
     raw, log = sys.argv[1], sys.argv[2]
+    page = sys.argv[3] if len(sys.argv) > 3 else constructionsnap.CLICK
     sections = dict(ksptest.parse_log(raw))
     loaded = sections.get("load", [])
     saved = {e["source"]: e["data"] for e in sections.get("save", [])}
     cd = constructionsnap
-    attachment = (cd.located(loaded, cd.EDITED_PART) or {}).get("attachment") or {}
-    along, aside, angle = cd.sitting(attachment)
 
     print("## Saved again with this mod")
     print()
-    print(ksptest.table(["along the arm", "aside the axis", "angle between the nodes"], [[
-        cd.text(along, "m", 4), cd.text(aside, "mm"), cd.text(angle, "°")]]))
+    rows = []
+    for part in cd.READ[page]:
+        along, aside, angle = cd.sitting((cd.located(loaded, part) or {}).get("attachment"))
+        rows.append([str(part), cd.text(along, "m", 4), cd.text(aside, "mm"), cd.text(angle, "°")])
+    print(ksptest.table(["TD-12", "along the arm", "aside the axis", "angle between the nodes"], rows))
     print()
     print("## Non-regression only")
     print()

@@ -6,19 +6,20 @@ hand, and the saves a script makes again with this mod, validated.
 
 The steps, KSP closed at the start of each (a step that plays starts KSP from KSPDIR and quits it at its end):
 
-    1   the game construction-snap, its persistent.sfs from construction-snap-click, and that save, made by hand on
-        stock (no script makes it). A game already there is kept, its save written again. It changes nothing but
-        saves/.
+    1   the game construction-snap, its persistent.sfs from construction-snap-click, and the saves made by hand on
+        stock (no script makes them): construction-snap-click, construction-snap-two-arms. A game already there is
+        kept, its saves written again. It changes nothing but saves/.
     2   with this mod (../mods-fix.txt): construction-snap-click-save-again, the arm and Bill saved again once at rest
         with this mod, what this mod wrote into the save taken out (run-save-again.py)
+    3   the same for construction-snap-two-arms-save-again, the two arms and Bill
 
 With --pages (run-all.py gives the pages it plays, each on its install), a step is skipped when none of them loads its
-save. Step 2 writes the settings.cfg of the tests and puts the mods of its install into GameData: CKAN's by its command
+save. Steps 2 and 3 write the settings.cfg of the tests and puts the mods of its install into GameData: CKAN's by its command
 line, ours built from their clone when it lies next to the clone of this mod, taken from their GitHub release
 otherwise (--from-github: always). With --no-install, it only checks that GameData holds ours as its list says. Each
 page's setup.py then puts the mods of its own install. It asks before changing anything (--yes: it does not).
 
-Step 2 writes into --out its raw log (<page>-save-again.txt), the KSP.log of its session (.log.gz), the Markdown
+Steps 2 and 3 write into --out their raw log (<page>-save-again.txt), the KSP.log of its session (.log.gz), the Markdown
 of its extraction (.md) and the save it made (.sfs.zip), and stops when the validation of that save fails: a craft
 not at rest, or the TD-12 off its node. The save it makes differs from the one published by a fraction of a
 millimetre: where a craft comes to rest varies a little from one load to the next. Python 3 alone, and CKAN.
@@ -37,7 +38,10 @@ cg = constructionsnap
 # The steps that play: their install, the name of their outputs, the save they start from and the one they make.
 PLAYED = {
     2: ("fix", cg.CLICK + "-save-again", cg.START[cg.CLICK], cg.SAVE_AGAIN[cg.CLICK]),
+    3: ("fix", cg.TWO_ARMS + "-save-again", cg.START[cg.TWO_ARMS], cg.SAVE_AGAIN[cg.TWO_ARMS]),
 }
+# The page of each step that plays.
+PAGE = {2: cg.CLICK, 3: cg.TWO_ARMS}
 
 
 def script(kind):
@@ -67,16 +71,16 @@ def play(ksp, options, step):
     cg.GROUP.prepare(ksp, install, options)
     raw, log, markdown = [os.path.join(options.out, name + ext) for ext in (".txt", ".log.gz", ".md")]
     command = [sys.executable, script("run"), "--folder", folder, "--save", start, "--saved", made, "--log", log,
-               "--port", str(options.port)]
+               "--port", str(options.port), "--page", PAGE[step]]
     with open(raw, "w", encoding="utf-8", newline="\n") as f:
         code = subprocess.run(command, stdout=f).returncode
     if code != 0:
         raise SystemExit("step %d: run-save-again.py failed (exit %d), its raw log: %s" % (step, code, raw))
     with open(markdown, "w", encoding="utf-8", newline="\n") as f:
-        code = subprocess.run([sys.executable, script("extract"), raw, log], stdout=f).returncode
+        code = subprocess.run([sys.executable, script("extract"), raw, log, PAGE[step]], stdout=f).returncode
     if code != 0:
         raise SystemExit("step %d: extract-save-again.py failed (exit %d)" % (step, code))
-    code = subprocess.run([sys.executable, script("validate"), markdown], stdout=sys.stderr).returncode
+    code = subprocess.run([sys.executable, script("validate"), markdown, PAGE[step]], stdout=sys.stderr).returncode
     if code != 0:
         raise SystemExit("step %d: %s fails its validation (above, and %s): the pages that load it would measure "
                          "nothing; play it again" % (step, made, markdown))
@@ -88,7 +92,7 @@ def play(ksp, options, step):
 
 def main():
     parser = ksptest.setup_arguments(__doc__.splitlines()[0])
-    parser.add_argument("--step", type=int, choices=[1, 2], help="this step only")
+    parser.add_argument("--step", type=int, choices=[1, 2, 3], help="this step only")
     parser.add_argument("--out", default="setup-results",
                         help="where the step that plays writes what it made (default: setup-results)")
     parser.add_argument("--port", type=int, default=ksptest.PORT, help="the port of KSP-Util-MCPServer")

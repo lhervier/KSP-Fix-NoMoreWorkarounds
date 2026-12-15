@@ -73,6 +73,13 @@ drag.
 
   **→ Full chapter: [Checking the snapping: a click on a handle in Absolute mode](checking/click.md)**
 
+- **Two arms sagging each its own way**, a decoupler at the end of each, one east, one west of the hub: on stock, the
+  Move click sends the east one 43 mm aside the axis of its tank and the west one 35 mm, each its own way, and the
+  Rotate click tilts them by 4.70° and 5.63°. With this mod, both fall onto the grid of the design, 1.0000 m along
+  their arms, nothing aside, and the Rotate click leaves both as they are, whichever way their arm sags.
+
+  **→ Full chapter: [Checking the snapping: two arms sagging each its own way](checking/two-arms.md)**
+
 The saves, the scripts and the `KSP.log` of every session are in
 [the runs of Construction Snap](../../../ksp-auto-tests/construction/construction-snap/README.md).
 
@@ -98,12 +105,3 @@ ConstructionSnap
 
 At `Debug`, the fix writes a line for each part it snaps: its offset from its parent or its rotation, before and after,
 and how far it moved or turned.
-
-## Work in progress
-
-What is still to check: why it is a question, what is already known, and the test planned to answer it.
-
-**Two parts lined up in the editor, on different parents: planned — read in the code.** The case the fix is for: a
-part at the end of a sagging arm, lined up in the editor with a part elsewhere on the vessel, and clicked in flight.
-Its pose in the design being on the grid, it should not move. Played so far on a part stacked on its parent only;
-the test: a part surface-attached on the grid in the editor, at the end of the same arm.

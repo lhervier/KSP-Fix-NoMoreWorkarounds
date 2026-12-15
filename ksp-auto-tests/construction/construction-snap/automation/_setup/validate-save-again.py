@@ -2,7 +2,7 @@
 extract-save-again.py alone.
 
     python extract-save-again.py save-again.txt save-again.log.gz > out.md
-    python validate-save-again.py out.md
+    python validate-save-again.py out.md [page]
 
 One PASS or FAIL per claim, exit code 0 when every claim passes: a save the page can load, the arm and Bill at rest
 on the pad, the TD-12 on its node, this mod running, nothing of it left in the save. Python 3 alone.
@@ -27,6 +27,7 @@ ANGLE_MAX_DEG = 0.1
 def main():
     cd = constructionsnap
     tables = cd.read_markdown(sys.argv[1])
+    page = sys.argv[2] if len(sys.argv) > 2 else cd.CLICK
     checks = ksptest.Checks()
     log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
     checks.check("KSP.log: Construction Snap on once", log.get("Construction Snap on") == "1",
@@ -35,15 +36,18 @@ def main():
     seconds = ksptest.number(rest[0]["seconds"]) if rest else None
     checks.check("every craft comes to rest", seconds is not None and seconds <= REST_MAX_S,
                  detail="%s s" % seconds)
-    row = (tables.get("Saved again with this mod", [[]])[0] or [{}])[0]
-    along, aside = cd.first(row.get("along the arm")), cd.first(row.get("aside the axis"))
-    angle = cd.first(row.get("angle between the nodes"))
-    checks.check("the TD-12 sits on the node of its tank: %g m along the arm, within %g mm of its axis and %g°"
-                 % (ALONG_M, ASIDE_MAX_MM, ANGLE_MAX_DEG),
-                 along is not None and abs(along - ALONG_M) <= ALONG_WITHIN_M and aside is not None
-                 and aside <= ASIDE_MAX_MM and angle is not None and angle <= ANGLE_MAX_DEG,
-                 detail="%s, %s, %s" % (row.get("along the arm"), row.get("aside the axis"),
-                                        row.get("angle between the nodes")))
+    rows = tables.get("Saved again with this mod", [[]])[0]
+    checks.check("every TD-12 of the page read", sorted(r["TD-12"] for r in rows) == sorted(str(p) for p in cd.READ[page]),
+                 detail=str([r["TD-12"] for r in rows]))
+    for row in rows:
+        along, aside = cd.first(row.get("along the arm")), cd.first(row.get("aside the axis"))
+        angle = cd.first(row.get("angle between the nodes"))
+        checks.check("TD-12 %s sits on the node of its tank: %g m along the arm, within %g mm of its axis and %g°"
+                     % (row["TD-12"], ALONG_M, ASIDE_MAX_MM, ANGLE_MAX_DEG),
+                     along is not None and abs(along - ALONG_M) <= ALONG_WITHIN_M and aside is not None
+                     and aside <= ASIDE_MAX_MM and angle is not None and angle <= ANGLE_MAX_DEG,
+                     detail="%s, %s, %s" % (row.get("along the arm"), row.get("aside the axis"),
+                                            row.get("angle between the nodes")))
     strip = (tables.get("This mod taken out", [[]])[0] or [{}])[0]
     checks.check("nothing of this mod left in the save", strip.get("nodes left") == "0"
                  and strip.get("skipGroundPositioning True") == "0",
@@ -52,8 +56,8 @@ def main():
     vessels = tables.get("The save on the disk", [[]])[0]
     after = sorted((v["vessel"], v["parts"]) for v in vessels if v["save"] == "saved again")
     before = sorted((v["vessel"], v["parts"]) for v in vessels if v["save"] == "started from")
-    wanted = sorted((name, str(parts)) for name, parts in cd.CRAFT.items())
-    checks.check("the save holds the arm and Bill, on the pad, as the save it started from",
+    wanted = sorted((name, str(parts)) for name, parts in cd.CRAFTS[page].items())
+    checks.check("the save holds the arm(s) and Bill, on the pad, as the save it started from",
                  after == before == wanted, detail="saved again: %s; started from: %s" % (after, before))
     checks.exit()
 

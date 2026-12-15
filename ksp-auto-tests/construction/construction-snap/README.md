@@ -6,12 +6,12 @@ Part of [No More Workarounds](../../../README.md#construction-eva-construction-a
 
 ## The scripts
 
-The page is played by the scripts of [`automation/`](automation), on the model of every page "played by a script":
-`automation/_setup/setup.py` makes the game `construction-snap`, puts the save made by hand into it (step 1) and
-saves it again with this mod (step 2, `run-/extract-/validate-save-again.py`); `automation/click/` holds `setup.py`,
+Both pages are played by the scripts of [`automation/`](automation), on the model of every page "played by a script":
+`automation/_setup/setup.py` makes the game `construction-snap`, puts the saves made by hand into it (step 1) and
+saves each again with this mod (steps 2 and 3, `run-/extract-/validate-save-again.py`); `automation/click/` and `automation/two-arms/` each hold `setup.py`,
 `run.py`, `extract.py` and `validate.py`, and `constructionsnap.py` what they share. Two installs: `stock` and `fix`
 (`automation/mods-stock.txt`, `mods-fix.txt`); with this mod, the setup of the page sets `logLevel = Debug` in its
-`ConstructionSnap` node. The page tells how to run them.
+`ConstructionSnap` node. The pages tell how to run them.
 
 The scripts read how far a click moved or turned the part (`construction_gizmo` of KSP-Util-MCPServer), and how the
 part sits on the part it hangs from (`locate_part`); `construction_tool` switches its gizmo to Absolute. `KSP.log` is read for what this mod
@@ -29,3 +29,17 @@ In [`checking/click/`](checking/click):
   [`construction-snap-click-save-again.sfs.zip`](checking/click/construction-snap-click-save-again.sfs.zip), and the
   run that made it, `save-again` (`.txt`, `.log.gz`);
 - the runs, a raw log and a `KSP.log` per install: `click-stock`, `click-fix` (`.txt`, `.log.gz`).
+
+## Two arms sagging each its own way
+
+[Checking the snapping: two arms sagging each its own way](../../../docs/construction/construction-snap/checking/two-arms.md).
+In [`checking/two-arms/`](checking/two-arms):
+
+- the craft, [`Flex-Arms.craft`](checking/two-arms/Flex-Arms.craft), two arms of two girders out of the same hub, and
+  the save made by hand, on stock:
+  [`construction-snap-two-arms.sfs.zip`](checking/two-arms/construction-snap-two-arms.sfs.zip), the vessel on the
+  launch pad of Kerbin, Bill Kerman on EVA north of it;
+- the save made again with this mod, which both installs load:
+  [`construction-snap-two-arms-save-again.sfs.zip`](checking/two-arms/construction-snap-two-arms-save-again.sfs.zip),
+  and the run that made it, `save-again` (`.txt`, `.log.gz`);
+- the runs, a raw log and a `KSP.log` per install: `two-arms-stock`, `two-arms-fix` (`.txt`, `.log.gz`).
