@@ -9,8 +9,8 @@ namespace com.github.lhervier.ksp.nmw.construction.constructiondrift
         public static bool PoseFromParent { get; private set; } = true;
 
         /// <summary>
-        /// Whether a part leaving EVA construction mode stays still until its joint to its parent exists, instead of
-        /// falling for one physics step (see <see cref="HeldUntilJointed"/>).
+        /// Whether a part released in EVA construction mode stays still until its joint to its parent exists, instead
+        /// of falling for one physics step (see <see cref="HeldUntilJointed"/>).
         /// </summary>
         public static bool HeldUntilJointed { get; private set; } = true;
 

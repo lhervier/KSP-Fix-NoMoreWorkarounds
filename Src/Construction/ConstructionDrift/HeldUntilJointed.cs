@@ -7,44 +7,40 @@ using UnityEngine;
 namespace com.github.lhervier.ksp.nmw.construction.constructiondrift
 {
     /// <summary>
-    /// Keeps a part leaving EVA construction mode still until its joint to its parent exists. On stock, a part
-    /// released after a move or a rotation (EVAConstructionModeEditor.ResetToPhysicalPart), or a part just attached
-    /// (Part.Start, after Part.OnAttachFlight), gets a non-kinematic Rigidbody a frame before its attach joint: for one
-    /// physics step, gravity acts on a part held by nothing, and the joint is then made where it fell (3.9 mm on
-    /// Kerbin), below the pose the save keeps for it. Its Rigidbody is kept kinematic until the joint is made, then
-    /// given back the state and the velocity the stock code gives it.
+    /// Keeps a part released in EVA construction mode still until its joint to its parent exists. On stock, a part
+    /// released after a move or a rotation (EVAConstructionModeEditor.ResetToPhysicalPart) gets a non-kinematic
+    /// Rigidbody a frame before its attach joint: for one physics step, gravity acts on a part held by nothing, and the
+    /// joint is then made where it fell (3.9 mm on Kerbin), below the pose the save keeps for it. Its Rigidbody is kept
+    /// kinematic until the joint is made, then given back the state and the velocity the stock code gives it.
+    /// A part just attached needs nothing: Part.Start makes its Rigidbody a frame before its joint too, but kinematic,
+    /// the new part being still packed until Part.WaitForStart unpacks it, once the joint is made.
     /// </summary>
     internal static class HeldUntilJointed
     {
         private static readonly MethodInfo ResetToPhysicalPart =
             AccessTools.Method(typeof(EVAConstructionModeEditor), "ResetToPhysicalPart");
-        private static readonly MethodInfo OnAttachFlight = AccessTools.Method(typeof(Part), nameof(Part.OnAttachFlight));
         private static readonly MethodInfo SetCollisionIgnores =
             AccessTools.Method(typeof(Part), nameof(Part.SetCollisionIgnores));
         private static readonly MethodInfo CreateAttachJoint =
             AccessTools.Method(typeof(Part), nameof(Part.CreateAttachJoint));
 
-        // The parts leaving EVA construction mode whose attach joint is not made yet.
+        // The parts released in EVA construction mode whose attach joint is not made yet.
         private static readonly HashSet<Part> Waiting = new HashSet<Part>();
 
         /// <summary>
-        /// Patches the release of an edited part and the attachment of a part in EVA construction mode, which list the
-        /// part; the setting up of its Rigidbody, which holds a listed part; and the making of its attach joint, which
-        /// lets it go.
+        /// Patches the release of an edited part in EVA construction mode, which lists the part; the setting up of its
+        /// Rigidbody, which holds a listed part; and the making of its attach joint, which lets it go.
         /// </summary>
         /// <exception cref="MissingMemberException">A patched method is missing.</exception>
         public static void Install(Harmony harmony)
         {
-            if (ResetToPhysicalPart == null || OnAttachFlight == null || SetCollisionIgnores == null ||
-                CreateAttachJoint == null)
+            if (ResetToPhysicalPart == null || SetCollisionIgnores == null || CreateAttachJoint == null)
             {
                 throw new MissingMemberException("EVAConstructionModeEditor.ResetToPhysicalPart, " +
-                    "Part.OnAttachFlight, Part.SetCollisionIgnores or Part.CreateAttachJoint");
+                    "Part.SetCollisionIgnores or Part.CreateAttachJoint");
             }
             harmony.Patch(ResetToPhysicalPart,
                 prefix: new HarmonyMethod(typeof(HeldUntilJointed), nameof(ResetToPhysicalPartPrefix)));
-            harmony.Patch(OnAttachFlight,
-                postfix: new HarmonyMethod(typeof(HeldUntilJointed), nameof(OnAttachFlightPostfix)));
             harmony.Patch(SetCollisionIgnores,
                 postfix: new HarmonyMethod(typeof(HeldUntilJointed), nameof(SetCollisionIgnoresPostfix)));
             harmony.Patch(CreateAttachJoint,
@@ -59,15 +55,6 @@ namespace com.github.lhervier.ksp.nmw.construction.constructiondrift
         private static void ResetToPhysicalPartPrefix(Part p)
         {
             Wait(p, "released");
-        }
-
-        /// <summary>The part has just been attached: listed before its Part.Start makes its Rigidbody.</summary>
-        private static void OnAttachFlightPostfix(Part __instance, Part parent)
-        {
-            if (__instance.parent == parent)
-            {
-                Wait(__instance, "attached");
-            }
         }
 
         private static void Wait(Part part, string what)
@@ -85,8 +72,8 @@ namespace com.github.lhervier.ksp.nmw.construction.constructiondrift
         }
 
         /// <summary>
-        /// Called by Part.PromoteToPhysicalPart (release) and Part.Start (attachment) right after they set up the
-        /// part's Rigidbody, non-kinematic, a frame before its joint: a listed part is made kinematic.
+        /// Called by Part.PromoteToPhysicalPart right after it sets up the part's Rigidbody, non-kinematic, a frame
+        /// before its joint (and by Part.Start, among others): a listed part is made kinematic.
         /// </summary>
         private static void SetCollisionIgnoresPostfix(Part __instance)
         {
@@ -97,6 +84,12 @@ namespace com.github.lhervier.ksp.nmw.construction.constructiondrift
             Rigidbody rb = __instance.rb;
             if (rb == null || rb.isKinematic || __instance.attachJoint != null)
             {
+                if (Log.IsTraceEnabled)
+                {
+                    Log.Trace($"{__instance.partInfo.title} ({__instance.flightID}) not held: " +
+                        (rb == null ? "no Rigidbody" : rb.isKinematic ? $"already kinematic (packed {__instance.packed})"
+                            : "its joint is already made"));
+                }
                 return;
             }
             rb.isKinematic = true;

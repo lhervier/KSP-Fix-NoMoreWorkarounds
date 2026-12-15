@@ -186,7 +186,7 @@ without fighting the tools.
 | Fix | The bug | |
 |---|---|---|
 | [Construction Ground](docs/construction/construction-ground/README.md) | Nothing stops a part you move into the ground; the damage shows at the next load. | |
-| [Construction Drift](docs/construction/construction-drift/README.md) | A part you move, rotate or attach in EVA construction comes back off its place after a reload, a little further at each touch. | |
+| [Construction Drift](docs/construction/construction-drift/README.md) | A part you move, rotate or attach in EVA construction comes back off its place after a reload, and each further move or rotation takes it further. | |
 | [Construction Snap](docs/construction/construction-snap/README.md) | With snapping on, a part jumps or turns the moment you click a handle of the gizmo in Absolute mode, before any drag. | |
 | [Construction Collider](docs/construction/construction-collider/README.md) | A part switched between the Move and Rotate tools no longer collides with anything once released. | |
 | [Construction Selection Sag](docs/construction/construction-selection-sag/README.md) | A vessel sags onto the part you select with the Move or Rotate tool. | [See it](docs/construction/construction-selection-sag/imgs/selection-sag.gif) |

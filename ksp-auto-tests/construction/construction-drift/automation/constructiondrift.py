@@ -1,6 +1,7 @@
 """What the scripts of "Checking Construction Drift" share, on top of ksptest.py: the installs, the game and its saves,
-the arm and its parts, and the protocol: a part at the end of a sagging arm edited with the gizmo of EVA construction
-mode without moving it, released, the game saved and loaded again, twice.
+the arm and its parts, and the protocols of its two pages, each played twice over, the game saved and loaded again
+after each round: edit, a part at the end of a sagging arm edited with the gizmo of EVA construction mode without
+moving it, then released; attach, the same part detached with the Place tool and attached again to its node.
 
 Two installs, one game: stock (without this mod) and fix (with it, as installed), both playing the sandbox game
 construction-drift. This mod is checked whole: no install turns one of its fixes off. With this mod, the page sets
@@ -10,7 +11,8 @@ The arm, on the launch pad of Kerbin (Flex-Arm.craft): a full Kerbodyne S3-3600 
 four Modular Girder Segments sticking out of the hub, a full FL-T400 at their end, a TD-12 decoupler (40 kg, light
 enough for an engineer alone on Kerbin) at the end of the tank, and the Mk1 pod Bill Kerman came out of. The arm sags
 under the tank by about 150 mm at its end. Bill, an engineer, stands on the pad under it, the active vessel. The
-TD-12 is the part the page edits.
+TD-12 is the part the pages edit. Attached again, it is a new part, with a new persistent id: the page attach
+finds it by its name.
 
 What the scripts read: how the TD-12 sits on the tank (locate_part, attachment: the gap between their two nodes, and
 the angle between them), and the tilt of the tank (locate_part), which tells the sag of the arm.
@@ -34,10 +36,11 @@ INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt"}
 WITH_THIS_MOD = {"fix"}
 GAME = "construction-drift"
 
-# The page, its save made by hand on stock (the starting point), and the save step 2 of _setup/setup.py makes from it
-# with this mod, which both installs load.
+# The pages, their save made by hand on stock (the starting point: the same scene, copied), and the save steps 2 and 3
+# of _setup/setup.py make from it with this mod, which both installs load.
 EDIT = "edit"
-START = {EDIT: "construction-drift-edit"}
+ATTACH = "attach"
+START = {EDIT: "construction-drift-edit", ATTACH: "construction-drift-attach"}
 SAVE_AGAIN = {page: START[page] + "-save-again" for page in START}
 # The saves each run writes once the part is released, and loads again: in the game only.
 EDITS = 2
@@ -49,18 +52,24 @@ SAVES = {page: {i: [SAVE_AGAIN[page]] for i in INSTALLS} for page in START}
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
 
 # The parts read, by persistent id (list_parts): kept by every save made from the one made by hand.
-EDITED_PART = 391200107   # the TD-12
+EDITED_PART = 391200107   # the TD-12, until the page attach attaches it again
 TANK = 391200106          # the FL-T400 it sits on
 ARM_VESSEL = "Flex-Arm"
+TD12 = "Decoupler.1"      # the name of the TD-12, which the page attach finds it by
 # The camera once a save is loaded, around Bill: the TD-12 in view, clear of the tank and of the interface.
 CAMERA = dict(distance=6, heading=200, pitch=-5)
 # The edit: the TD-12 dragged with the Move gizmo along its axis y, then back by as much: it ends where it started.
 DRAG_M = 0.2
+# The attach: once the TD-12 is held, the pointer moved this many pixels aside and back, for the game to draw the held
+# part again where the pointer is: on the node of the tank, where it snaps.
+NUDGE_PX = 2
 
 # What this mod writes in KSP.log about this fix: once at startup, then at Debug, for each end of a drag and each part
 # held until its joint is made.
 LOG = [("Construction Drift on", r"\[NMW/ConstructionDrift\] enabled True"),
        ("saved pose taken from the parent", r"\[NMW/ConstructionDrift\] \[DEBUG\] .* saved pose taken from its parent"),
+       ("saved pose taken at an attach",
+        r"\[NMW/ConstructionDrift\] \[DEBUG\] .* attached: saved pose taken from its parent"),
        ("part held until its joint", r"\[NMW/ConstructionDrift\] \[DEBUG\] .* held still until its joint is made"),
        ("initializing flight mode", r"initializing flight mode")]
 
@@ -149,10 +158,19 @@ def load(folder, save):
     ksptest.call("set_camera", **CAMERA)
 
 
-def read_part():
-    """Reads the TD-12 (how it sits on the tank) and the tank (its tilt: the sag of the arm) with locate_part."""
-    ksptest.read("locate_part", part=EDITED_PART)
+def read_part(part=EDITED_PART):
+    """Reads the TD-12, part (how it sits on the tank), and the tank (its tilt: the sag of the arm) with locate_part."""
+    ksptest.read("locate_part", part=part)
     ksptest.read("locate_part", part=TANK)
+
+
+def td12():
+    """The persistent id of the TD-12 on the arm (list_parts); None when the arm holds none, stops when it holds
+    more."""
+    found = [p["id"] for p in ksptest.call("list_parts", vessel=ARM_VESSEL) if p["name"] == TD12]
+    if len(found) > 1:
+        raise SystemExit("the arm holds %d TD-12" % len(found))
+    return found[0] if found else None
 
 
 def select(part):
@@ -178,10 +196,59 @@ def close_panel():
         ksptest.entry("close", {"error": str(error)})
 
 
+def edit_once(n):
+    """One round of the page edit: open the construction panel with the Move tool, click the TD-12, drag it with the
+    Move gizmo and back by as much; release it with the Place tool, wait until every craft lies still, read it."""
+    ksptest.section("edit %d" % n)
+    ksptest.read("construction_tool", panel="open", tool="move")
+    select(EDITED_PART)
+    ksptest.read("construction_gizmo", axis="y", distance=DRAG_M)
+    ksptest.read("construction_gizmo", axis="y", distance=-DRAG_M)
+
+    ksptest.section("released %d" % n)
+    ksptest.read("construction_tool", tool="place")
+    ksptest.wait_for_rest(speed=0.005, least=5, most=120)
+    read_part()
+
+
+def attach_once(n):
+    """One round of the page attach: open the construction panel with the Place tool, click the TD-12, which detaches
+    it into Bill's hands where it was; move the pointer aside and back, for the held part to snap on the node of the
+    tank, and click there: the TD-12 is attached again, a new part. Wait until every craft lies still, read it."""
+    ksptest.section("attach %d" % n)
+    ksptest.read("construction_tool", panel="open", tool="place")
+    part = td12()
+    located = ksptest.call("locate_part", part=part)
+    if located["shown"] < 0.5 or not located.get("point"):
+        raise SystemExit("the TD-12 hardly shows (%.2f): the camera does not see it" % located["shown"])
+    x, y = located["point"]["x"], located["point"]["y"]
+    ksptest.call("mouse_click", x=x, y=y)
+    ksptest.wait(0.5)
+    held = ksptest.call("construction_tool")["selectedPart"]
+    left = td12()
+    ksptest.entry("detach", {"part": part, "point": located["point"], "held": held, "left on the arm": left})
+    if held != part or left is not None:
+        raise SystemExit("clicked the TD-12 %d: held %s, TD-12 left on the arm %s" % (part, held, left))
+    ksptest.call("mouse_move", x=x + NUDGE_PX, y=y + NUDGE_PX // 2)
+    ksptest.call("mouse_move", x=x, y=y)
+    ksptest.wait(0.3)
+    ksptest.call("mouse_click", x=x, y=y)
+    ksptest.wait(0.5)
+    attached = td12()
+    ksptest.entry("attach", {"before": part, "attached": attached,
+                             "held": ksptest.call("construction_tool")["selectedPart"]})
+    if attached is None:
+        raise SystemExit("clicked to attach the TD-12: the arm holds none")
+
+    ksptest.section("attached %d" % n)
+    ksptest.wait_for_rest(speed=0.005, least=5, most=120)
+    read_part(attached)
+    return attached
+
+
 def play(options, page):
-    """Plays the protocol of the page on the save of its install, twice over: open the construction panel, click the
-    TD-12, drag it with the Move gizmo and back by as much; release it with the Place tool, wait until every craft lies
-    still, read it; close the panel, save the game, load that save, read it. The TD-12 is read at the start too."""
+    """Plays the protocol of the page on the save of its install, twice over: a round of the page (edit_once or
+    attach_once), then close the panel, save the game, load that save, read it. The TD-12 is read at the start too."""
     save, = SAVES[page][options.install]
     folder = GROUP.folder(options)
     ksptest.begin(options)
@@ -192,17 +259,12 @@ def play(options, page):
     ksptest.section("start")
     read_part()
 
+    part = EDITED_PART
     for n, edited in enumerate(EDITED[page], start=1):
-        ksptest.section("edit %d" % n)
-        ksptest.read("construction_tool", panel="open", tool="move")
-        select(EDITED_PART)
-        ksptest.read("construction_gizmo", axis="y", distance=DRAG_M)
-        ksptest.read("construction_gizmo", axis="y", distance=-DRAG_M)
-
-        ksptest.section("released %d" % n)
-        ksptest.read("construction_tool", tool="place")
-        ksptest.wait_for_rest(speed=0.005, least=5, most=120)
-        read_part()
+        if page == ATTACH:
+            part = attach_once(n)
+        else:
+            edit_once(n)
         close_panel()
 
         ksptest.section("save %d" % n)
@@ -211,21 +273,25 @@ def play(options, page):
         ksptest.section("reload %d" % n)
         load(folder, edited)
         ksptest.section("reloaded %d" % n)
-        read_part()
+        read_part(part)
     ksptest.finish(options)
 
 
 # --- Extracting --------------------------------------------------------------------------------------------------
 
-READINGS = [("start", "at the start")] + [
-    (title % n, name % n) for n in range(1, EDITS + 1)
-    for title, name in (("released %d", "edit %d, released"), ("reloaded %d", "edit %d, loaded again"))]
+# The sections read on each page, and their names in the tables.
+READ_TITLES = {EDIT: (("released %d", "edit %d, released"), ("reloaded %d", "edit %d, loaded again")),
+               ATTACH: (("attached %d", "attach %d, attached"), ("reloaded %d", "attach %d, loaded again"))}
+READINGS = {page: [("start", "at the start")] + [(title % n, name % n) for n in range(1, EDITS + 1)
+                                                 for title, name in READ_TITLES[page]] for page in READ_TITLES}
 
 
-def located(entries, part):
-    """The answer of locate_part for part in the entries of a section, None when not read."""
-    return next((e["data"] for e in entries
-                 if e["source"] == "locate_part" and e.get("args", {}).get("part") == part), None)
+def located(entries, part=None):
+    """The answer of locate_part for part in the entries of a section, None when not read; part None: the TD-12,
+    whatever its id (the part read that is not the tank)."""
+    return next((e["data"] for e in entries if e["source"] == "locate_part"
+                 and (e.get("args", {}).get("part") == part if part is not None
+                      else e.get("args", {}).get("part") != TANK)), None)
 
 
 def millimetres(value):
@@ -236,28 +302,42 @@ def degrees(value):
     return "none" if value is None else "%.2f°" % value
 
 
-def extract(raw, log):
-    """The Markdown of a run: the gizmos, how the TD-12 sits on the tank at each reading, the sag of the arm; then a
-    section the page does not show, for the non-regression tests only (validate.py reads every table)."""
+def extract(raw, log, page=EDIT):
+    """The Markdown of a run of page: the gizmos (edit) or the clicks (attach), how the TD-12 sits on the tank at each
+    reading, the sag of the arm; then a section the page does not show, for the non-regression tests only
+    (validate.py reads every table)."""
     sections = dict(ksptest.parse_log(raw))
 
-    print("## The gizmos")
-    print()
-    rows = []
-    for n in range(1, EDITS + 1):
-        for e in sections.get("edit %d" % n, []):
-            if e["source"] == "construction_gizmo":
-                d, args = e["data"], e["args"]
-                rows.append([str(n), args["axis"], "%.3f m" % args["distance"], "%.3f m" % d["moved"],
-                             "on" if d["snap"] else "off"])
-    print(ksptest.table(["edit", "axis", "asked", "done", "snapping"], rows))
-    print()
+    if page == ATTACH:
+        print("## The clicks")
+        print()
+        rows = []
+        for n in range(1, EDITS + 1):
+            entries = sections.get("attach %d" % n, [])
+            detach = next((e["data"] for e in entries if e["source"] == "detach"), {})
+            attach = next((e["data"] for e in entries if e["source"] == "attach"), {})
+            rows.append([str(n), detach.get("part", "none"), detach.get("held", "none"),
+                         detach.get("left on the arm") or "none", attach.get("attached") or "none"])
+        print(ksptest.table(["attach", "TD-12 clicked", "held", "TD-12 left on the arm", "TD-12 attached"], rows))
+        print()
+    else:
+        print("## The gizmos")
+        print()
+        rows = []
+        for n in range(1, EDITS + 1):
+            for e in sections.get("edit %d" % n, []):
+                if e["source"] == "construction_gizmo":
+                    d, args = e["data"], e["args"]
+                    rows.append([str(n), args["axis"], "%.3f m" % args["distance"], "%.3f m" % d["moved"],
+                                 "on" if d["snap"] else "off"])
+        print(ksptest.table(["edit", "axis", "asked", "done", "snapping"], rows))
+        print()
 
     print("## The TD-12 on its tank")
     print()
     rows = []
-    for title, name in READINGS:
-        part = located(sections.get(title, []), EDITED_PART) or {}
+    for title, name in READINGS[page]:
+        part = located(sections.get(title, [])) or {}
         tank = located(sections.get(title, []), TANK) or {}
         attachment = part.get("attachment") or {}
         gap = attachment.get("nodeGap")
@@ -272,17 +352,19 @@ def extract(raw, log):
     print()
     print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in LOG]))
     print()
-    print("### Selected")
-    print()
-    print(ksptest.table(["part", "selected"], [[e["data"]["part"], e["data"]["selected"]]
-                                                for n in range(1, EDITS + 1) for e in sections.get("edit %d" % n, [])
-                                                if e["source"] == "select"]))
-    print()
+    if page == EDIT:
+        print("### Selected")
+        print()
+        print(ksptest.table(["part", "selected"], [[e["data"]["part"], e["data"]["selected"]]
+                                                    for n in range(1, EDITS + 1)
+                                                    for e in sections.get("edit %d" % n, [])
+                                                    if e["source"] == "select"]))
+        print()
     print("### Attached to")
     print()
     rows = []
-    for title, name in READINGS:
-        attachment = (located(sections.get(title, []), EDITED_PART) or {}).get("attachment") or {}
+    for title, name in READINGS[page]:
+        attachment = (located(sections.get(title, [])) or {}).get("attachment") or {}
         rows.append([name, attachment.get("parent", "none"), attachment.get("node", "none"),
                      attachment.get("parentNode", "none")])
     print(ksptest.table(["", "parent", "node", "parent's node"], rows))
@@ -290,7 +372,8 @@ def extract(raw, log):
     print("### Rest")
     print()
     rows = []
-    for title in ["load"] + [t % n for n in range(1, EDITS + 1) for t in ("released %d", "reload %d")]:
+    for title in ["load"] + [t % n for n in range(1, EDITS + 1)
+                             for t in (READ_TITLES[page][0][0], "reload %d")]:
         rest = [e["data"] for e in sections.get(title, []) if e["source"] == "rest"]
         rows.append([title] + (["none" if rest[-1].get("timeout") else rest[-1]["seconds"]] if rest else ["none"]))
     print(ksptest.table(["when", "seconds"], rows))
@@ -323,8 +406,8 @@ def first(cell):
     return ksptest.number((cell or "").split(" ")[0].rstrip("°"))
 
 
-def check_common(checks, tables, install):
-    """The claims that do not depend on what this mod promises: the protocol ran as written."""
+def check_common(checks, tables, install, page=EDIT):
+    """The claims that do not depend on what this mod promises: the protocol of page ran as written."""
     fixed = install in WITH_THIS_MOD
     log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
     wanted = "1" if fixed else "0"
@@ -332,20 +415,32 @@ def check_common(checks, tables, install):
                  fix=fixed, detail=log.get("Construction Drift on", "not read"))
     checks.check("KSP.log: %d loads of a save" % (EDITS + 1), log.get("initializing flight mode") == str(EDITS + 1),
                  detail=log.get("initializing flight mode", "not read"))
-    selected = tables.get("Selected", [[]])[0]
-    checks.check("every click selects the TD-12",
-                 len(selected) == EDITS and all(r["part"] == r["selected"] == str(EDITED_PART) for r in selected),
-                 detail=", ".join("%s → %s" % (r["part"], r["selected"]) for r in selected) or "none")
-    gizmos = tables.get("The gizmos", [[]])[0]
-    checks.check("each edit drags the Move gizmo %g m and back, without snapping" % DRAG_M,
-                 len(gizmos) == 2 * EDITS and all(r["snapping"] == "off" for r in gizmos)
-                 and all(abs(abs(first(r["asked"]) or 0) - DRAG_M) < 1e-6 for r in gizmos)
-                 and all(abs((first(r["done"]) or 0) - (first(r["asked"]) or 1)) < 0.001 for r in gizmos),
-                 detail="; ".join("%s %s→%s %s" % (r["edit"], r["asked"], r["done"], r["snapping"]) for r in gizmos))
+    if page == ATTACH:
+        clicks = tables.get("The clicks", [[]])[0]
+        checks.check("each click on the TD-12 detaches it into Bill's hands, and the next attaches a new one",
+                     len(clicks) == EDITS and all(
+                         r["held"] == r["TD-12 clicked"] and r["TD-12 left on the arm"] == "none"
+                         and r["TD-12 attached"] not in ("none", r["TD-12 clicked"]) for r in clicks),
+                     detail="; ".join("%s: %s held %s, left %s, attached %s"
+                                      % (r["attach"], r["TD-12 clicked"], r["held"], r["TD-12 left on the arm"],
+                                         r["TD-12 attached"]) for r in clicks) or "none")
+    else:
+        selected = tables.get("Selected", [[]])[0]
+        checks.check("every click selects the TD-12",
+                     len(selected) == EDITS and all(r["part"] == r["selected"] == str(EDITED_PART) for r in selected),
+                     detail=", ".join("%s → %s" % (r["part"], r["selected"]) for r in selected) or "none")
+        gizmos = tables.get("The gizmos", [[]])[0]
+        checks.check("each edit drags the Move gizmo %g m and back, without snapping" % DRAG_M,
+                     len(gizmos) == 2 * EDITS and all(r["snapping"] == "off" for r in gizmos)
+                     and all(abs(abs(first(r["asked"]) or 0) - DRAG_M) < 1e-6 for r in gizmos)
+                     and all(abs((first(r["done"]) or 0) - (first(r["asked"]) or 1)) < 0.001 for r in gizmos),
+                     detail="; ".join("%s %s→%s %s" % (r["edit"], r["asked"], r["done"], r["snapping"])
+                                      for r in gizmos))
     attached = tables.get("Attached to", [[]])[0]
     checks.check("the TD-12 hangs from the tank, node to node, at every reading",
-                 len(attached) == len(READINGS) and all(r["parent"] == str(TANK) and r["node"] == "bottom"
-                                                        and r["parent's node"] == "top" for r in attached),
+                 len(attached) == len(READINGS[page])
+                 and all(r["parent"] == str(TANK) and r["node"] == "bottom" and r["parent's node"] == "top"
+                         for r in attached),
                  detail=str(attached))
     rest = tables.get("Rest", [[]])[0]
     slow = [r["when"] for r in rest if (ksptest.number(r["seconds"]) or REST_MAX_S + 1) > REST_MAX_S]

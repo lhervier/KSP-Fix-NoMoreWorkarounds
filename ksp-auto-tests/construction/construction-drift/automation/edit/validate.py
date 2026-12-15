@@ -50,7 +50,7 @@ def main():
 
     log = cd.check_common(checks, tables, options.install)
     found = cd.readings(tables)
-    names = [name for _, name in cd.READINGS]
+    names = [name for _, name in cd.READINGS[cd.EDIT]]
     unread = [n for n in names if n not in found or None in found[n]]
     checks.check("the TD-12 and its tank read at every reading", not unread,
                  detail="not read: %s" % (", ".join(unread) or "none"))
