@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Globalization;
+using com.github.lhervier.ksp.shared;
 using HarmonyLib;
 using UnityEngine;
 
@@ -21,22 +22,29 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
     public class ModuleDockingSnap : PartModule
     {
         /// <summary>The switch that closes the gap while on.</summary>
-        [KSPField(isPersistant = true, guiActive = false, guiName = "Align ports")]
-        [UI_Toggle(enabledText = "Aligning", disabledText = "Stopped", affectSymCounterparts = UI_Scene.None)]
+        [KSPField(isPersistant = true, guiActive = false, guiName = Loc.Prefix + "dockingSnap_alignPorts")]
+        [UI_Toggle(enabledText = Loc.Prefix + "dockingSnap_aligning", disabledText = Loc.Prefix + "dockingSnap_stopped",
+            affectSymCounterparts = UI_Scene.None)]
         public bool aligning;
 
-        /// <summary>How fast the gap closes, in percent of the gap the capture left per second.</summary>
-        [KSPField(isPersistant = true, guiActive = false, guiName = "Alignment speed", guiUnits = " %/s")]
+        /// <summary>How fast the ports come into line, in percent of alignment (see <see cref="shownProgress"/>) per
+        /// second: a capture already well aligned has less to close, and closes sooner.</summary>
+        [KSPField(isPersistant = true, guiActive = false, guiName = Loc.Prefix + "dockingSnap_alignmentSpeed",
+            guiUnits = " %/s")]
         [UI_FloatRange(minValue = 1f, maxValue = 100f, stepIncrement = 1f, affectSymCounterparts = UI_Scene.None)]
         public float speed = 10f;
 
-        /// <summary>How far the alignment went, in percent of its course; the gap closes along an eased curve of it (see
-        /// <see cref="Aimed"/>). At 100 %, the ports may still be settling against each other.</summary>
+        /// <summary>How far the alignment went, in percent of its course, from the gap the capture left to ports against
+        /// each other; the gap closes along an eased curve of it (see <see cref="Aimed"/>). At 100 %, the ports may still
+        /// be settling against each other. Not shown: the player sees <see cref="shownProgress"/>.</summary>
         [KSPField(isPersistant = true)]
         public float progress;
 
-        /// <summary>The progress shown to the player: never 100 % before the ports are settled against each other.</summary>
-        [KSPField(guiActive = false, guiName = "Alignment", guiUnits = " %", guiFormat = "F0")]
+        /// <summary>How well the two ports stand in line, as they stand now (see <see cref="PortGeometry.Alignment"/>):
+        /// 0 % at the edge of what the ports capture, 100 % against each other. A good capture starts high. Never shown
+        /// 100 % before the docking in place has ended.</summary>
+        [KSPField(guiActive = false, guiName = Loc.Prefix + "dockingSnap_alignment", guiUnits = " %",
+            guiFormat = "F0")]
         public float shownProgress;
 
         /// <summary>Whether the port is docked in place and not aligned yet.</summary>
@@ -58,6 +66,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         /// <summary>The gap the capture left, the docker's node in the frame of the dockee's (see <see cref="Pose.Write"/>).</summary>
         [KSPField(isPersistant = true)]
         public string gap = "";
+
+        /// <summary>The persistent ids of the two vessels' roots before the docking, "docker,dockee": the parts with an
+        /// autostrut to the root keep it on their side while the pair aligns (see <see cref="AutoStrutAnchor"/>).</summary>
+        [KSPField(isPersistant = true)]
+        public string formerRoots = "";
 
         // The vessels can no longer follow when the live gap lags this much behind the aimed one for this long.
         private const float StallDistance = 0.02f;
@@ -87,6 +100,10 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         private Pose stillGap;
         private int steps;
         private int loggedTenth;
+
+        /// <summary>The parts given an anchor on their side of the ports while this pair aligns: cycled once it is
+        /// aligned, back to the game's anchors.</summary>
+        private readonly HashSet<Part> replaced = new HashSet<Part>();
 
         /// <summary>The driving modules of the pairs docked in place and not aligned yet, among the loaded vessels.</summary>
         internal static IEnumerable<ModuleDockingSnap> Drivers => drivers;
@@ -120,6 +137,38 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             return PortGeometry.HangsFrom(a, child) != PortGeometry.HangsFrom(b, child);
         }
 
+        /// <summary>Whether two parts stand on the same side of this pair's ports; true when the pair is no longer
+        /// docked.</summary>
+        internal bool SameSide(Part a, Part b)
+        {
+            if (!TryPartner(out ModuleDockingSnap other))
+            {
+                return true;
+            }
+            Part child = part.parent == other.part ? part : other.part;
+            return PortGeometry.HangsFrom(a, child) == PortGeometry.HangsFrom(b, child);
+        }
+
+        /// <summary>The persistent ids of the two vessels' roots before the docking; none for a pair saved by an older
+        /// version.</summary>
+        internal IEnumerable<uint> FormerRoots()
+        {
+            foreach (string s in (formerRoots ?? "").Split(','))
+            {
+                if (uint.TryParse(s.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out uint id))
+                {
+                    yield return id;
+                }
+            }
+        }
+
+        /// <summary>Notes a part given an anchor on its side of this pair's ports, to be cycled once the pair is
+        /// aligned.</summary>
+        internal void Replaced(Part p)
+        {
+            replaced.Add(p);
+        }
+
         public override void OnStart(StartState state)
         {
             base.OnStart(state);
@@ -131,11 +180,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                     other.speed = speed;
                 }
             };
-            shownProgress = Shown(progress);
             Show();
             if (active && HighLogic.LoadedSceneIsFlight)
             {
-                Log.Debug(string.Format(CultureInfo.InvariantCulture, "{0} ({1}) loaded docked in place, {2:F0} % aligned",
+                Log.Debug(string.Format(CultureInfo.InvariantCulture,
+                    "{0} ({1}) loaded docked in place, {2:F0} % of its alignment course done",
                     part.partInfo.title, part.persistentId, progress));
             }
         }
@@ -146,15 +195,18 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         }
 
         /// <summary>Makes this port one of a pair just docked in place, <paramref name="g"/> apart, aligned at 0 %.</summary>
-        internal void Begin(ModuleDockingNode own, ModuleDockingSnap other, ModuleDockingNode otherNode, Pose g, bool isDriver)
+        internal void Begin(ModuleDockingNode own, ModuleDockingSnap other, ModuleDockingNode otherNode, Pose g, bool isDriver,
+            string roots)
         {
             active = true;
+            formerRoots = roots;
+            replaced.Clear();
             driver = isDriver;
             partner = other.part.persistentId;
             nodeIndex = part.Modules.IndexOf(own);
             gap = g.Write();
             progress = 0f;
-            shownProgress = 0f;
+            shownProgress = Shown(PortGeometry.Alignment(g, own, otherNode));
             aligning = false;
             lagTime = 0f;
             settleTime = 0f;
@@ -163,19 +215,19 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             Show();
         }
 
-        [KSPAction("Start aligning ports")]
+        [KSPAction(Loc.Prefix + "dockingSnap_startAligning")]
         public void StartAligningAction(KSPActionParam param)
         {
             SetAligning(true);
         }
 
-        [KSPAction("Stop aligning ports")]
+        [KSPAction(Loc.Prefix + "dockingSnap_stopAligning")]
         public void StopAligningAction(KSPActionParam param)
         {
             SetAligning(false);
         }
 
-        [KSPAction("Toggle aligning ports")]
+        [KSPAction(Loc.Prefix + "dockingSnap_toggleAligning")]
         public void ToggleAligningAction(KSPActionParam param)
         {
             SetAligning(!aligning);
@@ -195,6 +247,18 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 other.aligning = on;
                 other.lagTime = 0f;
+                if (on && HighLogic.LoadedSceneIsFlight)
+                {
+                    // Autostruts across the ports built before this pair could keep them on their side (an older version,
+                    // a vessel loaded before the pair registered): built again, they go to their side.
+                    ModuleDockingSnap d = driver ? this : other;
+                    int cycled = d.CycleAutoStrutsAcross(driver ? other : this, null);
+                    if (cycled > 0)
+                    {
+                        Log.Info($"{vessel.GetDisplayName()}: {cycled} part(s) with an autostrut across the ports " +
+                            "aligning cycled, to their side");
+                    }
+                }
             }
         }
 
@@ -237,6 +301,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             active = false;
             aligning = false;
             gap = "";
+            formerRoots = "";
+            replaced.Clear();
             nodeIndex = -1;
             Show();
         }
@@ -266,7 +332,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             if (!TryPartner(out ModuleDockingSnap other))
             {
                 Log.Info($"{part.partInfo.title} ({part.persistentId}) no longer docked to its partner, alignment dropped " +
-                    $"at {progress:F0} %");
+                    $"at {progress:F0} % of its course");
                 End();
                 return;
             }
@@ -275,12 +341,22 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 Show();
             }
-            if (!driver || !aligning)
+            if (!driver)
             {
                 return;
             }
             ModuleDockingNode dn = Node;
             ModuleDockingNode en = other.Node;
+            if (dn != null && en != null)
+            {
+                // The alignment shown follows the ports as they stand, whatever moves them.
+                shownProgress = Shown(PortGeometry.Alignment(PortGeometry.LiveGap(dn, en), dn, en));
+                other.shownProgress = shownProgress;
+            }
+            if (!aligning)
+            {
+                return;
+            }
             if (dn == null || en == null || !Pose.TryRead(gap, out Pose g0))
             {
                 Log.Error($"{part.partInfo.title} ({part.persistentId}): docking node or gap lost, alignment dropped");
@@ -303,7 +379,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 Settle(other, liveGap, closed);
                 return;
             }
-            float now = Mathf.Min(1f, before + speed / 100f * TimeWarp.fixedDeltaTime);
+            // The speed is in percent of alignment per second: the course, from the alignment of the capture to 100 %,
+            // takes (100 - that alignment) / speed seconds. At least 1 % left, so that a capture all but perfect
+            // still takes a few steps.
+            float left = Mathf.Max(1f, 100f - PortGeometry.Alignment(g0, dn, en));
+            float now = Mathf.Min(1f, before + speed / left * TimeWarp.fixedDeltaTime);
             Pose aimed = Aimed(g0, closed, now);
 
             // The live gap lagging behind the one aimed at so far: the vessels cannot follow, the switch goes off
@@ -317,8 +397,9 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 SetAligning(false);
                 ScreenMessages.PostScreenMessage("Port alignment stopped: the vessels cannot follow", 5f);
                 Log.Info(string.Format(CultureInfo.InvariantCulture,
-                    "{0}: alignment stopped at {1:F1} %, the ports {2:F1} mm and {3:F2} degree(s) off the aimed gap",
-                    vessel.GetDisplayName(), progress, lagDistance * 1000f, lagAngle));
+                    "{0}: alignment stopped at {1:F0} % aligned ({2:F1} % of its course), the ports {3:F1} mm and " +
+                    "{4:F2} degree(s) off the aimed gap", vessel.GetDisplayName(), shownProgress, progress,
+                    lagDistance * 1000f, lagAngle));
                 return;
             }
 
@@ -332,8 +413,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             if (!PortGeometry.SetJointRest(dn, en, aimed))
             {
                 SetAligning(false);
-                Log.Warning($"{vessel.GetDisplayName()}: alignment stopped at {progress:F1} %, joint between the ports " +
-                    "missing or pose not a number");
+                Log.Warning($"{vessel.GetDisplayName()}: alignment stopped at {progress:F1} % of its course, joint " +
+                    "between the ports missing or pose not a number");
                 return;
             }
             PortGeometry.SetGeometry(dn, en, aimed);
@@ -343,8 +424,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 loggedTenth = Mathf.FloorToInt(now * 10f);
                 Log.Debug(string.Format(CultureInfo.InvariantCulture,
-                    "{0}: alignment {1:F0} %, ports {2:F1} mm and {3:F2} degree(s) off the aimed gap",
-                    vessel.GetDisplayName(), now * 100f, lagDistance * 1000f, lagAngle));
+                    "{0}: course {1:F0} %, {2:F0} % aligned, ports {3:F1} mm and {4:F2} degree(s) off the aimed gap",
+                    vessel.GetDisplayName(), now * 100f, shownProgress, lagDistance * 1000f, lagAngle));
             }
             SetProgress(other, now);
             settleTime = 0f;
@@ -386,9 +467,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 return;
             }
+            HashSet<Part> sided = new HashSet<Part>(replaced);
+            sided.UnionWith(other.replaced);
             other.End();
             End();
-            int cycled = CycleAutoStrutsAcross(other);
+            int cycled = CycleAutoStrutsAcross(other, sided);
             ScreenMessages.PostScreenMessage("Ports aligned: docking complete", 3f);
             Log.Info(string.Format(CultureInfo.InvariantCulture, "{0}: ports aligned{1} after {2:F2} s, {3:F1} mm and " +
                 "{4:F2} degree(s) from the docked pose, {5} part(s) with autostruts across the ports cycled",
@@ -396,11 +479,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         }
 
         /// <summary>
-        /// Builds again the autostruts that go across this pair's ports, born on the gap the capture left, on the
-        /// ports as they stand now. The other autostruts of the vessel are left alone. Returns the number of parts whose
-        /// autostruts were cycled.
+        /// Builds again the autostruts that go across this pair's ports, and those of the parts in
+        /// <paramref name="sided"/>, kept on their side while the pair aligned, on the ports as they stand now. The other
+        /// autostruts of the vessel are left alone. Returns the number of parts whose autostruts were cycled.
         /// </summary>
-        private int CycleAutoStrutsAcross(ModuleDockingSnap other)
+        private int CycleAutoStrutsAcross(ModuleDockingSnap other, HashSet<Part> sided)
         {
             // Cycling every autostrut of the vessel (Vessel.CycleAllAutoStrut) lets the whole vessel go for a physics
             // step before the coroutine builds them again: the structure sags and jerks. Only the parts holding an
@@ -409,6 +492,12 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             int cycled = 0;
             foreach (Part p in vessel.parts)
             {
+                if (sided != null && sided.Contains(p))
+                {
+                    p.CycleAutoStrut();
+                    cycled++;
+                    continue;
+                }
                 List<PartJoint> joints = autoStrutJoints(p);
                 if (joints == null)
                 {
@@ -432,16 +521,13 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         {
             progress = share * 100f;
             other.progress = progress;
-            shownProgress = Shown(progress);
-            other.shownProgress = shownProgress;
         }
 
-        /// <summary>The progress to show the player for a progress of the course: 100 % only once the docking in place
-        /// has ended.</summary>
-        private static float Shown(float course)
+        /// <summary>The alignment to show the player: 100 % only once the docking in place has ended.</summary>
+        private static float Shown(float alignment)
         {
             // Floored, as the field shows no decimals: 99.6 would read 100.
-            return Mathf.Min(99f, Mathf.Floor(course));
+            return Mathf.Min(99f, Mathf.Floor(alignment));
         }
     }
 }

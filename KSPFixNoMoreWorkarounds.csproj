@@ -14,6 +14,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Src\**\*.cs" />
+    <!-- KSP-Shared, a git submodule, compiled into this DLL file by file: its localization, and its uGUI toolkit,
+         which the extra references below are for. -->
+    <Compile Include="KSP-Shared\Src\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3">
@@ -58,10 +61,32 @@
       <HintPath>$(KSPDIR)\KSP_x64_Data\Managed\UnityEngine.AnimationModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(KSPDIR)\KSP_x64_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(KSPDIR)\KSP_x64_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputModule">
+      <HintPath>$(KSPDIR)\KSP_x64_Data\Managed\UnityEngine.InputModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(KSPDIR)\KSP_x64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(KSPDIR)\KSP_x64_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <!-- Not part of KSP: HarmonyKSP, the usual GameData\000_Harmony. -->
     <Reference Include="0Harmony">
       <HintPath>$(KSPDIR)\GameData\000_Harmony\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+  <!-- Loc.Prefix, the prefix of this mod's localization keys, generated from its AssemblyName. -->
+  <Import Project="KSP-Shared\tools\Localization.targets" />
 </Project>

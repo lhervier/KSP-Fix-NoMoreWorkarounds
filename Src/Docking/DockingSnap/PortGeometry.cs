@@ -37,6 +37,24 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         }
 
         /// <summary>
+        /// How well two ports at <paramref name="gap"/> stand in line, in percent: 0 at the edge of what they capture,
+        /// 100 when their nodes meet and their axes face each other. Of the distance between the nodes against the
+        /// capture range, and the angle between the axes against the largest one the capture takes, the worse counts:
+        /// two ports captured at the edge of either start at 0 %. The roll is left out, as the alignment keeps it.
+        /// </summary>
+        public static float Alignment(Pose gap, ModuleDockingNode a, ModuleDockingNode b)
+        {
+            // The tighter tolerances of the two ports: the capture needs both within them (ModuleDockingNode.
+            // CheckDockContact, from the port that captures).
+            float range = Mathf.Max(1e-4f, Mathf.Min(a.captureRange, b.captureRange));
+            float maxAngle = Mathf.Max(1e-3f,
+                Mathf.Acos(Mathf.Clamp(Mathf.Max(a.captureMinFwdDot, b.captureMinFwdDot), -1f, 1f)) * Mathf.Rad2Deg);
+            float distance = gap.Pos.magnitude / range;
+            float angle = Pose.Angle(gap.Rot, Closed(gap).Rot) / maxAngle;
+            return Mathf.Clamp01(1f - Mathf.Max(distance, angle)) * 100f;
+        }
+
+        /// <summary>
         /// The port of the pair that hangs from the other in the vessel's hierarchy, the other one, and the gap of the
         /// first one's node in the frame of the second one's. Returns false when neither port is the parent of the
         /// other: they are no longer docked to each other.

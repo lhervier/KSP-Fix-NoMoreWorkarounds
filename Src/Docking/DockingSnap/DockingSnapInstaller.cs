@@ -32,6 +32,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 TransferBlock.Install(harmony);
                 GameEvents.onCrewTransferPartListCreated.Add(OnCrewTransferPartListCreated);
                 DockInPlace.Install(harmony);
+                AutoStrutAnchor.Install(harmony);
                 Log.Info("Vessels docked where they stand, ports aligned by the player");
             }
             catch (Exception e)
