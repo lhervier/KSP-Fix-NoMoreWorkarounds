@@ -372,7 +372,7 @@ def docking(options, out):
     for candidate in named("dockingPort2"):
         try:
             open_at(candidate["id"], RIGHT)
-            call("click_part_menu_field", part=candidate["id"], field="Align ports")
+            call("click_part_menu_field", part=candidate["id"], field="aligning")
             log("Align ports turned on")
             break
         except RuntimeError:

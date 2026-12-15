@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using com.github.lhervier.ksp.shared;
 using ModuleWheels;
 using UnityEngine;
 
@@ -13,8 +14,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
     public class ModuleSuspensionTuning : PartModule
     {
         /// <summary>The spring rate, in kN/m. 0 until the suspension is set.</summary>
-        [KSPField(isPersistant = true, guiActive = true, guiActiveEditor = true, guiName = "Spring",
-            guiUnits = " kN/m", guiFormat = "0.##")]
+        [KSPField(isPersistant = true, guiActive = true, guiActiveEditor = true,
+            guiName = Loc.Prefix + "suspensionTuning_spring", guiUnits = " kN/m", guiFormat = "0.##")]
         [UI_FloatRange(scene = UI_Scene.All, minValue = 1f, maxValue = 100f, stepIncrement = 1f,
             affectSymCounterparts = UI_Scene.All)]
         public float springRate = 0f;
@@ -22,8 +23,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         /// <summary>
         /// The damping ratio: 1 stops the wheel without a bounce, 0.7 lets it overshoot a little, below 0.3 it bounces.
         /// </summary>
-        [KSPField(isPersistant = true, guiActive = true, guiActiveEditor = true, guiName = "Damping ratio",
-            guiFormat = "0.00")]
+        [KSPField(isPersistant = true, guiActive = true, guiActiveEditor = true,
+            guiName = Loc.Prefix + "suspensionTuning_dampingRatio", guiFormat = "0.00")]
         [UI_FloatRange(scene = UI_Scene.All, minValue = 0.05f, maxValue = 1.5f, stepIncrement = 0.05f,
             affectSymCounterparts = UI_Scene.All)]
         public float dampingRatio = 0.7f;

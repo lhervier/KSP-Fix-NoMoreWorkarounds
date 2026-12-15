@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Globalization;
+using com.github.lhervier.ksp.shared;
 using HarmonyLib;
 using UnityEngine;
 
@@ -21,13 +22,15 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
     public class ModuleDockingSnap : PartModule
     {
         /// <summary>The switch that closes the gap while on.</summary>
-        [KSPField(isPersistant = true, guiActive = false, guiName = "Align ports")]
-        [UI_Toggle(enabledText = "Aligning", disabledText = "Stopped", affectSymCounterparts = UI_Scene.None)]
+        [KSPField(isPersistant = true, guiActive = false, guiName = Loc.Prefix + "dockingSnap_alignPorts")]
+        [UI_Toggle(enabledText = Loc.Prefix + "dockingSnap_aligning", disabledText = Loc.Prefix + "dockingSnap_stopped",
+            affectSymCounterparts = UI_Scene.None)]
         public bool aligning;
 
         /// <summary>How fast the ports come into line, in percent of alignment (see <see cref="shownProgress"/>) per
         /// second: a capture already well aligned has less to close, and closes sooner.</summary>
-        [KSPField(isPersistant = true, guiActive = false, guiName = "Alignment speed", guiUnits = " %/s")]
+        [KSPField(isPersistant = true, guiActive = false, guiName = Loc.Prefix + "dockingSnap_alignmentSpeed",
+            guiUnits = " %/s")]
         [UI_FloatRange(minValue = 1f, maxValue = 100f, stepIncrement = 1f, affectSymCounterparts = UI_Scene.None)]
         public float speed = 10f;
 
@@ -40,7 +43,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         /// <summary>How well the two ports stand in line, as they stand now (see <see cref="PortGeometry.Alignment"/>):
         /// 0 % at the edge of what the ports capture, 100 % against each other. A good capture starts high. Never shown
         /// 100 % before the docking in place has ended.</summary>
-        [KSPField(guiActive = false, guiName = "Alignment", guiUnits = " %", guiFormat = "F0")]
+        [KSPField(guiActive = false, guiName = Loc.Prefix + "dockingSnap_alignment", guiUnits = " %",
+            guiFormat = "F0")]
         public float shownProgress;
 
         /// <summary>Whether the port is docked in place and not aligned yet.</summary>
@@ -211,19 +215,19 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             Show();
         }
 
-        [KSPAction("Start aligning ports")]
+        [KSPAction(Loc.Prefix + "dockingSnap_startAligning")]
         public void StartAligningAction(KSPActionParam param)
         {
             SetAligning(true);
         }
 
-        [KSPAction("Stop aligning ports")]
+        [KSPAction(Loc.Prefix + "dockingSnap_stopAligning")]
         public void StopAligningAction(KSPActionParam param)
         {
             SetAligning(false);
         }
 
-        [KSPAction("Toggle aligning ports")]
+        [KSPAction(Loc.Prefix + "dockingSnap_toggleAligning")]
         public void ToggleAligningAction(KSPActionParam param)
         {
             SetAligning(!aligning);
