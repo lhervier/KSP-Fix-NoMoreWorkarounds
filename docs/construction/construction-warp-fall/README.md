@@ -7,6 +7,11 @@
 > through their vessel to the ground when the warp ends, and stay there once the part is released. Reloading the game
 > puts them back.
 
+<img src="imgs/warp-fall.gif" width="640" alt="Bill between two rovers, the ladder of the left one in hand; time warps, and back to normal time the batteries of both rovers drop under their frame and solar panels go missing from their roofs">
+
+*Stock KSP 1.12 with KSP Community Fixes. Bill, on EVA between two rovers, holds the ladder of the left one with the
+Place tool, then warps time.*
+
 ## Why it matters
 
 Building a base in EVA means holding parts for a long time, and warping time while a part is in hand, to wait for
@@ -14,6 +19,14 @@ daylight or for a kerbal to walk over, is a natural thing to do. The player gets
 during the warp, then their physicsless parts drop all at once. A part that has no physics of its own has no joint
 either, so nothing holds it: a crane loses its lights and batteries, a rover parked nearby its ladders and solar
 panels. If the game is saved then, the parts stay where they fell.
+
+The rovers above each carry six Z-400 batteries under their frame and six OX-STAT solar panels, all of them
+physicsless parts, and a ladder; Jebediah is aboard one of them. Bill, an engineer, detaches the ladder of the left
+rover with the Place tool, keeps it in hand, and warps time at 5x.
+
+To play it yourself, unzip
+[construction-warp-fall-time-warp.sfs.zip](../../../ksp-auto-tests/construction/construction-warp-fall/checking/time-warp/construction-warp-fall-time-warp.sfs.zip)
+into the folder of a sandbox game and load it: Bill is on EVA north of the runway, between the two rovers.
 
 ## The culprit
 
@@ -60,41 +73,21 @@ before it releases a detached part it could not drop, for instance one too heavy
 handler above then returns early, and the physicsless parts keep their `Rigidbody`, and their collisions ignored with
 their own vessel, until the game is reloaded: the next warp drops them, with nothing in hand.
 
-## Checking the culprit
+## Checked
 
-KSP 1.12.5 with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) 1.41.1. Copy
-[construction-warp-fall.sfs](../../../ksp-auto-tests/construction/construction-warp-fall/construction-warp-fall.sfs) into the folder of a sandbox game and load it: Bill,
-an engineer, is on EVA north of the runway, between two rovers. Each rover carries six Z-400 batteries under its frame
-and six OX-STAT solar panels, all of them physicsless parts, and a ladder to climb aboard. Jebediah is aboard one of
-them.
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, on the rovers of the GIF:
+the ladder of one of them held in EVA construction mode with the Place tool, time warped at 5x, the ladder released,
+the game saved and loaded again; and the same warp with nothing in hand, the control.
 
-<img src="imgs/00-bill-and-2-rovers.jpg" width="640" alt="Bill on EVA between the two rovers, the construction mode button circled in the toolbar">
+- **A part in hand through a time warp**: on stock, back to normal time, the physicsless parts of both rovers have
+  left their place, 0.85 m for the batteries, 2.16 m for the solar panels, one of them through the ground; three
+  panels explode. They stay where they fell once the ladder is released, and the game loaded again puts back those
+  left on their rover. With nothing in hand, none moves. With this mod, none moves either way.
 
-*The save loaded. The circled button opens the construction mode.*
+  **→ Full chapter: [Checking a part in hand through a time warp](checking/time-warp.md)**
 
-Then, by hand:
-
-1. Open the construction mode, and pick the Place tool.
-2. Click the ladder of the left rover: Bill detaches it, and it follows the mouse.
-3. Keep it in hand, and warp time at 5x for a few seconds.
-4. Back to normal time.
-
-<img src="imgs/10-bill-grab-a-ladder.jpg" width="640" alt="The construction mode open, the ladder of the left rover circled, highlighted in red, held by the mouse">
-
-*Step 2: the ladder of the left rover, circled, is held.*
-
-<img src="imgs/20-timewarp.jpg" width="640" alt="The time warp at 5x, the held ladder lying on the ground next to Bill, both rovers intact">
-
-*Step 3: time warps at 5x, the ladder in hand. Both rovers are still whole.*
-
-<img src="imgs/30-stop-timewarp.jpg" width="640" alt="Back to normal time: the batteries of both rovers on the ground under their frame, solar panels missing on their roofs, circled">
-
-*Step 4, on stock: back to normal time, a few seconds later. What changed is circled.*
-
-- **On stock:** as soon as time is back to normal, the physicsless parts of both rovers fall: the batteries drop to
-  the ground under the frame, and solar panels go missing from the roofs: they explode, with
-  `solarPanels5 Exploded!!` in `KSP.log`. Releasing the ladder leaves everything where it fell.
-- **With this fix:** nothing moves, nothing explodes; both rovers keep all their parts.
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Construction Warp Fall](../../../ksp-auto-tests/construction/construction-warp-fall/README.md).
 
 ## The fix
 
@@ -124,7 +117,7 @@ panel closes first: the panel is closed, nothing is held, and the parts still fa
 What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
 it by hand, with the fix and without:
 
-- **A part taken from an inventory.** As in [Checking the culprit](#checking-the-culprit), but with a part picked
+- **A part taken from an inventory.** As in [Checked](#checked), but with a part picked
   from a kerbal's or a container's inventory instead of one detached from a vessel. On stock, the physicsless parts
   should fall the same way; with the fix, none should move, nor when the part is put back.
 - **A panel closed with a detached part in hand.** Detach a part from a vessel with the Place tool, make it too heavy
