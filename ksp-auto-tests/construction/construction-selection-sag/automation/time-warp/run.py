@@ -1,6 +1,6 @@
 """Plays the protocol of "Checking a selected part through a time warp": the short girder of the frame selected in
 EVA construction mode, time warped at 5x while it is selected, the girder released, the game saved and loaded again.
-Twice, with the Move tool and with the Rotate tool; and a third time with nothing selected, the control. The save is
+Twice, with the Move tool and with the Rotate tool; and a third time with nothing selected (nothing-selected), the control. The save is
 loaded again before each.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
@@ -16,7 +16,7 @@ from the game construction-selection-sag. It starts KSP from KSPDIR when none an
 It does what a player does, three times: load the save and wait until every craft lies still; read the frame; open
 the construction panel with the gesture's tool; aim the camera at the short girder, as its Aim Camera button does, 6 m
 away, turned to where it shows best, and click it where locate_part says the game sees the pointer over it (not for
-the control); move the pointer aside; read the frame; warp time at 5x for 3 s, then back to normal time; wait until
+nothing-selected); move the pointer aside; read the frame; warp time at 5x for 3 s, then back to normal time; wait until
 every craft lies still, read the frame; pick the Place tool, which releases the girder; close the panel; wait until
 every craft lies still, read the frame; save the game as <save>-<gesture>, load that save, wait until every craft
 lies still, read the frame. The mouse pointer moves: nobody may use the mouse meanwhile.

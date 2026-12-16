@@ -7,7 +7,7 @@
 
     stock   without this mod: the short girder selected with the Move or the Rotate tool turns into a trigger; time
             warps, and the frame drops onto it, flat; released, the girder is solid again, but the frame stays flat,
-            and still after the game is saved and loaded again; the control, nothing selected, stays raised
+            and still after the game is saved and loaded again; nothing-selected, the control, stays raised
     fix     with this mod as installed: the frame stays raised through the warp, once released and once loaded
             again; KSP.log tells that this mod held it and let it go, once per selection
 
@@ -68,7 +68,7 @@ def main():
                      value["triggers, released"] == 0, detail=detail)
         moved = [column for column in AFTER if abs(value[column] - loaded) > HELD_MAX_DEG]
         if not selects:
-            checks.check("%s (control): nothing selected, the frame keeps its slope through the warp, released and "
+            checks.check("%s (the control): nothing selected, the frame keeps its slope through the warp, released and "
                          "loaded again, within %g°" % (name, HELD_MAX_DEG), not moved, detail=detail)
             continue
         checks.check("%s: selected, the short girder's colliders are triggers" % name,

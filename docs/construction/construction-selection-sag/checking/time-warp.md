@@ -26,7 +26,7 @@ it, with Bob and Jebediah. Each gesture is played from the save loaded again:
 
 - **Move**, as in the GIF. Open the construction panel with the Move tool, click the short girder: it is selected.
 - **Rotate.** The same with the Rotate tool.
-- **Nothing selected**, the control: the construction panel open with the Move tool, nothing clicked.
+- **Nothing selected** (`nothing-selected`), the control: the construction panel open with the Move tool, nothing clicked.
 
 Each time:
 
@@ -52,7 +52,7 @@ On stock:
 |---|---|---|---|---|---|---|---|
 | move | 9.1° | 1 of 1 | 9.1° | -0.1° | 0 of 1 | -0.1° | -0.1° |
 | rotate | 9.1° | 1 of 1 | 9.1° | -0.1° | 0 of 1 | -0.1° | -0.1° |
-| control | 9.1° | 0 of 1 | 9.1° | 9.1° | 0 of 1 | 9.1° | 9.1° |
+| nothing-selected | 9.1° | 0 of 1 | 9.1° | 9.1° | 0 of 1 | 9.1° | 9.1° |
 
 With this mod:
 
@@ -60,10 +60,10 @@ With this mod:
 |---|---|---|---|---|---|---|---|
 | move | 9.1° | 1 of 1 | 9.1° | 9.1° | 0 of 1 | 9.1° | 9.1° |
 | rotate | 9.1° | 1 of 1 | 9.1° | 9.1° | 0 of 1 | 9.1° | 9.1° |
-| control | 9.1° | 0 of 1 | 9.1° | 9.1° | 0 of 1 | 9.1° | 9.1° |
+| nothing-selected | 9.1° | 0 of 1 | 9.1° | 9.1° | 0 of 1 | 9.1° | 9.1° |
 
 The angles are how far the long girder rises above flat, at each reading; the triggers, how many of the short girder's
-colliders are triggers, while it is selected (none for the control) and once released.
+colliders are triggers, while it is selected (none for `nothing-selected`) and once released.
 
 ## What the measurements say
 
@@ -134,3 +134,6 @@ The saves, the raw logs and the `KSP.log` of the runs on this page, in
   [`time-warp-stock.log.gz`](../../../../ksp-auto-tests/construction/construction-selection-sag/checking/time-warp/time-warp-stock.log.gz);
 - this mod as installed: [`time-warp-fix.txt`](../../../../ksp-auto-tests/construction/construction-selection-sag/checking/time-warp/time-warp-fix.txt),
   [`time-warp-fix.log.gz`](../../../../ksp-auto-tests/construction/construction-selection-sag/checking/time-warp/time-warp-fix.log.gz).
+
+The raw logs of these runs name the gesture with nothing selected `control`, its former name: `extract.py` reads
+it as `nothing-selected`.

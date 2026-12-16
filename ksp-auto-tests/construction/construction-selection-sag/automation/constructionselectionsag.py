@@ -12,9 +12,9 @@ with three EAS-1 seats on top; at its near end, a short Modular Girder Segment h
 an engineer, is out on EVA next to it, the active vessel, with Bob and Jebediah.
 
 Each gesture is played from the save loaded again: the construction panel opens with the gesture's tool, the short
-girder is clicked (not for the control), time warps at 5x for a few seconds, then back to normal time; every craft
+girder is clicked (not for nothing-selected, the control), time warps at 5x for a few seconds, then back to normal time; every craft
 waited still; the Place tool releases the girder, the panel closes, every craft waited still again; the game is saved,
-and that save loaded. The control plays the same warp with the panel open and nothing selected.
+and that save loaded. The control, nothing-selected, plays the same warp with the panel open and nothing selected.
 
 What the scripts read: how far the XL girder rises above flat (locate_part, its tilt: 90° lying flat), how many of the
 short girder's colliders are triggers (a trigger bears no weight).
@@ -56,7 +56,10 @@ FRAME_VESSEL = "SelectionSag"
 # The gestures: (name, the tool the panel opens with, whether the girder is selected).
 GESTURES = [("move", "move", True),
             ("rotate", "rotate", True),
-            ("control", "move", False)]
+            ("nothing-selected", "move", False)]
+# The name the gesture with nothing selected bore in the raw logs of the first runs (2026-12-16), published as they
+# are: extract() reads their sections under the name of today.
+OLD_NAMES = {"control": "nothing-selected"}
 SELECTING = {name for name, _, selects in GESTURES if selects}
 # The time warp: 5x (rate 1 of KSP's rates on rails), for WARP_S of real time, as in the GIF.
 WARP_RATE = 1
@@ -285,7 +288,13 @@ def extract(raw, log):
     selected, after the warp, once released and once the save is loaded again; how many of the short girder's
     colliders are triggers while selected and once released. Then a section the page does not show, for the
     non-regression tests only (validate.py reads every table)."""
-    sections = dict(ksptest.parse_log(raw))
+    sections = {}
+    for title, entries in ksptest.parse_log(raw):
+        if title is not None:
+            words = title.split(" ")
+            words[-1] = OLD_NAMES.get(words[-1], words[-1])
+            title = " ".join(words)
+        sections[title] = entries
 
     print("## The frame after each gesture")
     print()
