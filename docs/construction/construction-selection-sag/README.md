@@ -18,6 +18,14 @@ is enough to take its support away: nothing shows it, the vessel looks still. Th
 base that was still settling after the game loaded, and it drops onto the selected part. Releasing the part does not
 lift it back: the vessel stays leaning, the part half in the ground, and a save keeps it that way.
 
+The frame above is a Modular Girder Segment XL lying on the runway with three EAS-1 seats on top; at its near end, a
+short Modular Girder Segment holds that end up off the ground. Bill, an engineer, selects the short girder with the
+Move tool, then warps time at 5x.
+
+To play it yourself, unzip
+[construction-selection-sag-time-warp.sfs.zip](../../../ksp-auto-tests/construction/construction-selection-sag/checking/time-warp/construction-selection-sag-time-warp.sfs.zip)
+into the folder of a sandbox game and load it: Bill is on EVA on the runway, with Bob and Jebediah, next to the frame.
+
 ## The culprit
 
 `EVAConstructionModeEditor` turns the colliders of the selected part into triggers, so that the part does not push
@@ -36,49 +44,6 @@ made physicsless at the same time (`Part.DemoteToPhysicslessPart`), its collider
 `Rigidbody`. The vessel stands on its other supports while nothing moves it, then sits down onto the selected part.
 The colliders become solid again when the part is released, but by then the part is in the ground, and the vessel
 rests on it as it is.
-
-## Checking the culprit
-
-KSP 1.12.5 with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) 1.41.1. Copy
-[selection-sag.sfs](../../../ksp-auto-tests/construction/construction-selection-sag/selection-sag.sfs) into the folder of a sandbox game and load it: Bill, an engineer, is on
-EVA on the runway, with Bob and Jebediah, next to a frame of girders. A Modular Girder Segment XL lies on the ground
-with three EAS-1 seats on top; at its near end, a short Modular Girder Segment holds that end up off the ground.
-
-<img src="imgs/00-bill-and-the-frame.jpg" width="640" alt="Bill on EVA on the runway, next to the frame of girders, its near end raised by the short girder">
-
-*The save loaded.*
-
-Then, by hand:
-
-1. Open the construction mode, and pick the Move tool.
-2. Click the short girder at the near end: its gizmo shows. Do not touch the gizmo.
-3. Keep it selected, and warp time at 5x for a few seconds.
-4. Back to normal time.
-5. Pick the Place tool to release the girder.
-
-<img src="imgs/10-girder-selected.jpg" width="640" alt="The construction mode open with the Move tool, the short girder selected, its gizmo showing, the frame still raised">
-
-*Step 2: the short girder is selected. The frame has not moved yet.*
-
-<img src="imgs/20-timewarp.jpg" width="640" alt="The time warp at 5x, the short girder still selected">
-
-*Step 3: time warps at 5x, the girder still selected.*
-
-<img src="imgs/30-stop-timewarp-stock.jpg" width="640" alt="Back to normal time: the frame lies flat on the runway, the short girder sunk into the ground under its gizmo">
-
-*Step 4, on stock: back to normal time, a few seconds later.*
-
-<img src="imgs/40-released-stock.jpg" width="640" alt="The girder released with the Place tool: the frame still flat, the short girder still in the ground">
-
-*Step 5, on stock: the girder released.*
-
-<img src="imgs/40-released-fix.jpg" width="640" alt="With this fix, the girder released: the frame still raised on the short girder, as it was when the save loaded">
-
-*Step 5, with this fix: the girder released.*
-
-- **On stock:** back to normal time, the frame has dropped onto the selected girder: it lies flat, and the girder is
-  sunk into the runway. Releasing the girder does not lift the frame again.
-- **With this fix:** the frame stays raised on the short girder, before and after the girder is released.
 
 ## The fix
 
@@ -107,12 +72,28 @@ moved or rotated into the ground or into its own vessel would push it, or throw 
 **Why not let go of the vessel during a time warp.** On rails, the stock code already keeps a landed vessel in place.
 Letting it go and holding it again when the warp ends leaves one physics step in between, where it starts to sag.
 
+## Checked
+
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, on the frame of the GIF:
+its short girder selected in EVA construction mode with the Move tool, then with the Rotate tool, time warped at 5x,
+the girder released, the game saved and loaded again; and the same warp with nothing selected, the control.
+
+- **A selected part through a time warp**: on stock, the short girder selected with the Move or the Rotate tool, the
+  frame drops onto it at the warp, from 9.1° above flat to flat, and stays flat once the girder is released and after
+  the game is saved and loaded again; with nothing selected, it stays raised. With this mod, the frame keeps its 9.1°
+  throughout.
+
+  **→ Full chapter: [Checking a selected part through a time warp](checking/time-warp.md)**
+
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Construction Selection Sag](../../../ksp-auto-tests/construction/construction-selection-sag/README.md).
+
 ## Work in progress
 
 What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
 it by hand, with the fix and without:
 
-- **On the Mun or Minmus.** The same as [Checking the culprit](#checking-the-culprit) under low gravity.
+- **On the Mun or Minmus.** The protocol of [Checked](#checked) under low gravity.
 - **A part dragged into the ground.** Without [Construction Ground Fix](../construction-ground/README.md),
   a part dragged into the ground while the vessel is held turns solid there when released: the vessel may jump when
   it is let go. With it, the part stops at the ground.

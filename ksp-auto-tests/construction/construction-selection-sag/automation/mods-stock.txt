@@ -1,0 +1,6 @@
+# The mods of "Checking Construction Selection Sag" without this mod: stock, KSP Community Fixes and what it needs, and the
+# server the scripts drive KSP through. The format: ksptest.py, "the mods of a mods.txt".
+ckan    Harmony2                         2.2.1.0
+ckan    ModuleManager                    4.2.3
+ckan    KSPCommunityFixes                1:1.41.1
+github  lhervier/KSP-Util-MCPServer      0.1.2
