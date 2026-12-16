@@ -59,27 +59,32 @@ def main():
         row = rows[name]
         value = {column: cs.first(row[column]) for column in COLUMNS}
         loaded = value["loaded"]
-        detail = "; ".join("%s %s" % (column, row[column]) for column in COLUMNS)
+
+        def detail(*columns):
+            """The cells a claim reads, by column."""
+            return "; ".join("%s %s" % (column, row[column]) for column in columns)
+
+        slope = detail("loaded", *AFTER)
         checks.check("%s: loaded, the frame raised on the short girder, more than %g° above flat"
-                     % (name, RAISED_MIN_DEG), loaded > RAISED_MIN_DEG, detail=detail)
+                     % (name, RAISED_MIN_DEG), loaded > RAISED_MIN_DEG, detail=detail("loaded"))
         checks.check("%s: before the warp, the frame has not moved, within %g°" % (name, HELD_MAX_DEG),
-                     abs(value["selected"] - loaded) <= HELD_MAX_DEG, detail=detail)
+                     abs(value["selected"] - loaded) <= HELD_MAX_DEG, detail=detail("loaded", "selected"))
         checks.check("%s: released, none of the short girder's colliders is a trigger" % name,
-                     value["triggers, released"] == 0, detail=detail)
+                     value["triggers, released"] == 0, detail=detail("triggers, released"))
         moved = [column for column in AFTER if abs(value[column] - loaded) > HELD_MAX_DEG]
         if not selects:
             checks.check("%s (the control): nothing selected, the frame keeps its slope through the warp, released and "
-                         "loaded again, within %g°" % (name, HELD_MAX_DEG), not moved, detail=detail)
+                         "loaded again, within %g°" % (name, HELD_MAX_DEG), not moved, detail=slope)
             continue
         checks.check("%s: selected, the short girder's colliders are triggers" % name,
-                     value["triggers, selected"] > 0, detail=detail)
+                     value["triggers, selected"] > 0, detail=detail("triggers, selected"))
         if not fixed:
             raised = [column for column in AFTER if abs(value[column]) > FLAT_MAX_DEG]
             checks.check("%s: the frame drops onto the selected girder at the warp, and lies flat, within %g°, after "
-                         "the warp, released and loaded again" % (name, FLAT_MAX_DEG), not raised, detail=detail)
+                         "the warp, released and loaded again" % (name, FLAT_MAX_DEG), not raised, detail=slope)
         else:
             checks.check("%s: the frame keeps its slope through the warp, released and loaded again, within %g°"
-                         % (name, HELD_MAX_DEG), not moved, fix=True, detail=detail)
+                         % (name, HELD_MAX_DEG), not moved, fix=True, detail=slope)
     if fixed:
         for line in ("vessel held", "vessel let go"):
             checks.check("KSP.log: %s once per selection, %d times" % (line, len(cs.SELECTING)),

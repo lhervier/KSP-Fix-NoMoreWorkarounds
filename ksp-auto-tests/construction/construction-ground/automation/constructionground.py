@@ -22,16 +22,18 @@ A script of a page, in a folder of automation/, imports it from there:
     from constructionground import ksptest
 """
 import os
-import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import construction  # noqa: E402
+from construction import (WITH_THIS_MOD, THIS_MOD_SETTINGS, terrain_module, pick, open_tool,  # noqa: E402,F401
+                          close_panel, read_markdown, first)
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt"}
-WITH_THIS_MOD = {"fix"}
 GAME = "construction-ground"
 
 # The pages, each its own copy of the save made by hand (the starting point, made on stock), and the save step 2 or 3
@@ -73,64 +75,7 @@ LOG = [("Construction Ground on", r"\[NMW/ConstructionGround\] enabled True"),
        ("Moving Vessel", r"ground contact! - error\. Moving Vessel"),
        ("initializing flight mode", r"initializing flight mode")]
 
-THIS_MOD_SETTINGS = os.path.join("GameData", "KSPFixNoMoreWorkarounds", "PluginData", "settings.cfg")
-
-
-def terrain_module():
-    """terrain.py, the module of the tests of the ground: what it takes out of a save (strip_this_mod), for the saves
-    _setup makes again with this mod."""
-    folder = os.path.join(AUTOMATION, "..", "..", "..", "ground", "terrain", "automation")
-    if folder not in sys.path:
-        sys.path.insert(0, folder)
-    import terrain
-    return terrain
-
-
 # --- Setting up --------------------------------------------------------------------------------------------------
-
-def set_log_level(ksp, level="Debug"):
-    """Sets logLevel in the ConstructionGround node of this mod's settings.cfg in ksp, KSP closed, and leaves every
-    other node and line as it is. Stops when the file, the node or its logLevel is not found."""
-    path = os.path.join(ksp, THIS_MOD_SETTINGS)
-    if not os.path.isfile(path):
-        raise SystemExit("no %s: this mod is not installed" % path)
-    with open(path, encoding="utf-8", newline="") as f:
-        lines = f.readlines()
-    node = next((i for i, line in enumerate(lines) if line.strip() == "ConstructionGround"), None)
-    if node is None or node + 1 >= len(lines) or lines[node + 1].strip() != "{":
-        raise SystemExit("%s: no ConstructionGround node" % path)
-    for i in range(node + 2, len(lines)):
-        if lines[i].strip() == "}":
-            break
-        match = re.match(r"^(\s*logLevel\s*=\s*)(\S+)(\s*)$", lines[i])
-        if match:
-            lines[i] = match.group(1) + level + match.group(3)
-            with open(path, "w", encoding="utf-8", newline="") as f:
-                f.writelines(lines)
-            ksptest.say("%s: logLevel = %s in the ConstructionGround node (was %s)"
-                        % (THIS_MOD_SETTINGS.replace(os.sep, "/"), level, match.group(2)))
-            return
-    raise SystemExit("%s: no logLevel in the ConstructionGround node" % path)
-
-
-def set_snap(ksp, on):
-    """Sets VAB_USE_ANGLE_SNAP, the snapping of the gizmos (the editors' and EVA construction mode's alike), in the
-    settings.cfg of ksp, KSP closed, and leaves every other line as it is. Stops when the line is not found."""
-    if ksptest.ksp_running():
-        raise SystemExit("quit KSP first: it writes settings.cfg back as it quits")
-    path = os.path.join(ksp, "settings.cfg")
-    with open(path, encoding="utf-8", newline="") as f:
-        lines = f.readlines()
-    for i, line in enumerate(lines):
-        match = re.match(r"^(VAB_USE_ANGLE_SNAP\s*=\s*)(\S+)(\s*)$", line)
-        if match:
-            lines[i] = match.group(1) + str(on) + match.group(3)
-            with open(path, "w", encoding="utf-8", newline="") as f:
-                f.writelines(lines)
-            ksptest.say("settings.cfg: VAB_USE_ANGLE_SNAP = %s (was %s)" % (on, match.group(2)))
-            return
-    raise SystemExit("%s: no VAB_USE_ANGLE_SNAP" % path)
-
 
 def setup_page(description, page):
     """The setup of a page: GROUP.setup_page; then snapping off in the settings.cfg it wrote: with it, the Move gizmo in
@@ -138,28 +83,10 @@ def setup_page(description, page):
     goes 0.496 m of the 0.7 m dragged, 0.1 m off the axis (2026-12-14); then, on an install with this mod,
     logLevel = Debug in its ConstructionGround node. With --no-install too: the mods are those another page put, its
     settings maybe at their defaults, and the page needs both all the same."""
-    GROUP.setup_page(description, page)
-    if "--list-installs" in sys.argv[1:]:
-        return
-    set_snap(ksptest.ksp_folder(), False)
-    import argparse
-    parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--install")
-    if parser.parse_known_args()[0].install in WITH_THIS_MOD:
-        set_log_level(ksptest.ksp_folder())
+    construction.setup_page(GROUP, description, page, "ConstructionGround", snap=False)
 
 
 # --- Playing -----------------------------------------------------------------------------------------------------
-
-def load(folder, save):
-    """Loads save, the windows of the Diags hidden, waits until every craft lies still, and turns the camera to the
-    base."""
-    ksptest.read("load_save", folder=folder, save=save)
-    ksptest.call("landedvessel_clear")
-    ksptest.hide_diag_windows()
-    ksptest.wait_for_rest(speed=0.005, least=10, most=120)
-    ksptest.call("set_camera", **CAMERA)
-
 
 def record_anchor():
     """Records the anchor with KSP Diag - Landed Vessel: sets it as target, records, sets no target again."""
@@ -177,32 +104,25 @@ def shape():
         ksptest.read("locate_part", part=part)
 
 
+def load(folder, save):
+    """Loads save, the windows of the Diags hidden, waits until every craft lies still, and turns the camera to the
+    base."""
+    ksptest.read("load_save", folder=folder, save=save)
+    ksptest.call("landedvessel_clear")
+    ksptest.hide_diag_windows()
+    ksptest.wait_for_rest(speed=0.005, least=10, most=120)
+    ksptest.call("set_camera", **CAMERA)
+
+
 def select(part):
     """Clicks the part with the mouse, as a player does, where locate_part says the game sees the pointer over it;
     stops when it is not the part selected then."""
-    located = ksptest.call("locate_part", part=part)
-    if located["shown"] < 0.5 or not located.get("point"):
-        raise SystemExit("part %d hardly shows (%.2f): the camera does not see it" % (part, located["shown"]))
-    ksptest.call("mouse_click", x=located["point"]["x"], y=located["point"]["y"])
-    ksptest.wait(0.5)
-    selected = ksptest.call("construction_tool")["selectedPart"]
-    ksptest.entry("select", {"part": part, "point": located["point"], "selected": selected})
-    if selected != part:
-        raise SystemExit("clicked part %d, selected %s" % (part, selected))
+    construction.select(part, tries=1)
 
 
 def release():
     """Releases the selected part, as a player does: picks the Place tool."""
     ksptest.read("construction_tool", tool="place")
-
-
-def close_panel():
-    """Closes the construction panel. After a gizmo, the game may have closed it already: the tool then answers an
-    error, and the part was released all the same."""
-    try:
-        ksptest.read("construction_tool", panel="close")
-    except RuntimeError as error:
-        ksptest.entry("close", {"error": str(error)})
 
 
 def play(options, page):
@@ -354,16 +274,6 @@ def extract(raw, log):
 REST_MAX_S = 120
 # The landed craft of every save: Bill Kerman (one part), the pod and its storage unit (two), the base (four).
 LANDED = {"Bill Kerman": 1, "Vaisseau sans nom": 2, "Point d'ancrage Coll-O-Tron": 4}
-
-
-def read_markdown(path):
-    with open(path, encoding="utf-8") as f:
-        return ksptest.read_tables(f.read())
-
-
-def first(cell):
-    """The number a cell starts with: "0.700 m" → 0.7, "12.30°" → 12.3; None when it holds none."""
-    return ksptest.number((cell or "").split(" ")[0].rstrip("°"))
 
 
 def check_common(checks, tables, install):

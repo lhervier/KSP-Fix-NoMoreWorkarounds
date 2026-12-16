@@ -27,16 +27,18 @@ A script of a page, in a folder of automation/, imports it from there:
     from constructioncollider import ksptest
 """
 import os
-import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 import ksptest  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import construction  # noqa: E402
+from construction import (WITH_THIS_MOD, THIS_MOD_SETTINGS, terrain_module, pick, open_tool,  # noqa: E402,F401
+                          close_panel, read_markdown, first, load)
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 CHECKING = os.path.join(os.path.dirname(AUTOMATION), "checking")
 INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt"}
-WITH_THIS_MOD = {"fix"}
 GAME = "construction-collider"
 
 # The page, its save made on stock (the starting point), and the save step 2 of _setup/setup.py makes from it with
@@ -78,67 +80,15 @@ LOG = [("Construction Collider on", r"\[NMW/ConstructionCollider\] enabled True"
        ("colliders put back", r"\[NMW/ConstructionCollider\] \[DEBUG\] .* put back before the construction mode"),
        ("initializing flight mode", r"initializing flight mode")]
 
-THIS_MOD_SETTINGS = os.path.join("GameData", "KSPFixNoMoreWorkarounds", "PluginData", "settings.cfg")
-
-
-def terrain_module():
-    """terrain.py, the module of the tests of the ground: what it takes out of a save (strip_this_mod), for the save
-    _setup makes again with this mod."""
-    folder = os.path.join(AUTOMATION, "..", "..", "..", "ground", "terrain", "automation")
-    if folder not in sys.path:
-        sys.path.insert(0, folder)
-    import terrain
-    return terrain
-
-
 # --- Setting up --------------------------------------------------------------------------------------------------
-
-def set_log_level(ksp, level="Debug"):
-    """Sets logLevel in the ConstructionCollider node of this mod's settings.cfg in ksp, KSP closed, and leaves every
-    other node and line as it is. Stops when the file, the node or its logLevel is not found."""
-    path = os.path.join(ksp, THIS_MOD_SETTINGS)
-    if not os.path.isfile(path):
-        raise SystemExit("no %s: this mod is not installed" % path)
-    with open(path, encoding="utf-8", newline="") as f:
-        lines = f.readlines()
-    node = next((i for i, line in enumerate(lines) if line.strip() == "ConstructionCollider"), None)
-    if node is None or node + 1 >= len(lines) or lines[node + 1].strip() != "{":
-        raise SystemExit("%s: no ConstructionCollider node" % path)
-    for i in range(node + 2, len(lines)):
-        if lines[i].strip() == "}":
-            break
-        match = re.match(r"^(\s*logLevel\s*=\s*)(\S+)(\s*)$", lines[i])
-        if match:
-            lines[i] = match.group(1) + level + match.group(3)
-            with open(path, "w", encoding="utf-8", newline="") as f:
-                f.writelines(lines)
-            ksptest.say("%s: logLevel = %s in the ConstructionCollider node (was %s)"
-                        % (THIS_MOD_SETTINGS.replace(os.sep, "/"), level, match.group(2)))
-            return
-    raise SystemExit("%s: no logLevel in the ConstructionCollider node" % path)
-
 
 def setup_page(description, page):
     """The setup of a page: GROUP.setup_page; then, on an install with this mod, logLevel = Debug in its
     ConstructionCollider node."""
-    GROUP.setup_page(description, page)
-    if "--list-installs" in sys.argv[1:]:
-        return
-    import argparse
-    parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--install")
-    if parser.parse_known_args()[0].install in WITH_THIS_MOD:
-        set_log_level(ksptest.ksp_folder())
+    construction.setup_page(GROUP, description, page, "ConstructionCollider")
 
 
 # --- Playing -----------------------------------------------------------------------------------------------------
-
-def load(folder, save):
-    """Loads save, the windows of the Diags hidden, and waits until every craft lies still."""
-    ksptest.read("load_save", folder=folder, save=save)
-    ksptest.hide_diag_windows()
-    ksptest.wait_for_rest(speed=0.005, least=10, most=120)
-
 
 def read_stand():
     """Reads the pod (how far it leans) and the foot (its colliders, how many are triggers) with locate_part."""
@@ -158,56 +108,12 @@ def step():
     ksptest.read("walk", heading=STEP_HEADING, distance=STEP_M)
 
 
-def pick(tool):
-    """Picks tool, as the button of the construction panel does, and returns the tool the game is on then."""
-    return (ksptest.read("construction_tool", tool=tool).get("tool") or "").lower()
-
-
-def open_tool(tool):
-    """Opens the construction panel, then picks tool, and checks the game took it. The game refuses Move and Rotate,
-    and puts its tools back on Place, while the gizmo tools are input-locked (seen in the runs of Construction Snap,
-    right after the camera was turned, for over a second). Picks it again every half second for 5 s at most; stops
-    when it still does not take. Only before a part is selected: a refused pick with the foot selected would release
-    it, which the validation sees in the tools the game was on."""
-    ksptest.read("construction_tool", panel="open")
-    for _ in range(10):
-        taken = pick(tool)
-        if taken == tool:
-            return
-        ksptest.wait(0.5)
-    raise SystemExit("the construction panel stays on %s: the %s tool did not take" % (taken, tool))
-
-
 def select(part):
     """Clicks the foot with the mouse, as a player does: the camera aimed at it as its Aim Camera button does,
     FOOT_DISTANCE away, turned to where it shows best, then a click where locate_part says the game sees the pointer
     over it; once more a second later when the game took no notice. The pointer then goes aside, off the gizmo. Each
     try is written to the raw log. Stops when it is not the foot selected then."""
-    ksptest.call("aim_camera", part=part)
-    ksptest.call("set_camera", distance=FOOT_DISTANCE)
-    for attempt in (1, 2):
-        located = ksptest.call("locate_part", part=part, find_view=True)
-        if not located.get("point"):
-            raise SystemExit("part %d does not show anywhere the camera was turned" % part)
-        ksptest.call("mouse_click", x=located["point"]["x"], y=located["point"]["y"])
-        ksptest.wait(0.5)
-        selected = ksptest.call("construction_tool")["selectedPart"]
-        if selected == part or attempt == 2:
-            break
-        ksptest.entry("select missed", {"part": part, "point": located["point"], "selected": selected})
-        ksptest.wait(1)
-    ksptest.call("mouse_move", x=POINTER_ASIDE[0], y=POINTER_ASIDE[1])
-    ksptest.entry("select", {"part": part, "point": located["point"], "selected": selected, "tries": attempt})
-    if selected != part:
-        raise SystemExit("clicked part %d, selected %s" % (part, selected))
-
-
-def close_panel():
-    """Closes the construction panel. The game may have closed it already: the tool then answers an error."""
-    try:
-        ksptest.read("construction_tool", panel="close")
-    except RuntimeError as error:
-        ksptest.entry("close", {"error": str(error)})
+    construction.select(part, distance=FOOT_DISTANCE, aside=POINTER_ASIDE)
 
 
 def gesture(name, tools):
@@ -335,16 +241,6 @@ REST_MAX_S = 120
 # The craft of every save: the stand and Bill on Minmus, and a pod left on the Mun.
 SITUATIONS = ("LANDED", "PRELAUNCH")
 CRAFT = {STAND_VESSEL: 6, "Bill Kerman": 1, "Vaisseau sans nom": 1}
-
-
-def read_markdown(path):
-    with open(path, encoding="utf-8") as f:
-        return ksptest.read_tables(f.read())
-
-
-def first(cell):
-    """The number a cell starts with: "0.1°" → 0.1, "1 of 1" → 1; None when it holds none."""
-    return ksptest.number((cell or "").split(" ")[0].rstrip("°"))
 
 
 def stand(tables):
