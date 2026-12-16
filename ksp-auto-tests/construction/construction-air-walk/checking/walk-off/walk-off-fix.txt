@@ -1,0 +1,88 @@
+===== load port-held =====
+{"t": 36.6, "source": "load_save", "args": {"folder": "construction-air-walk", "save": "construction-air-walk-walk-off-save-again"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 186815245.82856816, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "5abcd5e3-c8cd-4fb3-a312-781b71403140", "name": "Harraud Kerman", "situation": "LANDED", "packed": false, "body": "Mun", "latitude": -20.960988948165042, "longitude": 135.5597238596353, "altitude": 455.7172632543661, "heightFromTerrain": 9.161308288574219, "surfaceSpeed": 0.03241413552263371, "heading": 310.60465582698055, "pitch": 89.98788974550985, "roll": -0.8717401828962725, "roverHeading": 311.79976838110895, "brakes": false, "lights": false, "gear": false, "sas": false, "speedMode": "Surface", "speed": 0.03241413552263371, "localTime": 0.3632624117689838, "solarDay": 141115.38529617633, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}, "eva": {"facing": 311.79976838110895, "state": "Idle (Grounded)", "onLadder": false, "ragdoll": false, "jetpack": true, "held": null}}}}
+{"t": 47.2, "source": "rest", "data": {"seconds": 10.5, "vessels": [{"id": "22a93f0d-2665-4a42-8e58-4d01e6c8b93c", "name": "Crane", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": false, "target": false, "distance": 6.523208934380963, "srfSpeed": 0.0001516712712531438, "surfacePosition": {"x": -133645.95590138822, "y": -71706.93120366446, "z": 131059.37553410121}}, {"id": "5abcd5e3-c8cd-4fb3-a312-781b71403140", "name": "Harraud Kerman", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": true, "target": false, "distance": 0, "srfSpeed": 2.6340122353857075e-09, "surfacePosition": {"x": -133649.99089511338, "y": -71709.27657342888, "z": 131063.93298087629}}], "speeds": {"22a93f0d-2665-4a42-8e58-4d01e6c8b93c": 1.5883419293124472e-06, "5abcd5e3-c8cd-4fb3-a312-781b71403140": 0.0}}}
+{"t": 47.2, "source": "craft", "data": {"vessel": "Crane", "parts": 46, "port on it": true}}
+{"t": 47.2, "source": "craft", "data": {"vessel": "Harraud Kerman", "parts": 1}}
+{"t": 47.5, "source": "kerbal", "data": {"landed": true, "height": 8.6625, "contacts": {"panel": 1}, "touched": [{"collider": "panel", "count": 1, "part": "solarPanels5", "id": 2245439623}], "state": "Idle (Grounded)"}}
+===== open port-held =====
+{"t": 47.5, "source": "construction_tool", "args": {"panel": "open"}, "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 48.0, "source": "construction_tool", "args": {"tool": "place"}, "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 48.1, "source": "inventory", "data": {"slots": ["solarPanels5", "evaJetpack"], "held": null}}
+===== port-held =====
+{"t": 50.1, "source": "grab", "data": {"part": 116200897, "point": {"x": 639, "y": 356}, "held": true, "tries": 1}}
+{"t": 50.1, "source": "construction_tool", "data": {"panelOpen": true, "tool": "Place", "selectedPart": 116200897, "selectedTitle": "Port d'amarrage Chop-O-Tron Jr", "space": null}}
+{"t": 50.2, "source": "craft", "data": {"vessel": "Crane", "parts": 45, "port on it": false}}
+{"t": 50.2, "source": "craft", "data": {"vessel": "Harraud Kerman", "parts": 1}}
+{"t": 50.3, "source": "inventory", "data": {"slots": ["solarPanels5", "evaJetpack"], "held": "dockingPort3"}}
+{"t": 50.5, "source": "kerbal", "data": {"landed": true, "height": 8.663285, "contacts": {"panel": 1}, "touched": [{"collider": "panel", "count": 1, "part": "solarPanels5", "id": 2245439623}], "state": "Idle (Grounded)"}}
+===== dropped port-held =====
+{"t": 51.2, "source": "drop", "data": {"point": [400, 250], "ui": []}}
+{"t": 53.2, "source": "dropped", "data": {"part": "dockingPort3", "vessel": "Port d'amarrage Chop-O-Tron Jr"}}
+{"t": 53.3, "source": "craft", "data": {"vessel": "Crane", "parts": 45, "port on it": false}}
+{"t": 53.3, "source": "craft", "data": {"vessel": "Harraud Kerman", "parts": 1}}
+{"t": 53.3, "source": "inventory", "data": {"slots": ["solarPanels5", "evaJetpack"], "held": null}}
+{"t": 53.5, "source": "kerbal", "data": {"landed": true, "height": 8.662563, "contacts": {"panel": 1}, "touched": [{"collider": "panel", "count": 1, "part": "solarPanels5", "id": 2245439623}], "state": "Idle (Grounded)"}}
+===== walked port-held =====
+{"t": 53.5, "source": "construction_tool", "args": {"panel": "close"}, "data": {"panelOpen": false, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 58.3, "source": "walk", "data": {"fell": true, "error": "walk: Stopped: the kerbal fell over. {\"scene\":\"FLIGHT\",\"paused\":false,\"ut\":186815267.00857952,\"warpRate\":1,\"nextAlarmShowing\":true,\"vessel\":{\"id\":\"5abcd5e3-c8cd-4fb3-a312-781b71403140\",\"name\":\"Harraud"}}
+{"t": 58.5, "source": "kerbal", "data": {"landed": true, "height": 0.186962992, "contacts": {"Mun Xn223332132": 1}, "touched": [{"collider": "Mun Xn223332132", "count": 1, "part": null, "id": null}], "state": "Ragdoll"}}
+===== later port-held =====
+{"t": 68.8, "source": "kerbal", "data": {"landed": true, "height": 0.08262216, "contacts": {}, "touched": [], "state": "Ragdoll"}}
+===== load inventory-held =====
+{"t": 73.4, "source": "load_save", "args": {"folder": "construction-air-walk", "save": "construction-air-walk-walk-off-save-again"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 186815245.82856816, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "5abcd5e3-c8cd-4fb3-a312-781b71403140", "name": "Harraud Kerman", "situation": "LANDED", "packed": false, "body": "Mun", "latitude": -20.960988948178567, "longitude": 135.55972385959, "altitude": 455.71791181137087, "heightFromTerrain": 9.161945343017578, "surfaceSpeed": 0.03241413420774493, "heading": 310.6370348472058, "pitch": 89.98790609975838, "roll": -0.8389226814294602, "roverHeading": 311.7997658215448, "brakes": false, "lights": false, "gear": false, "sas": false, "speedMode": "Surface", "speed": 0.03241413420774493, "localTime": 0.3632624117688579, "solarDay": 141115.38529617633, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}, "eva": {"facing": 311.7997658215448, "state": "Idle (Grounded)", "onLadder": false, "ragdoll": false, "jetpack": true, "held": null}}}}
+{"t": 83.9, "source": "rest", "data": {"seconds": 10.5, "vessels": [{"id": "22a93f0d-2665-4a42-8e58-4d01e6c8b93c", "name": "Crane", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": false, "target": false, "distance": 6.522809820910095, "srfSpeed": 0.00018517494674963564, "surfacePosition": {"x": -133645.95585071514, "y": -71706.93150226703, "z": 131059.37540583166}}, {"id": "5abcd5e3-c8cd-4fb3-a312-781b71403140", "name": "Harraud Kerman", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": true, "target": false, "distance": 0, "srfSpeed": 2.0821995095203885e-09, "surfacePosition": {"x": -133649.99251461757, "y": -71709.28060835414, "z": 131063.9288762763}}], "speeds": {"22a93f0d-2665-4a42-8e58-4d01e6c8b93c": 9.692602387426028e-07, "5abcd5e3-c8cd-4fb3-a312-781b71403140": 0.0}}}
+{"t": 83.9, "source": "craft", "data": {"vessel": "Crane", "parts": 46, "port on it": true}}
+{"t": 83.9, "source": "craft", "data": {"vessel": "Harraud Kerman", "parts": 1}}
+{"t": 84.2, "source": "kerbal", "data": {"landed": true, "height": 8.662569, "contacts": {"panel": 1}, "touched": [{"collider": "panel", "count": 1, "part": "solarPanels5", "id": 2245439623}], "state": "Idle (Grounded)"}}
+===== open inventory-held =====
+{"t": 84.2, "source": "construction_tool", "args": {"panel": "open"}, "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 84.8, "source": "construction_tool", "args": {"tool": "place"}, "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 84.8, "source": "inventory", "data": {"slots": ["solarPanels5", "evaJetpack"], "held": null}}
+===== inventory-held =====
+{"t": 85.5, "source": "grab", "data": {"part": "solarPanels5", "point": {"x": 41, "y": 130}, "held": true, "tries": 1}}
+{"t": 85.5, "source": "construction_tool", "data": {"panelOpen": true, "tool": "Place", "selectedPart": 4100464504, "selectedTitle": "Panneaux photovoltaïques OX-STAT", "space": null}}
+{"t": 85.5, "source": "craft", "data": {"vessel": "Crane", "parts": 46, "port on it": true}}
+{"t": 85.5, "source": "craft", "data": {"vessel": "Harraud Kerman", "parts": 1}}
+{"t": 85.5, "source": "inventory", "data": {"slots": [null, "evaJetpack"], "held": "solarPanels5"}}
+{"t": 85.7, "source": "kerbal", "data": {"landed": true, "height": 8.663196, "contacts": {"panel": 1}, "touched": [{"collider": "panel", "count": 1, "part": "solarPanels5", "id": 2245439623}], "state": "Idle (Grounded)"}}
+===== dropped inventory-held =====
+{"t": 86.5, "source": "drop", "data": {"point": [400, 250], "ui": []}}
+{"t": 88.5, "source": "dropped", "data": {"part": "solarPanels5", "vessel": "Panneaux photovoltaïques OX-STAT"}}
+{"t": 88.5, "source": "craft", "data": {"vessel": "Crane", "parts": 46, "port on it": true}}
+{"t": 88.6, "source": "craft", "data": {"vessel": "Harraud Kerman", "parts": 1}}
+{"t": 88.6, "source": "inventory", "data": {"slots": [null, "evaJetpack"], "held": null}}
+{"t": 88.8, "source": "kerbal", "data": {"landed": true, "height": 8.662639, "contacts": {"panel": 1}, "touched": [{"collider": "panel", "count": 1, "part": "solarPanels5", "id": 2245439623}], "state": "Idle (Grounded)"}}
+===== walked inventory-held =====
+{"t": 88.8, "source": "construction_tool", "args": {"panel": "close"}, "data": {"panelOpen": false, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 93.6, "source": "walk", "data": {"fell": true, "error": "walk: Stopped: the kerbal fell over. {\"scene\":\"FLIGHT\",\"paused\":false,\"ut\":186815265.54857874,\"warpRate\":1,\"nextAlarmShowing\":true,\"vessel\":{\"id\":\"5abcd5e3-c8cd-4fb3-a312-781b71403140\",\"name\":\"Harraud"}}
+{"t": 93.8, "source": "kerbal", "data": {"landed": true, "height": 0.186161444, "contacts": {"Mun Xn223332132": 1}, "touched": [{"collider": "Mun Xn223332132", "count": 1, "part": null, "id": null}], "state": "Ragdoll"}}
+===== later inventory-held =====
+{"t": 104.1, "source": "kerbal", "data": {"landed": true, "height": 0.326032549, "contacts": {}, "touched": [], "state": "Ragdoll"}}
+===== load nothing-held =====
+{"t": 108.7, "source": "load_save", "args": {"folder": "construction-air-walk", "save": "construction-air-walk-walk-off-save-again"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 186815245.78856814, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "5abcd5e3-c8cd-4fb3-a312-781b71403140", "name": "Harraud Kerman", "situation": "LANDED", "packed": false, "body": "Mun", "latitude": -20.960988948220095, "longitude": 135.55972385959336, "altitude": 455.7179117653577, "heightFromTerrain": 9.161951065063477, "surfaceSpeed": 0.03241413502326257, "heading": 310.7174882191098, "pitch": 89.98788722331432, "roll": -0.7589527643609499, "roverHeading": 311.79975703807486, "brakes": false, "lights": false, "gear": false, "sas": false, "speedMode": "Surface", "speed": 0.03241413502326257, "localTime": 0.3632621281285651, "solarDay": 141115.38529617633, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}, "eva": {"facing": 311.79975703807486, "state": "Idle (Grounded)", "onLadder": false, "ragdoll": false, "jetpack": true, "held": null}}}}
+{"t": 119.1, "source": "rest", "data": {"seconds": 10.4, "vessels": [{"id": "22a93f0d-2665-4a42-8e58-4d01e6c8b93c", "name": "Crane", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": false, "target": false, "distance": 6.523295421333454, "srfSpeed": 0.00015410617928861427, "surfacePosition": {"x": -133645.9559262252, "y": -71706.93119605632, "z": 131059.37550907234}}, {"id": "5abcd5e3-c8cd-4fb3-a312-781b71403140", "name": "Harraud Kerman", "situation": "LANDED", "body": "Mun", "loaded": true, "packed": false, "active": true, "target": false, "distance": 0, "srfSpeed": 2.08305510309959e-09, "surfacePosition": {"x": -133649.99094422697, "y": -71709.27658370882, "z": 131063.93304893927}}], "speeds": {"22a93f0d-2665-4a42-8e58-4d01e6c8b93c": 3.1176880227839637e-07, "5abcd5e3-c8cd-4fb3-a312-781b71403140": 0.0}}}
+{"t": 119.1, "source": "craft", "data": {"vessel": "Crane", "parts": 46, "port on it": true}}
+{"t": 119.1, "source": "craft", "data": {"vessel": "Harraud Kerman", "parts": 1}}
+{"t": 119.4, "source": "kerbal", "data": {"landed": true, "height": 8.662581, "contacts": {"panel": 1}, "touched": [{"collider": "panel", "count": 1, "part": "solarPanels5", "id": 2245439623}], "state": "Idle (Grounded)"}}
+===== open nothing-held =====
+{"t": 119.4, "source": "construction_tool", "args": {"panel": "open"}, "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 119.9, "source": "construction_tool", "args": {"tool": "place"}, "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 120.0, "source": "inventory", "data": {"slots": ["solarPanels5", "evaJetpack"], "held": null}}
+===== nothing-held =====
+{"t": 120.0, "source": "construction_tool", "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 120.0, "source": "craft", "data": {"vessel": "Crane", "parts": 46, "port on it": true}}
+{"t": 120.0, "source": "craft", "data": {"vessel": "Harraud Kerman", "parts": 1}}
+{"t": 120.1, "source": "inventory", "data": {"slots": ["solarPanels5", "evaJetpack"], "held": null}}
+{"t": 120.3, "source": "kerbal", "data": {"landed": true, "height": 8.662581, "contacts": {"panel": 1}, "touched": [{"collider": "panel", "count": 1, "part": "solarPanels5", "id": 2245439623}], "state": "Entering construction mode"}}
+===== dropped nothing-held =====
+{"t": 120.3, "source": "craft", "data": {"vessel": "Crane", "parts": 46, "port on it": true}}
+{"t": 120.3, "source": "craft", "data": {"vessel": "Harraud Kerman", "parts": 1}}
+{"t": 120.4, "source": "inventory", "data": {"slots": ["solarPanels5", "evaJetpack"], "held": null}}
+{"t": 120.6, "source": "kerbal", "data": {"landed": true, "height": 8.662581, "contacts": {"panel": 1}, "touched": [{"collider": "panel", "count": 1, "part": "solarPanels5", "id": 2245439623}], "state": "Entering construction mode"}}
+===== walked nothing-held =====
+{"t": 120.6, "source": "construction_tool", "args": {"panel": "close"}, "data": {"panelOpen": false, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 125.4, "source": "walk", "data": {"fell": true, "error": "walk: Stopped: the kerbal fell over. {\"scene\":\"FLIGHT\",\"paused\":false,\"ut\":186815262.02857685,\"warpRate\":1,\"nextAlarmShowing\":true,\"vessel\":{\"id\":\"5abcd5e3-c8cd-4fb3-a312-781b71403140\",\"name\":\"Harraud"}}
+{"t": 125.6, "source": "kerbal", "data": {"landed": true, "height": 0.1895856, "contacts": {"Mun Xn223332132": 1}, "touched": [{"collider": "Mun Xn223332132", "count": 1, "part": null, "id": null}], "state": "Ragdoll"}}
+===== later nothing-held =====
+{"t": 135.8, "source": "kerbal", "data": {"landed": true, "height": 0.113246627, "contacts": {}, "touched": [], "state": "Ragdoll"}}
+===== end =====
