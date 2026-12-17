@@ -192,7 +192,7 @@ without fighting the tools.
 | [Construction Selection Sag](docs/construction/construction-selection-sag/README.md) | A vessel sags onto the part you select with the Move or Rotate tool. | [See it](docs/construction/construction-selection-sag/imgs/selection-sag.gif) |
 | [Construction Warp Fall](docs/construction/construction-warp-fall/README.md) | Warping time with a part in hand makes the physicsless parts fall off. | [See it](docs/construction/construction-warp-fall/imgs/warp-fall.gif) |
 | [Construction Laser](docs/construction/construction-laser/README.md) | In a game that is not in English, an engineer never welds. | [See it](docs/construction/construction-laser/imgs/laser.gif) |
-| [Construction Panel Hover](docs/construction/construction-panel-hover/README.md) | A part in hand stays red everywhere after the mouse went over a window. | |
+| [Construction Panel Hover](docs/construction/construction-panel-hover/README.md) | A part in hand stays red everywhere after the mouse went over a window. | [See it](docs/construction/construction-panel-hover/imgs/panel-hover.gif) |
 | [Construction Air Walk](docs/construction/construction-air-walk/README.md) | After picking or dropping a part while standing on a solar panel or a light, a kerbal walks on thin air once off the vessel. | [See it](docs/construction/construction-air-walk/imgs/air-walk.gif) |
 | [Construction Toolbar](docs/construction/construction-toolbar/README.md) | A click on the Place tool warps time to the next morning. | |
 | [Construction Buttons](docs/construction/construction-buttons/README.md) | Two buttons of the construction mode do not show the mode in use. | |

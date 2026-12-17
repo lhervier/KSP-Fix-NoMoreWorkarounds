@@ -7,6 +7,11 @@
 > comes back, even far from anything, and cannot be placed any more. Touching the same part again, then moving away,
 > makes it placeable again.
 
+<img src="imgs/panel-hover.gif" width="640" alt="Bill next to a rover without wheels, his part action window open beside it; the jetpack taken from the window is pushed against the frame of the rover, the mouse slides onto the window, then back over bare grass, where the jetpack stays red wherever it goes">
+
+*Stock KSP 1.12 with KSP Community Fixes. Bill, on EVA, takes a jetpack from his part action window, pushes it
+against the frame of the rover, slides the mouse onto the window, then brings it back over bare grass.*
+
 ## Why it matters
 
 Inventories are reached through part action windows, and a player building in EVA keeps them open next to the
@@ -14,6 +19,23 @@ vessel being worked on. A part taken from one of them is often pushed against th
 the window to fetch the next part. The player gets no hint of what went wrong: the part is red on bare ground, and
 nothing nearby explains it. Most players put the part back into an inventory, or reload, without knowing that
 touching the part it was against, then moving away, would have fixed it.
+
+To play it yourself, unzip
+[construction-panel-hover-over-the-window.sfs.zip](../../../ksp-auto-tests/construction/construction-panel-hover/checking/over-the-window/construction-panel-hover-over-the-window.sfs.zip)
+into the folder of a sandbox game and load it: Bill, an engineer, is on EVA north of the runway, next to a rover
+without wheels, with a jetpack in his inventory; Jebediah, on EVA too, stands nearby. Then:
+
+1. Open the construction mode, and pick the Place tool.
+2. Right-click Bill to open his part action window, and drag it next to the frame under the rover.
+3. Click the jetpack in that window's inventory: it follows the mouse.
+4. Move it into the frame under the rover, right next to the window: it turns red, which is expected.
+5. Slide the mouse onto the window, without leaving the frame first: the jetpack disappears, and only its icon
+   follows the mouse.
+6. Leave the window by its bottom edge, away from the rover, move the mouse over bare grass, and click: on stock, the
+   jetpack is still red, and the click does not place it.
+
+At step 6, leaving the window through the frame would make the jetpack touch it again, then leave it: that clears
+the problem, as in [Getting out of it without this fix](#getting-out-of-it-without-this-fix).
 
 ## The culprit
 
@@ -55,59 +77,26 @@ Unity does not report the end of a contact for a collider that is deactivated. W
 touches something, its contacts are never removed from the list: the part comes back red wherever the mouse puts it.
 Only a new contact with the same collider, followed by its end, removes the stale entry.
 
-## Checking the culprit
+## Checked
 
-KSP 1.12.5 with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) 1.41.1. Copy
-[construction-panel-hover.sfs](../../../ksp-auto-tests/construction/construction-panel-hover/construction-panel-hover.sfs) into the folder of a sandbox game and load it: Bill,
-an engineer, is on EVA north of the runway, next to a rover without wheels, with a jetpack in his inventory.
-Jebediah, on EVA too, stands nearby.
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, on the scene above: the
+jetpack taken from Bill's part action window, pushed against the frame of the rover, the mouse slid onto the window,
+then brought back over bare grass and clicked; and the same gesture without touching the frame, the control.
 
-Then, by hand:
+- **A part hidden while it touches another**: on stock, the jetpack hidden over the window while it
+  touches the frame comes back still listed as touching it: red on bare grass, and the click leaves it in hand.
+  Without the frame, the same gesture places it. With this mod, it is red in the frame as on stock, comes back from
+  the window touching nothing, and the click places it.
 
-1. Open the construction mode, and pick the Place tool.
-2. Right-click Bill to open his part action window, and drag it next to the frame under the rover.
-3. Click the jetpack in that window's inventory: it follows the mouse.
-4. Move it into the frame under the rover, right next to the window: it turns red, which is expected.
-5. Slide the mouse onto the window, without leaving the frame first: the jetpack disappears, and only its icon
-   follows the mouse.
-6. Leave the window by its bottom edge, away from the rover, move the mouse over bare grass, and click.
+  **→ Full chapter: [Checking a part hidden while it touches another](checking/over-the-window.md)**
 
-At step 6, leaving the window through the frame would make the jetpack touch it again, then leave it: that clears
-the problem, as in [Getting out of it without this fix](#getting-out-of-it-without-this-fix).
-
-<img src="imgs/00-bill-in-ecm.jpg" width="640" alt="Bill on EVA next to the rover, his part action window open with the jetpack circled in its inventory, the construction mode button circled in the toolbar">
-
-*The save loaded, construction mode open, Bill's part action window next to the rover. The jetpack is circled in
-his inventory.*
-
-<img src="imgs/10-move-jetpack-in-struct.jpg" width="640" alt="The jetpack held in the frame under the rover, right next to the part action window, red">
-
-*Step 4: the jetpack in the frame under the rover, next to the window. Red, as it should be.*
-
-<img src="imgs/20-jetpack-over-paw.jpg" width="640" alt="The mouse over the part action window, only the icon of the jetpack showing">
-
-*Step 5: the mouse over the window. The jetpack is hidden; only its icon follows the mouse.*
-
-<img src="imgs/30-jetpack-red-over-grass.jpg" width="640" alt="The jetpack on bare grass, away from everything, still red">
-
-*Step 6, on stock: the jetpack on bare grass, away from everything.*
-
-- **On stock:** the jetpack is still red on bare grass, and the click does not place it.
-- **With this fix:** back on the grass, the jetpack is no longer red, and the click places it. In the frame, it is
-  still red, as on stock.
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Construction Panel Hover](../../../ksp-auto-tests/construction/construction-panel-hover/README.md).
 
 ## Getting out of it without this fix
 
 Move the red part back against the part it was touching when it was hidden, then straight to where it should go,
 without passing over a window or the panel: it can be placed again.
-
-<img src="imgs/40-jetpack-over-struct-again.jpg" width="640" alt="The jetpack moved back into the frame under the rover">
-
-*The jetpack moved back into the frame under the rover.*
-
-<img src="imgs/50-jetpack-directly-over-grass.jpg" width="640" alt="The jetpack on bare grass, no longer red">
-
-*Then straight over the grass: no longer red.*
 
 ## The fix
 
@@ -135,11 +124,11 @@ instance) would leave the same stale entry; this fix does not cover it.
 What a player would see if this fix broke something, or what it should fix but was not checked yet, and how to try
 it by hand, with the fix and without:
 
-- **The construction panel instead of a part action window.** As in [Checking the culprit](#checking-the-culprit),
+- **The construction panel instead of a part action window.** As in [Checked](#checked),
   but with the jetpack taken from the construction panel, and the mouse slid onto the panel at step 5. The rover must
   touch the edge of the panel on screen, so that the jetpack is still in the frame when the mouse reaches the panel.
   On stock, the jetpack should stay red the same way; with the fix, it should be placeable on the grass.
-- **A part detached from a vessel.** As in [Checking the culprit](#checking-the-culprit), but with a part of the
+- **A part detached from a vessel.** As in [Checked](#checked), but with a part of the
   rover, detached with the Place tool, instead of the jetpack. Same results expected.
 - **A part pushed into the ground.** A part held low enough to touch the ground, hidden over the panel, then brought
   back over flat ground: on stock it stays red; with the fix, it should be placeable.
