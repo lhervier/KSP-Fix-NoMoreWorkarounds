@@ -10,39 +10,33 @@
 > mode.** The alarm clock button slides the time display down, over the first row of the list of parts and the
 > top of the tools, which stay where they are.
 
+<img src="imgs/toolbar.gif" width="640" alt="Bill on EVA next to a small capsule on the launch pad; the construction mode is opened, the pointer rests on the top of the Place tool, the drawer of the time display slides down under it with its tooltip, Warp to next morning, and the click warps time to the next sunrise">
+
+*Stock KSP 1.12 with KSP Community Fixes, in French. Bill, on EVA, opens the construction mode; the pointer rests on
+the top of the Place tool, a quarter of the way down, and clicks there.*
+
 ## Why it matters
 
-In EVA construction mode, an engineer on EVA gets a list of parts at the left of the screen and four buttons at
-its top right: the Place, Move and Rotate tools, and the exit. They sit right below the time display, at the top
-left of the screen.
-
-<img src="imgs/why-it-matters/construction-mode.jpg" width="640" alt="The flight view in EVA construction mode: the list of parts at the left, the four tools at its top right, the time display above">
+In EVA construction mode, an engineer on EVA gets a list of parts at the left of the screen and four buttons at its
+top right: the Place, Move and Rotate tools, and the exit. They sit right below the time display, at the top left of
+the screen.
 
 On stock, the pointer resting on the top of the Place tool slides down the drawer of the time display, and its
-sunrise button, *Warp to next morning*, lands under the pointer, its tooltip showing:
+sunrise button, *Warp to next morning*, lands under the pointer. The drawer opens over nothing that shows: a player
+aiming at the tool has no warning. The click meant for the Place tool warps time to the next sunrise, and the tool
+selected before stays selected.
 
-<img src="imgs/why-it-matters/pointer-place-top.jpg" width="640" alt="The pointer on the top of the Place tool: the drawer of the time display open, its sunrise button under the pointer">
+And with the next alarm shown, it gets worse. The alarm clock button, left of the time display, shows the next alarm
+in a row above it and slides the time display down, while the construction mode stays where it is: the time display
+covers the top of the tools and the first row of the list, the kerbal's own inventory. The pointer brought there
+opens the drawer, which comes down further still.
 
-The click meant for the Place tool then warps time to the next sunrise. The Move tool stays selected. The drawer opens over nothing that shows: a player aiming at the tool has no warning.
-
-<img src="imgs/why-it-matters/click-place-top.jpg" width="640" alt="After the click: time warping, six arrows lit, the Move tool still selected">
-
-And with the next alarm shown, it gets worse. The alarm clock button, left of the time display, shows the next
-alarm in a row above it and slides the time display down, while the construction mode stays where it is: the
-time display covers the top of the tools and the first row of the list, the kerbal's own inventory. The pointer
-brought there opens the drawer, which comes down further still.
-
-<img src="imgs/why-it-matters/next-alarm.jpg" width="640" alt="The next alarm shown: the time display over the first row of the list and the top of the tools">
-
-<img src="imgs/why-it-matters/next-alarm-drawer.jpg" width="640" alt="The next alarm shown, the pointer on the first row of the list: the drawer open over it">
-
-*KSP 1.12.5 without this fix, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
-1.41.1, in French, in a 1280 × 720 window, interface at 100 %, an engineer on EVA next to a small capsule on the
-launch pad, at night. Screenshots do not show the mouse cursor: it is drawn where it was. All but the first are
-cropped from the top left of the screen and zoomed. First, the next alarm hidden, the construction mode is opened
-and the Move tool clicked; then the pointer, coming from the middle of the screen, rests on the top of the Place
-tool, a quarter of the way down, and clicks there. The last two: the alarm clock button clicked, in construction
-mode, then the pointer resting on the middle of the first row of the list.*
+To play it yourself, unzip
+[construction-toolbar-tools-save-again.sfs.zip](../../../ksp-auto-tests/construction/construction-toolbar/checking/tools/construction-toolbar-tools-save-again.sfs.zip)
+into the folder of a sandbox game and load it: Bill, an engineer, is on EVA next to a small capsule on the launch
+pad. If the next alarm shows above the time display, click the alarm clock button left of it to hide it. Then open
+the construction mode, rest the pointer on the top of the Place tool, a quarter of the way down, until the drawer
+slides down, and click.
 
 ## The culprits
 
@@ -57,7 +51,7 @@ slides down and shows the drawer of `UIWarpToNextMorning`, its sunrise button. T
   raycast target. So, the drawer closed, the mask is an invisible rectangle below the time display that takes
   the pointer, and with it the hover of the time display. It reaches over the space below the time display,
   where nothing shows, and over the top half of the Place tool, its middle included: a click on the middle of
-  the tool is lost too ([Checking the construction tools](checking-tools.md)).
+  the tool is lost too ([Checking the construction tools](checking/tools.md)).
 - **The drawer then opens under the pointer.** Resting there, the pointer slides the drawer down; its sunrise
   button lands right under the pointer, over the top of the Place tool, and takes the next click. The tooltip
   of the Place tool does not show there.
@@ -94,81 +88,51 @@ would no longer stay open on the way from the time display to the sunrise button
 **Why not move the tools alone.** With the next alarm shown, the time display also covers the first row of the
 list of parts, the kerbal's own inventory.
 
-## Checked: the construction tools
+## Checked
 
-In construction mode, the Move tool is clicked, then the top of the Place tool, then the Rotate tool and the
-middle of the Place tool. On stock, both clicks on the Place tool are lost, the first one warping to the morning;
-with this fix, both select it, and time does not warp.
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, on the scene above: Bill,
+an engineer, on EVA next to a small capsule on the launch pad, at night, in a 1280 × 720 window, interface at 100 %.
 
-**→ Full chapter: [Checking the construction tools](checking-tools.md)**
+- **The construction tools**: the Move tool clicked, then the top of the Place tool, then the Rotate tool and the
+  middle of the Place tool. On stock, both clicks on the Place tool are lost, the first one warping to the morning;
+  with this mod, both select it, and time does not warp.
 
-## Checked: the warp-to-morning drawer
+  **→ Full chapter: [Checking the construction tools](checking/tools.md)**
 
-Out of construction mode, the pointer rests below the time display, then goes from the date to the sunrise
-button and clicks it. On stock, the drawer opens from below the time display; with this fix, only from the time
-display, and its button still warps to the morning.
+- **The warp-to-morning drawer**: out of construction mode, the pointer rests below the time display, then goes from
+  the date to the sunrise button and clicks it. On stock, the drawer opens from below the time display; with this mod,
+  only from the time display, and its button still warps to the morning.
 
-**→ Full chapter: [Checking the warp-to-morning drawer](checking-drawer.md)**
+  **→ Full chapter: [Checking the warp-to-morning drawer](checking/drawer.md)**
 
-## Checked: the construction mode with the next alarm
+- **The construction mode with the next alarm**: the next alarm shown, the tools clicked and the first header of the
+  list hovered, then the next alarm hidden and the tools clicked again. On stock, the time display covers them; with
+  this mod, the whole construction mode moves down and back up with it.
 
-In construction mode, the next alarm is shown, the tools clicked and the first row of the list hovered, then the
-next alarm hidden and the tools clicked again. On stock, the time display covers them; with this fix, the whole
-construction mode moves down and back up with it.
+  **→ Full chapter: [Checking the construction mode with the next alarm](checking/alarm.md)**
 
-**→ Full chapter: [Checking the construction mode with the next alarm](checking-alarm.md)**
+- **Other screen sizes and interface scales**: the three above played again with the interface at 80 % and 150 %,
+  then the time display alone at 80 % and 150 %, and in a 1920 × 1080 window, the interface at 100 % and 150 %. On
+  stock, the defects show in each, except with the time display alone at 80 %, whose drawer no longer reaches the
+  tools; alone at 150 %, it takes the clicks on the Move and Rotate tools too. With this mod, every tool responds.
 
-## Checked: other screen sizes and interface scales
+  **→ Full chapter: [Checking other screen sizes and interface scales](checking/interface-scales.md)**
 
-The three protocols are played again at 1280 × 720 with the interface at 80 % and 150 %, then with the time
-display alone at 80 % and 150 %, and at 1920 × 1080 with the interface at 100 % and 150 %. On stock, the defects
-show in each, the time display at 150 % also taking the clicks on the Move and Rotate tools; with this fix, every
-tool responds.
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Construction Toolbar](../../../ksp-auto-tests/construction/construction-toolbar/README.md).
 
-**→ Full chapter: [Checking other screen sizes and interface scales](checking-interface-scales.md)**
+## Non-regression tests
 
-## Checked: the tracking station
+What works without this fix still works with it. Each test is played in KSP 1.12.5 with Harmony, ModuleManager, KSP
+Community Fixes 1.41.1 and this mod, and compared with the game without it.
 
-In the tracking station, the warp-to-morning button is always shown, without a drawer, and this fix puts nothing
-there. It is clicked with nothing selected, then with the kerbal selected. On stock as with this fix, it is
-greyed until a vessel is selected, then warps to the morning.
+### Stock
 
-**→ Full chapter: [Checking the tracking station](checking-station.md)**
+**The tracking station: unchanged.** The tracking station has its own warp-to-morning button, always shown, without a
+drawer, and this fix puts nothing there. Clicked with nothing selected, then with the kerbal selected: on both
+installs, greyed until a vessel is selected, then warping to the morning.
 
-## Testing it automatically
-
-[run-tools.py](../../../ksp-auto-tests/construction/construction-toolbar/automation/run-tools.py) plays the four protocols above, the construction tools, the drawer,
-the next alarm and the tracking station, through
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), and checks their outcome. Python 3 only,
-nothing to install: start KSP with KSP-Util-MCPServer, copy [construction-toolbar.sfs](../../../ksp-auto-tests/construction/construction-toolbar/construction-toolbar.sfs)
-into a sandbox game, then run:
-
-```
-python run-tools.py --folder <your sandbox game> --out out
-```
-
-It takes a few minutes, takes the screenshots the pages show, and ends with a list of checks, each printed PASS
-or FAIL, then exits with 0 when all pass, 1 otherwise. The checks marked (fix) are what this fix promises: they
-fail without it. The others hold on stock too.
-
-```
-PASS tools   the click on the middle of the Move tool selects it
-PASS tools   (fix) the top of the Place tool takes the click
-PASS tools   (fix) the click on the top of the Place tool selects it
-PASS tools   (fix) the click on the top of the Place tool does not warp time
-PASS tools   the click on the middle of the Rotate tool selects it
-PASS tools   (fix) the click on the middle of the Place tool selects it
-PASS drawer  (fix) the pointer below the time display does not bring the sunrise button under it
-PASS drawer  from the date, the pointer reaches the sunrise button
-PASS drawer  the click on the sunrise button warps to the morning
-PASS alarm   (fix) the next alarm showing, the top of the Place tool takes the click
-PASS alarm   (fix) the next alarm showing, the click on the top of the Place tool selects it
-PASS alarm   (fix) the next alarm showing, the header of the first container of the list shows under the pointer
-PASS alarm   the next alarm hidden again, the click on the middle of the Move tool selects it
-PASS alarm   (fix) the next alarm hidden again, the click on the top of the Place tool selects it
-PASS station the kerbal selected, the click on the tracking station's warp-to-morning button warps to the morning
-15 of 15 checks passed
-```
+**→ Full chapter: [Checking the tracking station](non-regression/stock/tracking-station.md)**
 
 ## Work in progress
 

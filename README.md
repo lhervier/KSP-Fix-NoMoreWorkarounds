@@ -194,7 +194,7 @@ without fighting the tools.
 | [Construction Laser](docs/construction/construction-laser/README.md) | In a game that is not in English, an engineer never welds. | [See it](docs/construction/construction-laser/imgs/laser.gif) |
 | [Construction Panel Hover](docs/construction/construction-panel-hover/README.md) | A part in hand stays red everywhere after the mouse went over a window. | [See it](docs/construction/construction-panel-hover/imgs/panel-hover.gif) |
 | [Construction Air Walk](docs/construction/construction-air-walk/README.md) | After picking or dropping a part while standing on a solar panel or a light, a kerbal walks on thin air once off the vessel. | [See it](docs/construction/construction-air-walk/imgs/air-walk.gif) |
-| [Construction Toolbar](docs/construction/construction-toolbar/README.md) | A click on the Place tool warps time to the next morning. | |
+| [Construction Toolbar](docs/construction/construction-toolbar/README.md) | A click on the Place tool warps time to the next morning. | [See it](docs/construction/construction-toolbar/imgs/toolbar.gif) |
 | [Construction Buttons](docs/construction/construction-buttons/README.md) | Two buttons of the construction mode do not show the mode in use. | |
 | [Ground Anchor](docs/construction/ground-anchor/README.md) | A ground anchor can never be left on the ground: each load raises the anchored base, and the anchor holds it in the air. | |
 

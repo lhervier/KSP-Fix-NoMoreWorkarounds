@@ -75,7 +75,6 @@ CHECK = "wheels/automation/check.py"
 # (group, name, script relative to ksp-auto-tests, arguments). {out} is the test's folder under --out, and --folder
 # is added by run-all.py itself.
 TESTS = [
-    ("construction", "tools", "construction/construction-toolbar/automation/run-tools.py", "--out {out}"),
     ("interface", "circling", "interface/map-icon-circling/automation/run-circling.py", "--out {out}"),
     ("interface", "buttons", "interface/brakes-button/automation/run-buttons.py", "--out {out}"),
     ("interface", "filters", "interface/map-filter/automation/run-filters.py", "--out {out}"),
