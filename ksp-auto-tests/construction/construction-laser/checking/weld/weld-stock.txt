@@ -1,0 +1,21 @@
+===== load =====
+{"t": 58.6, "source": "load_save", "args": {"folder": "construction-laser", "save": "construction-laser-weld-save-again"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 62179.8893876854, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "eb3d6100-11f9-4038-83f7-9ad51b7e8d10", "name": "Bill Kerman", "situation": "PRELAUNCH", "packed": false, "body": "Kerbin", "latitude": -0.04821022124364595, "longitude": -74.82999216144735, "altitude": 65.03971299587283, "heightFromTerrain": 0.2719418704509735, "surfaceSpeed": 0.012196074952256322, "heading": 193.2759496138584, "pitch": 89.99995352615866, "roll": 0, "roverHeading": 91.2836011503785, "brakes": false, "lights": false, "gear": false, "sas": false, "speedMode": "Surface", "speed": 0.012196074952256322, "localTime": 0.42109095542129066, "solarDay": 21599.999999999996, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}, "eva": {"facing": 91.2836011503785, "state": "Idle_b (Grounded)", "onLadder": false, "ragdoll": false, "jetpack": false, "held": null}}}}
+{"t": 69.0, "source": "rest", "data": {"seconds": 10.4, "vessels": [{"id": "e662f280-b2b3-4fd9-a870-81e689501d54", "name": "Construction Tripod", "situation": "LANDED", "body": "Kerbin", "loaded": true, "packed": false, "active": false, "target": false, "distance": 4.6681546416752315, "srfSpeed": 8.101610319223243e-05, "surfacePosition": {"x": 157027.47853897794, "y": -509.51449104928594, "z": -579155.4829447474}}, {"id": "eb3d6100-11f9-4038-83f7-9ad51b7e8d10", "name": "Bill Kerman", "situation": "PRELAUNCH", "body": "Kerbin", "loaded": true, "packed": false, "active": true, "target": false, "distance": 0, "srfSpeed": 7.454956292125127e-09, "surfacePosition": {"x": 157027.36056145636, "y": -504.91099305665557, "z": -579154.717728899}}], "speeds": {"e662f280-b2b3-4fd9-a870-81e689501d54": 2.2389722697799314e-07, "eb3d6100-11f9-4038-83f7-9ad51b7e8d10": 7.058152858693676e-05}}}
+{"t": 69.0, "source": "craft", "data": {"vessel": "Construction Tripod", "parts": 4, "cones": [3100000001, 3100000002, 3100000003], "titles": ["Petite coiffe"]}}
+{"t": 69.1, "source": "craft", "data": {"vessel": "Bill Kerman", "parts": 1}}
+{"t": 69.1, "source": "kerbal", "data": {"state": "Idle (Grounded)", "held": null}}
+===== picked =====
+{"t": 69.1, "source": "construction_tool", "args": {"panel": "open"}, "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 69.7, "source": "construction_tool", "args": {"tool": "place"}, "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 71.7, "source": "select", "data": {"part": 3100000001, "point": {"x": 638, "y": 356}, "selected": 3100000001, "tries": 1}}
+{"t": 71.8, "source": "kerbal", "data": {"state": "Idle (Grounded)", "held": null}}
+===== attached =====
+{"t": 72.5, "source": "attach", "data": {"point": [598, 360], "ui": []}}
+{"t": 78.5, "source": "states", "data": {"runs": [{"state": "Idle (Grounded)", "from": 0.0, "to": 6.0}], "samples": 61}}
+{"t": 78.5, "source": "construction_tool", "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 78.6, "source": "craft", "data": {"vessel": "Construction Tripod", "parts": 4, "cones": [3100000002, 3100000003, 336450029], "titles": ["Petite coiffe"]}}
+{"t": 78.6, "source": "craft", "data": {"vessel": "Bill Kerman", "parts": 1}}
+{"t": 78.6, "source": "attached", "data": {"cones": [3100000002, 3100000003, 336450029], "new": [336450029], "parent": 1689798324}}
+{"t": 78.6, "source": "kerbal", "data": {"state": "Idle (Grounded)", "held": null}}
+{"t": 78.6, "source": "construction_tool", "args": {"panel": "close"}, "data": {"panelOpen": false, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+===== end =====

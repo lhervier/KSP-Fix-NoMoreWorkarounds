@@ -6,23 +6,23 @@
 > to a vessel, the part is attached, but the engineer does not turn to it, does not lower its visor and does not
 > weld it with its laser, and `KSP.log` reads `Kerbal is not an engineer!` at each attach.
 
+<img src="imgs/laser.gif" width="100%" alt="Side by side, on stock: in a French game, Bill attaches a nose cone to the side of a Mk1 pod and stands still; in an English game, the same gesture, and Bill turns to the cone and welds it with his laser">
+
+*On stock, KSP 1.12.5 with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes) 1.41.1,
+west of the space centre: the construction mode open, the Place tool, a nose cone picked from the stand, then
+attached to the side of the pod. Left, in French: Bill stands still, and `KSP.log` reads `Kerbal is not an
+engineer!`. Right, in English: Bill welds the cone.*
+
 ## Why it matters
 
 Welding is the reward of EVA construction: the engineer turns to the part it just attached, lowers its visor, and a
 laser joins the part to the vessel in a shower of sparks. Every player who runs KSP in any of its languages but
 English misses it, on every attach, and the only trace is an error in `KSP.log`.
 
-With this fix, in a French game, Bill, an engineer, attaches a small nose cone to the side of a Mk1 command pod:
-
-<img src="imgs/welding-with-the-fix.jpg" width="640" alt="Bill on EVA, his visor lowered, a laser from his hands to a nose cone on the side of a Mk1 pod, sparks where it hits">
-
-*KSP 1.12.5 in French with this fix, with [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes)
-1.41.1, west of the space centre. The construction mode open, the Place tool, a nose cone picked from the stand, then
-clicked on the side of the pod. Without the fix, the same gesture attaches the cone, Bill stays still, and `KSP.log`
-reads `Kerbal is not an engineer!`.*
-
-To play it yourself, copy [construction-laser.sfs](../../../ksp-auto-tests/construction/construction-laser/construction-laser.sfs) into the folder of a sandbox game and
-load it: Bill is on EVA five metres from a Mk1 pod standing on three small nose cones.
+To play it yourself, unzip
+[construction-laser-weld.sfs.zip](../../../ksp-auto-tests/construction/construction-laser/checking/weld/construction-laser-weld.sfs.zip)
+into the folder of a sandbox game and load it: Bill is on EVA five metres from a Mk1 pod standing on three small nose
+cones.
 
 ## The culprit
 
@@ -72,23 +72,15 @@ and must stay translated.
 **Why not patch `KerbalEVA.Weld` only.** It would weld again, but the engineers that help lift a part and the
 contracts that ask for a trait would still miss them: the comparison is the defect, not the welding.
 
-## Checked: an engineer attaches a part, in French
+## Checked
 
-A French KSP 1.12.5 with KSP Community Fixes 1.41.1, the save above loaded. The construction mode is opened, the Place
-tool picked; a click on one of the stand's nose cones picks it, a click on the side of the pod attaches it there.
+Measured on stock, then with this mod as installed, in a French install with KSP Community Fixes, on the stand of the
+save above: a nose cone picked in EVA construction mode with the Place tool, then attached to the side of the pod.
 
-- **Without the fix:** the cone is attached, Bill stays still, and `KSP.log` reads `Kerbal is not an engineer!`.
-- **With the fix:** Bill turns to the cone, lowers his visor and welds it, as the screenshot above shows; no error in
-  `KSP.log`. At startup, the fix writes which stock methods it patched:
+- **An engineer attaching a part, in French**: on stock, the cone is attached, but Bill stays idle and `KSP.log` reads
+  `Kerbal is not an engineer!`. With this mod, Bill turns to the cone and welds it for 2.4 seconds; no error.
 
-```
-[KSPFixConstructionLaser] Version 0.1.0.0, traitsComparedByName True, log level Debug
-[KSPFixConstructionLaser] [DEBUG] VesselUtilities.VesselCrewWithTraitCount: 1 comparison(s) by internal name
-[KSPFixConstructionLaser] [DEBUG] VesselUtilities.VesselCrewWithTrait: 1 comparison(s) by internal name
-[KSPFixConstructionLaser] [DEBUG] VesselUtilities.CrewTraitMissionAvailability: 2 comparison(s) by internal name
-[KSPFixConstructionLaser] [DEBUG] KerbalRoster.SetExperienceTrait: 1 comparison(s) by internal name
-[KSPFixConstructionLaser] Traits compared by name fix installed in 4 stock method(s)
-```
+  **→ Full chapter: [Checking an engineer attaching a part, in French](checking/weld.md)**
 
 ## Work in progress
 
