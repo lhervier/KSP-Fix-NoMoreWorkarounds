@@ -306,20 +306,33 @@ def answering():
 _process = None
 
 
+def window_arguments(ksp):
+    """The command line that gives KSP the window size of its settings.cfg: Unity takes the size of the last session
+    from the registry otherwise, whatever settings.cfg says. Empty when settings.cfg names no size."""
+    values = read_settings(ksp, ["SCREEN_RESOLUTION_WIDTH", "SCREEN_RESOLUTION_HEIGHT", "FULLSCREEN"])
+    if values["SCREEN_RESOLUTION_WIDTH"] is None or values["SCREEN_RESOLUTION_HEIGHT"] is None:
+        return []
+    fullscreen = "1" if (values["FULLSCREEN"] or "").lower() == "true" else "0"
+    return ["-screen-width", values["SCREEN_RESOLUTION_WIDTH"], "-screen-height", values["SCREEN_RESOLUTION_HEIGHT"],
+            "-screen-fullscreen", fullscreen]
+
+
 def start_ksp(ksp, timeout=540):
-    """Starts KSP from ksp and waits until it stands at its main menu, KSP-Util-MCPServer answering. Stops when a KSP
-    already runs, from whatever folder: the player's own game is not for the tests."""
+    """Starts KSP from ksp, in the window its settings.cfg asks for, and waits until it stands at its main menu,
+    KSP-Util-MCPServer answering. Stops when a KSP already runs, from whatever folder: the player's own game is not
+    for the tests."""
     global _process
     if ksp_running():
         raise SystemExit("a KSP is already running: quit it first")
     executable = [os.path.join(ksp, n) for n in EXECUTABLES if os.path.isfile(os.path.join(ksp, n))][0]
-    say("starting KSP from %s" % ksp)
+    window = window_arguments(ksp)
+    say("starting KSP from %s%s" % (ksp, " (%s)" % " ".join(window) if window else ""))
     options = {"cwd": ksp, "stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
     if os.name == "nt":
         options["creationflags"] = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
     else:
         options["start_new_session"] = True
-    _process = subprocess.Popen([executable], **options)
+    _process = subprocess.Popen([executable] + window, **options)
     began = time.time()
     while time.time() - began < timeout:
         time.sleep(5)
@@ -412,6 +425,45 @@ def put_settings(ksp):
         say("settings.cfg of the install kept as %s" % kept)
     shutil.copyfile(SETTINGS, target)
     say("settings.cfg of the tests written")
+
+
+_SETTING = re.compile(r"^(\w+)(\s*=\s*)(.*?)(\s*)$")
+
+
+def read_settings(ksp, keys):
+    """{key: value} of the top-level lines of the settings.cfg of ksp, as text; None for a key it lacks."""
+    found = dict.fromkeys(keys)
+    path = os.path.join(ksp, "settings.cfg")
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                match = _SETTING.match(line.rstrip("\r\n"))
+                if match and match.group(1) in found and found[match.group(1)] is None:
+                    found[match.group(1)] = match.group(3)
+    return found
+
+
+def set_settings(ksp, values):
+    """Sets top-level lines of the settings.cfg of ksp, KSP closed: {key: value}, each key already there. Every other
+    line is left as it is. Stops when a key is not found."""
+    if not values:
+        return
+    if ksp_running():
+        raise SystemExit("quit KSP first: it writes settings.cfg back as it quits")
+    path = os.path.join(ksp, "settings.cfg")
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.readlines()
+    left = dict(values)
+    for i, line in enumerate(lines):
+        match = _SETTING.match(line.rstrip("\r\n"))
+        if match and match.group(1) in left:
+            end = line[len(line.rstrip("\r\n")):]
+            lines[i] = match.group(1) + match.group(2) + str(left.pop(match.group(1))) + match.group(4) + end
+    if left:
+        raise SystemExit("settings.cfg holds no %s" % ", ".join(sorted(left)))
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.writelines(lines)
+    say("settings.cfg: %s" % ", ".join("%s = %s" % kv for kv in values.items()))
 
 
 def read_save(path):
@@ -777,9 +829,12 @@ class Group:
         gamedata    {install: [folder]}: files no mod installs that an install needs in GameData (the statics a mod
                     reads from its own folder), each folder laid out as GameData and merged into it by the setup of
                     the install; the setup of another install takes them out again
+        settings    {page: {key: value}}: the lines of KSP's settings.cfg a page sets over those of the tests, in every
+                    install (UI_SCALE; SCREEN_RESOLUTION_WIDTH and _HEIGHT, the window KSP then starts in)
     """
 
-    def __init__(self, automation, installs, provided, saves, games=None, name=None, crafts=None, gamedata=None):
+    def __init__(self, automation, installs, provided, saves, games=None, name=None, crafts=None, gamedata=None,
+                 settings=None):
         self.automation = automation
         self.installs = installs
         self.provided = provided
@@ -787,6 +842,7 @@ class Group:
         self.games = games or {install: name for install in installs}
         self.crafts = crafts or {}
         self.gamedata = gamedata or {}
+        self.settings = settings or {}
 
     def mods(self, install):
         """The mods of an install, read from its mods.txt."""
@@ -814,10 +870,11 @@ class Group:
             lines += ["  %s: GameData/%s" % (install, p.replace(os.sep, "/")) for p in sorted(self.gamedata_files(install))]
         return lines
 
-    def prepare(self, ksp, install, options):
-        """Puts the install in ksp, KSP closed: the settings.cfg of the tests, and the mods of install (with
-        --no-install, GameData checked against them instead)."""
+    def prepare(self, ksp, install, options, page=None):
+        """Puts the install in ksp, KSP closed: the settings.cfg of the tests, with the lines of page set over them
+        (settings), and the mods of install (with --no-install, GameData checked against them instead)."""
         put_settings(ksp)
+        set_settings(ksp, self.settings.get(page, {}))
         wanted = self.mods(install)
         if options.no_install:
             problems = check_mods(ksp, wanted, self.ours())
@@ -888,10 +945,12 @@ class Group:
                 raise SystemExit("the game %s holds no %s: run _setup/setup.py first"
                                  % (folder, os.path.basename(path)))
         lines = self.describe([options.install], options)
+        if self.settings.get(page):
+            lines.append("settings.cfg: " + ", ".join("%s = %s" % kv for kv in self.settings[page].items()))
         if self.crafts.get(page):
             lines.append("the persistent.sfs of the game %s, written anew" % folder)
         confirm(ksp, lines, options.yes)
-        self.prepare(ksp, options.install, options)
+        self.prepare(ksp, options.install, options, page)
         if self.crafts.get(page):
             if folder not in self.provided:
                 raise SystemExit("the game %s is none of _setup's: its persistent.sfs cannot be written anew" % folder)
