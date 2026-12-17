@@ -22,37 +22,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import constructionlaser  # noqa: E402
-from constructionlaser import ksptest  # noqa: E402
-
-
-def main():
-    parser = ksptest.arguments(__doc__.splitlines()[0], folder=constructionlaser.GAME)
-    parser.add_argument("--save", required=True, help="the save it starts from, without .sfs")
-    parser.add_argument("--saved", required=True, help="the save it writes, without .sfs")
-    options = parser.parse_args()
-    terrain = constructionlaser.terrain_module()
-    ksp = ksptest.begin(options)
-
-    ksptest.section("load")
-    ksptest.open_game(options.folder)
-    constructionlaser.load(options.folder, options.save)
-    constructionlaser.read_parts()
-    constructionlaser.read_kerbal()
-
-    ksptest.section("save")
-    ksptest.save_game(options.folder, options.saved)
-    path = os.path.join(ksp, "saves", options.folder, options.saved + ".sfs")
-    start = os.path.join(ksp, "saves", options.folder, options.save + ".sfs")
-    removed = terrain.strip_this_mod(path)
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
-    ksptest.entry("strip", {"removed": removed,
-                            "left": sum(1 for line in text.splitlines() if line.strip() in terrain.THIS_MOD_NODES),
-                            "skipGroundPositioning True": text.count("skipGroundPositioning = True")})
-    ksptest.entry("file before", {"path": start, "vessels": ksptest.saved_vessels(start)})
-
-    ksptest.finish(options)
-
 
 if __name__ == "__main__":
-    main()
+    constructionlaser.construction.run_save_again_main(constructionlaser, __doc__.splitlines()[0])

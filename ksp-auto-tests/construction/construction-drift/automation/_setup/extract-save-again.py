@@ -13,53 +13,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import constructiondrift  # noqa: E402
-from constructiondrift import ksptest  # noqa: E402
-
-
-def main():
-    raw, log = sys.argv[1], sys.argv[2]
-    sections = dict(ksptest.parse_log(raw))
-    loaded = sections.get("load", [])
-    saved = {e["source"]: e["data"] for e in sections.get("save", [])}
-    cd = constructiondrift
-    part = cd.located(loaded, cd.EDITED_PART) or {}
-    tank = cd.located(loaded, cd.TANK) or {}
-    attachment = part.get("attachment") or {}
-    gap = attachment.get("nodeGap")
-
-    print("## Saved again with this mod")
-    print()
-    print(ksptest.table(["gap between the nodes", "angle between the nodes", "sag of the tank"], [[
-        cd.millimetres(None if gap is None else gap * 1000), cd.degrees(attachment.get("nodeAngle")),
-        cd.degrees(None if tank.get("tilt") is None else tank["tilt"] - 90)]]))
-    print()
-    print("## Non-regression only")
-    print()
-    print("### KSP.log")
-    print()
-    print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in cd.LOG]))
-    print()
-    print("### Rest")
-    print()
-    rest = [e["data"] for e in loaded if e["source"] == "rest"]
-    print(ksptest.table(["seconds", "craft read"], [["none" if r.get("timeout") else r["seconds"],
-                                                     len(r.get("vessels", []))] for r in rest]))
-    print()
-    print("### This mod taken out")
-    print()
-    strip = saved.get("strip", {})
-    print(ksptest.table(["nodes taken out", "nodes left", "skipGroundPositioning True"], [[
-        strip.get("removed", "none"), strip.get("left", "none"), strip.get("skipGroundPositioning True", "none")]]))
-    print()
-    print("### The save on the disk")
-    print()
-    rows = []
-    for which, key in (("saved again", "file"), ("started from", "file before")):
-        for vessel in (saved.get(key) or {}).get("vessels", []):
-            if vessel.get("sit") in cd.SITUATIONS:
-                rows.append([which, vessel["name"], vessel["sit"], len(vessel["parts"])])
-    print(ksptest.table(["save", "vessel", "situation", "parts"], rows))
-
 
 if __name__ == "__main__":
-    main()
+    constructiondrift.construction.extract_save_again_main(constructiondrift, sys.argv[1:])

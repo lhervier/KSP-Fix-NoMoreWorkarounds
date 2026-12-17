@@ -22,38 +22,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import constructionsnap  # noqa: E402
-from constructionsnap import ksptest  # noqa: E402
-
-
-def main():
-    parser = ksptest.arguments(__doc__.splitlines()[0], folder=constructionsnap.GAME)
-    parser.add_argument("--save", required=True, help="the save it starts from, without .sfs")
-    parser.add_argument("--saved", required=True, help="the save it writes, without .sfs")
-    parser.add_argument("--page", default=constructionsnap.CLICK, choices=sorted(constructionsnap.START),
-                        help="the page whose save it makes: which TD-12s it reads (default click)")
-    options = parser.parse_args()
-    terrain = constructionsnap.terrain_module()
-    ksp = ksptest.begin(options)
-
-    ksptest.section("load")
-    ksptest.open_game(options.folder)
-    constructionsnap.load(options.folder, options.save)
-    constructionsnap.read_part(options.page)
-
-    ksptest.section("save")
-    ksptest.save_game(options.folder, options.saved)
-    path = os.path.join(ksp, "saves", options.folder, options.saved + ".sfs")
-    start = os.path.join(ksp, "saves", options.folder, options.save + ".sfs")
-    removed = terrain.strip_this_mod(path)
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
-    ksptest.entry("strip", {"removed": removed,
-                            "left": sum(1 for line in text.splitlines() if line.strip() in terrain.THIS_MOD_NODES),
-                            "skipGroundPositioning True": text.count("skipGroundPositioning = True")})
-    ksptest.entry("file before", {"path": start, "vessels": ksptest.saved_vessels(start)})
-
-    ksptest.finish(options)
-
 
 if __name__ == "__main__":
-    main()
+    constructionsnap.construction.run_save_again_main(constructionsnap, __doc__.splitlines()[0])

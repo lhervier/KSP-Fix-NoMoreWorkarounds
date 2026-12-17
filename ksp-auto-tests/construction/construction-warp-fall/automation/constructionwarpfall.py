@@ -421,3 +421,35 @@ def check_common(checks, tables, install):
                      and not [w for w in slow if w not in crawling],
                      detail="not at rest: %s" % (", ".join(slow) or "none"))
     return log
+
+
+# --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
+
+SAVED_CLAIM = "the save holds both rovers and Bill, as the save it started from"
+
+
+def read_scene(page):
+    """Reads the rovers and their physicsless parts."""
+    read_parts()
+
+
+def extract_scene(loaded, page):
+    """How many parts each rover holds, its physicsless parts among them."""
+    rows = []
+    for rover in ROVERS:
+        found = physicsless(loaded, rover)
+        rows.append([rover, "none" if found is None else found["parts"],
+                     "none" if found is None else len(found["poses"])])
+    print(ksptest.table(["rover", "parts", "physicsless parts"], rows))
+
+
+def check_scene(checks, tables, page):
+    """Each rover with all its parts, its physicsless parts among them."""
+    rovers = {r["rover"]: r for r in tables.get("Saved again with this mod", [[]])[0]}
+    for rover in ROVERS:
+        row = rovers.get(rover, {})
+        checks.check("%s holds its %d parts, its %d physicsless parts among them"
+                     % (rover, CRAFT[rover], len(PHYSICSLESS[rover])),
+                     row.get("parts") == str(CRAFT[rover])
+                     and row.get("physicsless parts") == str(len(PHYSICSLESS[rover])),
+                     detail="%s parts, %s physicsless" % (row.get("parts"), row.get("physicsless parts")))

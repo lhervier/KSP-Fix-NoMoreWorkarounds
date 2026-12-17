@@ -354,3 +354,62 @@ def check_anchor(checks, tables, install, lifted_min, still_max):
     else:
         checks.check("loaded again, the anchor comes back where the save put it: Moved within %g mm" % still_max,
                      moved is not None and abs(moved) <= still_max, fix=True, detail="%s mm" % moved)
+
+
+# --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
+
+# The save made by hand was made on stock, where the collider of the anchor stops 20.8 mm above its bottom; this mod
+# brings it down to the bottom, and KSP puts the base back on the ground once, at this first load with this mod: up by
+# 19.1 mm (2026-12-14), "ground contact! - error. Moving Vessel" once in KSP.log. Saved again, the base no longer moves.
+# An anchor thrown, or lifted by anything else, would go beyond.
+SAVE_MOVED_MAX_MM = 25
+SAVE_MOVES_MAX = 1
+SAVED_COLUMNS = ("vessel", "situation", "parts")
+SAVED_CLAIM = "the save holds the base, Bill and the pod, landed, as the save it started from"
+
+
+def read_scene(page):
+    """Records the anchor as Diag Landed Vessel saw it come to rest, and the shape of the base."""
+    record_anchor()
+    shape()
+
+
+def extract_scene(loaded, page):
+    """How the anchor came to rest, as Diag Landed Vessel recorded it, and the tilt of each part."""
+    record = next((e["data"] for e in loaded if e["source"] == "landedvessel_record"), None) or {}
+    angles = tilts(loaded)
+    print(ksptest.table(["*On rails*", "*Settled*", "*Moved*", "*Highest*"], [[
+        mm(record.get("OnRailsMm")), mm(record.get("SettledMm")), mm(record.get("MovedMm")),
+        mm(record.get("HighestMm"))]]))
+    print()
+    print("### Tilt of each part")
+    print()
+    print(ksptest.table(["part", "tilt"], [[label, degrees(angles.get(label))] for label, _ in PARTS]))
+
+
+def in_save(vessel, page):
+    """The landed craft."""
+    return vessel.get("sit") == "LANDED"
+
+
+def check_log(checks, log, page):
+    """KSP put the base back on the ground once at most."""
+    moves = ksptest.number(log.get("Moving Vessel"))
+    checks.check("KSP put the base back on the ground %d time at most" % SAVE_MOVES_MAX,
+                 moves is not None and moves <= SAVE_MOVES_MAX, detail=log.get("Moving Vessel", "not read"))
+
+
+def check_scene(checks, tables, page):
+    """The anchor at rest where the save put it, the tilt of every part read."""
+    row = (tables.get("Saved again with this mod", [[]])[0] or [{}])[0]
+    moved = first(row.get("*Moved*"))
+    checks.check("the anchor comes to rest within %g mm of where the save put it" % SAVE_MOVED_MAX_MM,
+                 moved is not None and abs(moved) <= SAVE_MOVED_MAX_MM, detail=row.get("*Moved*", "not read"))
+    angles = tables.get("Tilt of each part", [[]])[0]
+    checks.check("the tilt of every part read", len(angles) == len(PARTS)
+                 and all(first(r["tilt"]) is not None for r in angles), detail=str(angles))
+
+
+def saved_wanted(page):
+    """The landed craft of the save."""
+    return [(name, "LANDED", str(parts)) for name, parts in LANDED.items()]

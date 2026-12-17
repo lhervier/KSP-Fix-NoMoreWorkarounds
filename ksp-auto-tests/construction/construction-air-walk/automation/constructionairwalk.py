@@ -605,3 +605,44 @@ def check_walk_along(checks, tables, install):
     checks.check("standing still after the last step, landed",
                  steps[-1]["landed"] == "True" and (steps[-1]["state"] or "").startswith("Idle"),
                  detail="%s, %s" % (steps[-1]["landed"], steps[-1]["state"]))
+
+
+# --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
+
+SAVED_CLAIM = "the save holds the crane and Harraud, as the save it started from"
+
+
+def read_scene(page):
+    """Reads the craft, and Harraud standing on the crane."""
+    read_parts()
+    read_kerbal()
+
+
+def extract_scene(loaded, page):
+    """How many parts each craft holds, and Harraud standing on the crane."""
+    rows = []
+    for craft in CRAFT:
+        found = last(loaded, "craft", craft)
+        rows.append([craft, "none" if found is None else found["parts"]])
+    print(ksptest.table(["craft", "parts"], rows))
+    print()
+    print("## Harraud")
+    print()
+    kerbal = last(loaded, "kerbal")
+    print(ksptest.table(["contact with the panel", "height above the ground", "landed"],
+                        [[contact(kerbal), height(kerbal), landed(kerbal)]]))
+
+
+def check_scene(checks, tables, page):
+    """The crane with all its parts, Harraud standing on its panel in the air."""
+    craft = {r["craft"]: r for r in tables.get("Saved again with this mod", [[]])[0]}
+    for name, parts in CRAFT.items():
+        row = craft.get(name, {})
+        checks.check("%s holds its %d part(s)" % (name, parts), row.get("parts") == str(parts),
+                     detail="%s parts" % row.get("parts"))
+    kerbal = (tables.get("Harraud", [[]])[0] or [{}])[0]
+    checks.check("Harraud stands on the panel, one contact counted, landed, more than %g m above the ground" % AIR_M,
+                 kerbal.get("contact with the panel") == "1" and kerbal.get("landed") == "True"
+                 and (first(kerbal.get("height above the ground")) or 0) > AIR_M,
+                 detail="%s, %s, landed %s" % (kerbal.get("contact with the panel"),
+                                               kerbal.get("height above the ground"), kerbal.get("landed")))

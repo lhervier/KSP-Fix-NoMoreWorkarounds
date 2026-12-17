@@ -182,3 +182,220 @@ def read_markdown(path):
 def first(cell):
     """The number a cell starts with: "0.700 m" → 0.7, "9.1°" → 9.1, "1 of 1" → 1; None when it holds none."""
     return ksptest.number((cell or "").split(" ")[0].rstrip("°"))
+
+
+# --- The save made again with this mod: the scripts of _setup/ -------------------------------------------------------
+#
+# Every group's _setup/ makes, for each page, the save both installs load: the save made on stock, loaded with this
+# mod and saved again once at rest, what this mod wrote into it taken out. Its four scripts are the same everywhere
+# but for the scene; each is a docstring and a call to one of the functions below, given the group's module (cc),
+# which provides these hooks:
+#
+#   START, SAVE_AGAIN, SAVES, GROUP, PROVIDED, GAME    as for the pages; LOG, its first line "Construction <fix> on"
+#   STEPS                  the pages whose save step 2, 3... make, in that order (default: the pages of START)
+#   read_scene(page)       reads the scene once loaded, into the raw log (run-save-again.py)
+#   extract_scene(loaded, page)   prints the tables of the scene, under "## Saved again with this mod" (extract)
+#   in_save(vessel, page)  whether a vessel of the save on the disk is listed (default: its sit in SITUATIONS)
+#   check_log(checks, log, page)  claims on KSP.log beyond this mod on (optional)
+#   check_scene(checks, tables, page)   the claims on the scene (validate)
+#   saved_wanted(page)     the rows the save must hold, as tuples of SAVED_COLUMNS (default: CRAFT, vessel and parts)
+#   SAVED_COLUMNS          the columns of "The save on the disk" compared (default: vessel, parts)
+#   SAVED_CLAIM            the claim on the save on the disk: "the save holds ..., as the save it started from"
+
+SAVE_AGAIN_REST_MAX_S = 120
+
+
+def save_again_steps(cc):
+    """{step: page} of the steps that play: 2, 3... in the order of cc.STEPS, or of cc.START."""
+    return {2 + i: page for i, page in enumerate(getattr(cc, "STEPS", list(cc.START)))}
+
+
+def setup_main(cc, description, here):
+    """The main of _setup/setup.py: step 1 puts the game and the saves made on stock into KSPDIR; each step after it
+    makes the save of one page again with this mod (run-, extract-, validate-save-again.py of here), on the install
+    fix, and stops when its validation fails. With --pages, a step is skipped when none of those pages loads its save."""
+    import subprocess
+    import zipfile
+    pages = save_again_steps(cc)
+    played = {step: ("fix", page + "-save-again", cc.START[page], cc.SAVE_AGAIN[page]) for step, page in pages.items()}
+
+    def script(kind):
+        return os.path.join(here, "%s-save-again.py" % kind)
+
+    def needed(step, wanted):
+        if wanted is None:
+            return True
+        made = played[step][3]
+        for one in wanted:
+            page, _, install = one.partition("/")
+            by_install = cc.SAVES.get(page, {})
+            if made in sum((by_install.get(i, []) for i in ([install] if install else by_install)), []):
+                return True
+        return False
+
+    def play(ksp, options, step):
+        install, name, start, made = played[step]
+        page = pages[step]
+        folder = cc.GROUP.games[install]
+        if not os.path.isfile(os.path.join(ksp, "saves", folder, start + ".sfs")):
+            raise SystemExit("step %d: the game %s holds no %s: run step 1 first" % (step, folder, start))
+        ksptest.say("--- step %d: %s, on %s" % (step, made, install))
+        cc.GROUP.prepare(ksp, install, options)
+        raw, log, markdown = [os.path.join(options.out, name + ext) for ext in (".txt", ".log.gz", ".md")]
+        command = [sys.executable, script("run"), "--folder", folder, "--save", start, "--saved", made, "--log", log,
+                   "--port", str(options.port), "--page", page]
+        with open(raw, "w", encoding="utf-8", newline="\n") as f:
+            code = subprocess.run(command, stdout=f).returncode
+        if code != 0:
+            raise SystemExit("step %d: run-save-again.py failed (exit %d), its raw log: %s" % (step, code, raw))
+        with open(markdown, "w", encoding="utf-8", newline="\n") as f:
+            code = subprocess.run([sys.executable, script("extract"), raw, log, page], stdout=f).returncode
+        if code != 0:
+            raise SystemExit("step %d: extract-save-again.py failed (exit %d)" % (step, code))
+        code = subprocess.run([sys.executable, script("validate"), markdown, page], stdout=sys.stderr).returncode
+        if code != 0:
+            raise SystemExit("step %d: %s fails its validation (above, and %s): the pages that load it would measure "
+                             "nothing; play it again" % (step, made, markdown))
+        archive = os.path.join(options.out, made + ".sfs.zip")
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
+            z.write(os.path.join(ksp, "saves", folder, made + ".sfs"), made + ".sfs")
+        ksptest.say("step %d: %s made and validated, kept in %s" % (step, made, options.out))
+
+    parser = ksptest.setup_arguments(description)
+    parser.add_argument("--step", type=int, choices=[1] + sorted(played), help="this step only")
+    parser.add_argument("--out", default="setup-results",
+                        help="where the steps that play write what they made (default: setup-results)")
+    parser.add_argument("--port", type=int, default=ksptest.PORT, help="the port of KSP-Util-MCPServer")
+    options = parser.parse_args()
+    ksptest.connect(options.port)
+    ksp = ksptest.ksp_folder()
+    steps = [options.step] if options.step else [1] + [s for s in sorted(played) if needed(s, options.pages)]
+
+    lines = []
+    if 1 in steps:
+        lines.append("the game %s and its save" % ", ".join(cc.PROVIDED))
+    lines += cc.GROUP.describe([played[s][0] for s in steps if s in played], options)
+    ksptest.confirm(ksp, lines, options.yes)
+    if ksptest.ksp_running():
+        raise SystemExit("quit KSP first")
+    os.makedirs(options.out, exist_ok=True)
+    if 1 in steps:
+        ksptest.say("--- step 1: the game and the saves no script makes")
+        cc.GROUP.put_games(ksp)
+    for step in steps:
+        if step in played:
+            play(ksp, options, step)
+    ksptest.say("done: steps %s" % ", ".join(str(s) for s in steps))
+
+
+def run_save_again_main(cc, description):
+    """The main of _setup/run-save-again.py: loads --save with this mod, waits until every craft lies still, reads the
+    scene (cc.read_scene), saves the game as --saved, takes out of it what this mod wrote, and reads both saves from
+    the disk. Its output is the raw log of ksptest.py."""
+    parser = ksptest.arguments(description, folder=cc.GAME)
+    parser.add_argument("--save", required=True, help="the save it starts from, without .sfs")
+    parser.add_argument("--saved", required=True, help="the save it writes, without .sfs")
+    steps = save_again_steps(cc)
+    parser.add_argument("--page", default=steps[2], choices=sorted(cc.START),
+                        help="the page whose save it makes (default %s)" % steps[2])
+    options = parser.parse_args()
+    terrain = cc.terrain_module()
+    ksp = ksptest.begin(options)
+
+    ksptest.section("load")
+    ksptest.open_game(options.folder)
+    cc.load(options.folder, options.save)
+    cc.read_scene(options.page)
+
+    ksptest.section("save")
+    ksptest.save_game(options.folder, options.saved)
+    path = os.path.join(ksp, "saves", options.folder, options.saved + ".sfs")
+    start = os.path.join(ksp, "saves", options.folder, options.save + ".sfs")
+    removed = terrain.strip_this_mod(path)
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    ksptest.entry("strip", {"removed": removed,
+                            "left": sum(1 for line in text.splitlines() if line.strip() in terrain.THIS_MOD_NODES),
+                            "skipGroundPositioning True": text.count("skipGroundPositioning = True")})
+    ksptest.entry("file before", {"path": start, "vessels": ksptest.saved_vessels(start)})
+
+    ksptest.finish(options)
+
+
+def extract_save_again_main(cc, argv):
+    """The main of _setup/extract-save-again.py: argv is <raw log> <KSP.log> [<page>]. Prints the tables of the scene
+    (cc.extract_scene), then what KSP.log says, the time every craft took to come to rest, what was taken out of the
+    save, and the craft of the save on the disk against those of the save it started from."""
+    raw, log = argv[0], argv[1]
+    page = argv[2] if len(argv) > 2 else save_again_steps(cc)[2]
+    sections = dict(ksptest.parse_log(raw))
+    loaded = sections.get("load", [])
+    saved = {e["source"]: e["data"] for e in sections.get("save", [])}
+    in_save = getattr(cc, "in_save", lambda vessel, page: vessel.get("sit") in cc.SITUATIONS)
+
+    print("## Saved again with this mod")
+    print()
+    cc.extract_scene(loaded, page)
+    print()
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in cc.LOG]))
+    print()
+    print("### Rest")
+    print()
+    rest = [e["data"] for e in loaded if e["source"] == "rest"]
+    print(ksptest.table(["seconds", "craft read"], [["none" if r.get("timeout") else r["seconds"],
+                                                     len(r.get("vessels", []))] for r in rest]))
+    print()
+    print("### This mod taken out")
+    print()
+    strip = saved.get("strip", {})
+    print(ksptest.table(["nodes taken out", "nodes left", "skipGroundPositioning True"], [[
+        strip.get("removed", "none"), strip.get("left", "none"), strip.get("skipGroundPositioning True", "none")]]))
+    print()
+    print("### The save on the disk")
+    print()
+    rows = []
+    for which, key in (("saved again", "file"), ("started from", "file before")):
+        for vessel in (saved.get(key) or {}).get("vessels", []):
+            if in_save(vessel, page):
+                rows.append([which, vessel["name"], vessel["sit"], len(vessel["parts"])])
+    print(ksptest.table(["save", "vessel", "situation", "parts"], rows))
+
+
+def validate_save_again_main(cc, argv):
+    """The main of _setup/validate-save-again.py: argv is <Markdown of extract-save-again.py> [<page>]. One PASS or
+    FAIL per claim, exit code 0 when every claim passes: this mod running, every craft at rest, the claims on the
+    scene (cc.check_scene), nothing of this mod left in the save, the save holding the craft of the one it started
+    from."""
+    page = argv[1] if len(argv) > 1 else save_again_steps(cc)[2]
+    tables = read_markdown(argv[0])
+    checks = ksptest.Checks()
+    on = cc.LOG[0][0]  # "Construction <fix> on", the line this mod writes at startup
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    checks.check("KSP.log: %s once" % on, log.get(on) == "1", detail=log.get(on, "not read"))
+    if hasattr(cc, "check_log"):
+        cc.check_log(checks, log, page)
+    rest = tables.get("Rest", [[]])[0]
+    seconds = ksptest.number(rest[0]["seconds"]) if rest else None
+    checks.check("every craft comes to rest", seconds is not None and seconds <= SAVE_AGAIN_REST_MAX_S,
+                 detail="%s s" % seconds)
+    cc.check_scene(checks, tables, page)
+    strip = (tables.get("This mod taken out", [[]])[0] or [{}])[0]
+    checks.check("nothing of this mod left in the save", strip.get("nodes left") == "0"
+                 and strip.get("skipGroundPositioning True") == "0",
+                 detail="%s node(s) taken out, %s left, %s skipGroundPositioning True" % (
+                     strip.get("nodes taken out"), strip.get("nodes left"), strip.get("skipGroundPositioning True")))
+    vessels = tables.get("The save on the disk", [[]])[0]
+    columns = getattr(cc, "SAVED_COLUMNS", ("vessel", "parts"))
+    after = sorted(tuple(v[c] for c in columns) for v in vessels if v["save"] == "saved again")
+    before = sorted(tuple(v[c] for c in columns) for v in vessels if v["save"] == "started from")
+    if hasattr(cc, "saved_wanted"):
+        wanted = sorted(cc.saved_wanted(page))
+    else:
+        wanted = sorted((craft, str(parts)) for craft, parts in cc.CRAFT.items())
+    checks.check(cc.SAVED_CLAIM, after == before == wanted,
+                 detail="saved again: %s; started from: %s" % (after, before))
+    checks.exit()

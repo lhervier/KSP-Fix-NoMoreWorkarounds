@@ -272,3 +272,32 @@ def check_common(checks, tables, install):
     checks.check("every craft comes to rest at each wait", len(rest) == 2 * len(GESTURES) and not slow,
                  detail="not at rest: %s" % (", ".join(slow) or "none"))
     return log
+
+
+# --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
+
+# The stand stands on its three feet, its pod within 0.03° of the vertical while probing, 2026-12-15.
+UPRIGHT_MAX_DEG = 2
+SAVED_CLAIM = "the save holds the stand, Bill and the pod on the Mun, as the save it started from"
+
+
+def read_scene(page):
+    """Reads the stand: the pod leaning, the triggers of its feet."""
+    read_feet()
+
+
+def extract_scene(loaded, page):
+    """The pod leaning, and the triggers of each foot."""
+    print(ksptest.table(["the pod leaning"] + ["triggers, foot %d" % foot for foot in FEET],
+                        [[tilt(loaded)] + [triggers(loaded, foot) for foot in FEET]]))
+
+
+def check_scene(checks, tables, page):
+    """The stand on its feet, none of their colliders a trigger."""
+    row = (tables.get("Saved again with this mod", [[]])[0] or [{}])[0]
+    leaning = first(row.get("the pod leaning"))
+    checks.check("the stand stands on its feet, the pod within %g° of the vertical" % UPRIGHT_MAX_DEG,
+                 leaning is not None and leaning <= UPRIGHT_MAX_DEG, detail=row.get("the pod leaning", "not read"))
+    feet = [row.get("triggers, foot %d" % foot) for foot in FEET]
+    checks.check("none of the colliders of the three feet is a trigger",
+                 all(first(cell) == 0 for cell in feet), detail=", ".join(str(cell) for cell in feet))

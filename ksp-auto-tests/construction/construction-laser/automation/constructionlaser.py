@@ -299,3 +299,45 @@ def check_common(checks, tables, install):
                  detail="cones %s; new %s, from %s; %s" % (cone.get("cones attached"), cone.get("new cone"),
                                                            cone.get("hangs from"), cone.get("tool, selected")))
     return log
+
+
+# --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
+
+SAVED_CLAIM = "the save holds the tripod and Bill, as the save it started from"
+
+
+def read_scene(page):
+    """Reads the craft, and Bill standing beside the tripod."""
+    read_parts()
+    read_kerbal()
+
+
+def extract_scene(loaded, page):
+    """How many parts each craft holds, and Bill's state."""
+    rows = []
+    for craft in CRAFT:
+        found = last(loaded, "craft", craft)
+        rows.append([craft, "none" if found is None else found["parts"]])
+    print(ksptest.table(["craft", "parts"], rows))
+    print()
+    print("## Bill")
+    print()
+    kerbal = last(loaded, "kerbal") or {}
+    print(ksptest.table(["state", "held"], [[kerbal.get("state", "none"), kerbal.get("held")]]))
+
+
+def in_save(vessel, page):
+    """The craft loaded: the save holds a third one, far away, never loaded."""
+    return vessel.get("name") in CRAFT
+
+
+def check_scene(checks, tables, page):
+    """The tripod with all its parts, Bill standing idle, nothing in hand."""
+    craft = {r["craft"]: r for r in tables.get("Saved again with this mod", [[]])[0]}
+    for name, parts in CRAFT.items():
+        found = craft.get(name, {})
+        checks.check("%s holds its %d part(s)" % (name, parts), found.get("parts") == str(parts),
+                     detail="%s parts" % found.get("parts"))
+    kerbal = row(tables, "Bill")
+    checks.check("Bill stands idle, nothing in hand", (kerbal.get("state") or "").startswith("Idle")
+                 and kerbal.get("held") == "None", detail="%s, holding %s" % (kerbal.get("state"), kerbal.get("held")))

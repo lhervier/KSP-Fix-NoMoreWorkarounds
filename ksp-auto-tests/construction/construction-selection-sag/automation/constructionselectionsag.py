@@ -307,3 +307,32 @@ def check_common(checks, tables, install):
     checks.check("every craft comes to rest at each wait", len(rest) == WAITS * len(GESTURES) and not slow,
                  detail="not at rest: %s" % (", ".join(slow) or "none"))
     return log
+
+
+# --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
+
+# The XL girder rises 9.2° above flat on the short girder in the save made without this mod (its tilt 80.85° from
+# the vertical, read 2026-11-04); lying flat, 0°.
+RAISED_MIN_DEG = 7
+SAVED_CLAIM = "the save holds the frame, Bill, Bob and Jebediah, as the save it started from"
+
+
+def read_scene(page):
+    """Reads the frame: the XL girder raised, the triggers of the short girder."""
+    read_frame()
+
+
+def extract_scene(loaded, page):
+    """The XL girder above flat, and the triggers of the short girder."""
+    print(ksptest.table(["the XL girder above flat", "triggers, short girder"],
+                        [[raised(loaded), triggers(loaded, GIRDER)]]))
+
+
+def check_scene(checks, tables, page):
+    """The frame raised on its short girder, none of its colliders a trigger."""
+    row = (tables.get("Saved again with this mod", [[]])[0] or [{}])[0]
+    lifted = first(row.get("the XL girder above flat"))
+    checks.check("the frame raised on its short girder, the XL girder more than %g° above flat" % RAISED_MIN_DEG,
+                 lifted is not None and lifted > RAISED_MIN_DEG, detail=row.get("the XL girder above flat", "not read"))
+    checks.check("none of the colliders of the short girder is a trigger",
+                 first(row.get("triggers, short girder")) == 0, detail=row.get("triggers, short girder", "not read"))

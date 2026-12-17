@@ -457,3 +457,40 @@ def validate_edits(description, page):
         checks.check("KSP.log: this mod held the part still at each release (%d)" % EDITS,
                      held == EDITS, fix=True, detail=log.get("part held until its joint", "not read"))
     checks.exit()
+
+
+# --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
+
+# The steps of _setup/setup.py that make a save: 2, 3, 4.
+STEPS = [TRANSLATE, ATTACH, ROTATE]
+# Launched from its craft, the TD-12 sits on the node of its tank to a tenth of a millimetre (0.09 mm, 0°): the joint
+# holds it there, the arm sagging under it. Loaded again with this mod, it stays there.
+SAVE_GAP_MAX_MM = 1
+SAVE_ANGLE_MAX_DEG = 0.1
+SAVED_CLAIM = "the save holds the arm and Bill, on the pad, as the save it started from"
+
+
+def read_scene(page):
+    """Reads the TD-12 on its tank."""
+    read_part()
+
+
+def extract_scene(loaded, page):
+    """The TD-12 on the node of its tank, and the sag of the tank."""
+    part = located(loaded, EDITED_PART) or {}
+    tank = located(loaded, TANK) or {}
+    attachment = part.get("attachment") or {}
+    gap = attachment.get("nodeGap")
+    print(ksptest.table(["gap between the nodes", "angle between the nodes", "sag of the tank"], [[
+        millimetres(None if gap is None else gap * 1000), degrees(attachment.get("nodeAngle")),
+        degrees(None if tank.get("tilt") is None else tank["tilt"] - 90)]]))
+
+
+def check_scene(checks, tables, page):
+    """The TD-12 on the node of its tank."""
+    row = (tables.get("Saved again with this mod", [[]])[0] or [{}])[0]
+    gap, angle = first(row.get("gap between the nodes")), first(row.get("angle between the nodes"))
+    checks.check("the TD-12 sits on the node of its tank: gap within %g mm, angle within %g°" % (SAVE_GAP_MAX_MM,
+                                                                                               SAVE_ANGLE_MAX_DEG),
+                 gap is not None and gap <= SAVE_GAP_MAX_MM and angle is not None and angle <= SAVE_ANGLE_MAX_DEG,
+                 detail="%s, %s" % (row.get("gap between the nodes"), row.get("angle between the nodes")))

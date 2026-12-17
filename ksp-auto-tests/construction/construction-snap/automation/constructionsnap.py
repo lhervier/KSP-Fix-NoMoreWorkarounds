@@ -431,3 +431,50 @@ def two_arms_clicks(tables):
     """{(tool, TD-12, click): (moved mm, turned deg)} from the table of the clicks."""
     return {(r["tool"], r["TD-12"], r["click"]): (first(r["moved"]), first(r["turned"]))
             for r in tables.get("The clicks", [[]])[0]}
+
+
+# --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
+
+# Launched from its craft, the TD-12 sits on the top node of its tank, its origin 1.0317 m from the tank's along the
+# arm, on its axis to a tenth of a millimetre, at 0°: the joint holds it there, the arm sagging under it. Loaded again
+# with this mod, it stays there.
+SAVE_ALONG_M = 1.0317
+SAVE_ALONG_WITHIN_M = 0.001
+SAVE_ASIDE_MAX_MM = 1
+SAVE_ANGLE_MAX_DEG = 0.1
+SAVED_CLAIM = "the save holds the arm(s) and Bill, on the pad, as the save it started from"
+
+
+def read_scene(page):
+    """Reads the TD-12s of the page."""
+    read_part(page)
+
+
+def extract_scene(loaded, page):
+    """Each TD-12 of the page on the node of its tank."""
+    rows = []
+    for part in READ[page]:
+        along, aside, angle = sitting((located(loaded, part) or {}).get("attachment"))
+        rows.append([str(part), text(along, "m", 4), text(aside, "mm"), text(angle, "°")])
+    print(ksptest.table(["TD-12", "along the arm", "aside the axis", "angle between the nodes"], rows))
+
+
+def check_scene(checks, tables, page):
+    """Every TD-12 of the page read, each on the node of its tank."""
+    rows = tables.get("Saved again with this mod", [[]])[0]
+    checks.check("every TD-12 of the page read", sorted(r["TD-12"] for r in rows) == sorted(str(p) for p in READ[page]),
+                 detail=str([r["TD-12"] for r in rows]))
+    for row in rows:
+        along, aside = first(row.get("along the arm")), first(row.get("aside the axis"))
+        angle = first(row.get("angle between the nodes"))
+        checks.check("TD-12 %s sits on the node of its tank: %g m along the arm, within %g mm of its axis and %g°"
+                     % (row["TD-12"], SAVE_ALONG_M, SAVE_ASIDE_MAX_MM, SAVE_ANGLE_MAX_DEG),
+                     along is not None and abs(along - SAVE_ALONG_M) <= SAVE_ALONG_WITHIN_M and aside is not None
+                     and aside <= SAVE_ASIDE_MAX_MM and angle is not None and angle <= SAVE_ANGLE_MAX_DEG,
+                     detail="%s, %s, %s" % (row.get("along the arm"), row.get("aside the axis"),
+                                            row.get("angle between the nodes")))
+
+
+def saved_wanted(page):
+    """The craft of the page's save: one arm or two, and Bill."""
+    return [(name, str(parts)) for name, parts in CRAFTS[page].items()]
