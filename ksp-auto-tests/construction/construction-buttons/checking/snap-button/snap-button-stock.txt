@@ -1,0 +1,22 @@
+===== snap-button =====
+{"t": 60.9, "source": "load_save", "args": {"folder": "construction-buttons", "save": "construction-buttons-snap-button-save-again"}, "data": {"scene": "FLIGHT", "paused": false, "ut": 62179.98938768538, "warpRate": 1, "nextAlarmShowing": true, "vessel": {"id": "eb3d6100-11f9-4038-83f7-9ad51b7e8d10", "name": "Bill Kerman", "situation": "PRELAUNCH", "packed": false, "body": "Kerbin", "latitude": -0.04821023488929275, "longitude": -74.82999164718467, "altitude": 65.11092597467359, "heightFromTerrain": 0.23836944997310638, "surfaceSpeed": 0.09101893653868026, "heading": 91.53495266862689, "pitch": 88.78191148467607, "roll": 0.2484393857485982, "roverHeading": 91.28404229595925, "brakes": false, "lights": false, "gear": false, "sas": false, "speedMode": "Surface", "speed": 0.09101893653868026, "localTime": 0.4210955864794276, "solarDay": 21599.999999999996, "commNet": {"connected": false, "connectedHome": false, "signalStrength": 0, "controlPath": []}, "eva": {"facing": 91.28404229595925, "state": "Idle_b (Grounded)", "onLadder": false, "ragdoll": false, "jetpack": false, "held": null}}}}
+{"t": 71.3, "source": "rest", "data": {"seconds": 10.4, "vessels": [{"id": "e662f280-b2b3-4fd9-a870-81e689501d54", "name": "Construction Tripod", "situation": "LANDED", "body": "Kerbin", "loaded": true, "packed": false, "active": false, "target": false, "distance": 4.667076182661595, "srfSpeed": 3.368805718237032e-05, "surfacePosition": {"x": 157027.50747180608, "y": -509.51347585437344, "z": -579155.5834813634}}, {"id": "eb3d6100-11f9-4038-83f7-9ad51b7e8d10", "name": "Bill Kerman", "situation": "PRELAUNCH", "body": "Kerbin", "loaded": true, "packed": false, "active": true, "target": false, "distance": 0, "srfSpeed": 7.452200492158507e-09, "surfacePosition": {"x": 157027.39582138413, "y": -504.91117764337105, "z": -579154.816679267}}], "speeds": {"e662f280-b2b3-4fd9-a870-81e689501d54": 2.1065994779327365e-07, "eb3d6100-11f9-4038-83f7-9ad51b7e8d10": 6.182994710234625e-06}}}
+{"t": 71.3, "source": "craft", "data": {"vessel": "Construction Tripod", "parts": 4}}
+{"t": 71.3, "source": "craft", "data": {"vessel": "Bill Kerman", "parts": 1}}
+{"t": 71.3, "source": "kerbal", "data": {"state": "Idle (Grounded)", "held": null}}
+{"t": 71.4, "source": "window", "data": {"width": 1280, "height": 720}}
+{"t": 72.0, "source": "construction_tool", "args": {"panel": "open"}, "data": {"panelOpen": true, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+{"t": 117.1, "source": "found", "data": {"object": "ButtonSnap", "rect": {"left": 202, "top": 649, "right": 250, "bottom": 696}}}
+{"t": 117.7, "source": "snap", "data": {"step": "opened", "sprite": "angleSnaps_stateMap01", "setting": true}}
+{"t": 118.8, "source": "pause", "data": {"step": "paused", "paused": true, "resumed": true}}
+{"t": 118.8, "source": "snap", "data": {"step": "paused", "sprite": "angleSnaps_stateMap01", "setting": true}}
+{"t": 119.5, "source": "click", "data": {"step": "first click", "x": 226, "y": 672, "under": "ButtonSnap"}}
+{"t": 120.1, "source": "snap", "data": {"step": "first click", "sprite": "angleSnaps_stateMap01", "setting": false}}
+{"t": 121.1, "source": "pause", "data": {"step": "paused after the first click", "paused": true, "resumed": true}}
+{"t": 121.2, "source": "snap", "data": {"step": "paused after the first click", "sprite": "angleSnaps_stateMap01", "setting": false}}
+{"t": 121.9, "source": "click", "data": {"step": "second click", "x": 226, "y": 672, "under": "ButtonSnap"}}
+{"t": 122.4, "source": "snap", "data": {"step": "second click", "sprite": "angleSnaps_stateMap00", "setting": true}}
+{"t": 123.6, "source": "pause", "data": {"step": "paused after the second click", "paused": true, "resumed": true}}
+{"t": 123.6, "source": "snap", "data": {"step": "paused after the second click", "sprite": "angleSnaps_stateMap01", "setting": true}}
+{"t": 123.6, "source": "construction_tool", "args": {"panel": "close"}, "data": {"panelOpen": false, "tool": "Place", "selectedPart": null, "selectedTitle": null, "space": null}}
+===== end =====

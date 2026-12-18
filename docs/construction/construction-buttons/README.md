@@ -61,10 +61,12 @@ Move tool picked and the nose cone turned by 45° clicked, the Rotate tool picke
 clicked twice. The close-ups of the snap button are cropped from the bottom left of the screen and zoomed three
 times; the views of the coordinate space button are cropped from the top left of the screen, gizmo included.*
 
-To play it yourself, copy [construction-buttons.sfs](../../../ksp-auto-tests/construction/construction-buttons/construction-buttons.sfs) into the folder of a sandbox game
-and load it: Bill, an engineer, is on EVA five metres from a Mk1 pod standing on three small nose cones, the one
-facing the camera turned by 45° about its own axis. Start KSP again before each try: the coordinate space of the
-gizmos is kept from one part to the next, and from one flight to the next, until KSP quits.
+To play it yourself, unzip
+[construction-buttons-snap-button.sfs.zip](../../../ksp-auto-tests/construction/construction-buttons/checking/snap-button/construction-buttons-snap-button.sfs.zip)
+into the folder of a sandbox game and load it: Bill, an engineer, is on EVA five metres from a Mk1 pod standing on
+three small nose cones, the one facing the camera turned by 45° about its own axis. Start KSP again before each try:
+the coordinate space of the gizmos is kept from one part to the next, and from one flight to the next, until KSP
+quits.
 
 ## The culprits
 
@@ -128,47 +130,29 @@ next gizmo will use.
 **Why not patch `ToggleCoordSpaceButton`, which shows the button.** On a change of tool, it is called before the
 construction mode records the new tool: the tool it would read is the one being left.
 
-## Checked: the snap button
+## Checked
 
-KSP 1.12.5 in French with KSP Community Fixes 1.41.1, the save above loaded, the construction mode opened with the
-Place tool, then the game paused and resumed, as in [Why it matters](#why-it-matters).
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, in French, on the scene
+above: Bill, an engineer, on EVA next to the Mk1 pod standing on three small nose cones, KSP started fresh for each
+page.
 
-- **Without the fix:** the circle when the mode opens, and again after the pause, as shown above.
-- **With the fix:** the hexagon when the mode opens, and still after the pause. Clicks on the button switch the icon
-  at each click, and a pause after a click keeps the icon of the setting.
+- **The snap button**: the construction mode opened with the Place tool, then the game paused and resumed; the button
+  clicked, the game paused and resumed, twice. On stock, the icon shows fine moves when the mode opens, and again after
+  each pause, while parts move by steps; only a click sets the icon of the setting. With this mod, the icon shows the
+  setting at every step.
 
-| | With this fix |
-|---|---|
-| Construction mode opened | <img src="imgs/checked/snap-open.jpg" width="320" alt="Close-up of the snap button: a hexagon"> |
-| Paused, then resumed | <img src="imgs/checked/snap-unpaused.jpg" width="320" alt="Close-up of the snap button: a hexagon"> |
+  **→ Full chapter: [Checking the snap button](checking/snap-button.md)**
 
-## Checked: the coordinate space button
+- **The coordinate space button**: the turned nose cone selected with the Move tool, then the Rotate tool picked, the
+  button clicked, the Move tool picked, the button clicked, the Rotate tool picked. On stock, the label reads
+  *Absolute*, in English, with both tools, the Rotate tool's gizmo in local space, and after a change of tool it keeps
+  the space of the tool left. With this mod, it reads, translated, the space of the gizmo of the tool in use at every
+  step.
 
-The same game, KSP started fresh, the turned nose cone selected with the Move tool, then the Rotate tool picked and
-the button clicked.
+  **→ Full chapter: [Checking the coordinate space button](checking/coord-space-button.md)**
 
-- **Without the fix:** *Absolute* with both tools, as shown above.
-- **With the fix:** *Absolu* with the Move tool, *Local* with the Rotate tool, the rings tilted with the cone; a
-  click reads *Absolu*, the rings turned to the world's axes. Back to the Move tool, the label reads the Move tool's
-  own space again, and each tool keeps its own space from then on.
-
-<img src="imgs/checked/coord-move.jpg" width="640" alt="With this fix, the Move tool on the nose cone: the button reads Absolu">
-
-<img src="imgs/checked/coord-rotate.jpg" width="640" alt="With this fix, the Rotate tool on the nose cone: the button reads Local, the rings tilted with the cone">
-
-<img src="imgs/checked/coord-rotate-click.jpg" width="640" alt="With this fix, after a click on the button: it reads Absolu, the rings turned, the message Rotation : Absolue over the gizmo">
-
-At `Debug`, the fix writes one line each time it sets a button; for the gestures above, after its startup lines:
-
-```
-[KSPFixConstructionButtons] Version 0.1.0.0, snapIcon True, coordSpaceLabel True, log level Debug
-[KSPFixConstructionButtons] Snap icon fix installed
-[KSPFixConstructionButtons] Coordinate space label fix installed
-[KSPFixConstructionButtons] [DEBUG] Snap icon set to snapped (construction mode opened)
-[KSPFixConstructionButtons] [DEBUG] Snap icon set to snapped (game unpaused)
-[KSPFixConstructionButtons] [DEBUG] Coordinate space button set to World (move gizmo)
-[KSPFixConstructionButtons] [DEBUG] Coordinate space button set to Self (rotate gizmo)
-```
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Construction Buttons](../../../ksp-auto-tests/construction/construction-buttons/README.md).
 
 ## Work in progress
 
