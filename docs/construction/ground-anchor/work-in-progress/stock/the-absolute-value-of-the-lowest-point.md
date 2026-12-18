@@ -9,7 +9,7 @@ Part of [No More Workarounds](../../../../../README.md#construction-eva-construc
 
 The model fix of this mod gives the stock ground anchor a new collider, because `Vessel.CheckGroundCollision`
 takes the absolute value of the lowest point of a craft: with its origin below its collider, the anchor is
-put back 4.2 cm higher than it was placed ([The anchor's model](../../the-culprit.md#the-anchors-model)).
+put back 4.2 cm higher than it was placed ([The anchor's model](../../README.md#the-anchors-model)).
 
 The anchor is not the only part it moves. In
 [Checking parts lying alone: on the runway](../../../../stock-workarounds/lone-parts/checking/runway.md), two OX-STAT photovoltaic
@@ -89,7 +89,7 @@ the pass (KSP 1.8.1 against 1.12.5), the parts that have their origin below thei
 to them on stock's ground with the absolute value taken away.
 
 **Then, the fix.** With the pass taking the lowest point with its sign: the anchor alone and with a battery,
-as in [Checking the culprit: anchoring a base](../../checking/anchoring.md), without the model fix; the
+as in [Checking the anchor: anchoring a base](../../checking/anchoring.md), without the model fix; the
 OX-STAT panels of the runway, reloaded ten times; and a craft of several parts, loaded for the first time,
 on the ground and on the runway.
 

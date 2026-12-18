@@ -15,11 +15,10 @@ saves, the scripts and the `KSP.log` of every session, without this mod and with
 - and here, what the fixes share: Principia and the [performance runs](perfs/README.md), read in
   [what the fixes share](../../../docs/common/README.md).
 
-Each page has its folder at the same path as the page under `docs`: the logs, saves and crafts of
+Each page has its folder at the same path as the page under `docs`: the logs and saves of
 [An anchor on a static](../../../docs/construction/ground-anchor/non-regression/stock/an-anchor-on-a-static.md) are in
 [`ksp-auto-tests/construction/ground-anchor/non-regression/stock/an-anchor-on-a-static/`](../../construction/ground-anchor/non-regression/stock/an-anchor-on-a-static),
-and its screenshots in
-[`docs/construction/ground-anchor/imgs/non-regression/stock/an-anchor-on-a-static/`](../../../docs/construction/ground-anchor/imgs/non-regression/stock/an-anchor-on-a-static).
+and the screenshots of a page, when it has any, in the `imgs/` folder of its fix under `docs`, at the same path.
 A file that several pages use is in the folder of the page that measures with it. The scripts that play
 the protocols are in the `automation/` folder of each fix.
 

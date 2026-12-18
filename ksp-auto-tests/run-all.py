@@ -104,16 +104,6 @@ for case, trials in [("probe", 3), ("leg-kerbin", 3), ("lander", 3), ("lander-dr
     TESTS.append(("wheels", "check-" + case, CHECK,
                   "%s --trials %d --label modded --ksp {ksp} %s" % (case, trials, K)))
 
-# The ground, the statics, the scatter and the ROCs: their groups, each with its _setup (without --folder).
-TESTS += [
-    # The long ones last.
-    # The rivet only matters below 50 frames per second: its page plays it with Frame Limit at 30 (see FRAME_RATE).
-    ("construction", "anchor-base", "construction/ground-anchor/automation/run-anchor-on-a-static.py",
-     "--from-save anchor-base-desert-airfield --only base --base a532bd19-b0e5-4eaf-aec8-8e3918f38d89 "
-     "--alone 00882982-883c-466b-9ee6-b3677b3dad9c --loads 10 " + K),
-]
-# The frame rate a test is played at, capped by run-all.py for that test alone.
-FRAME_RATE = {"anchor-base": 30}
 # The tests that start a new game: run-all.py gives each its own folder, emptied first, with only the crafts in it.
 NEW_GAME = set()
 
@@ -336,29 +326,6 @@ def call(port, name, timeout=300, **args):
     return text
 
 
-def member(port, type_name, name, value=None):
-    """Reads a static member of a Unity or KSP type, or writes it when value is given."""
-    if value is None:
-        return json.loads(call(port, "get_member", type=type_name, member=name))["value"]
-    call(port, "set_member", type=type_name, member=name, value=value)
-
-
-def limit_frame_rate(port, fps):
-    """Caps the frame rate as Frame Limit of KSP's settings does, without restarting KSP: KSP reads the setting only
-    on its way to the main menu, and Unity ignores the cap while vertical sync is on. fps None lifts the cap and gives
-    vertical sync back. Returns the frame rate measured over two seconds."""
-    if fps:
-        member(port, "UnityEngine.QualitySettings", "vSyncCount", 0)
-        member(port, "UnityEngine.Application", "targetFrameRate", fps)
-    else:
-        member(port, "UnityEngine.Application", "targetFrameRate", member(port, "GameSettings", "FRAMERATE_LIMIT"))
-        member(port, "UnityEngine.QualitySettings", "vSyncCount", member(port, "GameSettings", "SYNC_VBL"))
-    frames, seconds = member(port, "UnityEngine.Time", "frameCount"), member(port, "UnityEngine.Time", "realtimeSinceStartup")
-    time.sleep(2)
-    return (member(port, "UnityEngine.Time", "frameCount") - frames) / \
-        (member(port, "UnityEngine.Time", "realtimeSinceStartup") - seconds)
-
-
 def settle(port, folder, save):
     """Loads save, waits until every loaded vessel is at rest (see REST_SPEED), and saves the game as <save>-settled,
     the save the settled run plays. Returns the name of that save and the seconds the vessels took to come to rest;
@@ -539,17 +506,12 @@ def main():
         print("=== %s: %s" % (name, subprocess.list2cmdline(command)), flush=True)
         with open(os.path.join(out, "output.txt"), "w", encoding="utf-8", newline="\n") as f:
             f.write(subprocess.list2cmdline(command) + "\n")
-            if name in FRAME_RATE:
-                fps = limit_frame_rate(args.port, FRAME_RATE[name])
-                f.write("frame rate capped at %d: %.1f measured\n" % (FRAME_RATE[name], fps))
             process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                        encoding="utf-8", errors="replace", cwd=os.path.dirname(command[1]))
             for line in process.stdout:
                 f.write(line)
                 f.flush()
             code = process.wait()
-            if name in FRAME_RATE:
-                f.write("frame rate cap lifted: %.1f measured\n" % limit_frame_rate(args.port, None))
         seconds = round(time.time() - start)
         results.append({"group": group, "name": name, "code": code, "seconds": seconds})
         print("=== %s: exit %d in %d s" % (name, code, seconds), flush=True)

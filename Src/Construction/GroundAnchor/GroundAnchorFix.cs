@@ -21,7 +21,8 @@ namespace com.github.lhervier.ksp.nmw.construction.groundanchor
     /// made of flat triangles between points at that height, and it can be centimetres below it: tens of
     /// centimetres at places on Kerbin. A vessel with wheels or legs has its root well above the ground and is
     /// never raised; an anchor has its origin on the ground and is raised by the whole gap, then riveted in the
-    /// air. Here a vessel holding a stock ground anchor is not raised: it is loaded where it was saved.
+    /// air. This mod's Landed Shape fix (LandedLoadFix) takes that one away: it loads every landed vessel, anchored
+    /// or not, where it was saved.
     ///
     /// A third one is much smaller. At load, an anchor already riveted is riveted again one rendered frame
     /// after its vessel is unpacked (ModuleGroundPart.MakePartKinematic); when that frame lasts longer than a
@@ -39,15 +40,6 @@ namespace com.github.lhervier.ksp.nmw.construction.groundanchor
         private const float Tolerance = 0.001f;
 
         /// <summary>
-        /// Applies the patch that keeps a vessel holding a stock ground anchor where it was saved, at load.
-        /// Throws when the patch cannot be applied: vessels are then raised as stock raises them.
-        /// </summary>
-        public static void Install(Harmony harmony)
-        {
-            harmony.CreateClassProcessor(typeof(CorrectedLandedAltitudePatch)).Patch();
-        }
-
-        /// <summary>
         /// Applies the patch that keeps a stock ground anchor, riveted when its vessel was saved, frozen from
         /// the moment it is unpacked until KSP rivets it again. Throws when the patch cannot be applied: the
         /// anchor is then riveted as stock rivets it.
@@ -55,50 +47,6 @@ namespace com.github.lhervier.ksp.nmw.construction.groundanchor
         public static void InstallRivet(Harmony harmony)
         {
             harmony.CreateClassProcessor(typeof(UnpackRivetPatch)).Patch();
-        }
-
-        /// <summary>Whether the vessel holds a stock ground anchor.</summary>
-        private static bool HoldsAnchor(Vessel vessel)
-        {
-            if (vessel == null || vessel.parts == null)
-            {
-                return false;
-            }
-            for (int i = 0; i < vessel.parts.Count; i++)
-            {
-                Part part = vessel.parts[i];
-                if (part != null && part.partInfo != null && part.partInfo.name == PartName)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        // Vessel.Load calls this once, for a landed vessel whose parts are loaded, and moves the vessel to the
-        // altitude it returns.
-        [HarmonyPatch(typeof(Vessel), "getCorrectedLandedAltitude")]
-        private static class CorrectedLandedAltitudePatch
-        {
-            private static bool Prefix(Vessel __instance, double lat, double lon, double alt, CelestialBody body,
-                ref double __result)
-            {
-                if (!HoldsAnchor(__instance))
-                {
-                    return true;
-                }
-                if (Log.IsDebugEnabled && body != null && body.pqsController != null)
-                {
-                    // What stock would have done, for the record: the height the skipped method compares with,
-                    // through the public overload (the one it calls is internal).
-                    double terrain = body.pqsController.GetSurfaceHeight(body.GetRelSurfaceNVector(lat, lon))
-                        - body.Radius;
-                    Log.Debug($"Ground anchor load fix: '{__instance.GetDisplayName()}' loaded at its saved altitude"
-                        + $" {alt:F4} m, which stock would have raised by {System.Math.Max(0.0, terrain - alt) * 1000.0:F1} mm");
-                }
-                __result = alt;
-                return false;
-            }
         }
 
         // Unpacking a ground part that was riveted when saved starts the coroutine that rivets it again

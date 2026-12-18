@@ -36,7 +36,7 @@ that jumps or sinks at each load; a pylon that jumps at each load.
    building, and pull on the cable with the winch.
 2. A small base with a Ground Anchor, and a second craft linked to it by a TJ-1 in docking mode, then the
    save loaded six times, as in
-   [Checking the culprit: anchoring a base](../../../construction/ground-anchor/checking/anchoring.md#the-protocol).
+   [Checking the anchor: anchoring a base](../../../construction/ground-anchor/checking/anchoring.md#the-protocol).
 3. A GP-20 pylon set on the ground in EVA, then the save loaded six times.
 
 Each without this mod, then with it.

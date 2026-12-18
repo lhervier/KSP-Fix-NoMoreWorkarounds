@@ -54,7 +54,7 @@ fall back to the ground. If this fix caused that, the player would see it on eve
   starts (`DeployedScienceExperiment.Start`), and never again: a part left unriveted keeps producing
   science.
 - **None of this goes through the code this fix changes.** The release and rivet are `ModuleGroundPart`'s
-  own. This mod's [rivet fix](../../../../construction/ground-anchor/the-fix.md#the-rivet) patches
+  own. This mod's [rivet fix](../../../../construction/ground-anchor/README.md#the-rivet-fix) patches
   `ModuleGroundPart.OnPartUnpack` too, but acts on the stock ground anchor only, and its fix of the
   anchor's collider and of the load clamp touch nothing else either.
 

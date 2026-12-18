@@ -196,7 +196,7 @@ without fighting the tools.
 | [Construction Air Walk](docs/construction/construction-air-walk/README.md) | After picking or dropping a part while standing on a solar panel or a light, a kerbal walks on thin air once off the vessel. | [See it](docs/construction/construction-air-walk/imgs/air-walk.gif) |
 | [Construction Toolbar](docs/construction/construction-toolbar/README.md) | A click on the Place tool warps time to the next morning. | [See it](docs/construction/construction-toolbar/imgs/toolbar.gif) |
 | [Construction Buttons](docs/construction/construction-buttons/README.md) | Two buttons of the construction mode do not show the mode in use. | |
-| [Ground Anchor](docs/construction/ground-anchor/README.md) | A ground anchor can never be left on the ground: each load raises the anchored base, and the anchor holds it in the air. | |
+| [Ground Anchor](docs/construction/ground-anchor/README.md) | A ground anchor can never be left on the ground: each load raises the anchored base, and the anchor holds it in the air. | [See it](docs/construction/ground-anchor/imgs/ground-anchor.gif) |
 
 ### Wheels
 

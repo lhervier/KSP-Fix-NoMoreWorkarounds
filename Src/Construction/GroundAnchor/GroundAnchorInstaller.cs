@@ -18,7 +18,7 @@ namespace com.github.lhervier.ksp.nmw.construction.groundanchor
             // for the whole session.
             DontDestroyOnLoad(gameObject);
             Settings.Load();
-            Log.Info($"enabled {Settings.Enabled}, model {Settings.Model}, load {Settings.VesselLoad}, " +
+            Log.Info($"enabled {Settings.Enabled}, model {Settings.Model}, " +
                 $"rivet {Settings.Rivet}, log level {Log.Level}");
             if (!Settings.Enabled)
             {
@@ -31,20 +31,6 @@ namespace com.github.lhervier.ksp.nmw.construction.groundanchor
                 // part database is ever reloaded.
                 GameEvents.OnPartLoaderLoaded.Add(OnPartLoaderLoaded);
                 Log.Info("Ground anchor model fix installed");
-            }
-            if (Settings.VesselLoad)
-            {
-                try
-                {
-                    GroundAnchorFix.Install(harmony);
-                    Log.Info("Ground anchor load fix installed");
-                }
-                catch (Exception e)
-                {
-                    // The patch is not in place: anchored vessels are loaded as stock loads them.
-                    Log.Error("Could not install the ground anchor load fix, anchored vessels are loaded as stock " +
-                        $"loads them: {e}");
-                }
             }
             if (Settings.Rivet)
             {

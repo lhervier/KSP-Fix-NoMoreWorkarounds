@@ -110,5 +110,5 @@ mod load with it, Principia works with it, and Tilt'Em and KAS are still to chec
 Every fix is on by default, and each can be turned off in [the settings](../common/settings.md). Nothing is written to
 your saves: turning a fix off gives you the stock terrain, statics, scatter or ground anchors back. An anchored base
 is then raised again at its next load, as stock raises it:
-[Removing this mod](../construction/ground-anchor/the-fix.md#removing-this-mod).
+[Removing this mod](../construction/ground-anchor/README.md#removing-this-mod).
 
