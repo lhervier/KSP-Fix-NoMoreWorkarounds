@@ -8,7 +8,7 @@ was set to carry: 2 ζ √(k m), ζ the damping ratio, k the spring, m that mass
 vessel follows. But within a physics step, the damper does not move that mass: it moves the leg and the part the leg
 hangs from, and the rest of the vessel follows a step later (see [why a damper can throw a vessel](README.md#why-it-matters)).
 When they weigh much less than what the damper was sized for, it is far too strong for them, and sends them back
-faster than they came. Two kinds of vessels meet it.
+faster than they came. Two kinds of vessels meet it; on stock, only the first shows it.
 
 ## A wheel on a light mount
 
@@ -28,21 +28,13 @@ and loaded there.*
 ## A part set for another vessel
 
 A setting stays with its part: nothing changes it behind the player's back, not even the part leaving its vessel. A
-landing leg taken off a lander in EVA construction keeps the setting it had there, sized for its share of the lander,
-nearly half a ton. Set down alone, the leg weighs 50 kg: its damper, sized for ten times its mass, throws it, as the
-game's own damper does without this fix
-([a damper too strong for a light vessel](../fixed-tuning/a-damper-too-strong-for-a-light-vessel.md)).
+landing leg taken off a lander in EVA construction keeps the damper it had there, sized for its share of the lander,
+nearly half a ton. Set down alone, the leg weighs 50 kg: that damper is ten times too strong for it.
 
-It only shows once the leg has its own mass: in stock, `ModuleCargoPart.MakePartSettle` makes a part placed alone weigh
-4 t, or 20 t below 0.8 g, for its first 3 s on the ground. [Lone Part
-Mass](../../stock-workarounds/lone-parts/README.md), another fix of this mod, gives it its own mass from the start.
-
-<img src="imgs/landing-leg.gif" alt="A landing leg set down alone on Kerbin, with the Ground fixes" width="50%">
-
-*KSP 1.12.5, KSP Community Fixes and the Ground fixes, without this fix: on Kerbin, the save
-[`landing-leg-kerbin.sfs.zip`](../../../ksp-auto-tests/wheels/damper-bounce/saves/landing-leg-kerbin.sfs.zip);
-in EVA construction, Bill Kerman takes a leg off the lander and sets it down on its foot. With this fix, it tips over
-onto its side and comes to rest ([A landing leg placed alone](non-regression/stock/landing-leg.md)).*
+On stock, it never shows: `ModuleCargoPart.MakePartSettle` makes a part placed alone weigh 4 t, or 20 t below 0.8 g,
+for its first 3 s on the ground, which holds the leg down while it tips over onto its side. With this mod, the leg
+weighs its own 50 kg from the start, and its damper is bounded for it: it is never thrown, and comes to rest on its
+side as on stock, more slowly ([A landing leg placed alone](non-regression/stock/landing-leg.md)).
 
 ## What bounds it
 

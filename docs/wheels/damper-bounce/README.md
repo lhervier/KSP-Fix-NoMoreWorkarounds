@@ -224,12 +224,6 @@ else if (offGround)
 With `logLevel = Debug` in the settings, the fix writes a line each time a suspension's damper starts or stops being
 bounded: [A landing leg placed alone](non-regression/stock/landing-leg.md) quotes one.
 
-### Limits
-
-- **A heavy rover still settles into its suspensions as it loads.** The rovers of 14 t of
-  [A heavy rover on Eve](checking/heavy-rover.md) slide at up to 38 and 93 mm/s in their first second of physics,
-  then lie still. That first settling comes from another bug.
-
 ## Work in progress
 
 - **Other parts with a suspension.** The fix applies to every part with `ModuleWheelSuspension`: landing legs, wheels
