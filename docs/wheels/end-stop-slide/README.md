@@ -6,30 +6,14 @@ a wheel rests on the end of its travel.
 > **In KSP, a rover whose wheels rest on their end-stops slides: sideways on flat ground, and down a slope, brakes
 > on.**
 
-<table>
-<tr>
-<td width="50%"><img src="imgs/rover.gif" alt="A rover on its end-stops, driven on flat ground, without this fix"></td>
-<td width="50%"><img src="imgs/rover-modded.gif" alt="The same rover on its end-stops, driven on flat ground, with this fix"></td>
-</tr>
-<tr>
-<td valign="top"><em>Without this fix: the rover's springs at their lowest in each wheel's window (Spring/Damper:
-Override, Spring Strength 0.05). Framed in red: all four wheels rest on their end-stops (<em>100 % stop</em>), their
-tyres read no load (<em>Load kN</em> 0.00), and the suspensions seem to carry none of the rover's weight. The tyres
-spin and slip, and the rover slides sideways as it turns, at times more across its heading than along it.</em></td>
-<td valign="top"><em>With this fix and its default settings: the rover's springs at the softest this mod's suspension
-window gives (<em>Auto</em> for a typed mass of 0.01 t, <em>Compression</em> 99 %: 8.52 kN/m). The wheels still rest on
-their end-stops, but each tyre reads the load its wheel carries, more on the outer wheels in a turn, and the
-suspensions carry the rover's whole weight. It drives normally, a few degrees off its heading at most in a turn.</em></td>
-</tr>
-</table>
+<img src="imgs/rover.gif" width="640" alt="On stock: a rover on its end-stops, driven on flat ground">
 
-*KSP 1.12.5, KSP Community Fixes, the [Ground](../../ground/README.md) fixes,
-[Auto Strut Fix](../../off-rails/auto-strut/README.md) and
-[Physics Easing Fix](../../stock-workarounds/physics-easing/README.md): the save
-[saves/SuspensionBounceEndStopsFlat.sfs](../../../ksp-auto-tests/wheels/end-stop-slide/saves/SuspensionBounceEndStopsFlat.sfs) loaded, the rover of
-[A rover on its end-stops](checked/a-rover-on-its-end-stops.md), 2.4 t on four TR-2L wheels, resting on its end-stops,
-then driven and steered on flat ground near the space centre, with the window of
-[KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension) open below it.*
+*KSP 1.12.5 and KSP Community Fixes, without this mod, with the window of [KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension) open
+below the rover: the rover of [A rover on its end-stops](checking/rover.md), 2.4 t on four TR-2L wheels, its springs
+set to their lowest in the window of a front wheel and of a rear wheel (Spring/Damper: Manual, Spring Strength 0.05),
+then driven on flat ground near the space centre. All four wheels rest on their end-stops (100 % stop), their tyres
+read no load (Load kN 0.00), and the suspensions seem to carry none of the rover's weight: the tyres skid, and the
+rover slides.*
 
 The cause: the tyres read the load of a wheel in the force of its spring alone, and the end-stop that carries the rest
 of the weight reports it nowhere (see [The culprits](#the-culprits)).
@@ -56,22 +40,6 @@ already past the end of its travel: it holds the vessel in jolts, one step on, o
 each one. VPP is written for a car made of one rigid body; KSP makes each wheel a vehicle of its own, on its own part.
 
 **→ Full chapter: [A bottomed wheel hides its weight from the tyres](a-bottomed-wheel-hides-its-weight-from-the-tyres.md)**
-
-## Checking the culprit
-
-The case has its page: the save it starts from, how to play it by hand, and what it shows without this fix,
-with it, and with this fix alone turned off. It was played with KSP's terrain detail on *High* (*Settings*,
-*Graphics*): loaded at another detail, its save puts the rover on a ground a little off.
-
-### A rover softened onto its end-stops
-
-A rover at rest on flat ground, its springs softened step by step from this mod's suspension window, until its wheels
-rest on their end-stops: played with this fix, then with this fix alone turned off. With this fix, a wheel reaching its
-end-stop keeps telling its tyre the load it carried before, and the suspensions keep carrying the same share of the
-rover's weight. With this fix off, the load of a bottomed wheel falls to what its spring alone pushes, down to nothing
-on the softest springs, and the rover starts to creep on flat ground, brakes on.
-
-**→ Full chapter: [A rover softened onto its end-stops](checked/a-rover-softened-onto-its-end-stops.md)**
 
 ## The fix
 
@@ -205,50 +173,46 @@ prefix and a postfix of `ModuleWheelDamage.FixedUpdate` show it to the damage mo
 
 ## Checked
 
-Each case has its page: the save or craft it starts from, how to play it by hand, the script that plays it, and what
-it shows without and with this fix. They were played with the Ground fixes, Auto Strut Fix and
-[Physics Easing Fix](../../stock-workarounds/physics-easing/README.md), without Parking Brake, which this fix is not
-compatible with ([Parking Brake](../README.md#other-fixes-and-parking-brake)): without this fix, then with its default settings, then again
-with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node in its `settings.cfg`), and with Fixed
-Tuning and this fix (`enabled = false` in the `DamperBounce` node). This fix hides the game's sliders: where a case needs soft springs, its
-save or craft holds them twice, the game's sliders at their lowest for the game without this fix, and the setting this
-mod's suspension window makes (*Auto* with a typed mass of 0.01 t) for this fix.
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, the vessel and each of its
+wheels read at every other physics step.
 
-The saves were made, and the cases played, with KSP's terrain detail on *High* (*Settings*, *Graphics*): loaded at
-another detail, a save puts its vessel on a ground a little off.
+- **A rover softened onto its end-stops**: a rover of 2.4 t at rest on flat ground, its springs softened step by step.
+  On stock, once its wheels rest on their end-stops, its tyres read less and less of its weight, down to nothing on
+  the softest springs, and it creeps, brakes on; with this mod, they read its whole weight at every step, and it stays
+  still.
 
-### A rover on its end-stops
+  **→ Full chapter: [Checking the culprit: a rover softened onto its end-stops](checking/softened.md)**
 
-A rover whose springs are set soft, on Kerbin: its wheels rest on their end-stops. Without this fix, its tyres read a
-fraction of its weight: it slides sideways on flat ground, and slides down a slope, brakes on. With Fixed Tuning
-alone, they read less than 1 % of it on flat ground, on the softest springs, and the rover slides as without this fix;
-a little over a third of it on the slope, and it slides down at about 0.9 m/s. With this fix, the tyres read the whole
-weight, and it holds.
+- **A rover on its end-stops**: the same rover on its softest springs, driven at 24 m/s on flat ground, then braked on
+  a slope of 20°, its springs softened onto its end-stops. On stock, its tyres read none of its weight on flat ground,
+  and it slides across its heading; on the slope, they read a quarter of it, and it slides down at 1.2 m/s, where the
+  springs the game gives hold it. With this mod, the tyres read its whole weight: it holds its line, and holds on the
+  slope.
 
-**→ Full chapter: [A rover on its end-stops](checked/a-rover-on-its-end-stops.md)**
+  **→ Full chapter: [Checking the culprit: a rover on its end-stops](checking/rover.md)**
 
-### A lander dropped onto its end-stops
+- **A lander dropped onto its end-stops**: a lander on four LT-1 legs, its springs set soft, let go from its launch
+  clamps onto the runway. On stock, the game's end-stop throws it back up at 7.8 m/s as its legs reach it, and at rest
+  its feet read none of its weight: it turns by 18° and slides. With this mod, the legs catch it, and it stays still.
 
-A lander on four LT-1 legs, its springs set soft, dropped from its launch clamps onto the runway: it comes to rest on
-its end-stops. Without this fix, its feet read none of its weight, and it slowly turns and slides; with it, it stays
-still. With Fixed Tuning alone, it bounces back up from the fall at up to 6 m/s, its legs leaving the ground, in two
-trials out of three; with this fix, the legs catch it on their end-stops, and it comes back up at a third of a metre
-per second at most.
+  **→ Full chapter: [Checking the culprit: a lander dropped onto its end-stops](checking/lander.md)**
 
-**→ Full chapter: [A lander dropped onto its end-stops](checked/a-lander-dropped-onto-its-end-stops.md)**
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of End-Stop Slide](../../../ksp-auto-tests/wheels/end-stop-slide/README.md).
 
-### A rover on its end-stops after a time warp
+## Non-regression tests
 
-The rover of the slope, its time warped on rails for a minute, as a player does near a rover at rest: not a culprit,
-a check that this fix still holds it once the game is back to normal time: its tyres read the whole weight of the
-rover, as before the warp.
+What works without this fix still works with it.
 
-**→ Full chapter: [A rover on its end-stops after a time warp](checked/a-rover-on-its-end-stops-after-a-time-warp.md)**
+### Stock
 
-### A rover driving in a straight line
+**A rover on its end-stops after a time warp: checked on Kerbin.** The rover of the slope on its end-stops, its time
+warped on rails for a minute: once back to normal time, with this mod, its tyres read its whole weight and it holds, as
+before the warp. On stock, it slides down after the warp as before it.
 
-A rover set off from standstill on flat ground, throttle held, its steering let go: not a culprit, a check that this
-fix does not make a rover turn on its own. Set off from the same place, it turns by about a tenth of a degree in
-30 s, with this fix or without it, in each of its configurations.
+**→ Full chapter: [A rover on its end-stops after a time warp](non-regression/stock/warp.md)**
 
-**→ Full chapter: [A rover driving in a straight line](checked/a-rover-driving-in-a-straight-line.md)**
+**A rover driving in a straight line: checked on Kerbin.** A rover set off from standstill on flat ground, throttle
+held, its steering let go, keeps its line within a quarter of a degree in 30 s, on stock and with this mod.
+
+**→ Full chapter: [A rover driving in a straight line](non-regression/stock/straight-line.md)**
