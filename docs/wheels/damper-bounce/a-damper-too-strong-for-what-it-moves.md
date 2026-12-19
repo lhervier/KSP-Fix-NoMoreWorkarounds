@@ -14,16 +14,16 @@ faster than they came. Two kinds of vessels meet it.
 
 A rover of 14 t on six TR-2L wheels, each at the end of a truss, set down on Eve: each wheel carries about 2.3 t, and
 gets a damper sized for it. Within a step, that damper moves a wheel and its 375 kg truss, half a ton: far too strong
-for them. Without this fix, KSP's own damper, sized from the spring of that wheel on Eve, does the same. With the
-player's setting alone, the rover still hops and breaks its wheels
-([A heavy rover on Eve](checked/a-heavy-rover-on-eve.md)); a base of 5 t lowered onto the same wheels by its hinges
-does not come to rest ([A rover lowered onto its wheels on Eve](checked/a-rover-lowered-onto-its-wheels-on-eve.md)).
+for them. Without this fix, KSP's own damper, sized from the spring of that wheel on Eve, does the same: the rover
+hops off its wheels as soon as physics starts ([A heavy rover on Eve](checking/heavy-rover.md)); a base
+of 5 t lowered onto the same wheels by its hinges does not come to rest
+([A rover lowered onto its wheels on Eve](checking/hinge-rover.md)).
 
 <img src="imgs/bulldozer-stock-eve.gif" alt="A heavy rover loaded on Eve, in stock" width="50%">
 
 *KSP 1.12.5, KSP Community Fixes and KSP-Mod-Bulldozer, without this fix: the bulldozer of
-[A heavy rover on Eve](checked/a-heavy-rover-on-eve.md), 14 t on six TR-2L wheels, set down on Eve, saved, and loaded
-there.*
+[A heavy rover on Eve](checking/heavy-rover.md), 14 t on six TR-2L wheels, set down on Eve, saved,
+and loaded there.*
 
 ## A part set for another vessel
 
@@ -41,8 +41,8 @@ Mass](../../stock-workarounds/lone-parts/README.md), another fix of this mod, gi
 
 *KSP 1.12.5, KSP Community Fixes and the Ground fixes, without this fix: on Kerbin, the save
 [`landing-leg-kerbin.sfs.zip`](../../../ksp-auto-tests/wheels/damper-bounce/saves/landing-leg-kerbin.sfs.zip);
-in EVA construction, Bill Kerman takes a leg off the lander and sets it down on its foot
-([A landing leg placed alone](checked/a-landing-leg-placed-alone.md)).*
+in EVA construction, Bill Kerman takes a leg off the lander and sets it down on its foot. With this fix, it tips over
+onto its side and comes to rest ([A landing leg placed alone](non-regression/stock/landing-leg.md)).*
 
 ## What bounds it
 

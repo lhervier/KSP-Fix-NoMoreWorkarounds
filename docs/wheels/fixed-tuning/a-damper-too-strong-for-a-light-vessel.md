@@ -28,7 +28,7 @@ A leg carrying 33 kg gets the stiffness of a leg carrying half a ton, and the da
 the damper is far too strong, and it throws it (see [why a damper can throw a vessel](../damper-bounce/README.md#why-it-matters)):
 a probe of 100 kg on three legs is thrown by it as soon as physics starts. A landing leg placed alone in EVA
 construction meets it too; the player's setting alone does not settle that one
-([A landing leg placed alone](../damper-bounce/checked/a-landing-leg-placed-alone.md)).
+([A landing leg placed alone](../damper-bounce/non-regression/stock/landing-leg.md)).
 
 <img src="imgs/small-probe.gif" alt="A light probe launched on the runway" width="50%">
 

@@ -36,8 +36,8 @@ damper is sized for the mass it carries. In return, a setting no longer follows 
 
 ## Damper Bounce
 
-A heavy rover on Eve hops until its wheels break, a landing leg set down alone flies off: a damper too strong for
-what it moves within a physics step sends a wheel or a leg back faster than it came. The mod bounds every damper, at
+A heavy rover on Eve hops until its wheels break: a damper too strong for what it moves within a physics step sends
+a wheel or a leg back faster than it came. The mod bounds every damper, at
 every physics step.
 
 **→ Full chapter: [Damper Bounce](damper-bounce/README.md)**

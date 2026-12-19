@@ -3,14 +3,13 @@
 Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md): a fix of how a suspension's damper
 is sized.
 
-> **In KSP, heavy rovers on light wheel mounts, and landing legs set down alone, bounce off the ground.** A heavy
-> rover on Eve hops until its wheels break, a base lowered onto its wheels by its hinges is kicked up as they touch,
-> and a landing leg set down alone in EVA construction flies off.
+> **In KSP, heavy rovers on light wheel mounts bounce off the ground.** A heavy rover on Eve hops until its wheels
+> break, and a base lowered onto its wheels by its hinges is kicked up as they touch.
 
 ![A heavy rover loaded on Eve](imgs/bulldozer-stock-eve.gif)
 
 *KSP 1.12.5, KSP Community Fixes and KSP-Mod-Bulldozer, without this fix: the bulldozer of
-[A heavy rover on Eve](checked/a-heavy-rover-on-eve.md), 14 t on six TR-2L wheels, set down on Eve, saved, and loaded
+[A heavy rover on Eve](checking/heavy-rover.md), 14 t on six TR-2L wheels, set down on Eve, saved, and loaded
 there. The other cases are shown in
 [A damper too strong for what it moves in a step](a-damper-too-strong-for-what-it-moves.md).*
 
@@ -34,8 +33,8 @@ per second. The culprits below lead there.
 
 The player's setting ([Fixed Tuning](../fixed-tuning/README.md)) sizes a damper for the mass its suspension was set to
 carry. Within a step, though, the damper only moves the leg and the part it hangs from. A wheel at the end of a light
-truss, under a heavy rover on Eve, is far lighter than the share it carries; a landing leg set down alone keeps the
-setting of the lander it was taken from. Either way, a damper right for the vessel throws what it moves.
+truss, under a heavy rover on Eve, is far lighter than the share it carries: a damper right for the vessel throws
+what it moves.
 
 **→ Full chapter: [A damper too strong for what it moves in a step](a-damper-too-strong-for-what-it-moves.md)**
 
@@ -59,42 +58,39 @@ its last contact touches down with a damper sized for its full tanks. The same h
 only on the ground: a damper bounded on the ground but left as it is in the air hits at the first contact, a step
 before the bound comes back.
 
-## Checking the culprit
+## Checked
 
-Each case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-without and with this fix. They were played with the Ground fixes, Auto Strut Fix and
-[Physics Easing Fix](../../stock-workarounds/physics-easing/README.md), without Parking Brake, which this fix is not
-compatible with ([Parking Brake](../README.md#other-fixes-and-parking-brake)): without this fix, then with its default settings, then again
-with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node in its `settings.cfg`), which shows that
-this fix does the work. The cases that the player's setting cures on its own are in
-[Fixed Tuning](../fixed-tuning/README.md#checking-the-culprit).
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, the vessel read at every
+other physics step.
 
-The saves were made, and the cases played, with KSP's terrain detail on *High* (*Settings*, *Graphics*): loaded at
-another detail, a save puts its vessel on a ground a little off.
+- **A heavy rover on Eve**: a rover of 14 t on six TR-2L wheels at the end of trusses, and the same with a blade of
+  3.5 t in place of one of its three ore tanks, loaded on Eve. On stock, they hop off their wheels at over 5 m/s, are
+  off the ground 12 and 14 % of the time, and still move 30 s later; with this mod, they stay on their wheels, under
+  0.1 m/s.
 
-### A landing leg placed alone
+  **→ Full chapter: [Checking the culprit: a heavy rover on Eve](checking/heavy-rover.md)**
 
-An LT-1 landing leg taken off a lander and set down alone, foot down, in EVA construction on Kerbin, with the Ground
-fixes and Physics Easing Fix: without this fix, it is thrown into the air about one time in two; with Fixed
-Tuning alone, it still is; with this fix, it tips over onto its side and comes to rest, ten times out of ten.
+- **A rover lowered onto its wheels on Eve**: a base of 5 t on six TR-2L wheels, lowered onto them by its hinges. On
+  stock, its wheels kick it up as they touch, and it still bounces 45 s later, unless its springs are set by hand;
+  with this mod, it settles, its springs left to the game.
 
-**→ Full chapter: [A landing leg placed alone](checked/a-landing-leg-placed-alone.md)**
+  **→ Full chapter: [Checking the culprit: a rover lowered onto its wheels on Eve](checking/hinge-rover.md)**
 
-### A heavy rover on Eve
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Damper Bounce](../../../ksp-auto-tests/wheels/damper-bounce/README.md).
 
-A rover of 14 t on six TR-2L wheels at the end of trusses, and the same with a blade of 3.5 t in place of one of its
-three ore tanks, loaded on Eve: without this fix, and with Fixed Tuning alone, it hops and breaks its wheels; with this
-fix, it stays on its wheels.
+## Non-regression tests
 
-**→ Full chapter: [A heavy rover on Eve](checked/a-heavy-rover-on-eve.md)**
+What works without this fix still works with it.
 
-### A rover lowered onto its wheels on Eve
+### Stock
 
-A base of 5 t on six TR-2L wheels, lowered onto them by its hinges on Eve: without this fix, its wheels kick it up
-as they touch, unless its springs are set by hand; with Fixed Tuning alone, it is still moving at the end of two
-trials out of three; with this fix, it settles.
+**A landing leg placed alone: checked on Kerbin.** An LT-1 leg taken off a lander in EVA construction and set down
+alone tips over onto its side and comes to rest next to where it was set down, on stock and with this mod, never
+thrown. On stock, it lies still within a second: KSP makes it weigh 4 t for its first 3 s on the ground. With this
+mod, it weighs its own 50 kg from the start, and rocks on its side for about 30 s before it lies still.
 
-**→ Full chapter: [A rover lowered onto its wheels on Eve](checked/a-rover-lowered-onto-its-wheels-on-eve.md)**
+**→ Full chapter: [A landing leg placed alone](non-regression/stock/landing-leg.md)**
 
 ## The fix
 
@@ -226,22 +222,15 @@ else if (offGround)
 ```
 
 With `logLevel = Debug` in the settings, the fix writes a line each time a suspension's damper starts or stops being
-bounded: [A landing leg placed alone](checked/a-landing-leg-placed-alone.md) quotes one.
+bounded: [A landing leg placed alone](non-regression/stock/landing-leg.md) quotes one.
 
 ### Limits
 
-- **A heavy rover can still shift a little as it settles after loading.** The rovers of 14 t of
-  [A heavy rover on Eve](checked/a-heavy-rover-on-eve.md), brakes on, turned up to 1.2° in the 30 s after loading,
-  and still moved at up to 3 mm/s over the last 10 s. That first settling comes from another bug.
+- **A heavy rover still settles into its suspensions as it loads.** The rovers of 14 t of
+  [A heavy rover on Eve](checking/heavy-rover.md) slide at up to 38 and 93 mm/s in their first second of physics,
+  then lie still. That first settling comes from another bug.
 
 ## Work in progress
 
-- **A damper that gives a suspension energy.** If the bound on a damper were wrong, a wheel or a leg would come back
-  up from the ground faster than it went down, and bounce higher at each landing instead of lower. To check it, with
-  the graph of [KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension), which draws each
-  suspension's compression at every physics step, watch the suspensions settle: the rover of
-  [A heavy rover on Eve](checked/a-heavy-rover-on-eve.md) loaded on Eve, a capsule on landing legs dropped from a
-  few tens of centimetres, and a landing leg placed alone, each with this fix, then with `enabled = false` in the `DamperBounce` node in
-  its `settings.cfg`. With the bound right, each swing of the compression is smaller than the one before it.
 - **Other parts with a suspension.** The fix applies to every part with `ModuleWheelSuspension`: landing legs, wheels
   and landing gear. It has been played with LT-05, LT-1 and LT-2 legs, and RoveMax S2 and TR-2L wheels only.

@@ -1,0 +1,18 @@
+# The mods of the bulldozer of "A heavy rover on Eve" without this mod: those of mods-stock.txt, KSP-Mod-Bulldozer,
+# whose blade the bulldozer carries, and Parallax Continued, which Bulldozer requires, with its stock textures and
+# what it requires (Kopernicus, KSPBurst), and Deferred, which nobody plays Parallax without; the mods of other authors
+# at the latest version CKAN offers. Bulldozer has no release yet: it is built from its clone next to the clone of
+# this mod, once CKAN has put Parallax, which it compiles against, into GameData.
+include mods-stock.txt
+ckan    Kopernicus                          latest
+ckan    ModularFlightIntegrator             latest
+ckan    KSPTextureLoader                    latest
+ckan    Shabby                              latest
+ckan    Deferred                            latest
+ckan    KSPBurst-Lite                       latest
+ckan    KSPBurst                            latest
+ckan    ParallaxContinued                   latest
+ckan    ParallaxContinued-Terrain-Textures  latest
+ckan    ParallaxContinued-Scatter-Textures  latest
+ckan    ParallaxContinued-Planet-Textures   latest
+github  lhervier/KSP-Mod-Bulldozer          0.1.0

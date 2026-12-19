@@ -201,6 +201,10 @@ def first(cell):
 #   saved_wanted(page)     the rows the save must hold, as tuples of SAVED_COLUMNS (default: CRAFT, vessel and parts)
 #   SAVED_COLUMNS          the columns of "The save on the disk" compared (default: vessel, parts)
 #   SAVED_CLAIM            the claim on the save on the disk: "the save holds ..., as the save it started from"
+#   SAVE_AGAIN_INSTALLS    {scene: install} the save of a scene is made again on (default: fix)
+#   read_files(start, saved)      what to read in both saves on the disk, into the raw log (optional)
+#   extract_files(files, page)    prints the tables of what read_files read (optional)
+#   check_files(checks, tables, page)   the claims on what read_files read (optional)
 
 SAVE_AGAIN_REST_MAX_S = 120
 
@@ -213,11 +217,13 @@ def save_again_steps(cc):
 def setup_main(cc, description, here):
     """The main of _setup/setup.py: step 1 puts the game and the saves made on stock into KSPDIR; each step after it
     makes the save of one page again with this mod (run-, extract-, validate-save-again.py of here), on the install
-    fix, and stops when its validation fails. With --pages, a step is skipped when none of those pages loads its save."""
+    fix (or that of cc.SAVE_AGAIN_INSTALLS), and stops when its validation fails. With --pages, a step is skipped when none of those pages loads its save."""
     import subprocess
     import zipfile
     pages = save_again_steps(cc)
-    played = {step: ("fix", page + "-save-again", cc.START[page], cc.SAVE_AGAIN[page]) for step, page in pages.items()}
+    installs = getattr(cc, "SAVE_AGAIN_INSTALLS", {})
+    played = {step: (installs.get(page, "fix"), page + "-save-again", cc.START[page], cc.SAVE_AGAIN[page])
+              for step, page in pages.items()}
 
     def script(kind):
         return os.path.join(here, "%s-save-again.py" % kind)
@@ -318,6 +324,8 @@ def run_save_again_main(cc, description):
                             "left": sum(1 for line in text.splitlines() if line.strip() in terrain.THIS_MOD_NODES),
                             "skipGroundPositioning True": text.count("skipGroundPositioning = True")})
     ksptest.entry("file before", {"path": start, "vessels": ksptest.saved_vessels(start)})
+    if hasattr(cc, "read_files"):
+        ksptest.entry("files", cc.read_files(start, path))
 
     ksptest.finish(options)
 
@@ -363,6 +371,9 @@ def extract_save_again_main(cc, argv):
             if in_save(vessel, page):
                 rows.append([which, vessel["name"], vessel["sit"], len(vessel["parts"])])
     print(ksptest.table(["save", "vessel", "situation", "parts"], rows))
+    if hasattr(cc, "extract_files"):
+        print()
+        cc.extract_files(saved.get("files"), page)
 
 
 def validate_save_again_main(cc, argv):
@@ -398,4 +409,6 @@ def validate_save_again_main(cc, argv):
         wanted = sorted((craft, str(parts)) for craft, parts in cc.CRAFT.items())
     checks.check(cc.SAVED_CLAIM, after == before == wanted,
                  detail="saved again: %s; started from: %s" % (after, before))
+    if hasattr(cc, "check_files"):
+        cc.check_files(checks, tables, page)
     checks.exit()
