@@ -163,6 +163,41 @@ times the spring a suspension never set would get on this vessel, as the game's 
 times its own: from soft enough to rest the wheel on its end-stop to twice as stiff as the default. It follows the
 vessel's mass while the window is open, and widens to hold a spring set from the suspension window outside it.
 
+### A change of spring, spread over time
+
+A new spring is not put on the wheel at once: it takes over from the old one gradually, over three natural periods
+of the suspension, 2π √(m / k), m the mass the suspension carries and k the softer of the two springs. The spring is
+multiplied by the same factor at each physics step, from the old value to the new one.
+
+Changed at once, a spring would push with a force many times the weight it carries, the moment it changes, and throw
+the vessel: a rover of a quarter of a ton on Eve, its springs raised from 29 to 600 kN/m in one go, jumped and broke
+three of its four wheels. Spread over a time longer than the suspension takes to respond, the change lets the vessel
+follow it: it rises or sinks gently as the spring stiffens or softens, and the force stays close to its weight. The
+same rover, the same change: nothing broken. The time is short for a light suspension (under a second for that
+rover) and longer for a heavy one (about three seconds for a leg carrying 23 t at 900 kN/m).
+
+Every setting goes through it: the buttons and the slider of the suspension window, the part's window, the
+levelling (which waits until the springs hold their new value before it measures again), and the first setting of a
+suspension never set, which starts from the spring the game had given it.
+
+### Warnings in flight
+
+A setting that does not fit what a suspension carries shows once the vessel stands still: a rover set for Kerbin
+sinks less on the Mun, a lander set for its full tanks stands high once it has burnt them. When the active vessel has
+stood still on the ground for 3 s, its legs and wheels down and touching the ground are judged on their compression
+over that time:
+
+- **too stiff** under 15 % of the travel. The game's wheel keeps its rest point at 10 % of the travel at least: a
+  spring far too stiff still reads 10 to 12 %, never less. A rover set for a third of its travel on Kerbin sinks about
+  14 % on the Mun.
+- **too soft** over 90 %, near or on its end-stop.
+
+Then a message shows on screen, once per landing: *Suspensions: 4 too stiff for what they carry. Open the Suspensions
+window to level them.* It names only what was found. The toolbar button of the suspension window bears an orange
+warning triangle for as long as the fault lasts. A wheel bumping as the vessel moves or touches down is no warning:
+only a vessel standing still is judged. The warning is armed again when the vessel leaves the ground, another vessel
+becomes active, or a spring changes.
+
 ### The settings
 
 In the mod's `settings.cfg` file: `enabled = false` in the `FixedTuning` node gives the suspensions back to the game, as without this fix;
