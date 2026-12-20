@@ -33,6 +33,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
         internal virtual SuspensionWatch Watch => null;
         private bool warningShown;
 
+        /// <summary>Whether the toolbar icon bears the warning triangle; read by the scripts of the Features pages.</summary>
+        public bool IconWarns => warningShown;
+
+        /// <summary>How many warnings were put on screen since the scene opened, and the last one's text; read by the
+        /// scripts of the Features pages.</summary>
+        public int WarningsPosted { get; private set; }
+        public string LastWarning { get; private set; } = "";
+
         private void Start()
         {
             if (!FixedTuning.Enabled)
@@ -112,8 +120,10 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
                 // Only what was found: too stiff, too soft, or both.
                 string key = watch.Soft == 0 ? "suspensions_warningStiff"
                     : watch.Stiff == 0 ? "suspensions_warningSoft" : "suspensions_warning";
-                ScreenMessages.PostScreenMessage(ModLocalization.GetString(key, watch.Stiff, watch.Soft),
-                    WarningSeconds, ScreenMessageStyle.UPPER_CENTER, WarningColor);
+                LastWarning = ModLocalization.GetString(key, watch.Stiff, watch.Soft);
+                WarningsPosted++;
+                ScreenMessages.PostScreenMessage(LastWarning, WarningSeconds, ScreenMessageStyle.UPPER_CENTER,
+                    WarningColor);
             }
             if (watch.Warning != warningShown && toolbarButton != null)
             {

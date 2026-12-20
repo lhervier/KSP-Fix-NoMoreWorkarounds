@@ -17,13 +17,21 @@ the first physics step that sees them, from the vessel's mass shared equally amo
                                     landing leg on it; loaded as made: the game docks the two again as the save loads,
                                     and a save made again would hold one vessel where this one holds two
 
-Three pages:
+Three checked pages, played on stock and with this mod:
 
-    probe           checked: the probe launched onto the runway from the SPH, sampled for 20 s
-    rover-eve       checked: the rover loaded on Eve, sampled for 30 s
-    tank-graze      checked: the two vessels undocked, the probe switched to, its servo turned to 179 degrees: the
-                    leg swings until its foot meets the side of the tank; sampled for 8 s, ten trials in a row, the
-                    save loaded before each
+    probe           the probe launched onto the runway from the SPH, sampled for 20 s
+    rover-eve       the rover loaded on Eve, sampled for 30 s
+    tank-graze      the two vessels undocked, the probe switched to, its servo turned to 179 degrees: the leg swings
+                    until its foot meets the side of the tank; sampled for 8 s, ten trials in a row, the save loaded
+                    before each
+
+Four Features pages, what this mod adds to the game, played with this mod only (stock has nothing of it), all on the
+rover of rover-eve as saved again:
+
+    level           its springs made too stiff, then Level on the ground in its Suspensions window
+    warnings        too stiff, then too soft, then set for its mass: the warning on screen and on the toolbar icon
+    ramp            its springs raised from 29 to 600 kN/m at once: the wheel's spring read at every physics step
+    by-hand         one wheel's spring set in its part's window
 
 What the scripts read: the active vessel at every other physics step (sample_members): its speed over the ground (the
 navball's), its vertical speed, its parts, and of each leg or wheel whether it touches the ground and how deep its
@@ -69,9 +77,13 @@ CRAFT_FILE = os.path.join(FOLDERS[PROBE], "fixed-tuning-probe.craft")
 
 PROVIDED = {GAME: [os.path.join(FOLDERS[scene], START[scene] + ".sfs.zip") for scene in (ROVER, TANK)]}
 BOTH = ("stock", "fix")
+LEVEL, WARNINGS, RAMP, BY_HAND = "level", "warnings", "ramp", "by-hand"
+FEATURES = (LEVEL, WARNINGS, RAMP, BY_HAND)
 SAVES = {PROBE: {i: [] for i in BOTH},
          ROVER: {i: [SAVE_AGAIN[ROVER]] for i in BOTH},
          TANK: {i: [START[TANK]] for i in BOTH}}
+for feature in FEATURES:
+    SAVES[feature] = {"fix": [SAVE_AGAIN[ROVER]]}
 SCENE_OF = {SAVE_AGAIN[ROVER]: ROVER, START[TANK]: TANK}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME, crafts={PROBE: [CRAFT_FILE]})
@@ -89,6 +101,15 @@ WHEELS = {PROBE: [749513586, 1180879122, 4027944517],
 # 179 gives 179.01, where 180 would give 180.01, taken for -179.99, and the servo would turn the other way.
 SERVO = 3831043543
 SERVO_ANGLE = 179
+
+# The Features pages: the rover's piece (the persistent id of its first part, its probe core), its wheels in their
+# symmetry pairs, and the springs set, in kN/m (it holds 29.5 as saved: 33 % of its travel on Eve).
+ROVER_PIECE = 980819581
+PAIRS = [(676211534, 1142815800), (2431374773, 2754713754)]
+STIFF, SOFT, RAMP_TO, BY_HAND_SPRING = 180, 5, 600, 40
+FEATURES_FOLDER = os.path.join(GROUP_FOLDER, "features")
+# How long the ramp is sampled, from half a second before the spring is set.
+RAMP_SECONDS = 4
 
 # How long each scene is sampled; the tank's trials.
 SECONDS = {PROBE: 20, ROVER: 30, TANK: 8}
@@ -218,6 +239,128 @@ def play_tank(ksp, folder, save, install):
         ksptest.read("list_vessels", loaded=True)
 
 
+# --- Playing the Features pages ----------------------------------------------------------------------------------
+
+WINDOW = ["watch.Stiff", "watch.Soft", "IconWarns", "WarningsPosted", "LastWarning"]
+
+
+def read_window(label):
+    """The warning as the flight's Suspensions window holds it: legs judged too stiff and too soft, the toolbar icon
+    marked, the warnings put on screen and the last one's text."""
+    answer = ksptest.call("get_member", type="SuspensionsUIFlight", members=WINDOW)
+    ksptest.entry("window", {"label": label, "values": answer.get("values", {})})
+
+
+def read_piece(label):
+    """The rover's piece as the Suspensions window shows it (suspension_pieces_read)."""
+    answer = ksptest.call("suspension_pieces_read")
+    pieces = [p for p in answer.get("pieces", []) if p.get("id") == ROVER_PIECE]
+    ksptest.entry("piece", {"label": label, "piece": pieces[0] if pieces else None})
+
+
+def set_piece(action, value=0):
+    """A click in the window, on the rover's piece (suspension_piece_set)."""
+    answer = ksptest.call("suspension_piece_set", pieceId=ROVER_PIECE, action=action, value=value)
+    ksptest.entry("set", {"action": action, "value": value, "result": answer.get("result")})
+
+
+def wait_level(most=120):
+    """Waits until the levelling is over; its status and report to the raw log."""
+    status, report = "", []
+    for _ in range(int(most / 2)):
+        read = ksptest.call("suspension_tuning_read")
+        status, report = read.get("levelling", ""), read.get("levellingReport", [])
+        if not status.startswith("running"):
+            break
+        ksptest.wait(2)
+    ksptest.entry("levelling", {"status": status, "report": report})
+
+
+def play_level(ksp, folder, save, install):
+    """The rover, its springs made too stiff in the window, then levelled on the ground."""
+    load(folder, save)
+    read_piece("loaded")
+    set_piece("spring", STIFF)
+    ksptest.wait(8)
+    read_window("too stiff")
+    read_piece("too stiff")
+    set_piece("level")
+    wait_level()
+    ksptest.wait(6)
+    read_piece("levelled")
+    read_window("levelled")
+
+
+def play_warnings(ksp, folder, save, install):
+    """The rover as saved, too stiff, a while later, too soft, then set for its mass again (Full)."""
+    load(folder, save)
+    ksptest.wait(5)
+    read_window("as saved")
+    set_piece("spring", STIFF)
+    ksptest.wait(8)
+    read_window("too stiff")
+    ksptest.wait(8)
+    read_window("too stiff, 8 s later")
+    set_piece("spring", SOFT)
+    ksptest.wait(10)
+    read_window("too soft")
+    read_piece("too soft")
+    set_piece("full")
+    ksptest.wait(10)
+    read_window("set for its mass")
+
+
+def play_ramp(ksp, folder, save, install):
+    """The rover, its springs raised to RAMP_TO at once in the window; each wheel's spring, whether it is broken, and
+    the rover's speed read at every physics step from half a second before."""
+    load(folder, save)
+    read_piece("loaded")
+    reads = [dict(type="FlightGlobals", member="ActiveVessel.srfSpeed", label="speed"),
+             dict(type="FlightGlobals", member="ActiveVessel.parts.Count", label="parts")]
+    for n, part in enumerate(p for pair in PAIRS for p in pair):
+        reads += [dict(type="ModuleWheelBase", member="Wheel.wheelCollider.springRate",
+                       match="part.persistentId=%d" % part, label="k%d" % n),
+                  dict(type="ModuleWheels.ModuleWheelDamage", member="isDamaged",
+                       match="part.persistentId=%d" % part, label="broken%d" % n)]
+    path = os.path.join(ksp, SAMPLES_FILE)
+    done = {}
+
+    def work():
+        try:
+            ksptest.call("sample_members", reads=reads, every="physics", interval=1, seconds=RAMP_SECONDS,
+                         frames=5000, path=path)
+        except Exception as e:  # noqa: BLE001 -- raised again in the main thread
+            done["error"] = e
+    thread = threading.Thread(target=work)
+    thread.start()
+    ksptest.wait(0.5)
+    set_piece("spring", RAMP_TO)
+    thread.join()
+    if "error" in done:
+        raise done["error"]
+    with open(path, encoding="utf-8") as f:
+        table = json.load(f)
+    os.remove(path)
+    ksptest.entry("samples", {"label": RAMP, "columns": table["columns"], "rows": table["rows"]})
+    read_piece("after")
+
+
+def play_by_hand(ksp, folder, save, install):
+    """The rover, one wheel's spring set in its part's window, as a player types it."""
+    load(folder, save)
+    read_piece("loaded")
+    wheel = PAIRS[0][0]
+    ksptest.call("part_menu", action="open", part=wheel)
+    ksptest.read("set_part_menu_value", part=wheel, field="springRate", value=BY_HAND_SPRING)
+    ksptest.call("part_menu", action="close")
+    ksptest.wait(3)
+    read_piece("set by hand")
+
+
+PLAY = {ROVER: play_rover, TANK: play_tank, LEVEL: play_level, WARNINGS: play_warnings, RAMP: play_ramp,
+        BY_HAND: play_by_hand}
+
+
 def run_main(description, page):
     """The main of a page's run.py: the page's craft or each of its saves for the install, in turn."""
     options = GROUP.run_arguments(description, page).parse_args()
@@ -228,8 +371,8 @@ def run_main(description, page):
         ksptest.section(PROBE)
         play_probe(ksp, folder, options.install)
     for save in GROUP.saves[page][options.install]:
-        ksptest.section(SCENE_OF[save])
-        (play_rover if page == ROVER else play_tank)(ksp, folder, save, options.install)
+        ksptest.section(page if page in FEATURES else SCENE_OF[save])
+        PLAY[page](ksp, folder, save, options.install)
     ksptest.finish(options)
 
 
@@ -349,9 +492,81 @@ def extract(raw, log, page):
         for scene, label, data, rows in ((s, lb, d, rows_of(d, s)) for s, lb, d in found)]))
 
 
+def extract_feature(raw, log, page):
+    """The Markdown of a run of a Features page: the warning at each step, the rover's piece and its wheels at each
+    step, the levelling, and for ramp the springs read at every physics step."""
+    sections = ksptest.parse_log(raw)
+    entries = [e for _, es in sections for e in es]
+    windows = [e["data"] for e in entries if e["source"] == "window"]
+    if windows:
+        print("## The warning")
+        print()
+        print(ksptest.table(["step", "too stiff", "too soft", "icon marked", "warnings on screen", "last warning"],
+                            [[w["label"], w["values"].get("watch.Stiff"), w["values"].get("watch.Soft"),
+                              "yes" if w["values"].get("IconWarns") else "no", w["values"].get("WarningsPosted"),
+                              w["values"].get("LastWarning") or "none"] for w in windows]))
+        print()
+    pieces = [e["data"] for e in entries if e["source"] == "piece" and e["data"].get("piece")]
+    if pieces:
+        print("## The piece")
+        print()
+        print(ksptest.table(["step", "Full lit", "Dry lit", "Level lit", "by hand", "springs"],
+                            [[p["label"]] + ["yes" if p["piece"].get(k) else "no"
+                                             for k in ("fullLit", "dryLit", "levelLit", "byHand")]
+                             + [p["piece"].get("springs")] for p in pieces]))
+        print()
+        print("## The wheels")
+        print()
+        print(ksptest.table(["step", "wheel", "spring", "set", "bar", "compression"],
+                            [[p["label"], str(int(w["partId"])), "%.1f kN/m" % w["spring"], w["tunedHow"] or "none",
+                              w["bar"], "%.1f %%" % w["barPct"]]
+                             for p in pieces for w in p["piece"]["suspensions"]]))
+        print()
+    levelling = [e["data"] for e in entries if e["source"] == "levelling"]
+    if levelling:
+        print("## The levelling")
+        print()
+        print(ksptest.table(["status"], [[levelling[-1]["status"]]]))
+        print()
+    if page == RAMP:
+        for scene, label, data in samples(sections):
+            at = {name: n for n, name in enumerate(data["columns"])}
+            rows = data["rows"]
+            print("## The springs, step by step")
+            print()
+            found = []
+            for n in range(4):
+                ks = [r[at["k%d" % n]] for r in rows if isinstance(r[at["k%d" % n]], (int, float))]
+                times = [r[at["time"]] for r in rows if isinstance(r[at["k%d" % n]], (int, float))]
+                first, last = (ks[0], ks[-1]) if ks else (None, None)
+                between = [(t, k) for t, k in zip(times, ks) if first and last and
+                           min(first, last) * 1.01 < k < max(first, last) * 0.99]
+                ramp = (between[-1][0] - between[0][0]) if len(between) > 1 else 0
+                jumps = [b / a for a, b in zip(ks, ks[1:]) if a > 0]
+                broken = any(r[at["broken%d" % n]] is True for r in rows)
+                found.append(["k%d" % n, "%.1f kN/m" % first if first else "none",
+                              "%.1f kN/m" % last if last else "none", len(between), "%.2f s" % ramp,
+                              "%.3f" % max(jumps) if jumps else "none", "yes" if broken else "no"])
+            print(ksptest.table(["wheel", "spring at the start", "spring at the end", "steps in between",
+                                 "ramp", "largest step", "broken"], found))
+            print()
+            speeds = [r[at["speed"]] for r in rows if isinstance(r[at["speed"]], (int, float))]
+            parts = [r[at["parts"]] for r in rows if isinstance(r[at["parts"]], (int, float))]
+            print("## The rover")
+            print()
+            print(ksptest.table(["top speed", "parts"], [[speed(max(speeds) if speeds else None),
+                                                         parts_text((parts[0], parts[-1]) if parts else None)]]))
+            print()
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in LOG]))
+
+
 def extract_main(page):
     """The main of a page's extract.py: argv is <raw log> <KSP.log>."""
-    extract(sys.argv[1], sys.argv[2], page)
+    (extract_feature if page in FEATURES else extract)(sys.argv[1], sys.argv[2], page)
 
 
 # --- Validating --------------------------------------------------------------------------------------------------
@@ -395,6 +610,26 @@ def row(tables, title):
     """The first row of a table, or None."""
     rows = tables.get(title, [[]])[0]
     return rows[0] if rows else None
+
+
+def step(tables, title, label):
+    """The row of a Features table for one step, or None."""
+    for r in tables.get(title, [[]])[0]:
+        if r.get("step") == label:
+            return r
+    return None
+
+
+def wheels(tables, label):
+    """The rows of the wheels table for one step, by wheel id."""
+    return {r["wheel"]: r for r in tables.get("The wheels", [[]])[0] if r.get("step") == label}
+
+
+def check_on(checks, tables):
+    """Every Features page: this mod running."""
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    checks.check("KSP.log: Fixed Tuning on once", log.get("Fixed Tuning on") == "1",
+                 detail=log.get("Fixed Tuning on", "not read"))
 
 
 def validate_main(description, validate):

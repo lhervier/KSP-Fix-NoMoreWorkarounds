@@ -9,8 +9,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
     /// Watches the suspensions of the active vessel once it stands still on the ground, and tells when some are set
     /// far off for what they carry: too stiff (they hardly sink) or too soft (they sink near or onto their end-stops).
     /// A leg folded or off the ground is left out; a wheel bumping while the vessel moves or touches down is not a
-    /// warning: the vessel must stand still for <see cref="StillSeconds"/>, and each leg is judged on its compression
-    /// averaged over that time. One warning per landing: it is armed again when the vessel leaves the ground, another
+    /// warning: the vessel must stand still for <see cref="StillSeconds"/>, its springs done changing, and each leg is
+    /// judged on its compression averaged over that time. One warning per landing: it is armed again when the vessel leaves the ground, another
     /// vessel becomes active, or a spring changes.
     /// </summary>
     internal class SuspensionWatch
@@ -76,6 +76,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
                 Rearm();
             }
             float time = Time.time;
+            // A spring still on its ramp (FixedTuning): judge the legs once they hold their new spring, not on a mean
+            // of the old and the new.
+            if (FixedTuning.RampLeft(tunings) > 0f)
+            {
+                stillSince = -1f;
+                samples.Clear();
+                return false;
+            }
             if (stillSince < 0f)
             {
                 stillSince = time;

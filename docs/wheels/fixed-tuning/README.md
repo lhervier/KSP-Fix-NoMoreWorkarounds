@@ -108,6 +108,22 @@ at 2.4 m/s (median), undamaged, in ten trials out of ten.
 
 **→ Full chapter: [Checking the culprit: a landing leg swung against a fuel tank](checking/tank-graze.md)**
 
+## Features
+
+This fix adds to the game what stock does not have: a window to set the suspensions, a levelling, warnings, a ramp.
+Each feature has its page, played by a script with this mod only (stock has nothing to compare with), so that a
+regression, a new version of KSP or of this mod, shows at once. All of them on the light rover of
+[a light rover on Eve](checking/rover-eve.md), made again with this mod:
+
+- **[Level on the ground](features/level.md)**: its springs made six times too stiff, then levelled: every wheel back
+  to a third of its travel in 3 passes, the warning gone.
+- **[The warnings in flight](features/warnings.md)**: too stiff, then too soft, then set for its mass: one warning
+  each time, on screen and on the toolbar icon, none while nothing changes, gone once set right.
+- **[A change of spring spread over time](features/ramp.md)**: its springs raised twentyfold at once: the wheels take
+  them over 0.83 s, never more than ×1.07 a step, none broken.
+- **[A spring set in the part's window](features/by-hand.md)**: the wheel and its symmetry counterpart set, marked set
+  by hand.
+
 ## The fix
 
 Each suspension gets a spring, in kN/m, and a damping ratio, saved with the craft and the vessel. Nothing changes them

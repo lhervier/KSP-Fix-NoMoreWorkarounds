@@ -9,8 +9,10 @@ the craft, the saves, the scripts and the `KSP.log` of every session, without th
 The pages are played by the scripts of [`automation/`](automation), on the model of every page "played by a script":
 `automation/_setup/setup.py` makes the game `fixed-tuning`, puts the craft and the saves made without this mod into it
 (step 1) and saves the rover's again with this mod (step 2, `run-/extract-/validate-save-again.py`);
-`automation/probe/`, `automation/rover-eve/` and `automation/tank-graze/` each hold `setup.py`, `run.py`, `extract.py`
-and `validate.py`, and `fixedtuning.py` what they share. Two installs: `stock` and `fix` (`automation/mods-*.txt`).
+`automation/probe/`, `automation/rover-eve/` and `automation/tank-graze/` (the checked pages), and `automation/level/`,
+`automation/warnings/`, `automation/ramp/` and `automation/by-hand/` (the Features pages, what this mod adds, played
+with it only), each hold `setup.py`, `run.py`, `extract.py` and `validate.py`, and `fixedtuning.py` what they share.
+Two installs: `stock` and `fix` (`automation/mods-*.txt`).
 The pages tell how to run them.
 
 The scripts read the active vessel and each of its legs or wheels at every other physics step (`sample_members` of
@@ -50,3 +52,17 @@ In [`checking/tank-graze/`](checking/tank-graze):
   an LT-2 landing leg on it (it needs Breaking Ground). The game docks the two again as the save loads: a save made
   again would hold one vessel where this one holds two;
 - the runs: `tank-graze-stock`, `tank-graze-fix` (`.txt`, `.log.gz`), ten trials each.
+
+## Features
+
+The pages of what this mod adds, played with it only, all on the rover's save made again, in
+[`checking/rover-eve/`](checking/rover-eve). In [`features/`](features), one folder per page, its run
+`<page>-fix` (`.txt`, `.log.gz`):
+
+- [Level on the ground](../../../docs/wheels/fixed-tuning/features/level.md): [`features/level/`](features/level);
+- [The warnings in flight](../../../docs/wheels/fixed-tuning/features/warnings.md):
+  [`features/warnings/`](features/warnings);
+- [A change of spring spread over time](../../../docs/wheels/fixed-tuning/features/ramp.md):
+  [`features/ramp/`](features/ramp);
+- [A spring set in the part's window](../../../docs/wheels/fixed-tuning/features/by-hand.md):
+  [`features/by-hand/`](features/by-hand).
