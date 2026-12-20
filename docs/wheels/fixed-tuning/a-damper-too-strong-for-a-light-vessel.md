@@ -33,7 +33,7 @@ construction meets it too; the player's setting alone does not settle that one
 <img src="imgs/small-probe.gif" alt="A light probe launched on the runway" width="50%">
 
 *KSP 1.12.5 and KSP Community Fixes, without this fix: the probe of
-[A light probe on the runway](checked/a-light-probe-on-the-runway.md), launched from the SPH onto the runway.*
+[A light probe on the runway](checking/probe.md), launched from the SPH onto the runway.*
 
 A heavy world makes this culprit worse. On Kerbin, a vessel of a few hundred kilograms stays just short of the edge
 where a damper sends the leg back: its damper, the one of the floor's half ton, takes off almost all the leg's speed at
@@ -47,7 +47,7 @@ motion once more.
 <img src="imgs/minirover-stock-eve.gif" alt="A light rover loaded on Eve, in stock" width="50%">
 
 *KSP 1.12.5 and KSP Community Fixes, without this fix: a rover of a quarter of a ton on four RoveMax S2 wheels, set
-down on Eve, saved, and loaded there ([A light rover on Eve](checked/a-light-rover-on-eve.md)).*
+down on Eve, saved, and loaded there ([A light rover on Eve](checking/rover-eve.md)).*
 
 A light vessel can meet this culprit against another vessel too. A suspension reads how far it has sunk along a ray
 cast down the leg's axis, and pushes against whatever that ray meets
@@ -60,7 +60,7 @@ vessel this light turns it into a push that throws the vessel sideways, often ha
 
 *KSP 1.12.5, KSP Community Fixes and Breaking Ground, without this fix: a vessel of 400 kg on the runway swings an
 LT-2 landing leg on an F-12 rotation servo against the side of an FL-T400 tank
-([A landing leg swung against a fuel tank](checked/a-landing-leg-swung-against-a-fuel-tank.md)).*
+([A landing leg swung against a fuel tank](checking/tank-graze.md)).*
 
 ## The player's setting
 

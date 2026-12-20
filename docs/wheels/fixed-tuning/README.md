@@ -78,38 +78,35 @@ make, and its damper throws it sideways.
 
 ## Checking the culprit
 
-Each case has its page: the save or craft it starts from, how to play it by hand, the script that plays it, and what
-it shows without and with this fix. They were played with the Ground fixes, Auto Strut Fix and
-[Physics Easing Fix](../../stock-workarounds/physics-easing/README.md), without Parking Brake, which this fix is not
-compatible with ([Parking Brake](../README.md#other-fixes-and-parking-brake)): without this fix, then with its default settings, then again
-with Fixed Tuning alone (`enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node in its `settings.cfg`): the player's
-setting cures them on its own. The bench of a rover docked to a base standing on the ground is in
-[Work in progress](#work-in-progress).
-
-The saves were made, and the cases played, with KSP's terrain detail on *High* (*Settings*, *Graphics*): loaded at
-another detail, a save puts its vessel on a ground a little off.
+Each case has its page: the craft or save it starts from, the protocol, what it shows on stock and with this mod as
+installed, and the scripts that play it, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
+in an install of KSP 1.12.5 with KSP Community Fixes. The craft and the saves were made without this mod, their
+suspensions never set: with this mod, the fix sets them at the first physics step that sees them, from the vessel's
+mass shared equally among them ([Suspensions never set](#suspensions-never-set)). The bench of a rover docked to a base
+standing on the ground is in [Work in progress](#work-in-progress).
 
 ### A light probe on the runway
 
-A probe of 100 kg on three LT-05 legs, launched on the runway: without this fix, it leaves the runway the moment
-physics starts, and bounces on and on; with Fixed Tuning, alone or with the mod's other fixes, it settles on its legs.
+A probe of 100 kg on three LT-05 legs, launched onto the runway: on stock, it leaves the runway the moment physics
+starts, no leg on the ground 99 % of the time, at up to 101 m/s; with this mod, it settles on its legs within half a
+second, and stays there.
 
-**→ Full chapter: [A light probe on the runway](checked/a-light-probe-on-the-runway.md)**
+**→ Full chapter: [Checking the culprit: a light probe on the runway](checking/probe.md)**
 
 ### A light rover on Eve
 
-A rover of a quarter of a ton on four RoveMax S2 wheels, loaded on Eve: without this fix, it bounces and never comes
-to rest; with Fixed Tuning, alone or with the mod's other fixes, it stays on its wheels.
+A rover of a quarter of a ton on four RoveMax S2 wheels, loaded on Eve: on stock, it bounces and never comes to rest,
+no wheel on the ground 64 % of the time; with this mod, it stays on its wheels, under 4 mm/s.
 
-**→ Full chapter: [A light rover on Eve](checked/a-light-rover-on-eve.md)**
+**→ Full chapter: [Checking the culprit: a light rover on Eve](checking/rover-eve.md)**
 
 ### A landing leg swung against a fuel tank
 
-A light vessel swings a landing leg on a rotation servo against the side of a fuel tank: without this fix, it is
-thrown sideways, at times hard enough to break apart; with Fixed Tuning, alone or with the mod's other fixes, it is
-pushed aside, undamaged, in twenty trials out of twenty.
+A light vessel swings a landing leg on a rotation servo against the side of a fuel tank, ten times in a row: on stock,
+it is thrown sideways at up to 14 m/s, and breaks apart in seven trials out of ten; with this mod, it is pushed aside
+at 2.4 m/s (median), undamaged, in ten trials out of ten.
 
-**→ Full chapter: [A landing leg swung against a fuel tank](checked/a-landing-leg-swung-against-a-fuel-tank.md)**
+**→ Full chapter: [Checking the culprit: a landing leg swung against a fuel tank](checking/tank-graze.md)**
 
 ## The fix
 
@@ -177,8 +174,8 @@ centre of mass; 0 removes the bound.
 ### In the fix's code
 
 Everything is in [Src/Wheels/FixedTuning/FixedTuning.cs](../../../Src/Wheels/FixedTuning/FixedTuning.cs), with the
-window in
-[Src/Wheels/FixedTuning/TuningWindow.cs](../../../Src/Wheels/FixedTuning/TuningWindow.cs), the levelling in [Src/Wheels/FixedTuning/Leveller.cs](../../../Src/Wheels/FixedTuning/Leveller.cs) and the question
+window in [Src/Wheels/FixedTuning/UI/](../../../Src/Wheels/FixedTuning/UI/), the vessel cut into its pieces in
+[Src/Wheels/FixedTuning/Pieces/](../../../Src/Wheels/FixedTuning/Pieces/), the levelling in [Src/Wheels/FixedTuning/Leveller.cs](../../../Src/Wheels/FixedTuning/Leveller.cs) and the question
 at launch in [Src/Wheels/FixedTuning/LaunchCheck.cs](../../../Src/Wheels/FixedTuning/LaunchCheck.cs). The setting itself is a part module,
 `ModuleSuspensionTuning`, which [ModuleManager](https://github.com/sarbian/ModuleManager) adds to every part with a
 `ModuleWheelSuspension`.
@@ -213,7 +210,7 @@ if (wheel.wheelCollider.springRate != spring)
 - **A leg against the side of another vessel still gets kicks.** The suspension takes the side of a tank for ground;
   its ray, nearly parallel to a curved side, can meet it already deep inside from one step to the next, and the damper
   pushes back against a compression the leg does not make. The vessel is pushed aside, but no longer broken apart:
-  [A landing leg swung against a fuel tank](checked/a-landing-leg-swung-against-a-fuel-tank.md).
+  [A landing leg swung against a fuel tank](checking/tank-graze.md).
 
 ## Work in progress
 

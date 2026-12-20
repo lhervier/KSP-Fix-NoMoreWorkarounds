@@ -95,10 +95,8 @@ TESTS += [
     ("off-rails", "rollover", "off-rails/auto-strut/automation/run-rollover.py", "--out {out}"),
     ("wheels", "legs-slope", "wheels/terrain-grip/run-legs-slope.py", "--trials 2"),
     ("wheels", "legs-ice", "wheels/terrain-grip/run-legs-slope.py", "--save TerrainGripLegsIce --trials 2"),
-    ("wheels", "tank-graze", "../docs/wheels/fixed-tuning/run-tank-graze.py", "--trials 10 " + K),
 ]
-for case, trials in [("probe", 3), ("leg-kerbin", 3), ("lander", 3), ("lander-drop", 3), ("light-rover-eve", 3),
-                     ("heavy-rover-eve", 3), ("hinge-rover-eve", 3),
+for case, trials in [("leg-kerbin", 3), ("lander", 3), ("lander-drop", 3), ("heavy-rover-eve", 3), ("hinge-rover-eve", 3),
                      ("hinge-rover-eve-manual", 3), ("crane-mun", 3), ("crane-mun-auto", 3),
                      ("end-stops-flat", 3), ("end-stops-slope", 3), ("end-stops-warp", 3), ("straight-line", 5)]:
     TESTS.append(("wheels", "check-" + case, CHECK,

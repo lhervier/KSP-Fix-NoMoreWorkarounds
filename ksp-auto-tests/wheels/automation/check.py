@@ -6,14 +6,12 @@ Python 3: no AI, no package to install. Copy the case's save (or craft) into a s
 KSP-Util-MCPServer and KSP Diag - Suspension installed (and this mod, or not, to compare), wait for the main menu,
 then run, for instance:
 
-    python check.py light-rover-eve --folder <your sandbox game> --ksp <your KSP folder> --label stock
+    python check.py heavy-rover-eve --folder <your sandbox game> --ksp <your KSP folder> --label stock
 
 Cases, and the save or craft each one loads, in the saves folder of the fix whose checked cases use it
-(ksp-auto-tests/wheels/fixed-tuning/saves, ksp-auto-tests/wheels/damper-bounce/saves,
+(ksp-auto-tests/wheels/damper-bounce/saves,
 ksp-auto-tests/wheels/end-stop-slide/saves or ksp-auto-tests/common/vessel-bodies/saves of the repository):
 
-    probe            fixed-tuning: SuspensionBounce.craft, launched on the runway (copy it into Ships/SPH of the
-                     game)
     leg-kerbin       damper-bounce: SuspensionBounceLegKerbin: an engineer places a landing leg alone, foot down, on
                      Kerbin
     lander           damper-bounce: SuspensionBounceLegKerbin: the lander next to the engineer, made the active vessel
@@ -22,7 +20,6 @@ ksp-auto-tests/wheels/end-stop-slide/saves or ksp-auto-tests/common/vessel-bodie
     lander4          SuspensionBounceLegKerbin.craft, not in the repository, launched on the runway: the lander on its
                      four bottom legs only, with a probe core, so that the gear button folds and deploys them (copy it
                      into Ships/SPH)
-    light-rover-eve  fixed-tuning: SuspensionBounceLightRoverEve: a rover of a quarter of a ton, loaded on Eve
     heavy-rover-eve  damper-bounce: SuspensionBounceHeavyRoverEve: a rover of 14 t on six TR-2L wheels, three tanks of
                      ore on board, loaded on Eve
     bulldozer-eve    damper-bounce: SuspensionBounceBulldozerEve: the same with a blade of 3.5 t in place of one of the
@@ -91,12 +88,10 @@ import urllib.request
 URL = None
 
 CASES = {
-    "probe": dict(craft="SPH/SuspensionBounce.craft", seconds=20, legs=True),
     "leg-kerbin": dict(save="SuspensionBounceLegKerbin", seconds=20, heading=17.19, ground=(530, 450)),
     "lander": dict(save="SuspensionBounceLegKerbin", seconds=30, vessel="SuspensionBounce Lander", legs=True),
     "lander-drop": dict(craft="SPH/SuspensionBounceLegKerbinSuspended.craft", seconds=8, drop=True),
     "lander4": dict(craft="SPH/SuspensionBounceLegKerbin.craft", seconds=30, legs=True),
-    "light-rover-eve": dict(save="SuspensionBounceLightRoverEve", seconds=30),
     "heavy-rover-eve": dict(save="SuspensionBounceHeavyRoverEve", seconds=30),
     "bulldozer-eve": dict(save="SuspensionBounceBulldozerEve", seconds=30),
     "hinge-rover-eve": dict(save="SuspensionBounceHingeRoverEve", seconds=45, hinges=True),
