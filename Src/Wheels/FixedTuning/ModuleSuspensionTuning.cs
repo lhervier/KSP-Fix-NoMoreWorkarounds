@@ -40,6 +40,21 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         [KSPField(isPersistant = true)]
         public string tunedFor = "";
 
+        /// <summary>
+        /// How the last setting was made, for the suspension window: for the full mass or the dry mass of its piece
+        /// (<see cref="HowFull"/>, <see cref="HowDry"/>), by levelling on the ground (<see cref="HowLevel"/>), with the
+        /// window's common slider (<see cref="HowSlider"/>), by hand in the part's window (<see cref="HowManual"/>); empty
+        /// before this field existed, or never set.
+        /// </summary>
+        [KSPField(isPersistant = true)]
+        public string tunedHow = "";
+
+        public const string HowFull = "full";
+        public const string HowDry = "dry";
+        public const string HowLevel = "level";
+        public const string HowSlider = "slider";
+        public const string HowManual = "manual";
+
         /// <summary>The spring slider's ends, as factors of the spring predicted for the suspension.</summary>
         private const float SoftestFactor = 0.05f;
         private const float StiffestFactor = 2f;
@@ -67,6 +82,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                 return;
             }
             UpdateSpringRange();
+            // A spring or a damping ratio picked in the part's window is a setting by hand, of the part and of the
+            // symmetry counterparts the game copies the value to (UIPartActionFieldItem.SetSymCounterpartValue).
+            foreach (UI_Control control in new[] { Fields[nameof(springRate)].uiControlEditor,
+                Fields[nameof(springRate)].uiControlFlight, Fields[nameof(dampingRatio)].uiControlEditor,
+                Fields[nameof(dampingRatio)].uiControlFlight })
+            {
+                if (control != null)
+                {
+                    control.onFieldChanged += OnPickedByHand;
+                    control.onSymmetryFieldChanged += OnPickedByHand;
+                }
+            }
             // The game's own multipliers and automatic mode no longer set anything.
             Suspension.Fields["springTweakable"].guiActive = false;
             Suspension.Fields["springTweakable"].guiActiveEditor = false;
@@ -89,13 +116,20 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             }
         }
 
-        /// <summary>Sets the suspension, and records what for.</summary>
-        public void Set(float spring, float damping, float mass, string what)
+        /// <summary>Marks a value picked in the part's window as a setting by hand.</summary>
+        private void OnPickedByHand(BaseField field, object previous)
+        {
+            tunedHow = HowManual;
+        }
+
+        /// <summary>Sets the suspension, and records what for and how (one of the <c>How</c> constants).</summary>
+        public void Set(float spring, float damping, float mass, string what, string how = "")
         {
             springRate = spring;
             dampingRatio = damping;
             tunedMass = mass;
             tunedFor = what;
+            tunedHow = how ?? "";
             if (shown)
             {
                 UpdateSpringRange();

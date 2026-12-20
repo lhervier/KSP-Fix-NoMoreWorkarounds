@@ -1,12 +1,15 @@
+using System.Globalization;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
+using com.github.lhervier.ksp.shared;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 {
     /// <summary>
     /// Stops a launch from the editor while some suspensions of the vessel have no setting, and asks the player to set
-    /// them: for the body chosen in the suspension window, from the vessel's mass and centre of mass; or to launch them
+    /// them: for the body chosen in the suspension window, from the vessel's full mass shared equally among all its
+    /// suspensions; or to launch them
     /// as they are, the fix setting them at the first physics step of the flight, from the vessel's mass shared equally
     /// among its suspensions.
     /// </summary>
@@ -57,22 +60,21 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             }
             TuningChoices.Defaults();
             string body = TuningChoices.Body.bodyName;
-            string message = $"{unset} of the {all} suspensions of this vessel have no setting.\n\n" +
-                $"Set them for {body}, from the vessel's mass and centre of mass, at " +
-                $"{100f * TuningChoices.Compression:0} % compression and a damping ratio of " +
-                $"{TuningChoices.Damping:0.00}? The suspension window, from the toolbar, picks another body, mass or " +
-                "set of suspensions.\n\nLaunched as they are, the fix sets them at the first physics step of the " +
-                "flight, from the vessel's mass shared equally among its suspensions.";
+            string compression = (100f * TuningChoices.Compression).ToString("0", CultureInfo.InvariantCulture);
+            string damping = TuningChoices.Damping.ToString("0.00", CultureInfo.InvariantCulture);
+            string message = ModLocalization.GetString("launchCheck_message", unset, all, body, compression, damping);
             Asking = true;
             PopupDialog.SpawnPopupDialog(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new MultiOptionDialog("KSPFixSuspensionBounceLaunch", message, "Suspensions not set", HighLogic.UISkin,
-                    new DialogGUIButton($"Set them for {body} and launch", () =>
+                new MultiOptionDialog("KSPFixSuspensionBounceLaunch", message,
+                    ModLocalization.GetString("launchCheck_title"), HighLogic.UISkin,
+                    new DialogGUIButton(ModLocalization.GetString("launchCheck_set", body), () =>
                     {
                         TuningChoices.SetUnset(__instance.ship.parts);
                         Relaunch(__instance, siteName);
                     }, true),
-                    new DialogGUIButton("Launch as they are", () => Relaunch(__instance, siteName), true),
-                    new DialogGUIButton("Cancel", () => Asking = false, true)),
+                    new DialogGUIButton(ModLocalization.GetString("launchCheck_asTheyAre"),
+                        () => Relaunch(__instance, siteName), true),
+                    new DialogGUIButton(ModLocalization.GetString("launchCheck_cancel"), () => Asking = false, true)),
                 false, HighLogic.UISkin);
             return false;
         }

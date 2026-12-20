@@ -137,20 +137,21 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 
         /// <summary>
         /// Gives each suspension never set of <paramref name="parts"/> the spring predicted for the vessel standing on
-        /// all its suspensions, on the chosen body, with its own mass and centre of mass. Returns how many were set.
+        /// all its suspensions, on the chosen body, with its full mass shared equally among them. Returns how many were
+        /// set.
         /// </summary>
         public static int SetUnset(List<Part> parts)
         {
             Defaults();
             List<ModuleSuspensionTuning> all = FixedTuning.TuningsOf(parts);
-            List<FixedTuning.Prediction> predictions = FixedTuning.Predict(all, VesselMass(), VesselCentre(),
+            List<FixedTuning.Prediction> predictions = FixedTuning.Predict(all, VesselMass(), null,
                 FixedTuning.SurfaceGravity(Body), Compression);
-            string what = $"default for {Body.bodyName}, {VesselMass():0.###} t";
-            return Set(predictions, what, true);
+            string what = $"default for {Body.bodyName}, {VesselMass():0.###} t over {predictions.Count}, shared equally";
+            return Set(predictions, what, true, ModuleSuspensionTuning.HowFull);
         }
 
         /// <summary>Writes the predictions, only on suspensions never set when <paramref name="unsetOnly"/>.</summary>
-        private static int Set(List<FixedTuning.Prediction> predictions, string what, bool unsetOnly)
+        private static int Set(List<FixedTuning.Prediction> predictions, string what, bool unsetOnly, string how = "")
         {
             int set = 0;
             foreach (FixedTuning.Prediction p in predictions)
@@ -159,7 +160,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                 {
                     continue;
                 }
-                p.Tuning.Set(p.Spring, Damping, p.Share, what);
+                p.Tuning.Set(p.Spring, Damping, p.Share, what, how);
                 set++;
             }
             Log.Info($"Suspensions {what}: {set} set{FixedTuning.Describe(predictions)}");

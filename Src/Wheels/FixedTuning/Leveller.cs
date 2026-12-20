@@ -96,6 +96,11 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             Leveller leveller = new GameObject("KSPFixSuspensionBounce.Leveller").AddComponent<Leveller>();
             leveller.vessel = vessel;
             leveller.tunings = new List<ModuleSuspensionTuning>(chosen);
+            // The suspensions levelled hold what the levelling sets them to, even those it leaves as they are.
+            foreach (ModuleSuspensionTuning t in chosen)
+            {
+                t.tunedHow = ModuleSuspensionTuning.HowLevel;
+            }
             leveller.target = compression;
             leveller.damping = dampingRatio;
             leveller.Running = true;
@@ -213,7 +218,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     if (spring != t.springRate || t.dampingRatio != damping)
                     {
                         float carried = gravity > 0 ? (float)(force / gravity) : t.tunedMass;
-                        t.Set(spring, damping, carried, what);
+                        t.Set(spring, damping, carried, what, ModuleSuspensionTuning.HowLevel);
                         changed++;
                     }
                 }

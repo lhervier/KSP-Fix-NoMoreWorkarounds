@@ -416,6 +416,55 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         }
 
         /// <summary>
+        /// Returns the compression, as a fraction of its travel kept within [0, 1], that each suspension of
+        /// <paramref name="tunings"/> would sink to with the spring it has, the vessel standing on them alone and
+        /// <paramref name="mass"/> shared equally among them, under a gravity <paramref name="gravity"/>, as
+        /// <see cref="Predict"/> sizes the springs without a centre of mass. A suspension never set, or broken, is left
+        /// out of the result.
+        /// </summary>
+        internal static Dictionary<ModuleSuspensionTuning, float> PredictedCompressions(
+            List<ModuleSuspensionTuning> tunings, double mass, double gravity)
+        {
+            Dictionary<ModuleSuspensionTuning, float> result = new Dictionary<ModuleSuspensionTuning, float>();
+            // The spring each would get for a compression of 1 gives the load and the wheel's weight it was sized with.
+            foreach (Prediction p in Predict(tunings, mass, null, gravity, 1.0))
+            {
+                ModuleWheelSuspension s = p.Tuning.Suspension ?? p.Tuning.part.FindModuleImplementing<ModuleWheelSuspension>();
+                if (s == null || !p.Tuning.IsTuned)
+                {
+                    continue;
+                }
+                Vector3 position, down;
+                DeployedPose(p.Tuning.part, out position, out down);
+                double travel = Math.Max(s.suspensionDistance * s.part.rescaleFactor, 0.01);
+                double load = p.Share * gravity / Math.Max(Vector3.Dot(down, MeanAxis(tunings)), 0.1f);
+                double sinking = SinkingUnder(load, SprungMass(s) * gravity, p.Tuning.springRate, travel);
+                result[p.Tuning] = Mathf.Clamp01((float)(sinking / travel));
+            }
+            return result;
+        }
+
+        /// <summary>The mean axis of the suspensions' deployed poses, as <see cref="Predict"/> takes it.</summary>
+        private static Vector3 MeanAxis(List<ModuleSuspensionTuning> tunings)
+        {
+            Vector3 axis = Vector3.zero;
+            Vector3 first = Vector3.down;
+            bool any = false;
+            foreach (ModuleSuspensionTuning t in tunings)
+            {
+                Vector3 position, down;
+                DeployedPose(t.part, out position, out down);
+                if (!any)
+                {
+                    first = down;
+                    any = true;
+                }
+                axis += down;
+            }
+            return axis.sqrMagnitude < 1e-6f ? first : axis.normalized;
+        }
+
+        /// <summary>
         /// Returns the spring, in kN/m, that sinks a suspension of travel <paramref name="travel"/> by
         /// <paramref name="sinking"/> under <paramref name="load"/> kN, the wheel's own weight
         /// <paramref name="wheelWeight"/> kN left out. VPWheelCollider sets the collider's rest point at

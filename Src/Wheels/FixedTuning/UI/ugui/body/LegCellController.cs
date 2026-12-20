@@ -1,0 +1,209 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using com.github.lhervier.ksp.shared;
+using com.github.lhervier.ksp.shared.ugui.button;
+using com.github.lhervier.ksp.shared.ugui.checkbox;
+using com.github.lhervier.ksp.shared.ugui.gauge;
+using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
+using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles;
+
+namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
+{
+    /// <summary>
+    /// Shows one suspension's bar as its piece's body hands it over, sends its tick to the view model, and opens the
+    /// part's window from its gear.
+    /// </summary>
+    internal class LegCellController : MonoBehaviour
+    {
+        private bool _refreshing;
+
+        // ============================================
+        // Life cycle
+        // ============================================
+
+        private SuspensionsViewModel _viewModel;
+        public LegCellController WithViewModel(SuspensionsViewModel viewModel)
+        {
+            this._viewModel = viewModel;
+            return this;
+        }
+
+        private ModuleSuspensionTuning _tuning;
+        public LegCellController WithTuning(ModuleSuspensionTuning tuning)
+        {
+            this._tuning = tuning;
+            return this;
+        }
+
+        private Image _background;
+        public LegCellController WithBackground(Image background)
+        {
+            this._background = background;
+            return this;
+        }
+
+        private CheckboxController _tick;
+        public LegCellController WithTick(CheckboxController tick)
+        {
+            this._tick = tick;
+            return this;
+        }
+
+        private CanvasGroup _fade;
+        public LegCellController WithFade(CanvasGroup fade)
+        {
+            this._fade = fade;
+            return this;
+        }
+
+        private TextMeshProUGUI _state;
+        public LegCellController WithStateLabel(TextMeshProUGUI label)
+        {
+            this._state = label;
+            return this;
+        }
+
+        private GaugeController _gauge;
+        public LegCellController WithGauge(GaugeController gauge)
+        {
+            this._gauge = gauge;
+            return this;
+        }
+
+        private TextMeshProUGUI _percent;
+        public LegCellController WithPercentLabel(TextMeshProUGUI label)
+        {
+            this._percent = label;
+            return this;
+        }
+
+        private ButtonController _gear;
+        public LegCellController WithGearButton(ButtonController gear)
+        {
+            this._gear = gear;
+            return this;
+        }
+
+        public void Start()
+        {
+            if (_tick != null)
+            {
+                _tick.OnToggled.Add(OnTickToggled);
+            }
+            if (_gear != null)
+            {
+                _gear.OnClick.Add(OnGearClicked);
+            }
+        }
+
+        public void OnDestroy()
+        {
+            if (_tick != null)
+            {
+                _tick.OnToggled.Remove(OnTickToggled);
+            }
+            if (_gear != null)
+            {
+                _gear.OnClick.Remove(OnGearClicked);
+            }
+        }
+
+        // ============================================
+        // Methods bound to events
+        // ============================================
+
+        private void OnTickToggled(bool value)
+        {
+            if (!_refreshing && _viewModel != null && _tuning != null)
+            {
+                _viewModel.SetTicked(_tuning, value);
+            }
+        }
+
+        private void OnGearClicked()
+        {
+            if (_tuning != null && UIPartActionController.Instance != null)
+            {
+                UIPartActionController.Instance.SpawnPartActionWindow(_tuning.part);
+            }
+        }
+
+        // ============================================
+        // Public API
+        // ============================================
+
+        /// <summary>The least height of the editor's band, as a fraction of the bar.</summary>
+        private const float MinBand = 0.03f;
+
+        /// <summary>Green within the travel, amber past 75 % of it, red on the end-stop.</summary>
+        private static Color Shade(float compression)
+        {
+            return compression >= Bar.EndStop ? SuspensionsPalette.EndStopColor
+                : compression > Bar.Warning ? SuspensionsPalette.WarningColor : SuspensionsPalette.FineColor;
+        }
+
+        public ModuleSuspensionTuning Tuning => _tuning;
+
+        /// <summary>Shows <paramref name="bar"/>, and whether the suspension is ticked.</summary>
+        public void Refresh(Bar bar, bool ticked)
+        {
+            _refreshing = true;
+            try
+            {
+                _tick.SetChecked(ticked);
+                _fade.alpha = ticked ? 1f : SuspensionsPalette.UntickedAlpha;
+                _background.color = ticked ? SuspensionsPalette.CellTickedColor : Color.clear;
+
+                Color fill;
+                string state = "";
+                Color stateColor = SuspensionsPalette.EndStopColor;
+                bool grey = false;
+                switch (bar.State)
+                {
+                    case BarState.Folded:
+                        fill = SuspensionsPalette.FoldedColor;
+                        state = ModLocalization.GetString("suspensions_folded");
+                        stateColor = SuspensionsPalette.StateGreyColor;
+                        grey = true;
+                        break;
+                    case BarState.InTheAir:
+                    case BarState.NotSet:
+                        fill = SuspensionsPalette.FoldedColor;
+                        grey = true;
+                        break;
+                    default:
+                        fill = Shade(bar.Fraction);
+                        if (bar.OnEndStop)
+                        {
+                            state = ModLocalization.GetString("suspensions_endStop");
+                        }
+                        break;
+                }
+                if (bar.State == BarState.Predicted)
+                {
+                    // The editor's band, from landing empty to landing full: a little height kept so a narrow band shows.
+                    float high = Mathf.Max(bar.Fraction, Mathf.Min(bar.Low + MinBand, 1f));
+                    _gauge.SetBand(Mathf.Min(bar.Low, high - MinBand), high);
+                    _gauge.SetFillGradient(Shade(bar.Low), Shade(bar.Fraction));
+                }
+                else
+                {
+                    _gauge.SetValue(bar.Fraction);
+                    _gauge.SetFillColor(fill);
+                }
+                _state.text = state;
+                _state.color = stateColor;
+                _percent.text = bar.State == BarState.NotSet || bar.State == BarState.InTheAir || bar.Unset ? "\u2014"
+                    : bar.State == BarState.Predicted
+                        ? Mathf.RoundToInt(bar.Low * 100f) + "\u2013" + Mathf.RoundToInt(bar.Fraction * 100f)
+                        : Mathf.RoundToInt(bar.Fraction * 100f) + " %";
+                _percent.color = grey ? SuspensionsPalette.PercentGreyColor : SuspensionsPalette.PercentColor;
+            }
+            finally
+            {
+                _refreshing = false;
+            }
+        }
+    }
+}

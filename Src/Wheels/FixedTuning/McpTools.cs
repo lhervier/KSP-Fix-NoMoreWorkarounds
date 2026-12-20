@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
+using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 {
@@ -32,7 +34,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     { "spring", (double)t.springRate },
                     { "dampingRatio", (double)t.dampingRatio },
                     { "tunedMass", (double)t.tunedMass },
-                    { "tunedFor", t.tunedFor }
+                    { "tunedFor", t.tunedFor },
+                    { "tunedHow", t.tunedHow }
                 });
             }
             Leveller levelling = Leveller.Current;
@@ -140,12 +143,156 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             }
             // Every suspension chosen, as the window's All button does.
             TuningChoices.LeftOut.Clear();
-            TuningWindow window = Object.FindObjectOfType<TuningWindow>();
-            if (window != null)
+            if (SuspensionsViewModel.Instance != null)
             {
-                window.ShowChoices();
+                SuspensionsViewModel.Instance.Refresh();
             }
             return null;
+        }
+
+        [McpTool("suspension_pieces_read",
+            "Reads the Suspensions window as it shows the vessel being built or the active vessel: per piece (root first, " +
+            "each before its children), id, depth, name and where it comes from, separator, full and dry mass, the mass " +
+            "Full and Dry set for, the carried / carries-its-parent ticks, whether Full, Dry, Level are lit, by hand, " +
+            "and per suspension its tick, spring, how it was set and its bar (state, percent).")]
+        internal static object PiecesRead()
+        {
+            if (!FixedTuning.Enabled)
+            {
+                return Off();
+            }
+            TuningChoices.Defaults();
+            List<object> pieces = new List<object>();
+            foreach (Piece piece in VesselPieces.Build(TuningChoices.Parts(), VesselName()))
+            {
+                Dictionary<ModuleSuspensionTuning, float> predicted = PieceChoices.PredictedCompressions(piece);
+                Dictionary<ModuleSuspensionTuning, float> predictedEmpty = PieceChoices.PredictedCompressions(piece, false);
+                List<object> legs = new List<object>();
+                foreach (ModuleSuspensionTuning t in piece.Suspensions)
+                {
+                    float p, e;
+                    Bar bar = PieceChoices.Bar(t, piece, predicted.TryGetValue(t, out p) ? p : -1f,
+                        predictedEmpty.TryGetValue(t, out e) ? e : -1f);
+                    legs.Add(new Dictionary<string, object>
+                    {
+                        { "part", t.part.partInfo.title },
+                        { "partId", (double)t.part.persistentId },
+                        { "ticked", PieceChoices.IsTicked(t) },
+                        { "spring", (double)t.springRate },
+                        { "tunedMass", (double)t.tunedMass },
+                        { "tunedHow", t.tunedHow },
+                        { "bar", bar.State.ToString() },
+                        { "barPct", System.Math.Round(100.0 * bar.Fraction, 1) },
+                        { "barLowPct", System.Math.Round(100.0 * bar.Low, 1) },
+                        { "endStop", bar.OnEndStop }
+                    });
+                }
+                float spring;
+                SpringState springs = PieceChoices.Springs(piece, out spring);
+                pieces.Add(new Dictionary<string, object>
+                {
+                    { "id", (double)piece.Id },
+                    { "parent", piece.Parent != null ? (object)(double)piece.Parent.Id : null },
+                    { "depth", (double)piece.Depth },
+                    { "name", piece.Name },
+                    { "nameFrom", piece.NameSource.ToString() },
+                    { "namePart", piece.NamePart != null ? piece.NamePart.partInfo.title : "" },
+                    { "type", piece.Type.HasValue ? piece.Type.Value.ToString() : "" },
+                    { "separator", piece.Separator != null ? piece.Separator.partInfo.title : "" },
+                    { "separatorKind", piece.SeparatorKind.ToString() },
+                    { "fullMass", System.Math.Round(piece.FullMass, 3) },
+                    { "dryMass", System.Math.Round(piece.DryMass, 3) },
+                    { "setForFull", System.Math.Round(PieceChoices.RefMass(piece, true), 3) },
+                    { "setForDry", System.Math.Round(PieceChoices.RefMass(piece, false), 3) },
+                    { "link", PieceChoices.LinkOf(piece).ToString() },
+                    { "linkChoices", PieceChoices.LinkChoices(piece).ConvertAll(l => (object)l.ToString()) },
+                    { "carried", PieceChoices.IsCarried(piece) },
+                    { "carriesParent", PieceChoices.IsCarryingParent(piece) },
+                    { "fullLit", piece.HasSuspensions && PieceChoices.Holds(piece, true) },
+                    { "dryLit", piece.HasSuspensions && PieceChoices.Holds(piece, false) },
+                    { "levelLit", piece.HasSuspensions && PieceChoices.HoldsLevel(piece) },
+                    { "cannotLevel", piece.HasSuspensions ? PieceChoices.CannotLevel(piece) : null },
+                    { "byHand", PieceChoices.ByHand(piece) },
+                    { "springs", springs.ToString() },
+                    { "spring", (double)spring },
+                    { "suspensions", legs }
+                });
+            }
+            return new Dictionary<string, object>
+            {
+                { "active", FixedTuning.IsActive },
+                { "body", TuningChoices.Body != null ? TuningChoices.Body.bodyName : "" },
+                { "compressionPct", 100.0 * TuningChoices.Compression },
+                { "dampingRatio", (double)TuningChoices.Damping },
+                { "windowOpen", SuspensionsViewModel.Instance != null && SuspensionsViewModel.Instance.WindowOpen },
+                { "pieces", pieces }
+            };
+        }
+
+        [McpTool("suspension_piece_set",
+            "Does what a click in the Suspensions window does, on the piece of id pieceId (from suspension_pieces_read): " +
+            "action full, dry, level, spring (value: kN/m), onParent / apart / carriesParent (the link to its parent), " +
+            "tick (partId: the " +
+            "suspension's part, value: 1 or 0), all / none (ticks). Returns what was done, then the read of the pieces.")]
+        internal static object PieceSet(double pieceId, string action, double value = 0, double partId = 0)
+        {
+            if (!FixedTuning.Enabled)
+            {
+                return Off();
+            }
+            TuningChoices.Defaults();
+            Piece piece = VesselPieces.Build(TuningChoices.Parts(), VesselName()).Find(p => p.Id == (uint)pieceId);
+            if (piece == null)
+            {
+                return new Dictionary<string, object> { { "result", $"No piece of id {pieceId}" } };
+            }
+            string result = "done";
+            switch (action)
+            {
+                case "full": PieceChoices.SetFor(piece, true); break;
+                case "dry": PieceChoices.SetFor(piece, false); break;
+                case "spring": PieceChoices.SetSpring(piece, (float)value); break;
+                case "level": result = PieceChoices.CannotLevel(piece) ?? PieceChoices.Level(piece) ?? "started"; break;
+                case "onParent": PieceChoices.SetLink(piece, Link.OnParent); break;
+                case "apart": PieceChoices.SetLink(piece, Link.Apart); break;
+                case "carriesParent": PieceChoices.SetLink(piece, Link.CarriesParent); break;
+                case "all": PieceChoices.SetAllTicked(piece, true); break;
+                case "none": PieceChoices.SetAllTicked(piece, false); break;
+                case "tick":
+                    ModuleSuspensionTuning t = piece.Suspensions.Find(s => s.part.persistentId == (uint)partId);
+                    if (t == null)
+                    {
+                        return new Dictionary<string, object> { { "result", $"No suspension of part {partId} in the piece" } };
+                    }
+                    PieceChoices.SetTicked(t, value != 0);
+                    break;
+                default:
+                    return new Dictionary<string, object> { { "result", $"Unknown action {action}" } };
+            }
+            if (SuspensionsViewModel.Instance != null)
+            {
+                SuspensionsViewModel.Instance.Refresh();
+            }
+            Dictionary<string, object> answer = new Dictionary<string, object> { { "result", result } };
+            Dictionary<string, object> read = PiecesRead() as Dictionary<string, object>;
+            if (read != null)
+            {
+                foreach (KeyValuePair<string, object> field in read)
+                {
+                    answer[field.Key] = field.Value;
+                }
+            }
+            return answer;
+        }
+
+        private static string VesselName()
+        {
+            if (HighLogic.LoadedSceneIsEditor && EditorLogic.fetch != null && EditorLogic.fetch.ship != null)
+            {
+                return EditorLogic.fetch.ship.shipName ?? "";
+            }
+            Vessel vessel = FlightGlobals.ActiveVessel;
+            return vessel != null ? vessel.vesselName : "";
         }
 
         /// <summary>What a tool did, followed by the read of the suspensions.</summary>
