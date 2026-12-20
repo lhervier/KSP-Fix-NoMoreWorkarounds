@@ -235,7 +235,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                 Log.Info($"Levelling {vessel.vesselName}, pass {pass}: {changed} springs changed\n  " +
                     string.Join("\n  ", Report));
                 Status = $"Pass {pass}: {changed} springs changed, settling";
-                for (int step = 0; step < SettleSteps; step++)
+                // The springs change along a ramp (FixedTuning): settle once they hold their new value.
+                int settle = SettleSteps + Mathf.CeilToInt(FixedTuning.RampLeft(tunings) / Time.fixedDeltaTime);
+                for (int step = 0; step < settle; step++)
                 {
                     yield return wait;
                     if (vessel == null || vessel.packed)

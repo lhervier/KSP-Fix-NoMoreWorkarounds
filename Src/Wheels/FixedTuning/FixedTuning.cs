@@ -81,6 +81,80 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         private static readonly HashSet<ModuleSuspensionTuning> predicted = new HashSet<ModuleSuspensionTuning>();
 
         /// <summary>
+        /// A change of spring spread over time: from the spring the wheel had to the one set, geometrically, so that
+        /// the vessel follows it instead of being thrown. Its length is <see cref="RampPeriods"/> natural periods of the
+        /// suspension, 2 pi sqrt(m / k), taken on the softer of the two springs (the slower), m the mass it carries.
+        /// </summary>
+        private struct Ramp
+        {
+            public float From;
+            public float To;
+            public float Start;
+            public float Duration;
+        }
+
+        /// <summary>How many natural periods of a suspension a change of its spring takes.</summary>
+        internal const float RampPeriods = 3f;
+
+        /// <summary>The ramp of each suspension, as long as it goes on, and the spring it reached last.</summary>
+        private static readonly Dictionary<ModuleSuspensionTuning, Ramp> ramps = new Dictionary<ModuleSuspensionTuning, Ramp>();
+
+        /// <summary>
+        /// The spring to write at this step for a suspension set to <paramref name="target"/>, the wheel holding
+        /// <paramref name="current"/> and carrying <paramref name="share"/> t: the target itself once reached, a step
+        /// along the ramp toward it otherwise. A new target starts a new ramp from the spring the wheel holds.
+        /// </summary>
+        private static float Ramped(ModuleSuspensionTuning tuning, float target, float current, float share)
+        {
+            Ramp ramp;
+            bool known = ramps.TryGetValue(tuning, out ramp);
+            if (!known || ramp.To != target)
+            {
+                // A new setting: from what the wheel holds now (the game's spring, at the first step), to the target.
+                float from = current > 0f ? current : target;
+                if (from == target || share <= 0f)
+                {
+                    ramps[tuning] = new Ramp { From = target, To = target, Start = Time.fixedTime, Duration = 0f };
+                    return target;
+                }
+                float softest = Mathf.Min(from, target);
+                ramp = new Ramp
+                {
+                    From = from,
+                    To = target,
+                    Start = Time.fixedTime,
+                    Duration = RampPeriods * 2f * Mathf.PI * Mathf.Sqrt(share / softest),
+                };
+                ramps[tuning] = ramp;
+            }
+            if (ramp.Duration <= 0f)
+            {
+                return target;
+            }
+            float t = (Time.fixedTime - ramp.Start) / ramp.Duration;
+            if (t >= 1f)
+            {
+                return target;
+            }
+            return ramp.From * Mathf.Pow(ramp.To / ramp.From, t);
+        }
+
+        /// <summary>The time left before every suspension of <paramref name="tunings"/> holds its spring, in s.</summary>
+        internal static float RampLeft(IEnumerable<ModuleSuspensionTuning> tunings)
+        {
+            float left = 0f;
+            foreach (ModuleSuspensionTuning t in tunings)
+            {
+                Ramp ramp;
+                if (ramps.TryGetValue(t, out ramp))
+                {
+                    left = Mathf.Max(left, ramp.Start + ramp.Duration - Time.fixedTime);
+                }
+            }
+            return left;
+        }
+
+        /// <summary>
         /// Forgets that a suspension was predicted: once its setting is removed, it is predicted again at the next step
         /// it is seen, as a suspension never set.
         /// </summary>
@@ -107,6 +181,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             {
                 tunings.Clear();
                 predicted.Clear();
+                ramps.Clear();
             });
         }
 
@@ -174,8 +249,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     return;
                 }
             }
-            float spring = tuning.springRate;
             float share = tuning.tunedMass > 0f ? tuning.tunedMass : SharedMass(vessel);
+            // The spring set, reached along a ramp: changed at once, it would throw the vessel.
+            float spring = Ramped(tuning, tuning.springRate, wheel.wheelCollider.springRate, share);
             float effective, movedMass;
             bool capped;
             float damper = Damper(spring, tuning.dampingRatio, share, __instance.part, out effective, out capped,
