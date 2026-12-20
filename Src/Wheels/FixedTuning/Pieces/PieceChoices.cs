@@ -370,6 +370,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         {
             if (HighLogic.LoadedSceneIsFlight)
             {
+                // A broken wheel is switched off as a folded leg is: tell them apart.
+                ModuleWheelDamage damage = t.part.FindModuleImplementing<ModuleWheelDamage>();
+                if (damage != null && damage.isDamaged)
+                {
+                    return new Bar { State = BarState.Broken, Fraction = 0f };
+                }
                 ModuleWheelSuspension s = t.Suspension;
                 KSPWheelController wheel = s != null ? WheelContacts.Controller(s) : null;
                 if (wheel == null || !wheel.enabled || wheel.wheelState == null || wheel.wheelState.Length == 0 ||
@@ -431,6 +437,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         InTheAir,
         /// <summary>Flight: folded; the compression predicted, shown without alarm.</summary>
         Folded,
+        /// <summary>Flight: broken; nothing to show.</summary>
+        Broken,
     }
 
     internal struct Bar

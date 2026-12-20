@@ -2,6 +2,7 @@ using KSP.UI.Screens;
 using UnityEngine;
 using com.github.lhervier.ksp.shared;
 using com.github.lhervier.ksp.shared.ugui.popup;
+using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.titleBar;
@@ -23,6 +24,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
 
         /// <summary>The scenes of the toolbar button.</summary>
         protected abstract ApplicationLauncher.AppScenes Scenes { get; }
+
+        /// <summary>
+        /// In flight, the watch over the active vessel's suspensions once it stands still on the ground: a message on
+        /// screen once per landing when some are too stiff or too soft, and the warning icon on the toolbar button for
+        /// as long as they are. Null in the editors.
+        /// </summary>
+        internal virtual SuspensionWatch Watch => null;
+        private bool warningShown;
 
         private void Start()
         {
@@ -91,6 +100,32 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
             }
         }
 
+        private void FixedUpdate()
+        {
+            SuspensionWatch watch = Watch;
+            if (watch == null)
+            {
+                return;
+            }
+            if (watch.Step(FlightGlobals.ActiveVessel))
+            {
+                // Only what was found: too stiff, too soft, or both.
+                string key = watch.Soft == 0 ? "suspensions_warningStiff"
+                    : watch.Stiff == 0 ? "suspensions_warningSoft" : "suspensions_warning";
+                ScreenMessages.PostScreenMessage(ModLocalization.GetString(key, watch.Stiff, watch.Soft),
+                    WarningSeconds, ScreenMessageStyle.UPPER_CENTER, WarningColor);
+            }
+            if (watch.Warning != warningShown && toolbarButton != null)
+            {
+                warningShown = watch.Warning;
+                toolbarButton.SetTexture(ToolbarIcon.Get(warningShown));
+            }
+        }
+
+        /// <summary>How long the warning stays on screen, and its color: the game's own for a warning.</summary>
+        private const float WarningSeconds = 8f;
+        private static readonly Color WarningColor = new Color(1f, 0.6f, 0.1f, 1f);
+
         private void Update()
         {
             // The launch question covers the window: hide it meanwhile.
@@ -132,7 +167,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
                 return;
             }
             toolbarButton = ApplicationLauncher.Instance.AddModApplication(Show, Hide, null, null, null, null, Scenes,
-                ToolbarIcon.Get());
+                ToolbarIcon.Get(warningShown));
             if (IsOpen)
             {
                 toolbarButton.SetTrue(false);
@@ -152,6 +187,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
     [KSPAddon(KSPAddon.Startup.Flight, false)]
     public class SuspensionsUIFlight : SuspensionsUI
     {
+        private readonly SuspensionWatch watch = new SuspensionWatch();
+
         protected override ApplicationLauncher.AppScenes Scenes => ApplicationLauncher.AppScenes.FLIGHT;
+        internal override SuspensionWatch Watch => watch;
     }
 }

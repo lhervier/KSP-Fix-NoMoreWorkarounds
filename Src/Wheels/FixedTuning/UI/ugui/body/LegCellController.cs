@@ -167,6 +167,11 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                         stateColor = SuspensionsPalette.StateGreyColor;
                         grey = true;
                         break;
+                    case BarState.Broken:
+                        fill = SuspensionsPalette.FoldedColor;
+                        state = ModLocalization.GetString("suspensions_broken");
+                        grey = true;
+                        break;
                     case BarState.InTheAir:
                     case BarState.NotSet:
                         fill = SuspensionsPalette.FoldedColor;
@@ -194,7 +199,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 }
                 _state.text = state;
                 _state.color = stateColor;
-                _percent.text = bar.State == BarState.NotSet || bar.State == BarState.InTheAir || bar.Unset ? "\u2014"
+                _percent.text = bar.State == BarState.NotSet || bar.State == BarState.InTheAir ||
+                    bar.State == BarState.Broken || bar.Unset ? "\u2014"
                     : bar.State == BarState.Predicted
                         ? Mathf.RoundToInt(bar.Low * 100f) + "\u2013" + Mathf.RoundToInt(bar.Fraction * 100f)
                         : Mathf.RoundToInt(bar.Fraction * 100f) + " %";
