@@ -66,7 +66,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             }
             foreach (Piece piece in _viewModel.Pieces)
             {
-                if (HiddenByCollapse(piece))
+                if (!piece.Shown || HiddenByCollapse(piece))
                 {
                     continue;
                 }
@@ -78,7 +78,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                     .WithDepth(piece.Depth)
                     .WithHeaderBuilder(new PieceHeaderBuilder().WithViewModel(_viewModel).WithPieceId(id))
                     .WithExpandedState(!collapsed)
-                    .WithChevronVisible(piece.Children.Count > 0 || piece.HasSuspensions);
+                    .WithChevronVisible(piece.Children.Exists(c => c.Shown) || piece.HasSuspensions);
                 if (piece.HasSuspensions)
                 {
                     builder.WithBodyBuilder(new PieceBodyBuilder().WithViewModel(_viewModel).WithPiece(piece));

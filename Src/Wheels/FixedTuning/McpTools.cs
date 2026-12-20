@@ -194,6 +194,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     { "id", (double)piece.Id },
                     { "parent", piece.Parent != null ? (object)(double)piece.Parent.Id : null },
                     { "depth", (double)piece.Depth },
+                    { "shown", piece.Shown },
                     { "name", piece.Name },
                     { "nameFrom", piece.NameSource.ToString() },
                     { "namePart", piece.NamePart != null ? piece.NamePart.partInfo.title : "" },

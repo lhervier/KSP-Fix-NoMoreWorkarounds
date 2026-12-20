@@ -57,6 +57,16 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         public int Depth;
 
         public bool HasSuspensions => Suspensions.Count > 0;
+
+        /// <summary>Whether the piece or one below it has suspensions.</summary>
+        public bool HoldsSuspensions => HasSuspensions || Children.Exists(c => c.HoldsSuspensions);
+
+        /// <summary>
+        /// Whether the window lists the piece: it holds suspensions, or its parent has some (whether the parent carries
+        /// it changes what the parent's legs are set for). A module docked to a base without legs, with none itself,
+        /// has nothing to set: listing it only crowds the window.
+        /// </summary>
+        public bool Shown => HoldsSuspensions || (Parent != null && Parent.HasSuspensions);
     }
 
     internal enum SeparatorKind
