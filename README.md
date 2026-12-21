@@ -1,17 +1,42 @@
 # No More Workarounds
 
+**It fixes bugs. Lots of them.** A pack of fixes for stock KSP 1.12, on top of
+[KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): the bugs players keep working around, fixed
+one by one, each with its own switch in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`.
+
+## ⚠️ Some fixes change how you play
+
+To fix some of these bugs, the mod has to change the gameplay. Know these before you install it.
+
+**Suspensions: you set your springs.** KSP sets the spring of every wheel and landing leg again at every physics step,
+from a load it cannot compute: rovers bounce on Eve, and a rover docked to a base jumps up on its wheels. With this
+mod, you set each spring once, with a window that does the maths, and nothing changes it behind your back.
+
+**→ [The player's guide: springs](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/)**
+([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): five short illustrated
+chapters, with animations to play with. The fixes behind it: [Wheels](#wheels).
+
+**Docking: [Docking Snap](docs/docking/docking-snap/README.md).** When two ports capture each other, KSP closes the
+gap between them at once, by turning a whole vessel around its root. A few degrees at the ports are a metre or more
+at the far end of a long vessel, and a vessel standing on the ground goes into it:
+
+![How the stock docking can put a vessel into the ground, and what Docking Snap does instead](docs/docking/docking-snap/imgs/stock-snap.svg)
+
+With Docking Snap, the two vessels dock where they stand, and you close the gap yourself, slowly, with the **Align
+ports** switch of the port: the physics has the time to move what can move (an arm, a suspension). That is also how
+real docking systems work: a soft capture first, holding the vessels as they come, then a hard dock once they are
+aligned.
+
+## About this mod
+
 **⚠️ Work in progress.** The fixes have been gathered here from their own repositories; this page is not finished
 yet.
-
-A pack of fixes for stock KSP 1.12, on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes):
-the bugs players keep working around, fixed one by one, each with its own switch in
-`GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`.
 
 **A tribute to KSP Community Fixes.** This mod is not a competitor to
 [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes): it is built on it, and every test on
 these pages is played with it installed. Its patches are at the disposal of its team. But this mod allows itself what
 a base every player installs cannot: it can break other mods, it costs some performance, and some of its fixes change
-the gameplay, as told below. If it finds a fair number of players, the whole set of fixes will be offered to KSP
+the gameplay, as told above. If it finds a fair number of players, the whole set of fixes will be offered to KSP
 Community Fixes. As it is, sending them would only fill its issues, and with KSP 1.13 on its way, its team has other
 work to do.
 
@@ -74,43 +99,6 @@ Kerbal Konstructs, Real Solar System, Parallax and BurstPQS; other mods were not
 **If you find another mod it breaks, [open an issue](https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/issues)
 right away**, and I will see whether it can be fixed. Meanwhile, if one misbehaves around rocks, grass or trees, turn
 the Scatter fix off.
-
-### It changes the gameplay, on purpose
-
-Two fixes do not give you the stock game minus a bug: they change how you play.
-
-**Docking: [Docking Snap](docs/docking/docking-snap/README.md).** When two ports capture each other, KSP closes the
-gap between them at once, by turning a whole vessel around its root. A few degrees at the ports are a metre or more
-at the far end of a long vessel, and a vessel standing on the ground goes into it:
-
-![How the stock docking can put a vessel into the ground, and what Docking Snap does instead](docs/docking/docking-snap/imgs/stock-snap.svg)
-
-With Docking Snap, the two vessels dock where they stand, and you close the gap yourself, slowly, with the **Align
-ports** switch of the port: the physics has the time to move what can move (an arm, a suspension). That is also how
-real docking systems work: a soft capture first, holding the vessels as they come, then a hard dock once they are
-aligned.
-
-**Suspensions: [Fixed Tuning](docs/wheels/fixed-tuning/README.md).** KSP sets the spring of every wheel and landing
-leg at every physics step, from the vessel's mass shared among the wheels on the ground. That only works while the
-springs alone carry the vessel. As soon as something rigid carries part of it, how much each wheel carries can no
-longer be computed from the masses: it depends on how far each spring was already pushed in, on the vessel's history.
-That rigid support can be a base the rover is docked to, standing on its own legs; or a suspension pressed down to
-its end-stop, which then carries its load like a stilt, whatever its spring says. Engineers call such a support
-*statically indeterminate*: the case cannot be computed. KSP computes it anyway, wrongly, and the springs it sets
-push the vessel around: a lander docked to an anchored base rises on its legs, rovers bounce, and the springs, set
-again at every step, feed oscillations.
-
-Real suspensions mostly avoid it: a coil spring has a fixed stiffness. The ones that adjust to the load, as KSP does,
-are the height-levelling air suspensions, and they have the same flaw: a lorry trailer backed against a loading dock
-keeps re-levelling against a support it cannot move as it is loaded, and rises or sinks against the dock; such
-trailers have a valve to let the air out before loading.
-
-So Fixed Tuning hands the springs to you: each suspension has its spring, in kN/m, and its damping ratio, and nothing
-changes them behind your back. A window, from the toolbar, computes them for you, for a body and a mass, in the
-editor or in flight, and levels a vessel standing on the ground: the same idea as what KSP does at every step, done
-once, when you ask. A suspension on its end-stop is then handled by [End-Stop Slide](docs/wheels/end-stop-slide/README.md),
-which tells the tyres the weight the end-stop carries, and [Damper Bounce](docs/wheels/damper-bounce/README.md) takes
-care of the rest of the bouncing.
 
 ### It costs some performance
 
