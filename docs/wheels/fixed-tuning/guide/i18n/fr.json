@@ -5,13 +5,13 @@
   "name": "Français"
  },
  "index": {
-  "title": "Guide du joueur Fixed Tuning",
+  "title": "Les ressorts, chapitre 1 · No More Workarounds",
   "nav_label": "Chapitres",
   "nav_here": "Chapitre 1 sur 5",
   "nav_next": "Chapitre 2 · Deux réglages, dans le menu de la roue →",
   "kick": "Chapitre 1",
   "h1": "Pourquoi tes ressorts ne bougent plus",
-  "p_1": "Avec Fixed Tuning, c'est toi qui choisis la raideur des ressorts de tes roues et de tes jambes d'atterrissage. Ensuite, plus personne n'y touche, ni le jeu ni le mod. Voici pourquoi on a fait ce choix, et ce qu'il change pour toi.",
+  "p_1": "Avec No More Workarounds, c'est toi qui choisis la raideur des ressorts de tes roues et de tes jambes d'atterrissage. Ensuite, plus personne n'y touche, ni le jeu ni le mod. Voici pourquoi on a fait ce choix, et ce qu'il change pour toi.",
   "arialabel_1": "Sections",
   "a_1": "Ce que tu as vu",
   "a_2": "Comment le jeu fait",
@@ -21,7 +21,7 @@
   "arialabel_2": "Un rover s'approche d'une base posée sur ses jambes et s'y amarre",
   "arialabel_3": "Réglage des ressorts",
   "button_1": "Jeu de base",
-  "button_2": "Avec Fixed Tuning",
+  "button_2": "Avec No More Workarounds",
   "button_3": "Amarrer le rover",
   "h2_1": "Ce que tu as sûrement déjà vu",
   "p_2": "Un petit rover posé sur Eve qui sautille sans jamais s'arrêter. Une sonde légère qui décolle de la piste toute seule, sur ses propres jambes. Un rover qui bondit au moment où il s'amarre à ta base.",
@@ -58,7 +58,7 @@
   "p_18": "Les ingénieurs appellent la table un système <b>hyperstatique</b> : il y a plus d'appuis que d'équations d'équilibre (trois, pour un objet posé). Avec trois appuis, l'équilibre seul dit ce que porte chacun. Au-delà, c'est la raideur des appuis qui décide.",
   "p_19": "Il existe une suspension qui s'adapte à la charge : le correcteur de hauteur des camions et des cars. Il ne mesure pas le poids, il regonfle ou dégonfle un coussin d'air pour garder la même hauteur. Contre un appui rigide, il dérive lui aussi. C'est pour ça que le chauffeur d'un camion à quai coupe le correcteur avant de charger ou de décharger, sinon la remorque monte et descend contre le quai.",
   "h2_4": "La solution : tu choisis, et ça ne bouge plus",
-  "p_20": "Avec Fixed Tuning, chaque suspension garde deux réglages, que seul toi peux changer : la raideur du ressort, et la force de l'amortisseur. Essaie-les sur ce banc d'essai.",
+  "p_20": "Avec No More Workarounds, chaque suspension garde deux réglages, que seul toi peux changer : la raideur du ressort, et la force de l'amortisseur. Essaie-les sur ce banc d'essai.",
   "arialabel_4": "Une roue roule sur des bosses ; son ressort et son amortisseur suivent tes réglages",
   "h3_7": "Le ressort",
   "text_3": "Raideur",
@@ -83,7 +83,7 @@
   "p_29": "Le chapitre suivant montre comment faire en pratique, cas par cas : <a href=\"chapitre-2.html\"><b>chapitre 2, deux réglages dans le menu de la roue →</b></a>",
   "p_30": "Les schémas animés sont simplifiés : ils montrent le principe, pas les chiffres exacts du jeu. Le rover d'Eve est une vraie capture du jeu de base.",
   "p_31": "Valeurs d'amortissement : <a href=\"https://www.kaztechnologies.com/wp-content/uploads/A-Guide-To-Your-Dampers-Chapter-from-FSAE-Book-by-Jim-Kasprzak-Updated.pdf\">Jim Kasprzak, « A Guide to Your Dampers »</a> (0,5 à 0,7 pour une voiture de compétition) ; environ 0,2 à 0,4 pour une voiture de série d'après les ouvrages de dynamique du véhicule.",
-  "p_32": "Fixed Tuning fait partie de No More Workarounds, un mod pour Kerbal Space Program.",
+  "p_32": "No More Workarounds est un mod pour Kerbal Space Program.",
   "js": {
    "heroIdle": "Raideur de chaque ressort du rover : <b>{k0} kN/m</b>. Il porte une tonne, il est bien réglé.",
    "heroStock": "Raideur : <b>{k0} → {kk} kN/m</b>, onze fois plus. Le jeu partage la base de 10 tonnes entre les quatre roues du rover, alors qu'elle tient déjà sur ses jambes.",
@@ -110,7 +110,7 @@
   }
  },
  "chapitre-2": {
-  "title": "Fixed Tuning chapitre 2",
+  "title": "Les ressorts, chapitre 2 · No More Workarounds",
   "arialabel_1": "Chapitres",
   "a_1": "← Chapitre 1 · Pourquoi tes ressorts ne bougent plus",
   "a_2": "Chapitre 3 · Un rover au hangar →",
@@ -146,7 +146,7 @@
   "arialabel_2": "Chapitres",
   "a_3": "← Chapitre 1",
   "a_4": "Chapitre 3 · Un rover au hangar →",
-  "p_15": "Captures prises dans le jeu en français, avec Fixed Tuning (No More Workarounds), sur un rover d'un quart de tonne posé sur Eve.",
+  "p_15": "Captures prises dans le jeu en français, avec No More Workarounds, sur un rover d'un quart de tonne posé sur Eve.",
   "js": {
    "mun": "Mun",
    "onMun": "sur la Mun",
@@ -158,7 +158,7 @@
   }
  },
  "chapitre-3": {
-  "title": "Fixed Tuning chapitre 3",
+  "title": "Les ressorts, chapitre 3 · No More Workarounds",
   "arialabel_1": "Chapitres",
   "a_1": "← Chapitre 2 · Deux réglages, dans le menu de la roue",
   "a_2": "Chapitre 4 · Le rover déjà sur sa fusée →",
@@ -199,14 +199,14 @@
   "arialabel_3": "Chapitres",
   "a_3": "← Chapitre 2",
   "a_4": "Chapitre 4 · Le rover déjà sur sa fusée →",
-  "p_16": "Captures prises dans le jeu en français, avec Fixed Tuning (No More Workarounds), sur le Rover Prospecteur fourni avec le jeu, sans son découpleur.",
+  "p_16": "Captures prises dans le jeu en français, avec No More Workarounds, sur le Rover Prospecteur fourni avec le jeu, sans son découpleur.",
   "js": {
    "ofTravel": "{v} % de la course",
    "pct": "{v} %"
   }
  },
  "chapitre-4": {
-  "title": "Fixed Tuning chapitre 4",
+  "title": "Les ressorts, chapitre 4 · No More Workarounds",
   "arialabel_1": "Chapitres",
   "a_1": "← Chapitre 3 · Un rover au hangar",
   "a_2": "Chapitre 5 · En jeu : charger, décharger, niveler →",
@@ -234,7 +234,7 @@
   "arialabel_2": "Chapitres",
   "a_3": "← Chapitre 3",
   "a_4": "Chapitre 5 · En jeu : charger, décharger, niveler →",
-  "p_10": "Capture prise dans le jeu en français, avec Fixed Tuning (No More Workarounds), sur une fusée de joueur faite de pièces du jeu de base : un camion à 6 roues, un étage d'atterrissage à 4 jambes et un booster à 8 jambes, réglés pour la Mun. La fenêtre, plus haute que l'écran, est recollée en une seule image.",
+  "p_10": "Capture prise dans le jeu en français, avec No More Workarounds, sur une fusée de joueur faite de pièces du jeu de base : un camion à 6 roues, un étage d'atterrissage à 4 jambes et un booster à 8 jambes, réglés pour la Mun. La fenêtre, plus haute que l'écran, est recollée en une seule image.",
   "js": {
    "p1t": "Le camion",
    "p1b": "Plein · séparé",
@@ -249,7 +249,7 @@
   }
  },
  "chapitre-5": {
-  "title": "Fixed Tuning chapitre 5",
+  "title": "Les ressorts, chapitre 5 · No More Workarounds",
   "arialabel_1": "Chapitres",
   "a_1": "← Chapitre 4 · Le rover déjà sur sa fusée",
   "span_1": "Dernier chapitre",
@@ -286,7 +286,7 @@
   "arialabel_2": "Chapitres",
   "a_2": "← Chapitre 4",
   "a_3": "Retour au chapitre 1",
-  "p_16": "Captures prises dans le jeu en français, avec Fixed Tuning (No More Workarounds), sur un camion de joueur posé sur la Mun, fait de pièces du jeu de base. Le camion animé est un schéma simplifié : il montre le principe, pas les chiffres exacts du jeu.",
+  "p_16": "Captures prises dans le jeu en français, avec No More Workarounds, sur un camion de joueur posé sur la Mun, fait de pièces du jeu de base. Le camion animé est un schéma simplifié : il montre le principe, pas les chiffres exacts du jeu.",
   "js": {
    "front": "Avant",
    "middle": "Milieu",
