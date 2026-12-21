@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed Tuning chapitre 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#8583b9,#2f2c57);--sky2:light-dark(#9d9bcb,#3b3868);
+--cloud:light-dark(#e2e1f1,#4b4878);--cloudsh:light-dark(#cfcde6,#403d6c);
+--paper:light-dark(#f4f3fb,#1c1a36);--card:light-dark(#ffffff,#2a2750);
+--ink:light-dark(#1d1b3a,#f1f0fb);--soft:light-dark(#4a4870,#c4c2e6);
+--onsky:light-dark(#ffffff,#f1f0fb);
+--blue:light-dark(#2340c8,#4f6cf0);--bluedk:light-dark(#1a2f97,#3550c9);--bluehl:light-dark(#4a66e6,#7a93ff);
+--ocre:light-dark(#f2b84b,#f5c46a);--metal:light-dark(#b9b9c4,#9d9db0);--metaldk:light-dark(#8e8e9c,#77778a);
+--tyre:light-dark(#3a3848,#16151f);--tyrehl:light-dark(#5b5970,#3a3850);
+--ground:light-dark(#c9b79c,#6b5d4c);--grounddk:light-dark(#b09c80,#55493b);
+--tower:light-dark(#57557a,#22203f);--towerdk:light-dark(#45436a,#1a1833);
+--ok:light-dark(#2f9e6e,#4cc08c);--warn:light-dark(#e39a1c,#f3b23e);--bad:light-dark(#d9434b,#ff6b72);
+--line:light-dark(#d9d7ee,#3c3966)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.sky{background:var(--sky);color:var(--onsky)}
+.sky2{background:var(--sky2);color:var(--onsky)}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.2vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:21px;font-weight:800}
+p{margin:0 0 1em;max-width:66ch}
+.lead{font-size:19px}
+a{color:inherit}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--sky2);border-radius:22px;overflow:hidden;box-shadow:0 10px 0 var(--cloudsh)}
+.sky .stage{background:transparent;box-shadow:none}
+canvas{display:block;width:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:800 16px Nunito,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--cloudsh)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--cloudsh)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+button.go{background:var(--ocre);color:#1d1b3a}
+.seg{display:inline-flex;background:var(--cloudsh);border-radius:999px;padding:4px}
+.seg button{box-shadow:none;background:transparent;color:var(--ink)}
+.sky .seg button{color:#1d1b3a}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.read{margin-top:12px;font-weight:700;min-height:3.2em}
+.read b{font-weight:900}
+nav.scroll{display:flex;gap:8px 20px;flex-wrap:wrap;font-weight:800;margin-top:22px}
+nav.scroll a{text-decoration:none;border-bottom:3px solid var(--ocre)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.screen{background:var(--tower);border-radius:18px;padding:12px 12px 14px;box-shadow:0 10px 0 var(--towerdk)}
+.screen .tt{color:#f1f0fb;font-weight:800;font-size:15px;margin:0 4px 8px;display:flex;justify-content:space-between;gap:10px}
+.screen .tt span:last-child{color:var(--ocre)}
+.screen img{display:block;width:100%;border-radius:10px;filter:brightness(.82);transition:filter .3s}
+.screen:hover img{filter:none}
+.cap{font-size:15px;color:var(--soft);margin-top:10px}
+.sky .cap{color:var(--onsky);opacity:.85}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:24px 0}
+.step{color:var(--ink);background:var(--card);border-radius:20px;padding:20px 22px;box-shadow:0 6px 0 var(--line)}
+.step .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;margin-bottom:8px}
+.step p{margin:0;font-size:16px}
+.step svg{display:block;width:64px;height:64px;margin-bottom:6px}
+.pane{color:var(--ink);background:var(--card);border-radius:22px;padding:18px;box-shadow:0 8px 0 var(--line)}
+.legs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.legs svg{width:100%;height:auto;display:block}
+.legs h3{text-align:center;margin:0}
+.verdict{text-align:center;font-weight:800;min-height:2.8em;margin:4px 0 0}
+label.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-weight:700;margin-top:12px}
+label.sl output{font-weight:900}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;accent-color:var(--blue)}
+.gauge{height:18px;border-radius:9px;background:var(--line);position:relative;overflow:hidden;margin-top:8px}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:9px;transition:width .2s,background .2s}
+.gauge b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);left:33%}
+.msg{font-weight:800;margin:10px 0 0;min-height:3.2em}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.presets button{min-height:40px;font-size:15px;padding:0 14px}
+details{color:var(--ink);background:var(--card);border-radius:18px;padding:14px 20px;margin-top:22px;box-shadow:0 6px 0 var(--line)}
+summary{font-weight:900;cursor:pointer;min-height:32px}
+details p{margin-top:10px}
+.idea h3{margin-top:4px}
+.note{font-size:14px;color:var(--soft)}
+footer{font-size:15px}
+footer p{max-width:none}
+@media(prefers-reduced-motion:reduce){.screen img{transition:none}}
+.kick{font-weight:900;color:var(--ocre);margin:0 0 6px;font-size:18px}
+nav.chap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font-weight:800;margin-bottom:28px}
+nav.chap a{text-decoration:none;border-bottom:3px solid var(--ocre)}nav.chap span{opacity:.75}
+.shot{position:relative;margin:0;background:var(--tower);border-radius:18px;border:10px solid var(--tower);box-shadow:0 10px 0 var(--towerdk)}
+.shot img{display:block;width:100%;height:auto;border-radius:10px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--ocre);color:#1d1b3a;font-weight:900;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.35);font-size:16px}
+.list{padding-left:1.2em;margin:0 0 1em}.list li{margin-bottom:6px}
+.big{font-size:40px;font-weight:900;margin:14px 0 4px;line-height:1.1}.big small{font-size:17px;font-weight:700}
+.step h3{margin:0 0 6px}
+.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.two.wide{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}@media(max-width:820px){.two.wide{grid-template-columns:minmax(0,1fr)}}
+.callout{margin:36px 0 0;max-width:none;background:var(--ocre);color:#1d1b3a;border-radius:22px;padding:26px 30px;font-weight:900;font-size:clamp(24px,3vw,34px);line-height:1.2;box-shadow:0 8px 0 light-dark(#d19a2e,#b8862a)}
+.callout span{display:block;font-size:18px;font-weight:800;margin-top:10px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:20px 0}
+.pair figcaption{color:#f1f0fb;font-size:15px;padding:10px 4px 2px}
+.gaugebox{display:grid;justify-items:center;gap:6px;text-align:center}
+.gaugebox label.sl{width:100%;text-align:start}
+.vbar{position:relative;width:70px;height:220px;border-radius:14px;background:var(--line);overflow:hidden;margin-top:12px}
+.vbar .fill{position:absolute;left:0;right:0;bottom:0;background:var(--ok);transition:height .2s}
+.vbar .band{position:absolute;left:0;right:0;background:var(--ocre);opacity:.55}
+.vbar .tick{position:absolute;left:0;right:0;height:3px;background:var(--ink)}
+.vbar .tick span{display:none}
+.tree{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,380px);gap:clamp(16px,3vw,36px);align-items:start;margin-top:24px}
+@media(max-width:900px){.tree{grid-template-columns:minmax(0,160px) minmax(0,1fr)}.tree .tall{grid-column:1/-1;max-width:420px}}
+#rocket{width:100%;height:auto;display:block}
+.piece{cursor:pointer;outline:none}.piece .hit{fill:transparent;stroke:transparent;stroke-width:4}
+.piece:hover .hit,.piece:focus-visible .hit{stroke:var(--cloud)}.piece.on .hit{stroke:var(--ocre);fill:rgba(255,255,255,.08)}
+.lab{font:800 14px Nunito,sans-serif;fill:var(--onsky)}
+.card{position:sticky;top:16px}.card h3{margin:4px 0}.card p{font-size:16px}
+.tag{display:inline-block;background:var(--ocre);color:#1d1b3a;font-weight:900;border-radius:999px;padding:2px 12px;margin:2px 0 10px}
+.zone{position:absolute;left:0;right:0;border:4px solid var(--ocre);border-radius:8px;box-shadow:0 0 0 9999px rgba(20,18,40,.35);transition:top .3s,height .3s;pointer-events:none}
+.shot.tall{overflow:hidden}
+.callout-blue{background:var(--blue);color:#fff;box-shadow:0 8px 0 var(--bluedk)}
+.step svg{width:120px;height:90px}
+@media(prefers-reduced-motion:reduce){.zone{transition:none}}
+.truckbox svg{width:100%;height:auto;display:block;background:var(--sky2);border-radius:14px}
+.axles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;text-align:center}
+.axles>div{display:flex;gap:10px;align-items:center;justify-content:center}
+.axles .g{position:relative;width:22px;height:70px;border-radius:6px;background:var(--line);overflow:hidden}
+.axles .g i{position:absolute;left:0;right:0;bottom:0}
+.axles .g b{position:absolute;left:0;right:0;height:2px;bottom:33%;background:var(--ink)}
+.axles span{font-size:14px;text-align:start}.axles strong{font-size:18px}
+.swap .seg{margin-top:10px}.swap .seg button{color:#1d1b3a}
+.hero{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+</style>
+</head>
+<body>
+<header class="band sky">
+ <div class="in">
+  <nav class="chap" aria-label="Chapitres"><a href="chapitre-4.html">← Chapitre 4 · Le rover déjà sur sa fusée</a><span>Dernier chapitre</span></nav>
+  <div class="hero">
+   <div>
+    <p class="kick">Chapitre 5</p>
+    <h1>En jeu : charger, décharger, niveler</h1>
+    <p class="lead">Ton camion arrive à la base et décharge ses poutrelles. Il a perdu un tiers de sa masse, mais ses ressorts n'ont pas bougé : ils sont maintenant trop raides. Un clic sur <b>Niveler au sol</b>, et c'est réglé.</p>
+    <p>Essaie : décharge le camion, déplace le chargement vers l'arrière, puis nivelle.</p>
+   </div>
+   <div class="pane truckbox">
+    <svg id="truck" viewBox="0 0 640 300" role="img" aria-label="Un camion vu de profil, avec ses trois essieux et leurs ressorts"></svg>
+    <div class="axles" id="axles"></div>
+    <div class="ctl">
+     <button id="load" aria-pressed="true">Décharger</button>
+     <button id="level" class="go">Niveler au sol</button>
+    </div>
+    <label class="sl">Position du chargement <output id="posOut"></output><input type="range" id="pos" min="-1.2" max="2.2" step="0.05" value="0.9"></label>
+    <p class="msg" id="msg" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="in">
+  <h2>Ce que fait Niveler au sol</h2>
+  <div class="steps">
+   <div class="step"><span class="n">1</span><p>Le mod <b>mesure</b> ce que porte vraiment chaque roue, posée au sol. Le centre de masse est donc compris : la roue sous le chargement est réglée plus raide que les autres.</p></div>
+   <div class="step"><span class="n">2</span><p>Il règle chaque ressort pour qu'il s'enfonce <b>d'un tiers</b>, en quelques passes. Le pied de la fenêtre dit combien il lui en a fallu.</p></div>
+   <div class="step"><span class="n">3</span><p>Ensuite, plus rien ne bouge, jusqu'au prochain chargement. Le camion doit être <b>arrêté, sur un sol plat</b> : sur une pente, la fenêtre te prévient.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sky2">
+ <div class="in">
+  <h2>Déchargé : trop raide</h2>
+  <div class="two wide">
+   <div>
+    <p>Le camion vient de laisser 3,4 t de poutrelles. Il ne pèse plus que 6,1 t sur des ressorts réglés pour 9,5 t. Ses roues ne s'enfoncent plus que de 20 à 32 % : il roule haut, et chaque caillou le fait rebondir.</p>
+    <p>Après <b>Niveler au sol</b>, toutes les roues reviennent entre 32 et 34 %.</p>
+   </div>
+   <figure class="shot swap" data-a="imgs/c5-vide-avant.jpg" data-b="imgs/c5-vide-apres.jpg">
+    <img src="imgs/c5-vide-avant.jpg" alt="Le camion vide sur la Mun, la fenêtre Suspensions montre des roues enfoncées de 20 à 32 %" width="1000" height="570">
+    <div class="seg"><button aria-pressed="true">Avant</button><button aria-pressed="false">Après Niveler</button></div>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Rechargé : trop mou</h2>
+  <div class="two wide">
+   <div>
+    <p>L'inverse : le camion réglé à vide reprend ses poutrelles. Ses roues s'enfoncent de 30 à 61 %, et les plus chargées approchent de la butée.</p>
+    <p>La fenêtre montre aussi le module amarré sur le plateau, <b>sur son parent</b> : sa masse compte avec celle du camion.</p>
+    <p>Après <b>Niveler au sol</b> : 32 ou 33 % partout.</p>
+   </div>
+   <figure class="shot swap" data-a="imgs/c5-charge-avant.jpg" data-b="imgs/c5-charge-apres.jpg">
+    <img src="imgs/c5-charge-avant.jpg" alt="Le camion chargé de poutrelles, la fenêtre Suspensions montre des roues enfoncées de 30 à 61 %" width="1000" height="570">
+    <div class="seg"><button aria-pressed="true">Avant</button><button aria-pressed="false">Après Niveler</button></div>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="band sky2">
+ <div class="in two">
+  <div>
+   <h2>Pourquoi un bouton, pas un automatisme</h2>
+   <p>Un réglage automatique à chaque changement de masse, c'est ce que faisait le jeu de base, avec les rebonds du <a href="index.html#table">chapitre 1</a>. Les vrais camions qui se nivellent seuls ont le même défaut : à quai, le chauffeur coupe le correcteur, sinon la remorque monte et descend.</p>
+   <p>Ici, c'est toi qui décides quand niveler : après avoir chargé ou déchargé, à l'arrêt.</p>
+  </div>
+  <div>
+   <h2>Et quand il n'y a rien à faire</h2>
+   <p>Ton rover s'amarre à une base posée sur ses jambes ? Ne touche à rien. Chaque roue porte exactement ce qu'elle portait avant l'amarrage, et son ressort reste juste. C'est le cas où le jeu de base faisait sauter le rover, celui de <a href="index.html">l'animation du chapitre 1</a>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <p class="callout">Chargé ou déchargé : arrête-toi, clique sur Niveler au sol.<span>Le reste du temps, tes ressorts ne bougent plus.</span></p>
+ </div>
+</section>
+
+<footer class="band sky">
+ <div class="in">
+  <nav class="chap" aria-label="Chapitres"><a href="chapitre-4.html">← Chapitre 4</a><a href="index.html">Retour au chapitre 1</a></nav>
+  <p>Captures prises dans le jeu en français, avec Fixed Tuning (No More Workarounds), sur un camion de joueur posé sur la Mun, fait de pièces du jeu de base. Le camion animé est un schéma simplifié : il montre le principe, pas les chiffres exacts du jeu.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const P=[-2.1,0.3,2.1],g=1.63,trav=.2,xt=.33*trav,L0=.25,ex=300,sx=62;
+const ch={m:6.1,x:-0.7},ld={m:3.4};
+let loaded=true,L=+$('pos').value,k=[1,1,1].map(()=>40);
+const W=()=>(ch.m+(loaded?ld.m:0))*1000*g, XC=()=>(ch.m*ch.x+(loaded?ld.m*L:0))/(ch.m+(loaded?ld.m:0));
+const solve=()=>{let a=0,b=0,c=0;P.forEach((p,i)=>{a+=k[i];b+=k[i]*p;c+=k[i]*p*p});const w=W(),m=w*XC(),d=a*c-b*b;return{z:(w*c-b*m)/d,t:(a*m-b*w)/d}};
+const level=()=>{const s=solve();k=P.map((p,i)=>Math.max(1000,k[i]*(s.z+s.t*p)/xt))};
+k=k.map(v=>v*1000);level();
+let disp={z:xt,t:0,vz:0,vt:0};
+const svg=$('truck');
+const lattice=(x,y,w,h)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--metaldk)" stroke-width="3"/>`;for(let i=0;i<3;i++){const yy=y+i*h/3;s+=`<path d="M${x} ${yy}L${x+w} ${yy+h/3}M${x+w} ${yy}L${x} ${yy+h/3}" stroke="var(--metal)" stroke-width="2"/><path d="M${x} ${yy}H${x+w}" stroke="var(--metaldk)" stroke-width="3"/>`}return s};
+const col=v=>v>=1?'var(--bad)':v>.6||v<.15?'var(--warn)':'var(--ok)';
+const draw=()=>{
+ const cx=320,G=262,R=24,hub=G-R;
+ const y0=hub-(L0-disp.z)*ex-R*.2, ang=Math.atan(disp.t*ex/sx)*180/Math.PI;
+ let s=`<rect x="0" y="${G}" width="640" height="38" fill="var(--ground)"/><rect x="0" y="${G}" width="640" height="6" fill="var(--grounddk)"/>`;
+ // springs and wheels
+ P.forEach((p,i)=>{const x=cx+p*sx,top=y0+disp.t*ex*p,c=Math.min(1.05,(disp.z+disp.t*p)/trav);
+  let d=`M${x} ${top}`;const n=6;for(let j=1;j<=n;j++){d+=`L${x+(j%2?9:-9)} ${top+(hub-top)*j/(n+1)}`}d+=`L${x} ${hub}`;
+  s+=`<circle cx="${x}" cy="${hub}" r="${R}" fill="var(--tyre)"/><circle cx="${x}" cy="${hub}" r="${R*.42}" fill="var(--metal)"/><path d="${d}" fill="none" stroke="${c>=1?'var(--bad)':'var(--ocre)'}" stroke-width="4" stroke-linejoin="round"/>`});
+ // body
+ s+=`<g transform="translate(${cx} ${y0}) rotate(${ang})">`;
+ s+=`<rect x="${-3*sx}" y="-16" width="${6*sx}" height="16" rx="4" fill="var(--metaldk)"/><rect x="${-3*sx}" y="-16" width="${6*sx}" height="5" fill="var(--metal)"/>`;
+ s+=`<rect x="${-3*sx}" y="-96" width="${1.6*sx}" height="80" rx="12" fill="var(--blue)"/><rect x="${-3*sx+1.1*sx}" y="-96" width="${.5*sx}" height="80" rx="10" fill="var(--bluedk)"/><rect x="${-3*sx+14}" y="-84" width="34" height="26" rx="6" fill="var(--ocre)"/>`;
+ if(loaded){const lx=L*sx-60;s+=lattice(lx,-104,40,88)+lattice(lx+44,-104,40,88)+lattice(lx+88,-74,30,58)}
+ s+=`</g>`;
+ svg.innerHTML=s;
+ const pct=P.map((p,i)=>(disp.z+disp.t*p)/trav);
+ $('axles').innerHTML=['Avant','Milieu','Arrière'].map((n,i)=>`<div><div class="g"><i style="height:${Math.max(0,Math.min(100,pct[i]*100))}%;background:${col(pct[i])}"></i><b></b></div><span>${n}<br><strong>${pct[i]>=1?'butée':Math.round(pct[i]*100)+' %'}</strong></span></div>`).join('')};
+const target=()=>{const s=solve();return{z:s.z,t:s.t}};
+const msg=()=>{const s=target(),pc=P.map(p=>(s.z+s.t*p)/trav),mx=Math.max(...pc),mn=Math.min(...pc);
+ $('msg').textContent=mx>=1?'Une roue est en butée : il faut niveler.':mx-mn<.03&&Math.abs(mx-.33)<.03?'Toutes les roues s\'enfoncent d\'un tiers : c\'est réglé.':mx<.25?'Trop raide : le camion roule haut. Clique sur Niveler au sol.':mn>.4?'Trop mou : le camion s\'enfonce. Clique sur Niveler au sol.':'Les roues ne s\'enfoncent pas pareil : clique sur Niveler au sol.'};
+const ui=()=>{$('load').textContent=loaded?'Décharger':'Charger';$('load').setAttribute('aria-pressed',loaded);$('posOut').textContent=L<-.3?'vers l\'avant':L>1.2?'à l\'arrière':'au milieu';msg()};
+$('load').onclick=()=>{loaded=!loaded;ui()};
+$('pos').addEventListener('input',e=>{L=+e.target.value;ui()});
+$('level').onclick=()=>{level();ui()};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;const s=target();
+ if(reduced){disp.z=s.z;disp.t=s.t}else{const w=9,ze=.35;for(const [a,v] of [['z','vz'],['t','vt']]){disp[v]+=(w*w*(s[a]-disp[a])-2*ze*w*disp[v])*dt;disp[a]+=disp[v]*dt}}
+ draw();requestAnimationFrame(loop)};
+ui();requestAnimationFrame(loop);
+for(const f of document.querySelectorAll('.swap')){const img=f.querySelector('img'),bs=f.querySelectorAll('button');
+ bs.forEach((b,i)=>b.onclick=()=>{img.src=i?f.dataset.b:f.dataset.a;bs.forEach((x,j)=>x.setAttribute('aria-pressed',i===j))})}
+}
+</script>
+</body>
+</html>
