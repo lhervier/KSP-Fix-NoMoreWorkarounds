@@ -74,7 +74,10 @@ two pieces, the crane and the tanker, each with its own legs or wheels.
 through two Clamp-O-Tron Jr. docking ports of 20 kg each, which the physics holds badly between pieces of tonnes. The
 piston stands at 12 cm or at 3 mm from one load to the next, and the crane beyond it, 47 parts, moves with it against
 the tanker, which holds the root part: the root part moves 5 to 10 cm with the tanker in the first minute after a load. The
-shape of the piston and of the crane beyond it is left out of the figures above.
+shape of the piston and of the crane beyond it is left out of the figures above. This is not what
+[Robotics Load Shift](../../robotics/robotics-load-shift/README.md) fixes: that fix keeps the piston at its saved
+extension while the crane is on rails; the piston moves afterwards, at the first steps of physics, where
+the solver settles the light ports between heavy pieces each time a little differently.
 
 ## Played by a script
 
