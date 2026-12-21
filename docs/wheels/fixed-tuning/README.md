@@ -4,6 +4,10 @@ Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md)
 and nothing changes that setting behind the player's back. A change of how suspensions are set, which changes how you
 play with them.
 
+**→ How to play with it: [the player's guide to springs](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/)**
+([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): five short illustrated
+chapters, from why the stock springs cannot work to levelling a truck you have just unloaded.
+
 > **In KSP, suspensions throw light vessels off the ground, and push vessels up when something else carries them.** A
 > light probe leaves the runway on its own legs, a light rover that stands still on Kerbin bounces on and on on Eve, a
 > leg swung against a fuel tank throws its vessel sideways, a rover docked to a base standing on its own legs or

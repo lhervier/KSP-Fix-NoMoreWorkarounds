@@ -211,8 +211,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         }
 
         /// <summary>
-        /// Whether the ticked suspensions of <paramref name="piece"/> all hold what Full (or Dry) sets them to, for the
-        /// mass of now: the button stays lit while they do.
+        /// Whether the ticked suspensions of <paramref name="piece"/> all hold what Full (or Dry) sets them to now: for
+        /// the mass of now, and the body, compression and damping ratio chosen now (the spring a body gives is not
+        /// another's). The button stays lit while they do.
         /// </summary>
         public static bool Holds(Piece piece, bool full)
         {
@@ -225,7 +226,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
                 {
                     continue;
                 }
-                if (p.Tuning.tunedHow != how || Math.Abs(p.Tuning.tunedMass - p.Share) > 1e-3 * Math.Max(1.0, p.Share))
+                if (p.Tuning.tunedHow != how || Math.Abs(p.Tuning.tunedMass - p.Share) > 1e-3 * Math.Max(1.0, p.Share) ||
+                    Math.Abs(p.Tuning.springRate - p.Spring) > 1e-3 * Math.Max(1.0, p.Spring) ||
+                    Math.Abs(p.Tuning.dampingRatio - TuningChoices.Damping) > 1e-3)
                 {
                     return false;
                 }
@@ -234,12 +237,33 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             return held > 0;
         }
 
-        /// <summary>Whether the ticked suspensions of <paramref name="piece"/> all hold what a levelling set them to.
+        /// <summary>
+        /// Whether the ticked suspensions of <paramref name="piece"/> all hold what a levelling set them to, and, those
+        /// on the ground, still sink to the compression aimed at: a load taken on or off since puts the button out.
         /// </summary>
         public static bool HoldsLevel(Piece piece)
         {
             List<ModuleSuspensionTuning> ticked = Ticked(piece);
-            return ticked.Count > 0 && ticked.TrueForAll(t => t.tunedHow == ModuleSuspensionTuning.HowLevel);
+            if (ticked.Count == 0 || !ticked.TrueForAll(t => t.tunedHow == ModuleSuspensionTuning.HowLevel))
+            {
+                return false;
+            }
+            if (!HighLogic.LoadedSceneIsFlight || (Leveller.Current != null && Leveller.Current.Running))
+            {
+                return true;
+            }
+            TuningChoices.Defaults();
+            // Half again the levelling's own tolerance: a wheel it left at its edge does not blink.
+            float tolerance = 1.5f * Leveller.Tolerance;
+            foreach (ModuleSuspensionTuning t in ticked)
+            {
+                Bar bar = Bar(t, piece, 0.0);
+                if (bar.State == BarState.Measured && Math.Abs(bar.Fraction - TuningChoices.Compression) > tolerance)
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         /// <summary>Whether a suspension of <paramref name="piece"/> was set by hand.</summary>

@@ -99,7 +99,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
             Pieces = VesselPieces.Build(TuningChoices.Parts(), VesselName);
             if (Leveller.Current != null)
             {
-                Status = Leveller.Current.Status ?? "";
+                Status = Leveller.Current.Shown ?? "";
             }
             string signature = Signature(Pieces);
             if (signature != treeSignature)
@@ -185,7 +185,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
             if (piece != null)
             {
                 string refused = PieceChoices.Level(piece);
-                Status = refused ?? "";
+                Status = refused == null ? "" : Leveller.LastRefusalShown;
             }
             Refresh();
         }

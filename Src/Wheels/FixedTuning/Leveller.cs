@@ -5,6 +5,7 @@ using System.Globalization;
 using ModuleWheels;
 using UnityEngine;
 using VehiclePhysics;
+using com.github.lhervier.ksp.shared;
 using com.github.lhervier.ksp.nmw.common.vesselbodies;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
@@ -46,8 +47,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         /// <summary>Whether the levelling is still measuring or waiting.</summary>
         public bool Running { get; private set; }
 
-        /// <summary>Where the levelling is, or how it ended, for the player.</summary>
+        /// <summary>Where the levelling is, or how it ended, in English: for the log and the scripts.</summary>
         public string Status { get; private set; } = "";
+
+        /// <summary>The same, in the game's language: for the window.</summary>
+        public string Shown { get; private set; } = "";
+
+        /// <summary>Why the last <see cref="Begin"/> refused, in the game's language: for the window.</summary>
+        public static string LastRefusalShown { get; private set; } = "";
 
         /// <summary>One line per suspension, and the warnings, for the player.</summary>
         public List<string> Report { get; } = new List<string>();
@@ -67,27 +74,28 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         {
             if (Current != null && Current.Running)
             {
-                return "A levelling is already running";
+                return Refuse("A levelling is already running", "levelling_running");
             }
             if (vessel == null || !vessel.loaded || vessel.packed)
             {
-                return "The vessel is not in physics";
+                return Refuse("The vessel is not in physics", "levelling_notInPhysics");
             }
             if (!vessel.Landed)
             {
-                return "The vessel is not landed";
+                return Refuse("The vessel is not landed", "levelling_notLanded");
             }
             if (vessel.srfSpeed > 0.2)
             {
-                return $"The vessel is moving ({vessel.srfSpeed:0.##} m/s)";
+                return Refuse($"The vessel is moving ({vessel.srfSpeed:0.##} m/s)", "levelling_moving",
+                    vessel.srfSpeed.ToString("0.##"));
             }
             if (chosen.Count == 0)
             {
-                return "No suspension chosen";
+                return Refuse("No suspension chosen", "levelling_noneChosen");
             }
             if (compression <= 0.05f || compression >= 0.95f)
             {
-                return "The compression must lie between 5 and 95 %";
+                return Refuse("The compression must lie between 5 and 95 %", "levelling_compression");
             }
             if (Current != null)
             {
@@ -129,7 +137,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             WaitForFixedUpdate wait = new WaitForFixedUpdate();
             for (int pass = 1; pass <= MaxPasses; pass++)
             {
-                Status = $"Pass {pass}: measuring";
+                Say($"Pass {pass}: measuring", "levelling_measuring", pass);
                 List<Measure> measures = new List<Measure>();
                 foreach (ModuleSuspensionTuning t in tunings)
                 {
@@ -140,7 +148,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     yield return wait;
                     if (vessel == null || vessel.packed)
                     {
-                        Finish("Stopped: the vessel left physics");
+                        Finish("Stopped: the vessel left physics", "levelling_stopped");
                         yield break;
                     }
                     foreach (Measure m in measures)
@@ -224,17 +232,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                 }
                 if (touching == 0)
                 {
-                    Finish("Nothing levelled: no chosen wheel stays on the ground");
+                    Finish("Nothing levelled: no chosen wheel stays on the ground", "levelling_nothing");
                     yield break;
                 }
                 if (levelled)
                 {
-                    Finish($"Levelled in {pass} pass{(pass > 1 ? "es" : "")}");
+                    Finish($"Levelled in {pass} pass{(pass > 1 ? "es" : "")}",
+                        pass > 1 ? "levelling_doneMany" : "levelling_doneOne", pass);
                     yield break;
                 }
                 Log.Info($"Levelling {vessel.vesselName}, pass {pass}: {changed} springs changed\n  " +
                     string.Join("\n  ", Report));
-                Status = $"Pass {pass}: {changed} springs changed, settling";
+                Say($"Pass {pass}: {changed} springs changed, settling", "levelling_settling", pass, changed);
                 // The springs change along a ramp (FixedTuning): settle once they hold their new value.
                 int settle = SettleSteps + Mathf.CeilToInt(FixedTuning.RampLeft(tunings) / Time.fixedDeltaTime);
                 for (int step = 0; step < settle; step++)
@@ -242,12 +251,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     yield return wait;
                     if (vessel == null || vessel.packed)
                     {
-                        Finish("Stopped: the vessel left physics");
+                        Finish("Stopped: the vessel left physics", "levelling_stopped");
                         yield break;
                     }
                 }
             }
-            Finish($"Not levelled after {MaxPasses} passes: see each wheel below");
+            Finish($"Not levelled after {MaxPasses} passes: see each wheel below", "levelling_notDone", MaxPasses);
         }
 
         /// <summary>Adds the suspension's contact at this step to its measure.</summary>
@@ -348,9 +357,31 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             }
         }
 
-        private void Finish(string status)
+        /// <summary>Sets <see cref="Status"/> to <paramref name="english"/>, and <see cref="Shown"/> to the text of
+        /// <paramref name="key"/> in the game's language, English when the key is missing.</summary>
+        private void Say(string english, string key, params object[] args)
         {
-            Status = status;
+            Status = english;
+            Shown = Localized(english, key, args);
+        }
+
+        private static string Localized(string english, string key, params object[] args)
+        {
+            string text = ModLocalization.GetString(key, args);
+            return string.IsNullOrEmpty(text) ? english : text;
+        }
+
+        /// <summary>Returns <paramref name="english"/>, Begin's refusal, and keeps it in the game's language for the
+        /// window.</summary>
+        private static string Refuse(string english, string key, params object[] args)
+        {
+            LastRefusalShown = Localized(english, key, args);
+            return english;
+        }
+
+        private void Finish(string status, string key, params object[] args)
+        {
+            Say(status, key, args);
             Running = false;
             Log.Info($"Levelling {(vessel != null ? vessel.vesselName : "?")}: {status}\n  " + string.Join("\n  ", Report));
         }

@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using HarmonyLib;
+using KSP.UI;
+using UnityEngine;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
 {
@@ -168,14 +171,53 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
                 g.dockedPartUId == other.flightID;
         }
 
+        private static readonly AccessTools.FieldRef<Part, float> ModuleMass =
+            AccessTools.FieldRefAccess<Part, float>("moduleMass");
+
+        /// <summary>
+        /// The mass of <paramref name="p"/>, with the crew that will fly in it, in t. In flight, Part.mass. In the editor,
+        /// Part.mass is no help: Part.FixedUpdate puts it back to the part's prefab and modules (UpdateMass), then adds
+        /// the crew only while the crew dialog exists, and anything that calls UpdateMass in between, as a ship
+        /// modified does, leaves the crew out until the next physics step. So the mass is rebuilt: the prefab and the
+        /// modules, as UpdateMass sums them, plus the crew the editor's manifest puts in the part, as a launch does.
+        /// </summary>
+        internal static float MassOf(Part p)
+        {
+            if (!HighLogic.LoadedSceneIsEditor || p.prefabMass <= 0f)
+            {
+                return p.mass;
+            }
+            float mass = p.prefabMass + ModuleMass(p);
+            if (p.partInfo != null)
+            {
+                mass = Mathf.Max(mass, p.partInfo.MinimumMass);
+            }
+            VesselCrewManifest manifest = CrewAssignmentDialog.Instance != null &&
+                CrewAssignmentDialog.Instance.CurrentManifestUnsafe != null
+                ? CrewAssignmentDialog.Instance.CurrentManifestUnsafe : ShipConstruction.ShipManifest;
+            PartCrewManifest crew = manifest != null ? manifest.GetPartCrewManifest(p.craftID) : null;
+            if (crew != null)
+            {
+                foreach (ProtoCrewMember kerbal in crew.GetPartCrew())
+                {
+                    if (kerbal != null)
+                    {
+                        mass += PhysicsGlobals.KerbalCrewMass + kerbal.ResourceMass() + kerbal.InventoryMass();
+                    }
+                }
+            }
+            return mass;
+        }
+
         /// <summary>Gathers the piece's suspensions and masses, and names it.</summary>
         private static void Finish(Piece piece, string vesselName)
         {
             piece.Suspensions.AddRange(FixedTuning.TuningsOf(piece.Parts));
             foreach (Part p in piece.Parts)
             {
-                piece.DryMass += p.mass;
-                piece.FullMass += p.mass + p.GetResourceMass();
+                float mass = MassOf(p);
+                piece.DryMass += mass;
+                piece.FullMass += mass + p.GetResourceMass();
             }
             Name(piece, vesselName);
         }
