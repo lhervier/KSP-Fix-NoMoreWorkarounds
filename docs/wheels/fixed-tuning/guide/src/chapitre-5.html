@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fixed Tuning chapitre 5</title>
+<title>{{t:chapitre-5.title}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -93,6 +93,7 @@ footer p{max-width:none}
 .kick{font-weight:900;color:var(--ocre);margin:0 0 6px;font-size:18px}
 nav.chap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font-weight:800;margin-bottom:28px}
 nav.chap a{text-decoration:none;border-bottom:3px solid var(--ocre)}nav.chap span{opacity:.75}
+nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .langs:empty{display:none}
 .shot{position:relative;margin:0;background:var(--tower);border-radius:18px;border:10px solid var(--tower);box-shadow:0 10px 0 var(--towerdk)}
 .shot img{display:block;width:100%;height:auto;border-radius:10px}
 .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--ocre);color:#1d1b3a;font-weight:900;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.35);font-size:16px}
@@ -139,22 +140,22 @@ nav.chap a{text-decoration:none;border-bottom:3px solid var(--ocre)}nav.chap spa
 <body>
 <header class="band sky">
  <div class="in">
-  <nav class="chap" aria-label="Chapitres"><a href="chapitre-4.html">← Chapitre 4 · Le rover déjà sur sa fusée</a><span>Dernier chapitre</span></nav>
+  <nav class="chap" aria-label="{{t:chapitre-5.arialabel_1}}"><a href="chapitre-4.html">{{t:chapitre-5.a_1}}</a><span>{{t:chapitre-5.span_1}}</span><span class="langs">{{langs}}</span></nav>
   <div class="hero">
    <div>
-    <p class="kick">Chapitre 5</p>
-    <h1>En jeu : charger, décharger, niveler</h1>
-    <p class="lead">Ton camion arrive à la base et décharge ses poutrelles. Il a perdu un tiers de sa masse, mais ses ressorts n'ont pas bougé : ils sont maintenant trop raides. Un clic sur <b>Niveler au sol</b>, et c'est réglé.</p>
-    <p>Essaie : décharge le camion, déplace le chargement vers l'arrière, puis nivelle.</p>
+    <p class="kick">{{t:chapitre-5.p_1}}</p>
+    <h1>{{t:chapitre-5.h1}}</h1>
+    <p class="lead">{{t:chapitre-5.p_2}}</p>
+    <p>{{t:chapitre-5.p_3}}</p>
    </div>
    <div class="pane truckbox">
     <svg id="truck" viewBox="0 0 640 300" role="img" aria-label="Un camion vu de profil, avec ses trois essieux et leurs ressorts"></svg>
     <div class="axles" id="axles"></div>
     <div class="ctl">
-     <button id="load" aria-pressed="true">Décharger</button>
-     <button id="level" class="go">Niveler au sol</button>
+     <button id="load" aria-pressed="true">{{t:chapitre-5.button_1}}</button>
+     <button id="level" class="go">{{t:chapitre-5.button_2}}</button>
     </div>
-    <label class="sl">Position du chargement <output id="posOut"></output><input type="range" id="pos" min="-1.2" max="2.2" step="0.05" value="0.9"></label>
+    <label class="sl">{{t:chapitre-5.text_1}} <output id="posOut"></output><input type="range" id="pos" min="-1.2" max="2.2" step="0.05" value="0.9"></label>
     <p class="msg" id="msg" aria-live="polite"></p>
    </div>
   </div>
@@ -163,26 +164,26 @@ nav.chap a{text-decoration:none;border-bottom:3px solid var(--ocre)}nav.chap spa
 
 <section class="band">
  <div class="in">
-  <h2>Ce que fait Niveler au sol</h2>
+  <h2>{{t:chapitre-5.h2_1}}</h2>
   <div class="steps">
-   <div class="step"><span class="n">1</span><p>Le mod <b>mesure</b> ce que porte vraiment chaque roue, posée au sol. Le centre de masse est donc compris : la roue sous le chargement est réglée plus raide que les autres.</p></div>
-   <div class="step"><span class="n">2</span><p>Il règle chaque ressort pour qu'il s'enfonce <b>d'un tiers</b>, en quelques passes. Le pied de la fenêtre dit combien il lui en a fallu.</p></div>
-   <div class="step"><span class="n">3</span><p>Ensuite, plus rien ne bouge, jusqu'au prochain chargement. Le camion doit être <b>arrêté, sur un sol plat</b> : sur une pente, la fenêtre te prévient.</p></div>
+   <div class="step"><span class="n">1</span><p>{{t:chapitre-5.p_4}}</p></div>
+   <div class="step"><span class="n">2</span><p>{{t:chapitre-5.p_5}}</p></div>
+   <div class="step"><span class="n">3</span><p>{{t:chapitre-5.p_6}}</p></div>
   </div>
  </div>
 </section>
 
 <section class="band sky2">
  <div class="in">
-  <h2>Déchargé : trop raide</h2>
+  <h2>{{t:chapitre-5.h2_2}}</h2>
   <div class="two wide">
    <div>
-    <p>Le camion vient de laisser 3,4 t de poutrelles. Il ne pèse plus que 6,1 t sur des ressorts réglés pour 9,5 t. Ses roues ne s'enfoncent plus que de 20 à 32 % : il roule haut, et chaque caillou le fait rebondir.</p>
-    <p>Après <b>Niveler au sol</b>, toutes les roues reviennent entre 32 et 34 %.</p>
+    <p>{{t:chapitre-5.p_7}}</p>
+    <p>{{t:chapitre-5.p_8}}</p>
    </div>
-   <figure class="shot swap" data-a="imgs/c5-vide-avant.jpg" data-b="imgs/c5-vide-apres.jpg">
-    <img src="imgs/c5-vide-avant.jpg" alt="Le camion vide sur la Mun, la fenêtre Suspensions montre des roues enfoncées de 20 à 32 %" width="1000" height="570">
-    <div class="seg"><button aria-pressed="true">Avant</button><button aria-pressed="false">Après Niveler</button></div>
+   <figure class="shot swap" data-a="{{img:c5-vide-avant.jpg}}" data-b="{{img:c5-vide-apres.jpg}}">
+    <img src="{{img:c5-vide-avant.jpg}}" alt="{{t:chapitre-5.alt_1}}" width="1000" height="570">
+    <div class="seg"><button aria-pressed="true">{{t:chapitre-5.button_3}}</button><button aria-pressed="false">{{t:chapitre-5.button_4}}</button></div>
    </figure>
   </div>
  </div>
@@ -190,16 +191,16 @@ nav.chap a{text-decoration:none;border-bottom:3px solid var(--ocre)}nav.chap spa
 
 <section class="band">
  <div class="in">
-  <h2>Rechargé : trop mou</h2>
+  <h2>{{t:chapitre-5.h2_3}}</h2>
   <div class="two wide">
    <div>
-    <p>L'inverse : le camion réglé à vide reprend ses poutrelles. Ses roues s'enfoncent de 30 à 61 %, et les plus chargées approchent de la butée.</p>
-    <p>La fenêtre montre aussi le module amarré sur le plateau, <b>sur son parent</b> : sa masse compte avec celle du camion.</p>
-    <p>Après <b>Niveler au sol</b> : 32 ou 33 % partout.</p>
+    <p>{{t:chapitre-5.p_9}}</p>
+    <p>{{t:chapitre-5.p_10}}</p>
+    <p>{{t:chapitre-5.p_11}}</p>
    </div>
-   <figure class="shot swap" data-a="imgs/c5-charge-avant.jpg" data-b="imgs/c5-charge-apres.jpg">
-    <img src="imgs/c5-charge-avant.jpg" alt="Le camion chargé de poutrelles, la fenêtre Suspensions montre des roues enfoncées de 30 à 61 %" width="1000" height="570">
-    <div class="seg"><button aria-pressed="true">Avant</button><button aria-pressed="false">Après Niveler</button></div>
+   <figure class="shot swap" data-a="{{img:c5-charge-avant.jpg}}" data-b="{{img:c5-charge-apres.jpg}}">
+    <img src="{{img:c5-charge-avant.jpg}}" alt="{{t:chapitre-5.alt_2}}" width="1000" height="570">
+    <div class="seg"><button aria-pressed="true">{{t:chapitre-5.button_5}}</button><button aria-pressed="false">{{t:chapitre-5.button_6}}</button></div>
    </figure>
   </div>
  </div>
@@ -208,32 +209,33 @@ nav.chap a{text-decoration:none;border-bottom:3px solid var(--ocre)}nav.chap spa
 <section class="band sky2">
  <div class="in two">
   <div>
-   <h2>Pourquoi un bouton, pas un automatisme</h2>
-   <p>Un réglage automatique à chaque changement de masse, c'est ce que faisait le jeu de base, avec les rebonds du <a href="index.html#table">chapitre 1</a>. Les vrais camions qui se nivellent seuls ont le même défaut : à quai, le chauffeur coupe le correcteur, sinon la remorque monte et descend.</p>
-   <p>Ici, c'est toi qui décides quand niveler : après avoir chargé ou déchargé, à l'arrêt.</p>
+   <h2>{{t:chapitre-5.h2_4}}</h2>
+   <p>{{t:chapitre-5.p_12}}</p>
+   <p>{{t:chapitre-5.p_13}}</p>
   </div>
   <div>
-   <h2>Et quand il n'y a rien à faire</h2>
-   <p>Ton rover s'amarre à une base posée sur ses jambes ? Ne touche à rien. Chaque roue porte exactement ce qu'elle portait avant l'amarrage, et son ressort reste juste. C'est le cas où le jeu de base faisait sauter le rover, celui de <a href="index.html">l'animation du chapitre 1</a>.</p>
+   <h2>{{t:chapitre-5.h2_5}}</h2>
+   <p>{{t:chapitre-5.p_14}}</p>
   </div>
  </div>
 </section>
 
 <section class="band">
  <div class="in">
-  <p class="callout">Chargé ou déchargé : arrête-toi, clique sur Niveler au sol.<span>Le reste du temps, tes ressorts ne bougent plus.</span></p>
+  <p class="callout">{{t:chapitre-5.p_15}}</p>
  </div>
 </section>
 
 <footer class="band sky">
  <div class="in">
-  <nav class="chap" aria-label="Chapitres"><a href="chapitre-4.html">← Chapitre 4</a><a href="index.html">Retour au chapitre 1</a></nav>
-  <p>Captures prises dans le jeu en français, avec Fixed Tuning (No More Workarounds), sur un camion de joueur posé sur la Mun, fait de pièces du jeu de base. Le camion animé est un schéma simplifié : il montre le principe, pas les chiffres exacts du jeu.</p>
+  <nav class="chap" aria-label="{{t:chapitre-5.arialabel_2}}"><a href="chapitre-4.html">{{t:chapitre-5.a_2}}</a><a href="index.html">{{t:chapitre-5.a_3}}</a></nav>
+  <p>{{t:chapitre-5.p_16}}</p>
  </div>
 </footer>
 
 <script>
 {
+const T={{json:chapitre-5.js}},LOC={{json:common.locale}},F=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 const $=id=>document.getElementById(id);
 const P=[-2.1,0.3,2.1],g=1.63,trav=.2,xt=.33*trav,L0=.25,ex=300,sx=62;
 const ch={m:6.1,x:-0.7},ld={m:3.4};
@@ -262,11 +264,11 @@ const draw=()=>{
  s+=`</g>`;
  svg.innerHTML=s;
  const pct=P.map((p,i)=>(disp.z+disp.t*p)/trav);
- $('axles').innerHTML=['Avant','Milieu','Arrière'].map((n,i)=>`<div><div class="g"><i style="height:${Math.max(0,Math.min(100,pct[i]*100))}%;background:${col(pct[i])}"></i><b></b></div><span>${n}<br><strong>${pct[i]>=1?'butée':Math.round(pct[i]*100)+' %'}</strong></span></div>`).join('')};
+ $('axles').innerHTML=[T.front,T.middle,T.rear].map((n,i)=>`<div><div class="g"><i style="height:${Math.max(0,Math.min(100,pct[i]*100))}%;background:${col(pct[i])}"></i><b></b></div><span>${n}<br><strong>${pct[i]>=1?T.endStop:F(T.pct,{v:Math.round(pct[i]*100)})}</strong></span></div>`).join('')};
 const target=()=>{const s=solve();return{z:s.z,t:s.t}};
 const msg=()=>{const s=target(),pc=P.map(p=>(s.z+s.t*p)/trav),mx=Math.max(...pc),mn=Math.min(...pc);
- $('msg').textContent=mx>=1?'Une roue est en butée : il faut niveler.':mx-mn<.03&&Math.abs(mx-.33)<.03?'Toutes les roues s\'enfoncent d\'un tiers : c\'est réglé.':mx<.25?'Trop raide : le camion roule haut. Clique sur Niveler au sol.':mn>.4?'Trop mou : le camion s\'enfonce. Clique sur Niveler au sol.':'Les roues ne s\'enfoncent pas pareil : clique sur Niveler au sol.'};
-const ui=()=>{$('load').textContent=loaded?'Décharger':'Charger';$('load').setAttribute('aria-pressed',loaded);$('posOut').textContent=L<-.3?'vers l\'avant':L>1.2?'à l\'arrière':'au milieu';msg()};
+ $('msg').textContent=mx>=1?T.msgEndStop:mx-mn<.03&&Math.abs(mx-.33)<.03?T.msgOk:mx<.25?T.msgStiff:mn>.4?T.msgSoft:T.msgUneven};
+const ui=()=>{$('load').textContent=loaded?T.unload:T.load;$('load').setAttribute('aria-pressed',loaded);$('posOut').textContent=L<-.3?T.posFront:L>1.2?T.posRear:T.posMiddle;msg()};
 $('load').onclick=()=>{loaded=!loaded;ui()};
 $('pos').addEventListener('input',e=>{L=+e.target.value;ui()});
 $('level').onclick=()=>{level();ui()};

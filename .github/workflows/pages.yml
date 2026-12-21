@@ -1,6 +1,7 @@
 # Publishes the players' guides to GitHub Pages, each time one changes on main.
-# Each docs/<group>/<fix>/guide/ goes online at <site>/<group>/<fix>/, and docs/pages/ is the site's root (the list
-# of the guides): a new guide needs no change here.
+# Each docs/<group>/<fix>/guide/ goes online at <site>/<group>/<fix>/: built in every language by
+# docs/build-guide.js when it has a src/ folder, copied as it is otherwise. docs/pages/ is the site's root (the list of
+# the guides). A new guide needs no change here.
 # One-time setting on GitHub: Settings > Pages > Source: "GitHub Actions".
 name: Pages
 
@@ -10,6 +11,7 @@ on:
     paths:
       - 'docs/**/guide/**'
       - 'docs/pages/**'
+      - 'docs/build-guide.js'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -37,7 +39,11 @@ jobs:
             fix="${guide#docs/}"
             fix="${fix%/guide}"
             mkdir -p "_site/$fix"
-            cp -r "$guide/." "_site/$fix/"
+            if [ -d "$guide/src" ]; then
+              node docs/build-guide.js "$guide" "_site/$fix"
+            else
+              cp -r "$guide/." "_site/$fix/"
+            fi
             echo "$guide -> $fix/"
           done
       - uses: actions/configure-pages@v6

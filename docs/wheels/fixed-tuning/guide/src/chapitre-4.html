@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fixed Tuning chapitre 3</title>
+<title>{{t:chapitre-4.title}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -93,6 +93,7 @@ footer p{max-width:none}
 .kick{font-weight:900;color:var(--ocre);margin:0 0 6px;font-size:18px}
 nav.chap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font-weight:800;margin-bottom:28px}
 nav.chap a{text-decoration:none;border-bottom:3px solid var(--ocre)}nav.chap span{opacity:.75}
+nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .langs:empty{display:none}
 .shot{position:relative;margin:0;background:var(--tower);border-radius:18px;border:10px solid var(--tower);box-shadow:0 10px 0 var(--towerdk)}
 .shot img{display:block;width:100%;height:auto;border-radius:10px}
 .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--ocre);color:#1d1b3a;font-weight:900;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.35);font-size:16px}
@@ -112,106 +113,128 @@ nav.chap a{text-decoration:none;border-bottom:3px solid var(--ocre)}nav.chap spa
 .vbar .band{position:absolute;left:0;right:0;background:var(--ocre);opacity:.55}
 .vbar .tick{position:absolute;left:0;right:0;height:3px;background:var(--ink)}
 .vbar .tick span{display:none}
+.tree{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,380px);gap:clamp(16px,3vw,36px);align-items:start;margin-top:24px}
+@media(max-width:900px){.tree{grid-template-columns:minmax(0,160px) minmax(0,1fr)}.tree .tall{grid-column:1/-1;max-width:420px}}
+#rocket{width:100%;height:auto;display:block}
+.piece{cursor:pointer;outline:none}.piece .hit{fill:transparent;stroke:transparent;stroke-width:4}
+.piece:hover .hit,.piece:focus-visible .hit{stroke:var(--cloud)}.piece.on .hit{stroke:var(--ocre);fill:rgba(255,255,255,.08)}
+.lab{font:800 14px Nunito,sans-serif;fill:var(--onsky)}
+.card{position:sticky;top:16px}.card h3{margin:4px 0}.card p{font-size:16px}
+.tag{display:inline-block;background:var(--ocre);color:#1d1b3a;font-weight:900;border-radius:999px;padding:2px 12px;margin:2px 0 10px}
+.zone{position:absolute;left:0;right:0;border:4px solid var(--ocre);border-radius:8px;box-shadow:0 0 0 9999px rgba(20,18,40,.35);transition:top .3s,height .3s;pointer-events:none}
+.shot.tall{overflow:hidden}
+.callout-blue{background:var(--blue);color:#fff;box-shadow:0 8px 0 var(--bluedk)}
+.step svg{width:120px;height:90px}
+@media(prefers-reduced-motion:reduce){.zone{transition:none}}
 </style>
 </head>
 <body>
 <header class="band sky">
  <div class="in">
-  <nav class="chap" aria-label="Chapitres"><a href="chapitre-2.html">← Chapitre 2 · Deux réglages, dans le menu de la roue</a><a href="chapitre-4.html">Chapitre 4 · Le rover déjà sur sa fusée →</a></nav>
-  <div class="hero">
-   <div>
-    <p class="kick">Chapitre 3</p>
-    <h1>Un rover au hangar : l'astre, puis un clic</h1>
-    <p class="lead">Dans le VAB ou le SPH, le bouton à ressort de la barre d'outils ouvre la fenêtre <b>Suspensions</b>. Tu choisis en bas l'astre où il roulera, puis tu cliques sur <b>Plein</b> : tes quatre ressorts sont réglés.</p>
-   </div>
-   <figure class="shot">
-    <img src="imgs/vab-mun-plein.jpg" alt="Le hangar avec le Rover Prospecteur et la fenêtre Suspensions : bouton Plein 1,2 t allumé, ressort 8,8 kN/m, quatre barres marquées 29–33, prévu pour la Mune" width="655" height="570">
-    <span class="pin" style="left:25.8%;top:95.3%">1</span>
-    <span class="pin" style="left:30.8%;top:23.2%">2</span>
-    <span class="pin" style="left:88.2%;top:32.2%">3</span>
-    <span class="pin" style="left:65.6%;top:43.9%">4</span>
+  <nav class="chap" aria-label="{{t:chapitre-4.arialabel_1}}"><a href="chapitre-3.html">{{t:chapitre-4.a_1}}</a><a href="chapitre-5.html">{{t:chapitre-4.a_2}}</a><span class="langs">{{langs}}</span></nav>
+  <p class="kick">{{t:chapitre-4.p_1}}</p>
+  <h1>{{t:chapitre-4.h1}}</h1>
+  <p class="lead">{{t:chapitre-4.p_2}}</p>
+  <div class="tree">
+   <svg id="rocket" viewBox="0 0 260 640" role="group" aria-label="La fusée découpée en trois morceaux">
+    <g class="piece" data-p="0" tabindex="0" role="button" aria-label="Le camion">
+     <rect class="hit" x="30" y="20" width="200" height="120" rx="14"/>
+     <rect x="62" y="52" width="136" height="50" rx="10" fill="var(--blue)"/><rect x="152" y="52" width="46" height="50" rx="10" fill="var(--bluedk)"/><rect x="70" y="58" width="8" height="38" rx="4" fill="var(--bluehl)"/>
+     <rect x="62" y="84" width="136" height="7" fill="var(--ocre)"/>
+     <g fill="var(--tyre)"><circle cx="82" cy="112" r="16"/><circle cx="130" cy="112" r="16"/><circle cx="178" cy="112" r="16"/></g>
+     <g fill="var(--metal)"><circle cx="82" cy="112" r="6"/><circle cx="130" cy="112" r="6"/><circle cx="178" cy="112" r="6"/></g>
+    </g>
+    <rect x="70" y="140" width="120" height="12" rx="4" fill="var(--ocre)"/>
+    <g class="piece" data-p="1" tabindex="0" role="button" aria-label="L'étage d'atterrissage">
+     <rect class="hit" x="20" y="152" width="220" height="150" rx="14"/>
+     <rect x="76" y="156" width="108" height="104" rx="8" fill="var(--metal)"/><rect x="146" y="156" width="38" height="104" rx="8" fill="var(--metaldk)"/><rect x="84" y="162" width="7" height="92" rx="3" fill="#fff" opacity=".5"/>
+     <path d="M108 260h44l10 26h-64z" fill="var(--tower)"/>
+     <g stroke="var(--metaldk)" stroke-width="7" stroke-linecap="round"><path d="M78 230l-38 62"/><path d="M182 230l38 62"/></g>
+     <g fill="var(--tower)"><rect x="26" y="290" width="28" height="7" rx="3"/><rect x="206" y="290" width="28" height="7" rx="3"/></g>
+    </g>
+    <rect x="58" y="304" width="144" height="12" rx="4" fill="var(--ocre)"/>
+    <g class="piece" data-p="2" tabindex="0" role="button" aria-label="Le booster">
+     <rect class="hit" x="6" y="316" width="248" height="316" rx="14"/>
+     <rect x="58" y="318" width="144" height="236" rx="10" fill="var(--metal)"/><rect x="152" y="318" width="50" height="236" rx="10" fill="var(--metaldk)"/><rect x="68" y="326" width="8" height="220" rx="4" fill="#fff" opacity=".5"/>
+     <rect x="58" y="380" width="144" height="10" fill="var(--blue)"/><rect x="58" y="480" width="144" height="10" fill="var(--blue)"/>
+     <g fill="var(--tower)"><path d="M76 554h40l8 30h-56z"/><path d="M144 554h40l8 30h-56z"/></g>
+     <g stroke="var(--metaldk)" stroke-width="8" stroke-linecap="round"><path d="M60 520l-44 96"/><path d="M200 520l44 96"/><path d="M110 540l-14 76"/><path d="M150 540l14 76"/></g>
+     <g fill="var(--tower)"><rect x="2" y="614" width="30" height="8" rx="3"/><rect x="228" y="614" width="30" height="8" rx="3"/><rect x="82" y="614" width="28" height="8" rx="3"/><rect x="150" y="614" width="28" height="8" rx="3"/></g>
+    </g>
+    <text x="246" y="150" class="lab" text-anchor="end">TD-12</text>
+    <text x="246" y="314" class="lab" text-anchor="end">TD-25</text>
+   </svg>
+   <div class="card pane" id="card" aria-live="polite"></div>
+   <figure class="shot tall" id="win">
+    <img src="{{img:arbre.jpg}}" alt="{{t:chapitre-4.alt_1}}" width="460" height="1009">
+    <span class="zone" id="zone"></span>
    </figure>
   </div>
  </div>
 </header>
 
 <section class="band">
- <div class="in">
-  <div class="steps">
-   <div class="step"><span class="n">1</span><h3>L'astre</h3><p>En bas, <b>Prévoir sur</b> : l'astre où le rover roulera. Les flèches font défiler les astres.</p></div>
-   <div class="step"><span class="n">2</span><h3>Plein ou Vide</h3><p>Un clic sur <b>Plein</b> règle pour le rover réservoirs pleins, <b>Vide</b> pour réservoirs vides. Le bouton choisi reste allumé.</p></div>
-   <div class="step"><span class="n">3</span><h3>Le ressort</h3><p>Le mod a fait le calcul : ici 8,8 kN/m pour chaque roue. Le curseur permet d'ajuster à la main.</p></div>
-   <div class="step"><span class="n">4</span><h3>Les barres</h3><p>Une barre par roue : de combien elle s'enfoncera, réservoirs vides puis pleins. Ici, de 29 à 33 % de sa course.</p></div>
+ <div class="in two">
+  <div>
+   <h2>{{t:chapitre-4.h2_1}}</h2>
+   <p>{{t:chapitre-4.p_3}}</p>
+   <p>{{t:chapitre-4.p_4}}</p>
   </div>
-  <p class="note">La masse est partagée à parts égales entre les roues cochées, sans tenir compte du centre de masse. Un rover nettement plus lourd d'un côté se corrige une fois posé, en un clic : c'est le chapitre 5.</p>
+  <div>
+   <h2>{{t:chapitre-4.h2_2}}</h2>
+   <ul class="list">
+    <li>{{t:chapitre-4.li_1}}</li>
+    <li>{{t:chapitre-4.li_2}}</li>
+    <li>{{t:chapitre-4.li_3}}</li>
+    <li>{{t:chapitre-4.li_4}}</li>
+   </ul>
+  </div>
  </div>
 </section>
 
 <section class="band sky2">
- <div class="in two">
-  <div>
-   <h2>Lire une barre</h2>
-   <p>Le rover ne pèse pas pareil plein et vide : 1,2 t contre 1,0 t. Ses roues s'enfoncent donc plus ou moins selon ce qui reste dans ses réservoirs. La barre te montre toute la plage d'un coup.</p>
-   <p>Bouge le curseur du carburant, puis compare les deux réglages :</p>
-   <ul class="list">
-    <li><b>Réglé plein</b> : plein, la roue s'enfonce d'un tiers ; en vidant, le rover remonte un peu.</li>
-    <li><b>Réglé vide</b> : vide, d'un tiers ; plein, il s'enfonce un peu plus.</li>
-   </ul>
-   <p>Pour un rover, la différence est faible : <b>Plein</b> suffit. Pour un atterrisseur, qui se pose presque à sec, elle compte : on le règle <b>Vide</b>.</p>
-  </div>
-  <div class="pane gaugebox">
-   <div class="seg" role="group" aria-label="Réglé pour">
-    <button id="sFull" aria-pressed="true">Réglé plein</button><button id="sDry" aria-pressed="false">Réglé vide</button>
-   </div>
-   <div class="vbar"><div class="band" id="vband"></div><div class="fill" id="vfill"></div><div class="tick" style="bottom:33%"><span>un tiers</span></div></div>
-   <p class="big" id="vpct"></p>
-   <label class="sl">Carburant <output id="fOut"></output><input type="range" id="fuel" min="0" max="100" step="1" value="100"></label>
-   <p class="note">Les chiffres sont ceux de la fenêtre pour ce rover sur Kerbin.</p>
+ <div class="in">
+  <h2>{{t:chapitre-4.h2_3}}</h2>
+  <p class="lead">{{t:chapitre-4.p_5}}</p>
+  <div class="steps">
+   <div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="38" y="8" width="44" height="30" rx="6" fill="var(--metal)"/><rect x="20" y="44" width="80" height="22" rx="6" fill="var(--blue)"/><g fill="var(--tyre)"><circle cx="34" cy="74" r="10"/><circle cx="86" cy="74" r="10"/></g><path d="M60 40v4" stroke="var(--ocre)" stroke-width="4"/></svg>
+    <h3>{{t:chapitre-4.h3_1}}</h3><p>{{t:chapitre-4.p_6}}</p></div>
+   <div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="30" width="44" height="24" rx="6" fill="var(--blue)"/><g fill="var(--tyre)"><circle cx="20" cy="62" r="8"/><circle cx="44" cy="62" r="8"/></g><rect x="70" y="20" width="36" height="40" rx="6" fill="var(--metal)"/><g stroke="var(--metaldk)" stroke-width="4" stroke-linecap="round"><path d="M72 56l-8 22"/><path d="M104 56l8 22"/></g></svg>
+    <h3>{{t:chapitre-4.h3_2}}</h3><p>{{t:chapitre-4.p_7}}</p></div>
+   <div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="34" y="6" width="52" height="22" rx="6" fill="var(--blue)"/><g fill="var(--tyre)"><circle cx="46" cy="32" r="7"/><circle cx="74" cy="32" r="7"/></g><rect x="40" y="40" width="40" height="30" rx="6" fill="var(--metal)"/><g stroke="var(--metaldk)" stroke-width="4" stroke-linecap="round"><path d="M42 66l-12 18"/><path d="M78 66l12 18"/></g></svg>
+    <h3>{{t:chapitre-4.h3_3}}</h3><p>{{t:chapitre-4.p_8}}</p></div>
   </div>
  </div>
 </section>
 
 <section class="band">
  <div class="in">
-  <h2>Choisis l'astre d'abord</h2>
-  <p class="lead">Un ressort réglé pour Kerbin est six fois trop raide sur la Mun : la gravité y est six fois plus faible.</p>
-  <div class="pair">
-   <figure class="shot"><img src="imgs/vab-mun-raide-win.jpg" alt="La fenêtre prévue pour la Mune avec les ressorts réglés pour Kerbin : 44,3 kN/m, curseur au maximum, barres à 14–15" width="456" height="300"><figcaption>Réglé pour Kerbin, vu sur la Mun : les roues ne s'enfoncent plus que de 14 %. Le rover sautillera sur chaque caillou.</figcaption></figure>
-   <figure class="shot"><img src="imgs/vab-mun-plein-win.jpg" alt="La fenêtre prévue pour la Mune après un clic sur Plein : 8,8 kN/m, barres à 29–33" width="456" height="300"><figcaption>Un clic sur <b>Plein</b> avec la Mun choisie : 8,8 kN/m, et la roue s'enfonce de nouveau d'un tiers.</figcaption></figure>
-  </div>
-  <p>Les barres suivent toujours l'astre affiché. Passe d'un astre à l'autre avec les flèches pour voir comment ton rover se tiendra sur chacun, sans rien changer à son réglage.</p>
- </div>
-</section>
-
-<section class="band sky2">
- <div class="in">
-  <p class="callout">Choisis l'astre, clique sur Plein ou Vide : c'est tout.<span>Le <a href="chapitre-4.html">chapitre 4</a> traite le cas où tu y penses trop tard, quand le rover est déjà monté sur sa fusée.</span></p>
-  <p style="margin-top:24px">Et si tu oublies complètement ? Au lancement, le mod s'arrête sur une question : régler les suspensions pour l'astre choisi et lancer, lancer quand même, ou annuler.</p>
+  <p class="callout callout-blue">{{t:chapitre-4.p_9}}</p>
  </div>
 </section>
 
 <footer class="band sky">
  <div class="in">
-  <nav class="chap" aria-label="Chapitres"><a href="chapitre-2.html">← Chapitre 2</a><a href="chapitre-4.html">Chapitre 4 · Le rover déjà sur sa fusée →</a></nav>
-  <p>Captures prises dans le jeu en français, avec Fixed Tuning (No More Workarounds), sur le Rover Prospecteur fourni avec le jeu, sans son découpleur.</p>
+  <nav class="chap" aria-label="{{t:chapitre-4.arialabel_2}}"><a href="chapitre-3.html">{{t:chapitre-4.a_3}}</a><a href="chapitre-5.html">{{t:chapitre-4.a_4}}</a></nav>
+  <p>{{t:chapitre-4.p_10}}</p>
  </div>
 </footer>
 
 <script>
 {
+const T={{json:chapitre-4.js}},LOC={{json:common.locale}},F=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 const $=id=>document.getElementById(id);
-const R={full:[29.3,33],dry:[33,37.4]};
-let mode='full';
-const up=()=>{
- const f=+$('fuel').value/100,[lo,hi]=R[mode],v=lo+(hi-lo)*f;
- $('vband').style.bottom=lo+'%';$('vband').style.height=(hi-lo)+'%';
- $('vfill').style.height=v+'%';
- $('vpct').textContent=v.toFixed(0)+' % de la course';
- $('fOut').textContent=Math.round(f*100)+' %';
- $('sFull').setAttribute('aria-pressed',mode==='full');$('sDry').setAttribute('aria-pressed',mode==='dry')};
-$('fuel').addEventListener('input',up);
-$('sFull').onclick=()=>{mode='full';up()};$('sDry').onclick=()=>{mode='dry';up()};
-up();
+const P=[
+ {t:T.p1t,top:6.4,h:27.9,b:T.p1b,d:T.p1d},
+ {t:T.p2t,top:35.6,h:29.5,b:T.p2b,d:T.p2d},
+ {t:T.p3t,top:65.8,h:30,b:T.p3b,d:T.p3d}];
+let cur=0;
+const show=i=>{cur=i;const p=P[i];
+ $('card').innerHTML=`<p class="kick" style="margin:0">${F(T.piece,{i:i+1})}</p><h3>${p.t}</h3><p class="tag">${p.b}</p><p>${p.d}</p>`;
+ $('zone').style.top=p.top+'%';$('zone').style.height=p.h+'%';
+ document.querySelectorAll('.piece').forEach(g=>g.classList.toggle('on',+g.dataset.p===i))};
+document.querySelectorAll('.piece').forEach(g=>{const i=+g.dataset.p;g.addEventListener('click',()=>show(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}})});
+show(0);
 }
 </script>
 </body>

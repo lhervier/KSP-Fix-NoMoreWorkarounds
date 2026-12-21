@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide du joueur Fixed Tuning</title>
+<title>{{t:index.title}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -52,6 +52,10 @@ button.go{background:var(--ocre);color:#1d1b3a}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
 .read{margin-top:12px;font-weight:700;min-height:3.2em}
 .read b{font-weight:900}
+nav.chap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font-weight:800;margin-bottom:28px}
+nav.chap a{text-decoration:none;border-bottom:3px solid var(--ocre)}nav.chap span{opacity:.75}
+nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .langs:empty{display:none}
+.kick{font-weight:900;color:var(--ocre);margin:0 0 6px;font-size:18px}
 nav.scroll{display:flex;gap:8px 20px;flex-wrap:wrap;font-weight:800;margin-top:22px}
 nav.scroll a{text-decoration:none;border-bottom:3px solid var(--ocre)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
@@ -95,124 +99,128 @@ footer p{max-width:none}
 <body>
 
 <header class="band sky">
- <div class="in hero">
+ <div class="in">
+  <nav class="chap" aria-label="{{t:index.nav_label}}"><span>{{t:index.nav_here}}</span><a href="chapitre-2.html">{{t:index.nav_next}}</a><span class="langs">{{langs}}</span></nav>
+ <div class="hero">
   <div>
-   <h1>Pourquoi tes ressorts ne bougent plus</h1>
-   <p class="lead">Avec Fixed Tuning, c'est toi qui choisis la raideur des ressorts de tes roues et de tes jambes d'atterrissage. Ensuite, plus personne n'y touche, ni le jeu ni le mod. Voici pourquoi on a fait ce choix, et ce qu'il change pour toi.</p>
-   <nav class="scroll" aria-label="Sections">
-    <a href="#vu">Ce que tu as vu</a><a href="#jeu">Comment le jeu fait</a><a href="#table">La table qui boite</a><a href="#banc">Le banc d'essai</a><a href="#toi">Ce qui change</a>
+   <p class="kick">{{t:index.kick}}</p>
+   <h1>{{t:index.h1}}</h1>
+   <p class="lead">{{t:index.p_1}}</p>
+   <nav class="scroll" aria-label="{{t:index.arialabel_1}}">
+    <a href="#vu">{{t:index.a_1}}</a><a href="#jeu">{{t:index.a_2}}</a><a href="#table">{{t:index.a_3}}</a><a href="#banc">{{t:index.a_4}}</a><a href="#toi">{{t:index.a_5}}</a>
    </nav>
   </div>
   <div>
-   <div class="stage"><canvas id="hero" height="330" aria-label="Un rover s'approche d'une base posée sur ses jambes et s'y amarre"></canvas></div>
+   <div class="stage"><canvas id="hero" height="330" aria-label="{{t:index.arialabel_2}}"></canvas></div>
    <div class="ctl">
-    <span class="seg" role="group" aria-label="Réglage des ressorts">
-     <button id="mStock" aria-pressed="true">Jeu de base</button><button id="mMod" aria-pressed="false">Avec Fixed Tuning</button>
+    <span class="seg" role="group" aria-label="{{t:index.arialabel_3}}">
+     <button id="mStock" aria-pressed="true">{{t:index.button_1}}</button><button id="mMod" aria-pressed="false">{{t:index.button_2}}</button>
     </span>
-    <button id="dock" class="go">Amarrer le rover</button>
+    <button id="dock" class="go">{{t:index.button_3}}</button>
    </div>
    <p class="read" id="heroRead" aria-live="polite"></p>
   </div>
+ </div>
  </div>
 </header>
 
 <section class="band" id="vu">
  <div class="in two">
   <div>
-   <h2>Ce que tu as sûrement déjà vu</h2>
-   <p>Un petit rover posé sur Eve qui sautille sans jamais s'arrêter. Une sonde légère qui décolle de la piste toute seule, sur ses propres jambes. Un rover qui bondit au moment où il s'amarre à ta base.</p>
-   <p><b>Ce n'est pas ton pilotage.</b> C'est la façon dont le jeu règle tes suspensions : il le fait à ta place, en permanence, et il se trompe dans des cas très courants.</p>
+   <h2>{{t:index.h2_1}}</h2>
+   <p>{{t:index.p_2}}</p>
+   <p>{{t:index.p_3}}</p>
   </div>
   <figure style="margin:0">
    <div class="screen">
-    <div class="tt"><span>En jeu, sans le mod</span><span>Eve</span></div>
-    <img src="imgs/minirover-stock-eve.gif" alt="Un petit rover posé sur Eve rebondit sans arrêt sur ses quatre roues" width="640" height="361">
+    <div class="tt"><span>{{t:index.span_1}}</span><span>{{t:index.span_2}}</span></div>
+    <img src="{{img:minirover-stock-eve.gif}}" alt="{{t:index.alt_1}}" width="640" height="361">
    </div>
-   <figcaption class="cap">Un rover d'un quart de tonne, immobile, moteur coupé. Ici, c'est l'amortisseur réglé par le jeu qui est trop fort pour un engin si léger : au lieu de calmer le rebond, il le relance.</figcaption>
+   <figcaption class="cap">{{t:index.figcaption_1}}</figcaption>
   </figure>
  </div>
 </section>
 
 <section class="band sky2" id="jeu">
  <div class="in">
-  <h2>Comment le jeu règle tes ressorts</h2>
-  <p class="lead">Une suspension, c'est deux pièces : un ressort qui porte le poids, et un amortisseur qui calme les rebonds. Pour régler le ressort, il faut savoir quel poids il porte. Le jeu fait ce calcul pour toi.</p>
+  <h2>{{t:index.h2_2}}</h2>
+  <p class="lead">{{t:index.p_4}}</p>
   <div class="steps">
-   <div class="step"><span class="n">1</span><p>Il prend le poids de <b>tout le vaisseau</b> : tout ce qui est attaché ensemble, base amarrée comprise.</p></div>
-   <div class="step"><span class="n">2</span><p>Il le partage à parts égales entre les roues et les jambes <b>qui touchent le sol</b>.</p></div>
-   <div class="step"><span class="n">3</span><p>Il en tire la raideur de chaque ressort, puis celle de chaque amortisseur.</p></div>
-   <div class="step"><span class="n">4</span><p>Et il recommence, <b>50 fois par seconde</b>.</p></div>
+   <div class="step"><span class="n">1</span><p>{{t:index.p_5}}</p></div>
+   <div class="step"><span class="n">2</span><p>{{t:index.p_6}}</p></div>
+   <div class="step"><span class="n">3</span><p>{{t:index.p_7}}</p></div>
+   <div class="step"><span class="n">4</span><p>{{t:index.p_8}}</p></div>
   </div>
-  <p>Pour un rover seul sur un sol plat, ça marche à peu près. Mais dès que quelque chose d'autre porte une partie du poids, le calcul déraille. C'est ce que montre l'animation du haut de la page : une fois amarré, ton rover « porte » soudain une base de 10 tonnes qui tient pourtant très bien sur ses propres jambes. Ses ressorts deviennent onze fois plus raides d'un seul coup, et ils le jettent en l'air.</p>
+  <p>{{t:index.p_9}}</p>
  </div>
 </section>
 
 <section class="band" id="table">
  <div class="in">
-  <h2>Pourquoi on ne peut pas faire mieux à ta place</h2>
+  <h2>{{t:index.h2_3}}</h2>
   <div class="two">
    <div>
-    <p class="lead">On a d'abord cherché un calcul plus malin. Il n'en existe pas, et la raison tient dans un meuble de cuisine.</p>
-    <p>Un tabouret à <b>trois pieds</b> ne boite jamais. Chaque pied porte toujours la même part du poids, quels que soient le sol et la dureté des pieds.</p>
-    <p>Une table à <b>quatre pieds</b> boite. Ce que porte chaque pied dépend de la dureté de chacun et du moindre défaut du sol. Le poids total ne change pas, mais sa répartition, si. Ton rover à quatre roues, c'est une table.</p>
-    <p>Pour connaître la raideur d'un ressort, il faudrait savoir ce qu'il porte. Mais ce qu'il porte dépend de sa raideur. On tourne en rond.</p>
+    <p class="lead">{{t:index.p_10}}</p>
+    <p>{{t:index.p_11}}</p>
+    <p>{{t:index.p_12}}</p>
+    <p>{{t:index.p_13}}</p>
    </div>
    <div class="pane">
     <div class="legs">
-     <div><h3>Tabouret</h3><svg id="stool" viewBox="0 0 220 210" role="img" aria-label="Le tabouret vu de dessus, avec la part de poids portée par chaque pied"></svg></div>
-     <div><h3>Table</h3><svg id="tab" viewBox="0 0 220 210" role="img" aria-label="La table vue de dessus, avec la part de poids portée par chaque pied"></svg></div>
+     <div><h3>{{t:index.h3_1}}</h3><svg id="stool" viewBox="0 0 220 210" role="img" aria-label="Le tabouret vu de dessus, avec la part de poids portée par chaque pied"></svg></div>
+     <div><h3>{{t:index.h3_2}}</h3><svg id="tab" viewBox="0 0 220 210" role="img" aria-label="La table vue de dessus, avec la part de poids portée par chaque pied"></svg></div>
     </div>
     <p class="verdict" id="tabMsg" aria-live="polite"></p>
-    <label class="sl">Dureté du pied orange <output id="kOut"></output><input type="range" id="kLeg" min="-3" max="3" step="0.05" value="0"></label>
-    <label class="sl">Cale sous le pied orange <output id="sOut"></output><input type="range" id="sLeg" min="0" max="6" step="0.1" value="0"></label>
+    <label class="sl">{{t:index.text_1}} <output id="kOut"></output><input type="range" id="kLeg" min="-3" max="3" step="0.05" value="0"></label>
+    <label class="sl">{{t:index.text_2}} <output id="sOut"></output><input type="range" id="sLeg" min="0" max="6" step="0.1" value="0"></label>
    </div>
   </div>
-  <h3 style="margin-top:36px">Les trois idées qu'on a essayées</h3>
+  <h3 style="margin-top:36px">{{t:index.h3_3}}</h3>
   <div class="steps">
    <div class="step idea"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="52" rx="6" fill="var(--blue)"/><rect x="14" y="6" width="9" height="52" rx="4" fill="var(--bluehl)"/><rect x="20" y="12" width="24" height="12" rx="2" fill="var(--cloud)"/><g fill="var(--ocre)"><circle cx="24" cy="33" r="3"/><circle cx="32" cy="33" r="3"/><circle cx="40" cy="33" r="3"/><circle cx="24" cy="43" r="3"/><circle cx="32" cy="43" r="3"/><circle cx="40" cy="43" r="3"/></g></svg>
-    <h3>Le calculer</h3><p>À partir de la masse et du centre de gravité. Juste pour un rover seul sur ses roues ; faux dès qu'il est amarré à une base posée sur ses jambes. Notre premier essai faisait même pire que le jeu : il posait toute la base sur les roues du rover.</p></div>
+    <h3>{{t:index.h3_4}}</h3><p>{{t:index.p_14}}</p></div>
    <div class="step idea"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 a24 24 0 1 1 -0.1 0" fill="var(--metal)"/><path d="M32 8 a24 24 0 0 0 0 48z" fill="var(--metaldk)"/><circle cx="32" cy="32" r="17" fill="var(--cloud)"/><path d="M32 32 L44 22" stroke="var(--bad)" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="var(--tyre)"/></svg>
-    <h3>Le mesurer</h3><p>Le jeu sait quelle force pousse sur chaque roue. Mais cette force, c'est celle du ressort lui-même. Régler le ressort d'après elle, c'est le chat qui se mord la queue : le réglage dérive.</p></div>
+    <h3>{{t:index.h3_5}}</h3><p>{{t:index.p_15}}</p></div>
    <div class="step idea"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14 q0-8 8-8 h32 q8 0 8 8 v22 q0 8-8 8 H28 l-12 12 v-12 h0 q-8 0-8-8z" fill="var(--ocre)"/><text x="32" y="36" text-anchor="middle" font-size="28" font-weight="900" fill="#1d1b3a" font-family="Nunito,sans-serif">?</text></svg>
-    <h3>Le deviner</h3><p>Le jeu ne sait pas ce que tu vas faire. Ce rover, rangé dans sa coiffe, roulera seul. Cet atterrisseur plein se posera presque vide. Toi, tu le sais.</p></div>
+    <h3>{{t:index.h3_6}}</h3><p>{{t:index.p_16}}</p></div>
   </div>
-  <p class="lead"><b>Les vrais véhicules font comme ça.</b> Le ressort d'une voiture garde sa raideur toute sa vie : chargée, elle s'abaisse un peu, c'est tout. Un vrai rover martien n'a même pas de ressort.</p>
+  <p class="lead">{{t:index.p_17}}</p>
   <details>
-   <summary>Pour les curieux</summary>
-   <p>Les ingénieurs appellent la table un système <b>hyperstatique</b> : il y a plus d'appuis que d'équations d'équilibre (trois, pour un objet posé). Avec trois appuis, l'équilibre seul dit ce que porte chacun. Au-delà, c'est la raideur des appuis qui décide.</p>
-   <p>Il existe une suspension qui s'adapte à la charge : le correcteur de hauteur des camions et des cars. Il ne mesure pas le poids, il regonfle ou dégonfle un coussin d'air pour garder la même hauteur. Contre un appui rigide, il dérive lui aussi. C'est pour ça que le chauffeur d'un camion à quai coupe le correcteur avant de charger ou de décharger, sinon la remorque monte et descend contre le quai.</p>
+   <summary>{{t:index.summary_1}}</summary>
+   <p>{{t:index.p_18}}</p>
+   <p>{{t:index.p_19}}</p>
   </details>
  </div>
 </section>
 
 <section class="band sky2" id="banc">
  <div class="in">
-  <h2>La solution : tu choisis, et ça ne bouge plus</h2>
-  <p class="lead">Avec Fixed Tuning, chaque suspension garde deux réglages, que seul toi peux changer : la raideur du ressort, et la force de l'amortisseur. Essaie-les sur ce banc d'essai.</p>
+  <h2>{{t:index.h2_4}}</h2>
+  <p class="lead">{{t:index.p_20}}</p>
   <div class="two">
-   <div class="stage"><canvas id="bench" height="320" aria-label="Une roue roule sur des bosses ; son ressort et son amortisseur suivent tes réglages"></canvas></div>
+   <div class="stage"><canvas id="bench" height="320" aria-label="{{t:index.arialabel_4}}"></canvas></div>
    <div class="pane" style="color:var(--ink)">
-    <h3>Le ressort</h3>
-    <label class="sl">Raideur <output id="kbOut"></output><input type="range" id="kb" min="0" max="1" step="0.001"></label>
+    <h3>{{t:index.h3_7}}</h3>
+    <label class="sl">{{t:index.text_3}} <output id="kbOut"></output><input type="range" id="kb" min="0" max="1" step="0.001"></label>
     <div class="gauge" aria-hidden="true"><i id="gFill"></i><b></b></div>
-    <p class="note" style="margin:4px 0 0">Enfoncement au repos ; le trait marque un tiers de la course.</p>
+    <p class="note" style="margin:4px 0 0">{{t:index.p_21}}</p>
     <p class="msg" id="kbMsg" aria-live="polite"></p>
-    <h3 style="margin-top:14px">L'amortisseur</h3>
-    <label class="sl">Amortissement <output id="zOut"></output><input type="range" id="zb" min="0" max="1.5" step="0.05" value="0.7"></label>
+    <h3 style="margin-top:14px">{{t:index.h3_8}}</h3>
+    <label class="sl">{{t:index.text_4}} <output id="zOut"></output><input type="range" id="zb" min="0" max="1.5" step="0.05" value="0.7"></label>
     <div class="presets">
-     <button data-z="0.3">Voiture de tous les jours · 0,3</button><button data-z="0.7">Voiture de course · 0,7</button><button data-z="0.05">Presque rien · 0,05</button>
+     <button data-z="0.3">{{t:index.button_4}}</button><button data-z="0.7">{{t:index.button_5}}</button><button data-z="0.05">{{t:index.button_6}}</button>
     </div>
-    <div class="ctl"><button id="drop" class="go">Lâcher d'un mètre</button><button id="run" aria-pressed="true">Pause</button></div>
+    <div class="ctl"><button id="drop" class="go">{{t:index.button_7}}</button><button id="run" aria-pressed="true">{{t:index.button_8}}</button></div>
    </div>
   </div>
   <div class="two" style="margin-top:28px">
    <div>
-    <h3>Le ressort : ni trop mou, ni trop raide</h3>
-    <p>Trop mou, il s'écrase jusqu'au bout de sa course : la roue tape en butée, et ta suspension ne suspend plus rien. Trop raide, il ne s'enfonce presque plus : c'est une jambe de bois, et chaque caillou secoue tout le véhicule. Le bon réglage le laisse s'enfoncer d'environ un tiers au repos, pour garder de la course dans les deux sens.</p>
+    <h3>{{t:index.h3_9}}</h3>
+    <p>{{t:index.p_22}}</p>
    </div>
    <div>
-    <h3>L'amortisseur : un chiffre que les mécaniciens connaissent</h3>
-    <p>Sa force se règle par un seul nombre, le même pour un petit rover que pour un gros atterrisseur. À 0, le ressort rebondit sans fin ; à 1, il revient doucement sans jamais dépasser. Une voiture de tous les jours tourne autour de 0,2 à 0,4, pour le confort ; une voiture de course autour de 0,5 à 0,7, pour coller à la route. Le mod propose 0,7 : tu n'as presque jamais à y toucher.</p>
+    <h3>{{t:index.h3_10}}</h3>
+    <p>{{t:index.p_23}}</p>
    </div>
   </div>
  </div>
@@ -220,31 +228,32 @@ footer p{max-width:none}
 
 <section class="band" id="toi">
  <div class="in">
-  <h2>Ce que ça change pour toi</h2>
-  <p class="lead">Régler ses ressorts devient une étape de la conception, comme placer ses étages ou vérifier son centre de masse. En échange, ton vaisseau se comporte enfin comme un vrai véhicule.</p>
+  <h2>{{t:index.h2_5}}</h2>
+  <p class="lead">{{t:index.p_24}}</p>
   <div class="steps">
-   <div class="step"><span class="n">1</span><p><b>Au VAB ou au SPH</b>, tu dis au mod ce que porteront tes roues : plein ou vide, seul ou avec ce qui est accroché dessus.</p></div>
-   <div class="step"><span class="n">2</span><p><b>Le mod fait les calculs</b> et règle chaque ressort. Tu peux aussi taper ta propre valeur dans le menu de la pièce.</p></div>
-   <div class="step"><span class="n">3</span><p><b>En vol, rien ne bouge</b> : ni quand tu vides tes réservoirs, ni quand tu t'amarres à une base.</p></div>
-   <div class="step"><span class="n">4</span><p><b>Tu as beaucoup chargé ou déchargé ?</b> Ton véhicule s'est abaissé ou relevé : un clic, et le mod le règle de nouveau pour sa nouvelle masse.</p></div>
+   <div class="step"><span class="n">1</span><p>{{t:index.p_25}}</p></div>
+   <div class="step"><span class="n">2</span><p>{{t:index.p_26}}</p></div>
+   <div class="step"><span class="n">3</span><p>{{t:index.p_27}}</p></div>
+   <div class="step"><span class="n">4</span><p>{{t:index.p_28}}</p></div>
   </div>
-  <p>Le chapitre suivant montre comment faire en pratique, cas par cas : <a href="chapitre-2.html"><b>chapitre 2, deux réglages dans le menu de la roue →</b></a></p>
+  <p>{{t:index.p_29}}</p>
  </div>
 </section>
 
 <footer class="band sky">
  <div class="in">
-  <p>Les schémas animés sont simplifiés : ils montrent le principe, pas les chiffres exacts du jeu. Le rover d'Eve est une vraie capture du jeu de base.</p>
-  <p>Valeurs d'amortissement : <a href="https://www.kaztechnologies.com/wp-content/uploads/A-Guide-To-Your-Dampers-Chapter-from-FSAE-Book-by-Jim-Kasprzak-Updated.pdf">Jim Kasprzak, « A Guide to Your Dampers »</a> (0,5 à 0,7 pour une voiture de compétition) ; environ 0,2 à 0,4 pour une voiture de série d'après les ouvrages de dynamique du véhicule.</p>
-  <p>Fixed Tuning fait partie de No More Workarounds, un mod pour Kerbal Space Program.</p>
+  <p>{{t:index.p_30}}</p>
+  <p>{{t:index.p_31}}</p>
+  <p>{{t:index.p_32}}</p>
  </div>
 </footer>
 
 <script>
 {
+const T={{json:index.js}},LOC={{json:common.locale}},F=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 const g=9.81, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
-const fr=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?1:0});
+const fr=n=>n.toLocaleString(LOC,{maximumFractionDigits:n<10?1:0});
 
 /* Theme colours, resolved for canvas */
 const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
@@ -274,14 +283,14 @@ hReset();
 const hText=()=>{
  const kk=Math.round(H.k/1000),k0=Math.round(H.k0/1000);
  let s;
- if(H.phase!=='docked')s=`Raideur de chaque ressort du rover : <b>${k0} kN/m</b>. Il porte une tonne, il est bien réglé.`;
- else if(H.mode==='stock')s=`Raideur : <b>${k0} → ${kk} kN/m</b>, onze fois plus. Le jeu partage la base de 10 tonnes entre les quatre roues du rover, alors qu'elle tient déjà sur ses jambes.`;
- else s=`Raideur : <b>${k0} kN/m</b>, inchangée. Chaque roue porte ce qu'elle portait avant : rien ne bouge.`;
+ if(H.phase!=='docked')s=F(T.heroIdle,{k0});
+ else if(H.mode==='stock')s=F(T.heroStock,{k0,kk});
+ else s=F(T.heroMod,{k0});
  $('heroRead').innerHTML=s};
 hText();
 const setMode=m=>{H.mode=m;$('mStock').setAttribute('aria-pressed',m==='stock');$('mMod').setAttribute('aria-pressed',m==='mod');hReset();hText()};
 $('mStock').onclick=()=>setMode('stock');$('mMod').onclick=()=>setMode('mod');
-$('dock').onclick=()=>{hReset();H.phase='approach';hText();$('dock').textContent='Recommencer'};
+$('dock').onclick=()=>{hReset();H.phase='approach';hText();$('dock').textContent=T.restart};
 const hStep=dt=>{
  if(H.phase==='approach'){H.p+=dt/2.2;if(H.p>=1){H.p=1;H.phase='docked';if(H.mode==='stock')H.k=(H.m+H.B)*g/(H.n*H.xT);hText()}}
  const sub=20,h=dt/sub;
@@ -303,7 +312,7 @@ const hDraw=()=>{
  for(const lx of[bx+u*.35,bx+bw-u*.55]){rr(x,lx,gy-legH-4,u*.2,legH+4,3,C.metaldk);rr(x,lx-u*.18,gy-8,u*.56,8,4,C.tower)}
  rr(x,bx,bTop,bw,bh,12,C.tower);x.fillStyle=C.towerdk;x.beginPath();x.roundRect(bx+bw*.7,bTop,bw*.3,bh,[0,12,12,0]);x.fill();
  rr(x,bx+u*.3,bTop+u*.3,u*.5,u*.5,u*.25,C.ocre);rr(x,bx+u*1.1,bTop+u*.3,u*.5,u*.5,u*.25,C.ocre);
- x.fillStyle=C.onsky;x.font=`800 ${Math.max(13,u*.26)}px Nunito,sans-serif`;x.textAlign='center';x.fillText('Base · 10 t',bx+bw/2,bTop+bh-u*.3);
+ x.fillStyle=C.onsky;x.font=`800 ${Math.max(13,u*.26)}px Nunito,sans-serif`;x.textAlign='center';x.fillText(T.base,bx+bw/2,bTop+bh-u*.3);
  /* port arm */
  const portY=gy-u*.36-gap(0)-u*.62*.55;rr(x,bx-u*.5,portY-u*.14,u*.5,u*.28,4,C.metal);
  /* rover */
@@ -316,7 +325,7 @@ const hDraw=()=>{
  rr(x,rx+rw,bodyBot-rh*.55-u*.14,u*.22,u*.28,4,C.metal);
  if(H.phase==='docked'){x.strokeStyle=C.metal;x.lineWidth=u*.12;x.lineCap='round';x.beginPath();x.moveTo(rx+rw+u*.2,bodyBot-rh*.55);x.lineTo(bx-u*.5,portY);x.stroke()}
  /* label for k */
- if(H.phase==='docked'){x.fillStyle=H.mode==='stock'?C.bad:C.ok;x.font=`900 ${Math.max(14,u*.3)}px Nunito,sans-serif`;x.textAlign='center';x.fillText(H.mode==='stock'?'ressorts × 11':'ressorts inchangés',rx+rw/2,bodyBot-rh-u*.25)}
+ if(H.phase==='docked'){x.fillStyle=H.mode==='stock'?C.bad:C.ok;x.font=`900 ${Math.max(14,u*.3)}px Nunito,sans-serif`;x.textAlign='center';x.fillText(H.mode==='stock'?T.springs11:T.springsSame,rx+rw/2,bodyBot-rh-u*.25)}
 };
 
 /* ---------- Bench ---------- */
@@ -330,21 +339,21 @@ $('kb').value=fOf(K);
 const bInit=()=>{const xe=Math.min(Bn.trav,Bn.m*g/K);Bn.yb=bump(Bn.s)+Bn.R+Bn.L0-xe;Bn.vb=0};
 bInit();
 const bUi=()=>{
- $('kbOut').textContent=fr(Math.round(K/1000))+' kN/m';$('zOut').textContent=Z.toFixed(2).replace('.',',');
+ $('kbOut').textContent=fr(Math.round(K/1000))+' kN/m';$('zOut').textContent=Z.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2});
  const r=Bn.m*g/K/Bn.trav,pc=Math.min(1,r);
- let col=C.ok,msg='Bien réglé : il garde de la course pour les bosses, dans les deux sens.';
- if(r>=1){col=C.bad;msg='Trop mou : le ressort s\'écrase jusqu\'en butée au repos.'}
- else if(r>.6){col=C.warn;msg='Mou : il reste peu de course avant la butée.'}
- else if(r<.1){col=C.warn;msg='Trop raide : il ne s\'enfonce presque plus, chaque bosse secoue tout.'}
+ let col=C.ok,msg=T.ok;
+ if(r>=1){col=C.bad;msg=T.tooSoft}
+ else if(r>.6){col=C.warn;msg=T.soft}
+ else if(r<.1){col=C.warn;msg=T.tooStiff}
  const f=$('gFill');f.style.width=(pc*100)+'%';f.style.background=col;$('kbMsg').textContent=msg};
 bUi();
 $('kb').oninput=e=>{K=kOf(+e.target.value);bUi()};
 $('zb').oninput=e=>{Z=+e.target.value;bUi()};
 for(const b of document.querySelectorAll('.presets button'))b.onclick=()=>{Z=+b.dataset.z;$('zb').value=Z;bUi()};
 $('drop').onclick=()=>{Bn.yb+=1;Bn.vb=0;if(!Bn.run)toggleRun()};
-const toggleRun=()=>{Bn.run=!Bn.run;$('run').textContent=Bn.run?'Pause':'Lecture';$('run').setAttribute('aria-pressed',Bn.run)};
+const toggleRun=()=>{Bn.run=!Bn.run;$('run').textContent=Bn.run?T.pause:T.play;$('run').setAttribute('aria-pressed',Bn.run)};
 $('run').onclick=toggleRun;
-if(!Bn.run){$('run').textContent='Lecture';$('run').setAttribute('aria-pressed','false')}
+if(!Bn.run){$('run').textContent=T.play;$('run').setAttribute('aria-pressed','false')}
 const bStep=dt=>{
  const sub=40,h=dt/sub;
  for(let i=0;i<sub;i++){
@@ -374,8 +383,8 @@ const bDraw=()=>{
  spring(x,cx,bodyBot+8,hub-Rd*.3,30,lw,hit?C.bad:C.ocre);
  rr(x,cx-24,bodyBot,48,8,3,hit?C.bad:C.metaldk);
  body(x,cx-95,bodyBot-64,190,64);
- x.fillStyle=C.onsky;x.font='800 14px Nunito,sans-serif';x.textAlign='left';x.fillText('250 kg sur cette roue',cx-95,Math.max(18,bodyBot-74));
- if(hit){x.fillStyle=C.bad;x.font='900 18px Nunito,sans-serif';x.textAlign='left';x.fillText('Butée !',cx+40,bodyBot+16)}
+ x.fillStyle=C.onsky;x.font='800 14px Nunito,sans-serif';x.textAlign='left';x.fillText(T.wheelLoad,cx-95,Math.max(18,bodyBot-74));
+ if(hit){x.fillStyle=C.bad;x.font='900 18px Nunito,sans-serif';x.textAlign='left';x.fillText(T.endStop,cx+40,bodyBot+16)}
  /* trace */
  const ty=Ht-62,th=50,tw=W-32;
  rr(x,16,ty-6,tw,th+12,10,C.card);
@@ -383,7 +392,7 @@ const bDraw=()=>{
  x.fillStyle=C.bad;x.globalAlpha=.25;x.fillRect(16,ty-6,tw,6);x.globalAlpha=1;
  x.strokeStyle=C.blue;x.lineWidth=2.5;x.beginPath();
  Bn.hist.forEach((v,i)=>{const px=16+tw*i/359,py=ty+th*(1-Math.max(0,Math.min(1,v)));i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
- x.fillStyle=C.ink;x.font='700 13px Nunito,sans-serif';x.textAlign='right';x.fillText('enfoncement, 6 dernières secondes',W-24,ty+th+2);
+ x.fillStyle=C.ink;x.font='700 13px Nunito,sans-serif';x.textAlign='right';x.fillText(T.trace,W-24,ty+th+2);
 };
 
 /* ---------- Stool and table ---------- */
@@ -405,18 +414,18 @@ const legSvg=(P,F,shape)=>{
  let o=shape;
  P.forEach((p,i)=>{const[a,b]=pt(p),f=F[i],r=8+f*44,col=i===0?'var(--ocre)':'var(--blue)';
   o+=`<circle cx="${a}" cy="${b}" r="${r.toFixed(1)}" fill="${col}" opacity="${f<.01?.25:1}"/>`;
-  o+=`<text x="${a}" y="${b+5}" text-anchor="middle" font-weight="900" font-size="15" fill="${i===0?'#1d1b3a':'#fff'}">${Math.round(f*100)} %</text>`});
+  o+=`<text x="${a}" y="${b+5}" text-anchor="middle" font-weight="900" font-size="15" fill="${i===0?'#1d1b3a':'#fff'}">${T.pct.replace('{v}',Math.round(f*100))}</text>`});
  return o};
 const tabUpdate=()=>{
  const kf=2**(+$('kLeg').value),sh=+$('sLeg').value;
- $('kOut').textContent='× '+fr(kf);$('sOut').textContent=sh?fr(sh)+' cm':'aucune';
+ $('kOut').textContent='× '+fr(kf);$('sOut').textContent=sh?F(T.shim,{v:fr(sh)}):T.shimNone;
  const base=.25;
  const Fs=solve(stoolP,[kf*base,base,base].map(v=>v*4/3),[sh,0,0]);
  const Ft=solve(tabP,[kf*base,base,base,base],[sh,0,0,0]);
  $('stool').innerHTML=legSvg(stoolP,Fs,`<path d="M110 22 L192 158 Q196 168 184 168 L36 168 Q24 168 28 158 Z" fill="var(--metal)" stroke="var(--metaldk)" stroke-width="6" stroke-linejoin="round" opacity=".55"/>`);
  $('tab').innerHTML=legSvg(tabP,Ft,`<rect x="24" y="14" width="172" height="172" rx="14" fill="var(--metal)" stroke="var(--metaldk)" stroke-width="6" opacity=".55"/>`);
  const lifted=Ft.some(f=>f<.005),same=Math.abs(Ft[0]-.25)<.01;
- $('tabMsg').textContent=lifted?'La table boite : un pied ne touche plus le sol. Le tabouret, lui, n\'a pas bougé.':same?'Pour l\'instant, chaque pied porte la même part. Touche aux curseurs.':'Le tabouret ne change pas. La table, si : une diagonale porte plus que l\'autre.'};
+ $('tabMsg').textContent=lifted?T.tabRocks:same?T.tabSame:T.tabDiagonal};
 $('kLeg').oninput=tabUpdate;$('sLeg').oninput=tabUpdate;
 tabUpdate();
 
