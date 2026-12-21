@@ -44,6 +44,14 @@ without it.
 
 **→ Full chapter: [Principia: the bodies it moves and turns](non-regression/principia/the-bodies-it-moves-and-turns.md)**
 
+## Integration tests
+
+The whole mod on vessels nobody built for a test, played with this mod only, each loaded, warped and loaded again: a
+player's base on the Mun, and a crane holding a tanker.
+
+**→ [A base on the Mun](integration/mun-base.md)**, **[A crane on the Mun](integration/mun-crane.md)**, and their runs in
+[`common/integration`](../../ksp-auto-tests/common/integration/README.md)
+
 ## Work in progress
 
 What is still to check, for mods nothing has been checked with yet: why it is a question, what is already

@@ -272,6 +272,18 @@ places in double precision for the fixes of the ground.
 with the [Statics](docs/ground/statics/README.md) fix; `BurstPQSCompat` leaves BurstPQS the bodies it builds itself.
 See [It changes how some stock objects are organised](#it-changes-how-some-stock-objects-are-organised).
 
+## Integration tests
+
+Each fix is checked on a vessel built to show its bug. The integration tests play the whole mod on vessels nobody
+built for a test, with this mod only: in stock KSP, they blow apart.
+
+Each is loaded, warped an hour, saved and loaded again:
+
+- [A base on the Mun](docs/common/integration/mun-base.md): a player's base of 750 parts, 25 vessels docked into it
+  and 19 robotic parts. Nothing breaks, nothing slides, nothing jumps.
+- [A crane on the Mun](docs/common/integration/mun-crane.md): a crane on six wheels, a tanker of 19.5 t hanging from
+  its piston. Nothing breaks, nothing jumps.
+
 ## Installing
 
 Requires KSP 1.12, [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes),
