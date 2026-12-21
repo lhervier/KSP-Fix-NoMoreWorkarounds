@@ -1,4 +1,6 @@
-# Publishes the player's guides (docs/wheels/fixed-tuning/guide/) to GitHub Pages, each time they change on main.
+# Publishes the players' guides to GitHub Pages, each time one changes on main.
+# Each docs/<group>/<fix>/guide/ goes online at <site>/<group>/<fix>/, and docs/pages/ is the site's root (the list
+# of the guides): a new guide needs no change here.
 # One-time setting on GitHub: Settings > Pages > Source: "GitHub Actions".
 name: Pages
 
@@ -6,7 +8,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/wheels/fixed-tuning/guide/**'
+      - 'docs/**/guide/**'
+      - 'docs/pages/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -25,10 +28,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Gather the guides
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp -r docs/pages/. _site/
+          find docs -type d -name guide -prune | while read -r guide; do
+            fix="${guide#docs/}"
+            fix="${fix%/guide}"
+            mkdir -p "_site/$fix"
+            cp -r "$guide/." "_site/$fix/"
+            echo "$guide -> $fix/"
+          done
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: docs/wheels/fixed-tuning/guide
+          path: _site
 
   deploy:
     needs: build
