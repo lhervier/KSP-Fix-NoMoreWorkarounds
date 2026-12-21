@@ -144,31 +144,58 @@ mass, and a light vessel gets a damper sized for it ([a damper too strong for a 
 
 ### The suspension window
 
-A button with a spring on the toolbar, in the editors and in flight, opens the *Suspensions* window. It lists the
-vessel's suspensions, each with its spring and its damping ratio, and in flight where its wheel is: folded, in the
-air, or its compression and its load on the ground. A toggle on each chooses which ones the buttons set; *All* and
-*None* tick or untick them all.
+A button with a spring on the toolbar, in the editors and in flight, opens the *Suspensions* window. It cuts the vessel
+into pieces, from its root part: a new piece starts past each decoupler not fired yet, each pair of docking ports
+docked, and each claw holding something. A piece is named after the name the player gave it, the name it had before
+docking, or its command module, and shows a badge for what separates it from its parent: hovered, that part turns
+green on the vessel; clicked, its window opens. A piece is listed when it, a piece under it or its parent has
+suspensions.
 
-- **Auto** predicts the springs of the vessel standing on the chosen suspensions alone, on flat ground: for a body,
-  picked with the arrows (in flight, the one the vessel is at, which *Here* brings back), for the vessel's mass or a
-  typed one (a rover inside a fairing weighs less than the rocket it rides), its weight shared by the vessel's centre
-  of mass or equally, at the compression asked for (a third of the travel by default) and the damping ratio asked for
-  (0.7 by default: 1 stops a wheel without a bounce, 0.7 lets it overshoot a little, below 0.3 it bounces). With the
-  centre of mass, a tall vessel on soft springs gets stiffer ones, so that it does not tip over.
-- **Level on the ground**, in flight, measures the chosen suspensions of a vessel standing still, and sets each spring
-  so that it sinks to the compression asked for under the load it carries, in a few passes. It needs flat ground: the
-  window warns on a slope or on uneven ground.
+For each piece:
+
+- **One bar per suspension**, with a tick that chooses which ones the buttons set (*All* and *None* tick or untick
+  them all; in the editor, a tick follows the symmetry). In the editor, the bar is a band: how far the leg would sink
+  with its piece landing empty (bottom) and full (top), with what it carries, on the body chosen; *END-STOP* when full
+  it would bottom out. In flight, it is the compression measured: amber past three quarters of the travel, red on the
+  end-stop, grey in the air; a folded leg shows, in grey and without a warning, what the editor predicts. The gear
+  under a bar opens its part's window.
+- **Full** and **Dry** set the ticked suspensions for the piece's mass with its tanks full or empty, shared equally
+  among its suspensions, without the centre of mass, so that they sink to the compression aimed at. A button stays lit
+  while the ticked suspensions hold what it sets for the mass, the body, the compression and the damping ratio chosen
+  now.
+- **The spring slider** sets the ticked suspensions to one spring, from 0.05 to 2 times the one *Full* gives.
+- **Level on the ground**, in flight only, measures what each ticked wheel of a piece standing still on its legs
+  carries, its centre of mass included, and sets each spring so that it sinks to the compression aimed at, in a few
+  passes; the foot of the window tells how it went. It needs flat ground: the window warns on a slope or on uneven
+  ground. The button stays lit while every ticked wheel on the ground still sinks close to the compression aimed at: a
+  load taken on or off puts it out.
+- **Who carries whom**, for a piece under another: *on its parent*, its mass counts in its parent's *Full* and *Dry*
+  (the default for a piece without suspensions); *apart*, each is set for its own mass (the default for a piece with
+  suspensions); *carries its parent*, the mass of its parent, and of what that parent carries, counts in its own
+  setting, as for a landing stage that sets down what sits above it. Only the choices that make sense are shown. The
+  choice changes the setting, not the load.
+- **BY HAND** marks a piece one of whose suspensions was set in its part's window.
+
+The foot of the window holds what every piece shares: the body the springs are predicted for, picked with the arrows
+(*Predict on* in the editor; *Gravity of* in flight, where *HERE* brings back the body the vessel is at), the
+compression aimed at (a third of the travel by default) and the damping ratio (0.7 by default: 1 stops a wheel without
+a bounce, 0.7 lets it overshoot a little, below 0.3 it bounces).
+
+How to play with it, case by case: [the player's guide to springs](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/).
 
 With [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) installed, a script drives this window
-through tools: `suspension_tuning_read` reads what it lists and the choices made, `suspension_tuning_auto` and
-`suspension_tuning_level` tick every suspension and press *Auto* or *Level on the ground*, with the window's choices as
-arguments and within its bounds (a compression above 0 and below 100 %). This fix runs the same without the server.
+through tools: `suspension_pieces_read` reads it as it shows the pieces, and `suspension_piece_set` does what a click
+on a piece does (*Full*, *Dry*, *Level on the ground*, the spring, the link to its parent, the ticks).
+`suspension_tuning_read` reads every suspension of the vessel; `suspension_tuning_level` levels them all; and
+`suspension_tuning_auto` sets them all for a body and a mass, the vessel's or a typed one, shared by the vessel's
+centre of mass or equally, a setting the window itself no longer offers. Each stays within the window's bounds (a
+compression above 0 and below 100 %). This fix runs the same without the server.
 
 ### Suspensions never set
 
 A vessel launched from the editor with suspensions never set stops on a question, *Suspensions not set*: *Set them for
-&lt;body&gt; and launch*, the body chosen in the window, from the vessel's mass and centre of mass; *Launch as they
-are*; or *Cancel*.
+&lt;body&gt; and launch*, the body chosen in the window, from the vessel's full mass shared equally among all its
+suspensions; *Launch as they are*; or *Cancel*.
 
 A suspension never set is set at the first physics step the fix sees it: a part placed alone in EVA construction, a
 leg taken out of a container and attached by a Kerbal, a vessel from before the fix was installed, a vessel launched
@@ -224,7 +251,7 @@ In the mod's `settings.cfg` file: `enabled = false` in the `FixedTuning` node gi
 the mod's other fixes are not supported then. `FixedTuning`'s `compression` and `FixedTuning`'s `damping` are the compression
 and the damping ratio the window offers by default, and that a suspension never set gets. `FixedTuning`'s `tipMargin` is
 how many times the springs' righting moment must exceed the weight's tipping moment for a prediction made with the
-centre of mass; 0 removes the bound.
+centre of mass (`suspension_tuning_auto`); 0 removes the bound.
 
 ### In the fix's code
 
@@ -285,6 +312,6 @@ if (wheel.wheelCollider.springRate != spring)
 - **Typing a value in the part's window.** The spring and the damping ratio shown in the part's window do not take a
   typed value reliably yet: set them from the suspension window.
 - **The checked cases with levelled suspensions.** The checked cases of every fix were played with suspensions set
-  by prediction: as the vessel loads, or from the suspension window's *Auto*. Played again with their suspensions set
+  by prediction: as the vessel loads, or by `suspension_tuning_auto`. Played again with their suspensions set
   by *Level on the ground*, a vessel that bounces, slides or tips over where it stood still would be a fault of the
   levelling.
