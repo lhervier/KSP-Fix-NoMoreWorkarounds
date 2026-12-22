@@ -8,8 +8,8 @@ the saves, the scripts and the `KSP.log` of every session, without this mod and 
 
 The pages are played by the scripts of [`automation/`](automation), on the model of every page "played by a script":
 `automation/_setup/setup.py` makes the game `steering-scrub`, puts the saves made without this mod into it (step 1)
-and saves each again with this mod (steps 2 and 3, `run-/extract-/validate-save-again.py`); `automation/turning/` and
-`automation/crab/` each hold `setup.py`, `run.py`, `extract.py` and `validate.py`, and `steeringscrub.py` what they
+and saves each again with this mod (steps 2 and 3, `run-/extract-/validate-save-again.py`); `automation/turning/`,
+`automation/crab/` and `automation/car/` each hold `setup.py`, `run.py`, `extract.py` and `validate.py`, and `steeringscrub.py` what they
 share, the turn geometry asks for among it. Two installs: `stock` and `fix` (`automation/mods-*.txt`). The pages tell
 how to run them.
 
@@ -37,3 +37,9 @@ parts; whether each wheel touches the ground, its angle, its maximum angle, and 
 [Checking the culprit: a rover moving sideways](../../../docs/wheels/steering-scrub/checking/crab.md). It loads the
 save of the rover, in [`checking/turning/`](checking/turning). In [`checking/crab/`](checking/crab), the runs:
 `crab-stock`, `crab-fix` (`.txt`, `.log.gz`).
+
+## A rover steered like a car
+
+[Checking the culprit: a rover steered like a car](../../../docs/wheels/steering-scrub/checking/car.md). It loads the
+save of the rover, in [`checking/turning/`](checking/turning). In [`checking/car/`](checking/car), the runs:
+`car-stock`, `car-fix` (`.txt`, `.log.gz`).

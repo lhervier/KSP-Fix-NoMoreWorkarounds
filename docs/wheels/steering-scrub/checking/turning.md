@@ -103,5 +103,5 @@ The raw logs and the `KSP.log` of the runs on this page, in
 [`ksp-auto-tests/wheels/steering-scrub/checking/turning/`](../../../../ksp-auto-tests/wheels/steering-scrub/checking/turning/): `turning-stock` and `turning-fix` (`.txt`,
 `.log.gz`).
 
-Steps 2 and 3 of `_setup` make the saves both pages load; their raw logs, `save-again-rover` and `save-again-crane`
+Steps 2 and 3 of `_setup` make the saves the three pages load; their raw logs, `save-again-rover` and `save-again-crane`
 (`.txt`, `.log.gz`), are in the same folder.

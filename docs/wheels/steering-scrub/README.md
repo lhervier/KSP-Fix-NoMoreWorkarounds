@@ -62,6 +62,12 @@ each of its wheels read at every other physics step.
 
   **→ Full chapter: [Checking the culprit: a rover moving sideways](checking/crab.md)**
 
+- **A rover steered like a car**: the same rover, the steering and the motor of its rear wheels off. On stock, its front
+  wheels steer as if the rear ones did too: at 40 % of the lock, it turns 1.9 times as wide as geometry gives. With this
+  mod, it turns around a point level with its rear axle, within 3 % of geometry, forwards and in reverse.
+
+  **→ Full chapter: [Checking the culprit: a rover steered like a car](checking/car.md)**
+
 The saves, the scripts and the `KSP.log` of every session are in
 [the runs of Steering Scrub](../../../ksp-auto-tests/wheels/steering-scrub/README.md).
 
@@ -80,11 +86,6 @@ maximum angle: the stick, times that maximum, which is the wheel's slider, less 
   how the crane turns.
 - **A plane** with a single steered wheel, its nose wheel, keeps the angles of the game: read on the *Aeris 3A*, 30° at
   full lock and 12° at 40 %, as the game asks.
-
-## Work in progress
-
-- **Wheels that do not steer**, mixed with steered ones, as on a car: their angles were read at rest, brakes on, not
-  while driving.
 
 ## Settings
 

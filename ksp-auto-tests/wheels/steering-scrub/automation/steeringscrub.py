@@ -11,12 +11,14 @@ Two saves, made on stock, and made again with this mod by _setup/, both at rest,
 (rover), and a crane of 19 t on six TR-2L wheels, all of them steered, in two rows 9.2 m apart, three fuel tanks hanging
 under its arch (crane).
 
-Two pages, checked:
+Three pages, checked:
 
     turning     the rover, its steering held at full lock then at 40 %, and the crane at full lock: set off from
                 standstill
     crab        the rover, the steering of its rear wheels inverted in their window, its steering held at 70 %: set off
                 from standstill
+    car         the rover as a front-wheel-drive car, the steering and the motor of its rear wheels off in their window:
+                full lock, 40 %, then full lock in reverse, set off from standstill
 
 What the scripts read: the vessel at every other physics step (sample_members): its velocity over the ground, its axes,
 and of each wheel whether it touches the ground, its steering angle, its maximum one at that speed, and the sideways
@@ -50,7 +52,7 @@ WITH_THIS_MOD = {"fix"}
 GAME = "steering-scrub"
 
 # The pages, and their scenes: one save each.
-TURNING, CRAB = "turning", "crab"
+TURNING, CRAB, CAR = "turning", "crab", "car"
 ROVER, CRANE = "rover", "crane"
 # Each scene's save made on stock (the starting point), and the save _setup/setup.py makes from it with this mod,
 # which both installs load.
@@ -61,7 +63,8 @@ FOLDER = os.path.join(GROUP_FOLDER, "checking", TURNING)
 
 PROVIDED = {GAME: [os.path.join(FOLDER, START[scene] + ".sfs.zip") for scene in STEPS]}
 SAVES = {TURNING: {i: [SAVE_AGAIN[ROVER], SAVE_AGAIN[CRANE]] for i in INSTALLS},
-         CRAB: {i: [SAVE_AGAIN[ROVER]] for i in INSTALLS}}
+         CRAB: {i: [SAVE_AGAIN[ROVER]] for i in INSTALLS},
+         CAR: {i: [SAVE_AGAIN[ROVER]] for i in INSTALLS}}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
 
@@ -78,7 +81,9 @@ REAR = [4146492474, 3913981411]
 # The runs of each page: (label, scene, steering, positive to the left, wheel throttle).
 RUNS = {TURNING: [("rover, full lock", ROVER, 1.0, 0.12), ("rover, 40 %", ROVER, 0.4, 0.12),
                   ("crane, full lock", CRANE, 1.0, 1.0)],
-        CRAB: [("rover, 70 %", ROVER, 0.7, 0.12)]}
+        CRAB: [("rover, 70 %", ROVER, 0.7, 0.12)],
+        CAR: [("car, full lock", ROVER, 1.0, 0.12), ("car, 40 %", ROVER, 0.4, 0.12),
+              ("car, full lock, reverse", ROVER, 1.0, -0.12)]}
 # How long the wheels are given to turn before the throttle, and how long the vessel is sampled from there; the end of
 # it the turn is read over, once under way.
 STEER_S, SECONDS, READ_S = 2.5, 8, 5
@@ -111,8 +116,9 @@ WHEEL = [("grounded", "Wheel.currentState.grounded"), ("angle", "Wheel.currentSt
          ("limit", "Wheel.maxSteerAngle"), ("side", "Wheel.currentState.tireForce.x")]
 
 
-def sample(ksp, label, scene, steer):
-    """Samples the vessel and its wheels every other physics step for SECONDS; the table goes to the raw log."""
+def sample(ksp, label, scene, steer, fixed=()):
+    """Samples the vessel and its wheels every other physics step for SECONDS; the table goes to the raw log,
+    with the wheels that do not steer (fixed)."""
     import json
     path = os.path.join(ksp, SAMPLES_FILE)
     reads = [dict(type="FlightGlobals", member="ActiveVessel." + member, label=name) for name, member in VESSEL]
@@ -124,8 +130,8 @@ def sample(ksp, label, scene, steer):
     with open(path, encoding="utf-8") as f:
         table = json.load(f)
     os.remove(path)
-    ksptest.entry("samples", {"label": label, "scene": scene, "steer": steer, "columns": table["columns"],
-                              "rows": table["rows"]})
+    ksptest.entry("samples", {"label": label, "scene": scene, "steer": steer, "fixed": list(fixed),
+                              "columns": table["columns"], "rows": table["rows"]})
 
 
 def load(folder, save):
@@ -135,35 +141,42 @@ def load(folder, save):
     ksptest.wait_for_rest(speed=0.005, least=5, most=60)
 
 
-def invert(parts):
-    """Inverts the steering of the wheels as a player does, in the window of each: the game sets the wheel's symmetry
-    pair alike, a wheel already inverted is left."""
-    def inverted(part):
-        return ksptest.call("get_member", type="ModuleWheelSteering", match="part.persistentId=%d" % part,
-                            member="steeringInvert").get("value") in (True, "True")
+def switch(parts, module, field, wanted):
+    """Sets a switch of the wheels as a player does, in the window of each: the game sets the wheel's symmetry pair
+    alike, a wheel already as wanted is left."""
+    def state(part):
+        return ksptest.call("get_member", type=module, match="part.persistentId=%d" % part,
+                            member=field).get("value") in (True, "True")
     for part in parts:
-        if not inverted(part):
+        if state(part) != wanted:
             ksptest.call("part_menu", action="open", part=part)
             ksptest.wait(1)
-            ksptest.call("click_part_menu_field", part=part, field="steeringInvert")
+            ksptest.call("click_part_menu_field", part=part, field=field)
             ksptest.call("part_menu", action="close")
-    ksptest.entry("inverted", {str(part): inverted(part) for part in parts})
+    states = {str(part): state(part) for part in parts}
+    ksptest.entry(field, states)
+    if set(states.values()) != {wanted}:
+        raise SystemExit("%s of the wheels is not %s: %s" % (field, wanted, states))
 
 
 def play(ksp, folder, page):
-    """Each run of the page: the save loaded, the craft at rest, SAS off; for crab, its rear wheels inverted; then the
+    """Each run of the page: the save loaded, the craft at rest, SAS off; for crab, its rear wheels inverted, for
+    car, their steering and their motor off; then the
     steering held, the brakes released, and the throttle held while the craft is sampled."""
     for label, scene, steer, throttle in RUNS[page]:
         ksptest.section(label)
         load(folder, SAVE_AGAIN[scene])
         ksptest.call("set_flight", sas=False)
         if page == CRAB:
-            invert(REAR)
+            switch(REAR, "ModuleWheelSteering", "steeringInvert", True)
+        elif page == CAR:
+            switch(REAR, "ModuleWheelSteering", "steeringEnabled", False)
+            switch(REAR, "ModuleWheelMotor", "motorEnabled", False)
         ksptest.read("set_controls", brakes=True, wheel_steer=steer, wheel_throttle=0)
         ksptest.wait(STEER_S)
         ksptest.read("set_controls", brakes=False, wheel_steer=steer, wheel_throttle=throttle)
         try:
-            sample(ksp, label, scene, steer)
+            sample(ksp, label, scene, steer, REAR if page == CAR else ())
         finally:
             ksptest.call("set_controls", brakes=True, wheel_steer=None, wheel_throttle=None)
         ksptest.read("list_vessels", loaded=True)
@@ -181,20 +194,24 @@ def run_main(description, page):
 
 # --- The turn geometry asks for ----------------------------------------------------------------------------------
 
-def geometry(scene, steer, limits):
+def geometry(scene, steer, limits, fixed=()):
     """The tightest turn every wheel of the craft can point at, its steering held at steer (positive to the left), the
     maximum angle of each wheel in limits (degrees): the radius of the circle its centre of mass follows, and the angle
-    of each wheel (degrees, negative to the left, as the game reads them). Every wheel of both craft steers."""
+    of each wheel (degrees, negative to the left, as the game reads them). With wheels that do not steer (fixed), the
+    centre is level with them."""
     side = 1 if steer > 0 else -1
     wheels = [(ahead, left * side, math.tan(math.radians(abs(steer) * limit)))
-              for (ahead, left), limit in zip(WHEELS[scene].values(), limits)]
+              for (part, (ahead, left)), limit in zip(WHEELS[scene].items(), limits) if part not in fixed]
 
     def aside(centre):
         return max(left + abs(ahead - centre) / slope for ahead, left, slope in wheels)
-    centre = min((n / 1000 for n in range(-3000, 3001)), key=aside)
+    if fixed:
+        centre = statistics.mean(WHEELS[scene][part][0] for part in fixed)
+    else:
+        centre = min((n / 1000 for n in range(-3000, 3001)), key=aside)
     out = aside(centre)
     return math.hypot(out, centre), [-side * math.degrees(math.atan2(ahead - centre, out - left))
-                                     for ahead, left, _ in wheels]
+                                     for ahead, left in WHEELS[scene].values()]
 
 
 # --- Extracting --------------------------------------------------------------------------------------------------
@@ -243,14 +260,14 @@ def median_of(rows, n, key):
 def summary(data):
     """A run: over its last READ_S seconds, the radius of its turn, that geometry gives for the maximum angles the
     wheels had, the farthest a wheel points from geometry, the sideways force of the tyres summed (median), the way it
-    goes from its nose (degrees, positive to the left); over all of it, how far it went and turned, its speed at the end,
-    the share of the steps with a wheel off the ground, its parts."""
+    goes from its nose (degrees, positive to the left); over all of it, how far it went and turned, its speed at the
+    end, the share of the steps with a wheel off the ground, its parts."""
     rows = rows_of(data)
     kept = [r for r in rows if r["time"] >= rows[-1]["time"] - READ_S]
     count = len(kept[0]["wheels"])
     angles = [median_of(kept, n, "angle") for n in range(count)]
     limits = [median_of(kept, n, "limit") for n in range(count)]
-    radius, wanted = geometry(data["scene"], data["steer"], limits)
+    radius, wanted = geometry(data["scene"], data["steer"], limits, data.get("fixed", ()))
     turn = math.radians(abs(turned(kept)))
     return dict(rows=rows, radius=path(kept) / turn if turn > 0.01 else None, wanted=radius, angles=angles,
                 limits=limits, off=max(abs(a - w) for a, w in zip(angles, wanted)),
@@ -265,7 +282,7 @@ def extract(raw, log, page):
     """The Markdown of a run of page: the table the page shows, then a section the page does not show, for the
     validation (validate.py reads every table)."""
     found = [(data["label"], data, summary(data)) for data in samples(ksptest.parse_log(raw))]
-    if page == TURNING:
+    if page in (TURNING, CAR):
         print("## Turning")
         print()
         print(ksptest.table(
