@@ -1,0 +1,3 @@
+# The mods of the pages of Wheel Clearance with this mod as installed.
+include mods-restock-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

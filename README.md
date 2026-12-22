@@ -251,6 +251,7 @@ physics: what it rebuilds wrong shows there.
 |---|---|---|
 | [Landed Shape](docs/off-rails/landed-shape/README.md) | A vessel standing on the ground jumps when physics starts on it: at load, when time warp stops, when you come within 200 m. | [See it](docs/off-rails/landed-shape/imgs/20-lander-minmus-warp-stock.gif) |
 | [Auto Strut](docs/off-rails/auto-strut/README.md) | Autostruts rebuilt while a vessel is bent hold it bent. | [See it](docs/off-rails/auto-strut/imgs/why-bent-autostruts-matter/4-turning-on-the-spot.gif) |
+| [Wheel Clearance](docs/off-rails/wheel-clearance/README.md) | A vessel on wheels can be set down with its wheels in the ground when physics starts on it. In stock, some landing gears sink a few centimetres and rise again; with ReStock, a rover from a contract is thrown into the air. | [See it](docs/off-rails/wheel-clearance/imgs/contract-rover.gif) |
 
 ### Common: the services
 
