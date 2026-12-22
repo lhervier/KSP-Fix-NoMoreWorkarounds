@@ -143,6 +143,11 @@ it by hand, with the fix and without:
   on stock.
 - **A strut placed in EVA construction** on a vessel bent by its load, even without robotic parts: its end should stay
   on its target from one load to the next.
+- **KSP 1.13 (KSP Retooled): this fix is probably not needed there.** Since 1.13.1-alpha.8, the game saves the end of a
+  strut or fuel line relative to its target, which does the work of `strutEndFollowsShape`. The joint is still rebuilt
+  on the saved shape, so `strutKeepsRestShape` may still be of use. To try: the protocol of
+  [Checking the culprit](#checking-the-culprit) on KSP Retooled, without the fix. If the end of the strut stays on the
+  FL-T200 and the arms keep their shape, the fix can be turned off on that version.
 
 ## Settings
 
