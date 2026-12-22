@@ -9,7 +9,8 @@ wrong in game, why, how it was checked, and what the mod does about it.
 Other faults move a vessel standing on its wheels, outside its suspensions, in its tyres:
 [Phantom Slide](phantom-slide/README.md) for a heavy parked vessel that creeps brakes on,
 [Wheel Creep](wheel-creep/README.md) for a rover that turns on itself as it comes to rest or parked across a slope,
-and [Tyre Lag](tyre-lag/README.md) for the LT-05 leg, whose tyre answers a second late. One has its fix with the
+[Tyre Lag](tyre-lag/README.md) for the LT-05 leg, whose tyre answers a second late, and
+[Steering Scrub](steering-scrub/README.md) for the steered wheels of a wide rover, which fight each other. One has its fix with the
 docking fixes: [Docking Wheel Jump Fix](../docking/docking-wheel-jump/README.md) for a landed vessel that jumps at a
 docking.
 

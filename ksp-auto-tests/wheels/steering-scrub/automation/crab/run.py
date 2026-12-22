@@ -1,0 +1,31 @@
+"""Plays the protocol of "A rover moving sideways".
+
+It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but Python 3:
+no AI, no package to install. Set the install up first (_setup/setup.py once, then setup.py here with the same
+--install), then run:
+
+    python run.py --install stock --log crab-stock.log.gz > crab-stock.txt
+
+--install names the install KSP runs: stock (without this mod) or fix (with it, as installed). Both load
+steering-scrub-rover-save-again (a rover of 0.6 t on four S2 wheels, at rest on the
+Mun), from the game
+steering-scrub.
+
+It starts KSP from KSPDIR when none answers, and quits it at the end unless --keep-running is given.
+
+It does what a player does: load the save, wait until the rover lies still, invert the steering of its rear wheels in
+their window, hold the steering at 70 % to the left, then release the brakes and hold the wheel throttle at 12 %
+(set_controls).
+SAS is off. It samples the craft and its wheels at every other physics step for 8 s from there (sample_members).
+
+Its output is the raw log of ksptest.py: one section per run, one JSON entry per reading. extract.py reads it with the
+KSP.log of the session (--log).
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import steeringscrub  # noqa: E402
+
+if __name__ == "__main__":
+    steeringscrub.run_main(__doc__.splitlines()[0], steeringscrub.CRAB)
