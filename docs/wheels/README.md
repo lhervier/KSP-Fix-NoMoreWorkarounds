@@ -6,10 +6,12 @@ The fixes of this mod for suspensions, those of landing legs, wheels and landing
 change of how suspensions are set, which changes how you play with them. Each has its own folder below: what goes
 wrong in game, why, how it was checked, and what the mod does about it.
 
-Two other faults move a vessel standing on its wheels, outside its suspensions, and have their own fixes:
-[Wheel Creep Fix](wheel-creep/README.md) for a parked vessel that creeps and a rover that
-turns on itself as it comes to rest, and [Docking Wheel Jump Fix](../docking/docking-wheel-jump/README.md)
-for a landed vessel that jumps at a docking.
+Other faults move a vessel standing on its wheels, outside its suspensions, in its tyres:
+[Phantom Slide](phantom-slide/README.md) for a heavy parked vessel that creeps brakes on,
+[Wheel Creep](wheel-creep/README.md) for a rover that turns on itself as it comes to rest or parked across a slope,
+and [Tyre Lag](tyre-lag/README.md) for the LT-05 leg, whose tyre answers a second late. One has its fix with the
+docking fixes: [Docking Wheel Jump Fix](../docking/docking-wheel-jump/README.md) for a landed vessel that jumps at a
+docking.
 
 ## How KSP sets a suspension
 

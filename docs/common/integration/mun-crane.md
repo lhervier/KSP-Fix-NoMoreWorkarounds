@@ -13,7 +13,7 @@ ports, a load heavier than itself hanging from a piston. In stock KSP, it could 
 
 - **It would not stay where it was parked.** On the Mun, its wheels slide on the regolith as on ice
   ([Terrain Grip](../../wheels/terrain-grip/README.md)), and a crane parked brakes on creeps away all the same
-  ([Wheel Creep](../../wheels/wheel-creep/README.md)); under its load, resting on its end-stops, it slides
+  ([Phantom Slide](../../wheels/phantom-slide/README.md)); under its load, resting on its end-stops, it slides
   ([End-Stop Slide](../../wheels/end-stop-slide/README.md)).
 - **Its mast would not stay up.** Its two hinges and its two 3PT pistons are locked. When the crane loads during a
   time warp, as a vessel warping towards it comes within range, a locked robotic part can stop holding, and nothing

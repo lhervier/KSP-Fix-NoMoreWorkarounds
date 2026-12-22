@@ -1,6 +1,6 @@
-# First culprit: a tyre fights a slide that does not exist
+# A tyre fights a slide that does not exist
 
-Part of [No More Workarounds](../../../README.md#wheels), [the culprits](README.md#the-culprits): a culprit that makes
+Part of [No More Workarounds](../../../README.md#wheels), [Phantom Slide](README.md#the-culprits): a culprit that makes
 vessels creep.
 
 To know whether a tyre slides, VPP reads the velocity of the wheel's body. On a vessel made of several parts, that
@@ -10,7 +10,7 @@ velocity lies: it holds a velocity that moves nothing.
 
 At each step, VPP works out the velocity of the tyre's contact point on the ground from the velocity of the wheel's
 rigid body, the one Unity's physics gives back. All the tyre's work depends on it: below about 1 m/s, the force that
-holds it is proportional to that velocity ([second culprit](a-tyre-has-no-static-grip.md)); above, friction follows the
+holds it is proportional to that velocity ([Wheel Creep](../wheel-creep/a-tyre-has-no-static-grip.md)); above, friction follows the
 slide. A wrong velocity is a tyre that pushes for nothing.
 
 ## The phantom velocities
@@ -48,8 +48,9 @@ more than a metre.
 
 *KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide,
 without this fix:
-the crane of 33 t of the save [diag/WheelCreepCraneMun.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepCraneMun.sfs), brakes on, Parking Brake
-released. Twenty minutes, sped up about 200 times; the camera follows the crane, so the ground seems to slide: watch
+the crane of 33 t of the save
+[diag/PhantomSlideCraneMun.sfs](../../../ksp-auto-tests/wheels/phantom-slide/PhantomSlideCraneMun.sfs), brakes on,
+Parking Brake released. Twenty minutes, sped up about 200 times; the camera follows the crane, so the ground seems to slide: watch
 the rock on the right. It drifts at 1.12 mm/s, never speeding up or slowing down, sideways to its left: 1.32 m in
 19 min 30 s, turning by 3.3°. The shadow moves a little too: the sun rises during these twenty minutes.*
 
@@ -60,7 +61,7 @@ velocity, they hold it while the vessel really slides, at a constant speed.
 ## Seeing it
 
 [KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension) shows, wheel by wheel, the tyre's force and the
-share of its grip it uses (column *Used*). With the save [diag/WheelCreepCraneMun.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepCraneMun.sfs),
+share of its grip it uses (column *Used*). With the save [diag/PhantomSlideCraneMun.sfs](../../../ksp-auto-tests/wheels/phantom-slide/PhantomSlideCraneMun.sfs),
 without this fix:
 
 1. Load the save; with Parking Brake installed, release it.
@@ -160,11 +161,11 @@ On the crane, brakes on, Parking Brake released, the tyres hold the slope with t
 of the Mun, parked brakes on, drifts at 0.004 mm/s; the one of Eve, at 0.001 mm/s. Driving, acceleration, braking and
 turns are the same within 1 %.
 
-The setting `tyreReadsPoses` of the file `settings.cfg` turns this part of the fix off.
+The `PhantomSlide` setting of the mod's `settings.cfg` file turns this fix off.
 
 ## In the fix's code
 
-Everything is in [Src/Wheels/WheelCreep/PoseMotion.cs](../../../Src/Wheels/WheelCreep/PoseMotion.cs).
+Everything is in [Src/Wheels/PhantomSlide/PoseMotion.cs](../../../Src/Wheels/PhantomSlide/PoseMotion.cs).
 
 A prefix of `VehicleBase.CalculateLocalFrame` takes the position of each wheel's body at every step, on the ground or
 not, so that it has the one of the step before when it touches the ground. The velocity follows from the two positions

@@ -1,7 +1,7 @@
-# Third culprit: the LT-05 leg answers a second late
+# The LT-05 leg answers a second late
 
-Part of [No More Workarounds](../../../README.md#wheels), [the culprits](README.md#the-culprits): a culprit without
-whose fix the second culprit's static grip would make small probes swing.
+Part of [No More Workarounds](../../../README.md#wheels), [Tyre Lag](README.md#the-culprits): a culprit without
+whose fix the static grip of [Wheel Creep](../wheel-creep/README.md) would make small probes swing.
 
 A real tyre answers a slide at once. VPP's answers with a lag that each wheel sets: about a tenth of a second for every
 wheel and leg of KSP, but one, the LT-05 miniature landing leg, which answers a second late. Physically, that means
@@ -29,24 +29,24 @@ its motion looks out of phase with what struck it.
 
 ![A probe on three LT-05 struck by a piston, without this fix](imgs/probe-kick.gif)
 
-*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide, this
-fix installed
-with `tyreRespondsInTime = false` and `staticGrip = false`: the save
-[diag/WheelCreepProbePiston.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepProbePiston.sfs), the piston's target extension set to the maximum.*
+*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce, End-Stop Slide and
+[Phantom Slide](../phantom-slide/README.md), without this fix nor Wheel Creep: the save
+[diag/TyreLagProbePiston.sfs](../../../ksp-auto-tests/wheels/tyre-lag/TyreLagProbePiston.sfs), the piston's target
+extension set to the maximum.*
 
 ## Seeing it
 
 The Breaking Ground (the piston) and Making History (the pusher's tank) expansions are needed. With the save
-[diag/WheelCreepProbePiston.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepProbePiston.sfs), in a sandbox game:
+[diag/TyreLagProbePiston.sfs](../../../ksp-auto-tests/wheels/tyre-lag/TyreLagProbePiston.sfs), in a sandbox game:
 
 1. Load the save: a probe on three LT-05, and next to it, a tank lying on the ground that carries a piston pointed at
    it.
 2. Open the piston's window (right click) and set its "Target Extension" to the maximum: the piston's travel is limited
    so that it strikes the probe and stops right after.
 3. Watch the probe.
-4. Quit KSP, set `tyreRespondsInTime = false` and `staticGrip = false` in
-   `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, start KSP again, and do it again. Without `staticGrip = false`,
-   the static grip would make the probe swing even before the blow (see below).
+4. Quit KSP, set `enabled = false` in the `TyreLag` and `WheelCreep` nodes of
+   `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg`, start KSP again, and do it again. With Wheel Creep on,
+   its static grip would make the probe swing even before the blow (see below).
 
 ## In the code
 
@@ -78,20 +78,20 @@ tireForceSharpness = 1
 
 ## Regression without this fix: the little probe that swings
 
-The static grip of the [second culprit](a-tyre-has-no-static-grip.md) adds to the tyre force a spring towards an anchor
-point. That spring goes through the smoothing, like the rest: it acts late. A late spring still pushes when the vessel
-is already coming back towards it, and gives it energy at each swing instead of taking some away.
+The static grip of [Wheel Creep](../wheel-creep/a-tyre-has-no-static-grip.md) adds to the tyre force a spring towards
+an anchor point. That spring goes through the smoothing, like the rest: it acts late. A late spring still pushes when
+the vessel is already coming back towards it, and gives it energy at each swing instead of taking some away.
 
-With the static grip and without this fix, a probe of 100 kg standing on three LT-05, still at first, starts turning on
+With Wheel Creep and without this fix, a probe of 100 kg standing on three LT-05, still at first, starts turning on
 itself, one way then the other, harder and harder: the turning speed doubles about every 4 s, up to ±10°/s, ±5° either
 way, one swing every 3 s, which never stops. Without the anchor, the same swing dies out in 5 s.
 
-![A probe on three LT-05 swinging on itself, the static grip on without this fix](imgs/probe-swing.gif)
+![A probe on three LT-05 swinging on itself, Wheel Creep on without this fix](imgs/probe-swing.gif)
 
-*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide, this
-fix installed
-with `tyreRespondsInTime = false` and `staticGrip = true`: the save
-[diag/WheelCreepProbeRunway.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepProbeRunway.sfs), once the swing has set in.*
+*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce, End-Stop Slide,
+Phantom Slide and Wheel Creep, without this fix: the save
+[diag/TyreLagProbeRunway.sfs](../../../ksp-auto-tests/wheels/tyre-lag/TyreLagProbeRunway.sfs), once the swing has set
+in.*
 
 What holds the tyre back is VPP's stopping force (half the contact's velocity, times the carried mass, cancelled in one
 step); what pulls it back is the anchor's spring (the carried mass, divided by the square of 0.15 s). Both go through
@@ -108,18 +108,17 @@ step's length. At KSP's normal step (0.02 s), it asks for a `tireForceSharpness`
   0.08 s, it is still 1.4;
 - at 1, the LT-05 is below: the anchor makes it swing, whatever vessel it carries.
 
-To see it: with `tyreRespondsInTime = false` and `staticGrip = true` in `settings.cfg`, load the save
-[diag/WheelCreepProbeRunway.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepProbeRunway.sfs), the probe alone on the runway, and watch it for a
-minute. `KSP.log` warns about it when the game starts: "Tyre static grip without the tyre response fix
-(tyreRespondsInTime): a light vessel on LT-05 legs may swing on itself".
+To see it: with `enabled = false` in the `TyreLag` node of `settings.cfg`, Wheel Creep left on, load the save
+[diag/TyreLagProbeRunway.sfs](../../../ksp-auto-tests/wheels/tyre-lag/TyreLagProbeRunway.sfs), the probe alone on the
+runway, and watch it for a minute. `KSP.log` warns about it when the game starts: "WheelCreep without TyreLag: a light
+vessel on LT-05 legs may swing on itself".
 
 ## What the fix changes
 
 The fix gives every wheel whose smoothing is slower than that of KSP's wheels the smoothing of those wheels, 10, before
 KSP hands it to VPP. In the game, only the LT-05 changes; a wheel from another mod set more slowly changes too.
 `tireForceSharpness` is read from the part's `.cfg` and never saved: the change lasts as long as the part, and only
-while the fix is installed. The setting `tyreRespondsInTime = false` of the file `settings.cfg` turns this part of the
-fix off.
+while the fix is installed. The `TyreLag` setting of the mod's `settings.cfg` file turns this fix off.
 
 ![The same probe struck by the same piston, with this fix](imgs/probe-kick-modded.gif)
 
@@ -127,7 +126,7 @@ fix off.
 
 ## In the fix's code
 
-Everything is in [Src/Wheels/WheelCreep/TyreResponse.cs](../../../Src/Wheels/WheelCreep/TyreResponse.cs): a prefix of
+Everything is in [Src/Wheels/TyreLag/TyreResponse.cs](../../../Src/Wheels/TyreLag/TyreResponse.cs): a prefix of
 `ModuleWheelBase.wheelSetup`, where KSP hands the wheel's settings to VPP.
 
 ```csharp

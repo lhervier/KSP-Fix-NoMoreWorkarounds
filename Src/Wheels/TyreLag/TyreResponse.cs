@@ -1,7 +1,7 @@
 using System.Reflection;
 using HarmonyLib;
 
-namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
+namespace com.github.lhervier.ksp.nmw.wheels.tyrelag
 {
     /// <summary>
     /// Makes the tyre of every wheel answer a slide as fast as the stock wheels do.
@@ -11,8 +11,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
     /// about 1 / tireForceSharpness seconds. KSP hands every wheel the smoothing of its part (ModuleWheelBase.wheelSetup):
     /// 10 by default, about 0.1 s, but 1 for the LT-05 landing leg, whose config sets it, about a second. A tyre that
     /// answers a slide a second late keeps pushing a vessel that already moved on: a light probe on three LT-05 shoved
-    /// sideways tips over, and the static grip of <see cref="TyreStaticGrip"/>, a spring acting that late, would feed
-    /// energy into a vessel instead of taking it out.
+    /// sideways tips over, and the static grip of Wheel Creep (<see cref="wheelcreep.TyreStaticGrip"/>), a spring
+    /// acting that late, would feed energy into a vessel instead of taking it out.
     /// </para>
     /// <para>
     /// The fix gives every wheel whose smoothing is slower than <see cref="LeastSharpness"/> that smoothing, before KSP
@@ -22,7 +22,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
     /// </summary>
     public static class TyreResponse
     {
-        /// <summary>Whether the fix runs at all (settings.cfg, tyreRespondsInTime).</summary>
+        /// <summary>Whether the fix runs at all (settings.cfg, enabled of the TyreLag node).</summary>
         public static bool Enabled = true;
 
         /// <summary>

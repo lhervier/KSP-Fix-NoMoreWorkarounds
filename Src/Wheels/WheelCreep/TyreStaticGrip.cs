@@ -20,12 +20,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
     /// <para>
     /// The fix adds a spring towards an anchor point at each wheel: the way the contact travelled since it came all but
     /// to rest (<see cref="HoldSpeed"/>), times the carried mass over <see cref="SpringTime"/> squared. The way is the
-    /// one VPP reads at the contact (localWheelVelocity), which PoseMotion takes from how the wheel really moved: from the
-    /// wheel's Rigidbody velocity, the anchors would sum the steady velocities the joints leave there into forces of the
-    /// wheels against each other. Sideways always; along the wheel only while it brakes, since a free wheel must roll. The anchor has no limit of its
-    /// own: VPP's tyre friction caps what it passes on, and when it does, the anchor is moved to hold only what the tyre
-    /// passed on (the tyre slips, and grips again where it stops), so that a torque beyond the grip, such as a reaction
-    /// wheel's, still turns the rover as without the fix.
+    /// one VPP reads at the contact (localWheelVelocity), which PhantomSlide takes from how the wheel really moved:
+    /// from the wheel's Rigidbody velocity, the anchors would sum the steady velocities the joints leave there into
+    /// forces of the wheels against each other. Sideways always; along the wheel only while it brakes, since a free
+    /// wheel must roll. The anchor has no limit of its own: VPP's tyre friction caps what it passes on, and when it
+    /// does, the anchor is moved to hold only what the tyre passed on (the tyre slips, and grips again where it stops),
+    /// so that a torque beyond the grip, such as a reaction wheel's, still turns the rover as without the fix.
     /// </para>
     /// </summary>
     public static class TyreStaticGrip
@@ -33,12 +33,13 @@ namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
         // Knobs, public so that they can be changed in game (KSP-Util-MCPServer set_member).
 
         /// <summary>
-        /// Whether the fix runs at all (settings.cfg, staticGrip). VPP smooths the tyre force before applying it
-        /// (VehicleBase.ApplyTireForce, tireForceSharpness), so the anchor's spring acts late, and a late spring feeds
-        /// energy into a vessel instead of taking it out once the lag passes VPP's damping: stable while
+        /// Whether the fix runs at all (settings.cfg, enabled of the WheelCreep node). VPP smooths the tyre force before
+        /// applying it (VehicleBase.ApplyTireForce, tireForceSharpness), so the anchor's spring acts late, and a late
+        /// spring feeds energy into a vessel instead of taking it out once the lag passes VPP's damping: stable while
         /// tireForceSharpness x tireImpulseRatio x <see cref="SpringTime"/>^2 / step > 1, whatever the mass. A probe on
-        /// three LT-05 legs (smoothing 1) turns to and fro on itself, ever wider, unless <see cref="TyreResponse"/> gives
-        /// every wheel a smoothing of at least 10: a warning is logged when the fix runs without it.
+        /// three LT-05 legs (smoothing 1) turns to and fro on itself, ever wider, unless TyreLag
+        /// (<see cref="tyrelag.TyreResponse"/>) gives every wheel a smoothing of at least 10: a warning is logged when
+        /// the fix runs without it.
         /// </summary>
         public static bool Enabled = true;
 

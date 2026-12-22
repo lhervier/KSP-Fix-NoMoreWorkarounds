@@ -1,6 +1,6 @@
-# Second culprit: a tyre has no static grip
+# A tyre has no static grip
 
-Part of [No More Workarounds](../../../README.md#wheels), [the culprits](README.md#the-culprits): a culprit that makes
+Part of [No More Workarounds](../../../README.md#wheels), [Wheel Creep](README.md#the-culprits): a culprit that makes
 vessels turn.
 
 A real tyre at rest holds without sliding, up to the limit of its grip. VPP's only holds while it slides: it has no
@@ -34,8 +34,8 @@ pivots on itself, by about a degree a second, while its centre has almost no spe
 ![The rover of Eve, brakes released in its hollow](imgs/rover-eve.gif)
 
 *KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide,
-without this fix:
-the rover of 10 t of the save [diag/WheelCreepRoverEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepRoverEve.sfs), brakes released at the
+without this fix, Phantom Slide nor Tyre Lag: the rover of 10 t of the save
+[diag/WheelCreepRoverEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepRoverEve.sfs), brakes released at the
 bottom of its hollow. The camera follows the rover, seen from above, without turning with it.*
 
 Measured on Eve, on a rover of 10 t: 8.6° in 25 s, 2.1° of them during the two seconds it goes through rest (4 cm/s
@@ -76,8 +76,8 @@ No term holds the way travelled: at zero speed, the stopping force is zero.
 
 ## What the fix changes
 
-The fix gives the tyre the memory it lacks: one spring per wheel, towards an anchor point. The setting
-`staticGrip = false` of the file `settings.cfg` turns this part of the fix off.
+The fix gives the tyre the memory it lacks: one spring per wheel, towards an anchor point. The `WheelCreep`
+setting of the mod's `settings.cfg` file turns this fix off.
 
 ### The anchor
 
@@ -100,22 +100,22 @@ without the fix. A gap of less than 2 % between the force asked and the force pa
 tyre computation: the anchor is not moved for so little, otherwise it would only ever shrink, and the vessel would
 creep.
 
-### It needs the third culprit fixed
+### It needs Tyre Lag
 
 The anchor's spring goes through the smoothing VPP applies to the tyre force: it acts with the wheel's lag. On the
-LT-05 leg, which answers a second late, it would make a small probe swing on itself without end (see the
-[third culprit](a-leg-answers-a-second-late.md#regression-without-this-fix-the-little-probe-that-swings)). With
-`staticGrip = true` and `tyreRespondsInTime = false`, the fix installs the anchor all the same, and says so in
-`KSP.log` when the game starts.
+LT-05 leg, which answers a second late, it would make a small probe swing on itself without end (see
+[Tyre Lag](../tyre-lag/a-leg-answers-a-second-late.md#regression-without-this-fix-the-little-probe-that-swings)). With
+`enabled = false` in the `TyreLag` node, the fix installs the anchor all the same, and says so in `KSP.log` when the
+game starts.
 
-### It needs the first culprit fixed
+### It needs Phantom Slide
 
-The way travelled is read in the contact's velocity that VPP reads. With the phantom velocity of the
-[first culprit](a-tyre-fights-a-slide-that-does-not-exist.md), each anchor would add up its wheel's, a slide that does
-not exist: the wheels would pull against each other, until their tyres ran out of grip. Measured with Unity's
-velocity: a rover parked on the Mun slides at 7.4 mm/s; the Mun crane, sideways, at 0.25 mm/s. With
-`staticGrip = true` and `tyreReadsPoses = false`, the fix installs the anchor all the same, and says so in `KSP.log`
-when the game starts.
+The way travelled is read in the contact's velocity that VPP reads. With the phantom velocity of
+[Phantom Slide](../phantom-slide/a-tyre-fights-a-slide-that-does-not-exist.md), each anchor would add up its wheel's, a
+slide that does not exist: the wheels would pull against each other, until their tyres ran out of grip. Measured with
+Unity's velocity: a rover parked on the Mun slides at 7.4 mm/s; the Mun crane, sideways, at 0.25 mm/s. With
+`enabled = false` in the `PhantomSlide` node, the fix installs the anchor all the same, and says so in `KSP.log` when
+the game starts.
 
 ### What you get
 
@@ -125,10 +125,10 @@ the hollow.
 
 ![The rover of Eve, brakes released in its hollow, with this fix](imgs/rover-eve-modded.gif)
 
-*As above, with this fix: the same save, brakes released at the bottom of the hollow, same camera.*
+*As above, with this fix, Phantom Slide and Tyre Lag: the same save, brakes released at the bottom of the hollow, same camera.*
 
 Parked brakes on, Parking Brake released, the heavy rovers no longer move at all: in a minute, the one of Eve still
-turned by 0.12° with only the first culprit fixed, it no longer turns; the one of the Mun drifts at 0.0004 mm/s
+turned by 0.12° with Phantom Slide alone, it no longer turns; the one of the Mun drifts at 0.0004 mm/s
 instead of 0.004. The crane, whose tanker swings, settles as without the anchor, a little more slowly: 0.002 mm/s
 after a minute and a half. At the wheel, nothing changes.
 

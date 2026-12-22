@@ -1,4 +1,4 @@
-ship = WheelCreep Pusher
+ship = TyreLag Pusher
 version = 1.12.5
 description = A full FL-TX1800 lying on the ground, a 3PT telescoping piston on its end, an OKTO probe core as the push plate
 type = SPH

@@ -307,7 +307,7 @@ if (wheel.wheelCollider.springRate != spring)
     as that ratio says, not at all at 1, a little below it.
 - **A rover docked to a base standing on the ground.** A rover docked to a base resting on its own legs or girders,
   with [Docking Wheel Jump Fix](../../docking/docking-wheel-jump/README.md) and
-  [Wheel Creep Fix](../wheel-creep/README.md): without this fix, the rover rises on its wheels
+  [Wheel Creep](../wheel-creep/README.md): without this fix, the rover rises on its wheels
   at the docking and stays there; with it, it should stay where it was.
 - **Typing a value in the part's window.** The spring and the damping ratio shown in the part's window do not take a
   typed value reliably yet: set them from the suspension window.

@@ -1,7 +1,7 @@
 # A three-wheel rover parked across a slope
 
 Part of [No More Workarounds](../../../../README.md#wheels), [Checked](../README.md#checked):
-[the second culprit](../a-tyre-has-no-static-grip.md), a tyre has no static grip.
+[the culprit](../a-tyre-has-no-static-grip.md), a tyre has no static grip.
 
 ## The save
 
@@ -22,13 +22,12 @@ over the ground.
 ## What it shows
 
 Played once in each of three installs, all with KSP 1.12.5, KSP Community Fixes, the Ground fixes,
-Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide: without this fix; with this fix and `staticGrip = false`
-in its
-`settings.cfg`, which turns off the fix of this culprit only; with this fix and its default settings. The heading is
+Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide: without this fix, Phantom Slide nor Tyre Lag; with
+Phantom Slide and Tyre Lag, without this fix; with all three. The heading is
 the navball's, read through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) (its tool `get_state`)
 12 s after loading, then 5 and 10 minutes later; the speed is KSP Diag - Suspension's, at the end.
 
-| | Without this fix | `staticGrip = false` | This fix |
+| | None of the three | Phantom Slide and Tyre Lag | All three |
 |---|---|---|---|
 | Heading 12 s after loading | 71.48° | 71.48° | 71.58° |
 | Turned over the next 5 minutes | −1.28° | −1.25° | −0.0005° |
@@ -38,6 +37,6 @@ the navball's, read through [KSP-Util-MCPServer](https://github.com/lhervier/KSP
 
 In all three, the suspensions carry all the weight pressing on the ground, and the tyres hold a pull down the slope of
 0.18 kN, under 6 % of what each could hold. Without this fix, the rover turns on itself at a steady rate, brakes on,
-and does not stop. Turning off only this culprit's fix changes nothing: the phantom velocities of the
-[first culprit](../a-tyre-fights-a-slide-that-does-not-exist.md) are not what moves it. With this fix, the rover
+and does not stop. Phantom Slide and Tyre Lag alone change nothing: the phantom velocities that
+[Phantom Slide](../../phantom-slide/a-tyre-fights-a-slide-that-does-not-exist.md) removes are not what moves it. With this fix, the rover
 stands still from the moment it loads.

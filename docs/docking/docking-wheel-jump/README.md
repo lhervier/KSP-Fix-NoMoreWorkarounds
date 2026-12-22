@@ -14,7 +14,7 @@ Three other things move a landed vessel at a docking, which this fix does not ch
 
 - **The docking ports' pull.** Before the docking, the ports pull the two vessels together, and a vessel standing on
   its wheels slides towards the other on its tyres, then springs back once docked:
-  [Wheel Creep Fix](../../wheels/wheel-creep/README.md) gives the tyres the static grip that holds it.
+  [Wheel Creep](../../wheels/wheel-creep/README.md) gives the tyres the static grip that holds it.
 - **The springs sized for the whole vessel.** After the docking, the game sizes each wheel's spring from the weight of
   the whole docked vessel, a base anchored to the ground included, and a rover docked to such a base stays raised:
   [Fixed Tuning](../../wheels/fixed-tuning/README.md) lets the player set the springs, which

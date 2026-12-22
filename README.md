@@ -64,6 +64,7 @@ every load ([Terrain](docs/ground/terrain/README.md)), the weight the game takes
 ([Physics Easing](docs/stock-workarounds/physics-easing/README.md), [Lone Part Mass](docs/stock-workarounds/lone-parts/README.md)), the springs
 the game sets from a load it cannot compute ([Fixed Tuning](docs/wheels/fixed-tuning/README.md)), the dampers that
 throw a wheel back ([Damper Bounce](docs/wheels/damper-bounce/README.md)), the tyres that misread their own slide
+([Phantom Slide](docs/wheels/phantom-slide/README.md)), the tyres that cannot hold a parked rover
 ([Wheel Creep](docs/wheels/wheel-creep/README.md))...
 
 KSP has workarounds of its own, put in by Squad to make the game hold still: it takes a vessel's weight away as
@@ -197,7 +198,9 @@ suspensions share: [the wheels](docs/wheels/README.md).
 | [Damper Bounce](docs/wheels/damper-bounce/README.md) | Heavy rovers on light wheels bounce off the ground: think of a rover on Eve. | [See it](docs/wheels/damper-bounce/imgs/bulldozer-stock-eve.gif) |
 | [End-Stop Slide](docs/wheels/end-stop-slide/README.md) | A rover resting on its end-stops slides, sideways on flat ground and down a slope, brakes on. | [See it](docs/wheels/end-stop-slide/imgs/rover.gif) |
 | [Fixed Tuning](docs/wheels/fixed-tuning/README.md) | Suspensions throw light vessels off the ground, and push vessels up when something else carries them. | |
-| [Wheel Creep](docs/wheels/wheel-creep/README.md) | A vessel on its wheels never quite stands still: it creeps, and a rover turns on itself as it comes to rest. | [See it](docs/wheels/wheel-creep/imgs/crane-without-fix.gif) |
+| [Phantom Slide](docs/wheels/phantom-slide/README.md) | A heavy vessel of many parts, parked on its wheels with its brakes on, creeps slowly sideways. | [See it](docs/wheels/phantom-slide/imgs/crane-without-fix.gif) |
+| [Wheel Creep](docs/wheels/wheel-creep/README.md) | A rover on its wheels never quite stands still: it creeps down a slope, and turns on itself as it comes to rest. | [See it](docs/wheels/wheel-creep/imgs/rover-eve.gif) |
+| [Tyre Lag](docs/wheels/tyre-lag/README.md) | The LT-05 landing leg answers a slide a second late: a light probe on it, struck from the side, tips over. | [See it](docs/wheels/tyre-lag/imgs/probe-kick.gif) |
 | [Terrain Grip](docs/wheels/terrain-grip/README.md) | Every terrain is ice: wheels and landing legs slide on the regolith of the Mun as on a frozen lake. | [See it](docs/wheels/terrain-grip/imgs/legs-slide.gif) |
 | [Suspension Colliders](docs/wheels/suspension-colliders/README.md) | A wheel lying alone on its side hops on its own suspension, and never comes to rest. | [See it](docs/wheels/suspension-colliders/imgs/wheel-bouncing.gif) |
 | [Lifted Wheel Contact](docs/wheels/lifted-wheel-contact/README.md) | A wheel lying alone on the ground is saved, and listed by the tracking station, on a sub-orbital trajectory. | [See it](docs/wheels/lifted-wheel-contact/imgs/tracking-station-stock.jpg) |

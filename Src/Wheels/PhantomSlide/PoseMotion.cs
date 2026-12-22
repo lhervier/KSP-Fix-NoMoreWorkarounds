@@ -5,7 +5,7 @@ using HarmonyLib;
 using UnityEngine;
 using VehiclePhysics;
 
-namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
+namespace com.github.lhervier.ksp.nmw.wheels.phantomslide
 {
     /// <summary>
     /// Makes a tyre read how fast its contact really slides, so that a parked rover no longer creeps down a slope or
@@ -25,7 +25,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
     /// </summary>
     public static class PoseMotion
     {
-        /// <summary>Whether the fix runs at all (settings.cfg, tyreReadsPoses).</summary>
+        /// <summary>Whether the fix runs at all (settings.cfg, enabled of the PhantomSlide node).</summary>
         public static bool Enabled = true;
 
         /// <summary>
