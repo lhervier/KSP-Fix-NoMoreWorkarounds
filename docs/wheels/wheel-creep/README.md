@@ -10,8 +10,8 @@ ground.
 
 *KSP 1.12.5, KSP Community Fixes, this mod with `enabled = false` in its `WheelCreep` node: a rover of about 200 kg on
 three wheels, parked across a slope on Eve, brakes on, nothing touched, a screenshot every 15 s for an hour, played
-360 times faster; the heading on the navball, circled in red, goes from 071° to 055°
-([the page of this case](checking/parked-trike.md)).*
+360 times faster; the heading on the navball, circled in red, goes from 071° to 055° ([the page of this
+case](checking/parked-trike.md)).*
 
 The cause: below 1 m/s, a tyre of Vehicle Physics Pro (VPP), the wheel library of KSP, only holds while it slides: it
 has no static grip, and whatever pushes the vessel for long, a slope its tyres miss or a docking port's pull, makes it
@@ -38,11 +38,11 @@ the spring passes on.
 ## Checked
 
 Measured on stock, then with this mod, this fix turned off, then with this mod as installed, in an install with KSP
-Community Fixes. The second is an exception to the rule of this mod's pages: on stock, the rover of this case goes over
-before it can creep, and only the third install shows the defect this fix stops.
+Community Fixes. The second is an exception to the rule of this mod's pages: on stock, the rovers of these cases are
+thrown off their wheels before they can creep, and only the third install shows the defect this fix stops.
 
 - **A trike parked across a slope**: a rover of about 200 kg on three wheels, brakes on, parked across a slope on Eve.
-  On stock, it bounces and goes over 12 s after the load. With this mod and this fix turned off, it stands, and turns
+  On stock, it bounces and goes over seconds after the load. With this mod and this fix turned off, it stands, and turns
   on itself by a degree and a fifth every five minutes, without end. With this mod, it stands still.
 
   It is really slow: about 15° in an hour, nothing a player sees by looking at the rover. Only the heading on the
@@ -50,8 +50,14 @@ before it can creep, and only the third install shows the defect this fix stops.
 
   **→ Full chapter: [Checking the culprit: a trike parked across a slope](checking/parked-trike.md)**
 
-The saves, the scripts and the `KSP.log` of every session are in
-[the runs of Wheel Creep](../../../ksp-auto-tests/wheels/wheel-creep/README.md).
+- **A rover rolling in a hollow**: a rover of 14 t on six wheels, on the side of a hollow on Eve, its brakes released,
+  nothing else touched. On stock, it is thrown off the ground as it loads. With this mod and this fix turned off, it
+  rolls to and fro and turns by 8.7° in 25 s, mostly as it stops. With this mod, it keeps its heading within 0.6°.
+
+  **→ Full chapter: [Checking the culprit: a rover rolling in a hollow](checking/released-rover.md)**
+
+The saves, the scripts and the `KSP.log` of every session are in [the runs of Wheel
+Creep](../../../ksp-auto-tests/wheels/wheel-creep/README.md).
 
 ## Limits
 

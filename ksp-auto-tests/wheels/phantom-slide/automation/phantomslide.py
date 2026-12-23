@@ -39,6 +39,7 @@ from construction import read_markdown  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "damper-bounce", "automation"))
 import damperbounce  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "wheel-creep", "automation"))
+import wheelcreep  # noqa: E402
 from wheelcreep import cell, cross, dot, median, sub, turned  # noqa: E402
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
@@ -353,40 +354,10 @@ def saved_wanted(page):
     return LANDED[page]
 
 
-def tunings(path):
-    """The setting this mod keeps in each suspension of a save, in the order of the file: tunedHow, springRate and
-    tunedMass of its ModuleSuspensionTuning."""
-    found, setting = [], None
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            key, _, value = (x.strip() for x in line.partition("="))
-            if key == "name":
-                setting = {} if value == damperbounce.TUNING else None
-                if setting is not None:
-                    found.append(setting)
-            elif setting is not None and key in ("tunedHow", "springRate", "tunedMass"):
-                setting[key] = value
-    return found
-
-
-def read_files(start, saved):
-    """The game's setting of every suspension in both saves, and this mod's in the save made again."""
-    return dict(damperbounce.read_files(start, saved), tunings=tunings(saved))
-
-
-def extract_files(files, page):
-    """The game's setting of every suspension in both saves, then this mod's in the save made again."""
-    damperbounce.extract_files(files, page)
-    print("\n### Set for the mass they carry\n")
-    print(ksptest.table(["suspension", "set for", "spring", "mass"], [
-        [n + 1, t.get("tunedHow") or "none", t.get("springRate"), t.get("tunedMass")]
-        for n, t in enumerate((files or {}).get("tunings") or [])]))
+read_files = wheelcreep.read_files
+extract_files = wheelcreep.extract_files
 
 
 def check_files(checks, tables, page):
     """The game's own setting of every suspension unchanged; this mod's, set for the current mass, on each."""
-    damperbounce.check_files(checks, tables, page)
-    rows = tables.get("Set for the mass they carry", [[]])[0]
-    checks.check("the %d suspensions set for the mass they carry now" % SUSPENSIONS,
-                 len(rows) == SUSPENSIONS and all(r["set for"] == "current" for r in rows),
-                 detail=", ".join("%s: %s t" % (r["set for"], r["mass"]) for r in rows) or "none")
+    wheelcreep.check_tuned(checks, tables, page, SUSPENSIONS)

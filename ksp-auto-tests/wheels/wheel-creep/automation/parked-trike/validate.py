@@ -35,8 +35,8 @@ def stands(checks, stages, fix):
     rows = list(stages.values())
     detail = lambda column: ", ".join("%s: %s" % (r["stage"], r[column]) for r in rows) or "not read"  # noqa: E731
     checks.check("the three tyres on the ground in %d %% of the samples at least, at every stage" % ON_GROUND_MIN,
-                 bool(rows) and all((first(r["all three tyres on the ground"]) or 0) >= ON_GROUND_MIN for r in rows),
-                 fix=fix, detail=detail("all three tyres on the ground"))
+                 bool(rows) and all((first(r["all tyres on the ground"]) or 0) >= ON_GROUND_MIN for r in rows),
+                 fix=fix, detail=detail("all tyres on the ground"))
     checks.check("the tyres carry %d to %d %% of the weight, at every stage" % CARRIED,
                  bool(rows) and all(CARRIED[0] <= (first(r["weight carried by the tyres"]) or 0) <= CARRIED[1]
                                     for r in rows), fix=fix, detail=detail("weight carried by the tyres"))
@@ -44,7 +44,7 @@ def stands(checks, stages, fix):
                  fix=fix, detail=detail("tipped over after"))
 
 
-def validate(checks, stages, install):
+def validate(checks, stages, install, tables):
     if install == "stock":
         loaded = stages.get(wc.LOADED, {})
         checks.check("the trike goes over within 30 s of the load", first(loaded.get("tipped over after")) is not None,

@@ -3,9 +3,9 @@
     python extract-save-again.py save-again.txt save-again.log.gz parked-trike > out.md
     python validate-save-again.py out.md parked-trike
 
-One PASS or FAIL per claim, exit code 0 when every claim passes: a save the page can load, its craft at rest, loaded and
-landed, this mod running, nothing of it left in the save, every suspension with the setting of the save it started
-from (left to the game, or set by hand with its spring and damper). Python 3 alone.
+One PASS or FAIL per claim, exit code 0 when every claim passes: a save the page can load, its craft at rest, loaded
+and landed, this mod running, nothing of it left in the save but the setting of the suspensions, all set for the mass
+they carry now, and the game's own setting of each as in the save it started from. Python 3 alone.
 """
 import os
 import sys

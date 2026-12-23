@@ -35,23 +35,17 @@ at every physics step.
 
 *KSP 1.12.5, KSP Community Fixes, this mod with `enabled = false` in its `WheelCreep` node: a rover of about 200 kg on
 three wheels, parked across a slope on Eve, brakes on, nothing touched, a screenshot every 15 s for an hour, played
-360 times faster; the heading on the navball, circled in red, goes from 071° to 055°
-([the page of this case](checking/parked-trike.md)).*
+360 times faster; the heading on the navball, circled in red, goes from 071° to 055° ([the page of this
+case](checking/parked-trike.md)).*
 
 Brakes off, wheels straight, a rover rolling in a hollow climbs the other side, stops, and rolls back. As it stops, it
 pivots on itself, by about a degree a second, while its centre has almost no speed left.
 
-Measured on Eve, on a rover of 10 t: 8.6° in 25 s, 2.1° of them during the two seconds it goes through rest (4 cm/s
-at the lowest). Then, rolling at 1.5 m/s, it only turns by 0.015° a second. A natural turn is all the faster as the
-vessel rolls fast; this one turns mostly at rest. Its straight wheels skid sideways, in opposite directions at the
-front and at the back, and the tyre only resists in proportion to that speed.
-
-## Seeing it
-
-With the save [diag/WheelCreepRoverEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepRoverEve.sfs), without this fix:
-
-1. Load the save, wait 5 s brakes on, then release the brakes.
-2. Follow the rover's heading on the navball for 25 s: 71° at the start, 80° at the end.
+Measured on Eve, on a rover of 14 t, with this mod and this fix turned off: it turns by 8.7° in 25 s, 2.0° of them
+during the two seconds it goes through rest ([Checked](checking/released-rover.md)). Once it rolls faster again, at
+more than 0.8 m/s, it hardly turns any more. A natural turn is all the faster as the vessel rolls fast; this one turns
+mostly at rest. Its straight wheels skid sideways, in opposite directions at the front and at the back, and the tyre
+only resists in proportion to that speed.
 
 At the wheel, it really shows: at low speed, the rover turns on its own, without touching the steering. It was while
 driving a rover that this fault was noticed, and that the search for it began.
@@ -115,28 +109,16 @@ game starts.
 
 The way travelled is read in the contact's velocity that VPP reads. With the phantom velocity of
 [Phantom Slide](../phantom-slide/a-tyre-fights-a-slide-that-does-not-exist.md), each anchor would add up its wheel's, a
-slide that does not exist: the wheels would pull against each other, until their tyres ran out of grip. Measured with
-Unity's velocity: a rover parked on the Mun slides at 7.4 mm/s; the Mun crane, sideways, at 0.25 mm/s. With
+slide that does not exist: the wheels would pull against each other, until their tyres ran out of grip. With
 `enabled = false` in the `PhantomSlide` node, the fix installs the anchor all the same, and says so in `KSP.log` when
 the game starts.
 
 ### What you get
 
-The rover of Eve, brakes released, only turns by 0.5° in 25 s instead of 8.6°, and no longer pivots as it stops. That
-half degree is normal: it comes from the curvature of the ground, which the wheels follow as they climb and come down
-the hollow.
-
-![The rover of Eve, brakes released in its hollow, with this fix](imgs/rover-eve-modded.gif)
-
-*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide,
-with this fix, Phantom Slide and Tyre Lag: the rover of 10 t of the save
-[diag/WheelCreepRoverEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepRoverEve.sfs), brakes released at the
-bottom of its hollow. The camera follows the rover, seen from above, without turning with it.*
-
-Parked brakes on, Parking Brake released, the heavy rovers no longer move at all: in a minute, the one of Eve still
-turned by 0.12° with Phantom Slide alone, it no longer turns; the one of the Mun drifts at 0.0004 mm/s
-instead of 0.004. The crane, whose tanker swings, settles as without the anchor, a little more slowly: 0.002 mm/s
-after a minute and a half. At the wheel, nothing changes.
+With this mod, the rover of Eve, brakes released, never turns by more than 0.6°, instead of 8.7° in 25 s, and no longer
+pivots as it stops ([Checked](checking/released-rover.md)). That half degree is normal: it comes from the curvature of
+the ground, which the wheels follow as they climb and come down the hollow. Parked across a slope, brakes on, the trike
+no longer turns at all ([Checked](checking/parked-trike.md)).
 
 ## In the fix's code
 
