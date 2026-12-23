@@ -356,6 +356,7 @@ const toggleRun=()=>{Bn.run=!Bn.run;$('run').textContent=Bn.run?T.pause:T.play;$
 $('run').onclick=toggleRun;
 if(!Bn.run){$('run').textContent=T.play;$('run').setAttribute('aria-pressed','false')}
 const bStep=dt=>{
+ if(!(dt>0))return; /* two frames can share a timestamp: the ground's speed below would be 0/0 */
  const sub=40,h=dt/sub;
  for(let i=0;i<sub;i++){
   const h0=bump(Bn.s);Bn.s+=Bn.speed*h;const h1=bump(Bn.s),hv=(h1-h0)/h,hub=h1+Bn.R;
