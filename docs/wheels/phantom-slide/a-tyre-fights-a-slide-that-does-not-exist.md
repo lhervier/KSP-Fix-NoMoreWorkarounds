@@ -10,8 +10,8 @@ velocity lies: it holds a velocity that moves nothing.
 
 At each step, VPP works out the velocity of the tyre's contact point on the ground from the velocity of the wheel's
 rigid body, the one Unity's physics gives back. All the tyre's work depends on it: below about 1 m/s, the force that
-holds it is proportional to that velocity ([Wheel Creep](../wheel-creep/a-tyre-has-no-static-grip.md)); above, friction follows the
-slide. A wrong velocity is a tyre that pushes for nothing.
+holds it is proportional to that velocity ([Wheel Creep](../wheel-creep/a-tyre-has-no-static-grip.md)); above,
+friction follows the slide. A wrong velocity is a tyre that pushes for nothing.
 
 ## The phantom velocities
 
@@ -28,9 +28,17 @@ such as the weight of a parked vessel, the correction comes back at every step, 
 keeps a steady offset from its true motion. Two parts pushing against each other have opposite offsets: they cancel
 out over the whole vessel, not part by part.
 
-Measured on a crane of 33 t on the Mun, brakes on, at rest for a long time: one wheel really moves forward at
-0.38 mm/s while its velocity says 1.71 mm/s; another moves at 0.34 mm/s while its velocity says −2.60 mm/s. The two
-wheels move together, and their velocities report two opposite slides, steady from one step to the next.
+Measured on a crane of 33 t parked on the Mun, brakes on, with this mod, so that nothing else moves it: its six wheels
+stand still, and the velocity the physics gives for four of them says they slide sideways, by 0.6 to 1.7 mm/s, away
+from the middle of the crane on both sides, the same at every step
+([Checked](checking/parked-crane.md#the-phantom-velocities)).
+
+| wheel | really moves sideways | its velocity says |
+|---|---|---|
+| one side, from one end to the other | 0.000, 0.000, 0.000 mm/s | 0.76 outwards, 0.01 inwards, 0.63 outwards |
+| the other side | 0.000, 0.000, 0.000 mm/s | 1.75 outwards, 0.01 outwards, 1.67 outwards |
+
+This mod does not take these velocities away: they are the physics engine's. It only keeps the tyres from reading them.
 
 ## Why KSP suffers from it
 
@@ -41,45 +49,38 @@ vessel's weight. Each wheel inherits the phantom velocity of its part, and its t
 ## What you see
 
 Parked with its brakes on, a heavy vessel of many parts drifts slowly, at a constant speed, always in the same
-direction. Too slowly to notice at a glance: the Mun crane slides at 1.1 mm/s, but after twenty minutes it has moved
-more than a metre.
+direction. Too slowly to notice at a glance: on stock, a crane of 33 t on the Mun slides at 1.27 mm/s, nearly eight
+centimetres a minute, and does not stop ([Checked](checking/parked-crane.md)).
 
-![The Mun crane, brakes on, drifting sideways for twenty minutes](imgs/crane-without-fix.gif)
+![The Mun crane on stock, brakes on, sliding for fifteen minutes](imgs/crane-sliding.gif)
 
-*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide,
-without this fix:
-the crane of 33 t of the save
-[diag/PhantomSlideCraneMun.sfs](../../../ksp-auto-tests/wheels/phantom-slide/PhantomSlideCraneMun.sfs), brakes on,
-Parking Brake released. Twenty minutes, sped up about 200 times; the camera follows the crane, so the ground seems to slide: watch
-the rock on the right. It drifts at 1.12 mm/s, never speeding up or slowing down, sideways to its left: 1.32 m in
-19 min 30 s, turning by 3.3°. The shadow moves a little too: the sun rises during these twenty minutes.*
+*KSP 1.12.5, KSP Community Fixes, without this mod: the crane of [the checked page](checking/parked-crane.md), time
+warped three hours for the light, then brakes on, nothing touched, for fifteen minutes, played 120 times faster. The
+camera follows the crane and keeps its heading: the ground slides under it, and the crane turns. It moves by 3.1 m, at
+3.5 mm/s, and turns by 27°.*
 
-This is no lack of grip: no tyre of the crane uses more than a quarter of its own (next chapter). Below 1 m/s, a
-tyre's force follows the slide it reads. The vessel finds its balance when its tyres hold the slope; with the phantom
-velocity, they hold it while the vessel really slides, at a constant speed.
+This is no lack of grip: on stock, no tyre of the crane uses more than two fifths of its own (next chapter). Below
+1 m/s, a tyre's force follows the slide it reads. The vessel finds its balance when its tyres hold the slope; with the
+phantom velocity, they hold it while the vessel really slides, at a constant speed.
 
-## Seeing it
+## The tyres are far from letting go
 
-[KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension) shows, wheel by wheel, the tyre's force and the
-share of its grip it uses (column *Used*). With the save [diag/PhantomSlideCraneMun.sfs](../../../ksp-auto-tests/wheels/phantom-slide/PhantomSlideCraneMun.sfs),
-without this fix:
+The share of its grip each tyre of the crane uses, read by [KSP Diag -
+Suspension](https://github.com/lhervier/KSP-Diag-Suspension) (column *Used* of its window) at the end of the [checked
+page](checking/parked-crane.md):
 
-1. Load the save; with Parking Brake installed, release it.
-2. Show the Diag's window (Mod+F6), and scroll its list down to the six wheels.
-3. Wait three minutes, for the tanker hanging from the crane to stop swinging.
+| wheel | on stock | with this mod |
+|---|---|---|
+| one side, from one end to the other | 39 %, 24 %, 36 % | 5 %, 5 %, 8 % |
+| the other side | 23 %, 5 %, 26 % | 5 %, 5 %, 5 % |
 
-![KSP Diag - Suspension on the crane, without this fix](imgs/diag-used-without-fix.png)
+No tyre is near its limit, and yet, on stock, the crane slides. With this mod, it stands still, and its tyres work less.
+Not all of that is this fix's: on stock, two of the six suspensions also rest on their end-stops, which leaves the tyres
+less load to grip with ([End-Stop Slide](../end-stop-slide/README.md)).
 
-*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce, End-Stop Slide and KSP
-Diag -
-Suspension, without this fix: the crane of the save, three minutes after loading.*
-
-The tyres are far from letting go, and yet the crane slides. With this fix, the tyres are at the same point, and the
-crane no longer slides:
-
-![KSP Diag - Suspension on the crane, with this fix](imgs/diag-used-with-fix.png)
-
-*As above, with this fix.*
+To see it in the game, install KSP Diag - Suspension, load the save of the checked page, show the window (Mod+F6),
+scroll its list down to the six wheels, and wait three minutes, for the tanker hanging from the crane to stop
+swinging.
 
 ## In the code
 
@@ -105,7 +106,8 @@ return pointVelocity - Vector3.Project(pointVelocity, surfaceNormal);
 The physics is PhysX's, whose source for version 4.1, the one of Unity 2019, is public. Each row of a joint has two
 constants: with the correction term (`geomError`), and without it (`forInternalUse`, zero for a joint)
 ([DyConstraintSetup.cpp](https://github.com/NVIDIAGameWorks/PhysX/blob/4.1/physx/source/lowleveldynamics/src/DyConstraintSetup.cpp)
-and [DySolverConstraint1D.h](https://github.com/NVIDIAGameWorks/PhysX/blob/4.1/physx/source/lowleveldynamics/src/DySolverConstraint1D.h)):
+and
+[DySolverConstraint1D.h](https://github.com/NVIDIAGameWorks/PhysX/blob/4.1/physx/source/lowleveldynamics/src/DySolverConstraint1D.h)):
 
 ```cpp
 rows[i].forInternalUse = rows[i].flags & Px1DConstraintFlag::eKEEPBIAS ? rows[i].geometricError : 0;
@@ -117,7 +119,8 @@ unbiasedConstant = recipResponse * (c.velocityTarget - c.forInternalUse*recipdt)
 The last position iteration replaces each row's constant with the one without correction; the velocity that will move
 the bodies is then set aside, and the velocity iterations go on without the correction
 ([DySolverControl.cpp](https://github.com/NVIDIAGameWorks/PhysX/blob/4.1/physx/source/lowleveldynamics/src/DySolverControl.cpp)
-and [DySolverConstraints.cpp](https://github.com/NVIDIAGameWorks/PhysX/blob/4.1/physx/source/lowleveldynamics/src/DySolverConstraints.cpp)):
+and
+[DySolverConstraints.cpp](https://github.com/NVIDIAGameWorks/PhysX/blob/4.1/physx/source/lowleveldynamics/src/DySolverConstraints.cpp)):
 
 ```cpp
 c.constant = c.unbiasedConstant;
@@ -156,10 +159,8 @@ velocity = (pose.origin - pose.lastOrigin) / dt;
 - A velocity more than 0.5 m/s away from Unity's is that of a vessel the game moved, not the physics: the tyre then
   reads Unity's velocity for that step.
 
-On the crane, brakes on, Parking Brake released, the tyres hold the slope with the same share of their grip as before
-(*Seeing it*). Once settled, after a minute and a half, the crane drifts at 0.002 mm/s instead of 1.1. The heavy rover
-of the Mun, parked brakes on, drifts at 0.004 mm/s; the one of Eve, at 0.001 mm/s. Driving, acceleration, braking and
-turns are the same within 1 %.
+Parked with its brakes on, the crane stands still: less than a tenth of a millimetre in four minutes, once the tanker
+hanging from it has stopped swinging ([Checked](checking/parked-crane.md)).
 
 The `PhantomSlide` setting of the mod's `settings.cfg` file turns this fix off.
 

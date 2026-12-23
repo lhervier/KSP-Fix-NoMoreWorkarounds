@@ -201,6 +201,7 @@ def first(cell):
 #   read_scene(page)       reads the scene once loaded, into the raw log (run-save-again.py)
 #   extract_scene(loaded, page)   prints the tables of the scene, under "## Saved again with this mod" (extract)
 #   in_save(vessel, page)  whether a vessel of the save on the disk is listed (default: its sit in SITUATIONS)
+#   REST_MAX_S             how long the craft may take to come to rest (default: SAVE_AGAIN_REST_MAX_S)
 #   check_log(checks, log, page)  claims on KSP.log beyond this mod on (optional)
 #   check_scene(checks, tables, page)   the claims on the scene (validate)
 #   saved_wanted(page)     the rows the save must hold, as tuples of SAVED_COLUMNS (default: CRAFT, vessel and parts)
@@ -396,7 +397,8 @@ def validate_save_again_main(cc, argv):
         cc.check_log(checks, log, page)
     rest = tables.get("Rest", [[]])[0]
     seconds = ksptest.number(rest[0]["seconds"]) if rest else None
-    checks.check("every craft comes to rest", seconds is not None and seconds <= SAVE_AGAIN_REST_MAX_S,
+    checks.check("every craft comes to rest", seconds is not None and
+                 seconds <= getattr(cc, "REST_MAX_S", SAVE_AGAIN_REST_MAX_S),
                  detail="%s s" % seconds)
     cc.check_scene(checks, tables, page)
     strip = (tables.get("This mod taken out", [[]])[0] or [{}])[0]
