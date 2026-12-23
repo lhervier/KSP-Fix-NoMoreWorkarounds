@@ -6,21 +6,13 @@ moves as it goes up and down.
 > **In KSP, a wheel lying alone on its side, on its tyre and its bracket, can hop on its own suspension without
 > end.**
 
-<table>
-<tr>
-<td width="50%"><img src="imgs/wheel-bouncing.gif" alt="A TR-2L lying alone on the runway with this fix turned off: it hops on its suspension, whose compression cycles"></td>
-<td width="50%"><img src="imgs/runway-fix.jpg" alt="The same with this fix: no compression, it went no higher than where it was loaded"></td>
-</tr>
-<tr>
-<td valign="top"><em>With this fix, <code>enabled = false</code> in the <code>SuspensionColliders</code> node.</em></td>
-<td valign="top"><em>With this fix and its default settings.</em></td>
-</tr>
-</table>
+<img src="imgs/wheel-bouncing.gif" width="640" alt="On stock: a TR-2L lying alone on the runway, hopping on its suspension, whose compression cycles">
 
-*KSP 1.12.5 played in French, KSP Community Fixes, KSP Diag - Suspension and KSP Diag - Landed Vessel: the save of
-[A lone wheel on the runway](checked/a-lone-wheel-on-the-runway.md) loaded, a TR-2L lying alone made the active
-vessel, the game left to run: 41 minutes on the left, 45 seconds on the right. The graph is its suspension's
-compression over the last 10 seconds.*
+*KSP 1.12.5 and KSP Community Fixes, without this mod, with the graph of
+[KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension) open below the wheel: a TR-2L of
+[A lone wheel on the runway](checking/lone-wheel.md), lying alone on its side, its springs set by hand (Spring Strength
+2, Damper Strength 0.35). Nothing touches it, and it hops by 2 cm, four times a second. The graph is its suspension's
+compression over the last 5 seconds.*
 
 The cause: the game draws a suspension by moving a part of the wheel's model, and the colliders under it move too,
 into the ground, where the physics engine pushes the whole part out (see [The culprits](#the-culprits)).
@@ -31,10 +23,10 @@ A wheel lying alone is a spare wheel set down by an engineer, or one dropped by 
 construction. One that hops never comes to rest: it keeps moving for as long as it lies there, its tyre leaving the
 ground again and again.
 
-The culprit is in the stock code, but the game's own spring hides it on a TR-2L: soft enough, the suspension settles,
-and the wheel rests on its tyre. [Fixed Tuning](../fixed-tuning/README.md) gives a wheel lying alone a stiffer
-spring, which keeps its suspension cycling on Kerbin: with Fixed Tuning and without this fix, the wheel hops for as
-long as it lies there. This fix is what lets Fixed Tuning set a wheel lying alone.
+On a TR-2L, the springs the game gives hide the culprit: the suspension settles, and the wheel rests on its tyre,
+trembling. Set by hand, stiffer and less damped, the same wheel hops on stock for as long as it lies there. So it does
+on the spring [Fixed Tuning](../fixed-tuning/README.md) gives a wheel lying alone, stiffer than the game's: this fix is
+what lets Fixed Tuning set one.
 
 ## The culprits
 
@@ -49,24 +41,10 @@ stock wheels and legs carry one.
 
 **→ Full chapter: [A suspension carries colliders with it](a-suspension-carries-colliders-with-it.md)**
 
-## Checking the culprit
-
-The case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-on stock, with this fix and this fix turned off, and with this fix. It was played with KSP's terrain detail on *High*
-(*Settings*, *Graphics*): loaded at another detail, its save puts the parts on a ground a little off.
-
-### A lone wheel on the runway
-
-Two TR-2L wheels lying alone on the runway, each made the active vessel in turn, read for 30 seconds by KSP Diag -
-Suspension and KSP Diag - Landed Vessel. With this fix turned off, the suspension cycles and the wheel hops, up to
-52 to 54 mm above where it was loaded. With this fix, it rests on its bracket and never goes up.
-
-**→ Full chapter: [A lone wheel on the runway](checked/a-lone-wheel-on-the-runway.md)**
-
 ## The fix
 
-When a wheel is set up, every collider under its suspension's transform is moved up to the transform's parent, where
-the suspension at its highest puts it. The drawing still moves with the suspension; the colliders stay still in their
+When a wheel is set up, every collider under its suspension's transform, but the tyre's, is moved up to the
+transform's parent, where the suspension at its highest puts it. The drawing still moves with the suspension; the colliders stay still in their
 part, and follow whatever moves the suspension's parent, a landing gear deploying. Held where the suspension is at its
 highest, a collider is never lower in its part than the stock game ever puts it: it touches the ground only where it
 already could.
@@ -93,6 +71,11 @@ foreach (Collider collider in pivot.GetComponentsInChildren<Collider>(true))
     {
         continue;
     }
+    Transform t = collider.transform;
+    if (tyres.Exists(tyre => t.IsChildOf(tyre)))
+    {
+        continue;
+    }
     ...
     t.SetParent(pivot.parent, true);
 }
@@ -104,10 +87,13 @@ now a child of the transform's parent, which VPP never moves.
 
 Some colliders are left where they are:
 
-- **the tyre's shell**, `collisionEnhancer`, which KSP takes for the bottom of the wheel: it must follow the tyre, or
-  it would stick out under it whenever the suspension compresses;
-- **the tyre the game swaps in when the wheel breaks** (`bustedwheel` on the RoveMax Model XL3, hidden while the wheel
-  is whole), for the same reason;
+- **the tyre's, whole or broken**: everything under the transform that spins (`wheelTransformName`, `WheelPivot` on
+  the TR-2L), under the two models the game swaps when the wheel breaks (`damagedTransformName`,
+  `undamagedTransformName`), and any `collisionEnhancer`, the shell KSP takes for the bottom of the wheel. It must
+  follow the tyre: held still, a whole tyre's shell would stick out under it whenever the suspension compresses, and a
+  broken wheel, which stands on its own collider, would sink. The models of the broken wheel alone do not tell it: with
+  [ReStock](https://github.com/PorktoberRevolution/ReStocked), the RoveMax Model M1 has its broken wheel's collider
+  outside them ([A rover with broken wheels](../../off-rails/wheel-clearance/non-regression/restock/broken-wheels.md));
 - **the colliders the game already switched off** (`suspensionColliderName`);
 - **a collider on the suspension's transform itself, or on an object that is also drawn**: moving it would freeze
   the drawing. The fix writes a warning for it in `KSP.log`.
@@ -125,21 +111,40 @@ The fix writes, once for each kind of part, the colliders it moved:
   the ground used to lose its landed state at every physics step; [Lifted Wheel Contact](../lifted-wheel-contact/README.md)
   fixes that.
 - **A wheel saved before this fix drops once, at its first load.** Saved lying on its side, it was held up by the
-  bracket the suspension moved: on the runway, it ends 41 to 42 mm lower than the save put it, on the Mun 79 to 82 mm
-  ([A lone wheel on the runway](checked/a-lone-wheel-on-the-runway.md)). Saved again, it loads where it is.
+  bracket the suspension moved: on the runway, it ends 41 to 42 mm lower than the save put it, on the Mun 79 to 82 mm.
+  Saved again, it loads where it is.
 - **The lower leg of the LT-05 is held where it is with the leg fully extended.** It no longer slides up into the leg
   as the leg compresses: a leg that touches something with its side, rather than with its foot, meets it with its
   lower leg where the fully extended leg has it.
 
 ## Checked
 
-The case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-on stock, with this fix and this fix turned off, and with this fix.
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, the wheels read at every
+other physics step.
 
-### A lone wheel on the runway
+- **A lone wheel on the runway**: two TR-2L wheels lying alone on the runway, one on the springs the game gives, one on
+  springs set by hand. On stock, the second hops by 23 to 26 mm, four times a second, without end; the first only
+  trembles, by 3 mm. With this mod, both lie still.
 
-Two TR-2L wheels lying alone on the runway, each read for 30 seconds, six times in each install: with this fix turned
-off, a top vertical speed of 342 to 345 mm/s, the wheel up to 52 to 54 mm above where it was loaded; with this fix,
-3.2 mm/s at most, never above it.
+  **→ Full chapter: [Checking the culprit: a lone wheel on the runway](checking/lone-wheel.md)**
 
-**→ Full chapter: [A lone wheel on the runway](checked/a-lone-wheel-on-the-runway.md)**
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Suspension Colliders](../../../ksp-auto-tests/wheels/suspension-colliders/README.md).
+
+## Non-regression tests
+
+What works without this fix still works with it.
+
+### Stock
+
+**A lone wheel on the Mun: checked on the Mun.** Two TR-2L wheels lying alone, at a sixth of Kerbin's gravity: with
+this mod, they stay within a millimetre of where they were saved, for a minute.
+
+**→ Full chapter: [A lone wheel on the Mun](non-regression/stock/lone-wheel-mun.md)**
+
+### ReStock
+
+**A rover with broken wheels: checked with ReStock.** The collider of a broken wheel is left to the tyre: a rover on
+four broken wheels rests as high with this mod as on stock.
+
+**→ Full chapter: [A rover with broken wheels](../../off-rails/wheel-clearance/non-regression/restock/broken-wheels.md)**

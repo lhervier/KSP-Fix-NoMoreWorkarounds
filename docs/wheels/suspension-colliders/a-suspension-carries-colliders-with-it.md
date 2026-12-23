@@ -61,10 +61,11 @@ which no force pays for. Then gravity brings the part back down, the suspension 
 then down again into the ground: the part gains, at every cycle of its suspension, the energy of a lift it was never
 given. A wheel lying on its side, its weight shared between its tyre and its bracket, hops on its own suspension.
 
-The bracket can only pump while the suspension cycles. On a TR-2L lying alone on its side, the game's own spring
-is soft enough that the suspension settles, half compressed, and the wheel rests on its tyre; the stiffer spring
-[Fixed Tuning](../fixed-tuning/README.md) gives a wheel lying alone keeps the suspension cycling on Kerbin, and the
-wheel never comes to rest ([A lone wheel on the runway](checked/a-lone-wheel-on-the-runway.md)).
+The bracket can only pump while the suspension cycles. On a TR-2L lying alone on its side, on the springs the game
+gives, the suspension settles half compressed, and the wheel only trembles on its tyre. Stiffer and less damped, it
+never settles: on stock, with *Spring Strength* 2 and *Damper Strength* 0.35 set by hand, the wheel hops by 2 to 3 cm
+without end ([A lone wheel on the runway](checking/lone-wheel.md)). The spring [Fixed Tuning](../fixed-tuning/README.md)
+gives a wheel lying alone, stiffer than the game's, does the same on Kerbin without this fix.
 
 ## The game knew it for a few parts
 
