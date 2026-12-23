@@ -152,8 +152,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 
         [McpTool("suspension_pieces_read",
             "Reads the Suspensions window as it shows the vessel being built or the active vessel: per piece (root first, " +
-            "each before its children), id, depth, name and where it comes from, separator, full and dry mass, the mass " +
-            "Full and Dry set for, the carried / carries-its-parent ticks, whether Full, Dry, Level are lit, by hand, " +
+            "each before its children), id, depth, name and where it comes from, separator, dry, current and " +
+            "full mass, the mass Dry, Current and Full set for, the carried / carries-its-parent ticks, whether they and " +
+            "Level are lit, by hand, " +
             "and per suspension its tick, spring, how it was set and its bar (state, percent).")]
         internal static object PiecesRead()
         {
@@ -165,8 +166,10 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             List<object> pieces = new List<object>();
             foreach (Piece piece in VesselPieces.Build(TuningChoices.Parts(), VesselName()))
             {
-                Dictionary<ModuleSuspensionTuning, float> predicted = PieceChoices.PredictedCompressions(piece);
-                Dictionary<ModuleSuspensionTuning, float> predictedEmpty = PieceChoices.PredictedCompressions(piece, false);
+                Dictionary<ModuleSuspensionTuning, float> predicted = PieceChoices.PredictedCompressions(piece,
+                    PieceChoices.BarMass);
+                Dictionary<ModuleSuspensionTuning, float> predictedEmpty = PieceChoices.PredictedCompressions(piece,
+                    MassKind.Dry);
                 List<object> legs = new List<object>();
                 foreach (ModuleSuspensionTuning t in piece.Suspensions)
                 {
@@ -202,15 +205,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     { "separator", piece.Separator != null ? piece.Separator.partInfo.title : "" },
                     { "separatorKind", piece.SeparatorKind.ToString() },
                     { "fullMass", System.Math.Round(piece.FullMass, 3) },
+                    { "currentMass", System.Math.Round(piece.CurrentMass, 3) },
                     { "dryMass", System.Math.Round(piece.DryMass, 3) },
-                    { "setForFull", System.Math.Round(PieceChoices.RefMass(piece, true), 3) },
-                    { "setForDry", System.Math.Round(PieceChoices.RefMass(piece, false), 3) },
+                    { "setForFull", System.Math.Round(PieceChoices.RefMass(piece, MassKind.Full), 3) },
+                    { "setForCurrent", System.Math.Round(PieceChoices.RefMass(piece, MassKind.Current), 3) },
+                    { "setForDry", System.Math.Round(PieceChoices.RefMass(piece, MassKind.Dry), 3) },
                     { "link", PieceChoices.LinkOf(piece).ToString() },
                     { "linkChoices", PieceChoices.LinkChoices(piece).ConvertAll(l => (object)l.ToString()) },
                     { "carried", PieceChoices.IsCarried(piece) },
                     { "carriesParent", PieceChoices.IsCarryingParent(piece) },
-                    { "fullLit", piece.HasSuspensions && PieceChoices.Holds(piece, true) },
-                    { "dryLit", piece.HasSuspensions && PieceChoices.Holds(piece, false) },
+                    { "fullLit", piece.HasSuspensions && PieceChoices.Holds(piece, MassKind.Full) },
+                    { "currentLit", piece.HasSuspensions && PieceChoices.Holds(piece, MassKind.Current) },
+                    { "dryLit", piece.HasSuspensions && PieceChoices.Holds(piece, MassKind.Dry) },
                     { "levelLit", piece.HasSuspensions && PieceChoices.HoldsLevel(piece) },
                     { "cannotLevel", piece.HasSuspensions ? PieceChoices.CannotLevel(piece) : null },
                     { "byHand", PieceChoices.ByHand(piece) },
@@ -232,8 +238,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 
         [McpTool("suspension_piece_set",
             "Does what a click in the Suspensions window does, on the piece of id pieceId (from suspension_pieces_read): " +
-            "action full, dry, level, spring (value: kN/m), onParent / apart / carriesParent (the link to its parent), " +
-            "tick (partId: the " +
+            "action dry, current, full, level, spring (value: kN/m), onParent / apart / carriesParent (the link to its " +
+            "parent), tick (partId: the " +
             "suspension's part, value: 1 or 0), all / none (ticks). Returns what was done, then the read of the pieces.")]
         internal static object PieceSet(double pieceId, string action, double value = 0, double partId = 0)
         {
@@ -250,8 +256,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             string result = "done";
             switch (action)
             {
-                case "full": PieceChoices.SetFor(piece, true); break;
-                case "dry": PieceChoices.SetFor(piece, false); break;
+                case "full": PieceChoices.SetFor(piece, MassKind.Full); break;
+                case "current": PieceChoices.SetFor(piece, MassKind.Current); break;
+                case "dry": PieceChoices.SetFor(piece, MassKind.Dry); break;
                 case "spring": PieceChoices.SetSpring(piece, (float)value); break;
                 case "level": result = PieceChoices.CannotLevel(piece) ?? PieceChoices.Level(piece) ?? "started"; break;
                 case "onParent": PieceChoices.SetLink(piece, Link.OnParent); break;

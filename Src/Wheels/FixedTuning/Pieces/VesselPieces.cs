@@ -209,6 +209,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             return mass;
         }
 
+        /// <summary>The mass of the resources <paramref name="p"/> holds with its tanks full, in t: Part.GetResourceMass
+        /// with the capacity of each instead of its amount.</summary>
+        internal static double FullResourceMass(Part p)
+        {
+            double mass = 0;
+            foreach (PartResource r in p.Resources)
+            {
+                mass += r.maxAmount * r.info.density;
+            }
+            return mass;
+        }
+
         /// <summary>Gathers the piece's suspensions and masses, and names it.</summary>
         private static void Finish(Piece piece, string vesselName)
         {
@@ -217,7 +229,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             {
                 float mass = MassOf(p);
                 piece.DryMass += mass;
-                piece.FullMass += mass + p.GetResourceMass();
+                piece.CurrentMass += mass + p.GetResourceMass();
+                piece.FullMass += mass + FullResourceMass(p);
             }
             Name(piece, vesselName);
         }

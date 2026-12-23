@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 {
@@ -93,6 +94,17 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             return vessel != null ? vessel.totalMass : 0;
         }
 
+        /// <summary>The mass <paramref name="parts"/> have together with their tanks full, in t.</summary>
+        private static double FullMass(List<Part> parts)
+        {
+            double mass = 0;
+            foreach (Part p in parts)
+            {
+                mass += VesselPieces.MassOf(p) + VesselPieces.FullResourceMass(p);
+            }
+            return mass;
+        }
+
         /// <summary>The centre of mass of the vessel being built, or of the active vessel; null when there is none.
         /// </summary>
         public static Vector3? VesselCentre()
@@ -144,9 +156,10 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         {
             Defaults();
             List<ModuleSuspensionTuning> all = FixedTuning.TuningsOf(parts);
-            List<FixedTuning.Prediction> predictions = FixedTuning.Predict(all, VesselMass(), null,
+            double mass = FullMass(parts);
+            List<FixedTuning.Prediction> predictions = FixedTuning.Predict(all, mass, null,
                 FixedTuning.SurfaceGravity(Body), Compression);
-            string what = $"default for {Body.bodyName}, {VesselMass():0.###} t over {predictions.Count}, shared equally";
+            string what = $"default for {Body.bodyName}, {mass:0.###} t over {predictions.Count}, shared equally";
             return Set(predictions, what, true, ModuleSuspensionTuning.HowFull);
         }
 

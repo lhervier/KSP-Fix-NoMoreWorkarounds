@@ -159,18 +159,18 @@ For each piece:
   it would bottom out. In flight, it is the compression measured: amber past three quarters of the travel, red on the
   end-stop, grey in the air; a folded leg shows, in grey and without a warning, what the editor predicts. The gear
   under a bar opens its part's window.
-- **Full** and **Dry** set the ticked suspensions for the piece's mass with its tanks full or empty, shared equally
-  among its suspensions, without the centre of mass, so that they sink to the compression aimed at. A button stays lit
-  while the ticked suspensions hold what it sets for the mass, the body, the compression and the damping ratio chosen
-  now.
+- **Dry**, **Current** and **Full** set the ticked suspensions for the piece's mass with its tanks empty, as they are
+  now, or full (whatever they hold now), shared equally among its suspensions, without the centre of mass, so that they
+  sink to the compression aimed at. A button stays lit while the ticked suspensions hold what it sets for the mass, the
+  body, the compression and the damping ratio chosen now.
 - **The spring slider** sets the ticked suspensions to one spring, from 0.05 to 2 times the one *Full* gives.
 - **Level on the ground**, in flight only, measures what each ticked wheel of a piece standing still on its legs
   carries, its centre of mass included, and sets each spring so that it sinks to the compression aimed at, in a few
   passes; the foot of the window tells how it went. It needs flat ground: the window warns on a slope or on uneven
   ground. The button stays lit while every ticked wheel on the ground still sinks close to the compression aimed at: a
   load taken on or off puts it out.
-- **Who carries whom**, for a piece under another: *on its parent*, its mass counts in its parent's *Full* and *Dry*
-  (the default for a piece without suspensions); *apart*, each is set for its own mass (the default for a piece with
+- **Who carries whom**, for a piece under another: *on its parent*, its mass counts in its parent's *Dry*, *Current* and
+  *Full* (the default for a piece without suspensions); *apart*, each is set for its own mass (the default for a piece with
   suspensions); *carries its parent*, the mass of its parent, and of what that parent carries, counts in its own
   setting, as for a landing stage that sets down what sits above it. Only the choices that make sense are shown. The
   choice changes the setting, not the load.
@@ -185,7 +185,7 @@ How to play with it, case by case: [the player's guide to springs](https://lherv
 
 With [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) installed, a script drives this window
 through tools: `suspension_pieces_read` reads it as it shows the pieces, and `suspension_piece_set` does what a click
-on a piece does (*Full*, *Dry*, *Level on the ground*, the spring, the link to its parent, the ticks).
+on a piece does (*Dry*, *Current*, *Full*, *Level on the ground*, the spring, the link to its parent, the ticks).
 `suspension_tuning_read` reads every suspension of the vessel; `suspension_tuning_level` levels them all; and
 `suspension_tuning_auto` sets them all for a body and a mass, the vessel's or a typed one, shared by the vessel's
 centre of mass or equally, a setting the window itself no longer offers. Each stays within the window's bounds (a

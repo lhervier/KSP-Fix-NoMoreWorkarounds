@@ -44,6 +44,13 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             return this;
         }
 
+        private ButtonController _current;
+        public PieceBodyController WithCurrentButton(ButtonController button)
+        {
+            this._current = button;
+            return this;
+        }
+
         private ButtonController _dry;
         public PieceBodyController WithDryButton(ButtonController button)
         {
@@ -121,6 +128,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         public void Start()
         {
             _full.OnClick.Add(OnFullClicked);
+            _current.OnClick.Add(OnCurrentClicked);
             _dry.OnClick.Add(OnDryClicked);
             if (_level != null)
             {
@@ -134,6 +142,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         public void OnDestroy()
         {
             _full.OnClick.Remove(OnFullClicked);
+            _current.OnClick.Remove(OnCurrentClicked);
             _dry.OnClick.Remove(OnDryClicked);
             if (_level != null)
             {
@@ -148,8 +157,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         // Methods bound to events
         // ============================================
 
-        private void OnFullClicked() => _viewModel.SetFor(_pieceId, true);
-        private void OnDryClicked() => _viewModel.SetFor(_pieceId, false);
+        private void OnFullClicked() => _viewModel.SetFor(_pieceId, MassKind.Full);
+        private void OnCurrentClicked() => _viewModel.SetFor(_pieceId, MassKind.Current);
+        private void OnDryClicked() => _viewModel.SetFor(_pieceId, MassKind.Dry);
         private void OnLevelClicked() => _viewModel.Level(_pieceId);
         private void OnAllClicked() => _viewModel.SetAllTicked(_pieceId, true);
         private void OnNoneClicked() => _viewModel.SetAllTicked(_pieceId, false);
@@ -179,18 +189,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 int ticked = PieceChoices.Ticked(piece).Count;
                 bool any = ticked > 0;
 
-                _full.SetLabel(ModLocalization.GetString("suspensions_full", Mass(PieceChoices.RefMass(piece, true))));
-                _dry.SetLabel(ModLocalization.GetString("suspensions_dry", Mass(PieceChoices.RefMass(piece, false))));
-                Light(_full, any && PieceChoices.Holds(piece, true));
-                Light(_dry, any && PieceChoices.Holds(piece, false));
-                _full.SetInteractable(any);
-                _dry.SetInteractable(any);
+                RefreshMassButton(_dry, "suspensions_dry", piece, MassKind.Dry, any);
+                RefreshMassButton(_current, "suspensions_current", piece, MassKind.Current, any);
+                RefreshMassButton(_full, "suspensions_full", piece, MassKind.Full, any);
                 if (_level != null)
                 {
                     Light(_level, PieceChoices.HoldsLevel(piece));
                     _level.SetInteractable(PieceChoices.CannotLevel(piece) == null);
                 }
-                _carries.gameObject.SetActive(CarriesAnything(piece));
+                bool carries = CarriesAnything(piece);
+                _carries.gameObject.SetActive(carries);
+                // Without Level (the editor) nor anything carried, their line would stand empty.
+                _carries.transform.parent.gameObject.SetActive(_level != null || carries);
 
                 float min, max, spring;
                 PieceChoices.SpringRange(piece, out min, out max);
@@ -208,9 +218,11 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 
                 _ticked.text = ModLocalization.GetString("suspensions_ticked", ticked, piece.Suspensions.Count);
 
-                Dictionary<ModuleSuspensionTuning, float> predicted = PieceChoices.PredictedCompressions(piece);
+                Dictionary<ModuleSuspensionTuning, float> predicted = PieceChoices.PredictedCompressions(piece,
+                    PieceChoices.BarMass);
                 Dictionary<ModuleSuspensionTuning, float> predictedEmpty = HighLogic.LoadedSceneIsEditor
-                    ? PieceChoices.PredictedCompressions(piece, false) : new Dictionary<ModuleSuspensionTuning, float>();
+                    ? PieceChoices.PredictedCompressions(piece, MassKind.Dry)
+                    : new Dictionary<ModuleSuspensionTuning, float>();
                 foreach (LegCellController cell in _cells)
                 {
                     if (cell == null || cell.Tuning == null)
@@ -256,6 +268,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         // ============================================
         // Internal helpers
         // ============================================
+
+        /// <summary>Writes on a button the mass it sets the piece for, and lights it while its setting holds.</summary>
+        private static void RefreshMassButton(ButtonController button, string key, Piece piece, MassKind kind, bool any)
+        {
+            button.SetLabel(ModLocalization.GetString(key, Mass(PieceChoices.RefMass(piece, kind))));
+            Light(button, any && PieceChoices.Holds(piece, kind));
+            button.SetInteractable(any);
+        }
 
         private static bool CarriesAnything(Piece piece)
         {

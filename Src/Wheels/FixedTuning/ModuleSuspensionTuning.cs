@@ -41,15 +41,16 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         public string tunedFor = "";
 
         /// <summary>
-        /// How the last setting was made, for the suspension window: for the full mass or the dry mass of its piece
-        /// (<see cref="HowFull"/>, <see cref="HowDry"/>), by levelling on the ground (<see cref="HowLevel"/>), with the
-        /// window's common slider (<see cref="HowSlider"/>), by hand in the part's window (<see cref="HowManual"/>); empty
-        /// before this field existed, or never set.
+        /// How the last setting was made, for the suspension window: for the full, current or dry mass of its piece
+        /// (<see cref="HowFull"/>, <see cref="HowCurrent"/>, <see cref="HowDry"/>), by levelling on the ground
+        /// (<see cref="HowLevel"/>), with the window's common slider (<see cref="HowSlider"/>), by hand in the part's window
+        /// (<see cref="HowManual"/>); empty before this field existed, or never set.
         /// </summary>
         [KSPField(isPersistant = true)]
         public string tunedHow = "";
 
         public const string HowFull = "full";
+        public const string HowCurrent = "current";
         public const string HowDry = "dry";
         public const string HowLevel = "level";
         public const string HowSlider = "slider";

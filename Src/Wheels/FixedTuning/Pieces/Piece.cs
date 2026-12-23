@@ -30,8 +30,11 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         /// <summary>The suspensions of the piece, in the order of its parts.</summary>
         public readonly List<ModuleSuspensionTuning> Suspensions = new List<ModuleSuspensionTuning>();
 
-        /// <summary>The mass of the piece, resources included, in t.</summary>
+        /// <summary>The mass of the piece with its tanks full, whatever they hold now, in t.</summary>
         public double FullMass;
+
+        /// <summary>The mass of the piece with the resources it holds now, in t.</summary>
+        public double CurrentMass;
 
         /// <summary>The mass of the piece without its resources, in t.</summary>
         public double DryMass;
@@ -67,6 +70,17 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         /// has nothing to set: listing it only crowds the window.
         /// </summary>
         public bool Shown => HoldsSuspensions || (Parent != null && Parent.HasSuspensions);
+    }
+
+    /// <summary>What the tanks are counted with in a mass.</summary>
+    internal enum MassKind
+    {
+        /// <summary>Empty.</summary>
+        Dry,
+        /// <summary>What they hold now.</summary>
+        Current,
+        /// <summary>All they can hold.</summary>
+        Full,
     }
 
     internal enum SeparatorKind

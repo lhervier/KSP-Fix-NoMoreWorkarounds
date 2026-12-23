@@ -295,7 +295,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 }
                 _link.SetSelected(PieceChoices.LinkOf(piece).ToString());
 
-                _mass.text = piece.FullMass.ToString("0.0", CultureInfo.InvariantCulture) + " t";
+                _mass.text = piece.CurrentMass.ToString("0.0", CultureInfo.InvariantCulture) + " t";
             }
             finally
             {

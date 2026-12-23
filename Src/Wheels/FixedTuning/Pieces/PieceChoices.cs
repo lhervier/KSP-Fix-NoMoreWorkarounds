@@ -9,8 +9,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
 {
     /// <summary>
     /// What the player ticked in the suspension window, per piece and per suspension, kept for the session, and what the
-    /// window does with it: the mass a piece is set for, Full, Dry, the common spring, the levelling, and the bar of each
-    /// suspension. The window's controllers only call these.
+    /// window does with it: the mass a piece is set for, Dry, Current, Full, the common spring, the levelling, and
+    /// the bar of each suspension. The window's controllers only call these.
     /// </summary>
     internal static class PieceChoices
     {
@@ -142,27 +142,28 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         // ================================================================
 
         /// <summary>
-        /// The mass <paramref name="piece"/> is set for, in t: its own, full or dry, plus that of each child it carries,
-        /// plus that of its parent (and what the parent carries) when it carries its parent.
+        /// The mass <paramref name="piece"/> is set for, in t: its own, of the kind asked, plus that of each child it
+        /// carries, plus that of its parent (and what the parent carries) when it carries its parent.
         /// </summary>
-        public static double RefMass(Piece piece, bool full)
+        public static double RefMass(Piece piece, MassKind kind)
         {
-            return RefMass(piece, full, null);
+            return RefMass(piece, kind, null);
         }
 
-        private static double RefMass(Piece piece, bool full, Piece from)
+        private static double RefMass(Piece piece, MassKind kind, Piece from)
         {
-            double mass = full ? piece.FullMass : piece.DryMass;
+            double mass = kind == MassKind.Full ? piece.FullMass
+                : kind == MassKind.Current ? piece.CurrentMass : piece.DryMass;
             foreach (Piece child in piece.Children)
             {
                 if (child != from && IsCarried(child))
                 {
-                    mass += RefMass(child, full, piece);
+                    mass += RefMass(child, kind, piece);
                 }
             }
             if (piece.Parent != null && piece.Parent != from && IsCarryingParent(piece))
             {
-                mass += RefMass(piece.Parent, full, piece);
+                mass += RefMass(piece.Parent, kind, piece);
             }
             return mass;
         }
@@ -179,22 +180,30 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         }
 
         /// <summary>
-        /// The setting each suspension of <paramref name="piece"/> gets for its full or dry mass: the mass shared equally
-        /// among all its suspensions, ticked or not, at the compression aimed at.
+        /// The setting each suspension of <paramref name="piece"/> gets for its mass of that kind: the mass shared
+        /// equally among all its suspensions, ticked or not, at the compression aimed at.
         /// </summary>
-        public static List<FixedTuning.Prediction> Predictions(Piece piece, bool full)
+        public static List<FixedTuning.Prediction> Predictions(Piece piece, MassKind kind)
         {
             TuningChoices.Defaults();
-            return FixedTuning.Predict(piece.Suspensions, RefMass(piece, full), null, Gravity(),
+            return FixedTuning.Predict(piece.Suspensions, RefMass(piece, kind), null, Gravity(),
                 TuningChoices.Compression);
         }
 
-        /// <summary>Sets the ticked suspensions of <paramref name="piece"/> for its full or dry mass.</summary>
-        public static void SetFor(Piece piece, bool full)
+        /// <summary>What a setting for a mass of that kind leaves in <see cref="ModuleSuspensionTuning.tunedHow"/>.
+        /// </summary>
+        private static string How(MassKind kind)
         {
-            string how = full ? ModuleSuspensionTuning.HowFull : ModuleSuspensionTuning.HowDry;
-            double mass = RefMass(piece, full);
-            List<FixedTuning.Prediction> predictions = Predictions(piece, full);
+            return kind == MassKind.Full ? ModuleSuspensionTuning.HowFull
+                : kind == MassKind.Current ? ModuleSuspensionTuning.HowCurrent : ModuleSuspensionTuning.HowDry;
+        }
+
+        /// <summary>Sets the ticked suspensions of <paramref name="piece"/> for its mass of that kind.</summary>
+        public static void SetFor(Piece piece, MassKind kind)
+        {
+            string how = How(kind);
+            double mass = RefMass(piece, kind);
+            List<FixedTuning.Prediction> predictions = Predictions(piece, kind);
             string what = $"{how} for {TuningChoices.Body.bodyName}, {mass:0.###} t over {predictions.Count}, " +
                 "shared equally";
             int set = 0;
@@ -211,14 +220,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         }
 
         /// <summary>
-        /// Whether the ticked suspensions of <paramref name="piece"/> all hold what Full (or Dry) sets them to now: for
-        /// the mass of now, and the body, compression and damping ratio chosen now (the spring a body gives is not
+        /// Whether the ticked suspensions of <paramref name="piece"/> all hold what Dry, Current or Full sets them to
+        /// now: for the mass of now, and the body, compression and damping ratio chosen now (the spring a body gives is not
         /// another's). The button stays lit while they do.
         /// </summary>
-        public static bool Holds(Piece piece, bool full)
+        public static bool Holds(Piece piece, MassKind kind)
         {
-            string how = full ? ModuleSuspensionTuning.HowFull : ModuleSuspensionTuning.HowDry;
-            List<FixedTuning.Prediction> predictions = Predictions(piece, full);
+            string how = How(kind);
+            List<FixedTuning.Prediction> predictions = Predictions(piece, kind);
             int held = 0;
             foreach (FixedTuning.Prediction p in predictions)
             {
@@ -279,7 +288,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         public static void SetSpring(Piece piece, float spring)
         {
             string what = $"with the window's slider, {spring:0.##} kN/m";
-            foreach (FixedTuning.Prediction p in Predictions(piece, true))
+            foreach (FixedTuning.Prediction p in Predictions(piece, MassKind.Full))
             {
                 if (IsTicked(p.Tuning))
                 {
@@ -315,7 +324,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         public static void SpringRange(Piece piece, out float min, out float max)
         {
             float full = 0f;
-            foreach (FixedTuning.Prediction p in Predictions(piece, true))
+            foreach (FixedTuning.Prediction p in Predictions(piece, MassKind.Full))
             {
                 full = Mathf.Max(full, p.Spring);
             }
@@ -384,7 +393,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
 
         /// <summary>
         /// The bar of suspension <paramref name="t"/> of <paramref name="piece"/>. In flight, a leg down shows what it
-        /// measures, in the air or on the ground; a folded leg, in grey, the compression predicted for its piece's full
+        /// measures, in the air or on the ground; a folded leg, in grey, the compression predicted for its piece's
         /// mass of now. In the editor, where the mass the piece lands with is not known, the band the leg would sink
         /// within, from its piece landing empty (<paramref name="predictedEmpty"/>) to landing full
         /// (<paramref name="predicted"/>), with what it carries, its mass shared equally among its legs, with the spring
@@ -428,12 +437,16 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
 
         /// <summary>
         /// The compression each suspension of <paramref name="piece"/> is predicted to sink to, for the bars: with its
-        /// full mass, or its dry mass when <paramref name="full"/> is false (with what it carries).
+        /// mass of that kind (with what it carries).
         /// </summary>
-        public static Dictionary<ModuleSuspensionTuning, float> PredictedCompressions(Piece piece, bool full = true)
+        public static Dictionary<ModuleSuspensionTuning, float> PredictedCompressions(Piece piece, MassKind kind)
         {
-            return FixedTuning.PredictedCompressions(piece.Suspensions, RefMass(piece, full), Gravity());
+            return FixedTuning.PredictedCompressions(piece.Suspensions, RefMass(piece, kind), Gravity());
         }
+
+        /// <summary>The mass the bars are predicted for: tanks full in the editor, the top of the band; as they are now
+        /// in flight, for a folded leg.</summary>
+        public static MassKind BarMass => HighLogic.LoadedSceneIsEditor ? MassKind.Full : MassKind.Current;
     }
 
     /// <summary>Who stands on whom between a piece and its parent.</summary>

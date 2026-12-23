@@ -159,12 +159,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
         // Actions
         // =========================================================
 
-        public void SetFor(uint pieceId, bool full)
+        public void SetFor(uint pieceId, MassKind kind)
         {
             Piece piece = Find(pieceId);
             if (piece != null)
             {
-                PieceChoices.SetFor(piece, full);
+                PieceChoices.SetFor(piece, kind);
             }
             Refresh();
         }

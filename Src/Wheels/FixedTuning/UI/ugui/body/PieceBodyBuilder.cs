@@ -13,8 +13,8 @@ using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles;
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 {
     /// <summary>
-    /// The body of a piece with suspensions: Full, Dry (and Level in flight) for its ticked suspensions, the common
-    /// spring, how many are ticked with All and None, a cell per suspension, and how they stand in symmetry.
+    /// The body of a piece with suspensions: Dry, Current, Full (and Level in flight) for its ticked suspensions, the
+    /// common spring, how many are ticked with All and None, a cell per suspension, and how they stand in symmetry.
     /// </summary>
     internal class PieceBodyBuilder : IUGUIBuilder<PieceBodyController>
     {
@@ -46,20 +46,24 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
 
-            // Set for: Full, Dry, Level.
+            // Set for: a mass, Dry, Current, Full; on a second line, Level and what the masses count.
             Transform setRow = Row(go.transform, "SetFor");
             Label(setRow, ModLocalization.GetString("suspensions_setFor"), SuspensionsPalette.LabelFontSize,
                 SuspensionsPalette.LabelColor, SuspensionsPalette.RowLabelWidth);
-            ButtonController full = TextButton(setRow, "Full", SuspensionsPalette.ButtonHeight, 11);
-            ButtonController dry = TextButton(setRow, "Dry", SuspensionsPalette.ButtonHeight, 11);
+            ButtonController dry = MassButton(setRow, "Dry", "suspensions_dryTip");
+            ButtonController current = MassButton(setRow, "Current", "suspensions_currentTip");
+            ButtonController full = MassButton(setRow, "Full", "suspensions_fullTip");
+            Transform levelRow = Row(go.transform, "SetForMore");
+            Label(levelRow, "", SuspensionsPalette.LabelFontSize, SuspensionsPalette.LabelColor,
+                SuspensionsPalette.RowLabelWidth);
             ButtonController level = null;
             if (HighLogic.LoadedSceneIsFlight)
             {
-                level = TextButton(setRow, "Level", SuspensionsPalette.ButtonHeight, 11);
+                level = TextButton(levelRow, "Level", SuspensionsPalette.ButtonHeight, 11);
                 level.SetLabel(ModLocalization.GetString("suspensions_level"));
                 Tooltips.Attach(level.gameObject, ModLocalization.GetString("suspensions_levelTip"));
             }
-            TextMeshProUGUI carries = Label(setRow, ModLocalization.GetString("suspensions_withWhatItCarries"),
+            TextMeshProUGUI carries = Label(levelRow, ModLocalization.GetString("suspensions_withWhatItCarries"),
                 SuspensionsPalette.SmallFontSize, SuspensionsPalette.SmallColor, -1f);
 
             // Spring: slider and value.
@@ -146,6 +150,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 .WithViewModel(_viewModel)
                 .WithPieceId(_piece != null ? _piece.Id : 0)
                 .WithFullButton(full)
+                .WithCurrentButton(current)
                 .WithDryButton(dry)
                 .WithLevelButton(level)
                 .WithCarriesLabel(carries)
@@ -270,6 +275,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 le.minWidth = le.preferredWidth = width;
             }
             return label;
+        }
+
+        /// <summary>A button that sets the piece for a mass, which the controller writes on it.</summary>
+        private static ButtonController MassButton(Transform parent, string name, string tipKey)
+        {
+            ButtonController button = TextButton(parent, name, SuspensionsPalette.ButtonHeight, 11);
+            Tooltips.Attach(button.gameObject, ModLocalization.GetString(tipKey));
+            return button;
         }
 
         private static ButtonController TextButton(Transform parent, string name, float height, int fontSize)
