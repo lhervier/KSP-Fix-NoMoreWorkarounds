@@ -143,7 +143,8 @@ def lean(row):
 
 def summary(data):
     """A trial: its samples, its seconds, the top speed, the highest the root part went above its lowest height so far,
-    the most the rover leaned and how far it leans at the end, its wheels on the ground and its parts at the end."""
+    its height at the start and at the end, the most the rover leaned and how far it leans at the end, its wheels on
+    the ground and its parts at the end."""
     rows = [dict(zip(data["columns"], r)) for r in data["rows"]]
     lowest, rise = math.inf, 0
     for r in rows:
@@ -152,7 +153,8 @@ def summary(data):
     leans = [a for a in map(lean, rows) if a is not None]
     last = rows[-1]
     return dict(samples=len(rows), seconds=last["time"] - rows[0]["time"], speed=max(r["speed"] for r in rows),
-                rise=rise, lean=max(leans), end=leans[-1], parts=last["parts"],
+                rise=rise, start=rows[0]["height"], height=last["height"], lean=max(leans), end=leans[-1],
+                parts=last["parts"],
                 wheels=sum(1 for n in range(len(WHEELS)) if last["wheel%d" % n] is True))
 
 
@@ -185,10 +187,12 @@ def extract_main(page):
         print("## %s\n" % save)
         print(ksptest.table(
             ["trial", "`KSP.log`: moved up", "raised by this mod", "wheels left out", "top speed", "rises by",
-             "leans at most", "leans at the end", "wheels on the ground at the end", "parts"],
+             "height at the start", "height at the end", "leans at most", "leans at the end",
+             "wheels on the ground at the end", "parts"],
             [[label, "%s m" % f.get("up"), "%s m" % f["raised"] if f.get("raised") else "no", f.get("left out"),
-              "%.2f m/s" % s["speed"], "%.2f m" % s["rise"], "%.1f°" % s["lean"], "%.1f°" % s["end"],
-              "%d of %d" % (s["wheels"], len(WHEELS)), "%d of %d" % (s["parts"], PARTS)]
+              "%.2f m/s" % s["speed"], "%.2f m" % s["rise"], "%.3f m" % s["start"], "%.3f m" % s["height"],
+              "%.1f°" % s["lean"], "%.1f°" % s["end"], "%d of %d" % (s["wheels"], len(WHEELS)),
+              "%d of %d" % (s["parts"], PARTS)]
              for title, label, s, f in read if title == save]))
         print()
     print("## Validation only\n\n### KSP.log\n")

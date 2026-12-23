@@ -4,10 +4,12 @@ Part of [No More Workarounds](../../../../../README.md#off-rails),
 [Wheel Clearance Fix](../../README.md#non-regression-tests): one non-regression test, with ReStock.
 
 **Status: set down at the same height, never thrown.** With one wheel broken or all four, KSP sets the rover down at
-the same height without this mod and with it, and this fix raises nothing.
+the same height without this mod and with it, and this fix raises nothing. On its four broken wheels, the rover comes
+to rest at the same height on both.
 
 *Why.* This fix sets a vessel down on its lowest tyre. A broken wheel has no tyre to stand on: counted all the same, it
-would leave the rover above the ground. This checks that broken wheels are left out.
+would leave the rover above the ground. This checks that broken wheels are left out, and that the rover then stands on
+them as it does without this mod.
 
 This mod is built on top of [KSP Community Fixes](https://github.com/KSPModdingLibs/KSPCommunityFixes), the base most
 players run, so this test is played in an install that has it: KSP 1.12.5 with Harmony, ModuleManager, KSP Community
@@ -39,15 +41,16 @@ The saves, loaded as they are by both installs:
 | | without this mod | with this mod |
 |---|---|---|
 | **One broken wheel** | | |
-| `KSP.log`: moved up by | 0.569 to 0.572 m | 0.569 m |
+| `KSP.log`: moved up by | 0.569 to 0.575 m | 0.569 m |
 | top speed over the ground | 0.13 m/s | 0.04 m/s |
 | rises by | 0.06 m | 0.01 m |
 | leans at the end | 1.4° | 0.8° |
 | **Four broken wheels** | | |
-| `KSP.log`: moved up by | 0.569 to 0.572 m | 0.569 m |
-| top speed over the ground | 0.13 m/s | 0.19 m/s |
-| height of the root part, at the start and at the end | 0.60 m, 0.52 m | 0.60 m, 0.40 m |
-| leans at the end | 2.5° | 7.6° |
+| `KSP.log`: moved up by | 0.569 to 0.575 m | 0.569 m |
+| top speed over the ground | 0.14 m/s | 0.17 m/s |
+| height of the root part, at the start | 0.60 m | 0.60 m |
+| height of the root part, at the end | 0.515 m | 0.514 to 0.515 m |
+| leans at the end | 2.5° | 2.5° |
 
 With this mod and `logLevel = Debug`, `KSP.log` says of each broken wheel, at each load:
 
@@ -58,10 +61,11 @@ With this mod and `logLevel = Debug`, `KSP.log` says of each broken wheel, at ea
 With one broken wheel, the rover is not thrown even without this mod: KSP takes the broken wheel as its lowest point,
 and sets the rover down high enough for the others.
 
-With four broken wheels, the rover sinks onto them on both installs, but 11 cm lower with this mod, leaning more. This
-fix has no part in it: both start from the same height. It comes from
-[Suspension Colliders](../../../../wheels/suspension-colliders/README.md), which holds the colliders of a suspension
-still in their part, and with ReStock also holds the one a broken RoveMax M1 wheel stands on.
+With four broken wheels, the rover sinks 9 cm onto them, and ends at the same height, leaning as much, on both
+installs. A broken wheel stands on a collider of its own, which must follow the wheel's suspension:
+[Suspension Colliders](../../../../wheels/suspension-colliders/README.md), which holds still the other colliders of a
+suspension, leaves it alone. ReStock's RoveMax M1 has that collider outside the model of its broken wheel: held still by
+mistake, it lets the rover sink 11 cm lower, to 0.40 m, leaning 7.6°. This test fails if that happens.
 
 ## Played by a script
 
