@@ -210,6 +210,10 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 livePoses = null;
                 liveServoPoses = null;
             }
+            // The postfix is done with the ports. Kept until the next docking, a port of a destroyed vessel would keep
+            // every vessel of its scene in memory, through the CommNet network.
+            dockerNode = null;
+            dockeeNode = null;
             DockingCamera.Forget();
             return __exception;
         }

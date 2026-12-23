@@ -161,6 +161,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.endstopslide
         {
             Probes.Clear();
             probes.Clear();
+            // Solve's working lists too: one part of a destroyed vessel left in them keeps every vessel of its scene in
+            // memory, through the CommNet network.
+            wheels.Clear();
+            contacts.Clear();
+            touching.Clear();
+            known.Clear();
         }
 
         /// <summary>
