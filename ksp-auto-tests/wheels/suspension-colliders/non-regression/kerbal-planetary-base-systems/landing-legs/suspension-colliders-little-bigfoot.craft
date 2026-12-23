@@ -1,0 +1,218 @@
+ship = suspension-colliders-little-bigfoot
+version = 1.12.5
+description = 
+type = SPH
+size = 2,2,2
+steamPublishedFileId = 0
+persistentId = 1234568
+rot = 0,0,0,0
+missionFlag = Squad/Flags/default
+vesselType = Probe
+PART
+{
+	part = fuelTankSmall_4290000001
+	partName = Part
+	persistentId = 4290000001
+	pos = 0,10,0
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = probeCoreOcto2.v2_4290000002
+	link = KKAOSS.Landing.Leg2.g_4290000010
+	link = KKAOSS.Landing.Leg2.g_4290000011
+	link = KKAOSS.Landing.Leg2.g_4290000012
+	link = KKAOSS.Landing.Leg2.g_4290000013
+}
+PART
+{
+	part = probeCoreOcto2.v2_4290000002
+	partName = Part
+	persistentId = 4290000002
+	pos = 0,10.62,0
+	attPos = 0,0,0
+	attPos0 = 0,0.62,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	srfN = srfAttach,fuelTankSmall_4290000001
+}
+PART
+{
+	part = KKAOSS.Landing.Leg2.g_4290000010
+	partName = Part
+	persistentId = 4290000010
+	pos = -0.85,9.55,0
+	attPos = 0,0,0
+	attPos0 = -0.85,-0.45,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	srfN = srfAttach,fuelTankSmall_4290000001
+	MODULE
+	{
+		name = ModuleWheelDeployment
+		isEnabled = True
+		stateDisplayString = Deployed
+		stateString = Deployed
+		stagingEnabled = True
+		position = 1
+	}
+}
+PART
+{
+	part = KKAOSS.Landing.Leg2.g_4290000011
+	partName = Part
+	persistentId = 4290000011
+	pos = -5.20475e-17,9.55,0.85
+	attPos = 0,0,0
+	attPos0 = -5.20475e-17,-0.45,0.85
+	rot = 0,0.707107,0,0.707107
+	attRot = 0,0,0,1
+	attRot0 = 0,0.707107,0,0.707107
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	srfN = srfAttach,fuelTankSmall_4290000001
+	MODULE
+	{
+		name = ModuleWheelDeployment
+		isEnabled = True
+		stateDisplayString = Deployed
+		stateString = Deployed
+		stagingEnabled = True
+		position = 1
+	}
+}
+PART
+{
+	part = KKAOSS.Landing.Leg2.g_4290000012
+	partName = Part
+	persistentId = 4290000012
+	pos = 0.85,9.55,1.04095e-16
+	attPos = 0,0,0
+	attPos0 = 0.85,-0.45,1.04095e-16
+	rot = 0,1,0,6.12323e-17
+	attRot = 0,0,0,1
+	attRot0 = 0,1,0,6.12323e-17
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	srfN = srfAttach,fuelTankSmall_4290000001
+	MODULE
+	{
+		name = ModuleWheelDeployment
+		isEnabled = True
+		stateDisplayString = Deployed
+		stateString = Deployed
+		stagingEnabled = True
+		position = 1
+	}
+}
+PART
+{
+	part = KKAOSS.Landing.Leg2.g_4290000013
+	partName = Part
+	persistentId = 4290000013
+	pos = 1.56142e-16,9.55,-0.85
+	attPos = 0,0,0
+	attPos0 = 1.56142e-16,-0.45,-0.85
+	rot = 0,0.707107,0,-0.707107
+	attRot = 0,0,0,1
+	attRot0 = 0,0.707107,0,-0.707107
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 1
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	srfN = srfAttach,fuelTankSmall_4290000001
+	MODULE
+	{
+		name = ModuleWheelDeployment
+		isEnabled = True
+		stateDisplayString = Deployed
+		stateString = Deployed
+		stagingEnabled = True
+		position = 1
+	}
+}

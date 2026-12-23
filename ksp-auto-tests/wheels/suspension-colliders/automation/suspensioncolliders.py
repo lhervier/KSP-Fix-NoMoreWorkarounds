@@ -3,7 +3,8 @@ saves, the two wheels sampled together, the tables and the claims.
 
 Two installs, one game: stock (without this mod) and fix (with it, as installed). Both play the sandbox game
 suspension-colliders. This mod is checked whole: no install turns one of its fixes off. The setup of a page only sets
-logLevel = Debug in its SuspensionColliders node, for KSP.log to tell the colliders it holds still on each wheel.
+logLevel = Debug in its SuspensionColliders node, for KSP.log to tell the colliders it holds still on each wheel. The page on Kerbal Planetary Base Systems has its own two,
+kpbs-stock and kpbs-fix, the same with that mod.
 
 Two saves, made on stock, and made again with this mod by _setup/: parts lying alone on the runway of the space centre,
 and others on the Mun. Two of them are TR-2L rover wheels, each a craft of its own, lying on its side. On the runway,
@@ -12,10 +13,12 @@ Damper Strength 0.35): the game does not offer them in the window of a wheel lyi
 the editor, or on the craft the wheel was taken off. This setting was written into the save. This mod hides those
 sliders, and sets the springs of every wheel itself.
 
-Two pages:
+Three pages:
 
     lone-wheel          checked: the wheels on the runway
     lone-wheel-mun      non-regression: the wheels on the Mun
+    landing-legs        non-regression, Kerbal Planetary Base Systems: a lander on each of its two landing legs, on the
+                        runway then on a slope; it launches its crafts, and has its functions at the end of this file
 
 What the scripts read (sample_members), for both wheels at once: the altitude and the vertical speed of the wheel, how
 far it leans, whether its tyre touches the ground, how deep its suspension is, its spring and its damper; and KSP.log,
@@ -42,8 +45,10 @@ import damperbounce  # noqa: E402
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 GROUP_FOLDER = os.path.dirname(AUTOMATION)
-INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt"}
-WITH_THIS_MOD = {"fix"}
+KPBS_STOCK, KPBS_FIX = "kpbs-stock", "kpbs-fix"
+INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt", KPBS_STOCK: "mods-kpbs-stock.txt",
+            KPBS_FIX: "mods-kpbs-fix.txt"}
+WITH_THIS_MOD = {"fix", KPBS_FIX}
 GAME = "suspension-colliders"
 NODE = "SuspensionColliders"
 
@@ -55,9 +60,14 @@ START = {page: "suspension-colliders-" + page for page in STEPS}
 SAVE_AGAIN = {page: START[page] + "-save-again" for page in STEPS}
 FOLDERS = {RUNWAY: os.path.join(GROUP_FOLDER, "checking", RUNWAY),
            MUN: os.path.join(GROUP_FOLDER, "non-regression", "stock", MUN)}
+LEGS = "landing-legs"
+LEGS_FOLDER = os.path.join(GROUP_FOLDER, "non-regression", "kerbal-planetary-base-systems", LEGS)
+LANDERS = {"Bigfoot": "suspension-colliders-bigfoot.craft", "Little Bigfoot": "suspension-colliders-little-bigfoot.craft"}
 PROVIDED = {GAME: [os.path.join(FOLDERS[page], START[page] + ".sfs.zip") for page in STEPS]}
-SAVES = {page: {install: [SAVE_AGAIN[page]] for install in INSTALLS} for page in STEPS}
-GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
+SAVES = {page: {install: [SAVE_AGAIN[page]] for install in ("stock", "fix")} for page in STEPS}
+SAVES[LEGS] = {KPBS_STOCK: [], KPBS_FIX: []}
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME,
+                      crafts={LEGS: [os.path.join(LEGS_FOLDER, craft) for craft in LANDERS.values()]})
 
 # The two wheels of each save, by the persistent id of their part (the same in the saves made again).
 WHEELS = {RUNWAY: [1982871194, 947798516], MUN: [2133485409, 1113795404]}
@@ -90,6 +100,8 @@ LOG = [("Suspension Colliders on", r"\[NMW/SuspensionColliders\] SuspensionColli
 def setup_page(description, page):
     """The setup of a page: GROUP.setup_page; then, on the install with this mod, logLevel = Debug in its node."""
     construction.setup_page(GROUP, description, page, NODE)
+    if "--list-installs" not in sys.argv[1:] and KPBS_FIX in sys.argv[1:]:
+        construction.set_log_level(ksptest.ksp_folder(), NODE)
 
 
 # --- Playing -----------------------------------------------------------------------------------------------------
@@ -271,3 +283,164 @@ def check_scene(checks, tables, page):
 def saved_wanted(page):
     """The two wheels."""
     return [("LANDED", "1")] * 2
+
+
+# --- The landing legs of Kerbal Planetary Base Systems -----------------------------------------------------------
+
+LAUNCHES = 2
+RUNWAY_PLACE, SLOPE = "runway", "slope"
+# A slope in the mountains west of the space centre: the lander leans 10 to 12 degrees on it.
+SLOPE_AT = dict(latitude=1.0, longitude=-78.0)
+LANDER_SETTLE_S, LANDER_SAMPLED_S = 5, 20
+LEGS_EACH, LANDER_PARTS = 4, 6
+KERBIN_RADIUS = 600000
+
+LANDER = [("alt", "altitude"), ("lat", "latitude"), ("lon", "longitude"), ("speed", "srf_velocity.magnitude"),
+          ("top", "transform.up"), ("up", "upAxis"), ("parts", "parts.Count")]
+# The collider of the foot hangs under the suspension's transform on stock; this mod moves it up to that transform's
+# parent: looked for from there, it is found on both.
+PAD = "suspensionTransform.parent.[UnityEngine.BoxCollider].0."
+HOLDER = PAD + "transform.parent.name"
+LEG = [PAD + m for m in ("name", "center", "size", "transform.position", "transform.right", "transform.up",
+                         "transform.forward", "transform.lossyScale")] + [
+    HOLDER, "wheel.currentState.grounded", "wheel.currentState.suspensionCompression",
+    "wheel.wheelCollider.springRate", "wheel.wheelCollider.visualHit.point"]
+
+LEGS_LOG = [("Suspension Colliders on", LOG[0][1]),
+            ("foot of the Bigfoot held still", r"\[NMW/SuspensionColliders\] .*Landing\.Leg\.g: PneumaCollider no longer moved"),
+            ("foot of the Little Bigfoot held still",
+             r"\[NMW/SuspensionColliders\] .*Landing\.Leg2\.g: footCollider no longer moved"),
+            ("exploded", r"Exploded!!")]
+
+
+def read_lander(ksp, craft, launch, place):
+    """Samples the lander on its legs, then reads each leg once; both go to the raw log."""
+    ksptest.wait(LANDER_SETTLE_S)
+    path = os.path.join(ksp, SAMPLES_FILE)
+    reads = [dict(type="FlightGlobals", member="ActiveVessel." + member, label=name) for name, member in LANDER]
+    ksptest.call("sample_members", reads=reads, every="physics", interval=5, seconds=LANDER_SAMPLED_S, frames=5000,
+                 path=path)
+    with open(path, encoding="utf-8") as f:
+        table = json.load(f)
+    os.remove(path)
+    of = {"craft": craft, "launch": launch, "place": place}
+    ksptest.entry("samples", dict(of, columns=table["columns"], rows=table["rows"]))
+    up = ksptest.call("get_member", type="FlightGlobals", member="upAxis")["value"]
+    parts = ksptest.call("list_parts", brief=True)
+    parts = parts["parts"] if isinstance(parts, dict) else parts
+    legs = [ksptest.call("get_member", type="ModuleWheelSuspension", match="part.persistentId=%s" % p["id"],
+                         members=LEG)["values"] for p in parts if "Landing" in p["name"]]
+    ksptest.entry("legs", dict(of, up=up, legs=legs))
+
+
+def run_legs_main(description):
+    """The main of run.py of landing-legs: each lander launched on the runway LAUNCHES times, read there, then set down
+    on the slope and read again."""
+    options = GROUP.run_arguments(description, LEGS).parse_args()
+    ksp = ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.section(LEGS)
+    for craft, path in LANDERS.items():
+        for launch in range(1, LAUNCHES + 1):
+            ksptest.call("open_game", folder=folder)
+            ksptest.read("launch_vessel", craft="VAB/" + path, site="Runway")
+            ksptest.hide_diag_windows()
+            ksptest.read("list_vessels", loaded=True)
+            read_lander(ksp, craft, launch, RUNWAY_PLACE)
+            ksptest.read("set_position", **SLOPE_AT)
+            read_lander(ksp, craft, launch, SLOPE)
+    ksptest.finish(options)
+
+
+def dot(a, b):
+    return sum(p * q for p, q in zip(a, b))
+
+
+def vector(v):
+    return [v["x"], v["y"], v["z"]] if isinstance(v, dict) else list(v)
+
+
+def pad_height(leg, up):
+    """The lowest corner of the box of a foot above the ground its wheel touches, in mm: its size and centre are in the
+    scale of its model."""
+    axes = [vector(leg[PAD + "transform." + k]) for k in ("right", "up", "forward")]
+    scale, centre, size = (vector(leg[PAD + k]) for k in ("transform.lossyScale", "center", "size"))
+    position = vector(leg[PAD + "transform.position"])
+    ground = vector(leg["wheel.wheelCollider.visualHit.point"])
+    height = dot([p - q for p, q in zip(position, ground)], up)
+    for axis, s, c, z in zip(axes, scale, centre, size):
+        height += s * c * dot(axis, up) - abs(s * z * dot(axis, up)) / 2
+    return height * 1000
+
+
+def extract_legs_main():
+    """The main of extract.py of landing-legs: argv is <raw log> <KSP.log>. The table the page shows, then a section it
+    does not show."""
+    raw, log = sys.argv[1:3]
+    entries = [e for _, es in ksptest.parse_log(raw) for e in es]
+    legs = {(d["craft"], d["launch"], d["place"]): d for d in (e["data"] for e in entries if e["source"] == "legs")}
+    rows, counts = [], []
+    for data in (e["data"] for e in entries if e["source"] == "samples"):
+        key = (data["craft"], data["launch"], data["place"])
+        r = [dict(zip(data["columns"], row)) for row in data["rows"]]
+        a, b = r[0], r[-1]
+        north = math.radians(b["lat"] - a["lat"]) * KERBIN_RADIUS
+        east = math.radians(b["lon"] - a["lon"]) * KERBIN_RADIUS * math.cos(math.radians(a["lat"]))
+        heights = [x["alt"] for x in r]
+        read, up = legs[key]["legs"], vector(legs[key]["up"])
+        pads = [pad_height(leg, up) for leg in read]
+        springs = [leg["wheel.wheelCollider.springRate"] for leg in read]
+        depth = [leg["wheel.currentState.suspensionCompression"] for leg in read]
+        lean = math.degrees(math.acos(max(-1.0, min(1.0, dot(vector(b["top"]), vector(b["up"]))))))
+        rows.append([key[0], key[1], key[2], "%.3f m" % b["alt"], "%.1f mm" % (math.hypot(north, east) * 1000),
+                     "%.1f mm" % ((max(heights) - min(heights)) * 1000), "%.1f°" % lean,
+                     sum(1 for leg in read if leg["wheel.currentState.grounded"] is True),
+                     "%.1f to %.1f kN/m" % (min(springs), max(springs)), "%.2f to %.2f" % (min(depth), max(depth)),
+                     "%.0f to %.0f mm" % (min(pads), max(pads)), ", ".join(sorted({leg[HOLDER] for leg in read}))])
+        counts.append([key[0], key[1], key[2], "%.1f" % (b["time"] - a["time"]), b["parts"], len(read)])
+    print("## The landers\n")
+    print(ksptest.table(["lander", "launch", "place", "altitude", "drifts by", "goes up and down by", "leans",
+                         "legs on the ground", "springs", "compression", "foot collider above the ground",
+                         "foot collider under"], rows))
+    print("\n## Validation only\n\n### KSP.log\n")
+    print(ksptest.table(["line", "count"], [[n, len(ksptest.log_lines(log, p))] for n, p in LEGS_LOG]))
+    print("\n### Samples\n")
+    print(ksptest.table(["lander", "launch", "place", "seconds", "parts", "legs"], counts))
+
+
+# On stock a lander creeps, by 1 to 3 mm/s: another fault (Wheel Creep). It stands all the same.
+STANDS_DRIFT_MM, STILL_DRIFT_MM, STILL_HOP_MM = 200, 2, 1
+
+
+def validate_legs_main(description):
+    """The main of validate.py of landing-legs: argv is <Markdown of extract.py> --install <install>."""
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("markdown", help="what extract.py wrote")
+    parser.add_argument("--install", required=True, choices=[KPBS_STOCK, KPBS_FIX])
+    options = parser.parse_args()
+    tables = read_markdown(options.markdown)
+    checks, fixed = ksptest.Checks(), options.install in WITH_THIS_MOD
+    log = {r["line"]: ksptest.number(r["count"]) for r in tables.get("KSP.log", [[]])[0]}
+    checks.check("KSP.log: Suspension Colliders on %d time(s)" % fixed, log.get("Suspension Colliders on") == fixed,
+                 fix=fixed, detail="%s" % log.get("Suspension Colliders on"))
+    checks.check("KSP.log: nothing exploded", log.get("exploded") == 0, detail="%s" % log.get("exploded"))
+    rows, sampled = tables.get("The landers", [[]])[0], tables.get("Samples", [[]])[0]
+    wanted = len(LANDERS) * LAUNCHES * 2
+    checks.check("%d readings of %d s, every part there" % (wanted, LANDER_SAMPLED_S), len(sampled) == wanted and all(
+        (ksptest.number(r["seconds"]) or 0) >= LANDER_SAMPLED_S * 0.8 and r["parts"] == str(LANDER_PARTS)
+        and r["legs"] == str(LEGS_EACH) for r in sampled), detail=", ".join("%s s" % r["seconds"] for r in sampled))
+    every(checks, "all four legs on the ground", rows, "legs on the ground", lambda v: v == LEGS_EACH)
+    every(checks, "the lander stands where it was set down: it drifts by less than %d mm" % STANDS_DRIFT_MM, rows,
+          "drifts by", lambda v: v < STANDS_DRIFT_MM)
+    every(checks, "it stands up: it leans less than 20°", rows, "leans", lambda v: v < 20)
+    every(checks, "the collider of no foot touches the ground", rows, "foot collider above the ground", lambda v: v > 0)
+    if fixed:
+        for leg in LANDERS:
+            count = log.get("foot of the %s held still" % leg) or 0
+            checks.check("KSP.log: the foot of the %s held still on every leg" % leg, count >= LEGS_EACH * LAUNCHES,
+                         fix=True, detail="%d" % count)
+        every(checks, "the lander lies still: it drifts by less than %g mm" % STILL_DRIFT_MM, rows, "drifts by",
+              lambda v: v < STILL_DRIFT_MM, fix=True)
+        every(checks, "it goes up and down by less than %g mm" % STILL_HOP_MM, rows, "goes up and down by",
+              lambda v: v < STILL_HOP_MM, fix=True)
+    checks.exit()

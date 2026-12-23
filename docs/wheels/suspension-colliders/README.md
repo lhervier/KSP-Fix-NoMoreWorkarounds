@@ -142,6 +142,14 @@ this mod, they stay within a millimetre of where they were saved, for a minute.
 
 **→ Full chapter: [A lone wheel on the Mun](non-regression/stock/lone-wheel-mun.md)**
 
+### Kerbal Planetary Base Systems
+
+**Landing legs: checked on Kerbin.** The collider of the feet of its two landing legs is held still by this fix, and never
+touched the ground on stock either: a lander stands on them with this mod as it does on stock, on the runway and on a
+slope, and lies still.
+
+**→ Full chapter: [Kerbal Planetary Base Systems: landing legs](non-regression/kerbal-planetary-base-systems/landing-legs.md)**
+
 ### ReStock
 
 **A rover with broken wheels: checked with ReStock.** The collider of a broken wheel is left to the tyre: a rover on

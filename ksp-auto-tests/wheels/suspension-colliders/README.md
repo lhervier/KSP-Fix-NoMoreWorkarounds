@@ -11,7 +11,8 @@ The pages are played by the scripts of [`automation/`](automation), on the model
 1) and saves each again with this mod (steps 2 and 3, `run-/extract-/validate-save-again.py`); `automation/lone-wheel/`
 and `automation/lone-wheel-mun/` each hold `setup.py`, `run.py`, `extract.py` and `validate.py`, and
 `suspensioncolliders.py` what they share. Two installs: `stock` and `fix` (`automation/mods-*.txt`). The pages tell how
-to run them.
+to run them. `automation/landing-legs/`, on the same model, launches two crafts that step 1 puts into the game, in two
+installs of its own, `kpbs-stock` and `kpbs-fix`.
 
 The scripts read both wheels together (`sample_members` of
 [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer)): their height, their vertical speed, their lean,
@@ -43,3 +44,11 @@ into them taken out, and keep the setting of every suspension.
 - the save made again with this mod, `suspension-colliders-lone-wheel-mun-save-again.sfs.zip`, and the run that made it,
   `save-again` (`.txt`, `.log.gz`);
 - the runs: `lone-wheel-mun-stock`, `lone-wheel-mun-fix` (`.txt`, `.log.gz`).
+
+## With Kerbal Planetary Base Systems
+
+[Kerbal Planetary Base Systems: landing legs](../../../docs/wheels/suspension-colliders/non-regression/kerbal-planetary-base-systems/landing-legs.md).
+In [`non-regression/kerbal-planetary-base-systems/landing-legs/`](non-regression/kerbal-planetary-base-systems/landing-legs):
+
+- the two landers, `suspension-colliders-bigfoot.craft` and `suspension-colliders-little-bigfoot.craft`;
+- the runs: `landing-legs-kpbs-stock`, `landing-legs-kpbs-fix` (`.txt`, `.log.gz`).
