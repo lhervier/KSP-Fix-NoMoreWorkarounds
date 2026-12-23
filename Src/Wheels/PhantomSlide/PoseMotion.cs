@@ -1,6 +1,6 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using HarmonyLib;
 using UnityEngine;
 using VehiclePhysics;
@@ -57,7 +57,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.phantomslide
             public Quaternion lastRotation;
         }
 
-        private static readonly ConditionalWeakTable<Rigidbody, Pose> poses = new ConditionalWeakTable<Rigidbody, Pose>();
+        private static readonly Dictionary<Rigidbody, Pose> poses = new Dictionary<Rigidbody, Pose>();
 
         // Floating origin shifts seen: a pose taken before a shift is not compared with one taken after.
         private static int shifts;
@@ -81,6 +81,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.phantomslide
             harmony.Patch(GetTangentVelocity,
                 prefix: new HarmonyMethod(typeof(PoseMotion), nameof(GetTangentVelocityPrefix)));
             GameEvents.onFloatingOriginShift.Add((a, b) => shifts++);
+            GameEvents.onGameSceneLoadRequested.Add(scene => poses.Clear());
         }
 
         /// <summary>
@@ -126,7 +127,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.phantomslide
             out Vector3 angularVelocity)
         {
             velocity = angularVelocity = Vector3.zero;
-            Pose pose = poses.GetOrCreateValue(body);
+            Pose pose;
+            if (!poses.TryGetValue(body, out pose))
+            {
+                pose = new Pose();
+                poses.Add(body, pose);
+            }
             float now = Time.fixedTime;
             if (pose.time != now)
             {

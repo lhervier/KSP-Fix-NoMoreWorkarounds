@@ -1,6 +1,6 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using HarmonyLib;
 using UnityEngine;
 using VehiclePhysics;
@@ -75,8 +75,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
             AccessTools.DeclaredMethod(typeof(VehicleBase), "CalculateLocalFrame");
         private static readonly MethodInfo ApplyTireForce =
             AccessTools.DeclaredMethod(typeof(VehicleBase), "ApplyTireForce");
-        private static readonly ConditionalWeakTable<VehicleBase.WheelState, Anchor> anchors =
-            new ConditionalWeakTable<VehicleBase.WheelState, Anchor>();
+        private static readonly Dictionary<VehicleBase.WheelState, Anchor> anchors =
+            new Dictionary<VehicleBase.WheelState, Anchor>();
 
         /// <summary>One wheel's anchor, and what it asked of the tyre at the current step.</summary>
         private class Anchor
@@ -117,6 +117,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
                 postfix: new HarmonyMethod(typeof(TyreStaticGrip), nameof(CalculateLocalFramePostfix)));
             harmony.Patch(ApplyTireForce,
                 prefix: new HarmonyMethod(typeof(TyreStaticGrip), nameof(ApplyTireForcePrefix)));
+            GameEvents.onGameSceneLoadRequested.Add(scene => anchors.Clear());
         }
 
         /// <summary>
@@ -130,7 +131,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.wheelcreep
             {
                 return;
             }
-            Anchor anchor = anchors.GetOrCreateValue(wheel);
+            Anchor anchor;
+            if (!anchors.TryGetValue(wheel, out anchor))
+            {
+                anchor = new Anchor();
+                anchors.Add(wheel, anchor);
+            }
             anchor.gain = 0f;
             anchor.force = Vector2.zero;
             anchor.fade = 0f;

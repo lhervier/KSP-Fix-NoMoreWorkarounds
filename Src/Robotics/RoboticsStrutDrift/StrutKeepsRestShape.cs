@@ -40,12 +40,11 @@ namespace com.github.lhervier.ksp.nmw.robotics.roboticsstrutdrift
             public Quaternion Rotation;
         }
 
-        // Rest shapes read from the save, then the one each live strut's joint was built on. Weak keys: a strut
-        // that is destroyed takes its entry with it.
-        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<CompoundPart, RestShape> Loaded =
-            new System.Runtime.CompilerServices.ConditionalWeakTable<CompoundPart, RestShape>();
-        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<CompoundPart, RestShape> Built =
-            new System.Runtime.CompilerServices.ConditionalWeakTable<CompoundPart, RestShape>();
+        // Rest shapes read from the save, then the one each live strut's joint was built on. A strut leaves them when it
+        // is destroyed: it would keep its vessel in memory, and every vessel of its scene with it. A
+        // ConditionalWeakTable would not do: its keys are not weak in the Mono of KSP.
+        private static readonly Dictionary<CompoundPart, RestShape> Loaded = new Dictionary<CompoundPart, RestShape>();
+        private static readonly Dictionary<CompoundPart, RestShape> Built = new Dictionary<CompoundPart, RestShape>();
 
         private static readonly MethodInfo OnLoad =
             AccessTools.DeclaredMethod(typeof(CompoundPart), nameof(CompoundPart.OnLoad), new[] { typeof(ConfigNode) });
@@ -75,6 +74,20 @@ namespace com.github.lhervier.ksp.nmw.robotics.roboticsstrutdrift
             harmony.Patch(OnTargetSet,
                 prefix: new HarmonyMethod(typeof(StrutKeepsRestShape), nameof(OnTargetSetPrefix)),
                 postfix: new HarmonyMethod(typeof(StrutKeepsRestShape), nameof(OnTargetSetPostfix)));
+            // Not at the scene change: a strut can still be saved between the request and its destruction.
+            GameEvents.onPartDestroyed.Add(part => Forget(part as CompoundPart));
+        }
+
+        /// <summary>Forgets the rest shapes of a strut that is being destroyed; nothing for null.</summary>
+        private static void Forget(CompoundPart strut)
+        {
+            // The reference, not Unity's ==, which may already take a part being destroyed for null.
+            if (ReferenceEquals(strut, null))
+            {
+                return;
+            }
+            Loaded.Remove(strut);
+            Built.Remove(strut);
         }
 
         /// <summary>Reads the rest shape the strut was saved with, if any.</summary>
@@ -93,8 +106,7 @@ namespace com.github.lhervier.ksp.nmw.robotics.roboticsstrutdrift
                     Position = KSPUtil.ParseVector3(node.GetValue(PositionKey)),
                     Rotation = KSPUtil.ParseQuaternion(node.GetValue(RotationKey))
                 };
-                Loaded.Remove(__instance);
-                Loaded.Add(__instance, shape);
+                Loaded[__instance] = shape;
             }
             catch (Exception e)
             {
@@ -192,8 +204,7 @@ namespace com.github.lhervier.ksp.nmw.robotics.roboticsstrutdrift
                     Position = Quaternion.Inverse(r.rotation) * (t.position - r.position),
                     Rotation = Quaternion.Inverse(r.rotation) * t.rotation
                 };
-                Built.Remove(strut);
-                Built.Add(strut, shape);
+                Built[strut] = shape;
             }
             finally
             {

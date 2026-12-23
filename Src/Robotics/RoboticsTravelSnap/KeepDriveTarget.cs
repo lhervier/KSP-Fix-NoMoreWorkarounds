@@ -1,6 +1,6 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using Expansions.Serenity;
 using HarmonyLib;
 using UnityEngine;
@@ -24,8 +24,7 @@ namespace com.github.lhervier.ksp.nmw.robotics.roboticstravelsnap
         private const string Key = "driveTarget";
 
         /// <summary>The intermediate target read from the save, per servo, until the servo starts.</summary>
-        private static readonly ConditionalWeakTable<BaseServo, StrongBox<float>> Loaded =
-            new ConditionalWeakTable<BaseServo, StrongBox<float>>();
+        private static readonly Dictionary<BaseServo, float> Loaded = new Dictionary<BaseServo, float>();
 
         /// <summary>Patches the save, load and start of every servo, and the physics step of the three that move
         /// through an intermediate target.</summary>
@@ -41,6 +40,8 @@ namespace com.github.lhervier.ksp.nmw.robotics.roboticstravelsnap
             {
                 Patch(harmony, type, "OnFixedUpdate", nameof(OnFixedUpdatePrefix), nameof(OnFixedUpdatePostfix));
             }
+            // A servo destroyed before it started would stay, and keep the vessels of its scene in memory.
+            GameEvents.onGameSceneLoadRequested.Add(scene => Loaded.Clear());
         }
 
         /// <summary>Patches the method <paramref name="name"/> declared by <paramref name="type"/>.</summary>
@@ -123,8 +124,7 @@ namespace com.github.lhervier.ksp.nmw.robotics.roboticstravelsnap
             {
                 return;
             }
-            Loaded.Remove(__instance);
-            Loaded.Add(__instance, new StrongBox<float>(value));
+            Loaded[__instance] = value;
         }
 
         /// <summary>
@@ -133,7 +133,7 @@ namespace com.github.lhervier.ksp.nmw.robotics.roboticstravelsnap
         /// </summary>
         private static void OnStartBeforePartAttachJointPostfix(BaseServo __instance)
         {
-            StrongBox<float> saved;
+            float saved;
             if (!HighLogic.LoadedSceneIsFlight || !Loaded.TryGetValue(__instance, out saved))
             {
                 return;
@@ -145,11 +145,11 @@ namespace com.github.lhervier.ksp.nmw.robotics.roboticstravelsnap
             }
             float before;
             TryGet(__instance, out before);
-            if (TrySet(__instance, saved.Value) && Log.IsDebugEnabled)
+            if (TrySet(__instance, saved) && Log.IsDebugEnabled)
             {
                 Part part = __instance.part;
                 Log.Debug($"{part.partInfo?.name} ({part.persistentId}) of {part.vessel?.vesselName}: intermediate " +
-                    $"target {before:0.####} given back its saved {saved.Value:0.####}");
+                    $"target {before:0.####} given back its saved {saved:0.####}");
             }
         }
 

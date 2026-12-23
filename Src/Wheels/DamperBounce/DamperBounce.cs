@@ -72,8 +72,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.damperbounce
             harmony.Patch(SuspensionSpringUpdate,
                 postfix: new HarmonyMethod(typeof(DamperBounce), nameof(SuspensionSpringUpdatePostfix)));
             harmony.Patch(FixedUpdate, postfix: new HarmonyMethod(typeof(DamperBounce), nameof(FixedUpdatePostfix)));
-            // The set holds no suspension of a scene that is gone.
-            GameEvents.onGameSceneLoadRequested.Add(scene => limited.Clear());
+            // Nothing of a scene that is gone is kept: one vessel would hold all those of its scene in memory.
+            GameEvents.onGameSceneLoadRequested.Add(scene =>
+            {
+                limited.Clear();
+                counts.Clear();
+            });
         }
 
         /// <summary>

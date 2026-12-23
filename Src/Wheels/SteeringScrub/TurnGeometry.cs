@@ -61,6 +61,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.steeringscrub
             }
             harmony.Patch(UpdateSteering,
                 postfix: new HarmonyMethod(typeof(TurnGeometry), nameof(UpdateSteeringPostfix)));
+            GameEvents.onGameSceneLoadRequested.Add(scene => turns.Clear());
         }
 
         /// <summary>
