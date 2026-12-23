@@ -166,7 +166,7 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
    </svg>
    <div class="card pane" id="card" aria-live="polite"></div>
    <figure class="shot tall" id="win">
-    <img src="{{img:arbre.jpg}}" alt="{{t:chapitre-4.alt_1}}" width="460" height="1009">
+    <img src="{{img:arbre.jpg}}" alt="{{t:chapitre-4.alt_1}}" width="460" height="1055">
     <span class="zone" id="zone"></span>
    </figure>
   </div>
@@ -225,9 +225,9 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
 const T={{json:chapitre-4.js}},LOC={{json:common.locale}},F=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 const $=id=>document.getElementById(id);
 const P=[
- {t:T.p1t,top:6.4,h:27.9,b:T.p1b,d:T.p1d},
- {t:T.p2t,top:35.6,h:29.5,b:T.p2b,d:T.p2d},
- {t:T.p3t,top:65.8,h:30,b:T.p3b,d:T.p3d}];
+ {t:T.p1t,top:6.3,h:27.9,b:T.p1b,d:T.p1d},
+ {t:T.p2t,top:34.7,h:31.3,b:T.p2b,d:T.p2d},
+ {t:T.p3t,top:66.5,h:29.4,b:T.p3b,d:T.p3d}];
 let cur=0;
 const show=i=>{cur=i;const p=P[i];
  $('card').innerHTML=`<p class="kick" style="margin:0">${F(T.piece,{i:i+1})}</p><h3>${p.t}</h3><p class="tag">${p.b}</p><p>${p.d}</p>`;
