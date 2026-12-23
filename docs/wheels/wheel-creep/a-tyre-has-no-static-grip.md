@@ -28,15 +28,18 @@ or off, where the slightest steady slide ends up showing.
 
 ## What you see
 
+Parked across a slope, brakes on, a light rover slowly turns on itself, and does not stop: its tyres give way a little
+at every physics step.
+
+![A trike parked across a slope on Eve, brakes on, turning on itself for an hour](imgs/trike-turning.gif)
+
+*KSP 1.12.5, KSP Community Fixes, this mod with `enabled = false` in its `WheelCreep` node: a rover of about 200 kg on
+three wheels, parked across a slope on Eve, brakes on, nothing touched, a screenshot every 15 s for an hour, played
+360 times faster; the heading on the navball, circled in red, goes from 071° to 055°
+([the page of this case](checking/parked-trike.md)).*
+
 Brakes off, wheels straight, a rover rolling in a hollow climbs the other side, stops, and rolls back. As it stops, it
 pivots on itself, by about a degree a second, while its centre has almost no speed left.
-
-![The rover of Eve, brakes released in its hollow](imgs/rover-eve.gif)
-
-*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide,
-without this fix, Phantom Slide nor Tyre Lag: the rover of 10 t of the save
-[diag/WheelCreepRoverEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepRoverEve.sfs), brakes released at the
-bottom of its hollow. The camera follows the rover, seen from above, without turning with it.*
 
 Measured on Eve, on a rover of 10 t: 8.6° in 25 s, 2.1° of them during the two seconds it goes through rest (4 cm/s
 at the lowest). Then, rolling at 1.5 m/s, it only turns by 0.015° a second. A natural turn is all the faster as the
@@ -125,7 +128,10 @@ the hollow.
 
 ![The rover of Eve, brakes released in its hollow, with this fix](imgs/rover-eve-modded.gif)
 
-*As above, with this fix, Phantom Slide and Tyre Lag: the same save, brakes released at the bottom of the hollow, same camera.*
+*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide,
+with this fix, Phantom Slide and Tyre Lag: the rover of 10 t of the save
+[diag/WheelCreepRoverEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepRoverEve.sfs), brakes released at the
+bottom of its hollow. The camera follows the rover, seen from above, without turning with it.*
 
 Parked brakes on, Parking Brake released, the heavy rovers no longer move at all: in a minute, the one of Eve still
 turned by 0.12° with Phantom Slide alone, it no longer turns; the one of the Mun drifts at 0.0004 mm/s

@@ -1,0 +1,3 @@
+# The mods of the pages of Wheel Creep with this mod, this fix turned off: those of fix; the setup of a page then sets
+# enabled = false in the WheelCreep node of this mod's settings.cfg (wheelcreep.py).
+include mods-fix.txt

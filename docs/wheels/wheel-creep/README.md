@@ -6,27 +6,22 @@ ground.
 > **In KSP, a rover standing on its wheels never quite stands still.** Parked across a slope with its brakes on, it
 > slowly turns on itself, and coming to rest with its brakes off, it pivots as it stops.
 
-![A rover released in a hollow on Eve](imgs/rover-eve.gif)
+![A trike parked across a slope on Eve, brakes on, turning on itself for an hour](imgs/trike-turning.gif)
 
-*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide,
-without this fix, [Phantom Slide](../phantom-slide/README.md) nor [Tyre Lag](../tyre-lag/README.md): a rover of 10 t
-on six TR-2L wheels, brakes released in a hollow on Eve
-([how](a-tyre-has-no-static-grip.md#what-you-see)).*
+*KSP 1.12.5, KSP Community Fixes, this mod with `enabled = false` in its `WheelCreep` node: a rover of about 200 kg on
+three wheels, parked across a slope on Eve, brakes on, nothing touched, a screenshot every 15 s for an hour, played
+360 times faster; the heading on the navball, circled in red, goes from 071° to 055°
+([the page of this case](checking/parked-trike.md)).*
 
 The cause: below 1 m/s, a tyre of Vehicle Physics Pro (VPP), the wheel library of KSP, only holds while it slides: it
 has no static grip, and whatever pushes the vessel for long, a slope its tyres miss or a docking port's pull, makes it
 slide (see [The culprits](#the-culprits)). This fix gives each slow tyre a spring towards the point where it came to
 rest.
 
-This fix works alone, but without three other fixes of this mod, this fault is drowned in larger errors of the same
-vessels. Every figure on these pages was measured with all three installed:
-
-- [Terrain](../../ground/terrain/README.md): the ground is built again at another
-  height at each load, and the rover of Eve above breaks its wheels as it loads.
-- [Auto Strut Fix](../../off-rails/auto-strut/README.md): a heavy rover bends as it loads, and its
-  autostruts, rebuilt bent, fight each other and move it.
-- [End-Stop Slide](../end-stop-slide/README.md): a wheel resting on its end-stop hides
-  part of its load from its tyre, which then holds less, while the end-stop holds the vessel in jolts.
+**This fix cannot be checked on stock, unlike almost every other fix of this mod.** Their faults show in a stock
+install; this one is a slow, quiet drift, and on stock many larger faults of the same vessels drown it out: they
+bounce, bend or break their wheels long before they creep. To see it, install this mod and turn this fix alone off:
+`enabled = false` in the `WheelCreep` node of its `settings.cfg`.
 
 ## The culprits
 
@@ -42,26 +37,21 @@ the spring passes on.
 
 ## Checked
 
-Each case has its page: the save it starts from, how to play it by hand, and what it shows without this fix, with
-Phantom Slide and Tyre Lag alone, and with all three.
+Measured on stock, then with this mod, this fix turned off, then with this mod as installed, in an install with KSP
+Community Fixes. The second is an exception to the rule of this mod's pages: on stock, the rover of this case goes over
+before it can creep, and only the third install shows the defect this fix stops.
 
-### A three-wheel rover parked across a slope
+- **A trike parked across a slope**: a rover of about 200 kg on three wheels, brakes on, parked across a slope on Eve.
+  On stock, it bounces and goes over 12 s after the load. With this mod and this fix turned off, it stands, and turns
+  on itself by a degree and a fifth every five minutes, without end. With this mod, it stands still.
 
-A rover of about 200 kg on three wheels, brakes on, parked across a slope of 3° on Eve: without this fix, it turns on
-itself by a degree and a quarter every five minutes, and does not stop; with it, it stands still.
+  It is really slow: about 15° in an hour, nothing a player sees by looking at the rover. Only the heading on the
+  navball gives it away, after a few minutes: the GIF at the top of this page shows the whole hour in 10 s.
 
-It is really slow: about 13° in an hour, nothing a player sees by looking at the rover. Only the heading on the navball,
-circled in red below, gives it away, after a few minutes; the GIF shows the whole hour in 10 s.
+  **→ Full chapter: [Checking the culprit: a trike parked across a slope](checking/parked-trike.md)**
 
-![The three-wheel rover parked across a slope on Eve, for an hour](imgs/trike-turning.gif)
-
-*KSP 1.12.5, KSP Community Fixes, the Ground fixes, Auto Strut Fix, Fixed Tuning, Damper Bounce and End-Stop Slide,
-without this fix, Phantom Slide nor Tyre Lag: the save
-[diag/WheelCreepTrikeEve.sfs](../../../ksp-auto-tests/wheels/wheel-creep/WheelCreepTrikeEve.sfs), brakes on, nothing
-touched, a screenshot every 15 s for an hour from three minutes after loading, played 360 times faster; the time
-elapsed is written on each frame.*
-
-**→ Full chapter: [A three-wheel rover parked across a slope](checked/a-three-wheel-rover-parked-across-a-slope.md)**
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Wheel Creep](../../../ksp-auto-tests/wheels/wheel-creep/README.md).
 
 ## Limits
 
@@ -81,13 +71,12 @@ same, and `KSP.log` warns about it when the game starts.
 - **A vessel pulled by a docking port.** A vessel standing on its wheels, pulled by the docking port of a vessel
   anchored to the ground, should no longer slide towards it before the docking: bring the two ports within reach,
   and watch the distance between the two vessels, with this fix, then without.
-- **The cases played without Fixed Tuning, Damper Bounce and End-Stop Slide.** Every figure on these pages was measured
-  with them; the same cases, played with this fix alone, may hold less on wheels resting on their end-stops.
 
 ## Works best with
 
 Keep [Terrain](../../ground/terrain/README.md), [Auto Strut](../../off-rails/auto-strut/README.md) and the
-suspension fixes of the [wheels](../README.md) on with it, for the reasons given at the top of this page.
+suspension fixes of the [wheels](../README.md) on with it: without them, the larger faults of the same vessels drown
+the one this fix stops.
 
 ## Settings
 

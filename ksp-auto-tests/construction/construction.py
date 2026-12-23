@@ -33,9 +33,9 @@ def terrain_module():
 
 # --- Setting up --------------------------------------------------------------------------------------------------
 
-def set_log_level(ksp, node_name, level="Debug"):
-    """Sets logLevel in the node node_name of this mod's settings.cfg in ksp, KSP closed, and leaves every other node
-    and line as it is. Stops when the file, the node or its logLevel is not found."""
+def set_node_value(ksp, node_name, key, value):
+    """Sets key = value in the node node_name of this mod's settings.cfg in ksp, KSP closed, and leaves every other
+    node and line as it is. Stops when the file, the node or its key is not found."""
     path = os.path.join(ksp, THIS_MOD_SETTINGS)
     if not os.path.isfile(path):
         raise SystemExit("no %s: this mod is not installed" % path)
@@ -47,15 +47,20 @@ def set_log_level(ksp, node_name, level="Debug"):
     for i in range(node + 2, len(lines)):
         if lines[i].strip() == "}":
             break
-        match = re.match(r"^(\s*logLevel\s*=\s*)(\S+)(\s*)$", lines[i])
+        match = re.match(r"^(\s*%s\s*=\s*)(\S+)(\s*)$" % re.escape(key), lines[i])
         if match:
-            lines[i] = match.group(1) + level + match.group(3)
+            lines[i] = match.group(1) + value + match.group(3)
             with open(path, "w", encoding="utf-8", newline="") as f:
                 f.writelines(lines)
-            ksptest.say("%s: logLevel = %s in the %s node (was %s)"
-                        % (THIS_MOD_SETTINGS.replace(os.sep, "/"), level, node_name, match.group(2)))
+            ksptest.say("%s: %s = %s in the %s node (was %s)"
+                        % (THIS_MOD_SETTINGS.replace(os.sep, "/"), key, value, node_name, match.group(2)))
             return
-    raise SystemExit("%s: no logLevel in the %s node" % (path, node_name))
+    raise SystemExit("%s: no %s in the %s node" % (path, key, node_name))
+
+
+def set_log_level(ksp, node_name, level="Debug"):
+    """Sets logLevel in the node node_name of this mod's settings.cfg in ksp (set_node_value)."""
+    set_node_value(ksp, node_name, "logLevel", level)
 
 
 def set_snap(ksp, on):
