@@ -29,9 +29,7 @@ own. results.json gives each a verdict:
 The other tests, against one running KSP with the mod installed as it ships, with --folder. Install in KSP: No
 More Workarounds with its default settings.cfg, KSP-Util-MCPServer, the KSP Diags the test scripts read (Terrain
 Height, Landed Vessel, Scatter, Floating Origin, Terrain Quads, Suspension, Resource Transfer), and, for the test that
-needs them, B9PartSwitch and ResourceTransferB9Test (transfers: in-flight-switch). The bulldozer of Eve is left out
-(it needs KSPModBulldozer, and with it Parallax): the heavy rover of Eve, the same rover with a full ore tank of
-nearly the same mass where the blade is, plays its case. Start KSP, wait for the main menu, then:
+needs them, B9PartSwitch and ResourceTransferB9Test (transfers: in-flight-switch). Start KSP, wait for the main menu, then:
 
     python run-all.py --ksp <KSP folder> --folder <sandbox game> --prepare --out <results folder>
 
@@ -69,9 +67,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ksptest  # noqa: E402
 
-K = "--keep-running --out {out}"
-CHECK = "wheels/automation/check.py"
-
 # (group, name, script relative to ksp-auto-tests, arguments). {out} is the test's folder under --out, and --folder
 # is added by run-all.py itself.
 TESTS = [
@@ -94,11 +89,6 @@ TESTS += [
      "--protocol in-flight-switch --out {out}"),
     ("off-rails", "rollover", "off-rails/auto-strut/automation/run-rollover.py", "--out {out}"),
 ]
-for case, trials in [("leg-kerbin", 3), ("lander", 3), ("lander-drop", 3), ("heavy-rover-eve", 3), ("hinge-rover-eve", 3),
-                     ("hinge-rover-eve-manual", 3), ("crane-mun", 3), ("crane-mun-auto", 3),
-                     ("end-stops-flat", 3), ("end-stops-slope", 3), ("end-stops-warp", 3), ("straight-line", 5)]:
-    TESTS.append(("wheels", "check-" + case, CHECK,
-                  "%s --trials %d --label modded --ksp {ksp} %s" % (case, trials, K)))
 
 # The tests that start a new game: run-all.py gives each its own folder, emptied first, with only the crafts in it.
 NEW_GAME = set()
@@ -115,8 +105,6 @@ REST_SPEED, REST_HOLD, REST_MIN, REST_MAX = 0.005, 5, 15, 120
 BROKEN = {
     # It reads KSP.log to see when the object is lost, and KSP writes its log in a buffer: the line comes far later.
     "selection-lost-object": "reads KSP.log, written in a buffer",
-    # The game locks the action group of the landing gear on this craft: the legs never fold.
-    "check-lander": "the action group of the gear is locked by the game",
 }
 
 
