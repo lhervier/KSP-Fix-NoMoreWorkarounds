@@ -93,8 +93,6 @@ TESTS += [
     ("docking", "transfers-switch", "docking/resource-transfer/automation/run-transfers.py",
      "--protocol in-flight-switch --out {out}"),
     ("off-rails", "rollover", "off-rails/auto-strut/automation/run-rollover.py", "--out {out}"),
-    ("wheels", "legs-slope", "wheels/terrain-grip/run-legs-slope.py", "--trials 2"),
-    ("wheels", "legs-ice", "wheels/terrain-grip/run-legs-slope.py", "--save TerrainGripLegsIce --trials 2"),
 ]
 for case, trials in [("leg-kerbin", 3), ("lander", 3), ("lander-drop", 3), ("heavy-rover-eve", 3), ("hinge-rover-eve", 3),
                      ("hinge-rover-eve-manual", 3), ("crane-mun", 3), ("crane-mun-auto", 3),

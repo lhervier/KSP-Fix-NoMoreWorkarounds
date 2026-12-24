@@ -5,10 +5,12 @@
 > **In KSP, every terrain is ice.** A rocket standing on its landing legs slides down a gentle grassy slope of Kerbin,
 > brakes on. A rover braked on the Mun keeps sliding down a slope a car would park on, and takes ages to stop.
 
-![A rocket on its landing legs, brakes on, sliding down a grassy slope of Kerbin past a kerbal standing still](imgs/legs-slide.gif)
+<img src="imgs/legs-slide.gif" width="49%" alt="A rocket on its landing legs, brakes on, sliding down a grassy slope of Kerbin past a kerbal standing still"> <img src="imgs/rover-slide.gif" width="49%" alt="A rover on six wheels, brakes on, sliding down a slope of the Mun past a kerbal standing still">
 
-*Stock KSP 1.12.5: a rocket of 12 t on four LT-2 landing legs, brakes on, on a grassy slope of Kerbin; Valentina
-stands still. Two minutes, sped up 10 times. Save and protocol: [Checking it](#checking-it).*
+*KSP 1.12.5, KSP Community Fixes, without this mod, brakes on; Valentina stands still. One minute, sped up 10 times.
+Left: a rocket of 6.5 t on four LT-2 landing legs, on a grassy slope of Kerbin
+([save and protocol](checking/legs-on-grass.md)). Right: a rover of 14 t on six TR-2L wheels, on a slope of the Mun
+([save and protocol](checking/rover-on-the-mun.md)).*
 
 The wheel physics of KSP can give each terrain its own grip, but the game never uses it: a landing leg has the grip of
 metal on ice wherever it stands. And the grip of tyres drops with gravity twice over (see *The causes*).
@@ -18,7 +20,9 @@ metal on ice wherever it stands. And the grip of tyres drops with gravity twice 
 **One grip for every terrain.** The tyres of the wheel physics multiply their grip by that of the ground material
 they touch, given by a ground material manager. The game installs none: every terrain has a grip of 1, and only the
 tyre curve of each part counts. The landing legs have the curve of metal on ice (`frictionAdherent = 0.1`): at rest,
-they hold a tenth of their load, about a 6° slope, whatever they stand on.
+it gives them a tenth of their load, enough for a slope of about 6°, whatever they stand on. (The game counts 10 kN on a
+leg that carries less: where gravity is low, a light vessel holds on steeper slopes, see
+[A rocket on its legs, on ice](checking/legs-on-ice.md).)
 
 **A tyre grip that drops with gravity.** In automatic friction, the game scales the tyre curve by `1.6 × g + 0.4`
 (`ModuleWheelBase.ApplyGeeBias`): ×2 on Kerbin, ×0.67 on the Mun, ×0.48 on Minmus, ×3.1 on Eve. The weight a tyre
@@ -46,17 +50,18 @@ contact: two parts actually rub at 0.5.)
   a lander on its engines holds on rock and slides on ice. The grip pads of Breaking Ground keep their values,
   multiplied too; the buildings of the space centre are concrete.
 
-Each of the three can be turned off in `KSPFixTerrainGrip\PluginData\settings.cfg` (`terrainGrip`,
-`terrainFriction`, `kerbinAutoFriction`), read when KSP starts.
+Each of the three can be turned off in `GameData/KSPFixNoMoreWorkarounds/PluginData/settings.cfg` (`terrainGrip`,
+`terrainFriction`, `kerbinAutoFriction`), read when KSP starts: see [Settings](#settings).
 
 ## Configuration packs
 
-The fix changes nothing on a body no configuration pack names: install at least one. `KSPFixTerrainGripStock` gives
-the terrain of the stock bodies, biome by biome; `KSPFixTerrainGripRSS` that of the bodies of
-[Real Solar System](https://github.com/KSP-RO/RealSolarSystem) (it needs ModuleManager, and does nothing without RSS).
-Both can stay installed together: with RSS, the stock bodies are gone, and their pack names none of its bodies. The
-materials and their frictions are in `KSPFixTerrainGrip\TerrainGrip.cfg`, one value per material for the wheels and the
-terrain alike; the bodies of a pack in nodes any mod can add to or patch with ModuleManager:
+The fix changes nothing on a body no configuration pack names. Two packs come with this mod, in
+`GameData/KSPFixNoMoreWorkarounds/`: `Wheels/TerrainGripStock` gives the terrain of the stock bodies, biome by biome;
+`Wheels/TerrainGripRSS` that of the bodies of [Real Solar System](https://github.com/KSP-RO/RealSolarSystem) (it needs
+ModuleManager, and does nothing without RSS). Both are installed together: with RSS, the stock bodies are gone, and
+their pack names none of its bodies. The materials and their frictions are in `Wheels/TerrainGrip.cfg`, one value per
+material for the wheels and the terrain alike; the bodies of a pack in nodes any mod can add to or patch with
+ModuleManager:
 
 ```
 TERRAINGRIP_BODY
@@ -74,44 +79,33 @@ TERRAINGRIP_BODY
 What is not terrain has a material too: buildings and launch sites are concrete, the parts of a vessel metal (but a
 grip pad of Breaking Ground the material picked in its menu), an asteroid rock, a comet ice.
 
-## Checking it
+## Checked
 
-Two saves, in [diag](../../../ksp-auto-tests/wheels/terrain-grip/): the same rocket of 12 t standing on four LT-2 landing legs, brakes on, SAS on, with
-Valentina on EVA nearby, the active vessel.
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes.
 
-- **[TerrainGripLegsSlope.sfs](../../../ksp-auto-tests/wheels/terrain-grip/TerrainGripLegsSlope.sfs)**: on a grassy slope of Kerbin, Valentina 15 m away.
-- **[TerrainGripLegsIce.sfs](../../../ksp-auto-tests/wheels/terrain-grip/TerrainGripLegsIce.sfs)**: on a slope of Vall, which is ice, Valentina 55 m away.
+- **A rocket on its legs, on grass**: 6.5 t on four LT-2 landing legs, brakes on, on a grassy slope of 9.6° of Kerbin,
+  left alone for a minute, twice. On stock, it slides by 9.4 and 8.9 m, and does not stop. With this mod, it settles by
+  5 mm, then does not move.
 
-Only the feet of the legs touch the ground: their springs are set a little stiffer than the game's automatic setting
-(*Spring/Damper: Manual*, spring 2), so that the engines at the bottom of the rocket stay clear of the ground. Resting
-on its engines, the rocket would be held by them, not by its legs.
+  **→ Full chapter: [Checking the culprit: a rocket on its legs, on grass](checking/legs-on-grass.md)**
 
-**By hand.** Copy a save into the folder of a sandbox game, load it (Alt+F9), and watch the rocket from Valentina: she
-does not move, the rocket does or not.
+- **The same rocket, on ice**: on a slope of Vall as steep. On stock, it moves by 10 and 12 cm, then holds: the ice
+  holds what the grass lets go. With this mod, it slides by 21.5 m, and does not stop.
 
-**By script.** [run-legs-slope.py](../../../ksp-auto-tests/wheels/terrain-grip/run-legs-slope.py) plays it through
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), with nothing but Python 3. With the save
-copied and KSP at its main menu:
+  **→ Full chapter: [Checking the culprit: a rocket on its legs, on ice](checking/legs-on-ice.md)**
 
-```
-python run-legs-slope.py --folder <your sandbox game> --trials 2
-python run-legs-slope.py --folder <your sandbox game> --save TerrainGripLegsIce --trials 2
-```
+- **A braked rover on the Mun**: 14 t on six TR-2L wheels, brakes on, on a slope of 14.8°, left alone for a minute,
+  twice. On stock, it slides by 48.5 m, and does not stop. With this mod, it does not move.
 
-For each trial it loads the save, makes the rocket the active vessel, and reads where it stands every 10 s for a
-minute. What it read, two trials each:
+  **→ Full chapter: [Checking the culprit: a braked rover on the Mun](checking/rover-on-the-mun.md)**
 
-| | Slope under the rocket | Slid in 60 s |
-|---|---|---|
-| Grass of Kerbin, stock | 9.6° | 9.3 m, 9.6 m |
-| Grass of Kerbin, with the fix | 9.6° | 0.02 m, 0.08 m |
-| Ice of Vall, with the fix | 9.6° | 8.9 m, 8.9 m |
+- **The same rover, on ice**: on the slope of Vall, 9.4° under it. On stock, it settles by 4 cm, and holds. With this
+  mod, it slides by 80.5 m, and does not stop.
 
-With the fix, the rocket no longer moves on the grass, and still slides on the ice:
+  **→ Full chapter: [Checking the culprit: a braked rover on ice](checking/rover-on-ice.md)**
 
-![The same rocket sliding down a slope of ice on Vall, with the fix](imgs/legs-ice.gif)
-
-*KSP 1.12.5 with Terrain Grip Fix and its stock pack: the save TerrainGripLegsIce. Two minutes, sped up 10 times.*
+The saves, the scripts and the `KSP.log` of every session are in
+[the runs of Terrain Grip](../../../ksp-auto-tests/wheels/terrain-grip/README.md).
 
 ## Limits
 
@@ -119,8 +113,9 @@ With the fix, the rocket no longer moves on the grass, and still slides on the i
   harder than its small weight holds down. The traction control of the wheels limits their torque with gravity, but at
   its default setting, not enough; set higher, it leaves too little torque to climb a slope.
 - Wheels of other mods with their own friction model are left as they are.
-- **A base already standing on an icy slope may start sliding** once the fix is installed. The game anchors a landed
-  vessel to the ground only after it has stood still for a while, and not right after loading.
+- **A vessel already parked on an icy slope may start sliding** once the fix is installed: on stock, the ice of
+  Vall holds a rocket [on its legs](checking/legs-on-ice.md) or a braked [rover](checking/rover-on-ice.md) on slopes of
+  nearly 10°. Ice is now ice: park on flatter ground.
 - **Parts whose physic material another mod chose keep it.** One combined by its maximum ignores the terrain: it keeps
   its own friction on ice as on rock.
 - **One material per terrain quad**, the one of the biome under its centre: near the border of two biomes, a quad
