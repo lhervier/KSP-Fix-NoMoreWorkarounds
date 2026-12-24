@@ -40,7 +40,7 @@ into them taken out, and keep the setting of every suspension.
 
 - the save made without this mod:
   [`suspension-colliders-lone-wheel-mun.sfs.zip`](non-regression/stock/lone-wheel-mun/suspension-colliders-lone-wheel-mun.sfs.zip),
-  that of [parts lying alone on the Mun](../lifted-wheel-contact/checked/lone-wheel-mun/lone-parts-mun.sfs.zip);
+  that of [parts lying alone on the Mun](../lifted-wheel-contact/checking/lone-wheel/lifted-wheel-contact-lone-wheel.sfs.zip);
 - the save made again with this mod, `suspension-colliders-lone-wheel-mun-save-again.sfs.zip`, and the run that made it,
   `save-again` (`.txt`, `.log.gz`);
 - the runs: `lone-wheel-mun-stock`, `lone-wheel-mun-fix` (`.txt`, `.log.gz`).

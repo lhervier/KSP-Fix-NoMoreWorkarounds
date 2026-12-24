@@ -70,12 +70,10 @@ the contact of a wheel off the ground.
 
 ## Checked
 
-Each fix's checked cases have their pages in its folder: the save each starts from, how to play it by hand, the script
-that plays it, and what it shows without and with this mod. One script,
-[docs/diag/automation/check.py](../../ksp-auto-tests/wheels/automation/check.py), plays the cases of every fix, but for a case whose page names
-its own script in its folder. The scripts drive KSP through
-[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), and need nothing but Python 3; their figures
-come from [KSP Diag - Suspension](https://github.com/lhervier/KSP-Diag-Suspension) and from `KSP.log`.
+Each fix's checked cases have their pages in its folder: the save each starts from, how to play it by hand, the scripts
+that play it, and what it shows on stock and with this mod. The scripts drive KSP through
+[KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer), and need nothing but Python 3 and
+[CKAN](https://github.com/KSP-CKAN/CKAN).
 
 ## Work in progress
 

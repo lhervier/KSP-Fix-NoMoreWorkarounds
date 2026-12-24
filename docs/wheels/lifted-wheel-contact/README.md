@@ -9,21 +9,18 @@ game it touches the ground.
 
 <table>
 <tr>
-<td width="33%"><img src="imgs/tracking-station-stock.jpg" alt="The tracking station after the save is played on stock: both wheels on a sub-orbital trajectory"></td>
-<td width="33%"><img src="imgs/tracking-station-no-fix.jpg" alt="The same with this fix, this fix turned off: both wheels on a sub-orbital trajectory"></td>
-<td width="33%"><img src="imgs/tracking-station-fix.jpg" alt="The same with this fix: both wheels landed on the Mun"></td>
+<td width="50%"><img src="imgs/tracking-station-stock.jpg" alt="The tracking station on stock: both wheels on a sub-orbital trajectory"></td>
+<td width="50%"><img src="imgs/tracking-station-fix.jpg" alt="The tracking station with this mod: both wheels landed on the Mun"></td>
 </tr>
 <tr>
-<td valign="top"><em>On stock.</em></td>
-<td valign="top"><em>With this fix, <code>enabled = false</code> in the <code>LiftedWheelContact</code> node.</em></td>
-<td valign="top"><em>With this fix and its default settings.</em></td>
+<td valign="top"><em>On stock: "Sur une trajectoire suborbitale" (On sub-orbital trajectory) for both wheels.</em></td>
+<td valign="top"><em>With this mod: "posé à La Mune" (Landed at the Mun) for both wheels.</em></td>
 </tr>
 </table>
 
-*KSP 1.12.5 played in French, KSP Community Fixes: the save of
-[A lone wheel resting on the Mun](checked/a-lone-wheel-resting-on-the-mun.md) loaded, the game left to run for 30
-seconds, then the tracking station, *Unknown* objects shown. The two TR-2L wheels lying alone are listed under the
-kerbal; below them, two batteries, solar panels and a strut lying alone too.*
+*KSP 1.12.5 played in French, KSP Community Fixes: the save of [the checked page](checking/lone-wheel.md) loaded, the
+game left to run for 30 seconds, then the tracking station, *Unknown* objects shown. The two TR-2L wheels lying alone are
+listed under the kerbal; below them, two batteries, solar panels and a strut lying alone too.*
 
 The cause: a tyre that leaves the ground keeps its last contact, which the game reads as a change at every physics
 step, and answers by taking the wheel's contact with the ground away (see [The culprits](#the-culprits)).
@@ -51,22 +48,6 @@ vessel's situation from what is left at that moment. A wheel resting alone on it
 and is SUB_ORBITAL, or FLYING in an atmosphere, until the end of the frame.
 
 **→ Full chapter: [A lifted wheel keeps its last contact](a-lifted-wheel-keeps-its-last-contact.md)**
-
-## Checking the culprit
-
-The case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-on stock, with this fix and this fix turned off, and with this fix. It was played with KSP's terrain detail on *High*
-(*Settings*, *Graphics*): loaded at another detail, its save puts the parts on a ground a little off.
-
-### A lone wheel resting on the Mun
-
-The save of six parts lying alone on the Mun, two of them TR-2L wheels, loaded and left to run for 30 seconds before
-the tracking station saves it and lists it. On stock, the wheels are thrown up as the save loads, bounce, and land
-on their brackets: five times out of six they are saved on a sub-orbital trajectory, four of them while the game
-holds them landed. With this fix and this fix turned off, they rest on their brackets, their tyres in the air:
-six out of six. With this fix, none: they are landed on the Mun.
-
-**→ Full chapter: [A lone wheel resting on the Mun](checked/a-lone-wheel-resting-on-the-mun.md)**
 
 ## The fix
 
@@ -110,18 +91,18 @@ slip, which a wheel in the air now reads as zero instead of the slip of its last
 ### Limits
 
 - **A wheel that leaves the ground still resets its part's collisions as it leaves**, as on stock: a wheel that
-  comes to rest alone on its bracket is SUB_ORBITAL (or FLYING) for a physics step or two each time its tyre leaves
+  comes to rest alone on its bracket is SUB_ORBITAL (or FLYING) for two or three physics steps each time its tyre leaves
   the ground. A save made at that very moment holds it so.
 
 ## Checked
 
-The case has its page: the save it starts from, how to play it by hand, the script that plays it, and what it shows
-on stock, with this fix and this fix turned off, and with this fix.
+Measured on stock, then with this mod as installed, in an install with KSP Community Fixes.
 
-### A lone wheel resting on the Mun
+- **A lone wheel on the Mun**: two TR-2L wheels lying alone, loaded five times, left alone for 30 seconds, then saved by
+  the tracking station. On stock, their situation is `SUB_ORBITAL` at every physics step they lie on their bracket with
+  their tyre in the air, and they are saved so seven times out of ten. With this mod, they are saved landed every time.
 
-Two TR-2L wheels lying alone on the Mun, saved by the tracking station after 30 seconds, three times in each install:
-on a sub-orbital trajectory five times out of six on stock, six out of six with this fix turned off, never with this
-fix.
+  **→ Full chapter: [Checking the culprit: a lone wheel on the Mun](checking/lone-wheel.md)**
 
-**→ Full chapter: [A lone wheel resting on the Mun](checked/a-lone-wheel-resting-on-the-mun.md)**
+The save, the scripts and the `KSP.log` of every session are in
+[the runs of Lifted Wheel Contact](../../../ksp-auto-tests/wheels/lifted-wheel-contact/README.md).
