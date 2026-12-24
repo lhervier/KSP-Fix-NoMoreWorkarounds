@@ -10,8 +10,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.tyrelag
     /// applied only goes tireForceSharpness x step of the way towards the force the tyre worked out, which lags it by
     /// about 1 / tireForceSharpness seconds. KSP hands every wheel the smoothing of its part (ModuleWheelBase.wheelSetup):
     /// 10 by default, about 0.1 s, but 1 for the LT-05 landing leg, whose config sets it, about a second. A tyre that
-    /// answers a slide a second late keeps pushing a vessel that already moved on: a light probe on three LT-05 shoved
-    /// sideways tips over, and the static grip of Wheel Creep (<see cref="wheelcreep.TyreStaticGrip"/>), a spring
+    /// answers a slide a second late keeps pushing a vessel that already stopped: a probe on three LT-05 shoved sideways
+    /// slides away, then is thrown back, and the static grip of Wheel Creep (<see cref="wheelcreep.TyreStaticGrip"/>), a spring
     /// acting that late, would feed energy into a vessel instead of taking it out.
     /// </para>
     /// <para>
