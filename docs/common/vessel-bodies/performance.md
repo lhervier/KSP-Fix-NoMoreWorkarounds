@@ -116,8 +116,9 @@ configurations:
 
 - **This mod**: its default settings.
 - **Fixed Tuning alone**: `enabled = false` in the `DamperBounce` node and `enabled = false` in the `EndStopSlide` node.
-- **Fixed Tuning off**: `enabled = false` in the `FixedTuning` node, which turns the other two off as well: the game sets the springs, and
-  the measure is all the mod adds. With [Parking Brake](https://github.com/jarosm/KSP-ParkingBrake) 0.4.4, as for the
+- **Fixed Tuning off**: the three fixes off, the game setting the springs, and the measure is all the mod adds. In the
+  build measured, turning Fixed Tuning off turned the other two off as well; now each has its own switch, and this
+  configuration takes `enabled = false` in the `FixedTuning`, `DamperBounce` and `EndStopSlide` nodes. With [Parking Brake](https://github.com/jarosm/KSP-ParkingBrake) 0.4.4, as for the
   game without this mod, the saves having been made with it (the script lets it go); the two others without, this mod
   being incompatible with it.
 

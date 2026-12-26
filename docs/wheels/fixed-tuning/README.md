@@ -314,10 +314,10 @@ if (wheel.wheelCollider.springRate != spring)
   - the damping ratio: a capsule on landing legs dropped from a few tens of centimetres, once for each damping ratio
     set; the Diag's graph, which draws each suspension's compression at every physics step, overshoots and settles
     as that ratio says, not at all at 1, a little below it.
-- **A rover docked to a base standing on the ground.** A rover docked to a base resting on its own legs or girders,
-  with [Docking Wheel Jump Fix](../../docking/docking-wheel-jump/README.md) and
-  [Wheel Creep](../wheel-creep/README.md): without this fix, the rover rises on its wheels
-  at the docking and stays there; with it, it should stay where it was.
+- **A rover docked to a base standing on the ground.** The docking filmed at the top of this page and in
+  [The fix](#the-fix) was driven by hand: on stock, the rover's rear jumps up and its rear wheels break; with this mod,
+  it stays where it was. It has no page played by a script yet, on stock and with this mod, as the other cases have.
+  Its save is in [`ksp-auto-tests/wheels/fixed-tuning/guide/`](../../../ksp-auto-tests/wheels/fixed-tuning/guide/).
 - **Typing a value in the part's window.** The spring and the damping ratio shown in the part's window do not take a
   typed value reliably yet: set them from the suspension window.
 - **The checked cases with levelled suspensions.** The checked cases of every fix were played with suspensions set
