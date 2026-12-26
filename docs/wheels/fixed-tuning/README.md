@@ -4,7 +4,7 @@ Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md)
 and nothing changes that setting behind the player's back. A change of how suspensions are set, which changes how you
 play with them.
 
-**→ How to play with it: [the player's guide to springs](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/)**
+**→ How to play with it: [the player's guide to suspensions](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/)**
 ([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): five short illustrated
 chapters, from why the stock springs cannot work to levelling a truck you have just unloaded.
 
@@ -13,7 +13,7 @@ chapters, from why the stock springs cannot work to levelling a truck you have j
 > leg swung against a fuel tank throws its vessel sideways, a rover docked to a base standing on its own legs or
 > girders jumps up on its wheels, and a crane that grabs a vessel still resting on the ground is pushed up.
 
-<ROVER DOCKED TO A BASE STANDING ON THE GROUND, JUMPING UP ON ITS WHEELS>
+![A rover docking to a base standing on girders, on stock: its rear jumps up, its rear wheels break, and it goes on bouncing](imgs/docking-stock.gif)
 
 The cause: KSP sizes every spring for the whole vessel's weight shared among the wheels on the ground, whatever else
 carries the vessel, and no rule could size it right in every case; and it works the damper out from that spring alone,
@@ -65,7 +65,9 @@ A better rule would not do. There are only two ways to know what a wheel carries
   being sized.
 - **Measure it**: the physics engine knows the force on each wheel. But that force is the one the spring gives now: a
   spring sized from it follows its own output, not the weight. Done at every step, it chases a compression, whatever
-  holds the vessel; done once, on flat ground, on a vessel standing on its wheels alone, it gives the right spring.
+  holds the vessel. Done once, on a vessel standing still on its wheels alone, it gives the right springs, provided it
+  aims at how the vessel stands, not at the same compression for every wheel: with one axle mounted higher, that would
+  pile the weight onto the others ([Level on the ground](#the-suspension-window)).
 
 Real suspensions do not follow the load either: a coil spring or a torsion bar keeps its stiffness, and a loaded car
 sits lower.
@@ -119,8 +121,8 @@ Each feature has its page, played by a script with this mod only (stock has noth
 regression, a new version of KSP or of this mod, shows at once. All of them on the light rover of
 [a light rover on Eve](checking/rover-eve.md), made again with this mod:
 
-- **[Level on the ground](features/level.md)**: its springs made six times too stiff, then levelled: every wheel back
-  to a third of its travel in 3 passes, the warning gone.
+- **[Level on the ground](features/level.md)**: its springs made six times too stiff, then levelled: the
+  rover parallel to the ground, every wheel back to a third of its travel in 3 passes, the warning gone.
 - **[The warnings in flight](features/warnings.md)**: too stiff, then too soft, then set for its mass: one warning
   each time, on screen and on the toolbar icon, none while nothing changes, gone once set right.
 - **[A change of spring spread over time](features/ramp.md)**: its springs raised twentyfold at once: the wheels take
@@ -133,6 +135,8 @@ regression, a new version of KSP or of this mod, shows at once. All of them on t
 Each suspension gets a spring, in kN/m, and a damping ratio, saved with the craft and the vessel. Nothing changes them
 behind the player's back: not a docking, not a grab, not a burn, not a wheel leaving the ground. A rover docked to a
 base keeps the springs it had, and each of its wheels goes on carrying what it carried before: it stays where it was.
+
+![The same docking with this mod: the spring of the rover's wheels, circled in red, reads 49.9 kN/m before and after, and the rover does not move](imgs/docking-modded.gif)
 
 In return, a setting no longer follows the load. A crane that lifts a heavy load sinks lower on its wheels, as a real
 one would; a lander that has burnt its fuel stands higher; a rover set for Kerbin sinks less on the Mun. When the load
@@ -165,10 +169,15 @@ For each piece:
   body, the compression and the damping ratio chosen now.
 - **The spring slider** sets the ticked suspensions to one spring, from 0.05 to 2 times the one *Full* gives.
 - **Level on the ground**, in flight only, measures what each ticked wheel of a piece standing still on its legs
-  carries, its centre of mass included, and sets each spring so that it sinks to the compression aimed at, in a few
-  passes; the foot of the window tells how it went. It needs flat ground: the window warns on a slope or on uneven
-  ground. The button stays lit while every ticked wheel on the ground still sinks close to the compression aimed at: a
-  load taken on or off puts it out.
+  carries, its centre of mass included, and sets the springs so that the part the vessel is controlled from stands
+  parallel to the ground under the wheels, and so that they sink to the compression aimed at on average, in a few
+  passes. On flat ground, the navball ends up level. *Control from here* picks the part to level.
+  With wheels all mounted at the same height, and that part mounted parallel to them, each sinks to the compression aimed
+  at; a wheel mounted higher sinks less, and carries its share all the same. The levelling keeps each wheel between 20
+  and 60 % of its travel: when that is not enough, for a part mounted at an angle, it gets as close as it can, and the
+  foot of the window tells the angle left. When a pass no longer brings it closer, it puts back the best springs it
+  found. On a slope, it follows the ground, not the horizon, and tells the slope, from 1°. The button stays lit while every ticked wheel on the ground still sinks close to where the
+  levelling left it: a load taken on or off puts it out.
 - **Who carries whom**, for a piece under another: *on its parent*, its mass counts in its parent's *Dry*, *Current* and
   *Full* (the default for a piece without suspensions); *apart*, each is set for its own mass (the default for a piece with
   suspensions); *carries its parent*, the mass of its parent, and of what that parent carries, counts in its own
@@ -181,7 +190,7 @@ The foot of the window holds what every piece shares: the body the springs are p
 compression aimed at (a third of the travel by default) and the damping ratio (0.7 by default: 1 stops a wheel without
 a bounce, 0.7 lets it overshoot a little, below 0.3 it bounces).
 
-How to play with it, case by case: [the player's guide to springs](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/).
+How to play with it, case by case: [the player's guide to suspensions](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/).
 
 With [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) installed, a script drives this window
 through tools: `suspension_pieces_read` reads it as it shows the pieces, and `suspension_piece_set` does what a click

@@ -49,6 +49,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         [KSPField(isPersistant = true)]
         public string tunedHow = "";
 
+        /// <summary>
+        /// The compression the last levelling left the suspension at, in fraction of its travel: wheels mounted at
+        /// different heights each have their own. Negative when its wheel did not touch; 0 when never levelled, or
+        /// levelled before this field existed, every wheel at the compression asked for then.
+        /// </summary>
+        [KSPField(isPersistant = true)]
+        public float levelledAt = 0f;
+
+        /// <summary>The mean compression that levelling aimed at, in fraction of the travel.</summary>
+        [KSPField(isPersistant = true)]
+        public float levelledFor = 0f;
+
         public const string HowFull = "full";
         public const string HowCurrent = "current";
         public const string HowDry = "dry";

@@ -248,7 +248,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
 
         /// <summary>
         /// Whether the ticked suspensions of <paramref name="piece"/> all hold what a levelling set them to, and, those
-        /// on the ground, still sink to the compression aimed at: a load taken on or off since puts the button out.
+        /// on the ground, still sink to the compression it left them at: a load taken on or off since puts the button out,
+        /// and so does another compression to aim at.
         /// </summary>
         public static bool HoldsLevel(Piece piece)
         {
@@ -266,8 +267,17 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             float tolerance = 1.5f * Leveller.Tolerance;
             foreach (ModuleSuspensionTuning t in ticked)
             {
+                if (t.levelledAt < 0f)
+                {
+                    continue;
+                }
+                if (t.levelledAt > 0f && Math.Abs(t.levelledFor - TuningChoices.Compression) > 1e-3f)
+                {
+                    return false;
+                }
+                float left = t.levelledAt > 0f ? t.levelledAt : TuningChoices.Compression;
                 Bar bar = Bar(t, piece, 0.0);
-                if (bar.State == BarState.Measured && Math.Abs(bar.Fraction - TuningChoices.Compression) > tolerance)
+                if (bar.State == BarState.Measured && Math.Abs(bar.Fraction - left) > tolerance)
                 {
                     return false;
                 }

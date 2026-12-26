@@ -38,8 +38,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         }
 
         /// <summary>
-        /// Starts levelling every suspension of the active vessel to <paramref name="compression"/> of its travel, with
-        /// the damping ratio <paramref name="damping"/>. Returns "started", or why it cannot start; then
+        /// Starts levelling every suspension of the active vessel, to a mean <paramref name="compression"/> of the travel,
+        /// with the damping ratio <paramref name="damping"/>. Returns "started", or why it cannot start; then
         /// <see cref="LevelStatus"/> tells how it goes.
         /// </summary>
         public static string Level(double compression, double damping)

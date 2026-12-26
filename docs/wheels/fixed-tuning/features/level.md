@@ -32,8 +32,10 @@ unzip it into the folder of a sandbox game and load it from that game.
 | the window's spring | one value | *mixed*: each wheel has its own |
 
 **The levelling brings every wheel back to a third of its travel in 3 passes**, each with a spring of its own for the
-load it carries: the window then shows *mixed* springs, *Level* lit, *Full* and *Dry* out. **The
-warning goes** with what caused it, and the toolbar icon comes back to normal.
+load it carries: the window then shows *mixed* springs, *Level* lit, *Full* and *Dry* out. The levelling aims at a
+rover parallel to the ground, which slopes by 2.6° there: the foot of the window says so. This rover's wheels are all mounted at the
+same height, so parallel to the ground means the same compression for all. **The warning goes** with what caused it,
+and the toolbar icon comes back to normal.
 
 ## Played by a script
 
