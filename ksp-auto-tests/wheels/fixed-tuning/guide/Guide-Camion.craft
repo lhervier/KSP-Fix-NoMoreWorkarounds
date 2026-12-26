@@ -1,4 +1,4 @@
-ship = Base 1.25D - Camion v3
+ship = Base 1.25D - Rover
 version = 1.12.5
 description = 
 type = VAB
@@ -3562,6 +3562,12 @@ PART
 	attN = nose,Null_0_0|0.174178004|1.36706996_0|0|1_0|0.174178004|1.36706996_0|0|1
 	attN = bottom,trussPiece3x_4294052258_0|-0.40357399|0_0|-1|0_0|-0.40357399|0_0|-1|0
 	attN = top,dockingPort2_4293940754_0|0.751928985|0_0|1|0_0|0.751928985|0_0|1|0
+	VESSELNAMING
+	{
+		name = Rover
+		type = Rover
+		priority = 10
+	}
 	EVENTS
 	{
 	}
@@ -14569,6 +14575,12 @@ PART
 	modSize = 0,0,0
 	attN = bottom,Null_0_0|-0.100000001|0_0|-1|0_0|-0.100000001|0_0|-1|0
 	attN = top,advSasModule_4293863434_0|0.100000001|0_0|1|0_0|0.100000001|0_0|1|0
+	VESSELNAMING
+	{
+		name = Second étage
+		type = Lander
+		priority = 10
+	}
 	EVENTS
 	{
 	}
@@ -22540,6 +22552,12 @@ PART
 	modSize = 0,0,0
 	attN = bottom,Null_0_0|-0.0610621013|0_0|-1|0_0|-0.0610621013|0_0|-1|0
 	attN = top,fuelTankSmallFlat_4293827320_0|0.0610621013|0_0|1|0_0|0.0610621013|0_0|1|0
+	VESSELNAMING
+	{
+		name = Booster
+		type = Probe
+		priority = 10
+	}
 	EVENTS
 	{
 	}

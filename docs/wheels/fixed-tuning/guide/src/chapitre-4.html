@@ -35,6 +35,7 @@ h2{font-size:clamp(28px,3.6vw,40px)}
 h3{font-size:21px;font-weight:800}
 p{margin:0 0 1em;max-width:66ch}
 .lead{font-size:19px}
+.in>p{max-width:none}
 a{color:inherit}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -126,6 +127,11 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
 .callout-blue{background:var(--blue);color:#fff;box-shadow:0 8px 0 var(--bluedk)}
 .step svg{width:120px;height:90px}
 @media(prefers-reduced-motion:reduce){.zone{transition:none}}
+.links{max-width:560px;margin:0 0 22px}
+.links div{position:relative}
+.links img{width:100%;height:auto;display:block}
+.links .zone{left:6.5%;top:32%;width:52.5%;height:24%;box-shadow:none}
+.links figcaption{color:#f1f0fb;font-size:15px;padding:10px 4px 2px}
 </style>
 </head>
 <body>
@@ -136,8 +142,8 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
   <h1>{{t:chapitre-4.h1}}</h1>
   <p class="lead">{{t:chapitre-4.p_2}}</p>
   <div class="tree">
-   <svg id="rocket" viewBox="0 0 260 640" role="group" aria-label="La fusée découpée en trois morceaux">
-    <g class="piece" data-p="0" tabindex="0" role="button" aria-label="Le camion">
+   <svg id="rocket" viewBox="0 0 260 640" role="group" aria-label="{{t:chapitre-4.aria_rocket}}">
+    <g class="piece" data-p="0" tabindex="0" role="button" aria-label="{{t:chapitre-4.js.p1t}}">
      <rect class="hit" x="30" y="20" width="200" height="120" rx="14"/>
      <rect x="62" y="52" width="136" height="50" rx="10" fill="var(--blue)"/><rect x="152" y="52" width="46" height="50" rx="10" fill="var(--bluedk)"/><rect x="70" y="58" width="8" height="38" rx="4" fill="var(--bluehl)"/>
      <rect x="62" y="84" width="136" height="7" fill="var(--ocre)"/>
@@ -145,7 +151,7 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
      <g fill="var(--metal)"><circle cx="82" cy="112" r="6"/><circle cx="130" cy="112" r="6"/><circle cx="178" cy="112" r="6"/></g>
     </g>
     <rect x="70" y="140" width="120" height="12" rx="4" fill="var(--ocre)"/>
-    <g class="piece" data-p="1" tabindex="0" role="button" aria-label="L'étage d'atterrissage">
+    <g class="piece" data-p="1" tabindex="0" role="button" aria-label="{{t:chapitre-4.js.p2t}}">
      <rect class="hit" x="20" y="152" width="220" height="150" rx="14"/>
      <rect x="76" y="156" width="108" height="104" rx="8" fill="var(--metal)"/><rect x="146" y="156" width="38" height="104" rx="8" fill="var(--metaldk)"/><rect x="84" y="162" width="7" height="92" rx="3" fill="#fff" opacity=".5"/>
      <path d="M108 260h44l10 26h-64z" fill="var(--tower)"/>
@@ -153,7 +159,7 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
      <g fill="var(--tower)"><rect x="26" y="290" width="28" height="7" rx="3"/><rect x="206" y="290" width="28" height="7" rx="3"/></g>
     </g>
     <rect x="58" y="304" width="144" height="12" rx="4" fill="var(--ocre)"/>
-    <g class="piece" data-p="2" tabindex="0" role="button" aria-label="Le booster">
+    <g class="piece" data-p="2" tabindex="0" role="button" aria-label="{{t:chapitre-4.js.p3t}}">
      <rect class="hit" x="6" y="316" width="248" height="316" rx="14"/>
      <rect x="58" y="318" width="144" height="236" rx="10" fill="var(--metal)"/><rect x="152" y="318" width="50" height="236" rx="10" fill="var(--metaldk)"/><rect x="68" y="326" width="8" height="220" rx="4" fill="#fff" opacity=".5"/>
      <rect x="58" y="380" width="144" height="10" fill="var(--blue)"/><rect x="58" y="480" width="144" height="10" fill="var(--blue)"/>
@@ -166,7 +172,7 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
    </svg>
    <div class="card pane" id="card" aria-live="polite"></div>
    <figure class="shot tall" id="win">
-    <img src="{{img:arbre.jpg}}" alt="{{t:chapitre-4.alt_1}}" width="460" height="1055">
+    <img src="{{img:arbre.jpg}}" alt="{{t:chapitre-4.alt_1}}" width="460" height="1053">
     <span class="zone" id="zone"></span>
    </figure>
   </div>
@@ -196,6 +202,10 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
  <div class="in">
   <h2>{{t:chapitre-4.h2_3}}</h2>
   <p class="lead">{{t:chapitre-4.p_5}}</p>
+  <figure class="shot links">
+   <div><img src="{{img:liens.jpg}}" alt="{{t:chapitre-4.alt_links}}" width="430" height="113"><span class="zone"></span></div>
+   <figcaption>{{t:chapitre-4.cap_links}}</figcaption>
+  </figure>
   <div class="steps">
    <div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="38" y="8" width="44" height="30" rx="6" fill="var(--metal)"/><rect x="20" y="44" width="80" height="22" rx="6" fill="var(--blue)"/><g fill="var(--tyre)"><circle cx="34" cy="74" r="10"/><circle cx="86" cy="74" r="10"/></g><path d="M60 40v4" stroke="var(--ocre)" stroke-width="4"/></svg>
     <h3>{{t:chapitre-4.h3_1}}</h3><p>{{t:chapitre-4.p_6}}</p></div>

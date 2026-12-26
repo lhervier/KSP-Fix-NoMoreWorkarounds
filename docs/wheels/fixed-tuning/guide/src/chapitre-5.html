@@ -35,6 +35,7 @@ h2{font-size:clamp(28px,3.6vw,40px)}
 h3{font-size:21px;font-weight:800}
 p{margin:0 0 1em;max-width:66ch}
 .lead{font-size:19px}
+.in>p{max-width:none}
 a{color:inherit}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -135,16 +136,18 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
 .axles span{font-size:14px;text-align:start}.axles strong{font-size:18px}
 .swap .seg{margin-top:10px}.swap .seg button{color:#1d1b3a}
 .hero{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.real{margin-top:34px}
+.hero{align-items:start}
 </style>
 </head>
 <body>
 <header class="band sky">
  <div class="in">
   <nav class="chap" aria-label="{{t:chapitre-5.arialabel_1}}"><a href="chapitre-4.html">{{t:chapitre-5.a_1}}</a><span>{{t:chapitre-5.span_1}}</span><span class="langs">{{langs}}</span></nav>
+  <p class="kick">{{t:chapitre-5.p_1}}</p>
+  <h1>{{t:chapitre-5.h1}}</h1>
   <div class="hero">
    <div>
-    <p class="kick">{{t:chapitre-5.p_1}}</p>
-    <h1>{{t:chapitre-5.h1}}</h1>
     <p class="lead">{{t:chapitre-5.p_2}}</p>
     <p>{{t:chapitre-5.p_3}}</p>
    </div>
@@ -159,6 +162,7 @@ nav.chap .langs{order:-1;flex-basis:100%;text-align:end;opacity:1}nav.chap .lang
     <p class="msg" id="msg" aria-live="polite"></p>
    </div>
   </div>
+  <p class="callout callout-blue real">{{t:chapitre-5.p_real}}</p>
  </div>
 </header>
 

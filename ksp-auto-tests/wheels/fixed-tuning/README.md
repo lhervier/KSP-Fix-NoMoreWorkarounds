@@ -53,6 +53,13 @@ In [`checking/tank-graze/`](checking/tank-graze):
   again would hold one vessel where this one holds two;
 - the runs: `tank-graze-stock`, `tank-graze-fix` (`.txt`, `.log.gz`), ten trials each.
 
+## The guide's docking
+
+[`guide/guide-docking.sfs.zip`](guide/guide-docking.sfs.zip), the save of the docking filmed for the first chapter of
+the [player's guide](../../../docs/wheels/fixed-tuning/guide/), made without this mod: a rover of 1.17 t on four
+RoveMax M1 wheels, on the runway, facing a base of about 45 t standing on four girders. Release the brakes and drive
+straight ahead at 0.8 m/s: the two dock.
+
 ## Features
 
 The pages of what this mod adds, played with it only, all on the rover's save made again, in
