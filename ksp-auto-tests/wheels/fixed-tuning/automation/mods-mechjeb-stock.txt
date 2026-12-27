@@ -1,0 +1,3 @@
+# The mods of "A plane loaded in the air" without this mod: those of mods-stock.txt, and MechJeb, which lands the plane.
+include mods-stock.txt
+ckan    MechJeb2                         2.14.3.0

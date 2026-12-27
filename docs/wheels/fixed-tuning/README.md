@@ -82,14 +82,24 @@ make, and its damper throws it sideways.
 
 **→ Full chapter: [A damper too strong for a light vessel](a-damper-too-strong-for-a-light-vessel.md)**
 
+### No spring until the wheel touches
+
+KSP does not save the spring it worked out. A suspension it loads starts with a spring of zero
+(`ModuleWheelSuspension.spring`, not persistent), and only gets one from `SuspensionSpringUpdate`, which `FixedUpdate`
+calls while the wheel is on the ground. A vessel loaded in the air, a plane on its approach, touches with no spring.
+
+The wheel is late to notice, too: VehiclePhysics moves the spring's rest position by at most 0.02 of the travel per physics
+step (`springSlerpRate`), and without a spring, that position is all the way in. The vessel sinks unopposed for the
+first steps, then meets the whole spring at once, near the end of the travel, and is thrown back up.
+
 ## Checking the culprit
 
 Each case has its page: the craft or save it starts from, the protocol, what it shows on stock and with this mod as
 installed, and the scripts that play it, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
-in an install of KSP 1.12.5 with KSP Community Fixes. The craft and the saves were made without this mod, their
-suspensions never set: with this mod, the fix sets them at the first physics step that sees them, from the vessel's
-mass shared equally among them ([Suspensions never set](#suspensions-never-set)). The bench of a rover docked to a base
-standing on the ground is in [Work in progress](#work-in-progress).
+in an install of KSP 1.12.5 with KSP Community Fixes (and MechJeb, for the plane). The craft and the saves were made
+without this mod, their suspensions never set: with this mod, the fix sets them at the first physics step that sees
+them, from the vessel's mass shared equally among them ([Suspensions never set](#suspensions-never-set)). The bench of a
+rover docked to a base standing on the ground is in [Work in progress](#work-in-progress).
 
 ### A light probe on the runway
 
@@ -113,6 +123,14 @@ it is thrown sideways at up to 14 m/s, and breaks apart in seven trials out of t
 at 2.4 m/s (median), undamaged, in ten trials out of ten.
 
 **→ Full chapter: [Checking the culprit: a landing leg swung against a fuel tank](checking/tank-graze.md)**
+
+### A plane loaded in the air
+
+A plane of 5.5 t, saved on its approach, loaded and landed by an autopilot: on stock, its gears have no spring as they
+touch, and it bounces back into the air for five seconds; with this mod, the springs are there, and it stays on the
+runway.
+
+**→ Full chapter: [Checking the culprit: a plane loaded in the air](checking/loaded-in-flight.md)**
 
 ## Features
 
@@ -318,6 +336,18 @@ if (wheel.wheelCollider.springRate != spring)
   [The fix](#the-fix) was driven by hand: on stock, the rover's rear jumps up and its rear wheels break; with this mod,
   it stays where it was. It has no page played by a script yet, on stock and with this mod, as the other cases have.
   Its save is in [`ksp-auto-tests/wheels/fixed-tuning/guide/`](../../../ksp-auto-tests/wheels/fixed-tuning/guide/).
+- **The default setting of a vessel made of several pieces.** Suspensions never set share the mass of the whole vessel
+  equally, whichever piece they are on. A rover launched on its rocket without having been set, or already docked to a
+  base in a game from before the fix was installed, is then set for its share of the rocket or the base, far too stiff
+  for the rover alone, and keeps that setting once separated: read in the code, not played yet. Each piece should be
+  set for its own mass. The difficulty is a base without suspensions: a piece without suspensions counts by default as
+  resting on its parent, so its mass could still end up on the rover's wheels. Until then, set the rover in the
+  suspension window, *Full* or *Dry* on its own piece.
+- **The default setting and the centre of mass.** Suspensions never set share the vessel's mass equally, wherever its
+  centre of mass is: a wheel close to it carries more than its share, and sinks deeper than aimed at. The two planes of
+  [Integration: planes landing](../../common/integration/planes-landing.md), never set, stand with their main gears
+  pushed in by 40 %, and their nose gear by about 20 %, where 33 % is aimed at. To study: whether the default setting
+  should follow the centre of mass, on top of the vessel's mass.
 - **Typing a value in the part's window.** The spring and the damping ratio shown in the part's window do not take a
   typed value reliably yet: set them from the suspension window.
 - **The checked cases with levelled suspensions.** The checked cases of every fix were played with suspensions set

@@ -1,0 +1,3 @@
+# The mods of "A plane loaded in the air" with this mod as installed.
+include mods-mechjeb-stock.txt
+github  lhervier/KSP-Fix-NoMoreWorkarounds   0.1.0

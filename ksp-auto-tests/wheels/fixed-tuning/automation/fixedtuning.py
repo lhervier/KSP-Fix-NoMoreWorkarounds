@@ -3,9 +3,10 @@ saves, the gestures of the pages, the vessel and its wheels sampled at every oth
 claims.
 
 Two installs, one game: stock (without this mod) and fix (with it, as installed). Both play the sandbox game
-fixed-tuning. This mod is checked whole: no install turns one of its fixes off; its settings are left as they are.
+fixed-tuning. loaded-in-flight, whose plane an autopilot lands, has two of its own, the same with MechJeb: mechjeb-stock
+and mechjeb-fix. This mod is checked whole: no install turns one of its fixes off; its settings are left as they are.
 
-A craft and two saves, all made without this mod, their suspensions never set: with this mod, the fix sets them at
+A craft and three saves, all made without this mod, their suspensions never set: with this mod, the fix sets them at
 the first physics step that sees them, from the vessel's mass shared equally among them; without it, the game does.
 
     fixed-tuning-probe.craft        an OKTO2 probe core on three LT-05 micro landing struts, about 100 kg
@@ -16,14 +17,19 @@ the first physics step that sees them, from the vessel's mass shared equally amo
                                     to a probe of about 400 kg with an F-12 rotation servo (Breaking Ground) and an LT-2
                                     landing leg on it; loaded as made: the game docks the two again as the save loads,
                                     and a save made again would hold one vessel where this one holds two
+    fixed-tuning-loaded-in-flight   the Aeris 3A, a plane of the game of 5.5 t on three LY-10 landing gears, in the air
+                                    13 km from the runway of the space centre; made with MechJeb, and loaded as made: a
+                                    save made again would hold a plane further on
 
-Three checked pages, played on stock and with this mod:
+Four checked pages, played on stock and with this mod:
 
     probe           the probe launched onto the runway from the SPH, sampled for 20 s
     rover-eve       the rover loaded on Eve, sampled for 30 s
     tank-graze      the two vessels undocked, the probe switched to, its servo turned to 179 degrees: the leg swings
                     until its foot meets the side of the tank; sampled for 8 s, ten trials in a row, the save loaded
                     before each
+    loaded-in-flight    the plane landed on the runway by MechJeb's autoland (autoland.py), sampled for 45 s from 100 m
+                    of altitude down
 
 Four Features pages, what this mod adds to the game, played with this mod only (stock has nothing of it), all on the
 rover of rover-eve as saved again:
@@ -35,7 +41,8 @@ rover of rover-eve as saved again:
 
 What the scripts read: the active vessel at every other physics step (sample_members): its speed over the ground (the
 navball's), its vertical speed, its parts, and of each leg or wheel whether it touches the ground and how deep its
-suspension is; KSP.log, for this mod and the suspensions it sets, the parts that explode and each load of a save.
+suspension is; the plane and its landing gears at every physics step (autoland.py); KSP.log, for this mod and the
+suspensions it sets, the parts that explode and each load of a save.
 
 A script of a page, in a folder of automation/, imports it from there:
 
@@ -52,6 +59,7 @@ import threading
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 import ksptest  # noqa: E402
+import autoland  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "construction"))
 import construction  # noqa: E402
 from construction import read_markdown, first  # noqa: E402,F401
@@ -60,31 +68,35 @@ import damperbounce  # noqa: E402
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 GROUP_FOLDER = os.path.dirname(AUTOMATION)
-INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt"}
-WITH_THIS_MOD = {"fix"}
+MECHJEB_STOCK, MECHJEB_FIX = "mechjeb-stock", "mechjeb-fix"
+INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt", MECHJEB_STOCK: "mods-mechjeb-stock.txt",
+            MECHJEB_FIX: "mods-mechjeb-fix.txt"}
+WITH_THIS_MOD = {"fix", MECHJEB_FIX}
 GAME = "fixed-tuning"
 
-# The pages; rover-eve and tank-graze load a save each, probe launches a craft.
-PROBE, ROVER, TANK = "probe", "rover-eve", "tank-graze"
-PAGES = (PROBE, ROVER, TANK)
+# The pages; rover-eve, tank-graze and loaded-in-flight load a save each, probe launches a craft.
+PROBE, ROVER, TANK, PLANE = "probe", "rover-eve", "tank-graze", "loaded-in-flight"
+PAGES = (PROBE, ROVER, TANK, PLANE)
 # Each save made on stock (the starting point); the rover's is made again by _setup/setup.py with this mod, which both
-# installs load. The tank's is loaded as made (see above).
-START = {ROVER: "fixed-tuning-" + ROVER, TANK: "fixed-tuning-" + TANK}
+# installs load. The tank's and the plane's are loaded as made (see above).
+START = {ROVER: "fixed-tuning-" + ROVER, TANK: "fixed-tuning-" + TANK,
+         PLANE: "fixed-tuning-" + PLANE}
 SAVE_AGAIN = {ROVER: START[ROVER] + "-save-again"}
 FOLDERS = {page: os.path.join(GROUP_FOLDER, "checking", page) for page in PAGES}
 STEPS = [ROVER]
 CRAFT_FILE = os.path.join(FOLDERS[PROBE], "fixed-tuning-probe.craft")
 
-PROVIDED = {GAME: [os.path.join(FOLDERS[scene], START[scene] + ".sfs.zip") for scene in (ROVER, TANK)]}
+PROVIDED = {GAME: [os.path.join(FOLDERS[scene], START[scene] + ".sfs.zip") for scene in (ROVER, TANK, PLANE)]}
 BOTH = ("stock", "fix")
 LEVEL, WARNINGS, RAMP, BY_HAND = "level", "warnings", "ramp", "by-hand"
 FEATURES = (LEVEL, WARNINGS, RAMP, BY_HAND)
 SAVES = {PROBE: {i: [] for i in BOTH},
          ROVER: {i: [SAVE_AGAIN[ROVER]] for i in BOTH},
-         TANK: {i: [START[TANK]] for i in BOTH}}
+         TANK: {i: [START[TANK]] for i in BOTH},
+         PLANE: {i: [START[PLANE]] for i in (MECHJEB_STOCK, MECHJEB_FIX)}}
 for feature in FEATURES:
     SAVES[feature] = {"fix": [SAVE_AGAIN[ROVER]]}
-SCENE_OF = {SAVE_AGAIN[ROVER]: ROVER, START[TANK]: TANK}
+SCENE_OF = {SAVE_AGAIN[ROVER]: ROVER, START[TANK]: TANK, START[PLANE]: PLANE}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME, crafts={PROBE: [CRAFT_FILE]})
 
@@ -97,6 +109,8 @@ PARTS = {PROBE: 7, ROVER: 8, TANK: 7}
 WHEELS = {PROBE: [749513586, 1180879122, 4027944517],
           ROVER: [676211534, 1142815800, 2431374773, 2754713754],
           TANK: [743591245]}
+# The plane: its landing gears by persistent id, the speeds the autoland is set to (m/s), no brake at the touch.
+AERIS = autoland.Plane("Aeris 3A", START[PLANE], 18, (87080048, 1823017644, 563231461), 80, 60, False)
 # The F-12 servo of the tank's probe, and the angle given to it: the slider counts its steps of 1 from -179.99, so
 # 179 gives 179.01, where 180 would give 180.01, taken for -179.99, and the servo would turn the other way.
 SERVO = 3831043543
@@ -112,7 +126,7 @@ FEATURES_FOLDER = os.path.join(GROUP_FOLDER, "features")
 RAMP_SECONDS = 4
 
 # How long each scene is sampled; the tank's trials.
-SECONDS = {PROBE: 20, ROVER: 30, TANK: 8}
+SECONDS = {PROBE: 20, ROVER: 30, TANK: 8, PLANE: 45}
 TRIALS = 10
 # The end of a run over which the vessel's speed is read: the last seconds sampled.
 LAST_SECONDS = 10
@@ -239,6 +253,11 @@ def play_tank(ksp, folder, save, install):
         ksptest.read("list_vessels", loaded=True)
 
 
+def play_plane(ksp, folder, save, install):
+    """The plane loaded in the air, landed by the autoland, sampled from 100 m of altitude down."""
+    autoland.land(ksp, folder, AERIS, SECONDS[PLANE])
+
+
 # --- Playing the Features pages ----------------------------------------------------------------------------------
 
 WINDOW = ["watch.Stiff", "watch.Soft", "IconWarns", "WarningsPosted", "LastWarning"]
@@ -357,8 +376,8 @@ def play_by_hand(ksp, folder, save, install):
     read_piece("set by hand")
 
 
-PLAY = {ROVER: play_rover, TANK: play_tank, LEVEL: play_level, WARNINGS: play_warnings, RAMP: play_ramp,
-        BY_HAND: play_by_hand}
+PLAY = {ROVER: play_rover, TANK: play_tank, PLANE: play_plane, LEVEL: play_level, WARNINGS: play_warnings,
+        RAMP: play_ramp, BY_HAND: play_by_hand}
 
 
 def run_main(description, page):
@@ -492,6 +511,38 @@ def extract(raw, log, page):
         for scene, label, data, rows in ((s, lb, d, rows_of(d, s)) for s, lb, d in found)]))
 
 
+def extract_plane(raw, log):
+    """The Markdown of a run of loaded-in-flight: the landing, the springs just before the touch, the first steps."""
+    sections = ksptest.parse_log(raw)
+    found = [(label, data, autoland.summary(AERIS, data)) for scene, label, data in samples(sections)]
+    landed = [(AERIS, s) for _, _, s in found if s]
+    print("## The landing")
+    print()
+    print(ksptest.table(["speed at the touch", "sinking at", "back in the air", "main gears pushed in, at most",
+                         "nose gear pushed in, at most", "parts"],
+                        [["%.1f m/s" % s["speed"], "%.2f m/s" % s["sink"], "%.2f s" % s["air"],
+                          "%.0f %%" % max(s["most"][:2]), "%.0f %%" % s["most"][2], s["parts"]] for _, s in landed]))
+    print()
+    print("## The springs, one step before the touch")
+    print()
+    print(autoland.springs_table(landed))
+    print()
+    print("## Sinking, m/s, at the first steps")
+    print()
+    print(autoland.sinking_table(landed))
+    print()
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in LOG]))
+    print()
+    print("### Samples")
+    print()
+    print(ksptest.table(["scene", "label", "samples", "seconds"], [
+        [PLANE, label, len(data["rows"]), "%.1f" % autoland.seconds(data)] for label, data, _ in found]))
+
+
 def extract_feature(raw, log, page):
     """The Markdown of a run of a Features page: the warning at each step, the rover's piece and its wheels at each
     step, the levelling, and for ramp the springs read at every physics step."""
@@ -566,7 +617,10 @@ def extract_feature(raw, log, page):
 
 def extract_main(page):
     """The main of a page's extract.py: argv is <raw log> <KSP.log>."""
-    (extract_feature if page in FEATURES else extract)(sys.argv[1], sys.argv[2], page)
+    if page == PLANE:
+        extract_plane(sys.argv[1], sys.argv[2])
+    else:
+        (extract_feature if page in FEATURES else extract)(sys.argv[1], sys.argv[2], page)
 
 
 # --- Validating --------------------------------------------------------------------------------------------------
