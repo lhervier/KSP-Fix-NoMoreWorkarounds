@@ -73,7 +73,8 @@ lander and the tanker, out of 25.
 **What this page leaves alone.** The tanker is docked through a Clamp-O-Tron Jr. docking port: 20 kg held between
 pieces of tens of tonnes, which the physics holds badly. The tanker and the robotic arm it is docked to, 74 parts, rock
 on it a few centimetres, about every 7 seconds (a top speed of 34 mm/s), after a load or after time warp, or not,
-from one run to the next. Their shape is left out of the figures above; their robotic parts are read all the same.
+from one run to the next. Their shape is left out of the figures above; their robotic parts are read all the same, and
+the two 1P4 pistons of the arm move with it, by up to 13 mm in other runs.
 
 ## Played by a script
 
@@ -94,8 +95,9 @@ session, `extract.py` writes the tables the figures above come from, and `valida
 page says of them, one PASS or FAIL per claim: this mod running, three flights started, no part exploded, no
 exception before KSP is asked to quit; all 750 parts kept; below 60 mm/s from 5 s on; no part farther than 60 mm from
 where it stood against the root, a minute on or since the first load (but the tanker and its arm); the root part
-within 1 mm of where it stood at the first load; the robotic parts within 0.01 m and 0.5° of the first load; every leg
-between 20 and 70 %, none on its end-stops; no warning; 25 pieces, 3 listed. Each script tells how to run it.
+within 1 mm of where it stood at the first load; the robotic parts within 0.01 m and 0.5° of the first load (0.03 m for
+the two 1P4 pistons of the tanker's arm, which rock with it); every leg between 20 and 70 %, none on its end-stops; no
+warning; 25 pieces, 3 listed. Each script tells how to run it.
 
 The raw log and the `KSP.log` of the run on this page, in
 [`ksp-auto-tests/common/integration/mun-base/`](../../../ksp-auto-tests/common/integration/mun-base/):

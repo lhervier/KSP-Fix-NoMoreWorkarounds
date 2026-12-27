@@ -46,10 +46,13 @@ without it.
 
 ## Integration tests
 
-The whole mod on vessels nobody built for a test, played with this mod only, each loaded, warped and loaded again: a
-player's base on the Mun, and a crane holding a tanker.
+The whole mod on vessels nobody built for a test. A player's base on the Mun and a crane holding a tanker, each loaded,
+warped and loaded again, are played with this mod only; a small rover parked on a truck that drives, brakes and turns,
+and two planes landed by MechJeb, are played in stock KSP too.
 
-**→ [A base on the Mun](integration/mun-base.md)**, **[A crane on the Mun](integration/mun-crane.md)**, and their runs in
+**→ [A base on the Mun](integration/mun-base.md)**, **[A crane on the Mun](integration/mun-crane.md)**,
+**[A rover on a truck](integration/rover-on-a-truck.md)**, **[Planes landing](integration/planes-landing.md)**, and
+their runs in
 [`common/integration`](../../ksp-auto-tests/common/integration/README.md)
 
 ## Work in progress

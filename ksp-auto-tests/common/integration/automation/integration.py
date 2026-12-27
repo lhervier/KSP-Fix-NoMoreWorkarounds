@@ -2,10 +2,11 @@
 gestures, the readings, the tables and the claims.
 
 An integration test plays this mod whole on a vessel of a player, not on a bench made for one fix: what it shows is
-that the fixes hold together. It is played with this mod only: in stock KSP, the vessels it loads blow apart.
+that the fixes hold together. Two pages are played with this mod only: in stock KSP, the vessels they load blow apart. The
+others, rover-on-a-truck and planes-landing, are played in stock KSP too.
 
-One install, one game: fix (this mod, as installed), the sandbox game integration. Two saves, one vessel each, loaded
-as made:
+Two installs, one game: stock (without this mod) and fix (this mod, as installed), the sandbox game integration; the
+same two with MechJeb, mechjeb-stock and mechjeb-fix, for planes-landing. Five saves, loaded as made:
 
     integration-mun-base    on the Mun, a player's base of 750 parts, made with this mod and played with it
                             (Base Mu 01 - Harraud: trusses, a ground anchor, 19 robotic parts, 25 pieces docked
@@ -13,8 +14,13 @@ as made:
     integration-mun-crane   on the Mun, the crane of the bench of Vessel Bodies (SuspensionBounce Crane, 112 parts,
                             six TR-2L wheels, three pistons and two hinges, a tanker of 19.5 t hanging from its 1P4
                             piston), made without this mod: its suspensions never set
+    integration-rover-on-a-truck    on flat grass, a truck of 6 t and a rover of 0.26 t parked on its deck, no setting of
+                            this mod in it
+    integration-aeris-3a, integration-stearwing-a300    two planes of the game in the air 13 km from the runway, made in
+                            stock KSP
 
-Two pages, one per save, played the same way:
+Four pages. The scripts of rover-on-a-truck are described in rovertruck.py, those of planes-landing in planes.py and autoland.py; the
+other two are played the same way:
 
     mun-base, mun-crane     the save loaded, left a minute and saved with this mod, then that save loaded (the stage
                             loaded); then the vessel warped an hour on rails; then saved and loaded again. At each of
@@ -49,17 +55,25 @@ from construction import read_markdown, first  # noqa: E402,F401
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 GROUP_FOLDER = os.path.dirname(AUTOMATION)
-INSTALLS = {"fix": "mods-fix.txt"}
+INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt",
+            "mechjeb-stock": "mods-mechjeb-stock.txt", "mechjeb-fix": "mods-mechjeb-fix.txt"}
 GAME = "integration"
 
-MUN_BASE, MUN_CRANE = "mun-base", "mun-crane"
-PAGES = (MUN_BASE, MUN_CRANE)
+MUN_BASE, MUN_CRANE, ROVER_ON_A_TRUCK = "mun-base", "mun-crane", "rover-on-a-truck"
+PAGES = (MUN_BASE, MUN_CRANE, ROVER_ON_A_TRUCK)
 START = {page: "integration-" + page for page in PAGES}
+# The planes MechJeb lands: one page, a save per plane.
+PLANES_LANDING = "planes-landing"
+PLANES = ("integration-aeris-3a", "integration-stearwing-a300")
 FOLDERS = {page: os.path.join(GROUP_FOLDER, page) for page in PAGES}
 # No save is made again by _setup: each run saves its vessel with this mod first (see PREPARE_SECONDS).
 STEPS = []
-PROVIDED = {GAME: [os.path.join(FOLDERS[page], START[page] + ".sfs.zip") for page in PAGES]}
+PROVIDED = {GAME: [os.path.join(FOLDERS[page], START[page] + ".sfs.zip") for page in PAGES] +
+            [os.path.join(GROUP_FOLDER, PLANES_LANDING, save + ".sfs.zip") for save in PLANES]}
+# In stock KSP, the base and the crane blow apart: with this mod only. The truck and its rover play in both.
 SAVES = {page: {"fix": [START[page]]} for page in PAGES}
+SAVES[ROVER_ON_A_TRUCK]["stock"] = [START[ROVER_ON_A_TRUCK]]
+SAVES[PLANES_LANDING] = {"mechjeb-stock": list(PLANES), "mechjeb-fix": list(PLANES)}
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
 
 # The vessel of each page, as the game names it, and its parts.
@@ -482,7 +496,8 @@ def per_second(cell):
 def check_page(checks, tables, page, limits):
     """The claims of a page, the same for every vessel, with its limits: top_speed (mm/s, from SETTLE_S on), shape
     (mm, the farthest part a minute on and since the first load), slide (mm, the root part since the first load),
-    piston (m) and angle (°, each robotic part since the first load, but those of left_alone), compression (%, the
+    piston (m) and angle (°, each robotic part since the first load, but those of left_alone; swinging, {part: m},
+    the pistons with a limit of their own), compression (%, the
     lowest and the highest), and pieces (the pieces of the Suspensions window and those it lists, or None)."""
     vessel = VESSEL[page]
     log = {r["line"]: r["count"] for r in rows_of(tables, "KSP.log")}
@@ -521,11 +536,14 @@ def check_page(checks, tables, page, limits):
 
     robotics = rows_of(tables, "The robotic parts")
     left = {str(p) for p in limits.get("left_alone", ())}
+    swinging = {str(p): limit for p, limit in limits.get("swinging", {}).items()}
     moved = [(r["stage"], r["title"], r["since the first load"]) for r in robotics if r["part"] not in left
              and over(first(r["since the first load"]),
-                      limits["piston"] if r["since the first load"].endswith(" m") else limits["angle"])]
-    checks.check("robotic parts where they were: within %.3f m and %.1f° of the first load%s"
-                 % (limits["piston"], limits["angle"], " (but %d left alone)" % len(left) if left else ""),
+                      swinging.get(r["part"], limits["piston"]) if r["since the first load"].endswith(" m")
+                      else limits["angle"])]
+    checks.check("robotic parts where they were: within %.3f m and %.1f° of the first load%s%s"
+                 % (limits["piston"], limits["angle"], " (but %d left alone)" % len(left) if left else "",
+                    " (%d swinging: %.3f m)" % (len(swinging), max(swinging.values())) if swinging else ""),
                  len(robotics) == len(ROBOTICS[vessel]) * len(STAGES) and not moved,
                  detail=str(moved) if moved else "%d read" % len(robotics))
 

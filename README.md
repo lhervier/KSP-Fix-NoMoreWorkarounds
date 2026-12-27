@@ -268,14 +268,22 @@ See [It changes how some stock objects are organised](#it-changes-how-some-stock
 ## Integration tests
 
 Each fix is checked on a vessel built to show its bug. The integration tests play the whole mod on vessels nobody
-built for a test, with this mod only: in stock KSP, they blow apart.
+built for a test.
 
-Each is loaded, warped an hour, saved and loaded again:
+Two are loaded, warped an hour, saved and loaded again, with this mod only: in stock KSP, they blow apart.
 
 - [A base on the Mun](docs/common/integration/mun-base.md): a player's base of 750 parts, 25 vessels docked into it
   and 19 robotic parts. Nothing breaks, nothing slides, nothing jumps.
 - [A crane on the Mun](docs/common/integration/mun-crane.md): a crane on six wheels, a tanker of 19.5 t hanging from
   its piston. Nothing breaks, nothing jumps.
+
+The others are played in stock KSP too:
+
+- [A rover on a truck](docs/common/integration/rover-on-a-truck.md): a small rover parked on the deck of a truck that
+  drives, brakes and turns. It stays on the deck in both; with this mod, it slides back less than half as far as the
+  truck sets off.
+- [Planes landing](docs/common/integration/planes-landing.md): two planes of the game, of 5.5 and 49 t, landed by
+  MechJeb. Both land whole in both; the light one bounces in stock KSP, and not with this mod.
 
 ## Installing
 
