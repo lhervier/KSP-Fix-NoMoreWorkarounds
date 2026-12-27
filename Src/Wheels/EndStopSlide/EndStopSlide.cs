@@ -385,6 +385,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.endstopslide
                     // tyres only hold by creeping. The travel left is still measured along the axis (rate).
                     p.axis = w.hit.normal;
                     p.rate = w.rate;
+                    p.against = w.touched;
+                    p.againstVelocity = w.touchedVelocity;
                     near |= w.gap <= Mathf.Max(0f, w.closing + fall) * dt;
                     p.gap = Mathf.Max(0f, w.gap);
                 }

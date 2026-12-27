@@ -67,10 +67,10 @@ The force pushes along the normal of the ground, not along the axis of the suspe
 end-stop passes the ground's reaction on through the tyre, the ground can only push along its normal, and what holds
 the wheel along the ground is the tyre's own force. Along the axis, a vessel tilted to the ground, some wheels on their
 end-stops and the others still on their springs, would be pushed along the ground by a part of its load, which the
-tyres only hold by creeping: the rover crept on flat ground, brakes on. The travel, on the other hand, is measured
-along the axis, and that matters at speed: measured along the normal of the ground, a normal tilted for a single step,
-by a bump or a seam between two pieces of terrain, would turn part of the forward speed into a speed towards the
-end-stop, and call for a force many times the weight.
+tyres only hold by creeping.
+
+What the wheel touches may itself move: the deck of a truck another rover is parked on. The body it belongs to gets the
+opposite force, so that the truck carries the rover's whole weight, as PhysX does for the spring and VPP for the tyre.
 
 Among the endless ways four wheels can carry the same vessel, the solver takes the evenest
 ([Sharing between the contacts](../../common/vessel-bodies/README.md#sharing-between-the-contacts)).
@@ -86,10 +86,17 @@ its end-stop on by its speed over a step before it measures the travel it has le
 or leaving it, is measured as reported. The contacts are read once per step for both fixes
 ([Vessel Bodies](../../common/vessel-bodies/README.md#one-read-of-the-wheels-contacts-per-vessel-and-per-step)).
 
-The travel is measured along the axis of the suspension, down to the ground. A leg that leans out, as the LT-1 does,
-closes its travel faster than the lander comes down, and the lander comes down faster than the leg moves along its
-axis: the speed along the axis is divided by the square of the axis's share along the normal of the ground. Only that
-share comes from the ground, not the direction of its normal, for the reason above.
+The travel is measured along the axis of the suspension, down to the ground. It closes at the wheel's speed towards the
+ground, along the ground's normal, divided by the axis's share along that normal: a leg that leans out, as the LT-1
+does, closes its travel faster than the lander comes down. The speed along the ground does not count: a plane that
+touches down at 60 m/s, sinking at 2 m/s, closes the travel of its gears at about 2 m/s.
+
+A bump, or a seam between two pieces of terrain, can tilt the normal for a single step. The fix works the speed out with
+the normal of this step and with that of the step before, and keeps the lower of the two: ground that really rises is
+followed one step late.
+
+The speed is the one seen from the collider the wheel touches. The terrain and the runway do not move; the deck of
+another vessel does, and only the speed relative to it closes the travel.
 
 ### After a time warp
 
@@ -125,7 +132,8 @@ first wheel (`Solve`). Each wheel has a probe (`Probe`), which is also its conta
 with the contacts of the vessel's wheels, read once per step for both fixes (`WheelContacts.Of`,
 [Vessel Bodies](../../common/vessel-bodies/README.md#wheelcontacts)): the normal of the ground each wheel's force pushes along
 (`w.hit.normal`), the axis of each suspension (`w.axis`), how fast the wheel
-closes its travel, along that axis over the square of the axis's share along the ground normal (`w.rate`), and the
+closes its travel, along the ground normal over the axis's share along it (`w.rate`), the body it touches, if any, and
+its velocity there (`w.touched`, `w.touchedVelocity`), and the
 travel it has left, moved on by a step for a wheel coming towards its end-stop
 ([Where the wheel is now](#where-the-wheel-is-now)). The probes of the wheels that read has forgotten are dropped
 ([After a time warp](#after-a-time-warp)). The fix follows the vessel only if a wheel could reach its end-stop during

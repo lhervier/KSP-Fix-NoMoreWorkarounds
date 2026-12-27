@@ -192,13 +192,19 @@ Level also use for the compression they show), and moves on the travel left for 
 (`Predict`):
 
 ```csharp
-float upright = Mathf.Max(0.5f, Vector3.Dot(w.hit.normal, w.axis));
-w.rate = w.axis / (upright * upright);
-w.closing = -Vector3.Dot(w.body.GetPointVelocity(w.hit.point), w.rate);
+Vector3 velocity = w.body.GetPointVelocity(w.hit.point) - w.touchedVelocity;
+w.rate = RateAlong(w.hit.normal, w.axis);   // normal / Mathf.Max(0.5f, Vector3.Dot(normal, axis))
+w.closing = -Vector3.Dot(velocity, w.rate);
+...
 w.gap = (1f - w.compression) * w.travel;
 ...
 w.gap -= Mathf.Max(0f, w.closing) * dt;
 ```
+
+`touchedVelocity` is how fast the body of the collider the wheel touches moves at the contact, zero for the terrain,
+which has no body. The rate is worked out the same way with the normal of the step before (`ReadRate`), and the one
+that gives the lower closing speed is kept
+([Where the wheel is now](../../wheels/end-stop-slide/README.md#where-the-wheel-is-now)).
 
 The compression is measured where PhysX's `WheelCollider` really is (`ContactDepth`): Vehicle Physics Pro's own depth
 leaves out the centre the part gives the wheel, which the LT-1 leg sets to −0.119 m.
@@ -224,8 +230,9 @@ return reported + along * (spring.spring * w.step + spring.damper * (w.step - w.
 The solver is `ContactSolver`, in
 [Src/Common/VesselBodies/ContactSolver.cs](../../../Src/Common/VesselBodies/ContactSolver.cs). A fix hands it each
 contact as a `ContactSolver.Contact`: the rigidbody (`body`), the point (`point`), the direction the force pushes along
-(`axis`), the vector a velocity is projected on to give how fast the contact opens (`rate`), and what it may close in
-the step (`gap`); the solver writes the force back (`held`). Once per vessel and per step, the fix gets the vessel's
+(`axis`), the vector a velocity is projected on to give how fast the contact opens (`rate`), the body it pushes
+against and that body's velocity there (`against`, `againstVelocity`), and what it may close in the step (`gap`); the
+solver writes the force back (`held`). Once per vessel and per step, the fix gets the vessel's
 `ContactSolver.Balance` from `ContactSolver.Begin`, then either leaves the vessel alone for the step
 (`ContactSolver.Idle`) or hands it all its contacts, those that touch, the forces it knows of
 (`ContactSolver.KnownForce`: over the last step, `force`, and over the coming one, `coming`) and the mean normal of the
@@ -266,7 +273,7 @@ it below zero:
 
 ```csharp
 float gap = c.gap;
-float separating = Vector3.Dot(c.rate, velocity + Vector3.Cross(spin, arm));
+float separating = Vector3.Dot(c.rate, velocity + Vector3.Cross(spin, arm) - c.againstVelocity);
 rhs[k] = separating + dt * (Vector3.Dot(c.rate, acceleration) + Vector3.Dot(holdRow[k], angularAcceleration)) +
     gap / dt;
 ```
@@ -289,7 +296,8 @@ float value = s / (a[k * n + k] + lambda);
 value = float.IsNaN(value) || value < 0f ? 0f : value;
 ```
 
-Each force is applied to its contact's rigidbody, at the contact point:
+Each force is applied to its contact's rigidbody, at the contact point, and the opposite one to the body it pushes
+against, if any:
 
 ```csharp
 c.heldForce = c.axis * f[k];
@@ -297,6 +305,10 @@ c.heldPoint = c.point;
 if (f[k] > 0f && c.body != null)
 {
     c.body.AddForceAtPosition(c.heldForce, c.heldPoint, ForceMode.Force);
+    if (c.against != null)
+    {
+        c.against.AddForceAtPosition(-c.heldForce, c.heldPoint, ForceMode.Force);
+    }
     ...
 }
 ```

@@ -60,6 +60,12 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
             /// A velocity's component on this vector is how fast the gap of the contact opens (positive) or closes.
             /// </summary>
             internal Vector3 rate;
+            /// <summary>
+            /// The body the contact pushes against, which gets the opposite force, null for none, such as the terrain;
+            /// and how fast it moves at the contact, taken to stay the same over the coming step.
+            /// </summary>
+            internal Rigidbody against;
+            internal Vector3 againstVelocity;
             /// <summary>How much of its gap the contact may close by the end of the coming step (m), none negative.</summary>
             internal float gap;
 
@@ -483,7 +489,7 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
                 holdTurn[k] = inverse.Times(holdArm[k]);
                 holdRow[k] = Vector3.Cross(arm, c.rate);
                 float gap = c.gap;
-                float separating = Vector3.Dot(c.rate, velocity + Vector3.Cross(spin, arm));
+                float separating = Vector3.Dot(c.rate, velocity + Vector3.Cross(spin, arm) - c.againstVelocity);
                 rhs[k] = separating + dt * (Vector3.Dot(c.rate, acceleration) + Vector3.Dot(holdRow[k], angularAcceleration)) +
                     gap / dt;
                 // Start from the force found at the step before, when there is one.
@@ -531,6 +537,10 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
                 if (f[k] > 0f && c.body != null)
                 {
                     c.body.AddForceAtPosition(c.heldForce, c.heldPoint, ForceMode.Force);
+                    if (c.against != null)
+                    {
+                        c.against.AddForceAtPosition(-c.heldForce, c.heldPoint, ForceMode.Force);
+                    }
                     balance.heldNormal += f[k];
                     balance.holding++;
                 }

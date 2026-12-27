@@ -61,11 +61,20 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
             /// <summary>The axis of the suspension, a unit vector, along which PhysX's end-stop works.</summary>
             internal Vector3 axis;
             /// <summary>
-            /// A velocity's component on this vector is how fast the travel opens (positive) or closes: the axis over
-            /// the square of its share along the ground normal. Zero off the ground.
+            /// A velocity's component on this vector is how fast the travel opens (positive) or closes: the ground
+            /// normal over the axis's share along it (<see cref="ReadRate"/>). Zero off the ground.
             /// </summary>
             internal Vector3 rate;
-            /// <summary>How fast the wheel's body closes its travel at the contact point (m/s); 0 off the ground.</summary>
+            /// <summary>
+            /// The body of the collider the wheel touches, null for one that has none, such as the terrain, and how fast
+            /// that body moves at the contact point. Null and zero off the ground.
+            /// </summary>
+            internal Rigidbody touched;
+            internal Vector3 touchedVelocity;
+            /// <summary>
+            /// How fast the wheel's body closes its travel at the contact point, seen from the collider it touches (m/s);
+            /// 0 off the ground.
+            /// </summary>
             internal float closing;
             /// <summary>
             /// The travel left before the end-stop (m), where the wheel is at the start of the coming step when
@@ -87,6 +96,7 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
             internal float lastStep;
             internal float lastReadTime = -1f;
             internal bool lastGrounded;
+            internal Vector3 lastNormal;
         }
 
         private static readonly MethodInfo CalculateSuspensionTravel =
@@ -302,6 +312,7 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
             {
                 w.lastStep = w.step;
                 w.lastGrounded = w.grounded;
+                w.lastNormal = w.hit.normal;
                 w.lastReadTime = w.readTime;
                 w.readTime = now;
             }
@@ -310,6 +321,8 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
             // The end-stop works along the axis of the suspension, as PhysX's does.
             w.axis = col.cachedTransform.up;
             w.rate = Vector3.zero;
+            w.touched = null;
+            w.touchedVelocity = Vector3.zero;
             w.closing = 0f;
             w.gap = 0f;
             w.step = 0f;
@@ -318,15 +331,7 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
             {
                 return;
             }
-            // PhysX measures the travel along the axis, down to the ground: a leg that leans out closes it faster than
-            // the vessel comes down, and the vessel comes down faster than the leg moves along its axis. The rate at
-            // which the travel opens, for a vessel coming straight down onto the ground, is the speed along the axis
-            // over the square of the axis's share along the ground normal. Only the tilt of the axis to the ground is
-            // taken from the ground normal, not its direction: a normal tilted for a single step, by a bump or a seam
-            // between two pieces of terrain, would turn part of the forward speed into a speed towards the end-stop.
-            float upright = Mathf.Max(0.5f, Vector3.Dot(w.hit.normal, w.axis));
-            w.rate = w.axis / (upright * upright);
-            w.closing = -Vector3.Dot(w.body.GetPointVelocity(w.hit.point), w.rate);
+            ReadRate(w, now, dt);
             w.gap = (1f - w.compression) * w.travel;
             // The contact is the one PhysX found at the start of the last step, the wheel where it was a step ago: the
             // wheel has since moved by its speed over that step. Read as it is, a wheel coming fast is a step short of
@@ -338,6 +343,52 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
                 w.gap -= Mathf.Max(0f, w.closing) * dt;
             }
             w.comingForce = ComingForce(w, col, now, dt);
+        }
+
+        /// <summary>
+        /// Works out how fast the grounded wheel <paramref name="w"/> closes its travel (<see cref="Wheel.rate"/>,
+        /// <see cref="Wheel.closing"/>), from its contact read at this step, seen from the collider it touches
+        /// (<see cref="Wheel.touched"/>).
+        /// </summary>
+        private static void ReadRate(Wheel w, float now, float dt)
+        {
+            // PhysX measures the travel along the axis, down to the ground: it closes at the speed towards the ground,
+            // along its normal, over the axis's share along that normal. The speed along the axis would not do: the
+            // axis of a wheel is seldom quite square to the ground, and a part of the forward speed would count as a
+            // speed towards the end-stop, a plane touching down at 60 m/s read as falling at 11 m/s instead of 2.
+            //
+            // The ground may be another vessel, the deck of a moving truck: only the speed relative to it counts, as in
+            // PhysX's own wheels.
+            w.touched = w.hit.collider != null ? w.hit.collider.attachedRigidbody : null;
+            if (w.touched != null)
+            {
+                w.touchedVelocity = w.touched.GetPointVelocity(w.hit.point);
+            }
+            Vector3 velocity = w.body.GetPointVelocity(w.hit.point) - w.touchedVelocity;
+            w.rate = RateAlong(w.hit.normal, w.axis);
+            w.closing = -Vector3.Dot(velocity, w.rate);
+            // A normal tilted for a single step, by a bump or a seam between two pieces of terrain, would do the same
+            // to the forward speed: of this step's normal and the last one's, the one that closes the travel slower is
+            // kept. Ground that does rise is then followed one step late.
+            if (w.lastGrounded && Mathf.Abs(now - w.lastReadTime - dt) < dt * 0.25f)
+            {
+                Vector3 lastRate = RateAlong(w.lastNormal, w.axis);
+                float lastClosing = -Vector3.Dot(velocity, lastRate);
+                if (lastClosing < w.closing)
+                {
+                    w.rate = lastRate;
+                    w.closing = lastClosing;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns the vector on which a velocity's component is how fast a travel along <paramref name="axis"/> opens,
+        /// over flat ground of that <paramref name="normal"/>.
+        /// </summary>
+        private static Vector3 RateAlong(Vector3 normal, Vector3 axis)
+        {
+            return normal / Mathf.Max(0.5f, Vector3.Dot(normal, axis));
         }
 
         /// <summary>
