@@ -120,6 +120,15 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             return this;
         }
 
+        private GameObject _autoRow;
+        private TextMeshProUGUI _autoSetFor;
+        public PieceBodyController WithAutoSetFor(GameObject row, TextMeshProUGUI label)
+        {
+            this._autoRow = row;
+            this._autoSetFor = label;
+            return this;
+        }
+
         private SliderController _slider;
         public PieceBodyController WithSlider(SliderController slider)
         {
@@ -318,6 +327,17 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                     _level.SetInteractable(PieceChoices.CannotLevel(piece) == null);
                 }
                 _carries.gameObject.SetActive(PieceLoads.CarriesAnything(piece));
+                if (_autoRow.activeSelf != auto)
+                {
+                    _autoRow.SetActive(auto);
+                }
+                if (auto)
+                {
+                    _autoSetFor.text = ModLocalization.GetString("suspensions_autoSetFor",
+                        Mass(PieceLoads.RefMass(piece, MassKind.Mean)),
+                        Mass(PieceLoads.RefMass(piece, MassKind.Current)),
+                        AutoBody(piece).displayName.LocalizeRemoveGender());
+                }
 
                 float min, max, spring;
                 PieceChoices.SpringRange(piece, out min, out max);
@@ -407,6 +427,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 button.SetColors(SuspensionsPalette.ButtonColor, SuspensionsPalette.ButtonHoverColor,
                     SuspensionsPalette.ButtonTextColor);
             }
+        }
+
+        /// <summary>The body automatic set the piece for: the one its suspensions keep, else the window's.</summary>
+        private static CelestialBody AutoBody(Piece piece)
+        {
+            ModuleSuspensionTuning tuned = piece.Suspensions.Find(t => t.IsAuto && t.tunedBody != "");
+            CelestialBody body = tuned != null ? FlightGlobals.Bodies.Find(b => b.bodyName == tuned.tunedBody) : null;
+            return body ?? PieceChoices.BodyOf(piece);
         }
 
         private static string Mass(double mass)

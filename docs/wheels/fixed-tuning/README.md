@@ -210,14 +210,14 @@ player set, it becomes manual, set for its share of the mean mass. One the playe
 A button with a spring on the toolbar, in the editors and in flight, opens the *Suspensions* window. It cuts the vessel
 into pieces, from its root part: a new piece starts past each decoupler not fired yet, each pair of docking ports
 docked, and each claw holding something. A piece is named after the name the player gave it, the name it had before
-docking, or its command module, and shows a badge for what separates it from its parent: hovered, that part turns
-green on the vessel; clicked, its window opens. A piece is listed when it, a piece under it or its parent has
-suspensions.
+docking, or its command module, and shows a badge for what separates it from its parent. Hovering its name turns all
+its parts green on the vessel; the gear beside it opens the window of the part it is named after. A piece is listed
+when it, a piece under it or its parent has suspensions.
 
 For each piece:
 
-- **Auto** or **Manual**, for all its suspensions. In *Auto*, only the bars, *Level on the ground* and who carries whom
-  are shown; the rest of this list, the spring, the body, the damping ratio and the ticks, comes with *Manual*.
+- **Auto** or **Manual**, for all its suspensions. In *Auto*, only the bars, *Level on the ground*, who carries whom and
+  what automatic set the piece for (its mass halfway between empty and full, its mass now, the body) are shown; the rest of this list, the spring, the body, the damping ratio and the ticks, comes with *Manual*.
 - **One bar per suspension**, with a tick that chooses which ones the buttons set (*All* and *None* tick or untick them
   all; in the editor, a tick follows the symmetry). In the editor, the bar is a band: how far the leg would sink with
   its piece landing empty (bottom) and full (top), with what it carries, on the body it is set for (the home body in

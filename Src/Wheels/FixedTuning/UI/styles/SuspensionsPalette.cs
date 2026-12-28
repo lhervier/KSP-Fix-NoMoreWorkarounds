@@ -46,8 +46,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles
         public const int ChipValueFontSize = 10;
         public static readonly Color ChipKeyColor = Rgb(109, 143, 69);          // #6d8f45
         public static readonly Color ChipValueColor = Rgb(166, 214, 94);        // #a6d65e
-        public static readonly Color ChipHoverTextColor = Rgb(200, 240, 140);
-        public static readonly Color ChipHoverBgColor = Rgba(141, 190, 69, 0.24f);
 
         // Piece body
         public const float BodyPaddingLeft = 28f;
@@ -107,7 +105,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles
         public const float FieldHeight = 20f;
         public static readonly Color FooterBgColor = Rgb(24, 24, 24);           // #181818
 
-        // The part highlighted on the vessel while its separator badge is hovered
+        // The parts highlighted on the vessel while a piece's name is hovered
         public static readonly Color HighlightColor = DefaultPalette.AccentColor;
 
         // Symmetry bracket under the cells

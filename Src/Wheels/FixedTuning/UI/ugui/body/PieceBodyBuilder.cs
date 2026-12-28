@@ -69,6 +69,11 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             TextMeshProUGUI carries = Label(modeRow, ModLocalization.GetString("suspensions_withWhatItCarries"),
                 SuspensionsPalette.SmallFontSize, SuspensionsPalette.SmallColor, -1f);
 
+            // In automatic, what it is set for: the mass counted and the body.
+            Transform autoRow = Row(go.transform, "AutoSetFor");
+            TextMeshProUGUI autoSetFor = Label(autoRow, "", SuspensionsPalette.SmallFontSize,
+                SuspensionsPalette.SmallColor, -1f);
+
             // Spring, in a frame: slider and value; the masses it can be set for; the body.
             Transform spring = Frame(go.transform, "Spring");
             Transform springRow = Row(spring, "Slider");
@@ -205,6 +210,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 .WithDryButton(dry)
                 .WithLevelButton(level)
                 .WithCarriesLabel(carries)
+                .WithAutoSetFor(autoRow.gameObject, autoSetFor)
                 .WithSlider(slider)
                 .WithSpringLabel(springValue)
                 .WithTickedLabel(tickedCount)
