@@ -13,7 +13,13 @@ chapters, from why the stock springs cannot work to levelling a truck you have j
 > that grabs a vessel still resting on the ground is pushed up, and a plane loaded on its approach bounces back into
 > the air as it lands.
 
-![A rover docking to a base standing on girders, on stock: its rear jumps up, its rear wheels break, and it goes on bouncing](imgs/docking-stock.gif)
+<img src="imgs/docking-stock.gif" width="49%" alt="A rover docking to a base standing on girders, on stock: its rear jumps up, its rear wheels break, and it goes on bouncing"> <img src="imgs/loaded-in-flight-stock.gif" width="49%" alt="A plane loaded in the air, on stock: its gears touch with no spring, and it bounces back into the air">
+
+*KSP 1.12.5 and KSP Community Fixes, without this mod, filmed by hand. Left: a rover docking to a base standing on
+girders; its springs stiffen for the base's weight, its rear jumps up and its rear wheels break
+([save and protocol](checking/docking.md)). Right: a plane loaded on its approach and landed by MechJeb; its gears
+touch with no spring, and it bounces back into the air for nearly five seconds
+([save and protocol](checking/loaded-in-flight.md)).*
 
 The cause: KSP sizes every spring for the whole vessel's weight shared among the wheels on the ground, whatever else
 carries the vessel, and no rule could size it right in every case; and it does not save the spring, which a vessel
@@ -146,7 +152,11 @@ the load from one moment to the next: not a docking, not a grab, not a burn, not
 them. A rover docked to a base keeps the springs it had, and each of its wheels goes on carrying what it carried before:
 it stays where it was.
 
-![The same docking with this mod: the spring of the rover's wheels, circled in red, reads 49.9 kN/m before and after, and the rover does not move](imgs/docking-modded.gif)
+<img src="imgs/docking-modded.gif" width="49%" alt="The same docking with this mod: the spring of the rover's wheels, circled in red, reads 49.9 kN/m before and after, and the rover does not move"> <img src="imgs/loaded-in-flight-modded.gif" width="49%" alt="The same landing with this mod: the plane touches the runway and stays on it">
+
+*The same with this mod, filmed by hand. Left: the docking; the spring of the rover's wheels, circled in red, reads
+49.9 kN/m before and after, and the rover does not move. Right: the landing; the gears have their springs as they
+touch, and the plane stays on the runway.*
 
 In return, a setting no longer follows the load. A crane that lifts a heavy load sinks lower on its wheels, as a real
 one would; a lander that has burnt its fuel stands higher. A tall and narrow vessel leans more with its tanks full, 12°
