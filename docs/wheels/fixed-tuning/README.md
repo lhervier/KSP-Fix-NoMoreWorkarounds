@@ -86,8 +86,15 @@ in an install of KSP 1.12.5 with KSP Community Fixes (and MechJeb, for the plane
 a light rover on Eve and a landing leg swung against a fuel tank are checked in
 [Damper Bounce](../damper-bounce/README.md#checked): their damper throws them. The craft and the saves were made
 without this mod: with this mod, their suspensions are in automatic, and the fix sets them at the first physics step
-that sees them ([Automatic or manual](#automatic-or-manual)). The bench of a
-rover docked to a base standing on the ground is in [Work in progress](#work-in-progress).
+that sees them ([Automatic or manual](#automatic-or-manual)).
+
+### A rover docking to a base standing on girders
+
+A rover of 1.17 t driven into the docking port of a base of about 45 t standing on four girders, the docking filmed at
+the top of this page: on stock, its springs stiffen 30 to 150 times over as it docks, its two rear wheels break and
+three leave the ground; with this mod, each keeps its spring, and the rover stays on its four wheels, still.
+
+**→ Full chapter: [Checking the culprit: a rover docking to a base standing on girders](checking/docking.md)**
 
 ### A plane loaded in the air
 
@@ -353,10 +360,6 @@ if (wheel.wheelCollider.springRate != spring)
   - the damping ratio: a capsule on landing legs dropped from a few tens of centimetres, once for each damping ratio
     set; the Diag's graph, which draws each suspension's compression at every physics step, overshoots and settles
     as that ratio says, not at all at 1, a little below it.
-- **A rover docked to a base standing on the ground.** The docking filmed at the top of this page and in
-  [The fix](#the-fix) was driven by hand: on stock, the rover's rear jumps up and its rear wheels break; with this mod,
-  it stays where it was. It has no page played by a script yet, on stock and with this mod, as the other cases have.
-  Its save is in [`ksp-auto-tests/wheels/fixed-tuning/guide/`](../../../ksp-auto-tests/wheels/fixed-tuning/guide/).
 - **Automatic and the centre of mass.** Automatic shares the mass of a piece equally among its suspensions, wherever its
   centre of mass is: a wheel close to it carries more than its share, and sinks deeper than aimed at. The two planes of
   [Integration: planes landing](../../common/integration/planes-landing.md), set for their whole mass shared the same

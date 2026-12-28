@@ -8,9 +8,9 @@ the craft, the saves, the scripts and the `KSP.log` of every session, without th
 
 The pages are played by the scripts of [`automation/`](automation), on the model of every page "played by a script":
 `automation/_setup/setup.py` makes the game `fixed-tuning`, puts the craft and the saves made without this mod into
-it (step 1) and saves the light rover's and the lander's again with this mod (steps 2 and 3,
+it (step 1) and saves the light rover's, the lander's and the docking's again with this mod (steps 2 to 4,
 `run-/extract-/validate-save-again.py`);
-`automation/loaded-in-flight/` (the checked page), and `automation/level/`, `automation/warnings/`, `automation/ramp/`
+`automation/docking/` and `automation/loaded-in-flight/` (the checked pages), and `automation/level/`, `automation/warnings/`, `automation/ramp/`
 and `automation/by-hand/` (the Features pages, what this mod adds, played with it only), each hold `setup.py`,
 `run.py`, `extract.py` and `validate.py`, and `fixedtuning.py` what they share.
 Eight more Features pages, those of automatic, share `automatic.py`: `automation/editor/`, `automation/reworked/`,
@@ -31,6 +31,18 @@ loaded by the Features pages: `fixed-tuning-light-rover-eve-save-again` and `fix
 (`.sfs.zip`), and the runs that made them, `light-rover-eve-save-again` and `landing-leg-save-again` (`.txt`,
 `.log.gz`). The suspensions of the craft and of the saves are in
 automatic: with this mod, the fix sets them at the first physics step that sees them; without it, the game does.
+
+## A rover docking to a base standing on girders
+
+[Checking the culprit: a rover docking to a base standing on girders](../../../docs/wheels/fixed-tuning/checking/docking.md).
+In [`checking/docking/`](checking/docking):
+
+- the save made without this mod: [`fixed-tuning-docking.sfs.zip`](checking/docking/fixed-tuning-docking.sfs.zip), a
+  rover of 1.17 t on four RoveMax M1 wheels on the runway, 11 m from a base of about 45 t standing on four girders,
+  their Clamp-O-Tron Jr. ports facing each other (the save of the guide's docking, below);
+- the save made again with this mod, which the installs load: `fixed-tuning-docking-save-again.sfs.zip`, and the run
+  that made it, `save-again` (`.txt`, `.log.gz`);
+- the runs: `docking-stock`, `docking-fix` (`.txt`, `.log.gz`).
 
 ## A plane loaded in the air
 

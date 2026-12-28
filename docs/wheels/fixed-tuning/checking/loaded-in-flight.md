@@ -4,6 +4,19 @@ Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../R
 [no spring until the wheel touches](../README.md#no-spring-until-the-wheel-touches), on a plane of 5.5 t: saved on its
 approach, loaded, and landed on the runway by an autopilot, on stock and with this mod as installed.
 
+<table>
+<tr>
+<td width="50%"><img src="../imgs/loaded-in-flight-stock.gif" alt="On stock: the Aeris 3A touches the runway with no spring in its gears, and bounces back into the air"></td>
+<td width="50%"><img src="../imgs/loaded-in-flight-modded.gif" alt="With this mod: the Aeris 3A touches the runway and stays on it"></td>
+</tr>
+<tr>
+<td valign="top"><em>On stock (filmed by hand): its gears touch with no spring, sink to their end-stops, and throw the
+plane back into the air for nearly five seconds.</em></td>
+<td valign="top"><em>With this mod (filmed by hand): the same approach; its gears have their springs as they touch, and
+the plane stays on the runway.</em></td>
+</tr>
+</table>
+
 An autopilot, [MechJeb](https://github.com/MuMech/MechJeb2), flies the same approach every time, so that the two
 landings can be compared.
 

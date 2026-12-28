@@ -7,6 +7,9 @@ and mechjeb-fix. This mod is checked whole: no install turns one of its fixes of
 
 The saves and the craft the pages load or launch, their suspensions in automatic unless the page says otherwise:
 
+    fixed-tuning-docking            a rover of 1.17 t on four RoveMax M1 wheels, on the runway, its brakes on, 11 m
+                                    from a base of about 45 t standing on four girders, their Clamp-O-Tron Jr. ports
+                                    facing each other; made without this mod, made again with it by _setup (step 4)
     fixed-tuning-loaded-in-flight   the Aeris 3A, a plane of the game of 5.5 t on three LY-10 landing gears, in the air
                                     13 km from the runway of the space centre; made with MechJeb, without this mod,
                                     and loaded as made: a save made again would hold a plane further on
@@ -20,10 +23,12 @@ The saves and the craft the pages load or launch, their suspensions in automatic
                                     the first two made again with this mod by _setup (steps 2 and 3)
     integration-mun-crane           of the group common/integration: a crane on six wheels on the Mun
 
-One checked page, played on stock and with this mod, with MechJeb:
+Two checked pages, played on stock and with this mod:
 
+    docking         the rover of fixed-tuning-docking-save-again driven straight at its base at 0.8 m/s, until its
+                    port docks to the base's; sampled for 40 s from the start of the drive
     loaded-in-flight    the plane landed on the runway by MechJeb's autoland (autoland.py), sampled for 45 s from 100 m
-                    of altitude down
+                    of altitude down; with MechJeb (mechjeb-stock, mechjeb-fix)
 
 Four Features pages, what this mod adds to the game, played with this mod only (stock has nothing of it), all on the
 light rover of fixed-tuning-light-rover-eve-save-again:
@@ -68,16 +73,18 @@ INSTALLS = {"stock": "mods-stock.txt", "fix": "mods-fix.txt", MECHJEB_STOCK: "mo
 WITH_THIS_MOD = {"fix", MECHJEB_FIX}
 GAME = "fixed-tuning"
 
-# The checked page, which loads its save as made.
-PLANE = "loaded-in-flight"
-PAGES = (PLANE,)
+# The checked pages: the plane's save loaded as made, the docking's made again by _setup.
+PLANE, DOCK = "loaded-in-flight", "docking"
+PAGES = (PLANE, DOCK)
 FOLDERS = {page: os.path.join(GROUP_FOLDER, "checking", page) for page in PAGES}
 # The scenes whose save step 2, 3 of _setup/setup.py make again with this mod, from the saves shared with Damper
 # Bounce (wheels.py); the saves made again of the published runs, and the runs that made them, lie in saved-again/.
 ROVER, LEG = "light-rover-eve", "landing-leg"
-START = {PLANE: "fixed-tuning-" + PLANE, ROVER: shared.ROVER_START, LEG: shared.LEG_START}
-SAVE_AGAIN = {ROVER: "fixed-tuning-light-rover-eve-save-again", LEG: "fixed-tuning-landing-leg-save-again"}
-STEPS = [ROVER, LEG]
+START = {PLANE: "fixed-tuning-" + PLANE, DOCK: "fixed-tuning-" + DOCK, ROVER: shared.ROVER_START,
+         LEG: shared.LEG_START}
+SAVE_AGAIN = {ROVER: "fixed-tuning-light-rover-eve-save-again", LEG: "fixed-tuning-landing-leg-save-again",
+              DOCK: "fixed-tuning-docking-save-again"}
+STEPS = [ROVER, LEG, DOCK]
 SAVED_AGAIN_FOLDER = os.path.join(GROUP_FOLDER, "saved-again")
 ROVER_SAVE, TANK_SAVE, LEG_SAVE = SAVE_AGAIN[ROVER], shared.TANK_START, SAVE_AGAIN[LEG]
 
@@ -97,16 +104,17 @@ SHARED_SAVES = [shared.save_zip(shared.ROVER_FOLDER, shared.ROVER_START),
 BROKEN_SAVE = os.path.join(FEATURES_FOLDER, "broken-wheel", "fixed-tuning-broken-wheel.sfs.zip")
 
 # The first is a sandbox save: the persistent.sfs of the game is made from it.
-PROVIDED = {GAME: SHARED_SAVES[:1] + [os.path.join(FOLDERS[PLANE], START[PLANE] + ".sfs.zip")] + SHARED_SAVES[1:]
-            + [BROKEN_SAVE]}
+PROVIDED = {GAME: SHARED_SAVES[:1] + [os.path.join(FOLDERS[page], START[page] + ".sfs.zip") for page in PAGES]
+            + SHARED_SAVES[1:] + [BROKEN_SAVE]}
 LEVEL, WARNINGS, RAMP, BY_HAND = "level", "warnings", "ramp", "by-hand"
 FEATURES = (LEVEL, WARNINGS, RAMP, BY_HAND)
-SAVES = {PLANE: {i: [START[PLANE]] for i in (MECHJEB_STOCK, MECHJEB_FIX)}}
+SAVES = {PLANE: {i: [START[PLANE]] for i in (MECHJEB_STOCK, MECHJEB_FIX)},
+         DOCK: {i: [SAVE_AGAIN[DOCK]] for i in ("stock", "fix")}}
 for feature in FEATURES:
     SAVES[feature] = {"fix": [ROVER_SAVE]}
 for page, loaded in AUTOMATIC.items():
     SAVES[page] = {"fix": loaded}
-SCENE_OF = {START[PLANE]: PLANE}
+SCENE_OF = {START[PLANE]: PLANE, SAVE_AGAIN[DOCK]: DOCK}
 
 # The pages that launch craft: their setup writes the persistent.sfs of the game anew, for the craft to take its crew
 # from a roster no earlier page has left missing; editor and reworked launch craft of the game itself.
@@ -114,7 +122,8 @@ GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME,
                       crafts={"tall-lander": [TALL_CRAFT], "editor": [], "reworked": []})
 
 # The craft of the saves made again, landed.
-LANDED = {ROVER: shared.ROVER_LANDED, LEG: shared.LEG_LANDED}
+LANDED = {ROVER: shared.ROVER_LANDED, LEG: shared.LEG_LANDED,
+          DOCK: [("Dock-Base", "8"), ("Dock-Rover", "7")]}
 
 # The light rover's parts (wheels.py).
 ROVER_PARTS = shared.ROVER_PARTS
@@ -129,8 +138,17 @@ STIFF, SOFT, RAMP_TO, BY_HAND_SPRING = 180, 5, 600, 40
 # How long the ramp is sampled, from half a second before the spring is set.
 RAMP_SECONDS = 4
 
-# How long the plane is sampled.
-SECONDS = {PLANE: 45}
+# The docking: the rover's wheels by persistent id, its parts and the base's, the speed and the distance it is driven.
+DOCK_WHEELS = [4200004, 4200005, 4200006, 4200007]
+DOCK_PARTS, DOCKED_PARTS = 7, 15
+DOCK_SPEED, DOCK_DISTANCE = 0.8, 20
+# From this many seconds after the docking, the vessel is read for what the docking left: the last seconds sampled.
+DOCKED_TAIL_S = 10
+
+# How long the plane and the docking are sampled.
+SECONDS = {PLANE: 45, DOCK: 40}
+# One sample every other physics step: 25 a second.
+INTERVAL = 2
 
 SAMPLES_FILE = "fixed-tuning-samples.json"
 
@@ -162,6 +180,54 @@ def load(folder, save, rest=True):
 def play_plane(ksp, folder, save, install):
     """The plane loaded in the air, landed by the autoland, sampled from 100 m of altitude down."""
     autoland.land(ksp, folder, AERIS, SECONDS[PLANE])
+
+
+DOCK_VESSEL = [("speed", "srfSpeed"), ("vertical", "verticalSpeed"), ("parts", "parts.Count")]
+DOCK_WHEEL = [("grounded", "ModuleWheelBase", "Wheel.currentState.grounded"),
+              ("spring", "ModuleWheelBase", "Wheel.wheelCollider.springRate"),
+              ("broken", "ModuleWheels.ModuleWheelDamage", "isDamaged")]
+
+
+def dock_reads():
+    """The members sample_members reads for the docking: the active vessel's, then each wheel's (w0_grounded...)."""
+    found = [dict(type="FlightGlobals", member="ActiveVessel." + member, label=name) for name, member in DOCK_VESSEL]
+    for n, part in enumerate(DOCK_WHEELS):
+        found += [dict(type=kind, member=member, match="part.persistentId=%d" % part, label="w%d_%s" % (n, name))
+                  for name, kind, member in DOCK_WHEEL]
+    return found
+
+
+def play_docking(ksp, folder, save, install):
+    """The rover loaded, at rest; sampled from the start of a drive straight ahead along its heading, at DOCK_SPEED,
+    which its port docking to the base's stops; the craft listed at the end."""
+    load(folder, save)
+    ksptest.call("set_camera", distance=25, heading=0, pitch=15)
+    heading = ksptest.read("get_state")["vessel"]["roverHeading"]
+    path = os.path.join(ksp, SAMPLES_FILE)
+    done = {}
+
+    def work():
+        try:
+            ksptest.call("sample_members", reads=dock_reads(), every="physics", interval=INTERVAL,
+                         seconds=SECONDS[DOCK], frames=5000, path=path)
+        except Exception as e:  # noqa: BLE001 -- raised again in the main thread
+            done["error"] = e
+    thread = threading.Thread(target=work)
+    thread.start()
+    ksptest.wait(0.5)
+    try:
+        ksptest.read("drive", heading=heading, speed=DOCK_SPEED, distance=DOCK_DISTANCE)
+    except RuntimeError as e:
+        # The drive ends when the rover stalls against the base, or when the docking makes another vessel active.
+        ksptest.note("drive ended: %s" % e)
+    thread.join()
+    if "error" in done:
+        raise done["error"]
+    with open(path, encoding="utf-8") as f:
+        table = json.load(f)
+    os.remove(path)
+    ksptest.entry("samples", {"label": DOCK, "columns": table["columns"], "rows": table["rows"]})
+    ksptest.read("list_vessels", loaded=True)
 
 
 # --- Playing the Features pages ----------------------------------------------------------------------------------
@@ -285,7 +351,8 @@ def play_by_hand(ksp, folder, save, install):
     read_piece("set by hand")
 
 
-PLAY = {PLANE: play_plane, LEVEL: play_level, WARNINGS: play_warnings, RAMP: play_ramp, BY_HAND: play_by_hand}
+PLAY = {PLANE: play_plane, DOCK: play_docking, LEVEL: play_level, WARNINGS: play_warnings, RAMP: play_ramp,
+        BY_HAND: play_by_hand}
 
 
 def run_main(description, page):
@@ -341,6 +408,75 @@ def extract_plane(raw, log):
     print()
     print(ksptest.table(["scene", "label", "samples", "seconds"], [
         [PLANE, label, len(data["rows"]), "%.1f" % autoland.seconds(data)] for label, data, _ in found]))
+
+
+def dock_summary(data):
+    """The docking, from its samples: the time it docked (the parts of the active vessel from DOCK_PARTS to
+    DOCKED_PARTS), then for the rover after it: its top speed and top vertical speed, its speed over the last
+    seconds, and of each wheel its spring just before and at the end, whether it broke and whether it touches the
+    ground at the end."""
+    at = {name: n for n, name in enumerate(data["columns"])}
+    rows = [r for r in data["rows"] if isinstance(r[at["time"]], (int, float))]
+
+    def v(r, name):
+        value = r[at[name]] if name in at else None
+        return value if isinstance(value, (int, float, bool)) else None
+    docked = next((v(r, "time") for r in rows if (v(r, "parts") or 0) >= DOCKED_PARTS), None)
+    before = [r for r in rows if docked is None or v(r, "time") < docked]
+    after = [r for r in rows if docked is not None and v(r, "time") >= docked]
+    tail = [r for r in after if v(r, "time") >= rows[-1][at["time"]] - DOCKED_TAIL_S] if after else []
+
+    def top(kept, name):
+        values = [abs(v(r, name)) for r in kept if v(r, name) is not None]
+        return max(values) if values else None
+    found = dict(docked=docked, parts=v(rows[-1], "parts") if rows else None, top=top(after, "speed"),
+                 vertical=top(after, "vertical"), tail=top(tail, "speed"), wheels=[])
+    for n in range(len(DOCK_WHEELS)):
+        found["wheels"].append(dict(
+            before=v(before[-1], "w%d_spring" % n) if before else None,
+            end=v(rows[-1], "w%d_spring" % n) if rows else None,
+            broken=any(v(r, "w%d_broken" % n) is True for r in rows),
+            grounded=v(rows[-1], "w%d_grounded" % n) if rows else None))
+    return found
+
+
+def extract_docking(raw, log):
+    """The Markdown of a run of docking: the docking, each wheel, then a section the page does not show."""
+    sections = ksptest.parse_log(raw)
+    found = [(label, data) for _, label, data in samples(sections)]
+    entries = [e for _, es in sections for e in es]
+    lists = [e["data"] for e in entries if e["source"] == "list_vessels"]
+    vessels = len(lists[-1]) if lists else None
+    for label, data in found:
+        s = dock_summary(data)
+        print("## The docking")
+        print()
+        print(ksptest.table(["docked", "craft at the end", "parts at the end", "top speed after",
+                             "top vertical speed after", "top speed, last %d s" % DOCKED_TAIL_S, "wheels broken",
+                             "wheels on the ground at the end"],
+                            [["yes" if s["docked"] is not None else "no",
+                              vessels if vessels is not None else "not read",
+                              s["parts"], speed(s["top"]), speed(s["vertical"]), speed(s["tail"]),
+                              sum(1 for w in s["wheels"] if w["broken"]),
+                              sum(1 for w in s["wheels"] if w["grounded"])]]))
+        print()
+        print("## The wheels")
+        print()
+        print(ksptest.table(["wheel", "spring before", "spring at the end", "broken", "on the ground at the end"],
+                            [[DOCK_WHEELS[n], "none" if w["before"] is None else "%.1f kN/m" % w["before"],
+                              "none" if w["end"] is None else "%.1f kN/m" % w["end"], "yes" if w["broken"] else "no",
+                              "yes" if w["grounded"] else "no"] for n, w in enumerate(s["wheels"])]))
+        print()
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in LOG]))
+    print()
+    print("### Samples")
+    print()
+    print(ksptest.table(["scene", "label", "samples", "seconds"], [
+        [DOCK, label, len(data["rows"]), "%.1f" % autoland.seconds(data)] for label, data in found]))
 
 
 def extract_feature(raw, log, page):
@@ -419,6 +555,8 @@ def extract_main(page):
     """The main of a page's extract.py: argv is <raw log> <KSP.log>."""
     if page == PLANE:
         extract_plane(sys.argv[1], sys.argv[2])
+    elif page == DOCK:
+        extract_docking(sys.argv[1], sys.argv[2])
     else:
         extract_feature(sys.argv[1], sys.argv[2], page)
 
@@ -458,6 +596,11 @@ def row(tables, title):
     """The first row of a table, or None."""
     rows = tables.get(title, [[]])[0]
     return rows[0] if rows else None
+
+
+def rows_of_table(tables, title):
+    """The rows of a table, or none."""
+    return tables.get(title, [[]])[0]
 
 
 def step(tables, title, label):
