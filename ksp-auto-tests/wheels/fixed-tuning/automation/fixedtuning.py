@@ -90,7 +90,7 @@ CRAFT_FILE = os.path.join(FOLDERS[PROBE], "fixed-tuning-probe.craft")
 # the craft of one; the others launch craft of the game.
 AUTOMATIC = {"editor": [], "reworked": [], "links": [START[TANK], "integration-mun-crane"], "modes": [SAVE_AGAIN[ROVER]],
              "eva-leg": ["damper-bounce-landing-leg-save-again"], "tall-lander": [],
-             "broken-wheel": ["fixed-tuning-broken-wheel"]}
+             "broken-wheel": ["fixed-tuning-broken-wheel"], "off-ground": ["damper-bounce-landing-leg-save-again"]}
 FEATURES_FOLDER = os.path.join(GROUP_FOLDER, "features")
 TALL_CRAFT = os.path.join(FEATURES_FOLDER, "tall-lander", "fixed-tuning-tall-lander.craft")
 TESTS = os.path.dirname(os.path.dirname(GROUP_FOLDER))

@@ -30,9 +30,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         /// <summary>The damping ratio given; the setting's default until changed.</summary>
         public static float Damping = -1f;
 
-        /// <summary>The suspensions left out, by persistent id of their part.</summary>
-        public static readonly HashSet<uint> LeftOut = new HashSet<uint>();
-
         /// <summary>The vessel whose body <see cref="Body"/> was last set to in flight.</summary>
         private static System.Guid bodyOf;
 

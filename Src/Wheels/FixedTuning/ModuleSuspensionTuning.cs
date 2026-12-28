@@ -68,6 +68,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         [KSPField(isPersistant = true)]
         public string tunedBody = "";
 
+        /// <summary>
+        /// Whether the suspension is ticked in the window: in manual, it carries its share of its piece, and the window's
+        /// buttons set it; unticked, it carries nothing, a leg off the ground. Automatic counts every suspension ticked.
+        /// Kept by the craft and the save.
+        /// </summary>
+        [KSPField(isPersistant = true)]
+        public bool ticked = true;
+
         /// <summary>Whether an automatic setting is to be worked out again at the next physics step.</summary>
         [KSPField(isPersistant = true)]
         public bool autoStale = true;

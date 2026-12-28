@@ -15,8 +15,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
     /// </summary>
     internal static class PieceChoices
     {
-        /// <summary>The suspensions unticked, by persistent id of their part: the others are ticked.</summary>
-        private static readonly HashSet<uint> unticked = new HashSet<uint>();
 
         /// <summary>The pieces collapsed in the window, by piece id.</summary>
         public static readonly HashSet<uint> Collapsed = new HashSet<uint>();
@@ -196,7 +194,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
 
         public static bool IsTicked(ModuleSuspensionTuning t)
         {
-            return !unticked.Contains(t.part.persistentId);
+            return t.ticked;
         }
 
         /// <summary>
@@ -212,13 +210,10 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             }
             foreach (Part p in parts)
             {
-                if (value)
+                ModuleSuspensionTuning tuning = p.FindModuleImplementing<ModuleSuspensionTuning>();
+                if (tuning != null)
                 {
-                    unticked.Remove(p.persistentId);
-                }
-                else
-                {
-                    unticked.Add(p.persistentId);
+                    tuning.ticked = value;
                 }
             }
         }
@@ -227,14 +222,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         {
             foreach (ModuleSuspensionTuning t in piece.Suspensions)
             {
-                if (value)
-                {
-                    unticked.Remove(t.part.persistentId);
-                }
-                else
-                {
-                    unticked.Add(t.part.persistentId);
-                }
+                t.ticked = value;
             }
         }
 
@@ -262,8 +250,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         public static List<FixedTuning.Prediction> Predictions(Piece piece, MassKind kind)
         {
             TuningChoices.Defaults();
-            return FixedTuning.Predict(piece.Suspensions, PieceLoads.RefMass(piece, kind), null, Gravity(piece),
+            return FixedTuning.Predict(Carrying(piece), PieceLoads.RefMass(piece, kind), null, Gravity(piece),
                 TuningChoices.Compression, true, PieceLoads.Standing(piece));
+        }
+
+        /// <summary>
+        /// The suspensions the piece's mass is shared among: in manual, the ticked ones, an unticked leg carrying
+        /// nothing (Lionel); in automatic, or none ticked, all of them.
+        /// </summary>
+        public static List<ModuleSuspensionTuning> Carrying(Piece piece)
+        {
+            List<ModuleSuspensionTuning> ticked = Ticked(piece);
+            return ticked.Count > 0 ? ticked : piece.Suspensions;
         }
 
         /// <summary>What a setting for a mass of that kind leaves in <see cref="ModuleSuspensionTuning.tunedHow"/>.
@@ -534,7 +532,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         /// </summary>
         public static Dictionary<ModuleSuspensionTuning, float> PredictedCompressions(Piece piece, MassKind kind)
         {
-            return FixedTuning.PredictedCompressions(piece.Suspensions, PieceLoads.RefMass(piece, kind), Gravity(piece),
+            return FixedTuning.PredictedCompressions(Carrying(piece), PieceLoads.RefMass(piece, kind), Gravity(piece),
                 PieceLoads.Standing(piece));
         }
 

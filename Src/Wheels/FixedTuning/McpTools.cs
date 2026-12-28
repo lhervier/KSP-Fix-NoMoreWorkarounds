@@ -142,8 +142,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             {
                 TuningChoices.Damping = (float)dampingRatio;
             }
-            // Every suspension chosen, as the window's All button does.
-            TuningChoices.LeftOut.Clear();
             if (SuspensionsViewModel.Instance != null)
             {
                 SuspensionsViewModel.Instance.Refresh();

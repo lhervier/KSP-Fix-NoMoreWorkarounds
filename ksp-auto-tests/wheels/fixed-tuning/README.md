@@ -13,9 +13,9 @@ The pages are played by the scripts of [`automation/`](automation), on the model
 pages), and `automation/level/`,
 `automation/warnings/`, `automation/ramp/` and `automation/by-hand/` (the Features pages, what this mod adds, played
 with it only), each hold `setup.py`, `run.py`, `extract.py` and `validate.py`, and `fixedtuning.py` what they share.
-Seven more Features pages, those of automatic, share `automatic.py`: `automation/editor/`, `automation/reworked/`,
-`automation/links/`, `automation/modes/`, `automation/eva-leg/`, `automation/tall-lander/` and
-`automation/broken-wheel/`.
+Eight more Features pages, those of automatic, share `automatic.py`: `automation/editor/`, `automation/reworked/`,
+`automation/links/`, `automation/modes/`, `automation/eva-leg/`, `automation/tall-lander/`, `automation/broken-wheel/`
+and `automation/off-ground/`.
 Two installs: `stock` and `fix` (`automation/mods-*.txt`); `loaded-in-flight`, whose plane MechJeb lands
 ([`autoland.py`](../../autoland.py)), has two of its own, `mechjeb-stock` and `mechjeb-fix`.
 The pages tell how to run them.
@@ -102,7 +102,10 @@ Those of automatic, and what each starts from:
 - [A broken wheel](../../../docs/wheels/fixed-tuning/features/broken-wheel.md):
   [`features/broken-wheel/`](features/broken-wheel), with its save, made once with this mod from the rover's save
   made again, one wheel broken,
-  [`fixed-tuning-broken-wheel.sfs.zip`](features/broken-wheel/fixed-tuning-broken-wheel.sfs.zip).
+  [`fixed-tuning-broken-wheel.sfs.zip`](features/broken-wheel/fixed-tuning-broken-wheel.sfs.zip);
+- [Legs off the ground](../../../docs/wheels/fixed-tuning/features/off-ground.md):
+  [`features/off-ground/`](features/off-ground); the lander of
+  [`damper-bounce/non-regression/stock/landing-leg/`](../damper-bounce/non-regression/stock/landing-leg).
 
 The window's tools and the warnings, all on the rover's save made again:
 

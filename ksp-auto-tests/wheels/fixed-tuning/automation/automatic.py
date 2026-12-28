@@ -1,6 +1,6 @@
 """What the Features pages of automatic share: "in the hangar", "worked out again", "who carries whom", "automatic and
-manual", "a leg put back in EVA construction", "a tall lander with its tanks full" and "a broken wheel" (the folders editor,
-reworked, links, modes, eva-leg, tall-lander and broken-wheel).
+manual", "a leg put back in EVA construction", "a tall lander with its tanks full", "a broken wheel" and "legs off the ground"
+(the folders editor, reworked, links, modes, eva-leg, tall-lander, broken-wheel and off-ground).
 
     editor        the game's Two-Stage Lander in the VAB: four radial tanks with one leg each, held by decouplers to the
                   ascent stage they share. One is said apart, one set by the player; saved, loaded again, launched.
@@ -17,6 +17,8 @@ reworked, links, modes, eva-leg, tall-lander and broken-wheel).
                   automatic, set for Full, and with the game's springs.
     broken-wheel  fixed-tuning-broken-wheel: the rover of fixed-tuning-rover-eve-save-again, one of its wheels broken,
                   loaded.
+    off-ground    the lander of damper-bounce-landing-leg-save-again, four of its eight legs off the ground: in
+                  automatic; in manual, those four unticked, set for its mass of now; saved and loaded again.
 
 They are played with this mod only: stock has nothing of it. Each reading is a "pieces" entry of the raw log: what
 suspension_pieces_read answers, the Suspensions window as it shows the vessel. A piece is named here by its rank among
@@ -29,7 +31,7 @@ import fixedtuning as ft
 from fixedtuning import ksptest, construction, damperbounce, first
 
 EDITOR, REWORKED, LINKS, MODES, EVA_LEG, TALL = "editor", "reworked", "links", "modes", "eva-leg", "tall-lander"
-BROKEN = "broken-wheel"
+BROKEN, OFF_GROUND = "broken-wheel", "off-ground"
 # The save the page broken-wheel loads: the rover on Eve, one wheel broken.
 BROKEN_SAVE = "fixed-tuning-broken-wheel"
 
@@ -357,7 +359,8 @@ def read_wheels(label):
     and its compression."""
     rover = pieces()[0]
     ksptest.entry("wheels", {"label": label, "wheels": [
-        {"bar": s["bar"], "how": s["tunedHow"], "spring": s["spring"], "pct": s["barPct"]} for s in rover["suspensions"]]})
+        {"bar": s["bar"], "how": s["tunedHow"], "spring": s["spring"], "pct": s["barPct"], "ticked": s["ticked"],
+         "mass": s["tunedMass"]} for s in rover["suspensions"]]})
 
 
 def play_broken(ksp, folder):
@@ -367,8 +370,36 @@ def play_broken(ksp, folder):
     read_wheels("loaded")
 
 
+def play_off_ground(ksp, folder):
+    """The lander of eva-leg stands on four of its eight legs, the four others off the ground: in automatic, every leg
+    is set for an eighth of it; the player puts it in manual, unticks the four off the ground and sets the others for
+    its mass of now."""
+    ksptest.section("on four legs of eight")
+    ft.load(folder, ft.AUTOMATIC[EVA_LEG][0])
+    ksptest.call("switch_vessel", vessel=LANDER_NAME)
+    ksptest.wait(2)
+    lander = read_pieces("in automatic")[0]
+    read_wheels("in automatic")
+    click(lander["id"], "manual")
+    for leg in lander["suspensions"]:
+        if leg["bar"] == "InTheAir":
+            click(lander["id"], "tick", partId=int(leg["partId"]), value=0)
+    click(lander["id"], "current")
+    ksptest.wait(6)
+    read_pieces("four unticked, set for its mass of now")
+    read_wheels("four unticked, set for its mass of now")
+    ksptest.save_game(folder, "fixed-tuning-off-ground-saved")
+    ksptest.section("saved, loaded again")
+    ft.load(folder, "fixed-tuning-off-ground-saved")
+    ksptest.call("switch_vessel", vessel=LANDER_NAME)
+    ksptest.wait(2)
+    read_pieces("loaded again")
+    read_wheels("loaded again")
+
+
 PLAY = {EDITOR: play_editor, REWORKED: play_reworked, LINKS: play_links, MODES: play_modes, EVA_LEG: play_eva,
-        TALL: play_tall, BROKEN: play_broken}
+        TALL: play_tall, BROKEN: play_broken,
+        OFF_GROUND: play_off_ground}
 
 
 def run_main(description, page):
@@ -423,9 +454,10 @@ def extract_main(page):
         print()
     if rows("wheels"):
         print("## The wheels\n")
-        print(ksptest.table(["scene", "step", "wheel", "bar", "how", "spring", "compression"],
-                            [[title, d["label"], n, w["bar"], w["how"] or "none", "%.1f kN/m" % w["spring"],
-                              "%.0f %%" % w["pct"]] for title, d in rows("wheels")
+        print(ksptest.table(["scene", "step", "wheel", "ticked", "bar", "how", "set for", "spring", "compression"],
+                            [[title, d["label"], n, "-" if w.get("ticked") is None else "yes" if w["ticked"] else "no",
+                              w["bar"], w["how"] or "none", "-" if w.get("mass") is None else "%.3f t" % w["mass"],
+                              "%.1f kN/m" % w["spring"], "%.0f %%" % w["pct"]] for title, d in rows("wheels")
                              for n, w in enumerate(d["wheels"], 1)]))
         print()
     if rows("said"):
