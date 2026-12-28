@@ -134,6 +134,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             foreach (ModuleSuspensionTuning t in chosen)
             {
                 t.tunedHow = ModuleSuspensionTuning.HowLevel;
+                t.tunedBody = vessel.mainBody.bodyName;
             }
             leveller.target = compression;
             leveller.damping = dampingRatio;
@@ -352,7 +353,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         private void Give(Measure m, float spring, double load, double gravity)
         {
             float carried = gravity > 0 ? (float)(load / gravity) : m.Tuning.tunedMass;
-            m.Tuning.Set(spring, damping, carried, $"levelled on {vessel.mainBody.bodyName}", ModuleSuspensionTuning.HowLevel);
+            m.Tuning.Set(spring, damping, carried, $"levelled on {vessel.mainBody.bodyName}", ModuleSuspensionTuning.HowLevel,
+                vessel.mainBody.bodyName);
         }
 
         /// <summary>The up of the control point: the direction that points to the zenith when the navball shows the

@@ -15,9 +15,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
     /// vessel's mass, with the setting the player gives each suspension (<see cref="ModuleSuspensionTuning"/>): a spring
     /// in kN/m and a damping ratio, which nothing changes behind the player's back, not a docking, not a burn, not a
     /// wheel leaving the ground. The player sets them by hand, or has them predicted for a body and a mass
-    /// (<see cref="Predict"/>), or levelled on the ground (<see cref="Leveller"/>). A suspension never set gets, at the
-    /// first physics step the fix sees it, the prediction for its vessel's mass shared equally among all the vessel's
-    /// suspensions.
+    /// (<see cref="Predict"/>), or levelled on the ground (<see cref="Leveller"/>). Until then, a suspension is in
+    /// automatic (<see cref="AutoTuning"/>).
     /// </summary>
     internal static class FixedTuning
     {
@@ -73,12 +72,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         /// <summary>The tuning module of each suspension met in flight, null for a part without one.</summary>
         private static readonly Dictionary<ModuleWheelSuspension, ModuleSuspensionTuning> tunings =
             new Dictionary<ModuleWheelSuspension, ModuleSuspensionTuning>();
-
-        /// <summary>
-        /// The suspensions never set that a prediction was already made for, set or not by it (a broken wheel is left
-        /// out of a prediction): each is predicted once, not again at every step.
-        /// </summary>
-        private static readonly HashSet<ModuleSuspensionTuning> predicted = new HashSet<ModuleSuspensionTuning>();
 
         /// <summary>
         /// A change of spring spread over time: from the spring the wheel had to the one set, geometrically, so that
@@ -154,15 +147,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             return left;
         }
 
-        /// <summary>
-        /// Forgets that a suspension was predicted: once its setting is removed, it is predicted again at the next step
-        /// it is seen, as a suspension never set.
-        /// </summary>
-        internal static void Forget(ModuleSuspensionTuning tuning)
-        {
-            predicted.Remove(tuning);
-        }
-
         /// <summary>Whether a part without a tuning module was already reported.</summary>
         private static bool missingReported;
 
@@ -176,11 +160,10 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             harmony.Patch(SuspensionSpringUpdate,
                 prefix: new HarmonyMethod(typeof(FixedTuning), nameof(SuspensionSpringUpdatePrefix)));
             harmony.Patch(FixedUpdate, prefix: new HarmonyMethod(typeof(FixedTuning), nameof(FixedUpdatePrefix)));
-            LaunchCheck.Install(harmony);
+            AutoTuning.Install(harmony);
             GameEvents.onGameSceneLoadRequested.Add(scene =>
             {
                 tunings.Clear();
-                predicted.Clear();
                 ramps.Clear();
             });
         }
@@ -218,7 +201,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         /// Sets the suspension's spring and damper to the player's setting, in the module's own fields, which
         /// DamperBounce starts from, and which the game hands to a wheel it sets up again, and on the wheel collider:
         /// the spring always, the damper only while DamperBounce is off, DamperBounce writing its own bound of it
-        /// otherwise. Predicts a setting for the suspensions of the vessel never set, at the first step it sees one.
+        /// otherwise. Works out first the suspensions of the vessel in automatic that are due.
         /// </summary>
         private static void FixedUpdatePrefix(ModuleWheelSuspension __instance)
         {
@@ -226,28 +209,23 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             {
                 return;
             }
-            KSPWheelController wheel = WheelContacts.Controller(__instance);
             Vessel vessel = __instance.vessel;
-            // A retracted leg's wheel is switched off: nothing to set, and a write would wake its body for nothing.
-            if (wheel == null || !wheel.enabled || wheel.wheelCollider == null || vessel == null)
-            {
-                return;
-            }
             ModuleSuspensionTuning tuning = Tuning(__instance);
-            if (tuning == null)
+            if (tuning == null || vessel == null)
             {
                 return;
             }
+            // Folded legs too: they are worked out before they are let down.
+            AutoTuning.Step(tuning, vessel);
             if (!tuning.IsTuned)
             {
-                if (!predicted.Contains(tuning))
-                {
-                    PredictUnset(vessel);
-                }
-                if (!tuning.IsTuned)
-                {
-                    return;
-                }
+                return;
+            }
+            KSPWheelController wheel = WheelContacts.Controller(__instance);
+            // A retracted leg's wheel is switched off: nothing to set, and a write would wake its body for nothing.
+            if (wheel == null || !wheel.enabled || wheel.wheelCollider == null)
+            {
+                return;
             }
             float share = tuning.tunedMass > 0f ? tuning.tunedMass : SharedMass(vessel);
             // The spring set, reached along a ramp: changed at once, it would throw the vessel.
@@ -321,38 +299,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             return (float)damper;
         }
 
-        /// <summary>
-        /// Predicts a setting for each suspension of the vessel never set: from all its suspensions, its mass shared
-        /// equally among them, on the body it orbits, at the default compression and damping ratio. The suspensions
-        /// already set keep theirs. Each suspension never set is predicted once, whether the prediction sets it or not.
-        /// </summary>
-        private static void PredictUnset(Vessel vessel)
-        {
-            List<ModuleSuspensionTuning> all = TuningsOf(vessel.parts);
-            CelestialBody body = vessel.mainBody;
-            // No centre of mass: shared equally, as the window's Auto does with its centre of mass option off.
-            List<Prediction> predictions = Predict(all, vessel.totalMass, null, SurfaceGravity(body), Compression);
-            string what = $"predicted in flight for {body.bodyName}, {vessel.totalMass:0.###} t over " +
-                $"{predictions.Count}, shared equally";
-            int set = 0;
-            foreach (Prediction p in predictions)
-            {
-                if (!p.Tuning.IsTuned)
-                {
-                    p.Tuning.Set(p.Spring, Damping, p.Share, what);
-                    set++;
-                }
-            }
-            foreach (ModuleSuspensionTuning t in all)
-            {
-                if (!t.IsTuned)
-                {
-                    predicted.Add(t);
-                }
-            }
-            Log.Info($"{vessel.vesselName}: {set} suspensions never set, {what}{Describe(predictions)}");
-        }
-
         /// <summary>The tuning modules of the given parts, in their order.</summary>
         internal static List<ModuleSuspensionTuning> TuningsOf(IEnumerable<Part> parts)
         {
@@ -402,10 +348,13 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         /// without a centre, and gets the spring that sinks it to <paramref name="compression"/> of its travel under
         /// that share, its own weight left out as PhysX leaves it out. With a centre, the sinking is lowered until the
         /// springs keep the vessel from tipping with <see cref="TipMargin"/>. Folded legs count, with their deployed
-        /// pose; broken wheels do not.
+        /// pose; broken wheels only when
+        /// <paramref name="broken"/>. The mean axis is that of <paramref name="standing"/> when given: every suspension
+        /// the vessel stands on, when <paramref name="tunings"/> holds only some of them.
         /// </summary>
         internal static List<Prediction> Predict(List<ModuleSuspensionTuning> tunings, double mass, Vector3? centre,
-            double gravity, double compression)
+            double gravity, double compression, bool broken = false,
+            List<ModuleSuspensionTuning> standing = null)
         {
             List<Prediction> result = new List<Prediction>();
             List<Carrier> carriers = new List<Carrier>();
@@ -418,7 +367,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     continue;
                 }
                 ModuleWheelDamage damage = t.part.FindModuleImplementing<ModuleWheelDamage>();
-                if (damage != null && damage.isDamaged)
+                if (!broken && damage != null && damage.isDamaged)
                 {
                     continue;
                 }
@@ -435,7 +384,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             {
                 axis = carriers[0].Down;
             }
-            axis.Normalize();
+            axis = standing != null ? MeanAxis(standing) : axis.normalized;
             double[] shares = centre.HasValue
                 ? Shares(carriers, centre.Value, axis, mass)
                 : EqualShares(carriers.Count, mass);
@@ -496,14 +445,15 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         /// <paramref name="tunings"/> would sink to with the spring it has, the vessel standing on them alone and
         /// <paramref name="mass"/> shared equally among them, under a gravity <paramref name="gravity"/>, as
         /// <see cref="Predict"/> sizes the springs without a centre of mass. A suspension never set, or broken, is left
-        /// out of the result.
+        /// out of the result. <paramref name="standing"/>: as for <see cref="Predict"/>.
         /// </summary>
         internal static Dictionary<ModuleSuspensionTuning, float> PredictedCompressions(
-            List<ModuleSuspensionTuning> tunings, double mass, double gravity)
+            List<ModuleSuspensionTuning> tunings, double mass, double gravity,
+            List<ModuleSuspensionTuning> standing = null)
         {
             Dictionary<ModuleSuspensionTuning, float> result = new Dictionary<ModuleSuspensionTuning, float>();
             // The spring each would get for a compression of 1 gives the load and the wheel's weight it was sized with.
-            foreach (Prediction p in Predict(tunings, mass, null, gravity, 1.0))
+            foreach (Prediction p in Predict(tunings, mass, null, gravity, 1.0, false, standing))
             {
                 ModuleWheelSuspension s = p.Tuning.Suspension ?? p.Tuning.part.FindModuleImplementing<ModuleWheelSuspension>();
                 if (s == null || !p.Tuning.IsTuned)
@@ -513,7 +463,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                 Vector3 position, down;
                 DeployedPose(p.Tuning.part, out position, out down);
                 double travel = Math.Max(s.suspensionDistance * s.part.rescaleFactor, 0.01);
-                double load = p.Share * gravity / Math.Max(Vector3.Dot(down, MeanAxis(tunings)), 0.1f);
+                double load = p.Share * gravity / Math.Max(Vector3.Dot(down, MeanAxis(standing ?? tunings)), 0.1f);
                 double sinking = SinkingUnder(load, SprungMass(s) * gravity, p.Tuning.springRate, travel);
                 result[p.Tuning] = Mathf.Clamp01((float)(sinking / travel));
             }

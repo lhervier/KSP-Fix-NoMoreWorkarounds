@@ -145,15 +145,20 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 
         public ModuleSuspensionTuning Tuning => _tuning;
 
-        /// <summary>Shows <paramref name="bar"/>, and whether the suspension is ticked.</summary>
-        public void Refresh(Bar bar, bool ticked)
+        /// <summary>Shows <paramref name="bar"/>, and whether the suspension is ticked; without its tick in automatic, where
+        /// there is nothing to choose.</summary>
+        public void Refresh(Bar bar, bool ticked, bool auto)
         {
             _refreshing = true;
             try
             {
                 _tick.SetChecked(ticked);
+                if (_tick.gameObject.activeSelf == auto)
+                {
+                    _tick.gameObject.SetActive(!auto);
+                }
                 _fade.alpha = ticked ? 1f : SuspensionsPalette.UntickedAlpha;
-                _background.color = ticked ? SuspensionsPalette.CellTickedColor : Color.clear;
+                _background.color = ticked && !auto ? SuspensionsPalette.CellTickedColor : Color.clear;
 
                 Color fill;
                 string state = "";

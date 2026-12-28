@@ -48,8 +48,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
                 Destroy(this);
                 return;
             }
-            // A question left open by a scene change no longer hides the window.
-            LaunchCheck.Asking = false;
             TuningChoices.Defaults();
 
             viewModel = gameObject.AddComponent<SuspensionsViewModel>();
@@ -135,15 +133,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
         /// <summary>How long the warning stays on screen, and its color: the game's own for a warning.</summary>
         private const float WarningSeconds = 8f;
         private static readonly Color WarningColor = new Color(1f, 0.6f, 0.1f, 1f);
-
-        private void Update()
-        {
-            // The launch question covers the window: hide it meanwhile.
-            if (popup != null && LaunchCheck.Asking && popup.IsOpen)
-            {
-                popup.Hide();
-            }
-        }
 
         private void OnOpenChanged()
         {

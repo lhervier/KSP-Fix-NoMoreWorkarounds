@@ -2,14 +2,15 @@ using System.Collections.Generic;
 using com.github.lhervier.ksp.shared;
 using ModuleWheels;
 using UnityEngine;
+using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 {
     /// <summary>
     /// The spring and damping the player sets on a part's suspension, in place of the game's two multipliers and its
     /// automatic mode. Added by ModuleManager to every part with a <see cref="ModuleWheelSuspension"/>; saved with the
-    /// craft and the vessel. A spring of 0 means the suspension was never set: the fix predicts a setting for it at the
-    /// first physics step it sees it in flight (see <see cref="FixedTuning"/>).
+    /// craft and the vessel. Until the player sets it, a suspension is in automatic
+    /// (<see cref="AutoTuning"/>).
     /// </summary>
     public class ModuleSuspensionTuning : PartModule
     {
@@ -43,8 +44,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         /// <summary>
         /// How the last setting was made, for the suspension window: for the full, current or dry mass of its piece
         /// (<see cref="HowFull"/>, <see cref="HowCurrent"/>, <see cref="HowDry"/>), by levelling on the ground
-        /// (<see cref="HowLevel"/>), with the window's common slider (<see cref="HowSlider"/>), by hand in the part's window
-        /// (<see cref="HowManual"/>); empty before this field existed, or never set.
+        /// (<see cref="HowLevel"/>), with the window's common slider (<see cref="HowSlider"/>), for its mean mass, or left as automatic had
+        /// set it (<see cref="HowMean"/>), by hand in the part's window (<see cref="HowManual"/>), by the test tools (<see cref="HowTool"/>); in automatic, <see cref="HowAuto"/>, or
+        /// empty until it is worked out.
         /// </summary>
         [KSPField(isPersistant = true)]
         public string tunedHow = "";
@@ -61,6 +63,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         [KSPField(isPersistant = true)]
         public float levelledFor = 0f;
 
+        /// <summary>The body the setting is made for, by name: the one an automatic setting was worked out for, or the one the
+        /// player chose for the piece, which the window predicts for. Empty when unknown.</summary>
+        [KSPField(isPersistant = true)]
+        public string tunedBody = "";
+
+        /// <summary>Whether an automatic setting is to be worked out again at the next physics step.</summary>
+        [KSPField(isPersistant = true)]
+        public bool autoStale = true;
+
+        public const string HowAuto = "auto";
+        public const string HowMean = "mean";
+        public const string HowTool = "tool";
         public const string HowFull = "full";
         public const string HowCurrent = "current";
         public const string HowDry = "dry";
@@ -75,8 +89,16 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         /// <summary>Whether the part's window shows the spring and the damping ratio.</summary>
         private bool shown;
 
+        /// <summary>Whether that window shows the suspension in automatic.</summary>
+        private bool shownAuto;
+
+        private float nextRange;
+
         /// <summary>Whether the suspension has a setting of the fix's.</summary>
         public bool IsTuned => springRate > 0f;
+
+        /// <summary>Whether the fix sets the suspension by itself, the player having left it to.</summary>
+        public bool IsAuto => string.IsNullOrEmpty(tunedHow) || tunedHow == HowAuto;
 
         /// <summary>The part's suspension, which this module sets.</summary>
         public ModuleWheelSuspension Suspension { get; private set; }
@@ -86,10 +108,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             base.OnStart(state);
             Suspension = part.FindModuleImplementing<ModuleWheelSuspension>();
             shown = FixedTuning.Enabled && Suspension != null;
-            Fields[nameof(springRate)].guiActive = shown;
-            Fields[nameof(springRate)].guiActiveEditor = shown;
-            Fields[nameof(dampingRatio)].guiActive = shown;
-            Fields[nameof(dampingRatio)].guiActiveEditor = shown;
+            ShowMode();
             if (!shown)
             {
                 return;
@@ -120,13 +139,81 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             }
         }
 
-        /// <summary>Keeps the spring slider's range up to date with the vessel while the part's window is open.</summary>
+        /// <summary>Has the vessel being built worked out when due, and keeps the spring slider's range up to date with the vessel while the part's window is open.</summary>
         private void Update()
         {
-            if (shown && part.PartActionWindow != null)
+            if (shown && HighLogic.LoadedSceneIsEditor)
             {
+                AutoTuning.StepEditor();
+            }
+            if (!shown || part.PartActionWindow == null)
+            {
+                return;
+            }
+            if (shownAuto != IsAuto)
+            {
+                ShowMode();
+            }
+            if (Time.unscaledTime >= nextRange)
+            {
+                nextRange = Time.unscaledTime + 0.5f;
                 UpdateSpringRange();
             }
+        }
+
+        /// <summary>Shows in the part's window the mode, and the spring and the damping ratio only when the player sets
+        /// them.</summary>
+        private void ShowMode()
+        {
+            shownAuto = IsAuto;
+            foreach (string name in new[] { nameof(springRate), nameof(dampingRatio) })
+            {
+                Fields[name].guiActive = shown && !shownAuto;
+                Fields[name].guiActiveEditor = shown && !shownAuto;
+            }
+            BaseEvent mode = Events[nameof(ToggleAuto)];
+            mode.guiActive = shown;
+            mode.guiActiveEditor = shown;
+            mode.guiName = ModLocalization.GetString(shownAuto ? "suspensionTuning_auto" : "suspensionTuning_manual");
+        }
+
+        /// <summary>The part's window's line: from automatic to set by the player and back, with the symmetry
+        /// counterparts.</summary>
+        [KSPEvent(active = true, guiActive = true, guiActiveEditor = true, guiName = "")]
+        public void ToggleAuto()
+        {
+            bool auto = !IsAuto;
+            List<Part> parts = new List<Part> { part };
+            parts.AddRange(part.symmetryCounterparts);
+            foreach (ModuleSuspensionTuning t in FixedTuning.TuningsOf(parts))
+            {
+                t.SetAuto(auto);
+            }
+            PieceChoices.Modified();
+        }
+
+        /// <summary>
+        /// Hands the suspension to the fix, which works it out at the next physics step (in the editor, when told the ship
+        /// is modified), or to the player, who finds it as it was.
+        /// </summary>
+        public void SetAuto(bool auto)
+        {
+            if (auto == IsAuto)
+            {
+                return;
+            }
+            if (!auto && !IsTuned)
+            {
+                // Never worked out yet: a vessel that has not met physics.
+                Piece piece = PieceChoices.PieceOf(this);
+                if (piece != null)
+                {
+                    AutoTuning.WorkOut(piece, PieceChoices.BodyOf(piece));
+                }
+            }
+            tunedHow = auto ? HowAuto : HowMean;
+            autoStale = auto;
+            ShowMode();
         }
 
         /// <summary>Marks a value picked in the part's window as a setting by hand.</summary>
@@ -136,13 +223,15 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         }
 
         /// <summary>Sets the suspension, and records what for and how (one of the <c>How</c> constants).</summary>
-        public void Set(float spring, float damping, float mass, string what, string how = "")
+        public void Set(float spring, float damping, float mass, string what, string how, string body = "")
         {
             springRate = spring;
             dampingRatio = damping;
             tunedMass = mass;
             tunedFor = what;
             tunedHow = how ?? "";
+            tunedBody = body;
+            autoStale = string.IsNullOrEmpty(how);
             if (shown)
             {
                 UpdateSpringRange();
@@ -180,34 +269,17 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         }
 
         /// <summary>
-        /// Returns the spring predicted for this suspension, in kN/m, as for a suspension never set: the vessel's mass
-        /// shared equally among its suspensions, at the default compression, on the body the vessel is at in flight,
-        /// or the one chosen in the suspension window in the editor. Without a prediction (no mass yet, part not
+        /// Returns the spring predicted for this suspension, in kN/m, as in automatic, on the body the vessel is at
+        /// or the one chosen for its piece. Without a prediction (no mass yet, part not
         /// attached), the spring set, else a tenth of the one that holds the part's maximum load on Kerbin at the end
         /// of its travel.
         /// </summary>
         private float PredictedSpring()
         {
-            List<Part> parts;
-            double mass;
-            CelestialBody body;
-            if (HighLogic.LoadedSceneIsFlight && vessel != null)
+            Piece piece = PieceChoices.PieceOf(this);
+            if (piece != null)
             {
-                parts = vessel.parts;
-                mass = vessel.totalMass;
-                body = vessel.mainBody;
-            }
-            else
-            {
-                parts = TuningChoices.Parts();
-                mass = TuningChoices.VesselMass();
-                body = TuningChoices.Body != null ? TuningChoices.Body : FlightGlobals.GetHomeBody();
-            }
-            if (body != null)
-            {
-                List<FixedTuning.Prediction> predictions = FixedTuning.Predict(FixedTuning.TuningsOf(parts), mass,
-                    null, FixedTuning.SurfaceGravity(body), FixedTuning.Compression);
-                foreach (FixedTuning.Prediction p in predictions)
+                foreach (FixedTuning.Prediction p in AutoTuning.Predictions(piece, PieceChoices.BodyOf(piece)))
                 {
                     if (p.Tuning == this && p.Spring > 0f)
                     {

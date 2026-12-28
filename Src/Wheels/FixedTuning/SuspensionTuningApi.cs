@@ -65,14 +65,13 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                 (current.Report.Count > 0 ? "\n" + string.Join("\n", current.Report) : "");
         }
 
-        /// <summary>Removes the setting of every suspension, as on a vessel built without the fix.</summary>
+        /// <summary>Puts every suspension back in automatic, as on a vessel built without the fix.</summary>
         public static string Clear()
         {
             int count = 0;
             foreach (ModuleSuspensionTuning t in FixedTuning.TuningsOf(TuningChoices.Parts()))
             {
-                t.Set(0f, FixedTuning.Damping, 0f, "");
-                FixedTuning.Forget(t);
+                t.Set(0f, FixedTuning.Damping, 0f, "", "");
                 count++;
             }
             return $"{count} suspensions cleared";

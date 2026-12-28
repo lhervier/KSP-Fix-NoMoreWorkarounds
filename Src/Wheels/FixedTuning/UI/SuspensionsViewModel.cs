@@ -159,6 +159,17 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
         // Actions
         // =========================================================
 
+        /// <summary>Hands the piece's suspensions to the fix, or to the player.</summary>
+        public void SetAuto(uint pieceId, bool auto)
+        {
+            Piece piece = Find(pieceId);
+            if (piece != null)
+            {
+                PieceChoices.SetAuto(piece, auto);
+            }
+            Refresh();
+        }
+
         public void SetFor(uint pieceId, MassKind kind)
         {
             Piece piece = Find(pieceId);
@@ -234,35 +245,30 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
             OnTreeChanged.Fire();
         }
 
-        /// <summary>Moves the chosen body to the next (or previous) one a vessel can stand on.</summary>
-        public void StepBody(int step)
+        /// <summary>Moves the body the piece is set for to the next (or previous) one a vessel can stand on.</summary>
+        public void StepBody(uint pieceId, int step)
         {
+            Piece piece = Find(pieceId);
             List<CelestialBody> bodies = TuningChoices.Bodies();
-            if (bodies.Count == 0)
+            if (piece != null && bodies.Count > 0)
             {
-                return;
+                int i = bodies.IndexOf(PieceChoices.BodyOf(piece));
+                i = ((i < 0 ? 0 : i + step) % bodies.Count + bodies.Count) % bodies.Count;
+                PieceChoices.SetBody(piece, bodies[i]);
             }
-            int i = bodies.IndexOf(TuningChoices.Body);
-            i = ((i < 0 ? 0 : i + step) % bodies.Count + bodies.Count) % bodies.Count;
-            TuningChoices.Body = bodies[i];
             Refresh();
         }
 
-        /// <summary>Picks the body the active vessel is at.</summary>
-        public void BodyHere()
+        /// <summary>Picks, for the piece, the body the active vessel is at.</summary>
+        public void BodyHere(uint pieceId)
         {
+            Piece piece = Find(pieceId);
             Vessel vessel = FlightGlobals.ActiveVessel;
-            if (vessel != null)
+            if (piece != null && vessel != null && vessel.mainBody.hasSolidSurface)
             {
-                TuningChoices.Body = vessel.mainBody;
+                PieceChoices.SetBody(piece, vessel.mainBody);
             }
             Refresh();
-        }
-
-        public bool IsBodyHere()
-        {
-            Vessel vessel = HighLogic.LoadedSceneIsFlight ? FlightGlobals.ActiveVessel : null;
-            return vessel != null && vessel.mainBody == TuningChoices.Body;
         }
 
         /// <summary>Sets the compression aimed at, as a fraction of the travel, kept within 5 to 95 %.</summary>
@@ -272,10 +278,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
             Refresh();
         }
 
-        /// <summary>Sets the damping ratio given, kept within the part's window's range.</summary>
-        public void SetDamping(float damping)
+        /// <summary>Sets the damping ratio of the piece's ticked suspensions.</summary>
+        public void SetDamping(uint pieceId, float damping)
         {
-            TuningChoices.Damping = Mathf.Clamp(damping, 0.05f, 1.5f);
+            Piece piece = Find(pieceId);
+            if (piece != null)
+            {
+                PieceChoices.SetDamping(piece, damping);
+            }
             Refresh();
         }
     }

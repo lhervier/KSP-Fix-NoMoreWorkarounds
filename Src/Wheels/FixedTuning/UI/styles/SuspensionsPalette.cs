@@ -54,14 +54,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles
         public const float BodyPaddingRight = 10f;
         public const float BodyPaddingV = 8f;
         public const float BodySpacing = 8f;
-        public const float RowLabelWidth = 50f;
         public const int LabelFontSize = 11;
         public const int SmallFontSize = 10;
         public static readonly Color LabelColor = Rgb(153, 153, 153);           // #999
         public static readonly Color SmallColor = Rgb(119, 119, 119);           // #777
         public static readonly Color ValueColor = Rgb(232, 232, 232);           // #e8e8e8
 
-        // Buttons: Full, Dry, Level, All, None
+        // The spring's frame, in manual
+        public const float BodyButtonHeight = 20f;
+        public static readonly Color FrameBgColor = Rgb(24, 24, 24);            // #181818
+        public static readonly Color FrameBorderColor = Rgb(51, 51, 51);        // #333
+
+        // Buttons: Dry, Mean, Current, Full, Level, All, None
         public const float ButtonHeight = 22f;
         public const float SmallButtonHeight = 16f;
         public const float ButtonPaddingH = 9f;
@@ -76,6 +80,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles
         public const float CellWidth = 44f;
         // Padding 4 + 4, tick 12, state 12, bar 44, percent 14, name 13, gear 18, six gaps of 3.
         public const float CellHeight = 136f;
+        // Without the tick and its gap, in automatic.
+        public const float CellHeightAuto = 121f;
         public const float CellSpacing = 4f;
         public const float GaugeLength = 44f;
         public const float GaugeThickness = 14f;

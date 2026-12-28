@@ -6,9 +6,9 @@ using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 {
     /// <summary>
-    /// What the player chose in the suspension window, kept from one scene to the next for the session: the body and the
-    /// mass to predict for, the compression and damping ratio to aim at, and the suspensions to leave out. Also the
-    /// actions the window, the launch check and the test API share.
+    /// What is chosen for the whole vessel, kept from one scene to the next for the session: the compression to aim at, from
+    /// the suspension window's footer, and, for the test tools alone, the body, the mass and the damping ratio to set every
+    /// suspension for (the window keeps a body and a damping ratio per piece, on the parts).
     /// </summary>
     internal static class TuningChoices
     {
@@ -94,17 +94,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             return vessel != null ? vessel.totalMass : 0;
         }
 
-        /// <summary>The mass <paramref name="parts"/> have together with their tanks full, in t.</summary>
-        private static double FullMass(List<Part> parts)
-        {
-            double mass = 0;
-            foreach (Part p in parts)
-            {
-                mass += VesselPieces.MassOf(p) + VesselPieces.FullResourceMass(p);
-            }
-            return mass;
-        }
-
         /// <summary>The centre of mass of the vessel being built, or of the active vessel; null when there is none.
         /// </summary>
         public static Vector3? VesselCentre()
@@ -143,36 +132,16 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             }
             string what = $"auto for {Body.bodyName}, {mass:0.###} t over {predictions.Count}" +
                 (centre.HasValue ? ", by the centre of mass" : ", shared equally");
-            Set(predictions, what, false);
+            Set(predictions, what, ModuleSuspensionTuning.HowTool);
             return $"Set {predictions.Count} suspensions: {what}";
         }
 
-        /// <summary>
-        /// Gives each suspension never set of <paramref name="parts"/> the spring predicted for the vessel standing on
-        /// all its suspensions, on the chosen body, with its full mass shared equally among them. Returns how many were
-        /// set.
-        /// </summary>
-        public static int SetUnset(List<Part> parts)
-        {
-            Defaults();
-            List<ModuleSuspensionTuning> all = FixedTuning.TuningsOf(parts);
-            double mass = FullMass(parts);
-            List<FixedTuning.Prediction> predictions = FixedTuning.Predict(all, mass, null,
-                FixedTuning.SurfaceGravity(Body), Compression);
-            string what = $"default for {Body.bodyName}, {mass:0.###} t over {predictions.Count}, shared equally";
-            return Set(predictions, what, true, ModuleSuspensionTuning.HowFull);
-        }
-
-        /// <summary>Writes the predictions, only on suspensions never set when <paramref name="unsetOnly"/>.</summary>
-        private static int Set(List<FixedTuning.Prediction> predictions, string what, bool unsetOnly, string how = "")
+        /// <summary>Writes the predictions.</summary>
+        private static int Set(List<FixedTuning.Prediction> predictions, string what, string how)
         {
             int set = 0;
             foreach (FixedTuning.Prediction p in predictions)
             {
-                if (unsetOnly && p.Tuning.IsTuned)
-                {
-                    continue;
-                }
                 p.Tuning.Set(p.Spring, Damping, p.Share, what, how);
                 set++;
             }

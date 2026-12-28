@@ -81,6 +81,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         Current,
         /// <summary>All they can hold.</summary>
         Full,
+        /// <summary>Halfway between empty and full, as in automatic.</summary>
+        Mean,
     }
 
     internal enum SeparatorKind

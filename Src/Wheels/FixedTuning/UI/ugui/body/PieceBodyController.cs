@@ -5,15 +5,17 @@ using UnityEngine;
 using UnityEngine.UI;
 using com.github.lhervier.ksp.shared;
 using com.github.lhervier.ksp.shared.ugui.button;
+using com.github.lhervier.ksp.shared.ugui.segmented;
 using com.github.lhervier.ksp.shared.ugui.slider;
+using com.github.lhervier.ksp.shared.ugui.textfield;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 {
     /// <summary>
-    /// Shows a piece's settings as the view model reads them (the buttons lit while their setting holds, the common
-    /// spring, the ticks, the bars) and sends the player's clicks to it.
+    /// Shows a piece's settings as the view model reads them (automatic or manual, the buttons lit while their setting
+    /// holds, the common spring, the body, the damping ratio, the ticks, the bars) and sends the player's clicks to it.
     /// </summary>
     internal class PieceBodyController : MonoBehaviour
     {
@@ -34,6 +36,52 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         public PieceBodyController WithPieceId(uint pieceId)
         {
             this._pieceId = pieceId;
+            return this;
+        }
+
+        /// <summary>The two options of the mode.</summary>
+        public const string Auto = "auto";
+        public const string Manual = "manual";
+
+        private SegmentedController _mode;
+        public PieceBodyController WithModeChoice(SegmentedController mode)
+        {
+            this._mode = mode;
+            return this;
+        }
+
+        private List<GameObject> _manualRows = new List<GameObject>();
+        public PieceBodyController WithManualRows(List<GameObject> rows)
+        {
+            this._manualRows = rows;
+            return this;
+        }
+
+        private ButtonController _previous;
+        private TextMeshProUGUI _body;
+        private ButtonController _next;
+        private ButtonController _here;
+        public PieceBodyController WithBodyChoice(ButtonController previous, TextMeshProUGUI body, ButtonController next,
+            ButtonController here)
+        {
+            this._previous = previous;
+            this._body = body;
+            this._next = next;
+            this._here = here;
+            return this;
+        }
+
+        private TextFieldController _damping;
+        public PieceBodyController WithDampingField(TextFieldController field)
+        {
+            this._damping = field;
+            return this;
+        }
+
+        private ButtonController _mean;
+        public PieceBodyController WithMeanButton(ButtonController button)
+        {
+            this._mean = button;
             return this;
         }
 
@@ -127,6 +175,15 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 
         public void Start()
         {
+            _mode.OnSelected.Add(OnModeSelected);
+            _previous.OnClick.Add(OnPreviousClicked);
+            _next.OnClick.Add(OnNextClicked);
+            if (_here != null)
+            {
+                _here.OnClick.Add(OnHereClicked);
+            }
+            _damping.OnEndEdit.Add(OnDampingEdited);
+            _mean.OnClick.Add(OnMeanClicked);
             _full.OnClick.Add(OnFullClicked);
             _current.OnClick.Add(OnCurrentClicked);
             _dry.OnClick.Add(OnDryClicked);
@@ -141,6 +198,15 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 
         public void OnDestroy()
         {
+            _mode.OnSelected.Remove(OnModeSelected);
+            _previous.OnClick.Remove(OnPreviousClicked);
+            _next.OnClick.Remove(OnNextClicked);
+            if (_here != null)
+            {
+                _here.OnClick.Remove(OnHereClicked);
+            }
+            _damping.OnEndEdit.Remove(OnDampingEdited);
+            _mean.OnClick.Remove(OnMeanClicked);
             _full.OnClick.Remove(OnFullClicked);
             _current.OnClick.Remove(OnCurrentClicked);
             _dry.OnClick.Remove(OnDryClicked);
@@ -157,6 +223,31 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         // Methods bound to events
         // ============================================
 
+        private void OnModeSelected(string mode)
+        {
+            if (!_refreshing)
+            {
+                _viewModel.SetAuto(_pieceId, mode == Auto);
+            }
+        }
+
+        private void OnDampingEdited(string text)
+        {
+            float value;
+            if (Numbers.Parse(text, out value))
+            {
+                _viewModel.SetDamping(_pieceId, value);
+            }
+            else
+            {
+                Refresh();
+            }
+        }
+
+        private void OnPreviousClicked() => _viewModel.StepBody(_pieceId, -1);
+        private void OnNextClicked() => _viewModel.StepBody(_pieceId, 1);
+        private void OnHereClicked() => _viewModel.BodyHere(_pieceId);
+        private void OnMeanClicked() => _viewModel.SetFor(_pieceId, MassKind.Mean);
         private void OnFullClicked() => _viewModel.SetFor(_pieceId, MassKind.Full);
         private void OnCurrentClicked() => _viewModel.SetFor(_pieceId, MassKind.Current);
         private void OnDryClicked() => _viewModel.SetFor(_pieceId, MassKind.Dry);
@@ -186,10 +277,39 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             _refreshing = true;
             try
             {
+                bool auto = PieceChoices.IsAuto(piece);
+                _mode.SetSelected(auto ? Auto : Manual);
+                foreach (GameObject row in _manualRows)
+                {
+                    if (row.activeSelf == auto)
+                    {
+                        row.SetActive(!auto);
+                    }
+                }
+
+                _grid.GetComponent<GridLayoutGroup>().cellSize = new Vector2(SuspensionsPalette.CellWidth,
+                    auto ? SuspensionsPalette.CellHeightAuto : SuspensionsPalette.CellHeight);
+
+                CelestialBody body = PieceChoices.BodyOf(piece);
+                _body.text = body.displayName.LocalizeRemoveGender();
+                if (_here != null)
+                {
+                    CelestialBody at = FlightGlobals.ActiveVessel != null ? FlightGlobals.ActiveVessel.mainBody : null;
+                    _here.SetInteractable(at != null && at.hasSolidSurface && at != body);
+                }
+                // A field being typed in keeps what the player types.
+                float damping;
+                bool oneDamping = PieceChoices.Damping(piece, out damping);
+                if (!_damping.IsFocused())
+                {
+                    _damping.SetText(oneDamping ? damping.ToString("0.00", CultureInfo.InvariantCulture) : "");
+                }
+
                 int ticked = PieceChoices.Ticked(piece).Count;
                 bool any = ticked > 0;
 
                 RefreshMassButton(_dry, "suspensions_dry", piece, MassKind.Dry, any);
+                RefreshMassButton(_mean, "suspensions_mean", piece, MassKind.Mean, any);
                 RefreshMassButton(_current, "suspensions_current", piece, MassKind.Current, any);
                 RefreshMassButton(_full, "suspensions_full", piece, MassKind.Full, any);
                 if (_level != null)
@@ -197,10 +317,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                     Light(_level, PieceChoices.HoldsLevel(piece));
                     _level.SetInteractable(PieceChoices.CannotLevel(piece) == null);
                 }
-                bool carries = CarriesAnything(piece);
-                _carries.gameObject.SetActive(carries);
-                // Without Level (the editor) nor anything carried, their line would stand empty.
-                _carries.transform.parent.gameObject.SetActive(_level != null || carries);
+                _carries.gameObject.SetActive(PieceLoads.CarriesAnything(piece));
 
                 float min, max, spring;
                 PieceChoices.SpringRange(piece, out min, out max);
@@ -238,7 +355,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                     {
                         e = -1f;
                     }
-                    cell.Refresh(PieceChoices.Bar(cell.Tuning, piece, p, e), PieceChoices.IsTicked(cell.Tuning));
+                    cell.Refresh(PieceChoices.Bar(cell.Tuning, piece, p, e), auto || PieceChoices.IsTicked(cell.Tuning),
+                        auto);
                 }
             }
             finally
@@ -272,14 +390,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         /// <summary>Writes on a button the mass it sets the piece for, and lights it while its setting holds.</summary>
         private static void RefreshMassButton(ButtonController button, string key, Piece piece, MassKind kind, bool any)
         {
-            button.SetLabel(ModLocalization.GetString(key, Mass(PieceChoices.RefMass(piece, kind))));
+            button.SetLabel(ModLocalization.GetString(key, Mass(PieceLoads.RefMass(piece, kind))));
             Light(button, any && PieceChoices.Holds(piece, kind));
             button.SetInteractable(any);
-        }
-
-        private static bool CarriesAnything(Piece piece)
-        {
-            return PieceChoices.IsCarryingParent(piece) || piece.Children.Exists(PieceChoices.IsCarried);
         }
 
         private static void Light(ButtonController button, bool lit)
