@@ -1,0 +1,40 @@
+"""Validates the results of "Features: automatic in the hangar", from the Markdown of extract.py alone.
+
+    python extract.py editor-fix.txt editor-fix.log.gz > out.md
+    python validate.py out.md --install fix
+
+What it checks: each leg set for a quarter of the whole; the leg said apart set for its own tank, the others for the rest;
+the leg set by the player left as set; all of it kept by the craft file and by the launch; no part exploded. One PASS or FAIL per claim, exit code 0 when every
+claim passes. A Features page checks what this mod adds: it is played with this mod only. Python 3 alone.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import automatic  # noqa: E402
+import fixedtuning as ft  # noqa: E402
+
+# The mass each leg is set for, in t, halfway between empty and full: a quarter of the lander, with a crew of two; the leg
+# said apart, its own tank; the three others, a third of the rest. Within 3 %, a crew of none or one passes too.
+EACH, ALONE, THIRD = 2.178, 1.330, 2.460
+
+
+def validate(checks, tables, fixed, install):
+    r = automatic.Read(checks, tables)
+    hangar = "in the hangar"
+    for leg in range(1, 5):
+        r.check("loaded, leg %d: automatic, a quarter of the lander" % leg, hangar, "loaded", leg, mass=EACH, within=0.03,
+                mode="automatic", body="Kerbin", link="carries its parent")
+    r.check("leg 1 apart: set for its own tank", hangar, "leg 1 apart", 1, mass=ALONE, mode="automatic", link="apart")
+    for leg in (2, 3, 4):
+        r.check("leg 1 apart, leg %d: a third of the rest" % leg, hangar, "leg 1 apart", leg, mass=THIRD, within=0.03, mode="automatic")
+    for scene, step in ((hangar, "leg 2 set by the player"), (hangar, "saved, loaded again"), ("launched", "launched")):
+        r.check(step + ", leg 1: apart, automatic", scene, step, 1, mass=ALONE, mode="automatic", link="apart")
+        r.check(step + ", leg 2: as the player set it", scene, step, 2, spring=automatic.HAND_SPRING, mode="manual",
+                body="Mun", damping_ratio="0.40")
+        for leg in (3, 4):
+            r.check(step + ", leg %d: automatic" % leg, scene, step, leg, mass=THIRD, within=0.03, mode="automatic")
+
+
+if __name__ == "__main__":
+    ft.validate_main(__doc__.splitlines()[0], validate)

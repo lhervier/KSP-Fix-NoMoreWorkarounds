@@ -31,8 +31,9 @@ holds it up; holds all the wheels of a vessel at once against their end-stops; a
 
 ## Fixed Tuning
 
-The player sets each suspension, a spring and a damping ratio, from a window that predicts them or measures them on
-the ground, and nothing changes them afterwards. A light probe stays on the runway, a light rover rests on Eve: the
+Each suspension keeps the spring and the damping ratio it has, whatever docks, burns or lifts off: set by the fix, for
+the mean mass of its piece of the vessel, or by the player, from a window that predicts them or measures them on the
+ground. A light probe stays on the runway, a light rover rests on Eve: the
 damper is sized for the mass it carries. In return, a setting no longer follows the load.
 
 **→ Full chapter: [Fixed Tuning](fixed-tuning/README.md)**

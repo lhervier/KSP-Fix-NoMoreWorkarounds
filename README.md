@@ -8,9 +8,9 @@ one by one, each with its own switch in `GameData/KSPFixNoMoreWorkarounds/Plugin
 
 To fix some of these bugs, the mod has to change the gameplay. Know these before you install it.
 
-**Suspensions: you set your springs.** KSP sets the spring of every wheel and landing leg again at every physics step,
+**Suspensions: springs that hold still.** KSP sets the spring of every wheel and landing leg again at every physics step,
 from a load it cannot compute: rovers bounce on Eve, and a rover docked to a base jumps up on its wheels. With this
-mod, you set each spring once, with a window that does the maths, and nothing changes it behind your back.
+mod, each spring is set once, for what its vessel weighs: by itself, or by you, with a window that does the maths.
 
 **→ [The player's guide: springs](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/)**
 ([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): five short illustrated

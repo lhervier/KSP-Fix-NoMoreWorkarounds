@@ -14,7 +14,7 @@ It starts KSP from KSPDIR when none answers, and quits it at the end unless --ke
 It does what a player does, ten times in a row, the save loaded before each: undock the two vessels with the
 Undock button of the port that offers it, switch to SuspensionBounceCulprit3 Probe, and set the target angle of its
 F-12 servo to 179 in the servo's window: the servo swings the leg until its foot meets the side of the tank (its
-suspension never set: this mod sets it at the first physics step, the game without it). It samples the probe and its
+suspension in automatic: this mod sets it at the first physics step, the game without it). It samples the probe and its
 leg at every other physics step for 8 s from the servo set (sample_members): its speed over the ground, its vertical
 speed, its parts, and whether the leg touches.
 

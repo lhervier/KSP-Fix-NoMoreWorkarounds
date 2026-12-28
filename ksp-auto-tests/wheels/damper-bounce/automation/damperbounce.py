@@ -403,17 +403,20 @@ def check_parts(checks, row, title):
 
 SAVED_CLAIM = "the save holds the craft of the save it started from, landed"
 # What this mod writes into a part: the setting of its suspension it predicted.
+# What Fixed Tuning writes into a save: the setting of each suspension, and who carries whom at each decoupler and port.
 TUNING = "ModuleSuspensionTuning"
+TUNING_MODULES = (TUNING, "ModuleSuspensionLink")
 
 
 def strip_tuning(path):
-    """Takes ModuleSuspensionTuning out of every part of a save; returns how many it took out."""
+    """Takes the modules of Fixed Tuning (TUNING_MODULES) out of every part of a save; returns how many it took
+    out."""
     with open(path, encoding="utf-8", newline="") as f:
         lines = f.read().splitlines(keepends=True)
     kept, removed, i = [], 0, 0
     while i < len(lines):
         if (lines[i].strip() == "MODULE" and i + 2 < len(lines) and lines[i + 1].strip() == "{"
-                and lines[i + 2].strip() == "name = " + TUNING):
+                and lines[i + 2].strip() in ["name = " + m for m in TUNING_MODULES]):
             depth, i = 0, i + 1
             while i < len(lines):
                 text = lines[i].strip()
@@ -432,10 +435,11 @@ def strip_tuning(path):
 
 def terrain_module():
     """What _setup takes out of a save it made again (construction.run_save_again_main): what terrain.py takes out,
-    and the ModuleSuspensionTuning this mod wrote into each wheel; a line of it left is counted."""
+    and the modules Fixed Tuning wrote into the wheels, the decouplers and the ports; a line of them left is
+    counted."""
     terrain = construction.terrain_module()
     return types.SimpleNamespace(
-        THIS_MOD_NODES=tuple(terrain.THIS_MOD_NODES) + ("name = " + TUNING,),
+        THIS_MOD_NODES=tuple(terrain.THIS_MOD_NODES) + tuple("name = " + m for m in TUNING_MODULES),
         strip_this_mod=lambda path: terrain.strip_this_mod(path) + strip_tuning(path))
 
 

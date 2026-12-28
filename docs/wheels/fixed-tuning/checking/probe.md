@@ -27,12 +27,11 @@ mod*, as installed.
 ## The protocol
 
 A probe of about 100 kg: an OKTO2 probe core, three LT-05 micro landing struts, a Z-100 battery and two OX-STAT solar
-panels, 7 parts, about 33 kg per leg. Its suspensions were never set: with this mod, launched as they are, they are set
-at the first physics step, from the probe's mass shared equally among its legs
-([Suspensions never set](../README.md#suspensions-never-set)); on stock, the game sets them.
+panels, 7 parts, about 33 kg per leg. Its suspensions are left as they come: with this mod, in automatic,
+which sets them at the first physics step for the probe's mass shared equally among its legs
+([Automatic or manual](../README.md#automatic-or-manual)); on stock, set by the game.
 
-1. Launch the craft onto the runway from the space centre. (Launched from the SPH with this mod, it first stops on
-   *Suspensions not set*: answer *Launch as they are*.)
+1. Launch the craft onto the runway.
 2. Watch it for 20 s from the moment physics runs.
 
 The craft, made without this mod,
@@ -45,7 +44,7 @@ copy it into `Ships/SPH` (or `Ships/VAB`) of a sandbox game.
 |---|---|---|
 | time with no leg on the ground | 99.2 % | 0 |
 | top speed over the ground | 101 m/s | 0.56 m/s |
-| top speed from 1 s on | 81 m/s | 1.9 mm/s |
+| top speed from 1 s on | 81 m/s | 1.7 mm/s |
 | parts at the end | 7 of 7 | 7 of 7 |
 | `KSP.log`: `Exploded!!` | none | none |
 
@@ -76,7 +75,7 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 session, `extract.py` writes the table of this page, and `validate.py --install stock` (or `fix`) checks what this page
 says of it, one PASS or FAIL per claim: on both installs, one flight started, the probe read for 20 s; on stock, no leg
 on the ground half the time at least, and the probe over 3 m/s; with this mod, this mod running and setting the
-suspensions never set, the probe never off the ground, under 50 mm/s from 1 s on, its 7 parts kept. Each script tells
+suspensions in automatic, the probe never off the ground, under 50 mm/s from 1 s on, its 7 parts kept. Each script tells
 how to run it.
 
 The raw logs and the `KSP.log` of the runs on this page, in

@@ -18,9 +18,9 @@ mod*, as installed.
 ## The protocol
 
 *The hinge rover*: a base of 5 t on six TR-2L wheels at the end of trusses, 63 parts, on Eve, held up on its hinges with
-its wheels off the ground, its suspensions never set: on stock, the game sets them; with this mod, this mod does, from
-the rover's mass shared equally among its wheels
-([Suspensions never set](../../fixed-tuning/README.md#suspensions-never-set)). A KAL-1000 controller holds the sequence
+its wheels off the ground, its suspensions left as they come: on stock, set by the game; with this mod, in automatic, for
+the rover's mass halfway between empty and full tanks, shared equally among its wheels
+([Automatic or manual](../../fixed-tuning/README.md#automatic-or-manual)). A KAL-1000 controller holds the sequence
 that raised it; played backwards, it lowers the rover onto its wheels.
 
 On stock, a witness: the same rover, its springs set by hand the way a player found to keep it on its wheels: springs
@@ -44,10 +44,10 @@ game and load it from that game.
 
 | | on stock, springs left to the game | on stock, springs set by hand | with this mod |
 |---|---|---|---|
-| top speed over the ground | 6.92 m/s | 1.22 m/s | 0.31 m/s |
+| top speed over the ground | 6.92 m/s | 1.22 m/s | 0.26 m/s |
 | time with no wheel on the ground | 9 % | 0 | 0 |
-| top speed over the last 15 s | 6.92 m/s | 1.07 mm/s | 0.60 mm/s |
-| rise | 0.43 m | 0.00 m | 0.04 m |
+| top speed over the last 15 s | 6.92 m/s | 1.07 mm/s | 0.41 mm/s |
+| rise | 0.43 m | 0.00 m | 0.02 m |
 | parts | 63 of 63 | 63 of 63 | 63 of 63 |
 
 ## What the measurements say
@@ -61,7 +61,7 @@ the damper KSP sets for each wheel moves the wheel and its truss, and is far too
 ground, and the rover lies still at the end. That is how players live with this bug; this mod makes it unneeded.
 
 **With this mod, the rover settles, its springs left to the game.** Each wheel's damper is bounded for what it moves
-within a step, and `KSP.log` says so once per wheel. The rover slides 0.31 m/s at most as its wheels take its weight,
+within a step, and `KSP.log` says so once per wheel. The rover slides 0.26 m/s at most as its wheels take its weight,
 and lies still after.
 
 ## Played by a script

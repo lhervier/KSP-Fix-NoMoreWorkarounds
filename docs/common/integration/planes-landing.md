@@ -71,15 +71,15 @@ whether each landing gear touches, how far it is pushed in, and its spring.
 |---|---|---|
 | **Aeris 3A**: touches at, sinking at | 60.0 m/s, 1.5 m/s | 60.0 m/s, 1.5 m/s |
 | back in the air after the touch | **5.4 s** | **never** |
-| main gears pushed in, at most | 103 % | 72 % |
-| nose gear pushed in, at most | 100 % | 84 % |
-| stops, past the start of the runway | 1224 m | 1279 m |
+| main gears pushed in, at most | 103 % | 75 % |
+| nose gear pushed in, at most | 100 % | 93 % |
+| stops, past the start of the runway | 1224 m | 1278 m |
 | parts left, of 18 | 18 | 18 |
 | **Stearwing A300**: touches at, sinking at | 85.0 m/s, 1.4 m/s | 85.0 m/s, 1.4 m/s |
 | back in the air after the touch | never | never |
-| main gears pushed in, at most | 70 % | 46 % |
-| nose gear pushed in, at most | 93 % | 41 % |
-| stops, past the start of the runway | 1247 m | 1232 m |
+| main gears pushed in, at most | 70 % | 49 % |
+| nose gear pushed in, at most | 93 % | 44 % |
+| stops, past the start of the runway | 1247 m | 1230 m |
 | parts left, of 56 | 56 | 56 |
 
 **Both planes land whole, in stock KSP and with this mod**, at the same speed and the same place.

@@ -30,8 +30,9 @@ Two vessels on the runway, docked together by a pair of Clamp-O-Tron Jr. docking
 - `SuspensionBounceCulprit3 Probe`, about 400 kg, 7 parts: a probe core, batteries and an F-12 rotation servo, with
   an LT-2 landing leg fixed on the servo, lying horizontal, its foot a little away from the FL-T400.
 
-The leg's suspension was never set: with this mod, the fix sets it at the first physics step
-([Suspensions never set](../README.md#suspensions-never-set)); on stock, the game does.
+The leg's suspension is left as it comes: with this mod, in automatic, which sets it as the save loads for the mass of
+the probe alone, not of the tank docked to it ([Automatic or manual](../README.md#automatic-or-manual)); on stock, set by
+the game.
 
 1. Load the save.
 2. Right-click the docking port that offers *Undock*, and undock; then switch to `SuspensionBounceCulprit3 Probe`
@@ -52,8 +53,8 @@ would hold one vessel where this one holds two. Unzip it into the folder of a sa
 | | on stock | with this mod |
 |---|---|---|
 | broke apart | 7 of 10 | 0 of 10 |
-| top speed over the ground: median | 10.4 m/s | 2.4 m/s |
-| top speed over the ground: lowest to highest | 2.9 to 13.9 m/s | 0.9 to 3.4 m/s |
+| top speed over the ground: median | 10.4 m/s | 2.5 m/s |
+| top speed over the ground: lowest to highest | 2.9 to 13.9 m/s | 2.4 to 3.3 m/s |
 | `KSP.log`: `Exploded!!` | 15 | none |
 
 ## What the measurements say

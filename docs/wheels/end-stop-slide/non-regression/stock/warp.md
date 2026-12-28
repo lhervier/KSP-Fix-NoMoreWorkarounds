@@ -40,7 +40,7 @@ loaded once with this mod and saved again once the rover has come to rest, what 
 | share of the weight the tyres read (median) | 27 % | 96 % |
 | top speed over the ground, from 2 s on | 1.16 m/s | 10 mm/s |
 | how far it turned in 30 s | −7.8° | 0.00° |
-| top speed over the last 10 s | 1.16 m/s | 0.40 mm/s |
+| top speed over the last 10 s | 1.16 m/s | 0.47 mm/s |
 | parts at the end | 19 of 19 | 19 of 19 |
 
 With this mod, the rover leaves the rails as the warp ends with its wheels on their end-stops, and holds: it moves at

@@ -13,7 +13,7 @@ same two with MechJeb, mechjeb-stock and mechjeb-fix, for planes-landing. Five s
                             together, among them a lander on four LT-05 and a tanker of 80 t on four LT-2)
     integration-mun-crane   on the Mun, the crane of the bench of Vessel Bodies (SuspensionBounce Crane, 112 parts,
                             six TR-2L wheels, three pistons and two hinges, a tanker of 19.5 t hanging from its 1P4
-                            piston), made without this mod: its suspensions never set
+                            piston), made without this mod: its suspensions in automatic
     integration-rover-on-a-truck    on flat grass, a truck of 6 t and a rover of 0.26 t parked on its deck, no setting of
                             this mod in it
     integration-aeris-3a, integration-stearwing-a300    two planes of the game in the air 13 km from the runway, made in
@@ -108,7 +108,7 @@ STAGES = (LOADED, WARPED, RELOADED)
 WARP_SECONDS = 3600
 # The save is first loaded, left to settle for PREPARE_SECONDS, and saved with this mod: the base comes from a game played
 # with an older build, the crane from one without this mod; loaded from it as it is, the tanker docked to the base
-# rocks (a period of about 7 s, 10 to 15 cm against the root), and the crane, its suspensions never set, settles 10
+# rocks (a period of about 7 s, 10 to 15 cm against the root), and the crane, its suspensions set at once, settles 10
 # cm (2026-12-21). Saved with this mod and loaded again, the base lies still: a player's game saved once.
 PREPARE_SECONDS = 60
 WITH_THIS_MOD, AGAIN = "-with-this-mod", "-saved"

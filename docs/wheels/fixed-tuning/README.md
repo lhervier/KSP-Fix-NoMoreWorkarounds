@@ -1,8 +1,8 @@
 # Fixed Tuning
 
-Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md): the player sets each suspension,
-and nothing changes that setting behind the player's back. A change of how suspensions are set, which changes how you
-play with them.
+Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md): each suspension keeps the setting it
+has, whatever docks, burns or lifts off. By default, the fix works that setting out by itself, and there is nothing to
+do; the player who wants to can set each suspension.
 
 **→ How to play with it: [the player's guide to suspensions](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/)**
 ([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): five short illustrated
@@ -97,8 +97,8 @@ first steps, then meets the whole spring at once, near the end of the travel, an
 Each case has its page: the craft or save it starts from, the protocol, what it shows on stock and with this mod as
 installed, and the scripts that play it, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
 in an install of KSP 1.12.5 with KSP Community Fixes (and MechJeb, for the plane). The craft and the saves were made
-without this mod, their suspensions never set: with this mod, the fix sets them at the first physics step that sees
-them, from the vessel's mass shared equally among them ([Suspensions never set](#suspensions-never-set)). The bench of a
+without this mod: with this mod, their suspensions are in automatic, and the fix sets them at the first physics step
+that sees them ([Automatic or manual](#automatic-or-manual)). The bench of a
 rover docked to a base standing on the ground is in [Work in progress](#work-in-progress).
 
 ### A light probe on the runway
@@ -112,7 +112,7 @@ second, and stays there.
 ### A light rover on Eve
 
 A rover of a quarter of a ton on four RoveMax S2 wheels, loaded on Eve: on stock, it bounces and never comes to rest,
-no wheel on the ground 64 % of the time; with this mod, it stays on its wheels, under 4 mm/s.
+no wheel on the ground 64 % of the time; with this mod, it stays on its wheels, at 4 mm/s at most.
 
 **→ Full chapter: [Checking the culprit: a light rover on Eve](checking/rover-eve.md)**
 
@@ -120,7 +120,7 @@ no wheel on the ground 64 % of the time; with this mod, it stays on its wheels, 
 
 A light vessel swings a landing leg on a rotation servo against the side of a fuel tank, ten times in a row: on stock,
 it is thrown sideways at up to 14 m/s, and breaks apart in seven trials out of ten; with this mod, it is pushed aside
-at 2.4 m/s (median), undamaged, in ten trials out of ten.
+at 2.5 m/s (median), undamaged, in ten trials out of ten.
 
 **→ Full chapter: [Checking the culprit: a landing leg swung against a fuel tank](checking/tank-graze.md)**
 
@@ -136,7 +136,23 @@ runway.
 
 This fix adds to the game what stock does not have: a window to set the suspensions, a levelling, warnings, a ramp.
 Each feature has its page, played by a script with this mod only (stock has nothing to compare with), so that a
-regression, a new version of KSP or of this mod, shows at once. All of them on the light rover of
+regression, a new version of KSP or of this mod, shows at once.
+
+[Automatic](#automatic-or-manual), and what the player says or takes over:
+
+- **[Automatic in the hangar](features/editor.md)**: a lander on four tanks with a leg each, set without a click; one
+  tank said apart, one leg set by hand, kept by the craft file and by the launch.
+- **[Automatic worked out again](features/reworked.md)**: once a decoupler has fired, and at another body; not when a
+  save loads.
+- **[Who carries whom](features/links.md)**: across a docking port, each vessel set for itself until the player says
+  otherwise; kept by the save, forgotten once undocked.
+- **[Automatic and manual](features/modes.md)**: from one to the other and back, no spring changed on the way to manual;
+  a levelling leaves the vessel in manual.
+- **[A leg put back in EVA construction](features/eva-leg.md)**: set as the legs around it, or left as the player set
+  it.
+- **[A tall lander with its tanks full](features/tall-lander.md)**: it leans in automatic, *Full* stands it up again.
+
+The window's tools and the warnings, all on the light rover of
 [a light rover on Eve](checking/rover-eve.md), made again with this mod:
 
 - **[Level on the ground](features/level.md)**: its springs made six times too stiff, then levelled: the
@@ -144,25 +160,50 @@ regression, a new version of KSP or of this mod, shows at once. All of them on t
 - **[The warnings in flight](features/warnings.md)**: too stiff, then too soft, then set for its mass: one warning
   each time, on screen and on the toolbar icon, none while nothing changes, gone once set right.
 - **[A change of spring spread over time](features/ramp.md)**: its springs raised twentyfold at once: the wheels take
-  them over 0.83 s, never more than ×1.07 a step, none broken.
+  them over 0.84 s, never more than ×1.07 a step, none broken.
 - **[A spring set in the part's window](features/by-hand.md)**: the wheel and its symmetry counterpart set, marked set
   by hand.
 
 ## The fix
 
-Each suspension gets a spring, in kN/m, and a damping ratio, saved with the craft and the vessel. Nothing changes them
-behind the player's back: not a docking, not a grab, not a burn, not a wheel leaving the ground. A rover docked to a
-base keeps the springs it had, and each of its wheels goes on carrying what it carried before: it stays where it was.
+Each suspension gets a spring, in kN/m, and a damping ratio, saved with the craft and the vessel, that no longer follow
+the load from one moment to the next: not a docking, not a grab, not a burn, not a wheel leaving the ground changes
+them. A rover docked to a base keeps the springs it had, and each of its wheels goes on carrying what it carried before:
+it stays where it was.
 
 ![The same docking with this mod: the spring of the rover's wheels, circled in red, reads 49.9 kN/m before and after, and the rover does not move](imgs/docking-modded.gif)
 
 In return, a setting no longer follows the load. A crane that lifts a heavy load sinks lower on its wheels, as a real
-one would; a lander that has burnt its fuel stands higher; a rover set for Kerbin sinks less on the Mun. When the load
-changes for good, set the suspensions again.
+one would; a lander that has burnt its fuel stands higher. A tall and narrow vessel leans more with its tanks full, 12°
+from the vertical against 3° with the game's springs, for one that *Full* stands up again; nearly empty, as it lands, it
+stands as with them ([a tall lander with its tanks full](features/tall-lander.md)).
 
 The damper comes from the damping ratio and the mass the suspension was set to carry, with no floor: it grows as the
 mass, and a light vessel gets a damper sized for it ([a damper too strong for a light vessel](a-damper-too-strong-for-a-light-vessel.md)).
 [Damper Bounce](../damper-bounce/README.md#the-fix) then sizes it for what it moves within a physics step.
+
+### Automatic or manual
+
+Every suspension is in **automatic** until the player takes it over. The fix then sets it by itself:
+
+- **For which mass**: halfway between empty and full tanks, that of its piece, the parts that stay together when the
+  vessel separates. What a decoupler holds counts with it when it has no suspension of its own: the ascent stage above a
+  descent stage, the rocket a rover is launched on. Several pieces around the same one, side tanks with a leg each,
+  share it. What a docking port or a claw holds does not count, unless the player says so ([Who carries
+  whom](#the-suspension-window)). The mass is shared equally among the piece's suspensions, broken wheels included.
+- **On which body**: the one the vessel is at.
+- **When**: at the launch; when a decoupler of the vessel fires; when the vessel reaches another body one can land on;
+  when a port or a claw the player said carries something lets go. Loading the vessel again, burning fuel, docking, or
+  adding and removing parts in EVA construction change nothing.
+
+A third of the travel is aimed at for that mass: a vessel lands a little stiffer than that, its tanks nearly empty, and
+stands a little lower than that with its tanks full.
+
+In **manual**, the fix never changes a setting. Going manual keeps the setting the suspension had; going back to
+automatic works it out again.
+
+A wheel or a leg mounted in EVA construction stays in automatic when the others of its piece are; on a piece the
+player set, it becomes manual, set for its share of the mean mass. One the player had set keeps its setting.
 
 ### The suspension window
 
@@ -175,66 +216,62 @@ suspensions.
 
 For each piece:
 
-- **One bar per suspension**, with a tick that chooses which ones the buttons set (*All* and *None* tick or untick
-  them all; in the editor, a tick follows the symmetry). In the editor, the bar is a band: how far the leg would sink
-  with its piece landing empty (bottom) and full (top), with what it carries, on the body chosen; *END-STOP* when full
-  it would bottom out. In flight, it is the compression measured: amber past three quarters of the travel, red on the
-  end-stop, grey in the air; a folded leg shows, in grey and without a warning, what the editor predicts. The gear
-  under a bar opens its part's window.
-- **Dry**, **Current** and **Full** set the ticked suspensions for the piece's mass with its tanks empty, as they are
-  now, or full (whatever they hold now), shared equally among its suspensions, without the centre of mass, so that they
-  sink to the compression aimed at. A button stays lit while the ticked suspensions hold what it sets for the mass, the
-  body, the compression and the damping ratio chosen now.
+- **Auto** or **Manual**, for all its suspensions. In *Auto*, only the bars, *Level on the ground* and who carries whom
+  are shown; the rest of this list, the spring, the body, the damping ratio and the ticks, comes with *Manual*.
+- **One bar per suspension**, with a tick that chooses which ones the buttons set (*All* and *None* tick or untick them
+  all; in the editor, a tick follows the symmetry). In the editor, the bar is a band: how far the leg would sink with
+  its piece landing empty (bottom) and full (top), with what it carries, on the body it is set for (the home body in
+  *Auto*); *END-STOP* when full it would bottom out. In flight, it is the compression measured: amber past three
+  quarters of the travel, red on the end-stop, grey in the air; a folded leg shows, in grey and without a warning, what
+  the editor predicts. The gear under a bar opens its part's window.
+- **Dry**, **Mean**, **Current** and **Full** set the ticked suspensions for the piece's mass with its tanks empty,
+  halfway to full, as they are now, or full (whatever they hold now), shared equally among its suspensions, without the
+  centre of mass, so that they sink to the compression aimed at. A button stays lit while the ticked suspensions hold
+  what it sets for the mass, the body and the compression chosen now.
+- **The body** those buttons work for, *Gravity of*, picked with the arrows; in flight, *HERE* brings back the body the
+  vessel is at. Changing it changes what is predicted, not the springs, until a button or the slider is used. When the
+  vessel leaves the body chosen for another, the choice follows; a body chosen ahead, the one to land on, stays.
 - **The spring slider** sets the ticked suspensions to one spring, from 0.05 to 2 times the one *Full* gives.
-- **Level on the ground**, in flight only, measures what each ticked wheel of a piece standing still on its legs
-  carries, its centre of mass included, and sets the springs so that the part the vessel is controlled from stands
-  parallel to the ground under the wheels, and so that they sink to the compression aimed at on average, in a few
-  passes. On flat ground, the navball ends up level. *Control from here* picks the part to level.
-  With wheels all mounted at the same height, and that part mounted parallel to them, each sinks to the compression aimed
-  at; a wheel mounted higher sinks less, and carries its share all the same. The levelling keeps each wheel between 20
-  and 60 % of its travel: when that is not enough, for a part mounted at an angle, it gets as close as it can, and the
-  foot of the window tells the angle left. When a pass no longer brings it closer, it puts back the best springs it
-  found. On a slope, it follows the ground, not the horizon, and tells the slope, from 1°. The button stays lit while every ticked wheel on the ground still sinks close to where the
-  levelling left it: a load taken on or off puts it out.
-- **Who carries whom**, for a piece under another: *on its parent*, its mass counts in its parent's *Dry*, *Current* and
-  *Full* (the default for a piece without suspensions); *apart*, each is set for its own mass (the default for a piece with
-  suspensions); *carries its parent*, the mass of its parent, and of what that parent carries, counts in its own
-  setting, as for a landing stage that sets down what sits above it. Only the choices that make sense are shown. The
-  choice changes the setting, not the load.
+- **The damping ratio**: 1 stops a wheel without a bounce, 0.7, the default, lets it overshoot a little, below 0.3 it
+  bounces.
+- **Level on the ground**, in flight only, puts the piece in *Manual*. It measures what each ticked wheel of a piece
+  standing still on its legs carries, its centre of mass included, and sets the springs so that the part the vessel is
+  controlled from stands parallel to the ground under the wheels, and so that they sink to the compression aimed at on
+  average, in a few passes. On flat ground, the navball ends up level. *Control from here* picks the part to level. With
+  wheels all mounted at the same height, and that part mounted parallel to them, each sinks to the compression aimed at;
+  a wheel mounted higher sinks less, and carries its share all the same. The levelling keeps each wheel between 20 and
+  60 % of its travel: when that is not enough, for a part mounted at an angle, it gets as close as it can, and the foot
+  of the window tells the angle left. When a pass no longer brings it closer, it puts back the best springs it found. On
+  a slope, it follows the ground, not the horizon, and tells the slope, from 1°. The button stays lit while every ticked
+  wheel on the ground still sinks close to where the levelling left it: a load taken on or off puts it out.
+- **Who carries whom**, for a piece under another: *on its parent*, its mass counts in its parent's setting; *apart*,
+  each is set for its own mass; *carries its parent*, the mass of its parent, and of what that parent carries, counts in
+  its own setting, as for a landing stage that sets down what sits above it. Across a decoupler, a piece without
+  suspensions is by default carried by the one that has some; across a docking port or a claw, they are apart. Only the
+  choices that make sense are shown. The choice changes the setting, *Auto* or *Manual*, not the load. It is saved with
+  the craft and the vessel, and forgotten when the port or the claw lets go.
 - **BY HAND** marks a piece one of whose suspensions was set in its part's window.
 
-The foot of the window holds what every piece shares: the body the springs are predicted for, picked with the arrows
-(*Predict on* in the editor; *Gravity of* in flight, where *HERE* brings back the body the vessel is at), the
-compression aimed at (a third of the travel by default) and the damping ratio (0.7 by default: 1 stops a wheel without
-a bounce, 0.7 lets it overshoot a little, below 0.3 it bounces).
+The foot of the window holds the compression *Manual* aims at, a third of the travel by default, for every piece.
 
 How to play with it, case by case: [the player's guide to suspensions](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/).
 
 With [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer) installed, a script drives this window
 through tools: `suspension_pieces_read` reads it as it shows the pieces, and `suspension_piece_set` does what a click
-on a piece does (*Dry*, *Current*, *Full*, *Level on the ground*, the spring, the link to its parent, the ticks).
+on a piece does (*Auto*, *Manual*, *Dry*, *Mean*, *Current*, *Full*, *Level on the ground*, the spring, the body, the
+damping ratio, the link to its parent, the ticks).
 `suspension_tuning_read` reads every suspension of the vessel; `suspension_tuning_level` levels them all; and
 `suspension_tuning_auto` sets them all for a body and a mass, the vessel's or a typed one, shared by the vessel's
 centre of mass or equally, a setting the window itself no longer offers. Each stays within the window's bounds (a
 compression above 0 and below 100 %). This fix runs the same without the server.
 
-### Suspensions never set
-
-A vessel launched from the editor with suspensions never set stops on a question, *Suspensions not set*: *Set them for
-&lt;body&gt; and launch*, the body chosen in the window, from the vessel's full mass shared equally among all its
-suspensions; *Launch as they are*; or *Cancel*.
-
-A suspension never set is set at the first physics step the fix sees it: a part placed alone in EVA construction, a
-leg taken out of a container and attached by a Kerbal, a vessel from before the fix was installed, a vessel launched
-as it is. It gets the setting predicted from the vessel's mass shared equally among all its suspensions, on the body
-the vessel is at, at the default compression and damping ratio (0.7).
-
 ### The part's window
 
 The part's window no longer shows the game's *Spring Strength* and *Damper Strength* sliders, nor its automatic mode,
-but *Spring* and *Damping ratio* (see [Work in progress](#work-in-progress)). The *Spring* slider runs from 0.05 to 2
-times the spring a suspension never set would get on this vessel, as the game's *Spring Strength* runs from 0.05 to 2
-times its own: from soft enough to rest the wheel on its end-stop to twice as stiff as the default. It follows the
+but a line, *Suspension: Auto*, which a click turns into *Suspension: Manual* and back, with the symmetry counterparts.
+In manual, it shows *Spring* and *Damping ratio* (see [Work in progress](#work-in-progress)). The *Spring* slider runs
+from 0.05 to 2 times the spring the suspension would get in automatic, as the game's *Spring Strength* runs from 0.05 to
+2 times its own: from soft enough to rest the wheel on its end-stop to twice as stiff as in automatic. It follows the
 vessel's mass while the window is open, and widens to hold a spring set from the suspension window outside it.
 
 ### A change of spring, spread over time
@@ -251,14 +288,14 @@ same rover, the same change: nothing broken. The time is short for a light suspe
 rover) and longer for a heavy one (about three seconds for a leg carrying 23 t at 900 kN/m).
 
 Every setting goes through it: the buttons and the slider of the suspension window, the part's window, the
-levelling (which waits until the springs hold their new value before it measures again), and the first setting of a
-suspension never set, which starts from the spring the game had given it.
+levelling (which waits until the springs hold their new value before it measures again), and every setting made
+in automatic, the first one starting from the spring the game had given the suspension.
 
 ### Warnings in flight
 
-A setting that does not fit what a suspension carries shows once the vessel stands still: a rover set for Kerbin
-sinks less on the Mun, a lander set for its full tanks stands high once it has burnt them. When the active vessel has
-stood still on the ground for 3 s, its legs and wheels down and touching the ground are judged on their compression
+A setting that does not fit what a suspension carries shows once the vessel stands still: a rover set by hand for Kerbin
+sinks less on the Mun, a base lifted by a small crane weighs far more than the crane was set for. When the active vessel
+has stood still on the ground for 3 s, its legs and wheels down and touching the ground are judged on their compression
 over that time:
 
 - **too stiff** under 15 % of the travel. The game's wheel keeps its rest point at 10 % of the travel at least: a
@@ -274,20 +311,22 @@ becomes active, or a spring changes.
 
 ### The settings
 
-In the mod's `settings.cfg` file: `enabled = false` in the `FixedTuning` node gives the suspensions back to the game, as without this fix;
-the mod's other fixes are not supported then. `FixedTuning`'s `compression` and `FixedTuning`'s `damping` are the compression
-and the damping ratio the window offers by default, and that a suspension never set gets. `FixedTuning`'s `tipMargin` is
-how many times the springs' righting moment must exceed the weight's tipping moment for a prediction made with the
-centre of mass (`suspension_tuning_auto`); 0 removes the bound.
+In the mod's `settings.cfg` file: `enabled = false` in the `FixedTuning` node gives the suspensions back to the game, as
+without this fix; the mod's other fixes are not supported then. `FixedTuning`'s `compression` and `FixedTuning`'s
+`damping` are the compression and the damping ratio automatic aims at, and the compression the window offers by default.
+`FixedTuning`'s `tipMargin` is how many times the springs' righting moment must exceed the weight's tipping moment for a
+prediction made with the centre of mass (`suspension_tuning_auto`); 0 removes the bound.
 
 ### In the fix's code
 
 Everything is in [Src/Wheels/FixedTuning/FixedTuning.cs](../../../Src/Wheels/FixedTuning/FixedTuning.cs), with the
 window in [Src/Wheels/FixedTuning/UI/](../../../Src/Wheels/FixedTuning/UI/), the vessel cut into its pieces in
-[Src/Wheels/FixedTuning/Pieces/](../../../Src/Wheels/FixedTuning/Pieces/), the levelling in [Src/Wheels/FixedTuning/Leveller.cs](../../../Src/Wheels/FixedTuning/Leveller.cs) and the question
-at launch in [Src/Wheels/FixedTuning/LaunchCheck.cs](../../../Src/Wheels/FixedTuning/LaunchCheck.cs). The setting itself is a part module,
-`ModuleSuspensionTuning`, which [ModuleManager](https://github.com/sarbian/ModuleManager) adds to every part with a
-`ModuleWheelSuspension`.
+[Src/Wheels/FixedTuning/Pieces/](../../../Src/Wheels/FixedTuning/Pieces/), the levelling in
+[Src/Wheels/FixedTuning/Leveller.cs](../../../Src/Wheels/FixedTuning/Leveller.cs) and automatic in
+[Src/Wheels/FixedTuning/AutoTuning.cs](../../../Src/Wheels/FixedTuning/AutoTuning.cs). The setting itself is a part
+module, `ModuleSuspensionTuning`, which [ModuleManager](https://github.com/sarbian/ModuleManager) adds to every part
+with a `ModuleWheelSuspension`. Another, `ModuleSuspensionLink`, added to decouplers, docking ports and claws, keeps who
+carries whom.
 
 A prefix of `ModuleWheelSuspension.SuspensionSpringUpdate` skips the game's setting of a suspension that has one:
 
@@ -336,18 +375,11 @@ if (wheel.wheelCollider.springRate != spring)
   [The fix](#the-fix) was driven by hand: on stock, the rover's rear jumps up and its rear wheels break; with this mod,
   it stays where it was. It has no page played by a script yet, on stock and with this mod, as the other cases have.
   Its save is in [`ksp-auto-tests/wheels/fixed-tuning/guide/`](../../../ksp-auto-tests/wheels/fixed-tuning/guide/).
-- **The default setting of a vessel made of several pieces.** Suspensions never set share the mass of the whole vessel
-  equally, whichever piece they are on. A rover launched on its rocket without having been set, or already docked to a
-  base in a game from before the fix was installed, is then set for its share of the rocket or the base, far too stiff
-  for the rover alone, and keeps that setting once separated: read in the code, not played yet. Each piece should be
-  set for its own mass. The difficulty is a base without suspensions: a piece without suspensions counts by default as
-  resting on its parent, so its mass could still end up on the rover's wheels. Until then, set the rover in the
-  suspension window, *Full* or *Dry* on its own piece.
-- **The default setting and the centre of mass.** Suspensions never set share the vessel's mass equally, wherever its
+- **Automatic and the centre of mass.** Automatic shares the mass of a piece equally among its suspensions, wherever its
   centre of mass is: a wheel close to it carries more than its share, and sinks deeper than aimed at. The two planes of
-  [Integration: planes landing](../../common/integration/planes-landing.md), never set, stand with their main gears
-  pushed in by 40 %, and their nose gear by about 20 %, where 33 % is aimed at. To study: whether the default setting
-  should follow the centre of mass, on top of the vessel's mass.
+  [Integration: planes landing](../../common/integration/planes-landing.md), set for their whole mass shared the same
+  way, stood with their main gears pushed in by about 44 %, and their nose gear by about 20 %, where 33 % is aimed at.
+  To study: whether automatic should follow the centre of mass.
 - **Typing a value in the part's window.** The spring and the damping ratio shown in the part's window do not take a
   typed value reliably yet: set them from the suspension window.
 - **The checked cases with levelled suspensions.** The checked cases of every fix were played with suspensions set

@@ -9,8 +9,10 @@ The steps, KSP closed at the start of each (a step that plays starts KSP from KS
     1   the game fixed-tuning, its persistent.sfs from fixed-tuning-rover-eve, the saves made without this mod (no
         script makes them): fixed-tuning-rover-eve (a rover of a quarter of a ton on four RoveMax S2 wheels at rest on
         Eve), fixed-tuning-tank-graze (an FL-T400 tank on the runway docked to a probe with an F-12 servo and an LT-2
-        leg) and fixed-tuning-loaded-in-flight (the Aeris 3A in the air), and the craft fixed-tuning-probe.craft in Ships/VAB. A game already there is kept, its saves written
-        again. It changes nothing but saves/.
+        leg) and fixed-tuning-loaded-in-flight (the Aeris 3A in the air); two saves of other groups the pages of
+        automatic load, integration-mun-crane and damper-bounce-landing-leg-save-again; and the crafts
+        fixed-tuning-probe.craft and fixed-tuning-tall-lander.craft in Ships/VAB. A game already there is kept, its
+        saves written again. It changes nothing but saves/.
     2   with this mod (../mods-fix.txt): fixed-tuning-rover-eve-save-again, the rover saved again once at rest with
         this mod, what this mod wrote into the save taken out (run-save-again.py)
 

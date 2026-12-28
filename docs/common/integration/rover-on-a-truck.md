@@ -46,17 +46,17 @@ and the parts of each are read.
 |---|---|---|
 | parked, 20 s: the rover slides | 0.4 cm | 0.0 cm |
 | after time warp, 20 s: it slides | 0.3 cm | 0.0 cm |
-| straight on: it slides back as the truck sets off | 21.1 cm | 8.1 cm |
-| straight on: once the truck has stopped, it is off its place by | 1.0 cm | 2.3 cm |
-| turning: the circle, the push aside | 26.6 m, 4.1 m/s² | 29.7 m, 3.9 m/s² |
-| turning: it slides out | 76.9 cm | 62.9 cm |
+| straight on: it slides back as the truck sets off | 21.1 cm | 8.3 cm |
+| straight on: once the truck has stopped, it is off its place by | 1.0 cm | 2.7 cm |
+| turning: the circle, the push aside | 26.6 m, 4.1 m/s² | 29.3 m, 3.8 m/s² |
+| turning: it slides out | 76.9 cm | 95.8 cm |
 | on the deck, whole, at the end of every scene | yes | yes |
 
 **The rover rides the truck, in stock KSP and with this mod.** With this mod it does not creep on a truck at rest, and it
 slides back less than half as far as the truck sets off. As the truck brakes, it comes back almost to its place in both.
 
-**In the turn, there is no difference.** Pushed aside alike, the rover slides alike. Played a second time, it slid 76.4 cm
-in stock KSP and 100.1 cm with this mod: the two overlap.
+**In the turn, there is no difference.** Pushed aside alike, the rover slides alike. Played again, it slid 76.4 cm
+in stock KSP, and 62.9 and 100.1 cm with this mod: the two overlap.
 
 **The truck itself turns wider with this mod**, for the same steering: at half of it and 10 m/s, on a circle of 55 m
 instead of 23 m. [Steering Scrub](../../wheels/steering-scrub/README.md) gives its wheels the angles geometry asks

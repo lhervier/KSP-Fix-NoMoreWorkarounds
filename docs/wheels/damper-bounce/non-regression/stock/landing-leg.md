@@ -6,7 +6,7 @@ one non-regression test, on stock.
 **Status: checked on Kerbin.** An LT-1 landing leg taken off a lander in EVA construction and set down alone, foot
 down, tips over onto its side and comes to rest next to where it was set down, on stock and with this mod: it is never
 thrown, never destroyed. They differ in how long it takes to come to rest: on stock, within a second; with this mod,
-it rocks on its side at a few centimetres per second for about 30 s before it lies still.
+it rolls and rocks on its side for 10 to 30 s, from one run to another, before it lies still.
 
 *Why.* A leg set down alone weighs 50 kg, and keeps the damper of its share of the lander, far too strong for it
 ([a part set for another vessel](../../a-damper-too-strong-for-what-it-moves.md#a-part-set-for-another-vessel)).
@@ -41,11 +41,11 @@ is the save both installs load.
 
 | | on stock | with this mod |
 |---|---|---|
-| top speed over the ground | 2.05 m/s | 1.95 m/s |
-| rise | 0.00 m | 0.02 m |
-| top speed over the last 10 s | 0.04 mm/s | 0.02 mm/s |
-| from where it was set down, at the end | 1.75 m | 2.17 m |
-| last over 1 cm/s | 0.9 s after it is set down | 29 s after |
+| top speed over the ground | 2.05 m/s | 1.63 m/s |
+| rise | 0.00 m | 0.01 m |
+| top speed over the last 10 s | 0.04 mm/s | 0.14 mm/s |
+| from where it was set down, at the end | 1.75 m | 2.66 m |
+| last over 1 cm/s | 0.9 s after it is set down | 10 s after |
 | `landingLeg1 (…) Exploded!!` in `KSP.log` | never | never |
 
 With this mod and `logLevel = Debug`, `KSP.log` says the dampers of the lander's eight legs were bounded as the save

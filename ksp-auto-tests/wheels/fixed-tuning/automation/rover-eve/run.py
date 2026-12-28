@@ -11,7 +11,7 @@ fixed-tuning-rover-eve-save-again (a rover of a quarter of a ton on four RoveMax
 
 It starts KSP from KSPDIR when none answers, and quits it at the end unless --keep-running is given.
 
-It does what a player does: load the save (its suspensions never set: this mod sets them as it loads, from
+It does what a player does: load the save (its suspensions in automatic: this mod sets them as it loads, from
 the rover's mass shared equally among its wheels; the game sets them without it). It samples the rover and its wheels
 at every other physics step for 30 s from the moment physics runs (sample_members): its speed over the ground, its
 vertical speed, its parts, and of each wheel whether it touches the ground.

@@ -27,9 +27,9 @@ mod*, as installed.
 ## The protocol
 
 `SuspensionBounce Light Rover`, a rover of a quarter of a ton on four RoveMax S2 wheels, 8 parts, at rest on Eve. It
-stands still on Kerbin; it was set down on Eve and saved there. Its suspensions were never set: with this mod, the fix
-sets them as the save loads, from the rover's mass shared equally among its wheels
-([Suspensions never set](../README.md#suspensions-never-set)); on stock, the game sets them.
+stands still on Kerbin; it was set down on Eve and saved there. Its suspensions are left as they come: with this
+mod, in automatic, which sets them as the save loads for the rover's mass shared equally among its wheels
+([Automatic or manual](../README.md#automatic-or-manual)); on stock, set by the game.
 
 1. Load the save.
 2. Watch the rover for 30 s from the moment physics runs.
@@ -46,8 +46,8 @@ is the save both installs load. Unzip it into the folder of a sandbox game and l
 | | on stock | with this mod |
 |---|---|---|
 | time with no wheel on the ground | 64 % | 0 |
-| top speed over the ground | 19.6 m/s | 3.9 mm/s |
-| top speed over the last 10 s | 8.6 m/s | 0.63 mm/s |
+| top speed over the ground | 19.6 m/s | 4.0 mm/s |
+| top speed over the last 10 s | 8.6 m/s | 0.84 mm/s |
 | parts at the end | 8 of 8 | 8 of 8 |
 
 ## What the measurements say
@@ -56,7 +56,7 @@ is the save both installs load. Unzip it into the folder of a sandbox game and l
 nearly two thirds of the time, and still moving at over 8 m/s at the end. It is let go at rest on its wheels: the
 game's damper, sized for a far heavier vessel, sets it bouncing.
 
-**With this mod, it stays on its wheels**, at under 4 mm/s.
+**With this mod, it stays on its wheels**, at 4 mm/s at most.
 
 ## Played by a script
 
@@ -77,7 +77,7 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 session, `extract.py` writes the table of this page, and `validate.py --install stock` (or `fix`) checks what this page
 says of it, one PASS or FAIL per claim: on both installs, the save loaded once, the rover read for 30 s, its 8 parts
 kept; on stock, the rover over 0.5 m/s, no wheel on the ground 10 % of the time at least; with this mod, this mod
-running and setting the suspensions never set, the rover never off the ground, under 0.2 m/s, under 5 mm/s over the
+running and setting the suspensions in automatic, the rover never off the ground, under 0.2 m/s, under 5 mm/s over the
 last 10 s. Each script tells how to run it.
 
 Step 2 of `_setup` makes the save this page loads: it installs this mod, loads the save made without it, waits until

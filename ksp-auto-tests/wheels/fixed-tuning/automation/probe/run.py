@@ -12,7 +12,7 @@ the craft fixed-tuning-probe.craft (an OKTO2 probe core on three LT-05 micro lan
 It starts KSP from KSPDIR when none answers, and quits it at the end unless --keep-running is given.
 
 It does what a player does: launch the craft onto the runway from the space centre, as its launch dialog does
-(launched as they are, its suspensions never set are set by this mod at the first physics step, from the probe's mass
+(launched as they are, its suspensions, in automatic, are set by this mod at the first physics step, from the probe's mass
 shared equally among its legs; the game sets them without it). It samples the probe and its legs at every other
 physics step for 20 s from the moment physics runs (sample_members): its speed over the ground, its vertical speed,
 its parts, and of each leg whether it touches the ground.

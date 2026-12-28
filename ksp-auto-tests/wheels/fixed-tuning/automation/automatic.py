@@ -1,0 +1,440 @@
+"""What the Features pages of automatic share: "in the hangar", "worked out again", "who carries whom", "automatic and
+manual", "a leg put back in EVA construction" and "a tall lander with its tanks full" (the folders editor, reworked, links, modes,
+eva-leg and tall-lander).
+
+    editor        the game's Two-Stage Lander in the VAB: four radial tanks with one leg each, held by decouplers to the
+                  ascent stage they share. One is said apart, one set by the player; saved, loaded again, launched.
+    reworked      the Two-Stage Lander launched, put in orbit of the Mun, Jool, the Sun and Eve, saved and loaded again;
+                  then the game's Rover + Skycrane launched, its crane let go.
+    links         the probe docked to its tank of fixed-tuning-tank-graze, said to carry it, saved and loaded, undocked;
+                  then the crane of integration-mun-crane, said to carry its tanker.
+    modes         the rover of fixed-tuning-rover-eve-save-again: automatic and manual in the part's window, levelled from
+                  automatic, back to automatic, then its body in manual.
+    eva-leg       the lander of damper-bounce-landing-leg-save-again: a leg taken off and put back in EVA construction,
+                  three times.
+    tall-lander   fixed-tuning-tall-lander.craft on the ground west of the space centre, full and nearly empty, in
+                  automatic, set for Full, and with the game's springs.
+
+They are played with this mod only: stock has nothing of it. Each reading is a "pieces" entry of the raw log: what
+suspension_pieces_read answers, the Suspensions window as it shows the vessel. A piece is named here by its rank among
+those with suspensions, which the window lists from the root part. Python 3 alone.
+"""
+import os
+import threading
+
+import fixedtuning as ft
+from fixedtuning import ksptest, construction, damperbounce, first
+
+EDITOR, REWORKED, LINKS, MODES, EVA_LEG, TALL = "editor", "reworked", "links", "modes", "eva-leg", "tall-lander"
+
+TUNING, LINK = "ModuleSuspensionTuning", "ModuleSuspensionLink"
+FIX = "com.github.lhervier.ksp.nmw.wheels.fixedtuning.FixedTuning"
+# The game's own craft, in Ships/VAB of the install.
+LANDER, SKYCRANE = "Two-Stage Lander.craft", "Rover + Skycrane.craft"
+SAVED_CRAFT = "fixed-tuning-editor-saved"
+# The setting the player gives one leg, in the hangar.
+HAND_SPRING, HAND_DAMPING = 77, 0.4
+# The two ports of the tank and the probe, and the probe's leg.
+PORTS = (3278789592, 4232552414)
+# The leg taken off the lander, and the spring given to a leg set by the player.
+LANDER_NAME = "SuspensionBounce Lander"
+LEG, SET_SPRING = damperbounce.LANDING_LEG, 30
+# Where Bill puts it back, in the window (1280 x 720, the settings of the tests), the camera at LEG_CAMERA: on the tank,
+# between two legs, high enough for its foot to clear the ground.
+TANK_POINT = (324, 280)
+AUTO_LEG, SET_LEGS, SET_LEG = "all in automatic", "the others set by the player", "the leg set by the player"
+# Open ground west of the space centre, nearly flat; near the pad, set_position puts a vessel under the runway.
+GROUND = dict(latitude=-0.202744, longitude=-75.447256)
+TALL_TANK = 88003
+TALL_STATES = [("full tanks, automatic", True, 1, False), ("full tanks, set for Full", True, 1, True),
+               ("full tanks, the game's springs", False, 1, False), ("5 % of fuel, automatic", True, 0.05, False),
+               ("5 % of fuel, the game's springs", False, 0.05, False)]
+# How long the lander is left to settle, lowered onto the ground: with the game's springs it goes on moving for longer.
+STAND_SECONDS = 22
+
+
+# --- Playing -----------------------------------------------------------------------------------------------------
+
+def pieces():
+    """The pieces with suspensions, as the window lists them."""
+    return [p for p in ksptest.call("suspension_pieces_read").get("pieces", []) if p["suspensions"]]
+
+
+def read_pieces(label):
+    """The pieces with suspensions to the raw log; returns them."""
+    found = pieces()
+    ksptest.entry("pieces", {"label": label, "pieces": found})
+    return found
+
+
+def click(piece, action, **args):
+    """A click in the window on a piece (its id)."""
+    answer = ksptest.call("suspension_piece_set", pieceId=piece, action=action, **args)
+    ksptest.entry("set", {"action": action, "args": args, "result": answer.get("result")})
+    if answer.get("result") not in ("done", "started"):
+        raise SystemExit("%s refused: %s" % (action, answer.get("result")))
+
+
+def tuning(part, *members, type=TUNING):
+    """Members of a part's module."""
+    return ksptest.call("get_member", type=type, match="part.persistentId=%d" % part, members=list(members))["values"]
+
+
+def craft_of_the_game(ksp, name):
+    return os.path.join(ksp, "Ships", "VAB", name)
+
+
+def load_craft(path):
+    ksptest.call("call_method", type="EditorLogic", method="LoadShipFromFile", arguments=[path])
+    ksptest.wait(1.5)
+
+
+def play_editor(ksp, folder):
+    ksptest.section("in the hangar")
+    ksptest.call("open_facility", facility="VAB")
+    ksptest.wait(1)
+    load_craft(craft_of_the_game(ksp, LANDER))
+    legs = read_pieces("loaded")
+    click(legs[0]["id"], "apart")
+    ksptest.wait(0.5)
+    read_pieces("leg 1 apart")
+    click(legs[1]["id"], "manual")
+    click(legs[1]["id"], "body", body="Mun")
+    click(legs[1]["id"], "damping", value=HAND_DAMPING)
+    click(legs[1]["id"], "spring", value=HAND_SPRING)
+    ksptest.wait(0.5)
+    read_pieces("leg 2 set by the player")
+    # What the Save button does: the craft as it is now, then its file.
+    ksptest.call("call_method", type="EditorLogic", method="SetBackup")
+    ksptest.call("call_method", type="ShipConstruction", method="SaveShip", arguments=[SAVED_CRAFT])
+    path = os.path.join(ksp, "saves", folder, "Ships", "VAB", SAVED_CRAFT + ".craft")
+    load_craft(path)
+    read_pieces("saved, loaded again")
+    ksptest.section("launched")
+    ksptest.read("launch_vessel", craft=path, site="LaunchPad")
+    os.remove(path)
+    ksptest.hide_diag_windows()
+    ksptest.wait(6)
+    read_pieces("launched")
+
+
+def play_reworked(ksp, folder):
+    ksptest.section("from one body to another")
+    ksptest.read("launch_vessel", craft=craft_of_the_game(ksp, LANDER), site="LaunchPad")
+    ksptest.hide_diag_windows()
+    ksptest.wait(2)
+    read_pieces("Kerbin")
+    for body in ("Mun", "Jool", "Sun", "Eve"):
+        ksptest.call("set_orbit", body=body, altitude=5e9 if body == "Sun" else 200000)
+        ksptest.wait(1.5)
+        read_pieces(body)
+    # A spring in automatic that automatic would not give: a load that worked it out again would lose it.
+    leg = int(pieces()[0]["suspensions"][0]["partId"])
+    spring = tuning(leg, "springRate")["springRate"]
+    ksptest.call("set_member", type=TUNING, match="part.persistentId=%d" % leg, member="springRate", value=spring * 1.2)
+    read_pieces("the spring of leg 1 altered")
+    ksptest.save_game(folder, "fixed-tuning-reworked-saved")
+    ksptest.read("load_save", folder=folder, save="fixed-tuning-reworked-saved")
+    ksptest.wait(3)
+    read_pieces("saved, loaded again")
+    ksptest.section("the skycrane dropped")
+    # Last: the crane left on the runway is loaded again with the next launch, falls through the ground and explodes.
+    ksptest.call("go_to_scene", scene="SPACECENTER")
+    ksptest.read("launch_vessel", craft=craft_of_the_game(ksp, SKYCRANE), site="Runway")
+    ksptest.hide_diag_windows()
+    ksptest.wait(4)
+    read_pieces("with the crane")
+    ksptest.call("call_method", type="ModuleDecouple", method="OnDecouple")
+    ksptest.wait(4)
+    read_pieces("the crane let go")
+
+
+def read_said(label):
+    """What the two ports keep of who carries whom."""
+    ksptest.entry("said", {"label": label, "ports": [tuning(p, "said", type=LINK)["said"] for p in PORTS]})
+
+
+def play_links(ksp, folder):
+    ksptest.section("the probe docked to its tank")
+    ft.load(folder, ft.START[ft.TANK], rest=False)
+    ksptest.wait(2)
+    probe = read_pieces("docked")[0]
+    read_said("docked")
+    click(probe["id"], "carriesParent")
+    ksptest.wait(2)
+    read_pieces("said to carry the tank")
+    read_said("said to carry the tank")
+    ksptest.save_game(folder, "fixed-tuning-links-saved")
+    ft.load(folder, "fixed-tuning-links-saved", rest=False)
+    ksptest.wait(2)
+    read_pieces("saved, loaded again")
+    ft.undock()
+    ft.retried("switch_vessel", vessel=ft.TANK_PROBE)
+    ksptest.wait(1.5)
+    read_pieces("undocked")
+    read_said("undocked")
+    ksptest.section("the crane and its tanker")
+    ft.load(folder, ft.AUTOMATIC[LINKS][1], rest=False)
+    ksptest.wait(20)
+    crane = read_pieces("loaded")[1]
+    click(crane["id"], "carriesParent")
+    ksptest.wait(20)
+    read_pieces("said to carry the tanker")
+
+
+def read_menu(label, part):
+    """The lines of the suspension in the part's window, the only one open: whether its button shows, and its two
+    sliders."""
+    found = ksptest.call("read_part_menus")
+    windows = found if isinstance(found, list) else found["windows"]
+    items = windows[0]["items"] if windows else []
+    ksptest.entry("menu", {"label": label, "button": any(i.get("event") == "ToggleAuto" for i in items),
+                           "shown": [i["name"] for i in items if i.get("name") in ("springRate", "dampingRatio")]})
+
+
+def play_modes(ksp, folder):
+    ksptest.section("on Eve")
+    ft.load(folder, ft.SAVE_AGAIN[ft.ROVER])
+    rover = read_pieces("loaded")[0]
+    wheel = ft.PAIRS[0][0]
+    ksptest.call("part_menu", action="open", part=wheel)
+    ksptest.wait(1)
+    read_menu("automatic", wheel)
+    for label in ("a wheel put in manual", "and back in automatic"):
+        ksptest.call("press_part_button", part=wheel, button="ToggleAuto")
+        ksptest.wait(1.5)
+        read_menu(label, wheel)
+        read_pieces(label)
+    ksptest.call("part_menu", action="close")
+    click(rover["id"], "level")
+    ft.wait_level()
+    ksptest.wait(2)
+    read_pieces("levelled from automatic")
+    click(rover["id"], "auto")
+    ksptest.wait(3)
+    read_pieces("automatic again")
+    ksptest.section("the body of a rover in manual")
+    click(rover["id"], "manual")
+    read_pieces("in manual")
+    ksptest.call("set_orbit", body="Mun", altitude=200000)
+    ksptest.wait(1.5)
+    read_pieces("at the Mun")
+    click(rover["id"], "body", body="Duna")
+    ksptest.call("set_orbit", body="Kerbin", altitude=200000)
+    ksptest.wait(1.5)
+    read_pieces("Duna chosen, at Kerbin")
+    click(rover["id"], "auto")
+    ksptest.wait(1.5)
+    read_pieces("automatic at Kerbin")
+
+
+def legs_of_the_lander():
+    return [int(p["id"]) for p in ksptest.call("list_parts", vessel=LANDER_NAME, brief=True)
+            if "leg" in p["name"].lower()]
+
+
+def read_legs(label, taken=()):
+    """Each leg of the lander: whether it is the one put back, how it is set, its spring."""
+    found = []
+    for part in legs_of_the_lander():
+        values = tuning(part, "tunedHow", "springRate")
+        found.append({"part": part, "new": part in taken, "how": values["tunedHow"], "spring": values["springRate"]})
+    ksptest.entry("legs", {"label": label, "legs": found})
+
+
+def play_eva(ksp, folder):
+    """Bill takes the leg off with the Place tool and puts it back on the tank."""
+    for case in (AUTO_LEG, SET_LEGS, SET_LEG):
+        ksptest.section(case)
+        ft.load(folder, ft.AUTOMATIC[EVA_LEG][0])
+        before = legs_of_the_lander()
+        for part in before:
+            if (case == SET_LEGS and part != LEG) or (case == SET_LEG and part == LEG):
+                for member, value in (("tunedHow", "full"), ("springRate", float(SET_SPRING))):
+                    ksptest.call("set_member", type=TUNING, match="part.persistentId=%d" % part, member=member,
+                                 value=value)
+        ksptest.wait(1.5)
+        read_legs("before")
+        ksptest.call("set_camera", **damperbounce.LEG_CAMERA)
+        construction.open_tool("place")
+        construction.select(LEG, tries=1)
+        ksptest.call("mouse_move", x=TANK_POINT[0], y=TANK_POINT[1])
+        ksptest.wait(1)
+        ksptest.call("mouse_click", x=TANK_POINT[0], y=TANK_POINT[1])
+        ksptest.wait(1.5)
+        construction.close_panel()
+        read_legs("put back", set(legs_of_the_lander()) - set(before))
+        if case == SET_LEG:
+            ksptest.save_game(folder, "fixed-tuning-eva-leg-saved")
+            ft.load(folder, "fixed-tuning-eva-leg-saved", rest=False)
+            ksptest.wait(1.5)
+            read_legs("saved, loaded again")
+
+
+def drain(part, share):
+    """Leaves share of its fuel to a tank."""
+    for n in (0, 1):
+        read = ksptest.call("get_member", type="Part", match="persistentId=%d" % part,
+                            members=["Resources.%d.maxAmount" % n, "Resources.%d.info.id" % n])["values"]
+        ksptest.call("call_method", type="Part", method="TransferResource", match="persistentId=%d" % part,
+                     arguments=[read["Resources.%d.info.id" % n], -read["Resources.%d.maxAmount" % n] * (1 - share)])
+
+
+def play_tall(ksp, folder):
+    """The craft launched, then each state from the launch again: put down upright on the ground, and left to stand."""
+    ksptest.read("launch_vessel", craft="VAB/" + os.path.basename(ft.TALL_CRAFT), site="LaunchPad")
+    ksptest.hide_diag_windows()
+    ksptest.wait(2)
+    ksptest.save_game(folder, "fixed-tuning-tall-lander-saved")
+    for label, active, fuel, full in TALL_STATES:
+        ksptest.section(label)
+        ksptest.call("set_member", type=FIX, member="Active", value=active)
+        ksptest.read("load_save", folder=folder, save="fixed-tuning-tall-lander-saved")
+        ksptest.wait(1)
+        if fuel < 1:
+            drain(TALL_TANK, fuel)
+        if full:
+            click(pieces()[0]["id"], "full")
+            ksptest.wait(0.5)
+
+        def put():
+            try:
+                # Not straight up, where it would have no heading.
+                ksptest.call("set_position", altitude=0.05, pitch=88, heading=0, timeout=STAND_SECONDS - 4, **GROUND)
+            except RuntimeError as e:  # it still moves a little: read all the same
+                ksptest.note(str(e)[:150])
+        thread = threading.Thread(target=put)
+        thread.start()
+        thread.join()
+        ksptest.wait(3)
+        vessel = ksptest.call("get_state")["vessel"]
+        mass = ksptest.call("get_member", type="FlightGlobals", members=["ActiveVessel.totalMass"])["values"]
+        read = read_pieces(label)
+        ksptest.entry("stands", {"label": label, "pitch": vessel["pitch"], "speed": vessel["surfaceSpeed"],
+                                 "mass": mass["ActiveVessel.totalMass"], "setFor": read[0]["setForFull" if full else "setForMean"],
+                                 "game": not active})
+    ksptest.call("set_member", type=FIX, member="Active", value=True)
+
+
+PLAY = {EDITOR: play_editor, REWORKED: play_reworked, LINKS: play_links, MODES: play_modes, EVA_LEG: play_eva,
+        TALL: play_tall}
+
+
+def run_main(description, page):
+    """The main of a page's run.py."""
+    options = ft.GROUP.run_arguments(description, page).parse_args()
+    ksp = ksptest.begin(options)
+    folder = ft.GROUP.folder(options)
+    ksptest.open_game(folder)
+    PLAY[page](ksp, folder)
+    ksptest.finish(options)
+
+
+# --- Extracting --------------------------------------------------------------------------------------------------
+
+LINK_TEXT = {"Apart": "apart", "CarriesParent": "carries its parent", "OnParent": "on its parent"}
+
+
+def between(values, form):
+    """The lowest and the highest of values, or the one they all are."""
+    low, high = form % min(values), form % max(values)
+    return low if low == high else "%s to %s" % (low, high)
+
+
+def extract_main(page):
+    """The main of a page's extract.py: argv is <raw log> <KSP.log>."""
+    import sys
+    raw, log = sys.argv[1], sys.argv[2]
+    sections = [(title, es) for title, es in ksptest.parse_log(raw) if title]
+
+    def rows(source):
+        return [(title, e["data"]) for title, es in sections for e in es if e["source"] == source]
+
+    if rows("pieces"):
+        print("## The suspensions\n")
+        print(ksptest.table(
+            ["scene", "step", "piece", "mode", "how", "body", "damping ratio", "link", "set for", "springs",
+             "compression"],
+            [[title, d["label"], n, "automatic" if p["auto"] else "manual",
+              ", ".join(sorted({s["tunedHow"] or "none" for s in p["suspensions"]})), p["body"],
+              "%.2f" % p["dampingRatio"] if p["dampingRatio"] is not None else "they differ",
+              LINK_TEXT.get(p["link"], p["link"]), "%.3f t" % sum(s["tunedMass"] for s in p["suspensions"]),
+              between([s["spring"] for s in p["suspensions"]], "%.1f") + " kN/m",
+              between([s["barPct"] for s in p["suspensions"]], "%.0f") + " %"]
+             for title, d in rows("pieces") for n, p in enumerate(d["pieces"], 1)]))
+        print()
+    if rows("said"):
+        print("## The ports\n")
+        print(ksptest.table(["step", "said"], [[d["label"], ", ".join(s or "nothing" for s in d["ports"])]
+                                               for _, d in rows("said")]))
+        print()
+    if rows("menu"):
+        print("## The part's window\n")
+        print(ksptest.table(["step", "button", "sliders"],
+                            [[d["label"], "yes" if d["button"] else "no", ", ".join(d["shown"]) or "none"]
+                             for _, d in rows("menu")]))
+        print()
+    if rows("levelling"):
+        print("## The levelling\n")
+        print(ksptest.table(["status"], [[d["status"]] for _, d in rows("levelling")]))
+        print()
+    if rows("legs"):
+        print("## The legs\n")
+        print(ksptest.table(["scene", "step", "leg", "legs", "how", "springs"],
+                            [[title, d["label"], name, len(legs), ", ".join(sorted({g["how"] for g in legs})),
+                              between([g["spring"] for g in legs], "%.1f") + " kN/m"]
+                             for title, d in rows("legs")
+                             for name, legs in (("the one put back", [g for g in d["legs"] if g["new"]]),
+                                                ("the others", [g for g in d["legs"] if not g["new"]])) if legs]))
+        print()
+    if rows("stands"):
+        print("## How it stands\n")
+        print(ksptest.table(["state", "mass", "set for", "lean", "speed"],
+                            [[d["label"], "%.2f t" % d["mass"], "the game's" if d["game"] else "%.2f t" % d["setFor"],
+                              "%.1f°" % (90 - d["pitch"]), ft.speed(d["speed"])] for _, d in rows("stands")]))
+        print()
+    print("## Non-regression only\n\n### KSP.log\n")
+    print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in ft.LOG]))
+
+
+# --- Validating --------------------------------------------------------------------------------------------------
+
+class Read:
+    """The table "The suspensions" of an extraction, and claims on its rows."""
+
+    def __init__(self, checks, tables):
+        self.checks = checks
+        self.rows = tables.get("The suspensions", [[]])[0]
+        ft.check_on(checks, tables)
+        log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+        checks.check("no part exploded", log.get("exploded") == "0", detail=log.get("exploded", "not read"))
+
+    def row(self, scene, step, piece=1):
+        for r in self.rows:
+            if (r["scene"], r["step"], r["piece"]) == (scene, step, str(piece)):
+                return r
+        return None
+
+    def check(self, claim, scene, step, piece=1, mass=None, spring=None, within=0.02, **cells):
+        """A piece at a step: the mass it is set for in t and its springs in kN/m, within a share of them; its other
+        cells as given."""
+        r = self.row(scene, step, piece)
+        ok = r is not None and all(r[k.replace("_", " ")] == v for k, v in cells.items())
+        for cell, wanted in (("set for", mass), ("springs", spring)):
+            if ok and wanted is not None:
+                ends = [first(part) for part in r[cell].split(" to ")]
+                ok = all(v is not None and abs(v - wanted) <= within * wanted + 0.05 * (cell == "springs") for v in ends)
+        self.checks.check(claim, ok, detail="not read" if r is None else "%s, %s, %s, %s, %s, %s" % (
+            r["mode"], r["how"], r["body"], r["link"], r["set for"], r["springs"]))
+        return r
+
+    def sinks(self, claim, scene, step, low, high, piece=1):
+        """The compression of every suspension of a piece between two shares of its travel."""
+        r = self.row(scene, step, piece)
+        ends = [first(part) for part in r["compression"].split(" to ")] if r else []
+        self.checks.check("%s: between %d and %d %% of the travel" % (claim, low, high),
+                          bool(ends) and all(low <= v <= high for v in ends), detail=r["compression"] if r else "not read")
+
+
+def spring_of(row):
+    return first(row["springs"]) if row else None

@@ -20,7 +20,7 @@ mod*, as installed.
 
 Two saves of the same rover of 2.37 t, a Mk2 lander can on four TR-2L wheels, 19 parts, on the springs the game gives
 it (Spring/Damper: Auto). With this mod, which hides the game's sliders, its springs are set as the save loads, from the
-rover's mass ([Suspensions never set](../../fixed-tuning/README.md#suspensions-never-set)).
+rover's mass ([Automatic or manual](../../fixed-tuning/README.md#automatic-or-manual)).
 
 - *Flat ground*: at rest near the space centre, brakes on. On the springs the game gives, it lies still.
 - *The slope*: braked on a slope of about 20° west of the space centre. On the springs the game gives, it holds: no
@@ -56,14 +56,14 @@ are the saves both installs load. Unzip one into the folder of a sandbox game an
 | | on stock | with this mod |
 |---|---|---|
 | **Flat ground, above 20 m/s**: all four wheels on their end-stops | 94 % of the time | 96 % of the time |
-| share of the weight the tyres read (5th percentile, median, 95th) | −0.4 %, 0 %, 0.5 % | 98.2 %, 99.6 %, 100.3 % |
-| speed across the heading, 95th percentile | 0.19 m/s | 49 mm/s |
-| angle between the speed and the heading, 95th percentile | 0.46° | 0.12° |
+| share of the weight the tyres read (5th percentile, median, 95th) | −0.4 %, 0 %, 0.5 % | 98.3 %, 99.6 %, 100.4 % |
+| speed across the heading, 95th percentile | 0.19 m/s | 47 mm/s |
+| angle between the speed and the heading, 95th percentile | 0.46° | 0.11° |
 | **The slope**: all four wheels on their end-stops | 94 % of the time | 98 % of the time |
 | share of the weight the tyres read (median) | 27 % | 96 % |
 | top speed over the ground, from 2 s on | 1.19 m/s | 0.81 mm/s |
-| how far it turned in 30 s | −0.72° | 0.00° |
-| top speed over the last 10 s | 1.19 m/s | 0.42 mm/s |
+| how far it turned in 30 s | −0.72° | −0.14° |
+| top speed over the last 10 s | 1.19 m/s | 0.66 mm/s |
 | parts at the end | 19 of 19 | 19 of 19 |
 
 On the slope, the rover sinks onto its end-stops within the first second after its springs are softened, at up to

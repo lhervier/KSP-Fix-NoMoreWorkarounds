@@ -17,7 +17,7 @@ each with KSP Community Fixes 1.41.1: *on stock*, without this mod; *with this m
 
 The rover of [A rover on its end-stops](../../checking/rover.md#the-protocol), 2.37 t on four TR-2L wheels, at rest on
 flat ground near the space centre, brakes on, on the springs the game gives it, or this mod
-([Suspensions never set](../../../fixed-tuning/README.md#suspensions-never-set)).
+([Automatic or manual](../../../fixed-tuning/README.md#automatic-or-manual)).
 
 1. Load the save, and wait until the rover lies still.
 2. Release the brakes, and hold the wheel throttle at 30 % without touching the steering.

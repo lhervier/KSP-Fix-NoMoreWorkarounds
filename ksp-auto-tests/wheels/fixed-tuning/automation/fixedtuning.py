@@ -6,8 +6,8 @@ Two installs, one game: stock (without this mod) and fix (with it, as installed)
 fixed-tuning. loaded-in-flight, whose plane an autopilot lands, has two of its own, the same with MechJeb: mechjeb-stock
 and mechjeb-fix. This mod is checked whole: no install turns one of its fixes off; its settings are left as they are.
 
-A craft and three saves, all made without this mod, their suspensions never set: with this mod, the fix sets them at
-the first physics step that sees them, from the vessel's mass shared equally among them; without it, the game does.
+A craft and three saves, all made without this mod, their suspensions in automatic: with this mod, the fix sets them in
+automatic at the first physics step that sees them, for the mean mass of their piece; without it, the game does.
 
     fixed-tuning-probe.craft        an OKTO2 probe core on three LT-05 micro landing struts, about 100 kg
     fixed-tuning-rover-eve          a rover of a quarter of a ton on four RoveMax S2 wheels at rest on Eve; made
@@ -86,7 +86,20 @@ FOLDERS = {page: os.path.join(GROUP_FOLDER, "checking", page) for page in PAGES}
 STEPS = [ROVER]
 CRAFT_FILE = os.path.join(FOLDERS[PROBE], "fixed-tuning-probe.craft")
 
-PROVIDED = {GAME: [os.path.join(FOLDERS[scene], START[scene] + ".sfs.zip") for scene in (ROVER, TANK, PLANE)]}
+# The Features pages of automatic, which automatic.py plays: the save each loads, if any, two of them other groups', and
+# the craft of one; the others launch craft of the game.
+AUTOMATIC = {"editor": [], "reworked": [], "links": [START[TANK], "integration-mun-crane"], "modes": [SAVE_AGAIN[ROVER]],
+             "eva-leg": ["damper-bounce-landing-leg-save-again"], "tall-lander": []}
+FEATURES_FOLDER = os.path.join(GROUP_FOLDER, "features")
+TALL_CRAFT = os.path.join(FEATURES_FOLDER, "tall-lander", "fixed-tuning-tall-lander.craft")
+TESTS = os.path.dirname(os.path.dirname(GROUP_FOLDER))
+OTHERS_SAVES = [
+    os.path.join(TESTS, "common", "integration", "mun-crane", "integration-mun-crane.sfs.zip"),
+    os.path.join(TESTS, "wheels", "damper-bounce", "non-regression", "stock", "landing-leg",
+                 "damper-bounce-landing-leg-save-again.sfs.zip")]
+
+PROVIDED = {GAME: [os.path.join(FOLDERS[scene], START[scene] + ".sfs.zip") for scene in (ROVER, TANK, PLANE)]
+            + OTHERS_SAVES}
 BOTH = ("stock", "fix")
 LEVEL, WARNINGS, RAMP, BY_HAND = "level", "warnings", "ramp", "by-hand"
 FEATURES = (LEVEL, WARNINGS, RAMP, BY_HAND)
@@ -96,9 +109,12 @@ SAVES = {PROBE: {i: [] for i in BOTH},
          PLANE: {i: [START[PLANE]] for i in (MECHJEB_STOCK, MECHJEB_FIX)}}
 for feature in FEATURES:
     SAVES[feature] = {"fix": [SAVE_AGAIN[ROVER]]}
+for page, loaded in AUTOMATIC.items():
+    SAVES[page] = {"fix": loaded}
 SCENE_OF = {SAVE_AGAIN[ROVER]: ROVER, START[TANK]: TANK, START[PLANE]: PLANE}
 
-GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME, crafts={PROBE: [CRAFT_FILE]})
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME,
+                      crafts={PROBE: [CRAFT_FILE], "tall-lander": [TALL_CRAFT]})
 
 # The craft, as the game names them, and their parts. The rover's is the only one saved again.
 PROBE_NAME, ROVER_NAME, TANK_NAME, TANK_PROBE = (
@@ -121,7 +137,6 @@ SERVO_ANGLE = 179
 ROVER_PIECE = 980819581
 PAIRS = [(676211534, 1142815800), (2431374773, 2754713754)]
 STIFF, SOFT, RAMP_TO, BY_HAND_SPRING = 180, 5, 600, 40
-FEATURES_FOLDER = os.path.join(GROUP_FOLDER, "features")
 # How long the ramp is sampled, from half a second before the spring is set.
 RAMP_SECONDS = 4
 
@@ -138,10 +153,10 @@ INTERVAL = 2
 
 SAMPLES_FILE = "fixed-tuning-samples.json"
 
-# What KSP.log says: this mod once at startup, the suspensions it sets as never set; the game, each part that
+# What KSP.log says: this mod once at startup, the suspensions it sets in automatic; the game, each part that
 # explodes, and each load of a save or launch.
 LOG = [("Fixed Tuning on", r"\[NMW/FixedTuning\] enabled True"),
-       ("suspensions set, never set before", r"\[NMW/FixedTuning\] .*suspensions never set"),
+       ("suspensions set in automatic", r"\[NMW/FixedTuning\] .*suspensions automatic for"),
        ("exploded", r"Exploded!!"),
        ("initializing flight mode", r"initializing flight mode")]
 
@@ -370,6 +385,9 @@ def play_by_hand(ksp, folder, save, install):
     read_piece("loaded")
     wheel = PAIRS[0][0]
     ksptest.call("part_menu", action="open", part=wheel)
+    # In automatic, the part's window does not show the spring: its line first puts the wheel in manual.
+    ksptest.read("press_part_button", part=wheel, button="ToggleAuto")
+    ksptest.wait(0.5)
     ksptest.read("set_part_menu_value", part=wheel, field="springRate", value=BY_HAND_SPRING)
     ksptest.call("part_menu", action="close")
     ksptest.wait(3)
@@ -655,8 +673,8 @@ def check_common(checks, tables, install, loads, samples_wanted):
                  detail="; ".join("%s: %s samples over %s s" % (r["label"], r["samples"], r["seconds"])
                                   for r in sampled))
     if fixed:
-        checks.check("KSP.log: this mod set the suspensions never set", log.get("suspensions set, never set before")
-                     not in (None, "0"), fix=True, detail=log.get("suspensions set, never set before", "not read"))
+        checks.check("KSP.log: this mod set the suspensions in automatic", log.get("suspensions set in automatic")
+                     not in (None, "0"), fix=True, detail=log.get("suspensions set in automatic", "not read"))
     return log
 
 
