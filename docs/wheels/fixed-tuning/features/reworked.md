@@ -26,13 +26,13 @@ Two crafts that come with the game: *Rover + Skycrane*, a small rover hanging fr
 
 | The lander, a leg of it | set for the gravity of | spring |
 |---|---|---|
-| on the launch pad | Kerbin | 93.4 kN/m |
-| around the Mun | the Mun | 15.5 kN/m |
-| around Jool | the Mun | 15.5 kN/m |
-| around the Sun | the Mun | 15.5 kN/m |
-| around Eve | Eve | 158.8 kN/m |
-| one spring altered by the script | Eve | 190.6 kN/m |
-| saved, loaded again | Eve | 190.6 kN/m |
+| on the launch pad | Kerbin | 95.5 kN/m |
+| around the Mun | the Mun | 15.8 kN/m |
+| around Jool | the Mun | 15.8 kN/m |
+| around the Sun | the Mun | 15.8 kN/m |
+| around Eve | Eve | 162.3 kN/m |
+| one spring altered by the script | Eve | 194.8 kN/m |
+| saved, loaded again | Eve | 194.8 kN/m |
 
 | The rover | set for | spring of each of its six wheels | its wheels sink to |
 |---|---|---|---|

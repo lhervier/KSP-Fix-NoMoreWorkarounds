@@ -2,12 +2,11 @@
 cost.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but
-Python 3: no AI, no package to install. Copy the saves of the scenarios into a sandbox game
-(ksp-auto-tests/common/vessel-bodies/saves, ksp-auto-tests/wheels/end-stop-slide/saves and
-ksp-auto-tests/wheels/fixed-tuning/saves of the repository: docs/common/vessel-bodies/performance.md says which is
-where), start KSP with KSP-Util-MCPServer installed, and either this mod with measureCost = true in the VesselBodies
-node of its settings.cfg, or the fork of KSPProfiler that KSP-Util-MCPServer can drive (or both), wait for the main
-menu, then run:
+Python 3: no AI, no package to install. Copy the saves of the scenarios into a sandbox game (saves/, next to this
+script; docs/common/vessel-bodies/performance.md says which scenario loads which), start KSP with
+KSP-Util-MCPServer installed, and either this mod with measureCost = true in the VesselBodies node of its
+settings.cfg, or the fork of KSPProfiler that KSP-Util-MCPServer can drive (or both), wait for the main menu, then
+run:
 
     python run-cost.py --folder <your sandbox game> --ksp <your KSP folder> --out out
 

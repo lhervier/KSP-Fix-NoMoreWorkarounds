@@ -825,7 +825,8 @@ class Group:
                     installs it names here (a page that launches a craft rather than loading a save names none)
         crafts      {page: [craft]}: the .craft files a page launches, put into Ships/VAB of every game by _setup;
                     the setup of such a page writes the persistent.sfs of its game anew, as _setup made it: a craft
-                    takes its crew from the game, and a flight that ends in a crash leaves that crew missing
+                    takes its crew from the game, and a flight that ends in a crash leaves that crew missing. A page
+                    that launches only craft of the game itself names an empty list, for the same persistent.sfs
         gamedata    {install: [folder]}: files no mod installs that an install needs in GameData (the statics a mod
                     reads from its own folder), each folder laid out as GameData and merged into it by the setup of
                     the install; the setup of another install takes them out again
@@ -947,11 +948,11 @@ class Group:
         lines = self.describe([options.install], options)
         if self.settings.get(page):
             lines.append("settings.cfg: " + ", ".join("%s = %s" % kv for kv in self.settings[page].items()))
-        if self.crafts.get(page):
+        if page in self.crafts:
             lines.append("the persistent.sfs of the game %s, written anew" % folder)
         confirm(ksp, lines, options.yes)
         self.prepare(ksp, options.install, options, page)
-        if self.crafts.get(page):
+        if page in self.crafts:
             if folder not in self.provided:
                 raise SystemExit("the game %s is none of _setup's: its persistent.sfs cannot be written anew" % folder)
             make_game(ksp, folder, self.provided[folder][0], again=True)

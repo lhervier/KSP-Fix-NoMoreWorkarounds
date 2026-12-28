@@ -5,7 +5,7 @@ no AI, no package to install. Set the install up first (_setup/setup.py once, th
 
     python run.py --install fix --log off-ground-fix.log.gz > off-ground-fix.txt
 
-It loads damper-bounce-landing-leg-save-again: a lander on eight LT-1 legs, four of them off the ground, Bill beside it.
+It loads fixed-tuning-landing-leg-save-again: a lander on eight LT-1 legs, four of them off the ground, Bill beside it.
 It reads the lander in automatic; then, in the Suspensions window, puts it in manual, unticks the four legs off the
 ground and presses Current; saves the game and loads it again. It reads the window and each leg at each step.
 

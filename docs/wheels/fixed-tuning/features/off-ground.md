@@ -13,7 +13,7 @@ it shows against a regression, a new version of KSP or of this mod.
 `SuspensionBounce Lander`, a lander of 3.9 t on eight LT-1 legs, on the ground west of the space centre, Bill beside it;
 four of its legs touch the ground, the four others do not. It is the save of
 [a landing leg placed alone](../../damper-bounce/non-regression/stock/landing-leg.md), a page of Damper Bounce, made again with this mod,
-[`damper-bounce-landing-leg-save-again.sfs.zip`](../../../../ksp-auto-tests/wheels/damper-bounce/non-regression/stock/landing-leg/damper-bounce-landing-leg-save-again.sfs.zip):
+[`fixed-tuning-landing-leg-save-again.sfs.zip`](../../../../ksp-auto-tests/wheels/fixed-tuning/saved-again/fixed-tuning-landing-leg-save-again.sfs.zip):
 unzip it into the folder of a sandbox game and load it from that game.
 
 1. Load the save, switch to the lander, and open the Suspensions window: the lander is in *Auto*.
@@ -46,7 +46,8 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 
 | Step | Folder | Script |
 |---|---|---|
-| The sandbox game `fixed-tuning`, and its saves put into it, this one among them | `_setup` | `python setup.py --step 1` |
+| The sandbox game `fixed-tuning`, and the saves made without this mod put into it | `_setup` | `python setup.py --step 1` |
+| The lander's save saved again with this mod | `_setup` | `python setup.py --step 3` |
 | The install, with this mod | `off-ground` | `python setup.py --install fix` |
 | The protocol | `off-ground` | `python run.py --install fix --log off-ground-fix.log.gz > off-ground-fix.txt` |
 

@@ -11,8 +11,8 @@ it shows against a regression, a new version of KSP or of this mod.
 
 `SuspensionBounce Light Rover`, a rover of a quarter of a ton on four RoveMax S2 wheels at rest on Eve, its wheels in
 two symmetry pairs; its springs at 29.5 kN/m, which sink it to a third of their travel there. It is the save of
-[Checking the culprit: a light rover on Eve](../checking/rover-eve.md), made again with this mod,
-[`fixed-tuning-rover-eve-save-again.sfs.zip`](../../../../ksp-auto-tests/wheels/fixed-tuning/checking/rover-eve/fixed-tuning-rover-eve-save-again.sfs.zip):
+[Checking the culprit: a light rover on Eve](../../damper-bounce/checking/light-rover.md), made again with this mod,
+[`fixed-tuning-light-rover-eve-save-again.sfs.zip`](../../../../ksp-auto-tests/wheels/fixed-tuning/saved-again/fixed-tuning-light-rover-eve-save-again.sfs.zip):
 unzip it into the folder of a sandbox game and load it from that game.
 
 1. Load the save.

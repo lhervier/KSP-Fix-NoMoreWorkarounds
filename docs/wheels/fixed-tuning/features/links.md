@@ -12,8 +12,8 @@ it shows against a regression, a new version of KSP or of this mod.
 ## The protocol
 
 Two saves of other pages. A probe of 0.4 t with one LT-2 leg, docked to a fuel tank of 1.5 t halfway between empty and
-full, on the runway: the save of [a landing leg swung against a fuel tank](../checking/tank-graze.md),
-[`fixed-tuning-tank-graze.sfs.zip`](../../../../ksp-auto-tests/wheels/fixed-tuning/checking/tank-graze/fixed-tuning-tank-graze.sfs.zip).
+full, on the runway: the save of [a landing leg swung against a fuel tank](../../damper-bounce/checking/tank-graze.md),
+[`wheels-tank-graze.sfs.zip`](../../../../ksp-auto-tests/wheels/common/tank-graze/wheels-tank-graze.sfs.zip).
 A crane on six TR-2L wheels on the Mun, docked to the tanker it holds: the save of [Integration: a crane on the
 Mun](../../../common/integration/mun-crane.md),
 [`integration-mun-crane.sfs.zip`](../../../../ksp-auto-tests/common/integration/mun-crane/integration-mun-crane.sfs.zip).
@@ -32,14 +32,14 @@ Unzip them into the folder of a sandbox game and load them from that game.
 | said to carry the tank | 1.89 t | 67.9 kN/m | in the air |
 | saved, loaded again | 1.89 t | 67.9 kN/m | in the air |
 | undocked | 0.42 t | 14.9 kN/m | in the air |
-| the crane, loaded | 13.0 t | 122 kN/m | 59 to 79 % |
+| the crane, loaded | 13.0 t | 122 kN/m | 58 to 79 % |
 | said to carry the tanker | 70.7 t | 667 kN/m | 14 to 28 % |
 
 **A docking port tells nothing of who stands on whom**: docked, the probe and the crane are set each for its own mass,
 and a visitor that docks changes nobody's suspensions. **Once the player has said it, automatic counts both**, and the
 choice is found again in the save. **Undocking forgets it**: the probe is set for itself again.
 
-The crane, set for itself, holds its tanker all the same, at 59 to 79 % of the travel, with no warning; said to
+The crane, set for itself, holds its tanker all the same, at 58 to 79 % of the travel, with no warning; said to
 carry it, it stands higher, at 14 to 28 %: automatic counts
 the tanker halfway between empty and full, and it is nearly empty here.
 

@@ -1,11 +1,11 @@
 """Makes the save a page of Fixed Tuning loads, with this mod: the save made without it, loaded with this mod, and
-saved again once every craft has come to rest. Steps 2 to 6 of setup.py, which runs it.
+saved again once every craft has come to rest. Steps 2 and 3 of setup.py, which runs it.
 
 It drives KSP through KSP-Util-MCPServer, a mod that answers HTTP requests on 127.0.0.1, and needs nothing but Python 3:
 no AI, no package to install. setup.py sets the install up (fix: this mod as installed), then runs:
 
-    python run-save-again.py --save fixed-tuning-rover-eve --saved fixed-tuning-rover-eve-save-again
-        --page rover-eve --log save-again.log.gz > save-again.txt
+    python run-save-again.py --save wheels-light-rover-eve --saved fixed-tuning-light-rover-eve-save-again
+        --page light-rover-eve --log save-again.log.gz > save-again.txt
 
 It starts KSP from KSPDIR when none answers, and quits it at the end unless --keep-running is given.
 

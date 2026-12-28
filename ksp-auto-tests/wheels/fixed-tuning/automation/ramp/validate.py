@@ -35,8 +35,8 @@ def validate(checks, tables, fixed, install):
                      (ft.first(w["largest step"]) or 99) <= STEP_MAX, detail=w["largest step"])
         checks.check("%s: not broken" % w["wheel"], w["broken"] == "no", detail=w["broken"])
     r = ft.row(tables, "The rover")
-    checks.check("every part kept: %d" % ft.PARTS[ft.ROVER], r is not None
-                 and r["parts"].split(" of ")[0] == str(ft.PARTS[ft.ROVER]), detail=str(r and r["parts"]))
+    checks.check("every part kept: %d" % ft.ROVER_PARTS, r is not None
+                 and r["parts"].split(" of ")[0] == str(ft.ROVER_PARTS), detail=str(r and r["parts"]))
 
 
 if __name__ == "__main__":

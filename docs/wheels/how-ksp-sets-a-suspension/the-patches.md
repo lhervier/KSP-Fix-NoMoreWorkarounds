@@ -17,7 +17,7 @@ Consequences:
 - **No more zero spring.** A lander set down on a low gravity body, each of whose legs carries barely a few tens of
   kilograms of weight, is no longer crushed onto its stops.
 - **A light vessel is held up as half a ton would be.** Its legs barely sink, and get the damper of half a ton, far too
-  strong for them: see [a damper too strong for a light vessel](../fixed-tuning/a-damper-too-strong-for-a-light-vessel.md).
+  strong for them: see [a damper too strong for a light vessel](../damper-bounce/a-damper-too-strong-for-a-light-vessel.md).
 
 <details>
 <summary>In the code</summary>
@@ -158,7 +158,7 @@ Consequences:
 
 - **Nothing for the player to set**, on every body.
 - **A damper twice as strong on Eve** as on Kerbin, for the same mass to slow down: it makes
-  [a damper too strong for a light vessel](../fixed-tuning/a-damper-too-strong-for-a-light-vessel.md) worse.
+  [a damper too strong for a light vessel](../damper-bounce/a-damper-too-strong-for-a-light-vessel.md) worse.
 
 <details>
 <summary>In the code</summary>
@@ -201,7 +201,7 @@ Consequences:
 - **More margin before the stop** on Eve: the vessel sinks there three times less than the weight rule alone would
   have it.
 - **An even stronger damper**, on top of the slider at 2: it makes
-  [a damper too strong for a light vessel](../fixed-tuning/a-damper-too-strong-for-a-light-vessel.md) worse.
+  [a damper too strong for a light vessel](../damper-bounce/a-damper-too-strong-for-a-light-vessel.md) worse.
 - **A jump at 1.5 g**: on a body of a planet pack at 1.49 g or at 1.51 g, the same vessel gets a spring three times
   different.
 

@@ -42,7 +42,7 @@ stiff spring gets a strong damper. Consequences:
   mass, the damper should grow as the mass, and it only grows as its square root. It suits a leg carrying about a
   ton. For a leg carrying several tons, it is softer, without harm: a vessel of 20 t on four legs settles in two
   oscillations, in two seconds on Kerbin, five on the Mun. For a leg carrying much less, it is too stiff
-  ([a damper too strong for a light vessel](../fixed-tuning/a-damper-too-strong-for-a-light-vessel.md)).
+  ([a damper too strong for a light vessel](../damper-bounce/a-damper-too-strong-for-a-light-vessel.md)).
 
 **The setting only happens on contact.** KSP only works out the spring and the damper again while the wheel touches
 something; in the air, the wheel keeps those of its last contact. Consequences:

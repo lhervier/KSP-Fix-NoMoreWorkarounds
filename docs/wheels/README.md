@@ -33,15 +33,15 @@ holds it up; holds all the wheels of a vessel at once against their end-stops; a
 
 Each suspension keeps the spring and the damping ratio it has, whatever docks, burns or lifts off: set by the fix, for
 the mean mass of its piece of the vessel, or by the player, from a window that predicts them or measures them on the
-ground. A light probe stays on the runway, a light rover rests on Eve: the
-damper is sized for the mass it carries. In return, a setting no longer follows the load.
+ground. A rover docked to a base standing on its own legs stays where it was, and a plane loaded in the air has its
+springs as it touches. In return, a setting no longer follows the load.
 
 **→ Full chapter: [Fixed Tuning](fixed-tuning/README.md)**
 
 ## Damper Bounce
 
-A heavy rover on Eve hops until its wheels break: a damper too strong for what it moves within a physics step sends
-a wheel or a leg back faster than it came. The mod bounds every damper, at
+A light probe leaves the runway, a light rover bounces on Eve, a heavy rover on Eve hops until its wheels break: a
+damper too strong for what it moves within a physics step sends a wheel or a leg back faster than it came. The mod bounds every damper, at
 every physics step.
 
 **→ Full chapter: [Damper Bounce](damper-bounce/README.md)**

@@ -3,19 +3,23 @@
 Part of [No More Workarounds](../../../README.md#wheels), [Wheels](../README.md): a fix of how a suspension's damper
 is sized.
 
-> **In KSP, heavy rovers on light wheel mounts bounce off the ground.** A heavy rover on Eve hops until its wheels
-> break, and a base lowered onto its wheels by its hinges is kicked up as they touch.
+> **In KSP, dampers throw vessels off the ground.** A light probe leaves the runway on its own legs, a light rover
+> that stands still on Kerbin bounces on and on on Eve, a leg swung against a fuel tank throws its vessel sideways, a
+> heavy rover on Eve hops until its wheels break, and a base lowered onto its wheels by its hinges is kicked up as
+> they touch.
 
 ![A heavy rover loaded on Eve](imgs/bulldozer-stock-eve.gif)
 
 *KSP 1.12.5, KSP Community Fixes and KSP-Mod-Bulldozer, without this fix: the bulldozer of
 [A heavy rover on Eve](checking/heavy-rover.md), 14 t on six TR-2L wheels, set down on Eve, saved, and loaded
 there. The other cases are shown in
+[A damper too strong for a light vessel](a-damper-too-strong-for-a-light-vessel.md) and
 [A damper too strong for what it moves in a step](a-damper-too-strong-for-what-it-moves.md).*
 
-The cause: within a physics step, a suspension's damper only moves its leg and the part it hangs from, not the mass it
-was sized for, and a damper right for the vessel can send them back faster than they came; and KSP only sets a damper
-while its wheel touches something (see [The culprits](#the-culprits)).
+The cause: KSP sizes a light vessel's damper for at least half a ton a wheel; within a physics step, a suspension's
+damper only moves its leg and the part it hangs from, not the mass it was sized for, and a damper right for the
+vessel can send them back faster than they came; and KSP only sets a damper while its wheel touches something (see
+[The culprits](#the-culprits)).
 
 ## Why it matters
 
@@ -28,6 +32,16 @@ other way, faster than it came. The next step does it again, and in a few steps 
 per second. The culprits below lead there.
 
 ## The culprits
+
+### A damper too strong for a light vessel
+
+KSP works a suspension's damper out from its spring alone, so that it only grows as the square root of the mass, and
+acts as if each wheel carried at least half a ton: a probe of 100 kg gets the damper of a far heavier vessel, and is
+thrown by it. On Eve, the automatic sliders and the high gravity patch make that damper stronger still, and a light
+rover never comes to rest there. Against the side of a fuel tank, a light vessel's leg reads a compression it does not
+make, and its damper throws it sideways.
+
+**→ Full chapter: [A damper too strong for a light vessel](a-damper-too-strong-for-a-light-vessel.md)**
 
 ### A damper too strong for what it moves in a step
 
@@ -63,6 +77,24 @@ before the bound comes back.
 Measured on stock, then with this mod as installed, in an install with KSP Community Fixes, the vessel read at every
 other physics step.
 
+- **A light probe on the runway**: a probe of 100 kg on three LT-05 legs, launched onto the runway. On stock, it
+  leaves the runway the moment physics starts, no leg on the ground 99 % of the time, at up to 101 m/s; with this
+  mod, it settles on its legs within half a second, and stays there.
+
+  **→ Full chapter: [Checking the culprit: a light probe on the runway](checking/light-probe.md)**
+
+- **A light rover on Eve**: a rover of a quarter of a ton on four RoveMax S2 wheels, loaded on Eve. On stock, it
+  bounces and never comes to rest, no wheel on the ground 64 % of the time; with this mod, it stays on its wheels, at
+  4 mm/s at most.
+
+  **→ Full chapter: [Checking the culprit: a light rover on Eve](checking/light-rover.md)**
+
+- **A landing leg swung against a fuel tank**: a light vessel swings a landing leg on a rotation servo against the
+  side of a fuel tank, ten times in a row. On stock, it is thrown sideways at up to 14 m/s, and breaks apart in seven
+  trials out of ten; with this mod, it is pushed aside at 2.5 m/s (median), undamaged, in ten trials out of ten.
+
+  **→ Full chapter: [Checking the culprit: a landing leg swung against a fuel tank](checking/tank-graze.md)**
+
 - **A heavy rover on Eve**: a rover of 14 t on six TR-2L wheels at the end of trusses, and the same with a blade of
   3.5 t in place of one of its three ore tanks, loaded on Eve. On stock, they hop off their wheels at over 5 m/s, are
   off the ground 12 and 14 % of the time, and still move 30 s later; with this mod, they stay on their wheels, under
@@ -77,7 +109,9 @@ other physics step.
   **→ Full chapter: [Checking the culprit: a rover lowered onto its wheels on Eve](checking/hinge-rover.md)**
 
 The saves, the scripts and the `KSP.log` of every session are in
-[the runs of Damper Bounce](../../../ksp-auto-tests/wheels/damper-bounce/README.md).
+[the runs of Damper Bounce](../../../ksp-auto-tests/wheels/damper-bounce/README.md); for the light probe, the light
+rover and the leg swung against a tank, in [the runs of Fixed Tuning](../../../ksp-auto-tests/wheels/fixed-tuning/README.md), whose Features pages start
+from the same vessels.
 
 ## Non-regression tests
 
@@ -223,6 +257,13 @@ else if (offGround)
 
 With `logLevel = Debug` in the settings, the fix writes a line each time a suspension's damper starts or stops being
 bounded: [A landing leg placed alone](non-regression/stock/landing-leg.md) quotes one.
+
+### Limits
+
+- **A leg against the side of another vessel still gets kicks.** The suspension takes the side of a tank for ground;
+  its ray, nearly parallel to a curved side, can meet it already deep inside from one step to the next, and the damper
+  pushes back against a compression the leg does not make. The vessel is pushed aside, but no longer broken apart:
+  [A landing leg swung against a fuel tank](checking/tank-graze.md).
 
 ## Work in progress
 

@@ -31,7 +31,7 @@ The leg is read at every other physics step through
 altitude, and its parts. Its rise is its highest altitude less its altitude 0.1 s after it is set down.
 
 The save made without this mod,
-[`damper-bounce-landing-leg.sfs.zip`](../../../../../ksp-auto-tests/wheels/damper-bounce/non-regression/stock/landing-leg/damper-bounce-landing-leg.sfs.zip),
+[`wheels-landing-leg.sfs.zip`](../../../../../ksp-auto-tests/wheels/common/landing-leg/wheels-landing-leg.sfs.zip),
 is the starting point: loaded once with this mod, the game saved again once every craft has come to rest, and what this
 mod wrote into the save taken out,
 [`damper-bounce-landing-leg-save-again.sfs.zip`](../../../../../ksp-auto-tests/wheels/damper-bounce/non-regression/stock/landing-leg/damper-bounce-landing-leg-save-again.sfs.zip)

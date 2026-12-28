@@ -11,7 +11,7 @@ it shows against a regression, a new version of KSP or of this mod.
 ## The protocol
 
 `SuspensionBounce Light Rover`, a rover of a quarter of a ton on four RoveMax S2 wheels at rest on Eve, in automatic,
-one of its wheels broken: the save of [Checking the culprit: a light rover on Eve](../checking/rover-eve.md), made again
+one of its wheels broken: the save of [Checking the culprit: a light rover on Eve](../../damper-bounce/checking/light-rover.md), made again
 with this mod, its first wheel then broken as a crash breaks it (the game's own damage) and the game saved,
 [`fixed-tuning-broken-wheel.sfs.zip`](../../../../ksp-auto-tests/wheels/fixed-tuning/features/broken-wheel/fixed-tuning-broken-wheel.sfs.zip):
 unzip it into the folder of a sandbox game and load it from that game.

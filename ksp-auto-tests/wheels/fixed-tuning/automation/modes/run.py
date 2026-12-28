@@ -5,7 +5,7 @@ no AI, no package to install. Set the install up first (_setup/setup.py once, th
 
     python run.py --install fix --log modes-fix.log.gz > modes-fix.txt
 
-It loads fixed-tuning-rover-eve-save-again (a rover of a quarter of a ton on four RoveMax S2 wheels at rest on Eve). In the part's
+It loads fixed-tuning-light-rover-eve-save-again (a rover of a quarter of a ton on four RoveMax S2 wheels at rest on Eve). In the part's
 window of a wheel, it puts it in manual and back; in the Suspensions window, it levels the rover from automatic, puts it
 back in automatic, then in manual, and moves it to the Mun and to Kerbin, Duna chosen in between. It reads the
 part's window and the Suspensions window at each step.

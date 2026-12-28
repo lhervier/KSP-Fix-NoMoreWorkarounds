@@ -45,11 +45,9 @@ import ksptest  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "construction"))
 import construction  # noqa: E402
 from construction import read_markdown  # noqa: E402
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "damper-bounce", "automation"))
-import damperbounce  # noqa: E402
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "wheel-creep", "automation"))
-import wheelcreep  # noqa: E402
-from wheelcreep import median, sub  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "common"))
+import wheels  # noqa: E402
+from wheels import median, sub  # noqa: E402,F401
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 GROUP_FOLDER = os.path.dirname(AUTOMATION)
@@ -298,9 +296,9 @@ def validate_main(description, page, validate):
 
 # What is taken out of the save: what terrain.py takes out. The setting of the suspensions stays.
 terrain_module = construction.terrain_module
-read_scene = damperbounce.read_scene
-extract_scene = damperbounce.extract_scene
-in_save = damperbounce.in_save
+read_scene = wheels.read_scene
+extract_scene = wheels.extract_scene
+in_save = wheels.in_save
 SAVED_CLAIM = "the save holds the vessel and Valentina, landed, as the save it started from"
 
 
@@ -316,10 +314,10 @@ def saved_wanted(page):
     return LANDED[page]
 
 
-read_files = wheelcreep.read_files
-extract_files = wheelcreep.extract_files
+read_files = wheels.read_files_tuned
+extract_files = wheels.extract_files_tuned
 
 
 def check_files(checks, tables, page):
     """The game's own setting of every leg or wheel unchanged; this mod's, set for the current mass, on each."""
-    wheelcreep.check_tuned(checks, tables, page, len(VESSELS[page]["feet"]))
+    wheels.check_tuned(checks, tables, page, len(VESSELS[page]["feet"]))

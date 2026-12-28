@@ -11,8 +11,8 @@ it shows against a regression, a new version of KSP or of this mod.
 
 `SuspensionBounce Light Rover`, a rover of a quarter of a ton on four RoveMax S2 wheels at rest on Eve, its wheels in
 two symmetry pairs; its springs at 29.5 kN/m, which sink it to a third of their travel there. It is the save of
-[Checking the culprit: a light rover on Eve](../checking/rover-eve.md), made again with this mod,
-[`fixed-tuning-rover-eve-save-again.sfs.zip`](../../../../ksp-auto-tests/wheels/fixed-tuning/checking/rover-eve/fixed-tuning-rover-eve-save-again.sfs.zip):
+[Checking the culprit: a light rover on Eve](../../damper-bounce/checking/light-rover.md), made again with this mod,
+[`fixed-tuning-light-rover-eve-save-again.sfs.zip`](../../../../ksp-auto-tests/wheels/fixed-tuning/saved-again/fixed-tuning-light-rover-eve-save-again.sfs.zip):
 unzip it into the folder of a sandbox game and load it from that game.
 
 1. Load the save.
@@ -25,14 +25,14 @@ unzip it into the folder of a sandbox game and load it from that game.
 |---|---|
 | spring at the start, at the end | 29.5 kN/m, 600 kN/m |
 | physics steps in between | 43 |
-| time the change took | 0.84 s |
+| time the change took | 0.83 s |
 | largest change in one step | ×1.071 |
 | broken | no |
 
-The rover keeps its 8 parts; it jitters on springs far too stiff for it (up to 1.4 m/s), which the
+The rover keeps its 8 parts; it jitters on springs far too stiff for it (up to 1.5 m/s), which the
 [warnings](warnings.md) report.
 
-**The spring takes over gradually**: the wheel goes from the old spring to the new one over 0.84 s, three natural
+**The spring takes over gradually**: the wheel goes from the old spring to the new one over 0.83 s, three natural
 periods of its suspension (2π √(m / k), 64 kg on 29.5 kN/m), by the same factor at each step. Set at once, as before
 this ramp, the same change put 600 kN/m on the wheels in one step: the rover jumped, and three of its four wheels broke.
 

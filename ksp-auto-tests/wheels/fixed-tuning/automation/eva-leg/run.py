@@ -5,7 +5,7 @@ no AI, no package to install. Set the install up first (_setup/setup.py once, th
 
     python run.py --install fix --log eva-leg-fix.log.gz > eva-leg-fix.txt
 
-It loads damper-bounce-landing-leg-save-again (a lander on eight LT-05 legs, Bill beside it) three times, and Bill takes a leg off
+It loads fixed-tuning-landing-leg-save-again (a lander on eight LT-05 legs, Bill beside it) three times, and Bill takes a leg off
 with the Place tool and puts it back on the tank: every leg in automatic; the others set by the player; that leg alone set by the
 player (then saved and loaded again). The settings of the player are written into the legs by the script. It reads every
 leg before and after.

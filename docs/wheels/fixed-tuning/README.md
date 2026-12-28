@@ -8,16 +8,16 @@ do; the player who wants to can set each suspension.
 ([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): five short illustrated
 chapters, from why the stock springs cannot work to levelling a truck you have just unloaded.
 
-> **In KSP, suspensions throw light vessels off the ground, and push vessels up when something else carries them.** A
-> light probe leaves the runway on its own legs, a light rover that stands still on Kerbin bounces on and on on Eve, a
-> leg swung against a fuel tank throws its vessel sideways, a rover docked to a base standing on its own legs or
-> girders jumps up on its wheels, and a crane that grabs a vessel still resting on the ground is pushed up.
+> **In KSP, suspensions push vessels up when something else carries them, and have no spring when a vessel loaded in
+> the air touches down.** A rover docked to a base standing on its own legs or girders jumps up on its wheels, a crane
+> that grabs a vessel still resting on the ground is pushed up, and a plane loaded on its approach bounces back into
+> the air as it lands.
 
 ![A rover docking to a base standing on girders, on stock: its rear jumps up, its rear wheels break, and it goes on bouncing](imgs/docking-stock.gif)
 
 The cause: KSP sizes every spring for the whole vessel's weight shared among the wheels on the ground, whatever else
-carries the vessel, and no rule could size it right in every case; and it works the damper out from that spring alone,
-too strong for a light vessel (see [The culprits](#the-culprits)).
+carries the vessel, and no rule could size it right in every case; and it does not save the spring, which a vessel
+loaded in the air only gets back once a wheel touches (see [The culprits](#the-culprits)).
 
 ## Why it matters
 
@@ -31,10 +31,6 @@ vessel:
   many times over, at once, and push it up off the ground.
 - **A crane grabs a vessel still resting on the ground.** Its springs stiffen for a weight the ground still carries,
   and push the crane up.
-
-The damper is no better off. KSP works it out from the spring alone, and from a weight of at least half a ton: for a
-vessel of a few hundred kilograms, it is so strong that it throws the vessel off the ground, on Eve more than
-anywhere.
 
 ## The culprits
 
@@ -72,16 +68,6 @@ A better rule would not do. There are only two ways to know what a wheel carries
 Real suspensions do not follow the load either: a coil spring or a torsion bar keeps its stiffness, and a loaded car
 sits lower.
 
-### A damper too strong for a light vessel
-
-KSP works a suspension's damper out from its spring alone, so that it only grows as the square root of the mass, and
-acts as if each wheel carried at least half a ton: a probe of 100 kg gets the damper of a far heavier vessel, and is
-thrown by it. On Eve, the automatic sliders and the high gravity patch make that damper stronger still, and a light
-rover never comes to rest there. Against the side of a fuel tank, a light vessel's leg reads a compression it does not
-make, and its damper throws it sideways.
-
-**→ Full chapter: [A damper too strong for a light vessel](a-damper-too-strong-for-a-light-vessel.md)**
-
 ### No spring until the wheel touches
 
 KSP does not save the spring it worked out. A suspension it loads starts with a spring of zero
@@ -96,33 +82,12 @@ first steps, then meets the whole spring at once, near the end of the travel, an
 
 Each case has its page: the craft or save it starts from, the protocol, what it shows on stock and with this mod as
 installed, and the scripts that play it, through [KSP-Util-MCPServer](https://github.com/lhervier/KSP-Util-MCPServer),
-in an install of KSP 1.12.5 with KSP Community Fixes (and MechJeb, for the plane). The craft and the saves were made
+in an install of KSP 1.12.5 with KSP Community Fixes (and MechJeb, for the plane). A light probe on the runway,
+a light rover on Eve and a landing leg swung against a fuel tank are checked in
+[Damper Bounce](../damper-bounce/README.md#checked): their damper throws them. The craft and the saves were made
 without this mod: with this mod, their suspensions are in automatic, and the fix sets them at the first physics step
 that sees them ([Automatic or manual](#automatic-or-manual)). The bench of a
 rover docked to a base standing on the ground is in [Work in progress](#work-in-progress).
-
-### A light probe on the runway
-
-A probe of 100 kg on three LT-05 legs, launched onto the runway: on stock, it leaves the runway the moment physics
-starts, no leg on the ground 99 % of the time, at up to 101 m/s; with this mod, it settles on its legs within half a
-second, and stays there.
-
-**→ Full chapter: [Checking the culprit: a light probe on the runway](checking/probe.md)**
-
-### A light rover on Eve
-
-A rover of a quarter of a ton on four RoveMax S2 wheels, loaded on Eve: on stock, it bounces and never comes to rest,
-no wheel on the ground 64 % of the time; with this mod, it stays on its wheels, at 4 mm/s at most.
-
-**→ Full chapter: [Checking the culprit: a light rover on Eve](checking/rover-eve.md)**
-
-### A landing leg swung against a fuel tank
-
-A light vessel swings a landing leg on a rotation servo against the side of a fuel tank, ten times in a row: on stock,
-it is thrown sideways at up to 14 m/s, and breaks apart in seven trials out of ten; with this mod, it is pushed aside
-at 2.5 m/s (median), undamaged, in ten trials out of ten.
-
-**→ Full chapter: [Checking the culprit: a landing leg swung against a fuel tank](checking/tank-graze.md)**
 
 ### A plane loaded in the air
 
@@ -155,15 +120,15 @@ regression, a new version of KSP or of this mod, shows at once.
 - **[Legs off the ground](features/off-ground.md)**: automatic shares the lander among all its legs; in *Manual*, the legs
   off the ground unticked, *Current* brings the others back to the target; the save keeps the ticks.
 
-The window's tools and the warnings, all on the light rover of
-[a light rover on Eve](checking/rover-eve.md), made again with this mod:
+The window's tools and the warnings, all on the light rover of Damper Bounce's
+[a light rover on Eve](../damper-bounce/checking/light-rover.md), made again with this mod:
 
 - **[Level on the ground](features/level.md)**: its springs made six times too stiff, then levelled: the
   rover parallel to the ground, every wheel back to a third of its travel in 3 passes, the warning gone.
 - **[The warnings in flight](features/warnings.md)**: too stiff, then too soft, then set for its mass: one warning
   each time, on screen and on the toolbar icon, none while nothing changes, gone once set right.
 - **[A change of spring spread over time](features/ramp.md)**: its springs raised twentyfold at once: the wheels take
-  them over 0.84 s, never more than ×1.07 a step, none broken.
+  them over 0.83 s, never more than ×1.07 a step, none broken.
 - **[A spring set in the part's window](features/by-hand.md)**: the wheel and its symmetry counterpart set, marked set
   by hand.
 
@@ -182,8 +147,11 @@ from the vertical against 3° with the game's springs, for one that *Full* stand
 stands as with them ([a tall lander with its tanks full](features/tall-lander.md)).
 
 The damper comes from the damping ratio and the mass the suspension was set to carry, with no floor: it grows as the
-mass, and a light vessel gets a damper sized for it ([a damper too strong for a light vessel](a-damper-too-strong-for-a-light-vessel.md)).
-[Damper Bounce](../damper-bounce/README.md#the-fix) then sizes it for what it moves within a physics step.
+mass, and a light vessel gets a damper sized for it, not the game's damper of half a ton a wheel
+([a damper too strong for a light vessel](../damper-bounce/a-damper-too-strong-for-a-light-vessel.md)). With
+[Damper Bounce](../damper-bounce/README.md#the-fix), which bounds every damper for what it moves within a physics
+step, this fix writes the damper that bound turns into the damping ratio asked for; where the leg and the part it
+hangs from are too light for that, it stops at 90 % of the most a step can take for them.
 
 ### Automatic or manual
 
@@ -278,7 +246,7 @@ compression above 0 and below 100 %). This fix runs the same without the server.
 
 The part's window no longer shows the game's *Spring Strength* and *Damper Strength* sliders, nor its automatic mode,
 but a line, *Suspension: Auto*, which a click turns into *Suspension: Manual* and back, with the symmetry counterparts.
-In manual, it shows *Spring* and *Damping ratio* (see [Work in progress](#work-in-progress)). The *Spring* slider runs
+In manual, it shows *Spring* and *Damping ratio*, as sliders that also take a typed value. The *Spring* slider runs
 from 0.05 to 2 times the spring the suspension would get in automatic, as the game's *Spring Strength* runs from 0.05 to
 2 times its own: from soft enough to rest the wheel on its end-stop to twice as stiff as in automatic. It follows the
 vessel's mass while the window is open, and widens to hold a spring set from the suspension window outside it.
@@ -344,12 +312,24 @@ ModuleSuspensionTuning tuning = Tuning(__instance);
 return tuning == null || !tuning.IsTuned;
 ```
 
-A prefix of `ModuleWheelSuspension.FixedUpdate` writes the spring at every step, and the damper in the module's own
-field, which Damper Bounce starts from. The damper aims at 2 ζ √(k m), ζ the damping ratio, k the spring, m the mass
-the suspension was set to carry:
+A prefix of `ModuleWheelSuspension.FixedUpdate` writes the spring at every step, its wheel on the ground or in the
+air, and the damper in the module's own field, which Damper Bounce starts from; on the wheel too, while Damper Bounce
+is off. The damper aims at 2 ζ √(k m), ζ the damping ratio, k the spring, m the mass the suspension was set to carry:
 
 ```csharp
 double aimed = 2.0 * damping * Math.Sqrt(Math.Max(spring, 0f) * Math.Max(share, 0f));
+```
+
+Damper Bounce makes a damper c into c / (1 + c dt / m) on the wheel, m the mass the leg and its parent move within a
+step: while it is on, the fix writes the c that comes out as the damper aimed at, that aim held to 90 % of m / dt:
+
+```csharp
+if (aimed >= ImplicitCeiling * most)
+{
+    aimed = ImplicitCeiling * most;
+    capped = true;
+}
+damper = aimed / (1.0 - aimed * dt / movedMass);
 ```
 
 The spring is written at every step, because the game sets it back:
@@ -361,13 +341,6 @@ if (wheel.wheelCollider.springRate != spring)
     wheel.wheelCollider.springRate = spring;
 }
 ```
-
-### Limits
-
-- **A leg against the side of another vessel still gets kicks.** The suspension takes the side of a tank for ground;
-  its ray, nearly parallel to a curved side, can meet it already deep inside from one step to the next, and the damper
-  pushes back against a compression the leg does not make. The vessel is pushed aside, but no longer broken apart:
-  [A landing leg swung against a fuel tank](checking/tank-graze.md).
 
 ## Work in progress
 
@@ -389,8 +362,6 @@ if (wheel.wheelCollider.springRate != spring)
   [Integration: planes landing](../../common/integration/planes-landing.md), set for their whole mass shared the same
   way, stood with their main gears pushed in by about 44 %, and their nose gear by about 20 %, where 33 % is aimed at.
   To study: whether automatic should follow the centre of mass.
-- **Typing a value in the part's window.** The spring and the damping ratio shown in the part's window do not take a
-  typed value reliably yet: set them from the suspension window.
 - **The checked cases with levelled suspensions.** The checked cases of every fix were played with suspensions set
   by prediction: as the vessel loads, or by `suspension_tuning_auto`. Played again with their suspensions set
   by *Level on the ground*, a vessel that bounces, slides or tips over where it stood still would be a fault of the

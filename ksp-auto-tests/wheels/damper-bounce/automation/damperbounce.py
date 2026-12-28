@@ -6,7 +6,7 @@ the same with Parallax Continued and KSP-Mod-Bulldozer, whose blade the bulldoze
 Parallax). All play the sandbox game damper-bounce. This mod is checked whole: no install turns one of its fixes off.
 With this mod, the pages set logLevel = Debug in its DamperBounce node, for KSP.log to tell each damper it bounds.
 
-Three pages:
+Six pages; the three of light vessels are played by lightvessels.py:
 
     heavy-rover     checked: a rover of 14 t on six TR-2L wheels at the end of trusses, loaded on Eve (stock, fix);
                     the bulldozer, the same with a blade in place of one of its ore tanks (parallax-stock,
@@ -16,6 +16,14 @@ Three pages:
                     player found to keep it on its wheels
     landing-leg     non-regression: Bill Kerman takes an LT-1 landing leg off a lander on Kerbin with the Place tool
                     of EVA construction, and sets it down alone, foot down
+    light-probe     checked: a probe of 100 kg on three LT-05 legs launched onto the runway
+    light-rover     checked: a rover of a quarter of a ton on four RoveMax S2 wheels, loaded on Eve
+    tank-graze      checked: a probe on the runway swings an LT-2 leg on an F-12 servo against the side of a fuel
+                    tank, ten trials
+
+The saves of the landing leg, of the light rover and of the tank are shared with Fixed Tuning: they lie in
+../../common/ (wheels.py). Step 5 and step 7 of _setup make the first two again, as damper-bounce-landing-leg-save-again
+and damper-bounce-light-rover-eve-save-again.
 
 What the scripts read: the vessel at every other physics step (sample_members): its horizontal speed over the ground,
 its altitude, whether it touches the ground, and its parts; KSP.log, for the wheels the game damages,
@@ -40,6 +48,8 @@ import ksptest  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "construction"))
 import construction  # noqa: E402
 from construction import read_markdown, first  # noqa: E402,F401
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "common"))
+import wheels  # noqa: E402
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 GROUP_FOLDER = os.path.dirname(AUTOMATION)
@@ -51,48 +61,63 @@ NODE = "DamperBounce"
 
 # The pages, and their scenes: one save each.
 HEAVY, HINGE, LEG = "heavy-rover", "hinge-rover", "landing-leg"
+LIGHT_PROBE, LIGHT_ROVER, TANK = "light-probe", "light-rover", "tank-graze"
 HEAVY_ROVER, BULLDOZER = "heavy-rover", "bulldozer"
 HINGE_ROVER, BY_HAND = "hinge-rover", "hinge-rover-springs-by-hand"
 LEG_SCENE = "landing-leg"
 # Each scene's save made without this mod (the starting point), and the save step 2, 3... of _setup/setup.py makes
-# from it with this mod, which every install loads.
-START = {scene: "damper-bounce-" + scene for scene in (HEAVY_ROVER, BULLDOZER, HINGE_ROVER, BY_HAND, LEG_SCENE)}
+# from it with this mod, which every install loads. Those of the landing leg and of the light rover start from the
+# saves shared with Fixed Tuning (wheels.py), and are made again under names of this group.
+START = {scene: "damper-bounce-" + scene for scene in (HEAVY_ROVER, BULLDOZER, HINGE_ROVER, BY_HAND)}
+START[LEG_SCENE] = wheels.LEG_START
+START[LIGHT_ROVER] = wheels.ROVER_START
 SAVE_AGAIN = {scene: START[scene] + "-save-again" for scene in START}
+SAVE_AGAIN[LEG_SCENE] = "damper-bounce-landing-leg-save-again"
+SAVE_AGAIN[LIGHT_ROVER] = "damper-bounce-light-rover-eve-save-again"
 SCENE_OF = {save: scene for scene, save in SAVE_AGAIN.items()}
+SCENE_OF[wheels.TANK_START] = TANK
 FOLDERS = {HEAVY_ROVER: os.path.join(GROUP_FOLDER, "checking", HEAVY),
            BULLDOZER: os.path.join(GROUP_FOLDER, "checking", HEAVY),
            HINGE_ROVER: os.path.join(GROUP_FOLDER, "checking", HINGE),
            BY_HAND: os.path.join(GROUP_FOLDER, "checking", HINGE),
-           LEG_SCENE: os.path.join(GROUP_FOLDER, "non-regression", "stock", LEG)}
-# The bulldozer's blade needs KSP-Mod-Bulldozer, which needs Parallax: its save is made again on parallax-fix, last,
-# the others all on fix.
-STEPS = [HEAVY_ROVER, HINGE_ROVER, BY_HAND, LEG_SCENE, BULLDOZER]
+           LEG_SCENE: os.path.join(wheels.HERE, wheels.LEG_FOLDER),
+           LIGHT_ROVER: os.path.join(wheels.HERE, wheels.ROVER_FOLDER)}
+# The bulldozer's blade needs KSP-Mod-Bulldozer, which needs Parallax: its save is made again on parallax-fix, the
+# others all on fix.
+STEPS = [HEAVY_ROVER, HINGE_ROVER, BY_HAND, LEG_SCENE, BULLDOZER, LIGHT_ROVER]
 SAVE_AGAIN_INSTALLS = {BULLDOZER: "parallax-fix"}
+# The probe's craft, launched onto the runway.
+PROBE_CRAFT = os.path.join(GROUP_FOLDER, "checking", LIGHT_PROBE, "damper-bounce-light-probe.craft")
 
-PROVIDED = {GAME: [os.path.join(FOLDERS[scene], START[scene] + ".sfs.zip") for scene in STEPS]}
+PROVIDED = {GAME: [os.path.join(FOLDERS[scene], START[scene] + ".sfs.zip") for scene in STEPS]
+            + [wheels.save_zip(wheels.TANK_FOLDER, wheels.TANK_START)]}
+LIGHT = ("stock", "fix")
 SAVES = {HEAVY: {"stock": [SAVE_AGAIN[HEAVY_ROVER]], "fix": [SAVE_AGAIN[HEAVY_ROVER]],
                  "parallax-stock": [SAVE_AGAIN[BULLDOZER]], "parallax-fix": [SAVE_AGAIN[BULLDOZER]]},
          # The springs set by hand only matter without this mod, which bounds the damper whatever the setting.
          HINGE: {"stock": [SAVE_AGAIN[HINGE_ROVER], SAVE_AGAIN[BY_HAND]], "fix": [SAVE_AGAIN[HINGE_ROVER]]},
-         LEG: {"stock": [SAVE_AGAIN[LEG_SCENE]], "fix": [SAVE_AGAIN[LEG_SCENE]]}}
+         LEG: {"stock": [SAVE_AGAIN[LEG_SCENE]], "fix": [SAVE_AGAIN[LEG_SCENE]]},
+         LIGHT_PROBE: {i: [] for i in LIGHT},
+         LIGHT_ROVER: {i: [SAVE_AGAIN[LIGHT_ROVER]] for i in LIGHT},
+         TANK: {i: [wheels.TANK_START] for i in LIGHT}}
 
-GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME, crafts={LIGHT_PROBE: [PROBE_CRAFT]})
 
 # The craft of each save, as the game names them, and their parts.
 HEAVY_NAME, BULLDOZER_NAME = "SuspensionBounce Heavy Rover", "SuspensionBounce Bulldozer"
-HINGE_NAME, LANDER, KERBAL = "SuspensionBounce Hinge Rover", "SuspensionBounce Lander", "Bill Kerman"
+HINGE_NAME = "SuspensionBounce Hinge Rover"
 LANDED = {HEAVY_ROVER: [(HEAVY_NAME, "26")], BULLDOZER: [(BULLDOZER_NAME, "26")],
           HINGE_ROVER: [(HINGE_NAME, "63")], BY_HAND: [(HINGE_NAME, "63")],
-          LEG_SCENE: [(LANDER, "11"), (KERBAL, "1")]}
+          LEG_SCENE: wheels.LEG_LANDED, LIGHT_ROVER: wheels.ROVER_LANDED}
 # The KAL-1000 of the hinge rover, by persistent id (the same in both saves), and the indexes of its cycles: the
 # second state of the direction plays backwards, the first of play/pause plays (their labels are in the language of
 # the game).
 CONTROLLER = 709423325
 BACKWARDS, PLAYING = 1, 0
-# The landing leg Bill takes off the lander, by persistent id; the camera then, around Bill, and the point of the
-# window (1280 x 720, the settings of the tests) where he sets it down, on the ground in front of him.
-LANDING_LEG = 1627742187
-LEG_CAMERA = dict(distance=12, heading=17.19, pitch=20)
+# The landing leg Bill takes off the lander and the camera then (wheels.py); the point of the window (1280 x 720, the
+# settings of the tests) where he sets it down, on the ground in front of him.
+LANDING_LEG = wheels.LANDING_LEG
+LEG_CAMERA = wheels.LEG_CAMERA
 GROUND_POINT = (530, 450)
 
 # How long the vessel is sampled once it is let go: loaded (the rovers), lowered (the hinge rover), set down (the leg).
@@ -402,61 +427,15 @@ def check_parts(checks, row, title):
 # --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
 
 SAVED_CLAIM = "the save holds the craft of the save it started from, landed"
-# What this mod writes into a part: the setting of its suspension it predicted.
-# What Fixed Tuning writes into a save: the setting of each suspension, and who carries whom at each decoupler and port.
-TUNING = "ModuleSuspensionTuning"
-TUNING_MODULES = (TUNING, "ModuleSuspensionLink")
-
-
-def strip_tuning(path):
-    """Takes the modules of Fixed Tuning (TUNING_MODULES) out of every part of a save; returns how many it took
-    out."""
-    with open(path, encoding="utf-8", newline="") as f:
-        lines = f.read().splitlines(keepends=True)
-    kept, removed, i = [], 0, 0
-    while i < len(lines):
-        if (lines[i].strip() == "MODULE" and i + 2 < len(lines) and lines[i + 1].strip() == "{"
-                and lines[i + 2].strip() in ["name = " + m for m in TUNING_MODULES]):
-            depth, i = 0, i + 1
-            while i < len(lines):
-                text = lines[i].strip()
-                depth += (text == "{") - (text == "}")
-                i += 1
-                if depth == 0:
-                    break
-            removed += 1
-            continue
-        kept.append(lines[i])
-        i += 1
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write("".join(kept))
-    return removed
-
-
-def terrain_module():
-    """What _setup takes out of a save it made again (construction.run_save_again_main): what terrain.py takes out,
-    and the modules Fixed Tuning wrote into the wheels, the decouplers and the ports; a line of them left is
-    counted."""
-    terrain = construction.terrain_module()
-    return types.SimpleNamespace(
-        THIS_MOD_NODES=tuple(terrain.THIS_MOD_NODES) + tuple("name = " + m for m in TUNING_MODULES),
-        strip_this_mod=lambda path: terrain.strip_this_mod(path) + strip_tuning(path))
-
-
-def read_scene(page):
-    """The craft as loaded."""
-    ksptest.read("list_vessels", loaded=True)
-
-
-def extract_scene(loaded, page):
-    """The craft loaded."""
-    vessels = next((e["data"] for e in reversed(loaded) if e["source"] == "list_vessels"), [])
-    print(ksptest.table(["vessel", "situation"], [[v["name"], v["situation"]] for v in vessels]))
-
-
-def in_save(vessel, page):
-    """The landed craft."""
-    return vessel.get("sit") in ("LANDED", "PRELAUNCH")
+TUNING = wheels.TUNING
+strip_tuning = wheels.strip_tuning
+terrain_module = wheels.terrain_module
+read_scene = wheels.read_scene
+extract_scene = wheels.extract_scene
+in_save = wheels.in_save
+read_files = wheels.read_files
+extract_files = wheels.extract_files
+check_files = wheels.check_files
 
 
 def check_scene(checks, tables, page):
@@ -469,57 +448,3 @@ def check_scene(checks, tables, page):
 def saved_wanted(page):
     """The landed craft of the save."""
     return LANDED[page]
-
-
-def suspensions(path):
-    """The setting of every suspension of a save, by part persistent id: autoSpringDamper, springTweakable and
-    damperTweakable of its ModuleWheelSuspension."""
-    found, part, module, opened = {}, None, None, False
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            text = line.strip()
-            if text == "PART":
-                part, module = None, None
-            elif text == "MODULE":
-                module, opened = None, True
-            elif text.startswith("persistentId = ") and part is None:
-                part = text.split(" = ", 1)[1]
-            elif text.startswith("name = ") and opened:
-                module, opened = text.split(" = ", 1)[1], False
-            elif module == "ModuleWheelSuspension" and part is not None and " = " in text:
-                key, value = text.split(" = ", 1)
-                if key in ("autoSpringDamper", "springTweakable", "damperTweakable"):
-                    found.setdefault(part, {})[key] = value
-    return found
-
-
-def read_files(start, saved):
-    """The setting of every suspension, in both saves."""
-    return {"started from": suspensions(start), "saved again": suspensions(saved)}
-
-
-def extract_files(files, page):
-    """The setting of every suspension, in both saves."""
-    print("### The suspensions")
-    print()
-    rows = []
-    for which in ("started from", "saved again"):
-        for part, setting in sorted(((files or {}).get(which) or {}).items()):
-            rows.append([which, part, setting.get("autoSpringDamper", "none"), setting.get("springTweakable", "none"),
-                         setting.get("damperTweakable", "none")])
-    print(ksptest.table(["save", "part", "auto", "spring", "damper"], rows))
-
-
-def check_files(checks, tables, page):
-    """Every suspension keeps the setting of the save it started from: left to the game (auto) or set by hand, and
-    then its spring and damper; the game sets those of a suspension left to it again as it loads."""
-    rows = tables.get("The suspensions", [[]])[0]
-    by = {}
-    for r in rows:
-        auto = r["auto"]
-        by.setdefault(r["save"], {})[r["part"]] = (auto,) if auto == "True" else (auto, r["spring"], r["damper"])
-    before, after = by.get("started from", {}), by.get("saved again", {})
-    manual = sum(1 for s in before.values() if s[0] != "True")
-    checks.check("every suspension keeps its setting (%d set by hand)" % manual, bool(before) and before == after,
-                 detail="%d suspension(s); changed: %s" % (len(before), ", ".join(
-                     p for p in sorted(set(before) | set(after)) if before.get(p) != after.get(p)) or "none"))

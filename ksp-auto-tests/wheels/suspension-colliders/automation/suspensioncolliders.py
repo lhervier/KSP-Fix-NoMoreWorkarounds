@@ -40,8 +40,8 @@ import ksptest  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "construction"))
 import construction  # noqa: E402
 from construction import read_markdown, first  # noqa: E402
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "damper-bounce", "automation"))
-import damperbounce  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "common"))
+import wheels  # noqa: E402
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 GROUP_FOLDER = os.path.dirname(AUTOMATION)
@@ -260,12 +260,12 @@ def validate_main(description, page, validate):
 
 SAVED_COLUMNS = ("situation", "parts")
 SAVED_CLAIM = "the save holds the two wheels, each a craft alone, landed, as the save it started from"
-terrain_module = damperbounce.terrain_module
-read_scene = damperbounce.read_scene
-extract_scene = damperbounce.extract_scene
-read_files = damperbounce.read_files
-extract_files = damperbounce.extract_files
-check_files = damperbounce.check_files
+terrain_module = wheels.terrain_module
+read_scene = wheels.read_scene
+extract_scene = wheels.extract_scene
+read_files = wheels.read_files
+extract_files = wheels.extract_files
+check_files = wheels.check_files
 
 
 def in_save(vessel, page):

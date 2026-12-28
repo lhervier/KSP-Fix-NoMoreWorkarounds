@@ -5,7 +5,7 @@ no AI, no package to install. Set the install up first (_setup/setup.py once, th
 
     python run.py --install fix --log links-fix.log.gz > links-fix.txt
 
-It loads fixed-tuning-tank-graze (a probe with a leg, docked to a fuel tank), says in the window that the probe carries the
+It loads wheels-tank-graze (a probe with a leg, docked to a fuel tank), says in the window that the probe carries the
 tank, saves the game and loads it, and undocks; then integration-mun-crane (a crane on six wheels on the Mun, docked to the
 tanker it holds), and says that the crane carries the tanker. It reads the Suspensions window at each step, and what
 the ports keep.

@@ -12,8 +12,8 @@ it shows against a regression, a new version of KSP or of this mod.
 ## The protocol
 
 A lander on eight landing legs on the ground of Kerbin, Bill beside it: the save of [Damper Bounce, a landing leg put
-on the ground](../../damper-bounce/non-regression/stock/landing-leg.md),
-[`damper-bounce-landing-leg-save-again.sfs.zip`](../../../../ksp-auto-tests/wheels/damper-bounce/non-regression/stock/landing-leg/damper-bounce-landing-leg-save-again.sfs.zip):
+on the ground](../../damper-bounce/non-regression/stock/landing-leg.md), made again with this mod,
+[`fixed-tuning-landing-leg-save-again.sfs.zip`](../../../../ksp-auto-tests/wheels/fixed-tuning/saved-again/fixed-tuning-landing-leg-save-again.sfs.zip):
 unzip it into the folder of a sandbox game and load it from that game. Three times, the save loaded before each:
 
 1. Set the legs: all in automatic; or the seven others at 30 kN/m, set by the player; or that one alone.
@@ -45,7 +45,8 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 
 | Step | Folder | Script |
 |---|---|---|
-| The sandbox game `fixed-tuning`, and the saves put into it | `_setup` | `python setup.py --step 1` |
+| The sandbox game `fixed-tuning`, and the saves made without this mod put into it | `_setup` | `python setup.py --step 1` |
+| The lander's save saved again with this mod | `_setup` | `python setup.py --step 3` |
 | The install, with this mod | `eva-leg` | `python setup.py --install fix` |
 | The protocol | `eva-leg` | `python run.py --install fix --log eva-leg-fix.log.gz > eva-leg-fix.txt` |
 

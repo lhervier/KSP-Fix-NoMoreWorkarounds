@@ -195,7 +195,7 @@ suspensions share: [the wheels](docs/wheels/README.md).
 
 | Fix | The bug | |
 |---|---|---|
-| [Damper Bounce](docs/wheels/damper-bounce/README.md) | Heavy rovers on light wheels bounce off the ground: think of a rover on Eve. | [See it](docs/wheels/damper-bounce/imgs/bulldozer-stock-eve.gif) |
+| [Damper Bounce](docs/wheels/damper-bounce/README.md) | Dampers throw vessels off the ground: a light probe on the runway, a rover on Eve, light or heavy. | [See it](docs/wheels/damper-bounce/imgs/bulldozer-stock-eve.gif) |
 | [End-Stop Slide](docs/wheels/end-stop-slide/README.md) | A rover resting on its end-stops slides, sideways on flat ground and down a slope, brakes on. | [See it](docs/wheels/end-stop-slide/imgs/rover.gif) |
 | [Fixed Tuning](docs/wheels/fixed-tuning/README.md) | Suspensions throw light vessels off the ground, and push vessels up when something else carries them. | |
 | [Phantom Slide](docs/wheels/phantom-slide/README.md) | A heavy vessel of many parts, parked on its wheels with its brakes on, creeps slowly sideways. | [See it](docs/wheels/phantom-slide/imgs/crane-sliding.gif) |

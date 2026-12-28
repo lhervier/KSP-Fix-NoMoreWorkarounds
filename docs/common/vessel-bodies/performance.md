@@ -60,11 +60,11 @@ build, `damperLimit`, `kerbinCurve` (the spring below 1 g) and `bumpStopLoad`. T
 
 ## The scenarios
 
-Each loads a save, copied into a sandbox game, and waits 10 s before measuring. The crane's saves are in
-[`saves/`](../../../ksp-auto-tests/common/vessel-bodies/saves/), the others in the folder of the fix whose checked cases use them:
-[`SuspensionBounceRoverFlat`](../../../ksp-auto-tests/wheels/end-stop-slide/saves/SuspensionBounceRoverFlat.sfs) and
-[`SuspensionBounceEndStopsFlat`](../../../ksp-auto-tests/wheels/end-stop-slide/saves/SuspensionBounceEndStopsFlat.sfs) in End-Stop Slide,
-[`SuspensionBounceLightRoverEve`](../../../ksp-auto-tests/wheels/fixed-tuning/saves/SuspensionBounceLightRoverEve.sfs) in Fixed Tuning. The crane
+Each loads a save, copied into a sandbox game, and waits 10 s before measuring. The saves are all in
+[`saves/`](../../../ksp-auto-tests/common/vessel-bodies/saves/): the crane's,
+[`SuspensionBounceRoverFlat`](../../../ksp-auto-tests/common/vessel-bodies/saves/SuspensionBounceRoverFlat.sfs),
+[`SuspensionBounceEndStopsFlat`](../../../ksp-auto-tests/common/vessel-bodies/saves/SuspensionBounceEndStopsFlat.sfs) and
+[`SuspensionBounceLightRoverEve`](../../../ksp-auto-tests/common/vessel-bodies/saves/SuspensionBounceLightRoverEve.sfs). The crane
 on its end-stops is lowered onto them with the game's *Spring Strength* slider, which this mod hides unless
 `enabled = false` in the `FixedTuning` node. The table is that of the campaigns of the earlier build;
 [The current version](#the-current-version) says what its campaign does otherwise.

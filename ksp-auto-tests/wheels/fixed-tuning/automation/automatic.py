@@ -7,17 +7,17 @@ manual", "a leg put back in EVA construction", "a tall lander with its tanks ful
     reworked      the Two-Stage Lander launched, put in orbit of the Mun, Jool, the Sun and Eve, saved and loaded again;
                   then the game's Rover + Skycrane launched, its skycrane let go; then the same, its rover set by
                   hand in the VAB.
-    links         the probe docked to its tank of fixed-tuning-tank-graze, said to carry it, saved and loaded, undocked;
+    links         the probe docked to its tank of wheels-tank-graze, said to carry it, saved and loaded, undocked;
                   then the crane of integration-mun-crane, said to carry its tanker.
-    modes         the rover of fixed-tuning-rover-eve-save-again: automatic and manual in the part's window, levelled from
+    modes         the rover of fixed-tuning-light-rover-eve-save-again: automatic and manual in the part's window, levelled from
                   automatic, back to automatic, then its body in manual.
-    eva-leg       the lander of damper-bounce-landing-leg-save-again: a leg taken off and put back in EVA construction,
+    eva-leg       the lander of fixed-tuning-landing-leg-save-again: a leg taken off and put back in EVA construction,
                   three times.
     tall-lander   fixed-tuning-tall-lander.craft on the ground west of the space centre, full and nearly empty, in
                   automatic, set for Full, and with the game's springs.
-    broken-wheel  fixed-tuning-broken-wheel: the rover of fixed-tuning-rover-eve-save-again, one of its wheels broken,
+    broken-wheel  fixed-tuning-broken-wheel: the rover of fixed-tuning-light-rover-eve-save-again, one of its wheels broken,
                   loaded.
-    off-ground    the lander of damper-bounce-landing-leg-save-again, four of its eight legs off the ground: in
+    off-ground    the lander of fixed-tuning-landing-leg-save-again, four of its eight legs off the ground: in
                   automatic; in manual, those four unticked, set for its mass of now; saved and loaded again.
 
 They are played with this mod only: stock has nothing of it. Each reading is a "pieces" entry of the raw log: what
@@ -28,7 +28,7 @@ import os
 import threading
 
 import fixedtuning as ft
-from fixedtuning import ksptest, construction, damperbounce, first
+from fixedtuning import ksptest, construction, shared, first
 
 EDITOR, REWORKED, LINKS, MODES, EVA_LEG, TALL = "editor", "reworked", "links", "modes", "eva-leg", "tall-lander"
 BROKEN, OFF_GROUND = "broken-wheel", "off-ground"
@@ -50,7 +50,7 @@ HAND_SPRING, HAND_DAMPING = 77, 0.4
 PORTS = (3278789592, 4232552414)
 # The leg taken off the lander, and the spring given to a leg set by the player.
 LANDER_NAME = "SuspensionBounce Lander"
-LEG, SET_SPRING = damperbounce.LANDING_LEG, 30
+LEG, SET_SPRING = shared.LANDING_LEG, 30
 # Where Bill puts it back, in the window (1280 x 720, the settings of the tests), the camera at LEG_CAMERA: on the tank,
 # between two legs, high enough for its foot to clear the ground.
 TANK_POINT = (324, 280)
@@ -194,7 +194,7 @@ def read_said(label):
 
 def play_links(ksp, folder):
     ksptest.section("the probe docked to its tank")
-    ft.load(folder, ft.START[ft.TANK], rest=False)
+    ft.load(folder, ft.TANK_SAVE, rest=False)
     ksptest.wait(2)
     probe = read_pieces("docked")[0]
     read_said("docked")
@@ -206,8 +206,8 @@ def play_links(ksp, folder):
     ft.load(folder, "fixed-tuning-links-saved", rest=False)
     ksptest.wait(2)
     read_pieces("saved, loaded again")
-    ft.undock()
-    ft.retried("switch_vessel", vessel=ft.TANK_PROBE)
+    shared.undock()
+    shared.retried("switch_vessel", vessel=shared.TANK_PROBE)
     ksptest.wait(1.5)
     read_pieces("undocked")
     read_said("undocked")
@@ -232,7 +232,7 @@ def read_menu(label, part):
 
 def play_modes(ksp, folder):
     ksptest.section("on Eve")
-    ft.load(folder, ft.SAVE_AGAIN[ft.ROVER])
+    ft.load(folder, ft.ROVER_SAVE)
     rover = read_pieces("loaded")[0]
     wheel = ft.PAIRS[0][0]
     ksptest.call("part_menu", action="open", part=wheel)
@@ -293,7 +293,7 @@ def play_eva(ksp, folder):
                                  value=value)
         ksptest.wait(1.5)
         read_legs("before")
-        ksptest.call("set_camera", **damperbounce.LEG_CAMERA)
+        ksptest.call("set_camera", **shared.LEG_CAMERA)
         construction.open_tool("place")
         construction.select(LEG, tries=1)
         ksptest.call("mouse_move", x=TANK_POINT[0], y=TANK_POINT[1])
