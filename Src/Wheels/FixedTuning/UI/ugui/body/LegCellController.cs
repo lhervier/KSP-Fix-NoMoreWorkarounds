@@ -136,11 +136,16 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         /// <summary>The least height of the editor's band, as a fraction of the bar.</summary>
         private const float MinBand = 0.03f;
 
-        /// <summary>Green within the travel, amber past 75 % of it, red on the end-stop.</summary>
+        /// <summary>
+        /// Red where the flight warns (too stiff, too soft or on the end-stop: <see cref="SuspensionWatch"/>), amber as a
+        /// compression comes near either, green in between.
+        /// </summary>
         private static Color Shade(float compression)
         {
-            return compression >= Bar.EndStop ? SuspensionsPalette.EndStopColor
-                : compression > Bar.Warning ? SuspensionsPalette.WarningColor : SuspensionsPalette.FineColor;
+            return compression < SuspensionWatch.StiffBelow || compression > SuspensionWatch.SoftAbove
+                    ? SuspensionsPalette.EndStopColor
+                : compression < Bar.StiffWarning || compression > Bar.Warning ? SuspensionsPalette.WarningColor
+                : SuspensionsPalette.FineColor;
         }
 
         public ModuleSuspensionTuning Tuning => _tuning;
@@ -173,7 +178,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                         grey = true;
                         break;
                     case BarState.Broken:
-                        fill = SuspensionsPalette.FoldedColor;
+                        // No spring left: the leg stretched out, its whole bar, in red.
+                        fill = SuspensionsPalette.EndStopColor;
                         state = ModLocalization.GetString("suspensions_broken");
                         grey = true;
                         break;
@@ -194,14 +200,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 {
                     // The editor's band, from landing empty to landing full: a little height kept so a narrow band shows.
                     float high = Mathf.Max(bar.Fraction, Mathf.Min(bar.Low + MinBand, 1f));
-                    _gauge.SetBand(Mathf.Min(bar.Low, high - MinBand), high);
-                    _gauge.SetFillGradient(Shade(bar.Low), Shade(bar.Fraction));
+                    // What is left of the leg: the deepest compression at the bottom of the band.
+                    _gauge.SetBand(1f - high, 1f - Mathf.Min(bar.Low, high - MinBand));
+                    _gauge.SetFillGradient(Shade(bar.Fraction), Shade(bar.Low));
                 }
                 else
                 {
-                    _gauge.SetValue(bar.Fraction);
+                    // The whole bar is the leg stretched out, the fill what is left of it once pushed in.
+                    _gauge.SetValue(1f - bar.Fraction);
                     _gauge.SetFillColor(fill);
                 }
+                float target = TuningChoices.Compression > 0f ? TuningChoices.Compression : FixedTuning.Compression;
+                _gauge.SetMarker(1f - target);
                 _state.text = state;
                 _state.color = stateColor;
                 _percent.text = bar.State == BarState.NotSet || bar.State == BarState.InTheAir ||

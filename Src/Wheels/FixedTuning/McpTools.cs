@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui;
+using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 {
@@ -216,6 +217,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     { "carried", PieceChoices.IsCarried(piece) },
                     { "carriesParent", PieceChoices.IsCarryingParent(piece) },
                     { "auto", piece.HasSuspensions && PieceChoices.IsAuto(piece) },
+                    { "autoLine", AutoLine(piece) },
                     { "body", PieceChoices.BodyOf(piece).bodyName },
                     { "dampingRatio", PieceDamping(piece) },
                     { "meanLit", piece.HasSuspensions && PieceChoices.Holds(piece, MassKind.Mean) },
@@ -307,6 +309,24 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                 }
             }
             return answer;
+        }
+
+        /// <summary>
+        /// What the line of automatic shows, in any language: the mass it counts, the mass now, the body (internal
+        /// name); null when the piece is not in automatic.
+        /// </summary>
+        private static object AutoLine(Piece piece)
+        {
+            if (!piece.HasSuspensions || !PieceChoices.IsAuto(piece))
+            {
+                return null;
+            }
+            return new Dictionary<string, object>
+            {
+                { "mean", PieceBodyController.Mass(PieceLoads.RefMass(piece, MassKind.Mean)) },
+                { "now", PieceBodyController.Mass(PieceLoads.RefMass(piece, MassKind.Current)) },
+                { "body", PieceBodyController.AutoBody(piece).bodyName }
+            };
         }
 
         /// <summary>The damping ratio of the piece's ticked suspensions; null when they differ.</summary>

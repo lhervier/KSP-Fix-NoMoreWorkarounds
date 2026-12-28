@@ -4,7 +4,8 @@
     python validate.py out.md --install fix
 
 What it checks: each leg set for a quarter of the whole; the leg said apart set for its own tank, the others for the rest;
-the leg set by the player left as set; all of it kept by the craft file and by the launch; no part exploded. One PASS or FAIL per claim, exit code 0 when every
+the leg set by the player left as set; all of it kept by the craft file and by the launch; the line of automatic, which
+tells the mass it counts, the mass now and the body; no part exploded. One PASS or FAIL per claim, exit code 0 when every
 claim passes. A Features page checks what this mod adds: it is played with this mod only. Python 3 alone.
 """
 import os
@@ -17,6 +18,8 @@ import fixedtuning as ft  # noqa: E402
 # The mass each leg is set for, in t, halfway between empty and full: a quarter of the lander, with a crew of two; the leg
 # said apart, its own tank; the three others, a third of the rest. Within 3 %, a crew of none or one passes too.
 EACH, ALONE, THIRD = 2.178, 1.330, 2.460
+# The same, tanks full as the craft opens: what the line of automatic says of the mass now.
+EACH_FULL, ALONE_FULL = 2.853, 1.830
 
 
 def validate(checks, tables, fixed, install):
@@ -25,7 +28,12 @@ def validate(checks, tables, fixed, install):
     for leg in range(1, 5):
         r.check("loaded, leg %d: automatic, a quarter of the lander" % leg, hangar, "loaded", leg, mass=EACH, within=0.03,
                 mode="automatic", body="Kerbin", link="carries its parent")
+    r.line("loaded, leg 1: the line of automatic says the mass counted, the mass now, the body", hangar, "loaded", 1,
+           mean=EACH, now=EACH_FULL, body="Kerbin")
     r.check("leg 1 apart: set for its own tank", hangar, "leg 1 apart", 1, mass=ALONE, mode="automatic", link="apart")
+    r.line("leg 1 apart: its line says its own tank", hangar, "leg 1 apart", 1, mean=ALONE, now=ALONE_FULL,
+           body="Kerbin")
+    r.line("leg 2 set by the player: no line of automatic", hangar, "leg 2 set by the player", 2)
     for leg in (2, 3, 4):
         r.check("leg 1 apart, leg %d: a third of the rest" % leg, hangar, "leg 1 apart", leg, mass=THIRD, within=0.03, mode="automatic")
     for scene, step in ((hangar, "leg 2 set by the player"), (hangar, "saved, loaded again"), ("launched", "launched")):

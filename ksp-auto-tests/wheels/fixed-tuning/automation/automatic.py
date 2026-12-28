@@ -1,11 +1,12 @@
 """What the Features pages of automatic share: "in the hangar", "worked out again", "who carries whom", "automatic and
-manual", "a leg put back in EVA construction" and "a tall lander with its tanks full" (the folders editor, reworked, links, modes,
-eva-leg and tall-lander).
+manual", "a leg put back in EVA construction", "a tall lander with its tanks full" and "a broken wheel" (the folders editor,
+reworked, links, modes, eva-leg, tall-lander and broken-wheel).
 
     editor        the game's Two-Stage Lander in the VAB: four radial tanks with one leg each, held by decouplers to the
                   ascent stage they share. One is said apart, one set by the player; saved, loaded again, launched.
     reworked      the Two-Stage Lander launched, put in orbit of the Mun, Jool, the Sun and Eve, saved and loaded again;
-                  then the game's Rover + Skycrane launched, its crane let go.
+                  then the game's Rover + Skycrane launched, its skycrane let go; then the same, its rover set by
+                  hand in the VAB.
     links         the probe docked to its tank of fixed-tuning-tank-graze, said to carry it, saved and loaded, undocked;
                   then the crane of integration-mun-crane, said to carry its tanker.
     modes         the rover of fixed-tuning-rover-eve-save-again: automatic and manual in the part's window, levelled from
@@ -14,6 +15,8 @@ eva-leg and tall-lander).
                   three times.
     tall-lander   fixed-tuning-tall-lander.craft on the ground west of the space centre, full and nearly empty, in
                   automatic, set for Full, and with the game's springs.
+    broken-wheel  fixed-tuning-broken-wheel: the rover of fixed-tuning-rover-eve-save-again, one of its wheels broken,
+                  loaded.
 
 They are played with this mod only: stock has nothing of it. Each reading is a "pieces" entry of the raw log: what
 suspension_pieces_read answers, the Suspensions window as it shows the vessel. A piece is named here by its rank among
@@ -26,11 +29,18 @@ import fixedtuning as ft
 from fixedtuning import ksptest, construction, damperbounce, first
 
 EDITOR, REWORKED, LINKS, MODES, EVA_LEG, TALL = "editor", "reworked", "links", "modes", "eva-leg", "tall-lander"
+BROKEN = "broken-wheel"
+# The save the page broken-wheel loads: the rover on Eve, one wheel broken.
+BROKEN_SAVE = "fixed-tuning-broken-wheel"
 
 TUNING, LINK = "ModuleSuspensionTuning", "ModuleSuspensionLink"
 FIX = "com.github.lhervier.ksp.nmw.wheels.fixedtuning.FixedTuning"
 # The game's own craft, in Ships/VAB of the install.
 LANDER, SKYCRANE = "Two-Stage Lander.craft", "Rover + Skycrane.craft"
+# The throttle that lifts the skycrane of Rover + Skycrane once let go, not the whole craft (a quarter: measured).
+SKYCRANE_THROTTLE = 0.25
+# The craft saved with its rover set by hand.
+SKYCRANE_BY_HAND = "fixed-tuning-skycrane-by-hand"
 SAVED_CRAFT = "fixed-tuning-editor-saved"
 # The setting the player gives one leg, in the hangar.
 HAND_SPRING, HAND_DAMPING = 77, 0.4
@@ -138,16 +148,42 @@ def play_reworked(ksp, folder):
     ksptest.wait(3)
     read_pieces("saved, loaded again")
     ksptest.section("the skycrane dropped")
-    # Last: the crane left on the runway is loaded again with the next launch, falls through the ground and explodes.
     ksptest.call("go_to_scene", scene="SPACECENTER")
-    ksptest.read("launch_vessel", craft=craft_of_the_game(ksp, SKYCRANE), site="Runway")
+    drop_skycrane(craft_of_the_game(ksp, SKYCRANE), "Runway", "")
+    ksptest.section("the skycrane dropped, set by hand")
+    # The same craft, its rover put in manual in the VAB, as automatic set it: the drop must leave it alone. On the
+    # launch pad: the rover of the drop before still stands on the runway.
+    ksptest.call("go_to_scene", scene="SPACECENTER")
+    ksptest.call("open_facility", facility="VAB")
+    ksptest.wait(1)
+    load_craft(craft_of_the_game(ksp, SKYCRANE))
+    click(pieces()[0]["id"], "manual")
+    ksptest.wait(0.5)
+    read_pieces("set by hand in the VAB")
+    ksptest.call("call_method", type="EditorLogic", method="SetBackup")
+    ksptest.call("call_method", type="ShipConstruction", method="SaveShip", arguments=[SKYCRANE_BY_HAND])
+    path = os.path.join(ksp, "saves", folder, "Ships", "VAB", SKYCRANE_BY_HAND + ".craft")
+    drop_skycrane(path, "LaunchPad", "set by hand, ")
+    os.remove(path)
+
+
+def drop_skycrane(craft, site, label):
+    """Launches Rover + Skycrane at a site, and lets its skycrane go as a player does: its engines lit at a quarter of
+    their thrust, which does not lift the whole craft but lifts the skycrane alone, then the decoupler (fired with the
+    engines off, the skycrane stays lying on the rover); the rover braked, else it rolls away from the blast. Reads the
+    rover before and after; the skycrane, with no one to fly it, would fall somewhere and explode: taken away."""
+    ksptest.read("launch_vessel", craft=craft, site=site)
     ksptest.hide_diag_windows()
     ksptest.wait(4)
-    read_pieces("with the crane")
-    ksptest.call("call_method", type="ModuleDecouple", method="OnDecouple")
+    read_pieces(label + "with the skycrane")
+    ksptest.call("set_flight", throttle=SKYCRANE_THROTTLE, sas=True)
+    ksptest.call("stage")
+    ksptest.wait(2)
+    ksptest.call("stage")
+    ksptest.call("set_controls", brakes=True)
     ksptest.wait(4)
-    read_pieces("the crane let go")
-
+    read_pieces(label + "the skycrane let go")
+    ksptest.call("call_method", type="Vessel", method="Die", match="vesselType=Debris")
 
 def read_said(label):
     """What the two ports keep of who carries whom."""
@@ -316,8 +352,23 @@ def play_tall(ksp, folder):
     ksptest.call("set_member", type=FIX, member="Active", value=True)
 
 
+def read_wheels(label):
+    """Each suspension of the rover, as the window shows it, to the raw log: its bar's state, how it was set, its spring
+    and its compression."""
+    rover = pieces()[0]
+    ksptest.entry("wheels", {"label": label, "wheels": [
+        {"bar": s["bar"], "how": s["tunedHow"], "spring": s["spring"], "pct": s["barPct"]} for s in rover["suspensions"]]})
+
+
+def play_broken(ksp, folder):
+    ksptest.section("on Eve, a wheel broken")
+    ft.load(folder, BROKEN_SAVE)
+    read_pieces("loaded")
+    read_wheels("loaded")
+
+
 PLAY = {EDITOR: play_editor, REWORKED: play_reworked, LINKS: play_links, MODES: play_modes, EVA_LEG: play_eva,
-        TALL: play_tall}
+        TALL: play_tall, BROKEN: play_broken}
 
 
 def run_main(description, page):
@@ -333,6 +384,13 @@ def run_main(description, page):
 # --- Extracting --------------------------------------------------------------------------------------------------
 
 LINK_TEXT = {"Apart": "apart", "CarriesParent": "carries its parent", "OnParent": "on its parent"}
+
+
+def auto_line(piece):
+    """What the line of automatic shows of a piece, its body by its internal name: "-" in manual, or in a log made
+    before the line existed."""
+    line = piece.get("autoLine")
+    return "%s, %s now, %s" % (line["mean"], line["now"], line["body"]) if line else "-"
 
 
 def between(values, form):
@@ -354,14 +412,21 @@ def extract_main(page):
         print("## The suspensions\n")
         print(ksptest.table(
             ["scene", "step", "piece", "mode", "how", "body", "damping ratio", "link", "set for", "springs",
-             "compression"],
+             "compression", "line of automatic"],
             [[title, d["label"], n, "automatic" if p["auto"] else "manual",
               ", ".join(sorted({s["tunedHow"] or "none" for s in p["suspensions"]})), p["body"],
               "%.2f" % p["dampingRatio"] if p["dampingRatio"] is not None else "they differ",
               LINK_TEXT.get(p["link"], p["link"]), "%.3f t" % sum(s["tunedMass"] for s in p["suspensions"]),
               between([s["spring"] for s in p["suspensions"]], "%.1f") + " kN/m",
-              between([s["barPct"] for s in p["suspensions"]], "%.0f") + " %"]
+              between([s["barPct"] for s in p["suspensions"]], "%.0f") + " %", auto_line(p)]
              for title, d in rows("pieces") for n, p in enumerate(d["pieces"], 1)]))
+        print()
+    if rows("wheels"):
+        print("## The wheels\n")
+        print(ksptest.table(["scene", "step", "wheel", "bar", "how", "spring", "compression"],
+                            [[title, d["label"], n, w["bar"], w["how"] or "none", "%.1f kN/m" % w["spring"],
+                              "%.0f %%" % w["pct"]] for title, d in rows("wheels")
+                             for n, w in enumerate(d["wheels"], 1)]))
         print()
     if rows("said"):
         print("## The ports\n")
@@ -414,6 +479,20 @@ class Read:
             if (r["scene"], r["step"], r["piece"]) == (scene, step, str(piece)):
                 return r
         return None
+
+    def line(self, claim, scene, step, piece, mean=None, now=None, body=None, within=0.03):
+        """The line of automatic of a piece at a step: the mass it counts and the mass now in t, within a share of them
+        and the rounding to a tenth, and its body; "-" (in manual) when none is given."""
+        r = self.row(scene, step, piece)
+        got = r["line of automatic"] if r else None
+        if mean is None:
+            ok = got == "-"
+        else:
+            parts = got.split(", ") if got and got != "-" else []
+            ok = len(parts) == 3 and parts[2] == body and all(
+                v is not None and abs(v - wanted) <= within * wanted + 0.05
+                for v, wanted in ((first(parts[0]), mean), (first(parts[1]), now)))
+        self.checks.check(claim, ok, detail=got or "not read")
 
     def check(self, claim, scene, step, piece=1, mass=None, spring=None, within=0.02, **cells):
         """A piece at a step: the mass it is set for in t and its springs in kN/m, within a share of them; its other

@@ -39,6 +39,17 @@ The choice changes the setting, not the load: on the launch pad, that leg sinks 
 travel, for the ascent stage still bears on it. A leg set by the player is left alone, and **what the player said and
 set goes with the craft file**, and with the launch.
 
+**In *Auto*, the window says what each piece is set for**, under its choice of mode:
+
+| | the line of *Auto* |
+|---|---|
+| leg 1, as it opens | *Set for 2.2 t (halfway between empty and full), 2.9 t now, gravity of Kerbin* |
+| leg 1, apart | *Set for 1.3 t (halfway between empty and full), 1.8 t now, gravity of Kerbin* |
+| leg 2, set by hand | none: *Manual* shows the spring, the masses and the body instead |
+
+Its tanks full, a leg bears 1.3 times the mass it is set for, and sinks to 40 % of its travel where the window's target
+is 33 %: the line tells why.
+
 ## Played by a script
 
 The protocol is played by scripts, through KSP-Util-MCPServer: no AI, nothing but Python 3 and the command line of
@@ -57,7 +68,7 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 session, `extract.py` writes the tables the figures above come from, and `validate.py --install fix` checks what this
 page says of them, one PASS or FAIL per claim: this mod running, no part exploded; each leg set for a quarter of the
 lander; leg 1 apart, set for its own tank, the others for a third of the rest; leg 2 as the player set it; all of it
-found again in the craft opened again, and launched. Each script tells how to run it.
+found again in the craft opened again, and launched; the line of *Auto*, its masses and its body, and none in *Manual*. Each script tells how to run it.
 
 The raw log and the `KSP.log` of the run on this page, in
 [`ksp-auto-tests/wheels/fixed-tuning/features/editor/`](../../../../ksp-auto-tests/wheels/fixed-tuning/features/editor/):

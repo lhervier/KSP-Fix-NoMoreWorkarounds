@@ -6,8 +6,9 @@ no AI, no package to install. Set the install up first (_setup/setup.py once, th
     python run.py --install fix --log reworked-fix.log.gz > reworked-fix.txt
 
 It launches the game's Two-Stage Lander and puts it in orbit of the Mun, Jool, the Sun and Eve; it alters a spring there,
-saves the game and loads it again. Then it launches the game's Rover + Skycrane onto the runway, and has its decoupler let
-the crane go. It reads the Suspensions window at each step.
+saves the game and loads it again. Then it launches the game's Rover + Skycrane onto the runway and lets its skycrane go,
+its engines lit; then the same craft, its rover put in manual in the VAB, onto the launch pad. It reads the Suspensions
+window at each step.
 
 It starts KSP from KSPDIR when none answers, and quits it at the end unless --keep-running is given. Its output is the
 raw log of ksptest.py: one section per scene, one JSON entry per reading. extract.py reads it with the KSP.log of the

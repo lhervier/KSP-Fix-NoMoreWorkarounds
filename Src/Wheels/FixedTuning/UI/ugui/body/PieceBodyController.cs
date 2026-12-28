@@ -430,14 +430,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         }
 
         /// <summary>The body automatic set the piece for: the one its suspensions keep, else the window's.</summary>
-        private static CelestialBody AutoBody(Piece piece)
+        internal static CelestialBody AutoBody(Piece piece)
         {
             ModuleSuspensionTuning tuned = piece.Suspensions.Find(t => t.IsAuto && t.tunedBody != "");
             CelestialBody body = tuned != null ? FlightGlobals.Bodies.Find(b => b.bodyName == tuned.tunedBody) : null;
             return body ?? PieceChoices.BodyOf(piece);
         }
 
-        private static string Mass(double mass)
+        internal static string Mass(double mass)
         {
             return mass.ToString("0.0", CultureInfo.InvariantCulture) + " t";
         }

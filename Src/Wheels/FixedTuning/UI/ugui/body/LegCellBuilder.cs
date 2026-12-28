@@ -76,7 +76,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             GaugeController gauge = new GaugeBuilder()
                 .WithParent(faded.transform)
                 .WithSize(SuspensionsPalette.GaugeLength, SuspensionsPalette.GaugeThickness)
-                .WithMarker(SuspensionsPalette.Target)
+                // The whole bar is the leg stretched out, the fill what is left of it: the target, from the bottom.
+                .WithMarker(1f - SuspensionsPalette.Target)
                 .Build();
             TextMeshProUGUI percent = Label(faded.transform, "Percent", SuspensionsPalette.PercentFontSize,
                 SuspensionsPalette.PercentColor, 14f);

@@ -89,7 +89,8 @@ CRAFT_FILE = os.path.join(FOLDERS[PROBE], "fixed-tuning-probe.craft")
 # The Features pages of automatic, which automatic.py plays: the save each loads, if any, two of them other groups', and
 # the craft of one; the others launch craft of the game.
 AUTOMATIC = {"editor": [], "reworked": [], "links": [START[TANK], "integration-mun-crane"], "modes": [SAVE_AGAIN[ROVER]],
-             "eva-leg": ["damper-bounce-landing-leg-save-again"], "tall-lander": []}
+             "eva-leg": ["damper-bounce-landing-leg-save-again"], "tall-lander": [],
+             "broken-wheel": ["fixed-tuning-broken-wheel"]}
 FEATURES_FOLDER = os.path.join(GROUP_FOLDER, "features")
 TALL_CRAFT = os.path.join(FEATURES_FOLDER, "tall-lander", "fixed-tuning-tall-lander.craft")
 TESTS = os.path.dirname(os.path.dirname(GROUP_FOLDER))
@@ -98,8 +99,11 @@ OTHERS_SAVES = [
     os.path.join(TESTS, "wheels", "damper-bounce", "non-regression", "stock", "landing-leg",
                  "damper-bounce-landing-leg-save-again.sfs.zip")]
 
+# The rover's save made again, one of its wheels then broken and the game saved: made once, with this mod.
+BROKEN_SAVE = os.path.join(FEATURES_FOLDER, "broken-wheel", "fixed-tuning-broken-wheel.sfs.zip")
+
 PROVIDED = {GAME: [os.path.join(FOLDERS[scene], START[scene] + ".sfs.zip") for scene in (ROVER, TANK, PLANE)]
-            + OTHERS_SAVES}
+            + OTHERS_SAVES + [BROKEN_SAVE]}
 BOTH = ("stock", "fix")
 LEVEL, WARNINGS, RAMP, BY_HAND = "level", "warnings", "ramp", "by-hand"
 FEATURES = (LEVEL, WARNINGS, RAMP, BY_HAND)

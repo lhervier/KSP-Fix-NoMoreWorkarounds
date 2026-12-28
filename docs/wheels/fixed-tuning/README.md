@@ -151,6 +151,7 @@ regression, a new version of KSP or of this mod, shows at once.
 - **[A leg put back in EVA construction](features/eva-leg.md)**: set as the legs around it, or left as the player set
   it.
 - **[A tall lander with its tanks full](features/tall-lander.md)**: it leans in automatic, *Full* stands it up again.
+- **[A broken wheel](features/broken-wheel.md)**: shown broken, its setting and the others' left as they were.
 
 The window's tools and the warnings, all on the light rover of
 [a light rover on Eve](checking/rover-eve.md), made again with this mod:
@@ -219,11 +220,14 @@ For each piece:
 - **Auto** or **Manual**, for all its suspensions. In *Auto*, only the bars, *Level on the ground*, who carries whom and
   what automatic set the piece for (its mass halfway between empty and full, its mass now, the body) are shown; the rest of this list, the spring, the body, the damping ratio and the ticks, comes with *Manual*.
 - **One bar per suspension**, with a tick that chooses which ones the buttons set (*All* and *None* tick or untick them
-  all; in the editor, a tick follows the symmetry). In the editor, the bar is a band: how far the leg would sink with
-  its piece landing empty (bottom) and full (top), with what it carries, on the body it is set for (the home body in
-  *Auto*); *END-STOP* when full it would bottom out. In flight, it is the compression measured: amber past three
-  quarters of the travel, red on the end-stop, grey in the air; a folded leg shows, in grey and without a warning, what
-  the editor predicts. The gear under a bar opens its part's window.
+  all; in the editor, a tick follows the symmetry). The whole bar is the leg stretched out, filled from the bottom with
+  what is left of it once pushed in, the figure under it the compression, a line at the target. In the editor, the fill
+  is a band: how far the leg would sink with its piece landing empty and full, with what it carries, on the body it is
+  set for (the home body in *Auto*); *END-STOP* when full it would bottom out. In flight, it is the compression
+  measured. Red where the flight warns: under 15 % of the travel (too stiff) or past 90 % (too soft, near or on the
+  end-stop); amber as it comes near either, under 20 % or past 75 %; green in between; full and grey in the air, the leg
+  stretched out; full and red when the wheel is broken, no spring left. A folded leg shows, in grey and without a
+  warning, what the editor predicts. The gear under a bar opens its part's window.
 - **Dry**, **Mean**, **Current** and **Full** set the ticked suspensions for the piece's mass with its tanks empty,
   halfway to full, as they are now, or full (whatever they hold now), shared equally among its suspensions, without the
   centre of mass, so that they sink to the compression aimed at. A button stays lit while the ticked suspensions hold

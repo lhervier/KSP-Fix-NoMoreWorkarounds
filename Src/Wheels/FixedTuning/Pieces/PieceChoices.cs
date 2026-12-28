@@ -575,17 +575,22 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
     internal struct Bar
     {
         public BarState State;
-        /// <summary>The top of the bar's fill, from 0 to 1: the compression, or full in the editor's band.</summary>
+        /// <summary>The compression, from 0 to 1, the bar filled with what is left of the leg; landing full in the
+        /// editor's band.</summary>
         public float Fraction;
-        /// <summary>The bottom of the fill: 0, or the compression landing empty in the editor's band.</summary>
+        /// <summary>Where the fill starts: 0, or the compression landing empty in the editor's band.</summary>
         public float Low;
         /// <summary>A folded leg never set: nothing to predict, no figure to show.</summary>
         public bool Unset;
 
         /// <summary>The compression at which a suspension is on its end-stop.</summary>
         public const float EndStop = 0.98f;
-        /// <summary>The compression past which a suspension is close to its end-stop.</summary>
+        /// <summary>The compression past which a suspension is close to being too soft (<see
+        /// cref="SuspensionWatch.SoftAbove"/>).</summary>
         public const float Warning = 0.75f;
+        /// <summary>The compression under which a suspension is close to being too stiff (<see
+        /// cref="SuspensionWatch.StiffBelow"/>).</summary>
+        public const float StiffWarning = 0.2f;
 
         /// <summary>Whether the bar warns of the end-stop: never for a folded leg.</summary>
         public bool OnEndStop => (State == BarState.Measured || State == BarState.Predicted) && Fraction >= EndStop;
