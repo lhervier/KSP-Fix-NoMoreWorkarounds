@@ -4,7 +4,7 @@
     python validate.py out.md --install fix
 
 What it checks: the sliders of the part's window shown in manual only; manual keeping the spring, for the wheel and its symmetry
-counterpart; the levelling from automatic leaving the rover in manual, levelled; automatic giving its springs back; in
+counterpart; the levelling leaving the rover in manual, levelled; automatic giving its springs back; in
 manual, the springs left alone, the body following the vessel but not once chosen; automatic set for where it is. One PASS or FAIL per claim, exit code 0 when every
 claim passes. A Features page checks what this mod adds: it is played with this mod only. Python 3 alone.
 """
@@ -32,9 +32,9 @@ def validate(checks, tables, fixed, install):
             spring=ON_EVE, how="auto, mean")
     r.check("back in automatic", eve, "and back in automatic", spring=ON_EVE, mode="automatic", how="auto")
     status = tables.get("The levelling", [[{}]])[0][0].get("status", "not read")
-    checks.check("levelled from automatic", status.startswith("done: Levelled"), detail=status)
-    r.check("levelled: in manual", eve, "levelled from automatic", mode="manual", how="level")
-    r.sinks("levelled", eve, "levelled from automatic", 28, 38)
+    checks.check("levelled", status.startswith("done: Levelled"), detail=status)
+    r.check("levelled: in manual", eve, "levelled", mode="manual", how="level")
+    r.sinks("levelled", eve, "levelled", 28, 38)
     r.check("automatic again: its springs back", eve, "automatic again", spring=ON_EVE, mode="automatic", how="auto")
     away = "the body of a rover in manual"
     r.check("in manual: the springs as they were", away, "in manual", spring=ON_EVE, mode="manual", body="Eve")

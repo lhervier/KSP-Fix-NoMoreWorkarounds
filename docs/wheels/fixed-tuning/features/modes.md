@@ -17,7 +17,8 @@ again with this mod,
 unzip it into the folder of a sandbox game and load it from that game.
 
 1. Load the save. In the window of a wheel, click *Suspension: Auto*, then *Suspension: Manual*.
-2. In the Suspensions window, press *Level on the ground*, and wait until it is over; then *Auto*.
+2. In the Suspensions window, press *Manual*, then *Level on the ground*, which only *Manual* shows, and wait until it
+   is over; then *Auto*.
 3. Press *Manual*, and put the rover in orbit of the Mun (*Set Orbit*, in the debug menu).
 4. Choose *Gravity of* Duna, and put the rover in orbit of Kerbin; then press *Auto*.
 
@@ -28,7 +29,7 @@ unzip it into the folder of a sandbox game and load it from that game.
 | on Eve, as it loads | *Auto* | Eve | 29.5 kN/m |
 | a wheel put in manual | two wheels in manual, two in automatic | Eve | 29.5 kN/m |
 | and back in automatic | *Auto* | Eve | 29.5 kN/m |
-| levelled from automatic | *Manual* | Eve | 29.5 kN/m, in one pass |
+| levelled | *Manual* | Eve | 29.5 kN/m, in one pass |
 | back in *Auto* | *Auto* | Eve | 29.5 kN/m |
 | *Manual*, then around the Mun | *Manual* | the Mun | 29.5 kN/m |
 | Duna chosen, then around Kerbin | *Manual* | Duna | 29.5 kN/m |
@@ -61,7 +62,7 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 `run.py` prints a raw log: a section per scene, one line per reading of the game. From it and the `KSP.log` of the
 session, `extract.py` writes the tables the figures above come from, and `validate.py --install fix` checks what this
 page says of them, one PASS or FAIL per claim: this mod running, no part exploded; the two sliders shown in the part's
-window in manual only; one pair in manual, the other in automatic, no spring changed; levelled from automatic, in
+window in manual only; one pair in manual, the other in automatic, no spring changed; levelled, in
 manual, its wheels between 28 and 38 % of their travel; the springs of automatic back; in manual, the body following
 to the Mun, Duna staying, the springs unchanged; in automatic, set for Kerbin at Kerbin. Each script tells how to run
 it.

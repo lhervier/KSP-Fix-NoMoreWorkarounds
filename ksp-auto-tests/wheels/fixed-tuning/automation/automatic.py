@@ -1,6 +1,7 @@
 """What the Features pages of automatic share: "in the hangar", "worked out again", "who carries whom", "automatic and
 manual", "a leg put back in EVA construction", "a tall lander with its tanks full", "a broken wheel" and "legs off the ground"
-(the folders editor, reworked, links, modes, eva-leg, tall-lander, broken-wheel and off-ground).
+(the folders editor, reworked, links, modes, eva-leg, tall-lander, broken-wheel and off-ground); and that of a truck
+whose load is moved, then levelled on the ground (moved-load).
 
     editor        the game's Two-Stage Lander in the VAB: four radial tanks with one leg each, held by decouplers to the
                   ascent stage they share. One is said apart, one set by the player; saved, loaded again, launched.
@@ -9,8 +10,8 @@ manual", "a leg put back in EVA construction", "a tall lander with its tanks ful
                   hand in the VAB.
     links         the probe docked to its tank of wheels-tank-graze, said to carry it, saved and loaded, undocked;
                   then the crane of integration-mun-crane, said to carry its tanker.
-    modes         the rover of fixed-tuning-light-rover-eve-save-again: automatic and manual in the part's window, levelled from
-                  automatic, back to automatic, then its body in manual.
+    modes         the rover of fixed-tuning-light-rover-eve-save-again: automatic and manual in the part's window, levelled in
+                  manual, back to automatic, then its body in manual.
     eva-leg       the lander of fixed-tuning-landing-leg-save-again: a leg taken off and put back in EVA construction,
                   three times.
     tall-lander   fixed-tuning-tall-lander.craft on the ground west of the space centre, full and nearly empty, in
@@ -19,11 +20,14 @@ manual", "a leg put back in EVA construction", "a tall lander with its tanks ful
                   loaded.
     off-ground    the lander of fixed-tuning-landing-leg-save-again, four of its eight legs off the ground: in
                   automatic; in manual, those four unticked, set for its mass of now; saved and loaded again.
+    moved-load    fixed-tuning-moved-load.craft, a truck with two ore tanks on its deck, on the flat grass south of the
+                  runway: its ore moved to the rear tank, then to the front one, levelled each time.
 
 They are played with this mod only: stock has nothing of it. Each reading is a "pieces" entry of the raw log: what
 suspension_pieces_read answers, the Suspensions window as it shows the vessel. A piece is named here by its rank among
 those with suspensions, which the window lists from the root part. Python 3 alone.
 """
+import math
 import os
 import threading
 
@@ -31,7 +35,7 @@ import fixedtuning as ft
 from fixedtuning import ksptest, construction, shared, first
 
 EDITOR, REWORKED, LINKS, MODES, EVA_LEG, TALL = "editor", "reworked", "links", "modes", "eva-leg", "tall-lander"
-BROKEN, OFF_GROUND = "broken-wheel", "off-ground"
+BROKEN, OFF_GROUND, MOVED_LOAD = "broken-wheel", "off-ground", "moved-load"
 # The save the page broken-wheel loads: the rover on Eve, one wheel broken.
 BROKEN_SAVE = "fixed-tuning-broken-wheel"
 
@@ -63,6 +67,12 @@ TALL_STATES = [("full tanks, automatic", True, 1, False), ("full tanks, set for 
                ("5 % of fuel, the game's springs", False, 0.05, False)]
 # How long the lander is left to settle, lowered onto the ground: with the game's springs it goes on moving for longer.
 STAND_SECONDS = 22
+# The truck: its ore tanks and its wheels from front to rear, the three panels of its deck. The grass south of the
+# runway, level there (its slope reads 0).
+FRONT_TANK, REAR_TANK = 89009, 89010
+FRONT_WHEELS, REAR_WHEELS = (89011, 89012), (89013, 89014)
+DECK = (89005, 89006, 89007)
+GRASS = dict(latitude=-0.2, longitude=-74.62)
 
 
 # --- Playing -----------------------------------------------------------------------------------------------------
@@ -232,6 +242,8 @@ def read_menu(label, part):
 
 def play_modes(ksp, folder):
     ksptest.section("on Eve")
+    # Without the focus, the game's window does not refresh a part's window: it would read one step late.
+    ksptest.call("set_focus_lock", ignore=True)
     ft.load(folder, ft.ROVER_SAVE)
     rover = read_pieces("loaded")[0]
     wheel = ft.PAIRS[0][0]
@@ -244,10 +256,12 @@ def play_modes(ksp, folder):
         read_menu(label, wheel)
         read_pieces(label)
     ksptest.call("part_menu", action="close")
+    # In automatic, the window does not show Level on the ground.
+    click(rover["id"], "manual")
     click(rover["id"], "level")
     ft.wait_level()
     ksptest.wait(2)
-    read_pieces("levelled from automatic")
+    read_pieces("levelled")
     click(rover["id"], "auto")
     ksptest.wait(3)
     read_pieces("automatic again")
@@ -397,9 +411,89 @@ def play_off_ground(ksp, folder):
     read_wheels("loaded again")
 
 
+def ore():
+    """The ore each open window of the truck's tanks shows, by tank."""
+    found = ksptest.call("read_part_menus")
+    windows = found if isinstance(found, list) else found["windows"]
+    return {int(w["part"]): i["amount"] for w in windows for i in w["items"]
+            if i["kind"] == "resource" and i["resource"] == "Ore"}
+
+
+def move_ore(source, target, most=90):
+    """Moves all the ore from a tank to the other as a player does: both windows open, In pressed on the target."""
+    ksptest.call("part_menu", action="open", part=source)
+    ksptest.call("part_menu", action="pin", part=source)
+    ksptest.call("part_menu", action="open", part=target)
+    ksptest.wait(1)
+    ksptest.call("press_part_button", part=target, resource="Ore", transfer="in")
+    for _ in range(most):
+        ksptest.wait(1)
+        if ore()[source] < 0.01:
+            break
+    else:
+        raise SystemExit("the ore is not all moved after %d s" % most)
+    ksptest.call("part_menu", action="unpin", part=source)
+    ksptest.call("part_menu", action="close")
+
+
+def tilt(up, vertical):
+    """The angle between two directions, in degrees."""
+    dot = sum(up[k] * vertical[k] for k in "xyz")
+    lengths = math.sqrt(sum(v * v for v in up.values()) * sum(v * v for v in vertical.values()))
+    return math.degrees(math.acos(max(-1.0, min(1.0, dot / lengths))))
+
+
+def read_truck(label):
+    """The truck once at rest: its navball, how far each panel of its deck is from the horizontal, the ore in its tanks,
+    and its wheels."""
+    ksptest.wait_for_rest(speed=0.005, hold=2, least=3, most=60)
+    rover = read_pieces(label)[0]
+    vessel = ksptest.call("get_state")["vessel"]
+    deck = []
+    for panel in DECK:
+        read = ksptest.call("get_member", type="Part", match="persistentId=%d" % panel,
+                            members=["transform.up", "vessel.upAxis"])["values"]
+        deck.append(tilt(read["transform.up"], read["vessel.upAxis"]))
+    tanks = [ksptest.call("get_member", type="Part", match="persistentId=%d" % tank,
+                          members=["Resources.0.amount"])["values"]["Resources.0.amount"]
+             for tank in (FRONT_TANK, REAR_TANK)]
+    by_id = {int(s["partId"]): {"pct": s["barPct"], "spring": s["spring"]} for s in rover["suspensions"]}
+    ksptest.entry("truck", {"label": label, "pitch": vessel["pitch"], "roll": vessel["roll"], "deck": deck, "ore": tanks,
+                            "front": [by_id[w] for w in FRONT_WHEELS], "rear": [by_id[w] for w in REAR_WHEELS]})
+
+
+def level_truck(piece, label):
+    click(piece, "level")
+    ft.wait_level()
+    read_truck(label)
+
+
+def play_moved_load(ksp, folder):
+    """The truck launched and put down on the flat grass, its ore moved to the rear, then to the front."""
+    ksptest.section("a truck on flat ground")
+    ksptest.call("set_focus_lock", ignore=True)
+    ksptest.read("launch_vessel", craft="VAB/" + os.path.basename(ft.MOVED_LOAD_CRAFT), site="Runway")
+    ksptest.hide_diag_windows()
+    ksptest.call("set_controls", brakes=True)
+    ksptest.call("set_position", heading=90, pitch=0, roll=0, **GRASS)
+    ksptest.read("get_terrain", spacing=5, **GRASS)
+    truck = pieces()[0]["id"]
+    read_truck("half the ore in each tank, automatic")
+    move_ore(FRONT_TANK, REAR_TANK)
+    read_truck("all the ore at the rear, automatic")
+    click(truck, "manual")
+    click(truck, "current")
+    read_truck("set for Current")
+    level_truck(truck, "levelled")
+    move_ore(REAR_TANK, FRONT_TANK)
+    read_truck("all the ore at the front, the same springs")
+    level_truck(truck, "levelled again")
+    ksptest.call("set_focus_lock", ignore=False)
+
+
 PLAY = {EDITOR: play_editor, REWORKED: play_reworked, LINKS: play_links, MODES: play_modes, EVA_LEG: play_eva,
         TALL: play_tall, BROKEN: play_broken,
-        OFF_GROUND: play_off_ground}
+        OFF_GROUND: play_off_ground, MOVED_LOAD: play_moved_load}
 
 
 def run_main(description, page):
@@ -474,6 +568,20 @@ def extract_main(page):
     if rows("levelling"):
         print("## The levelling\n")
         print(ksptest.table(["status"], [[d["status"]] for _, d in rows("levelling")]))
+        print()
+    if rows("truck"):
+        print("## The ground\n")
+        print(ksptest.table(["slope"], [["%.2f°" % d["slope"]] for _, d in rows("get_terrain")]))
+        print()
+        print("## The truck\n")
+        print(ksptest.table(
+            ["step", "ore, front and rear", "pitch", "roll", "deck off the horizontal", "front wheels", "rear wheels",
+             "front springs", "rear springs"],
+            [[d["label"], "%.0f and %.0f" % tuple(abs(o) for o in d["ore"]), "%.1f°" % d["pitch"], "%.1f°" % d["roll"],
+              between(d["deck"], "%.1f") + "°"]
+             + [between([w["pct"] for w in d[axle]], "%.0f") + " %" for axle in ("front", "rear")]
+             + [between([w["spring"] for w in d[axle]], "%.0f") + " kN/m" for axle in ("front", "rear")]
+             for _, d in rows("truck")]))
         print()
     if rows("legs"):
         print("## The legs\n")

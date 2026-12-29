@@ -88,6 +88,9 @@ Those of automatic, and what each starts from:
   [`features/broken-wheel/`](features/broken-wheel), with its save, made once with this mod from the light rover's
   save made again, one wheel broken,
   [`fixed-tuning-broken-wheel.sfs.zip`](features/broken-wheel/fixed-tuning-broken-wheel.sfs.zip);
+- [A truck whose load is moved](../../../docs/wheels/fixed-tuning/features/moved-load.md):
+  [`features/moved-load/`](features/moved-load), with its craft, made for it,
+  [`fixed-tuning-moved-load.craft`](features/moved-load/fixed-tuning-moved-load.craft);
 - [Legs off the ground](../../../docs/wheels/fixed-tuning/features/off-ground.md):
   [`features/off-ground/`](features/off-ground); the lander's save made again, in [`saved-again/`](saved-again).
 

@@ -15,9 +15,9 @@ using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles;
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 {
     /// <summary>
-    /// The body of a piece with suspensions: automatic or manual (and Level in flight), and a cell per suspension. In
-    /// manual, between them, the spring's frame (its slider, the masses it can be set for, on which body), the damping
-    /// ratio, how many suspensions are ticked with All and None; and under them, how they stand in symmetry.
+    /// The body of a piece with suspensions: automatic or manual, and a cell per suspension. In manual, between them, the
+    /// spring's frame (its slider, the masses it can be set for, Level in flight, on which body), the damping ratio, how
+    /// many suspensions are ticked with All and None; and under them, how they stand in symmetry.
     /// </summary>
     internal class PieceBodyBuilder : IUGUIBuilder<PieceBodyController>
     {
@@ -49,7 +49,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
 
-            // Automatic or manual, and Level.
+            // Automatic or manual.
             Transform modeRow = Row(go.transform, "Mode");
             SegmentedController mode = new SegmentedBuilder()
                 .WithObjectName("Mode")
@@ -59,13 +59,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 .WithOption(PieceBodyController.Manual, ModLocalization.GetString("suspensions_manual"),
                     ModLocalization.GetString("suspensions_manualTip"))
                 .Build();
-            ButtonController level = null;
-            if (HighLogic.LoadedSceneIsFlight)
-            {
-                level = TextButton(modeRow, "Level", SuspensionsPalette.ButtonHeight, 11);
-                level.SetLabel(ModLocalization.GetString("suspensions_level"));
-                Tooltips.Attach(level.gameObject, ModLocalization.GetString("suspensions_levelTip"));
-            }
             TextMeshProUGUI carries = Label(modeRow, ModLocalization.GetString("suspensions_withWhatItCarries"),
                 SuspensionsPalette.SmallFontSize, SuspensionsPalette.SmallColor, -1f);
 
@@ -74,7 +67,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             TextMeshProUGUI autoSetFor = Label(autoRow, "", SuspensionsPalette.SmallFontSize,
                 SuspensionsPalette.SmallColor, -1f);
 
-            // Spring, in a frame: slider and value; the masses it can be set for; the body.
+            // Spring, in a frame: slider and value; the masses it can be set for; Level, in flight; the body.
             Transform spring = Frame(go.transform, "Spring");
             Transform springRow = Row(spring, "Slider");
             Label(springRow, ModLocalization.GetString("suspensions_spring"), SuspensionsPalette.LabelFontSize,
@@ -94,6 +87,15 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             ButtonController mean = MassButton(setRow, "Mean", "suspensions_meanTip");
             ButtonController current = MassButton(setRow, "Current", "suspensions_currentTip");
             ButtonController full = MassButton(setRow, "Full", "suspensions_fullTip");
+            ButtonController level = null;
+            if (HighLogic.LoadedSceneIsFlight)
+            {
+                // A row of its own: the four masses fill theirs.
+                Transform levelRow = Row(spring, "LevelRow");
+                level = TextButton(levelRow, "Level", SuspensionsPalette.ButtonHeight, 11);
+                level.SetLabel(ModLocalization.GetString("suspensions_level"));
+                Tooltips.Attach(level.gameObject, ModLocalization.GetString("suspensions_levelTip"));
+            }
             Transform bodyRow = Row(spring, "Body");
             Label(bodyRow, ModLocalization.GetString("suspensions_gravityOf"), SuspensionsPalette.LabelFontSize,
                 SuspensionsPalette.LabelColor, -1f);

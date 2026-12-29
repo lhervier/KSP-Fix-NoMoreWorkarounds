@@ -130,6 +130,8 @@ regression, a new version of KSP or of this mod, shows at once.
   it.
 - **[A tall lander with its tanks full](features/tall-lander.md)**: it leans in automatic, *Full* stands it up again.
 - **[A broken wheel](features/broken-wheel.md)**: shown broken, its setting and the others' left as they were.
+- **[A truck whose load is moved](features/moved-load.md)**: all its ore moved to one end of its deck, it tilts, and
+  *Current* changes nothing; *Level on the ground* brings the deck back to the horizontal.
 - **[Legs off the ground](features/off-ground.md)**: automatic shares the lander among all its legs; in *Manual*, the legs
   off the ground unticked, *Current* brings the others back to the target; the save keeps the ticks.
 
@@ -204,9 +206,9 @@ when it, a piece under it or its parent has suspensions.
 
 For each piece:
 
-- **Auto** or **Manual**, for all its suspensions. In *Auto*, only the bars, *Level on the ground*, who carries whom and
-  what automatic set the piece for (its mass halfway between empty and full, its mass now, the body) are shown; the rest
-  of this list, the spring, the body, the damping ratio and the ticks, comes with *Manual*.
+- **Auto** or **Manual**, for all its suspensions. In *Auto*, only the bars, who carries whom and what automatic
+  set the piece for (its mass halfway between empty and full, its mass now, the body) are shown; the rest of this list,
+  the spring, *Level on the ground*, the body, the damping ratio and the ticks, comes with *Manual*.
 - **One bar per suspension**, with a tick, in *Manual*: ticked, the suspension carries its share of the piece and the
   buttons set it; unticked, it carries nothing, a leg off the ground, and is left as it is (*All* and *None* tick or
   untick them all; in the editor, a tick follows the symmetry; the craft and the save keep it). *Auto* counts them all
@@ -228,16 +230,18 @@ For each piece:
 - **The spring slider** sets the ticked suspensions to one spring, from 0.05 to 2 times the one *Full* gives.
 - **The damping ratio**: 1 stops a wheel without a bounce, 0.7, the default, lets it overshoot a little, below 0.3 it
   bounces.
-- **Level on the ground**, in flight only, puts the piece in *Manual*. It measures what each ticked wheel of a piece
-  standing still on its legs carries, its centre of mass included, and sets the springs so that the part the vessel is
-  controlled from stands parallel to the ground under the wheels, and so that they sink to the compression aimed at on
-  average, in a few passes. On flat ground, the navball ends up level. *Control from here* picks the part to level. With
-  wheels all mounted at the same height, and that part mounted parallel to them, each sinks to the compression aimed at;
-  a wheel mounted higher sinks less, and carries its share all the same. The levelling keeps each wheel between 20 and
-  60 % of its travel: when that is not enough, for a part mounted at an angle, it gets as close as it can, and the foot
-  of the window tells the angle left. When a pass no longer brings it closer, it puts back the best springs it found. On
-  a slope, it follows the ground, not the horizon, and tells the slope, from 1°. The button stays lit while every ticked
-  wheel on the ground still sinks close to where the levelling left it: a load taken on or off puts it out.
+- **Level on the ground**, in *Manual* and in flight only, is for a load off centre, which the buttons above share
+  equally among the wheels all the same ([a truck whose load is moved](features/moved-load.md)). It measures what each
+  ticked wheel of a piece standing still on its legs carries, its centre of mass included, and sets the springs so that
+  the part the vessel is controlled from stands parallel to the ground under the wheels, and so that they sink to the
+  compression aimed at on average, in a few passes. On flat ground, the navball ends up level. *Control from here* picks
+  the part to level. With wheels all mounted at the same height, and that part mounted parallel to them, each sinks to
+  the compression aimed at; a wheel mounted higher sinks less, and carries its share all the same. The levelling keeps
+  each wheel between 20 and 60 % of its travel: when that is not enough, for a part mounted at an angle, it gets as
+  close as it can, and the foot of the window tells the angle left. When a pass no longer brings it closer, it puts back
+  the best springs it found. On a slope, it follows the ground, not the horizon, and tells the slope, from 1°. The
+  button stays lit while every ticked wheel on the ground still sinks close to where the levelling left it: a load taken
+  on or off puts it out.
 - **Who carries whom**, for a piece under another: *on its parent*, its mass counts in its parent's setting; *apart*,
   each is set for its own mass; *carries its parent*, the mass of its parent, and of what that parent carries, counts in
   its own setting, as for a landing stage that sets down what sits above it. Across a decoupler, a piece without
@@ -379,3 +383,10 @@ if (wheel.wheelCollider.springRate != spring)
   by prediction: as the vessel loads, or by `suspension_tuning_auto`. Played again with their suspensions set
   by *Level on the ground*, a vessel that bounces, slides or tips over where it stood still would be a fault of the
   levelling.
+- **Vessels docked by [KAS](https://github.com/ihsoft/KAS).** Read in its code, not played. A cable let out, a tow bar or
+  a link left undocked keeps two vessels, each with its own setting: nothing to do. But a winch with its connector locked
+  on its load, or a TJ-1, TJ-2 or RTS-1 link set to docked, makes one vessel of the two without a docking port, and this
+  fix sees a single piece. Nothing changes as they dock, but a setting worked out while they are docked (a decoupler
+  fired, another body reached, a button of the window) shares the mass of both among all their suspensions, and stays
+  once they part. To do: cut the vessel at such a link as at a docking port, each side set for itself unless the player
+  says who carries whom; then play it, with a winch crane and with a rover linked by a TJ-1.

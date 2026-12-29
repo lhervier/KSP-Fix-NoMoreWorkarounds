@@ -14,8 +14,9 @@ The steps, KSP closed at the start of each (a step that plays starts KSP from KS
         ../../../common/ (shared with Damper Bounce, made without this mod), wheels-light-rover-eve (a rover of a
         quarter of a ton on four RoveMax S2 wheels at rest on Eve), wheels-landing-leg (Bill Kerman on EVA by a lander
         on Kerbin) and wheels-tank-graze (an FL-T400 tank on the runway docked to a probe with an F-12 servo and an
-        LT-2 leg, loaded as made); and the craft fixed-tuning-tall-lander.craft in Ships/VAB. A game already there is
-        kept, its saves written again. It changes nothing but saves/.
+        LT-2 leg, loaded as made); and the craft fixed-tuning-tall-lander.craft and
+        fixed-tuning-moved-load.craft in Ships/VAB. A game already there is kept, its saves written again. It changes
+        nothing but saves/.
     2   with this mod (../mods-fix.txt): fixed-tuning-light-rover-eve-save-again, the rover saved again once at rest
         with this mod, what this mod wrote into the save taken out (run-save-again.py)
     3   the same for fixed-tuning-landing-leg-save-again, from wheels-landing-leg

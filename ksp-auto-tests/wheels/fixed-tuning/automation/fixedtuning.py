@@ -15,6 +15,8 @@ The saves and the craft the pages load or launch, their suspensions in automatic
                                     and loaded as made: a save made again would hold a plane further on
     fixed-tuning-broken-wheel       the light rover saved again, one of its wheels then broken: made once, with this mod
     fixed-tuning-tall-lander.craft  a tall lander, launched by its page
+    fixed-tuning-moved-load.craft   a truck of 7.4 t on four RoveMax M1 wheels, two half-full ore tanks on its deck,
+                                    launched by its page
     wheels-light-rover-eve, wheels-landing-leg, wheels-tank-graze
                                     made without this mod, shared with Damper Bounce, in ../../common/ (wheels.py): a
                                     rover of a quarter of a ton at rest on Eve, a lander by Bill Kerman, a probe
@@ -38,7 +40,7 @@ light rover of fixed-tuning-light-rover-eve-save-again:
     ramp            its springs raised from 29 to 600 kN/m at once: the wheel's spring read at every physics step
     by-hand         one wheel's spring set in its part's window
 
-Eight more, those of automatic, are played by automatic.py.
+Nine more, those of automatic and a truck whose load is moved, are played by automatic.py.
 
 What the scripts read: the plane and its landing gears at every physics step (autoland.py); the Suspensions window
 and the rover's wheels (the Features pages); KSP.log, for this mod and the suspensions it sets, the parts that explode
@@ -92,9 +94,10 @@ ROVER_SAVE, TANK_SAVE, LEG_SAVE = SAVE_AGAIN[ROVER], shared.TANK_START, SAVE_AGA
 # others launch craft of the game.
 AUTOMATIC = {"editor": [], "reworked": [], "links": [TANK_SAVE, "integration-mun-crane"], "modes": [ROVER_SAVE],
              "eva-leg": [LEG_SAVE], "tall-lander": [],
-             "broken-wheel": ["fixed-tuning-broken-wheel"], "off-ground": [LEG_SAVE]}
+             "broken-wheel": ["fixed-tuning-broken-wheel"], "off-ground": [LEG_SAVE], "moved-load": []}
 FEATURES_FOLDER = os.path.join(GROUP_FOLDER, "features")
 TALL_CRAFT = os.path.join(FEATURES_FOLDER, "tall-lander", "fixed-tuning-tall-lander.craft")
+MOVED_LOAD_CRAFT = os.path.join(FEATURES_FOLDER, "moved-load", "fixed-tuning-moved-load.craft")
 TESTS = os.path.dirname(os.path.dirname(GROUP_FOLDER))
 SHARED_SAVES = [shared.save_zip(shared.ROVER_FOLDER, shared.ROVER_START),
                 shared.save_zip(shared.LEG_FOLDER, shared.LEG_START), shared.save_zip(shared.TANK_FOLDER, TANK_SAVE),
@@ -119,7 +122,8 @@ SCENE_OF = {START[PLANE]: PLANE, SAVE_AGAIN[DOCK]: DOCK}
 # The pages that launch craft: their setup writes the persistent.sfs of the game anew, for the craft to take its crew
 # from a roster no earlier page has left missing; editor and reworked launch craft of the game itself.
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME,
-                      crafts={"tall-lander": [TALL_CRAFT], "editor": [], "reworked": []})
+                      crafts={"tall-lander": [TALL_CRAFT], "moved-load": [MOVED_LOAD_CRAFT], "editor": [],
+                              "reworked": []})
 
 # The craft of the saves made again, landed.
 LANDED = {ROVER: shared.ROVER_LANDED, LEG: shared.LEG_LANDED,
