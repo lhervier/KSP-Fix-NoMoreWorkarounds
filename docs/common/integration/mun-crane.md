@@ -57,20 +57,20 @@ its root part stands on the Mun (latitude, longitude, altitude), its robotic par
 | | loaded | after time warp | loaded again |
 |---|---|---|---|
 | parts, parts exploded | 112, 0 | 112, 0 | 112, 0 |
-| top speed from 5 s on | 2.9 mm/s | 1.4 mm/s | 1.0 mm/s |
-| farthest part against the root, the minute after (but the 1P4 and beyond) | 0.0 mm | 0.0 mm | 0.1 mm |
+| top speed from 5 s on | 3.9 mm/s | 4.2 mm/s | 4.6 mm/s |
+| farthest part against the root, the minute after (but the 1P4 and beyond) | 0.1 mm | 0.1 mm | 0.0 mm |
 | farthest part against the root, since the first load (but the 1P4 and beyond) | 0.0 mm | 0.1 mm | 12.4 mm |
-| the 1P4 piston: its extension | 0.120 m | 0.120 m | 0.119 m |
-| the other robotic parts, since the first load | 0.00°, 0.000 m | 0.00°, 0.000 m | 0.00°, 0.003 m |
-| root part, since the first load | 55.0 mm | 54.6 mm | 52.6 mm |
-| the crane's wheels: compression | 58.9 to 80.6 % | 59.1 to 80.7 % | 59.1 to 80.6 % |
+| the 1P4 piston: its extension | 0.118 m | 0.119 m | 0.120 m |
+| the other robotic parts, since the first load | 0.00°, 0.000 m | 0.00°, 0.001 m | 0.00°, 0.001 m |
+| root part, since the first load | 54.7 mm | 55.0 mm | 54.5 mm |
+| the crane's wheels: compression | 56.1 to 82.2 % | 55.9 to 82.2 % | 55.8 to 82.4 % |
 | on their end-stops, warnings | none | none | none |
 
 **Nothing breaks, nothing jumps.** The crane comes to rest within seconds at each stage, its wheels and legs where
 they stood, its hinges and its 3PT pistons where they were, and no warning comes up. Its Suspensions window lists its
 two pieces, the crane and the tanker, each with its own legs or wheels.
 
-**The crane sits low on its wheels**, up to 81 % of their travel: across a docking port, nothing tells the mod which
+**The crane sits low on its wheels**, up to 82 % of their travel: across a docking port, nothing tells the mod which
 vessel carries the other, and automatic sets the crane for its own mass, not for the tanker it holds. Said to carry it,
 in the Suspensions window, the crane stands higher: [who carries whom](../../wheels/fixed-tuning/features/links.md).
 
