@@ -20,7 +20,7 @@ mod*, as installed.
 
 Two saves of the same rover of 2.37 t, a Mk2 lander can on four TR-2L wheels, 19 parts, on the springs the game gives
 it (Spring/Damper: Auto). With this mod, which hides the game's sliders, its springs are set as the save loads, from the
-rover's mass ([Automatic or manual](../../fixed-tuning/README.md#automatic-or-manual)).
+rover's mass ([Default or manual](../../fixed-tuning/README.md#default-or-manual)).
 
 - *Flat ground*: at rest near the space centre, brakes on. On the springs the game gives, it lies still.
 - *The slope*: braked on a slope of about 20° west of the space centre. On the springs the game gives, it holds: no
@@ -30,16 +30,16 @@ On flat ground:
 
 1. Load the save, and wait until the rover lies still.
 2. Set its springs to the softest: on stock, Spring/Damper set by hand and Spring Strength 0.05, in the window of a
-   front wheel and of a rear wheel (the game sets each wheel's symmetry pair); with this mod, in its Suspensions window
-   (the button with a spring on the toolbar), Kerbin as the body, 0.01 t typed, the weight shared equally,
-   *Compression* 99 %, then *Auto*. All four wheels sink onto their end-stops.
+   front wheel and of a rear wheel (the game sets each wheel's symmetry pair); with this mod, the script sets
+   them with the tool `suspension_tuning_auto`, for a mass of 0.01 t on Kerbin, shared equally, and a compression of
+   99 %. All four wheels sink onto their end-stops.
 3. Wait 6 s, then drive the rover 800 m at 24 m/s, heading 201°, and read it all along.
 
 On the slope:
 
 1. Load the save.
-2. Soften its springs: on stock, Spring Strength 0.3 the same way; with this mod, 0.01 t typed, the weight shared by
-   the vessel's centre of mass, *Compression* 33 %, then *Auto*. The wheels sink onto their end-stops, brakes on.
+2. Soften its springs: on stock, Spring Strength 0.3 the same way; with this mod, with the same tool, for
+   0.01 t shared by the vessel's centre of mass and a compression of 33 %. The wheels sink onto their end-stops, brakes on.
 3. Watch the rover for 30 s from there.
 
 The saves made without this mod,

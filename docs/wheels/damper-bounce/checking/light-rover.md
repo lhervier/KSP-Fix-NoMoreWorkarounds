@@ -28,8 +28,8 @@ mod*, as installed.
 
 `SuspensionBounce Light Rover`, a rover of a quarter of a ton on four RoveMax S2 wheels, 8 parts, at rest on Eve. It
 stands still on Kerbin; it was set down on Eve and saved there. Its suspensions are left as they come: with this
-mod, in automatic, which sets them as the save loads for the rover's mass shared equally among its wheels
-([Automatic or manual](../../fixed-tuning/README.md#automatic-or-manual)); on stock, set by the game.
+mod, on the default setting, which sets them as the save loads for the rover's mass shared equally among its wheels
+([Default or manual](../../fixed-tuning/README.md#default-or-manual)); on stock, set by the game.
 
 1. Load the save.
 2. Watch the rover for 30 s from the moment physics runs.

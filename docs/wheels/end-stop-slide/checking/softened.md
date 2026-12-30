@@ -27,17 +27,17 @@ mod*, as installed.
 
 A rover of 2.37 t, a Mk2 lander can on four TR-2L wheels, 19 parts, at rest on flat ground near the space centre,
 brakes on, on the springs the game gives it (Spring/Damper: Auto). With this mod, which hides the game's sliders, its
-springs are in automatic, set as the save loads for the rover's mass halfway between empty and full tanks, shared
+springs are on the default setting, set as the save loads for the rover's mass halfway between empty and full tanks, shared
 equally among its wheels
-([Automatic or manual](../../fixed-tuning/README.md#automatic-or-manual)).
+([Default or manual](../../fixed-tuning/README.md#default-or-manual)).
 
 1. Load the save, and wait until the rover lies still.
 2. Soften the springs, each step held 6 s:
    - on stock, in the window of a front wheel and of a rear wheel (the game sets each wheel's symmetry pair):
      Spring/Damper set by hand, then Spring Strength 0.8, 0.6, 0.4, 0.3, 0.2, 0.1 and 0.05;
-   - with this mod, in its Suspensions window (the button with a spring on the toolbar): Kerbin as the body, the
-     weight shared equally, *Compression* 33 %, then a mass typed and *Auto*: 1.2 t, 0.8 t, 0.6 t, 0.55 t, 0.3 t and
-     0.01 t, then 0.01 t with a *Compression* of 99 %. The lighter the mass typed, the softer the springs.
+   - with this mod, the script sets them with the tool `suspension_tuning_auto`, on Kerbin, the weight shared equally,
+     for a compression of 33 % and a mass of 1.2 t, 0.8 t, 0.6 t, 0.55 t, 0.3 t and 0.01 t, then 0.01 t with a
+     compression of 99 %. The lighter the mass, the softer the springs.
 3. Read each step over its last 2 s.
 
 The save made without this mod,

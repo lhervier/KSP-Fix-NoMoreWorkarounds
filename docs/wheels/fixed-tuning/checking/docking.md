@@ -35,8 +35,8 @@ Two vessels on the runway, 11 m apart, their Clamp-O-Tron Jr. docking ports faci
 - `Dock-Base`, about 45 t, 8 parts: a Kerbodyne S3-7200 tank full of fuel, a crew cabin and a probe core, standing on
   four XL girders, its docking port at the rover's height.
 
-The rover's suspensions are left as they come: with this mod, in automatic, which sets them as the save loads for the
-rover with its tank half full ([Automatic or manual](../README.md#automatic-or-manual)); on stock, set by the game.
+The rover's suspensions are left as they come: with this mod, on the default setting, which sets them as the save loads for the
+rover with its tank half full ([Default or manual](../README.md#default-or-manual)); on stock, set by the game.
 
 1. Load the save.
 2. Let the brakes go and drive the rover straight ahead at 0.8 m/s, until its port docks to the base's.
@@ -90,7 +90,7 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 session, `extract.py` writes the tables of this page, and `validate.py --install stock` (or `fix`) checks what this
 page says of them, one PASS or FAIL per claim: on both installs, the save loaded once, the rover read for 40 s, docked,
 one craft of 15 parts at the end; on stock, the rover thrown: a wheel broken or off the ground, or over 0.3 m/s up or
-down; with this mod, this mod running and setting the suspensions in automatic, no wheel broken, every wheel on the
+down; with this mod, this mod running and setting the suspensions by default, no wheel broken, every wheel on the
 ground at the end, under 0.1 m/s up or down, under 10 mm/s over the last 10 s, every spring kept across the docking.
 Each script tells how to run it.
 

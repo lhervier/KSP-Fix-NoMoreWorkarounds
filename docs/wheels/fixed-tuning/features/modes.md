@@ -1,4 +1,4 @@
-# Features: automatic and manual
+# Features: default and manual
 
 Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../README.md#features): a rover put in
 manual and back, in its part's window and by the levelling, and the body of a rover in manual.
@@ -16,32 +16,32 @@ again with this mod,
 [`fixed-tuning-light-rover-eve-save-again.sfs.zip`](../../../../ksp-auto-tests/wheels/fixed-tuning/saved-again/fixed-tuning-light-rover-eve-save-again.sfs.zip):
 unzip it into the folder of a sandbox game and load it from that game.
 
-1. Load the save. In the window of a wheel, click *Suspension: Auto*, then *Suspension: Manual*.
+1. Load the save. In the window of a wheel, click *Suspension: Default*, then *Suspension: Manual*.
 2. In the Suspensions window, press *Manual*, then *Level on the ground*, which only *Manual* shows, and wait until it
-   is over; then *Auto*.
+   is over; then *Default*.
 3. Press *Manual*, and put the rover in orbit of the Mun (*Set Orbit*, in the debug menu).
-4. Choose *Gravity of* Duna, and put the rover in orbit of Kerbin; then press *Auto*.
+4. Choose *Gravity of* Duna, and put the rover in orbit of Kerbin; then press *Default*.
 
 ## What it shows
 
 | | mode | *Gravity of* | springs |
 |---|---|---|---|
-| on Eve, as it loads | *Auto* | Eve | 29.5 kN/m |
-| a wheel put in manual | two wheels in manual, two in automatic | Eve | 29.5 kN/m |
-| and back in automatic | *Auto* | Eve | 29.5 kN/m |
+| on Eve, as it loads | *Default* | Eve | 29.5 kN/m |
+| a wheel put in manual | two wheels in manual, two on the default setting | Eve | 29.5 kN/m |
+| and back on the default setting | *Default* | Eve | 29.5 kN/m |
 | levelled | *Manual* | Eve | 29.5 kN/m, in one pass |
-| back in *Auto* | *Auto* | Eve | 29.5 kN/m |
+| back to *Default* | *Default* | Eve | 29.5 kN/m |
 | *Manual*, then around the Mun | *Manual* | the Mun | 29.5 kN/m |
 | Duna chosen, then around Kerbin | *Manual* | Duna | 29.5 kN/m |
-| back in *Auto*, around Kerbin | *Auto* | Kerbin | 17.3 kN/m |
+| back to *Default*, around Kerbin | *Default* | Kerbin | 17.3 kN/m |
 
-**Going manual changes no spring**: the player starts from what automatic gave. The part's window then shows *Spring*
-and *Damping ratio*, which automatic hides, and its button sets the wheel and its symmetry counterpart, not the other
-pair. **The levelling leaves the piece in manual**, so that automatic does not undo it, and *Auto* gives the springs
-of automatic back.
+**Going manual changes no spring**: the player starts from what the default setting gave. The part's window then shows *Spring*
+and *Damping ratio*, which the default setting hides, and its button sets the wheel and its symmetry counterpart, not the other
+pair. **The levelling leaves the piece in manual**, so that the default setting does not undo it, and *Default* gives the default
+springs back.
 
 **In manual, the body follows the vessel, the springs do not**: at the Mun, the window predicts for the Mun, with the
-springs the player left. **A body chosen ahead stays**: Duna is still chosen at Kerbin. Back in automatic, the rover
+springs the player left. **A body chosen ahead stays**: Duna is still chosen at Kerbin. Back on the default setting, the rover
 is set for where it is.
 
 ## Played by a script
@@ -62,9 +62,9 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 `run.py` prints a raw log: a section per scene, one line per reading of the game. From it and the `KSP.log` of the
 session, `extract.py` writes the tables the figures above come from, and `validate.py --install fix` checks what this
 page says of them, one PASS or FAIL per claim: this mod running, no part exploded; the two sliders shown in the part's
-window in manual only; one pair in manual, the other in automatic, no spring changed; levelled, in
-manual, its wheels between 28 and 38 % of their travel; the springs of automatic back; in manual, the body following
-to the Mun, Duna staying, the springs unchanged; in automatic, set for Kerbin at Kerbin. Each script tells how to run
+window in manual only; one pair in manual, the other on the default setting, no spring changed; levelled, in
+manual, its wheels between 28 and 38 % of their travel; the default springs back; in manual, the body following
+to the Mun, Duna staying, the springs unchanged; on the default setting, set for Kerbin at Kerbin. Each script tells how to run
 it.
 
 The raw log and the `KSP.log` of the run on this page, in

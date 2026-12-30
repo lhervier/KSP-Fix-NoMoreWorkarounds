@@ -23,11 +23,11 @@ mod*, as installed.
 A lander of 1.47 t, a Mk1 command pod, an OKTO2 probe core, four Z-100 batteries, an FL-T100 tank, empty, and a
 telescopic ladder, on four LT-1 legs, 12 parts, hanging from three launch clamps on the runway, 4.6 m above it. Its
 springs are at their softest: on stock, the game's sliders set by hand at their lowest (Spring Strength 0.05) in the
-craft; with this mod, which hides those sliders, its Suspensions window sets them.
+craft; with this mod, which hides those sliders, the script sets them.
 
 1. Load the save.
-2. With this mod: in its Suspensions window (the button with a spring on the toolbar), Kerbin as the body, 0.01 t
-   typed, the weight shared by the vessel's centre of mass, *Compression* 99 %, then *Auto*.
+2. With this mod: the script sets the springs with the tool `suspension_tuning_auto`, for a mass of 0.01 t on Kerbin,
+   shared by the vessel's centre of mass, and a compression of 99 %.
 3. Stage, as the space bar does: the clamps let the lander go, and it falls onto its legs.
 4. Watch it for 14 s from just before.
 

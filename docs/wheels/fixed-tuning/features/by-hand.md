@@ -17,7 +17,7 @@ unzip it into the folder of a sandbox game and load it from that game.
 
 1. Load the save.
 2. Open the part's window of one wheel (right click, or the gear of its cell in the Suspensions window), click
-   *Suspension: Auto* to put it in manual, and type 40 in its *Spring*.
+   *Suspension: Default* to put it in manual, and type 40 in its *Spring*.
 
 ## What it shows
 
@@ -25,7 +25,7 @@ unzip it into the folder of a sandbox game and load it from that game.
 |---|---|---|
 | the wheel set | 39.9 kN/m (the slider's step) | by hand |
 | its symmetry counterpart | 39.9 kN/m | by hand |
-| the two wheels of the other pair | 29.5 kN/m | in automatic |
+| the two wheels of the other pair | 29.5 kN/m | on the default setting |
 
 **The part's window sets the wheel and its symmetry counterpart, as the game's windows do, and the Suspensions window
 marks both set by hand**: its piece shows *BY HAND*. The other pair is left as it was.

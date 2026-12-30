@@ -18,9 +18,9 @@ mod*, as installed.
 ## The protocol
 
 *The hinge rover*: a base of 5 t on six TR-2L wheels at the end of trusses, 63 parts, on Eve, held up on its hinges with
-its wheels off the ground, its suspensions left as they come: on stock, set by the game; with this mod, in automatic, for
+its wheels off the ground, its suspensions left as they come: on stock, set by the game; with this mod, on the default setting, for
 the rover's mass halfway between empty and full tanks, shared equally among its wheels
-([Automatic or manual](../../fixed-tuning/README.md#automatic-or-manual)). A KAL-1000 controller holds the sequence
+([Default or manual](../../fixed-tuning/README.md#default-or-manual)). A KAL-1000 controller holds the sequence
 that raised it; played backwards, it lowers the rover onto its wheels.
 
 On stock, a witness: the same rover, its springs set by hand the way a player found to keep it on its wheels: springs

@@ -31,7 +31,7 @@ horizontal.
 
 | | ore, front and rear | the deck tilts by | front wheels | rear wheels | front springs | rear springs |
 |---|---|---|---|---|---|---|
-| as launched, in automatic | 1.5 t, 1.5 t | 0.1° | 33 % | 33 % | 317 kN/m | 312 kN/m |
+| as launched, on the default setting | 1.5 t, 1.5 t | 0.1° | 33 % | 33 % | 317 kN/m | 312 kN/m |
 | the ore at the rear | 0, 3 t | 1.7°, nose up | 20 % | 46 % | 317 kN/m | 312 kN/m |
 | set with *Current* | 0, 3 t | 0.0° | 33 % | 33 % | 156 kN/m | 475 kN/m |
 | levelled | 0, 3 t | 0.0° | 33 % | 33 % | 156 kN/m | 475 kN/m |
@@ -41,14 +41,14 @@ horizontal.
 The wheels' columns are the compression, in % of their travel. The three panels of the deck read the same tilt, and the
 navball too.
 
-**Automatic does not see the ore move**: it sets the truck once, each tank counted half full, and changes nothing after.
+**The default setting does not see the ore move**: it sets the truck once, each tank counted half full, and changes nothing after.
 **One click on *Current* levels the deck**: it shares the mass the truck has now by its centre of mass, and gives the
 rear wheels springs three times as stiff as the front ones. **Level on the ground finds nothing to change**: it measures
 what each wheel carries, and that is what *Current* had worked out.
 
 **A setting holds for the load it was made for, no other**: with the ore moved to the front, the springs left for a load
-at the rear tilt the truck nearly three times more than those of automatic did, and its front wheels are close to
-their end-stops. After moving the load, press *Current* or *Level on the ground* again, or go back to *Auto*.
+at the rear tilt the truck nearly three times more than the default ones did, and its front wheels are close to
+their end-stops. After moving the load, press *Current* or *Level on the ground* again, or go back to *Default*.
 
 ## Played by a script
 

@@ -27,9 +27,9 @@ mod*, as installed.
 ## The protocol
 
 A probe of about 100 kg: an OKTO2 probe core, three LT-05 micro landing struts, a Z-100 battery and two OX-STAT solar
-panels, 7 parts, about 33 kg per leg. Its suspensions are left as they come: with this mod, in automatic,
+panels, 7 parts, about 33 kg per leg. Its suspensions are left as they come: with this mod, on the default setting,
 which sets them at the first physics step for the probe's mass shared equally among its legs
-([Automatic or manual](../../fixed-tuning/README.md#automatic-or-manual)); on stock, set by the game.
+([Default or manual](../../fixed-tuning/README.md#default-or-manual)); on stock, set by the game.
 
 1. Launch the craft onto the runway.
 2. Watch it for 20 s from the moment physics runs.

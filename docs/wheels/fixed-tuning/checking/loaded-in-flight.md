@@ -33,8 +33,8 @@ players run, so this campaign is run in an install that has it: KSP 1.12.5, Harm
 
 The Aeris 3A, a plane that comes with the game, 5.5 t on three LY-10 landing gears, full of fuel, a pilot aboard: in the
 air 13 km west of the runway of the space centre, 850 m up, gears out, SAS on. Its suspensions are left as they come:
-with this mod, in automatic, which sets them at the first physics step for the plane with its tanks half full
-([Automatic or manual](../README.md#automatic-or-manual)); on stock, set by the game once the wheels are on the ground.
+with this mod, on the default setting, which sets them at the first physics step for the plane with its tanks half full
+([Default or manual](../README.md#default-or-manual)); on stock, set by the game once the wheels are on the ground.
 
 1. Load the save, and pause (Escape).
 2. In MechJeb's window *Aircraft Approach & Autoland*, choose `KSC Runway 09`: the window opens on a runway of the desert.
@@ -95,7 +95,7 @@ session, `extract.py` writes the figures of this page, and `validate.py --instal
 what this page says of them, one PASS or FAIL per claim: on both installs, the save loaded once, the plane read for 45 s,
 touching at 58 to 62 m/s and sinking at less than 2 m/s, its 18 parts kept; on stock, no gear with a spring before the
 touch, less than 5 % of the vertical speed lost at the third step, the plane back in the air for more than a second; with
-this mod, this mod running and setting the suspensions in automatic, a spring on every gear before the touch, at least 20 %
+this mod, this mod running and setting the suspensions by default, a spring on every gear before the touch, at least 20 %
 of the vertical speed lost at the third step, the plane back in the air for less than a second, its main gears pushed in
 by less than 90 %. Each script tells how to run it.
 

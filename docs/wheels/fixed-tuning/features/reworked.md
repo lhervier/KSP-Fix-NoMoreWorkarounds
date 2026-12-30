@@ -1,7 +1,7 @@
-# Features: automatic worked out again
+# Features: the default setting worked out again
 
-Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../README.md#features): when automatic
-works its setting out again: a decoupler fired, another body reached; and when it does not: a save loaded, a suspension the player set.
+Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../README.md#features): when the default
+setting is worked out again: a decoupler fired, another body reached; and when it does not: a save loaded, a suspension the player set.
 
 A *Features* page checks what this mod adds to the game. Stock has nothing of it to compare with: it is played with
 this mod only, as installed, in KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and
@@ -15,11 +15,11 @@ Two crafts that come with the game: *Rover + Skycrane*, a small rover hanging fr
 
 1. Launch *Two-Stage Lander* onto the launch pad.
 2. Put it in orbit of the Mun, then of Jool, of the Sun and of Eve (*Set Orbit*, in the debug menu).
-3. Save the game and load it again. The script first alters one spring, still in automatic: worked out again, it would
-   come back to what automatic gives.
+3. Save the game and load it again. The script first alters one spring, still on the default setting: worked out again, it would
+   come back to what the default setting gives.
 4. Launch *Rover + Skycrane* onto the runway, light the skycrane's engines at a quarter of their thrust, which does
    not lift the whole craft, and fire the decoupler: the skycrane flies off, and the rover is braked.
-5. Open *Rover + Skycrane* in the VAB, put its rover in *Manual*, which keeps the springs automatic gave it, save it,
+5. Open *Rover + Skycrane* in the VAB, put its rover in *Manual*, which keeps the springs the default setting gave it, save it,
    launch it onto the launch pad, and let its skycrane go the same way.
 
 ## What it shows
@@ -36,8 +36,8 @@ Two crafts that come with the game: *Rover + Skycrane*, a small rover hanging fr
 
 | The rover | set for | spring of each of its six wheels | its wheels sink to |
 |---|---|---|---|
-| in *Auto*, its skycrane on it | 1.73 t | 60.0 to 66.2 kN/m | 33 to 35 % |
-| in *Auto*, the skycrane flown off | 0.73 t | 25.3 to 28.0 kN/m | 32 to 34 % |
+| in *Default*, its skycrane on it | 1.73 t | 60.0 to 66.2 kN/m | 33 to 35 % |
+| in *Default*, the skycrane flown off | 0.73 t | 25.3 to 28.0 kN/m | 32 to 34 % |
 | set by hand, its skycrane on it | 1.73 t | 60.0 to 66.2 kN/m | 33 to 35 % |
 | set by hand, the skycrane flown off | 1.73 t | 60.0 to 66.2 kN/m | 19 to 21 % |
 

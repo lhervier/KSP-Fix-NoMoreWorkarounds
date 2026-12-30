@@ -1,7 +1,7 @@
 # Features: a plane, on the runway and landed
 
 Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../README.md#features): the
-landing gears of a plane do not carry the same load, and its tanks empty as it flies. Automatic sets them once, at the
+landing gears of a plane do not carry the same load, and its tanks empty as it flies. The default setting sets them once, at the
 launch, and they sink alike before take-off and after landing.
 
 A *Features* page checks what this mod adds to the game. Stock has nothing of it to compare with: it is played with
@@ -34,7 +34,7 @@ The script skips the flight: it takes the same plane, already on its approach, f
 
 The percentages are the compression, of the travel of the gear. The target is 33 %.
 
-**The nose gear carries half of what a main gear does, and gets half its spring.** Automatic shares the mass by the
+**The nose gear carries half of what a main gear does, and gets half its spring.** The default setting shares the mass by the
 centre of mass, and the three gears sink nearly alike.
 
 **One setting serves the whole flight.** It is made for the plane halfway between empty and full: the main gears sink a
@@ -49,8 +49,8 @@ little past the target at take-off, a little short of it after landing. No sprin
 
 **The nose gear reaches its end-stop as the plane brakes**, almost stopped, at 2.7 m/s: braking throws the weight of the
 plane onto it, and its spring is set for what it carries at rest. Nothing breaks, and it comes back to 32 %.
-That is what to expect of automatic; a player who wants more stiffens the nose gear by hand, with the slider
-([Automatic or manual](../README.md#automatic-or-manual)).
+That is what to expect of the default setting; a player who wants more stiffens the nose gear by hand, with the slider
+([Default or manual](../README.md#default-or-manual)).
 
 ## Played by a script
 
@@ -69,7 +69,7 @@ settings file anew and click the button, so leave the mouse and the window of KS
 
 `run.py` prints a raw log: a section per scene, one line per reading of the game. From it and the `KSP.log` of the
 session, `extract.py` writes the tables the figures above come from, and `validate.py --install mechjeb-fix` checks what this
-page says of them, one PASS or FAIL per claim: this mod running, no part exploded; the three gears in automatic, set once;
+page says of them, one PASS or FAIL per claim: this mod running, no part exploded; the three gears on the default setting, set once;
 each between 30 and 42 % of its travel with the tanks full, between 27 and 36 % once landed, and within 10 points of the
 others; the springs the same before and after; the plane lighter by about a ton; touching at 58 to 62 m/s and sinking at
 less than 2 m/s, back in the air for less than half a second, its 18 parts kept; its main gears never past 90 %. Each script tells how to run it.

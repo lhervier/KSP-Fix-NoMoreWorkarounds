@@ -94,7 +94,7 @@ their end, and the wheels stay on the runway.
 **With this mod, the nose gears are pushed in by the braking, not by the touch.** At the touch, that of the Aeris goes to
 31 %. Ten seconds later, as the plane brakes to a stop, all its weight comes onto it: it is at its end-stop for a fifth
 of a second, at 4 m/s, and the plane neither bounces nor breaks. Its spring is set for what it carries at rest
-([Automatic or manual](../../wheels/fixed-tuning/README.md#automatic-or-manual)).
+([Default or manual](../../wheels/fixed-tuning/README.md#default-or-manual)).
 
 **It bounces because it was loaded in the air.** KSP does not save the springs of the gears, and works them out again only
 once a wheel is on the ground: the plane touches without any. A plane that has just taken off still has them, and does not

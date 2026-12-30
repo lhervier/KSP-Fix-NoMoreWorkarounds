@@ -13,7 +13,7 @@ it (step 1) and saves the light rover's, the lander's and the docking's again wi
 `automation/docking/` and `automation/loaded-in-flight/` (the checked pages), and `automation/level/`, `automation/warnings/`, `automation/ramp/`
 and `automation/by-hand/` (the Features pages, what this mod adds, played with it only), each hold `setup.py`,
 `run.py`, `extract.py` and `validate.py`, and `fixedtuning.py` what they share.
-Ten more Features pages, those of automatic, a truck and a plane, share `automatic.py`: `automation/editor/`, `automation/reworked/`,
+Ten more Features pages, those of the default setting, a truck and a plane, share `automatic.py`: `automation/editor/`, `automation/reworked/`,
 `automation/links/`, `automation/modes/`, `automation/eva-leg/`, `automation/tall-lander/`, `automation/broken-wheel/`,
 `automation/off-ground/`, `automation/moved-load/` and `automation/plane/`.
 Two installs: `stock` and `fix` (`automation/mods-*.txt`); `loaded-in-flight`, whose plane MechJeb lands
@@ -30,8 +30,8 @@ their vessels, from [`../common/wheels.py`](../common/wheels.py).
 In [`saved-again/`](saved-again), made with this mod by steps 2 and 3 of `_setup` from the saves of `../common/`, and
 loaded by the Features pages: `fixed-tuning-light-rover-eve-save-again` and `fixed-tuning-landing-leg-save-again`
 (`.sfs.zip`), and the runs that made them, `light-rover-eve-save-again` and `landing-leg-save-again` (`.txt`,
-`.log.gz`). The suspensions of the craft and of the saves are in
-automatic: with this mod, the fix sets them at the first physics step that sees them; without it, the game does.
+`.log.gz`). The suspensions of the craft and of the saves are on
+the default setting: with this mod, the fix sets them at the first physics step that sees them; without it, the game does.
 
 ## A rover docking to a base standing on girders
 
@@ -69,16 +69,16 @@ straight ahead at 0.8 m/s: the two dock.
 The pages of what this mod adds, played with it only. In [`features/`](features), one folder per page, its run
 `<page>-fix` (`.txt`, `.log.gz`).
 
-Those of automatic, and what each starts from:
+Those of the default setting, and what each starts from:
 
-- [Automatic in the hangar](../../../docs/wheels/fixed-tuning/features/editor.md):
+- [The default setting in the hangar](../../../docs/wheels/fixed-tuning/features/editor.md):
   [`features/editor/`](features/editor); the game's *Two-Stage Lander*;
-- [Automatic worked out again](../../../docs/wheels/fixed-tuning/features/reworked.md):
+- [The default setting worked out again](../../../docs/wheels/fixed-tuning/features/reworked.md):
   [`features/reworked/`](features/reworked); the game's *Rover + Skycrane* and *Two-Stage Lander*;
 - [Who carries whom](../../../docs/wheels/fixed-tuning/features/links.md): [`features/links/`](features/links); the save
   of [`../common/tank-graze/`](../common/tank-graze), and the crane of
   [`common/integration/mun-crane/`](../../common/integration/mun-crane);
-- [Automatic and manual](../../../docs/wheels/fixed-tuning/features/modes.md): [`features/modes/`](features/modes); the
+- [Default and manual](../../../docs/wheels/fixed-tuning/features/modes.md): [`features/modes/`](features/modes); the
   light rover's save made again, in [`saved-again/`](saved-again);
 - [A leg put back in EVA construction](../../../docs/wheels/fixed-tuning/features/eva-leg.md):
   [`features/eva-leg/`](features/eva-leg); the lander's save made again, in [`saved-again/`](saved-again);

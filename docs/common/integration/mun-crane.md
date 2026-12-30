@@ -38,7 +38,7 @@ unzip it into the folder of a sandbox game and load it from that game.
 `SuspensionBounce Crane`, the crane of [Vessel Bodies](../vessel-bodies/README.md), on the Mun: 112 parts on six
 TR-2L wheels, three pistons and two hinges, and a tanker of 19.5 t on four LT-2 landing legs, hanging from its 1P4
 piston through two Clamp-O-Tron Jr. docking ports. Its root part is on the tanker. It was saved without this mod: its
-suspensions are in automatic.
+suspensions are on the default setting.
 
 ## The protocol
 
@@ -71,7 +71,7 @@ they stood, its hinges and its 3PT pistons where they were, and no warning comes
 two pieces, the crane and the tanker, each with its own legs or wheels.
 
 **The crane sits low on its wheels**, up to 82 % of their travel: across a docking port, nothing tells the mod which
-vessel carries the other, and automatic sets the crane for its own mass, not for the tanker it holds. Said to carry it,
+vessel carries the other, and the default setting sets the crane for its own mass, not for the tanker it holds. Said to carry it,
 in the Suspensions window, the crane stands higher: [who carries whom](../../wheels/fixed-tuning/features/links.md).
 
 **What this page leaves alone.** The 1P4 piston is unlocked, its target at 0, and the tanker of 19.5 t hangs from it

@@ -30,8 +30,8 @@ Two vessels on the runway, docked together by a pair of Clamp-O-Tron Jr. docking
 - `SuspensionBounceCulprit3 Probe`, about 400 kg, 7 parts: a probe core, batteries and an F-12 rotation servo, with
   an LT-2 landing leg fixed on the servo, lying horizontal, its foot a little away from the FL-T400.
 
-The leg's suspension is left as it comes: with this mod, in automatic, which sets it as the save loads for the mass of
-the probe alone, not of the tank docked to it ([Automatic or manual](../../fixed-tuning/README.md#automatic-or-manual)); on stock, set by
+The leg's suspension is left as it comes: with this mod, on the default setting, which sets it as the save loads for the mass of
+the probe alone, not of the tank docked to it ([Default or manual](../../fixed-tuning/README.md#default-or-manual)); on stock, set by
 the game.
 
 1. Load the save.

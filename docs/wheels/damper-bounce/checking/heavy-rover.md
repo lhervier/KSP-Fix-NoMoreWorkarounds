@@ -28,9 +28,9 @@ Two saves of the same rover at rest on Eve: a Mk2 lander can, six TR-2L wheels e
 - *The heavy rover*, 14.05 t: 4.9 t of parts and 9 t of ore in three Small Holding Tanks.
 - *The bulldozer*, 13.96 t: the same with a blade of 3.5 t in front in place of one of its ore tanks.
 
-Its suspensions are left as they come: on stock, set by the game as the save loads; with this mod, in automatic, for the
+Its suspensions are left as they come: on stock, set by the game as the save loads; with this mod, on the default setting, for the
 rover's mass halfway between empty and full tanks, shared equally among its wheels
-([Automatic or manual](../../fixed-tuning/README.md#automatic-or-manual)).
+([Default or manual](../../fixed-tuning/README.md#default-or-manual)).
 
 1. Load the save.
 2. Watch the rover for 30 s from the moment physics starts.

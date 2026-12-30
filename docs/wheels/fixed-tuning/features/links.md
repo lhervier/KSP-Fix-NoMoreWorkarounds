@@ -36,11 +36,11 @@ Unzip them into the folder of a sandbox game and load them from that game.
 | said to carry the tanker | 70.7 t | 663 to 671 kN/m | 14 to 28 % |
 
 **A docking port tells nothing of who stands on whom**: docked, the probe and the crane are set each for its own mass,
-and a visitor that docks changes nobody's suspensions. **Once the player has said it, automatic counts both**, and the
+and a visitor that docks changes nobody's suspensions. **Once the player has said it, the default setting counts both**, and the
 choice is found again in the save. **Undocking forgets it**: the probe is set for itself again.
 
 The crane, set for itself, holds its tanker all the same, at 54 to 81 % of the travel, with no warning; said to
-carry it, it stands higher, at 14 to 28 %: automatic counts
+carry it, it stands higher, at 14 to 28 %: the default setting counts
 the tanker halfway between empty and full, and it is nearly empty here.
 
 ## Played by a script

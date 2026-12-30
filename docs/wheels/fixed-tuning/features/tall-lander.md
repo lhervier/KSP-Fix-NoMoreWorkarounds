@@ -17,21 +17,21 @@ nearly flat.
 copy it into `Ships/VAB` of a sandbox game.
 
 1. Launch it, and put it down upright on the ground at 0.2027° S, 75.4473° W (*Set Position*, in the debug menu).
-2. Read how far it leans from the vertical once it stands: its tanks full, in automatic; its tanks full, set with
+2. Read how far it leans from the vertical once it stands: its tanks full, on the default setting; its tanks full, set with
    *Full*; its tanks full, with the game's springs (this mod's Fixed Tuning switched off by the script); then, its
-   long tank down to 5 % of its fuel, in automatic, and with the game's springs.
+   long tank down to 5 % of its fuel, on the default setting, and with the game's springs.
 
 ## What it shows
 
 | | mass | set for | it leans by |
 |---|---|---|---|
-| tanks full, in automatic | 7.6 t | 5.0 t | 12.0° |
+| tanks full, on the default setting | 7.6 t | 5.0 t | 12.0° |
 | tanks full, set with *Full* | 7.6 t | 7.6 t | 4.4° |
 | tanks full, the game's springs | 7.6 t | | 3.1° |
-| 5 % of its fuel, in automatic | 3.8 t | 5.0 t | 4.0° |
+| 5 % of its fuel, on the default setting | 3.8 t | 5.0 t | 4.0° |
 | 5 % of its fuel, the game's springs | 3.8 t | | 3.7° |
 
-**With its tanks full, in automatic, this lander leans**: automatic sets the legs for the mass halfway between empty
+**With its tanks full, on the default setting, this lander leans**: its legs are set for the mass halfway between empty
 and full, the legs on the low side sink deeper, and the higher the vessel, the more its weight goes over to them. The
 game's springs, which follow the load, hold it closer to the vertical. **Nearly empty, as it lands, it stands as with
 the game's springs.**
@@ -57,8 +57,8 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 `run.py` prints a raw log: a section per scene, one line per reading of the game. From it and the `KSP.log` of the
 session, `extract.py` writes the tables the figures above come from, and `validate.py --install fix` checks what this
 page says of them, one PASS or FAIL per claim: this mod running, no part exploded; standing in the five states; full,
-in automatic, leaning more than with the game's springs; set for *Full*, or nearly empty, within 3° of the game's
-springs; set for the mean mass in automatic, for the full mass with *Full*. Each script tells how to run it.
+on the default setting, leaning more than with the game's springs; set for *Full*, or nearly empty, within 3° of the game's
+springs; set for the mean mass on the default setting, for the full mass with *Full*. Each script tells how to run it.
 
 The raw log and the `KSP.log` of the run on this page, in
 [`ksp-auto-tests/wheels/fixed-tuning/features/tall-lander/`](../../../../ksp-auto-tests/wheels/fixed-tuning/features/tall-lander/):
