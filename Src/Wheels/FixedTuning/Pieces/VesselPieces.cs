@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using KSP.Localization;
 using KSP.UI;
 using UnityEngine;
 
@@ -250,6 +251,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         }
 
         /// <summary>
+        /// A vessel's name as the game shows it: the crafts that come with KSP are named by a tag (#autoLOC_...).
+        /// </summary>
+        public static string DisplayName(string vesselName)
+        {
+            return string.IsNullOrEmpty(vesselName) ? "" : Localizer.Format(vesselName);
+        }
+
+        /// <summary>
         /// Names the piece, in this order: the name the player gave one of its parts, the highest naming priority winning
         /// and the first part on a tie, as the game does (VesselNaming.FindPriorityNamePart); the name its docking port
         /// kept from before docking; its command module's title; the vessel's name for the root piece; what splits it from
@@ -278,7 +287,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
 
             if (named != null)
             {
-                piece.Name = named.vesselNaming.vesselName;
+                piece.Name = DisplayName(named.vesselNaming.vesselName);
                 piece.NameSource = NameSource.Given;
                 piece.NamePart = named;
                 piece.Type = named.vesselNaming.vesselType;
@@ -289,7 +298,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
                 ModuleDockingNode port = piece.Separator.FindModuleImplementing<ModuleDockingNode>();
                 if (port != null && port.vesselInfo != null && !string.IsNullOrEmpty(port.vesselInfo.name))
                 {
-                    piece.Name = port.vesselInfo.name;
+                    piece.Name = DisplayName(port.vesselInfo.name);
                     piece.NameSource = NameSource.Docked;
                     piece.NamePart = piece.Separator;
                     piece.Type = port.vesselInfo.vesselType;
@@ -305,7 +314,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             }
             if (piece.Parent == null)
             {
-                piece.Name = vesselName;
+                piece.Name = DisplayName(vesselName);
                 piece.NameSource = NameSource.Vessel;
                 return;
             }

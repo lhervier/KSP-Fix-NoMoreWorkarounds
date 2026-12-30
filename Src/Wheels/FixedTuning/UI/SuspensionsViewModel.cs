@@ -133,10 +133,10 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui
         {
             if (HighLogic.LoadedSceneIsEditor && EditorLogic.fetch != null && EditorLogic.fetch.ship != null)
             {
-                return EditorLogic.fetch.ship.shipName ?? "";
+                return VesselPieces.DisplayName(EditorLogic.fetch.ship.shipName);
             }
             Vessel vessel = FlightGlobals.ActiveVessel;
-            return vessel != null ? vessel.vesselName : "";
+            return vessel != null ? VesselPieces.DisplayName(vessel.vesselName) : "";
         }
 
         /// <summary>What tells one tree from another: the pieces, their places, and their suspensions.</summary>

@@ -547,7 +547,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
                 PieceLoads.Standing(piece), PieceLoads.Shares(piece, carrying, kind));
         }
 
-        /// <summary>The mass the bars are predicted for: tanks full in the editor, the top of the band; as they are now
+        /// <summary>The mass the bars are predicted for: tanks full in the editor, the bottom of the band; as they are now
         /// in flight, for a folded leg.</summary>
         public static MassKind BarMass => HighLogic.LoadedSceneIsEditor ? MassKind.Full : MassKind.Current;
     }
