@@ -50,8 +50,9 @@ import ksptest  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "construction"))
 import construction  # noqa: E402
 from construction import read_markdown, first  # noqa: E402,F401
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "damper-bounce", "automation"))
-import damperbounce  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "common"))
+import wheels  # noqa: E402
+from wheels import speed, percent, dot, unit, flat, cross, metres  # noqa: E402,F401
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 GROUP_FOLDER = os.path.dirname(AUTOMATION)
@@ -341,36 +342,6 @@ def run_main(description, page):
 
 # --- Extracting --------------------------------------------------------------------------------------------------
 
-def speed(value):
-    """A speed in m/s, or in mm/s below 0.1 m/s."""
-    if value is None:
-        return "none"
-    return "%.2f m/s" % value if abs(value) >= 0.1 else "%.2f mm/s" % (value * 1000)
-
-
-def percent(value):
-    return "none" if value is None else "%.1f %%" % (value * 100)
-
-
-def dot(a, b):
-    return sum(x * y for x, y in zip(a, b))
-
-
-def unit(a):
-    n = math.sqrt(dot(a, a))
-    return [x / n for x in a] if n > 0 else [0.0, 0.0, 0.0]
-
-
-def flat(a, up):
-    """a less its part along up."""
-    d = dot(a, up)
-    return [x - d * u for x, u in zip(a, up)]
-
-
-def cross(a, b):
-    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-
-
 def rows_of(data, scene):
     """The samples of a table as dicts: time, the vessel's numbers, and per wheel its compression (contact depth less
     the collider's centre, over the travel: 1 on its end-stop, the LT-1's offset counted), load, grounded; then
@@ -641,12 +612,6 @@ def extract_main(page):
 
 # --- Validating --------------------------------------------------------------------------------------------------
 
-def metres(cell):
-    """A speed of a cell, in m/s."""
-    number = first(cell or "")
-    return None if number is None else number / 1000 if "mm/s" in cell else number
-
-
 def share(cell):
     """A share of a cell, from 0 to 1."""
     number = first(cell or "")
@@ -683,15 +648,15 @@ def row(tables, title):
 # --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
 
 SAVED_CLAIM = "the save holds the craft of the save it started from"
-TUNING = damperbounce.TUNING
-strip_tuning = damperbounce.strip_tuning
-terrain_module = damperbounce.terrain_module
-read_scene = damperbounce.read_scene
-extract_scene = damperbounce.extract_scene
-in_save = damperbounce.in_save
-read_files = damperbounce.read_files
-extract_files = damperbounce.extract_files
-check_files = damperbounce.check_files
+TUNING = wheels.TUNING
+strip_tuning = wheels.strip_tuning
+terrain_module = wheels.terrain_module
+read_scene = wheels.read_scene
+extract_scene = wheels.extract_scene
+in_save = wheels.in_save
+read_files = wheels.read_files
+extract_files = wheels.extract_files
+check_files = wheels.check_files
 
 
 def check_scene(checks, tables, page):

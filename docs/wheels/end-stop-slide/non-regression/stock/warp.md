@@ -21,8 +21,8 @@ a slope of about 20° west of the space centre.
 
 1. Load the save.
 2. Soften its springs onto its end-stops: on stock, Spring/Damper set by hand and Spring Strength 0.3, in the window of
-   a front wheel and of a rear wheel; with this mod, in its Suspensions window, Kerbin as the body, 0.01 t typed, the
-   weight shared by the vessel's centre of mass, *Compression* 33 %, then *Auto*.
+   a front wheel and of a rear wheel; with this mod, by the script, with the tool `suspension_tuning_auto`, for a mass
+   of 0.01 t on Kerbin, shared by the vessel's centre of mass, and a compression of 33 %.
 3. Wait 3 s, and warp the time on rails for 60 s, as *Warp To* does.
 4. Watch the rover for 30 s once back to normal time.
 
@@ -40,7 +40,7 @@ loaded once with this mod and saved again once the rover has come to rest, what 
 | share of the weight the tyres read (median) | 27 % | 96 % |
 | top speed over the ground, from 2 s on | 1.16 m/s | 10 mm/s |
 | how far it turned in 30 s | −7.8° | 0.00° |
-| top speed over the last 10 s | 1.16 m/s | 0.40 mm/s |
+| top speed over the last 10 s | 1.16 m/s | 0.47 mm/s |
 | parts at the end | 19 of 19 | 19 of 19 |
 
 With this mod, the rover leaves the rails as the warp ends with its wheels on their end-stops, and holds: it moves at

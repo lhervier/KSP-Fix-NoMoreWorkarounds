@@ -77,7 +77,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui
             label.color = SuspensionsPalette.HelpTextColor;
             label.enableWordWrapping = true;
             label.text = ModLocalization.GetString(HighLogic.LoadedSceneIsEditor
-                ? "suspensions_helpEditor" : "suspensions_helpFlight");
+                ? "suspensions_helpEditor" : "suspensions_helpFlight",
+                FlightGlobals.GetHomeBody().displayName.LocalizeRemoveGender());
         }
     }
 }

@@ -28,8 +28,9 @@ Two saves of the same rover at rest on Eve: a Mk2 lander can, six TR-2L wheels e
 - *The heavy rover*, 14.05 t: 4.9 t of parts and 9 t of ore in three Small Holding Tanks.
 - *The bulldozer*, 13.96 t: the same with a blade of 3.5 t in front in place of one of its ore tanks.
 
-Its suspensions were never set: on stock, the game sets them as the save loads; with this mod, this mod does, from the
-rover's mass shared equally among its wheels ([Suspensions never set](../../fixed-tuning/README.md#suspensions-never-set)).
+Its suspensions are left as they come: on stock, set by the game as the save loads; with this mod, on the default setting, for the
+rover's mass halfway between empty and full tanks, shared equally among its wheels
+([Default or manual](../../fixed-tuning/README.md#default-or-manual)).
 
 1. Load the save.
 2. Watch the rover for 30 s from the moment physics starts.
@@ -47,15 +48,15 @@ are the saves the installs load. Unzip one into the folder of a sandbox game and
 
 | | on stock | with this mod |
 |---|---|---|
-| **The heavy rover**: top speed over the ground | 5.79 m/s | 38 mm/s |
+| **The heavy rover**: top speed over the ground | 5.79 m/s | 39 mm/s |
 | time with no wheel on the ground | 12 % | 0 |
-| top speed over the last 10 s | 2.34 m/s | 0.54 mm/s |
+| top speed over the last 10 s | 2.34 m/s | 0.23 mm/s |
 | rise | 0.68 m | 0.05 m |
 | `KSP.log` | `Hit Eve … and damaged wheel.` once | nothing |
-| **The bulldozer**: top speed over the ground | 5.31 m/s | 93 mm/s |
+| **The bulldozer**: top speed over the ground | 5.31 m/s | 0.10 m/s |
 | time with no wheel on the ground | 14 % | 0 |
-| top speed over the last 10 s | 2.63 m/s | 0.23 mm/s |
-| rise | 1.05 m | 0.01 m |
+| top speed over the last 10 s | 2.63 m/s | 0.14 mm/s |
+| rise | 1.05 m | 0.00 m |
 | `KSP.log` | nothing | nothing |
 
 ## What the measurements say

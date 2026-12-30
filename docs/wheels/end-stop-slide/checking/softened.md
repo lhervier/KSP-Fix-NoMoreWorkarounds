@@ -27,16 +27,17 @@ mod*, as installed.
 
 A rover of 2.37 t, a Mk2 lander can on four TR-2L wheels, 19 parts, at rest on flat ground near the space centre,
 brakes on, on the springs the game gives it (Spring/Damper: Auto). With this mod, which hides the game's sliders, its
-springs are set as the save loads, from the rover's mass shared equally among its wheels
-([Suspensions never set](../../fixed-tuning/README.md#suspensions-never-set)).
+springs are on the default setting, set as the save loads for the rover's mass halfway between empty and full tanks, shared
+equally among its wheels
+([Default or manual](../../fixed-tuning/README.md#default-or-manual)).
 
 1. Load the save, and wait until the rover lies still.
 2. Soften the springs, each step held 6 s:
    - on stock, in the window of a front wheel and of a rear wheel (the game sets each wheel's symmetry pair):
      Spring/Damper set by hand, then Spring Strength 0.8, 0.6, 0.4, 0.3, 0.2, 0.1 and 0.05;
-   - with this mod, in its Suspensions window (the button with a spring on the toolbar): Kerbin as the body, the
-     weight shared equally, *Compression* 33 %, then a mass typed and *Auto*: 1.2 t, 0.8 t, 0.6 t, 0.55 t, 0.3 t and
-     0.01 t, then 0.01 t with a *Compression* of 99 %. The lighter the mass typed, the softer the springs.
+   - with this mod, the script sets them with the tool `suspension_tuning_auto`, on Kerbin, the weight shared equally,
+     for a compression of 33 % and a mass of 1.2 t, 0.8 t, 0.6 t, 0.55 t, 0.3 t and 0.01 t, then 0.01 t with a
+     compression of 99 %. The lighter the mass, the softer the springs.
 3. Read each step over its last 2 s.
 
 The save made without this mod,
@@ -65,14 +66,14 @@ With this mod:
 
 | Mass typed, *Compression* | Spring | Deepest compression | Load of a wheel | Share of the weight the tyres read | Top speed |
 |---|---|---|---|---|---|
-| none, as loaded | 202 kN/m | 0.329 | 5.78 kN | 100 % | 0.16 mm/s |
-| 1.2 t, 33 % | 102 kN/m | 0.552 | 5.78 kN | 100 % | 0.12 mm/s |
-| 0.8 t, 33 % | 72.5 kN/m | 0.751 | 5.78 kN | 100 % | 0.09 mm/s |
-| 0.6 t, 33 % | 60.6 kN/m | 0.898 | 5.78 kN | 100 % | 0.07 mm/s |
-| 0.55 t, 33 % | 57.7 kN/m | 0.945 | 5.78 kN | 100 % | 0.07 mm/s |
-| 0.3 t, 33 % | 42.8 kN/m | 1.000, end-stop | 5.57 to 5.98 kN | 99.9 % | 0.15 mm/s |
-| 0.01 t, 33 % | 25.6 kN/m | 1.000, end-stop | 5.65 to 5.90 kN | 99.8 % | 0.17 mm/s |
-| 0.01 t, 99 % | 8.5 kN/m | 1.000, end-stop | 5.72 to 5.83 kN | 99.9 % | 0.17 mm/s |
+| none, as loaded | about 195 kN/m | 0.337 | 5.78 kN | 100 % | 0.10 mm/s |
+| 1.2 t, 33 % | 102 kN/m | 0.552 | 5.78 kN | 100 % | 0.04 mm/s |
+| 0.8 t, 33 % | 72.5 kN/m | 0.751 | 5.78 kN | 100 % | 0.04 mm/s |
+| 0.6 t, 33 % | 60.6 kN/m | 0.898 | 5.78 kN | 100 % | 0.04 mm/s |
+| 0.55 t, 33 % | 57.7 kN/m | 0.945 | 5.78 kN | 100 % | 0.05 mm/s |
+| 0.3 t, 33 % | 42.8 kN/m | 1.000, end-stop | 5.71 to 5.85 kN | 99.9 % | 0.10 mm/s |
+| 0.01 t, 33 % | 25.6 kN/m | 1.000, end-stop | 5.68 to 5.88 kN | 99.9 % | 0.12 mm/s |
+| 0.01 t, 99 % | 8.5 kN/m | 1.000, end-stop | 5.72 to 5.84 kN | 99.9 % | 0.20 mm/s |
 
 ## What the measurements say
 

@@ -58,10 +58,10 @@ its root part stands on the Mun (latitude, longitude, altitude), its robotic par
 |---|---|---|---|
 | parts, parts exploded | 750, 0 | 750, 0 | 750, 0 |
 | root part, since the first load | 0.0 mm | 0.0 mm | 0.0 mm |
-| farthest part against the root, the minute after (but the tanker and its arm) | 0.1 mm | 0.2 mm | 25.7 mm |
-| farthest part against the root, since the first load (but the tanker and its arm) | 0.0 mm | 41.9 mm | 40.1 mm |
-| robotic parts, since the first load | 0.00°, 0.000 m | 0.00°, 0.000 m | 0.00°, 0.004 m |
-| legs: compression | 29.9 to 48.7 % | 30.0 to 48.7 % | 30.0 to 48.6 % |
+| farthest part against the root, the minute after (but the tanker and its arm) | 0.1 mm | 0.1 mm | 0.1 mm |
+| farthest part against the root, since the first load (but the tanker and its arm) | 0.0 mm | 15.0 mm | 14.7 mm |
+| robotic parts, since the first load | 0.00°, 0.000 m | 0.00°, 0.000 m | 0.00°, 0.000 m |
+| legs: compression | 29.7 to 47.0 % | 29.9 to 46.3 % | 29.8 to 46.5 % |
 | on their end-stops, warnings | none | none | none |
 | pieces in the Suspensions window, listed | 25, 3 | 25, 3 | 25, 3 |
 
@@ -70,11 +70,11 @@ after an hour of time warp, or loaded again; the robotic parts stay where they w
 no warning comes up. The Suspensions window lists only the three pieces with something to set: the base itself, the
 lander and the tanker, out of 25.
 
-**What this page leaves alone.** The tanker is docked through a Clamp-O-Tron Jr. docking port: 20 kg held between
-pieces of tens of tonnes, which the physics holds badly. The tanker and the robotic arm it is docked to, 74 parts, rock
-on it a few centimetres, about every 7 seconds (a top speed of 34 mm/s), after a load or after time warp, or not,
-from one run to the next. Their shape is left out of the figures above; their robotic parts are read all the same, and
-the two 1P4 pistons of the arm move with it, by up to 13 mm in other runs.
+**What this page leaves alone.** The tanker is docked through a Clamp-O-Tron Jr. docking port: 20 kg held between pieces
+of tens of tonnes, which the physics holds badly. The tanker and the robotic arm it is docked to, 74 parts, may rock on
+it a few centimetres, about every 7 seconds, after a load or after time warp: at 34 mm/s in one run, not at all in the
+one of this page, where nothing goes faster than 6 mm/s. Their shape is left out of the figures above; their robotic
+parts are read all the same, and the two 1P4 pistons of the arm move with it, by up to 13 mm.
 
 ## Played by a script
 

@@ -23,11 +23,11 @@ mod*, as installed.
 A lander of 1.47 t, a Mk1 command pod, an OKTO2 probe core, four Z-100 batteries, an FL-T100 tank, empty, and a
 telescopic ladder, on four LT-1 legs, 12 parts, hanging from three launch clamps on the runway, 4.6 m above it. Its
 springs are at their softest: on stock, the game's sliders set by hand at their lowest (Spring Strength 0.05) in the
-craft; with this mod, which hides those sliders, its Suspensions window sets them.
+craft; with this mod, which hides those sliders, the script sets them.
 
 1. Load the save.
-2. With this mod: in its Suspensions window (the button with a spring on the toolbar), Kerbin as the body, 0.01 t
-   typed, the weight shared by the vessel's centre of mass, *Compression* 99 %, then *Auto*.
+2. With this mod: the script sets the springs with the tool `suspension_tuning_auto`, for a mass of 0.01 t on Kerbin,
+   shared by the vessel's centre of mass, and a compression of 99 %.
 3. Stage, as the space bar does: the clamps let the lander go, and it falls onto its legs.
 4. Watch it for 14 s from just before.
 
@@ -46,12 +46,12 @@ after.
 | | on stock | with this mod |
 |---|---|---|
 | **The fall**: speed at the touch | 9.4 m/s | 9.3 m/s |
-| fastest it went back up | 7.76 m/s | 0.27 m/s |
-| time with a leg on its end-stop over the first 3 s | 68 % | 95 % |
+| fastest it went back up | 7.76 m/s | 0.15 m/s |
+| time with a leg on its end-stop over the first 3 s | 68 % | 97 % |
 | time with no leg on the ground over the first 3 s | 0 | 0 |
-| **At rest**: share of the weight the feet read (median) | 0 % | 99.4 % |
-| how far it turned | 17.6° | 0.01° |
-| top speed over the last 10 s | 48 mm/s | 1.7 mm/s |
+| **At rest**: share of the weight the feet read (median) | 0 % | 99.6 % |
+| how far it turned | 17.6° | 0.6° |
+| top speed over the last 10 s | 48 mm/s | 2.0 mm/s |
 | parts at the end, its three clamps left behind | 12 | 12 |
 
 ## What the measurements say
@@ -60,8 +60,7 @@ after.
 of the touch, its legs still within reach of the ground. Once it has settled on its end-stops, its feet read none of
 its weight: it turns on itself by 18° and slides at 5 cm/s.
 
-**With this mod, the legs catch the lander on their end-stops**: it comes back up at a quarter of a metre per second at
-most. At rest, its feet read its whole weight, and it stays still.
+**With this mod, the legs catch the lander on their end-stops**: it comes back up at 0.15 m/s at most. At rest, its feet read its whole weight, and it stays still.
 
 ## Played by a script
 

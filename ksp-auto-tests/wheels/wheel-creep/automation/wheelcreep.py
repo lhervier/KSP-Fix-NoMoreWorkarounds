@@ -38,8 +38,9 @@ import ksptest  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "construction"))
 import construction  # noqa: E402
 from construction import read_markdown, first  # noqa: E402
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "damper-bounce", "automation"))
-import damperbounce  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "common"))
+import wheels  # noqa: E402
+from wheels import sub, dot, cross, median, turned, cell  # noqa: E402,F401
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 GROUP_FOLDER = os.path.dirname(AUTOMATION)
@@ -172,18 +173,6 @@ def run_main(description, page):
 
 # --- Extracting --------------------------------------------------------------------------------------------------
 
-def sub(a, b):
-    return [x - y for x, y in zip(a, b)]
-
-
-def dot(a, b):
-    return sum(x * y for x, y in zip(a, b))
-
-
-def cross(a, b):
-    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-
-
 def tilt(row, plane):
     """How far the plane of three wheels leans from the horizontal, in degrees."""
     p = [row["w%d_position" % n] for n in plane]
@@ -211,14 +200,6 @@ def rows_of(data, wheels, plane):
     return found
 
 
-def median(values):
-    values = sorted(v for v in values if v is not None)
-    if not values:
-        return None
-    middle = len(values) // 2
-    return values[middle] if len(values) % 2 else (values[middle - 1] + values[middle]) / 2
-
-
 def headings(entries):
     """The heading on the navball at the end of each stage, by stage, from the get_state after its marker."""
     found, stage = {}, None
@@ -230,13 +211,6 @@ def headings(entries):
             found[stage] = vessel.get("heading")
             stage = None
     return found
-
-
-def turned(before, after):
-    """The turn from heading before to heading after, in degrees, between -180 and 180."""
-    if before is None or after is None:
-        return None
-    return (after - before + 180) % 360 - 180
 
 
 def swung(before, after):
@@ -274,10 +248,6 @@ def print_roll(found):
                 "%+.2f°" % swung(near[0], near[-1])]
     print(ksptest.table(["slowest after", "speed then", "turned in the %d s around it" % (2 * REST_S),
                          "turned at the most"], [line + ["%.2f°" % most]]))
-
-
-def cell(value, form):
-    return "not read" if value is None else form % value
 
 
 def extract_main(page):
@@ -362,9 +332,9 @@ def validate_main(description, page, validate):
 
 # What is taken out of the save: what terrain.py takes out. The setting of the suspensions stays.
 terrain_module = construction.terrain_module
-read_scene = damperbounce.read_scene
-extract_scene = damperbounce.extract_scene
-in_save = damperbounce.in_save
+read_scene = wheels.read_scene
+extract_scene = wheels.extract_scene
+in_save = wheels.in_save
 SAVED_CLAIM = "the save holds the rover, landed, as the save it started from"
 
 
@@ -379,43 +349,9 @@ def saved_wanted(page):
     return LANDED[page]
 
 
-def tunings(path):
-    """The setting this mod keeps in each suspension of a save, in the order of the file: tunedHow, springRate and
-    tunedMass of its ModuleSuspensionTuning."""
-    found, setting = [], None
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            key, _, value = (x.strip() for x in line.partition("="))
-            if key == "name":
-                setting = {} if value == damperbounce.TUNING else None
-                if setting is not None:
-                    found.append(setting)
-            elif setting is not None and key in ("tunedHow", "springRate", "tunedMass"):
-                setting[key] = value
-    return found
-
-
-def read_files(start, saved):
-    """The game's setting of every suspension in both saves, and this mod's in the save made again."""
-    return dict(damperbounce.read_files(start, saved), tunings=tunings(saved))
-
-
-def extract_files(files, page):
-    """The game's setting of every suspension in both saves, then this mod's in the save made again."""
-    damperbounce.extract_files(files, page)
-    print("\n### Set for the mass they carry\n")
-    print(ksptest.table(["suspension", "set for", "spring", "mass"], [
-        [n + 1, t.get("tunedHow") or "none", t.get("springRate"), t.get("tunedMass")]
-        for n, t in enumerate((files or {}).get("tunings") or [])]))
-
-
-def check_tuned(checks, tables, page, count):
-    """The game's own setting of every suspension unchanged; this mod's, set for the current mass, on each of count."""
-    damperbounce.check_files(checks, tables, page)
-    rows = tables.get("Set for the mass they carry", [[]])[0]
-    checks.check("the %d suspensions set for the mass they carry now" % count,
-                 len(rows) == count and all(r["set for"] == "current" for r in rows),
-                 detail=", ".join("%s: %s t" % (r["set for"], r["mass"]) for r in rows) or "none")
+read_files = wheels.read_files_tuned
+extract_files = wheels.extract_files_tuned
+check_tuned = wheels.check_tuned
 
 
 def check_files(checks, tables, page):

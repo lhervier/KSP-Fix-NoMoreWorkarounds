@@ -5,16 +5,19 @@ using UnityEngine.UI;
 using com.github.lhervier.ksp.shared;
 using com.github.lhervier.ksp.shared.ugui;
 using com.github.lhervier.ksp.shared.ugui.button;
+using com.github.lhervier.ksp.shared.ugui.segmented;
 using com.github.lhervier.ksp.shared.ugui.slider;
 using com.github.lhervier.ksp.shared.ugui.sprites;
+using com.github.lhervier.ksp.shared.ugui.textfield;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 {
     /// <summary>
-    /// The body of a piece with suspensions: Dry, Current, Full (and Level in flight) for its ticked suspensions, the
-    /// common spring, how many are ticked with All and None, a cell per suspension, and how they stand in symmetry.
+    /// The body of a piece with suspensions: automatic or manual, and a cell per suspension. In manual, between them, the
+    /// spring's frame (its slider, the masses it can be set for, Level in flight, on which body), the damping ratio, how
+    /// many suspensions are ticked with All and None; and under them, how they stand in symmetry.
     /// </summary>
     internal class PieceBodyBuilder : IUGUIBuilder<PieceBodyController>
     {
@@ -46,30 +49,29 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
 
-            // Set for: a mass, Dry, Current, Full; on a second line, Level and what the masses count.
-            Transform setRow = Row(go.transform, "SetFor");
-            Label(setRow, ModLocalization.GetString("suspensions_setFor"), SuspensionsPalette.LabelFontSize,
-                SuspensionsPalette.LabelColor, SuspensionsPalette.RowLabelWidth);
-            ButtonController dry = MassButton(setRow, "Dry", "suspensions_dryTip");
-            ButtonController current = MassButton(setRow, "Current", "suspensions_currentTip");
-            ButtonController full = MassButton(setRow, "Full", "suspensions_fullTip");
-            Transform levelRow = Row(go.transform, "SetForMore");
-            Label(levelRow, "", SuspensionsPalette.LabelFontSize, SuspensionsPalette.LabelColor,
-                SuspensionsPalette.RowLabelWidth);
-            ButtonController level = null;
-            if (HighLogic.LoadedSceneIsFlight)
-            {
-                level = TextButton(levelRow, "Level", SuspensionsPalette.ButtonHeight, 11);
-                level.SetLabel(ModLocalization.GetString("suspensions_level"));
-                Tooltips.Attach(level.gameObject, ModLocalization.GetString("suspensions_levelTip"));
-            }
-            TextMeshProUGUI carries = Label(levelRow, ModLocalization.GetString("suspensions_withWhatItCarries"),
+            // Automatic or manual.
+            Transform modeRow = Row(go.transform, "Mode");
+            SegmentedController mode = new SegmentedBuilder()
+                .WithObjectName("Mode")
+                .WithParent(modeRow)
+                .WithOption(PieceBodyController.Auto, ModLocalization.GetString("suspensions_auto"),
+                    ModLocalization.GetString("suspensions_autoTip"))
+                .WithOption(PieceBodyController.Manual, ModLocalization.GetString("suspensions_manual"),
+                    ModLocalization.GetString("suspensions_manualTip"))
+                .Build();
+            TextMeshProUGUI carries = Label(modeRow, ModLocalization.GetString("suspensions_withWhatItCarries"),
                 SuspensionsPalette.SmallFontSize, SuspensionsPalette.SmallColor, -1f);
 
-            // Spring: slider and value.
-            Transform springRow = Row(go.transform, "Spring");
+            // In automatic, what it is set for: the mass counted and the body.
+            Transform autoRow = Row(go.transform, "AutoSetFor");
+            TextMeshProUGUI autoSetFor = Label(autoRow, "", SuspensionsPalette.SmallFontSize,
+                SuspensionsPalette.SmallColor, -1f);
+
+            // Spring, in a frame: slider and value; the masses it can be set for; Level, in flight; the body.
+            Transform spring = Frame(go.transform, "Spring");
+            Transform springRow = Row(spring, "Slider");
             Label(springRow, ModLocalization.GetString("suspensions_spring"), SuspensionsPalette.LabelFontSize,
-                SuspensionsPalette.LabelColor, SuspensionsPalette.RowLabelWidth);
+                SuspensionsPalette.LabelColor, -1f);
             SliderController slider = new SliderBuilder()
                 .WithParent(springRow)
                 .WithMin(0f)
@@ -80,6 +82,49 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             sliderLe.flexibleWidth = 1f;
             TextMeshProUGUI springValue = Label(springRow, "", 12, SuspensionsPalette.ValueColor, 78f);
             springValue.alignment = TextAlignmentOptions.MidlineRight;
+            Transform setRow = Row(spring, "SetFor");
+            ButtonController dry = MassButton(setRow, "Dry", "suspensions_dryTip");
+            ButtonController mean = MassButton(setRow, "Mean", "suspensions_meanTip");
+            ButtonController current = MassButton(setRow, "Current", "suspensions_currentTip");
+            ButtonController full = MassButton(setRow, "Full", "suspensions_fullTip");
+            ButtonController level = null;
+            if (HighLogic.LoadedSceneIsFlight)
+            {
+                // A row of its own: the four masses fill theirs.
+                Transform levelRow = Row(spring, "LevelRow");
+                level = TextButton(levelRow, "Level", SuspensionsPalette.ButtonHeight, 11);
+                level.SetLabel(ModLocalization.GetString("suspensions_level"));
+                Tooltips.Attach(level.gameObject, ModLocalization.GetString("suspensions_levelTip"));
+            }
+            Transform bodyRow = Row(spring, "Body");
+            Label(bodyRow, ModLocalization.GetString("suspensions_gravityOf"), SuspensionsPalette.LabelFontSize,
+                SuspensionsPalette.LabelColor, -1f);
+            ButtonController previous = TextButton(bodyRow, "PreviousBody", SuspensionsPalette.BodyButtonHeight, 12);
+            previous.SetLabel("\u2039");
+            TextMeshProUGUI body = Label(bodyRow, "", 12, SuspensionsPalette.ValueColor, 60f);
+            body.alignment = TextAlignmentOptions.Center;
+            ButtonController next = TextButton(bodyRow, "NextBody", SuspensionsPalette.BodyButtonHeight, 12);
+            next.SetLabel("\u203A");
+            ButtonController here = null;
+            if (HighLogic.LoadedSceneIsFlight)
+            {
+                here = TextButton(bodyRow, "Here", SuspensionsPalette.SmallButtonHeight, 9);
+                here.SetLabel(ModLocalization.GetString("suspensions_here"));
+            }
+
+            // Damping ratio.
+            Transform dampingRow = Row(go.transform, "Damping");
+            Label(dampingRow, ModLocalization.GetString("suspensions_damping"), SuspensionsPalette.LabelFontSize,
+                SuspensionsPalette.LabelColor, -1f);
+            TextFieldController damping = new TextFieldBuilder()
+                .WithParent(dampingRow)
+                .WithHeight(SuspensionsPalette.FieldHeight)
+                .WithFontSize(12)
+                .Build();
+            var dampingLe = damping.GetComponent<LayoutElement>() ?? damping.gameObject.AddComponent<LayoutElement>();
+            dampingLe.minWidth = dampingLe.preferredWidth = SuspensionsPalette.FieldWidth;
+            dampingLe.flexibleWidth = 0f;
+            Tooltips.Attach(damping.gameObject, ModLocalization.GetString("suspensions_dampingTip"));
 
             // Ticked: count, All, None.
             Transform tickRow = Row(go.transform, "Ticked");
@@ -143,17 +188,31 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 SuspensionsPalette.SmallColor, -1f);
             symmetry.alignment = TextAlignmentOptions.Center;
             BracketLine(bracketGo.transform);
-            bracketRowGo.SetActive(!string.IsNullOrEmpty(symmetryText));
+            bool symmetric = !string.IsNullOrEmpty(symmetryText);
+            bracketRowGo.SetActive(symmetric);
+
+            // What only shows in manual.
+            List<GameObject> manual = new List<GameObject> { spring.gameObject, dampingRow.gameObject, tickRow.gameObject };
+            if (symmetric)
+            {
+                manual.Add(bracketRowGo);
+            }
 
             return go
                 .AddComponent<PieceBodyController>()
                 .WithViewModel(_viewModel)
                 .WithPieceId(_piece != null ? _piece.Id : 0)
+                .WithModeChoice(mode)
+                .WithManualRows(manual)
+                .WithBodyChoice(previous, body, next, here)
+                .WithDampingField(damping)
+                .WithMeanButton(mean)
                 .WithFullButton(full)
                 .WithCurrentButton(current)
                 .WithDryButton(dry)
                 .WithLevelButton(level)
                 .WithCarriesLabel(carries)
+                .WithAutoSetFor(autoRow.gameObject, autoSetFor)
                 .WithSlider(slider)
                 .WithSpringLabel(springValue)
                 .WithTickedLabel(tickedCount)
@@ -241,6 +300,26 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             le.minHeight = le.preferredHeight = 1f;
             le.minWidth = 6f;
             le.flexibleWidth = 1f;
+        }
+
+        /// <summary>A bordered frame, its rows one under the other.</summary>
+        private static Transform Frame(Transform parent, string name)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var image = go.AddComponent<Image>();
+            image.sprite = SpritesGlobal.Border(SuspensionsPalette.FrameBgColor, SuspensionsPalette.FrameBorderColor, 1);
+            image.type = Image.Type.Sliced;
+            image.raycastTarget = false;
+            var layout = go.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(8, 8, 6, 6);
+            layout.spacing = 6f;
+            layout.childAlignment = TextAnchor.UpperLeft;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            return go.transform;
         }
 
         private static Transform Row(Transform parent, string name)

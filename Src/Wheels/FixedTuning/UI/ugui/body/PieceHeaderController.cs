@@ -75,8 +75,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             return this;
         }
 
-        /// <summary>The part highlighted while the separator badge is hovered; null otherwise.</summary>
-        private Part _highlighted;
+        /// <summary>The parts highlighted while the name is hovered; empty otherwise.</summary>
+        private readonly List<Part> _highlighted = new List<Part>();
 
         private BadgeController _byHand;
         public PieceHeaderController WithByHandBadge(BadgeController badge)
@@ -119,12 +119,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             {
                 _namePaw.OnClick.Add(OnNamePawClicked);
             }
-            if (_separator != null)
-            {
-                _separator.OnEnter.Add(OnSeparatorEnter);
-                _separator.OnExit.Add(Unhighlight);
-                _separator.OnClick.Add(OnSeparatorClicked);
-            }
             if (_namedHover != null)
             {
                 _namedHover.OnEnter = OnNamedEnter;
@@ -141,12 +135,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             if (_namePaw != null)
             {
                 _namePaw.OnClick.Remove(OnNamePawClicked);
-            }
-            if (_separator != null)
-            {
-                _separator.OnEnter.Remove(OnSeparatorEnter);
-                _separator.OnExit.Remove(Unhighlight);
-                _separator.OnClick.Remove(OnSeparatorClicked);
             }
             if (_namedHover != null)
             {
@@ -170,54 +158,56 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             Unhighlight();
         }
 
-        /// <summary>
-        /// Highlights the separator on the vessel, in the window's green, as the game highlights the parts picked for an
-        /// action group (EditorActionPartSelector): always on, until the mouse leaves.
-        /// </summary>
-        private void OnSeparatorEnter()
-        {
-            Piece piece = _viewModel != null ? _viewModel.Find(_pieceId) : null;
-            Highlight(piece != null ? piece.Separator : null);
-        }
-
-        /// <summary>Highlights the part that names the piece, while its name or its gear is hovered.</summary>
+        /// <summary>Highlights the whole piece while its name or its gear is hovered.</summary>
         private void OnNamedEnter()
         {
-            Piece piece = _viewModel != null ? _viewModel.Find(_pieceId) : null;
-            Highlight(piece != null ? piece.NamePart : null);
+            Highlight(_viewModel != null ? _viewModel.Find(_pieceId) : null);
         }
 
-        /// <summary>Opens the window of the separator.</summary>
-        private void OnSeparatorClicked()
+        /// <summary>
+        /// Highlights every part of the piece, its separator included, in the window's green, as the game highlights the
+        /// parts picked for an action group (EditorActionPartSelector): always on, until the mouse leaves.
+        /// </summary>
+        private void Highlight(Piece piece)
         {
-            Piece piece = _viewModel != null ? _viewModel.Find(_pieceId) : null;
-            if (piece != null && piece.Separator != null && UIPartActionController.Instance != null)
-            {
-                UIPartActionController.Instance.SpawnPartActionWindow(piece.Separator);
-            }
-        }
-
-        private void Highlight(Part part)
-        {
-            if (part == null || part == _highlighted)
+            Unhighlight();
+            if (piece == null)
             {
                 return;
             }
-            Unhighlight();
-            _highlighted = part;
+            foreach (Part part in piece.Parts)
+            {
+                Light(part);
+            }
+            if (piece.Separator != null && !_highlighted.Contains(piece.Separator))
+            {
+                Light(piece.Separator);
+            }
+        }
+
+        private void Light(Part part)
+        {
+            if (part == null)
+            {
+                return;
+            }
+            _highlighted.Add(part);
             part.SetHighlightType(Part.HighlightType.AlwaysOn);
             part.SetHighlightColor(SuspensionsPalette.HighlightColor);
             part.SetHighlight(true, false);
         }
 
-        /// <summary>Gives the highlighted part back to the game's own highlighting.</summary>
+        /// <summary>Gives the highlighted parts back to the game's own highlighting.</summary>
         private void Unhighlight()
         {
-            if (_highlighted != null)
+            foreach (Part part in _highlighted)
             {
-                _highlighted.SetHighlightDefault();
-                _highlighted = null;
+                if (part != null)
+                {
+                    part.SetHighlightDefault();
+                }
             }
+            _highlighted.Clear();
         }
 
         /// <summary>Opens the window of the part the piece is named after.</summary>
@@ -258,8 +248,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 _name.text = piece.NameSource == NameSource.Separator
                     ? ModLocalization.GetString("suspensions_under", piece.Name) : piece.Name;
                 _name.color = grey ? SuspensionsPalette.NameGreyColor : SuspensionsPalette.NameColor;
-                // Named after its separator: the badge already opens that part.
-                _namePaw.gameObject.SetActive(piece.NamePart != null && piece.NamePart != piece.Separator);
+                _namePaw.gameObject.SetActive(piece.NamePart != null);
 
                 // Without a type, the frame stays for the alignment but shows nothing: an empty square would read as a tick.
                 _iconFrame.enabled = piece.Type.HasValue;
@@ -276,7 +265,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                     string key = ModLocalization.GetString("suspensions_sep" + piece.SeparatorKind);
                     string color = ColorUtility.ToHtmlStringRGB(SuspensionsPalette.ChipKeyColor);
                     _separator.SetText($"<size={SuspensionsPalette.ChipKeyFontSize}><color=#{color}>{key}</color></size> " +
-                        piece.Separator.partInfo.title + " " + SpritesIcons.SpriteOrGlyph("paw", "\u2699", "*"));
+                        piece.Separator.partInfo.title);
                 }
                 _byHand.SetVisible(PieceChoices.ByHand(piece));
 

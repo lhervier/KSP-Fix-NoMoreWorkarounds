@@ -1,0 +1,245 @@
+ship = Tall Lander
+version = 1.12.5
+description = 
+type = VAB
+size = 4,8,4
+persistentId = 77001
+rot = 0,0,0,1
+vesselType = Lander
+PART
+{
+	part = mk2LanderCabin.v2_4290000000
+	partName = Part
+	persistentId = 88000
+	pos = 0.000000,10.000000,0.000000
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = 0
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = fuelTankSmall_4290001000
+	attN = bottom,fuelTankSmall_4290001000
+}
+PART
+{
+	part = fuelTankSmall_4290001000
+	partName = Part
+	persistentId = 88001
+	pos = 0.000000,9.041176,0.000000
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = 0
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = Decoupler.1_4290002000
+	attN = top,mk2LanderCabin.v2_4290000000
+	attN = bottom,Decoupler.1_4290002000
+}
+PART
+{
+	part = Decoupler.1_4290002000
+	partName = Part
+	persistentId = 88002
+	pos = 0.000000,8.435926,0.000000
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = 0
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = fuelTank.long_4290003000
+	attN = top,fuelTankSmall_4290001000
+	attN = bottom,fuelTank.long_4290003000
+}
+PART
+{
+	part = fuelTank.long_4290003000
+	partName = Part
+	persistentId = 88003
+	pos = 0.000000,6.510926,0.000000
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = 0
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = landingLeg1-2_4290010000
+	link = landingLeg1-2_4290011000
+	link = landingLeg1-2_4290012000
+	link = landingLeg1-2_4290013000
+	attN = top,Decoupler.1_4290002000
+}
+PART
+{
+	part = landingLeg1-2_4290010000
+	partName = Part
+	persistentId = 88010
+	pos = 0.536633,4.781409,-0.536633
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = -0.115075201,0.881119728,0.277815819,0.364971608
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = 0
+	attm = 1
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	sym = landingLeg1-2_4290011000
+	sym = landingLeg1-2_4290012000
+	sym = landingLeg1-2_4290013000
+	srfN = srfAttach,fuelTank.long_4290003000
+}
+PART
+{
+	part = landingLeg1-2_4290011000
+	partName = Part
+	persistentId = 88011
+	pos = -0.536631,4.781409,-0.536631
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = 0.115075134,0.881119609,0.277816057,-0.364971876
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = 0
+	attm = 1
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	sym = landingLeg1-2_4290010000
+	sym = landingLeg1-2_4290012000
+	sym = landingLeg1-2_4290013000
+	srfN = srfAttach,fuelTank.long_4290003000
+}
+PART
+{
+	part = landingLeg1-2_4290012000
+	partName = Part
+	persistentId = 88012
+	pos = -0.536631,4.781409,0.536631
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = 0.277815819,0.364971936,0.115075253,-0.881119728
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = 0
+	attm = 1
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	sym = landingLeg1-2_4290010000
+	sym = landingLeg1-2_4290011000
+	sym = landingLeg1-2_4290013000
+	srfN = srfAttach,fuelTank.long_4290003000
+}
+PART
+{
+	part = landingLeg1-2_4290013000
+	partName = Part
+	persistentId = 88013
+	pos = 0.536633,4.781409,0.536633
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = -0.277815998,0.364971995,0.115075186,0.88111949
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = 0
+	attm = 1
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	sym = landingLeg1-2_4290010000
+	sym = landingLeg1-2_4290011000
+	sym = landingLeg1-2_4290012000
+	srfN = srfAttach,fuelTank.long_4290003000
+}

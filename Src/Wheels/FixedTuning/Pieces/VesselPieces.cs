@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using KSP.Localization;
 using KSP.UI;
 using UnityEngine;
 
@@ -221,18 +222,40 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             return mass;
         }
 
-        /// <summary>Gathers the piece's suspensions and masses, and names it.</summary>
+        /// <summary>Where the mass of <paramref name="p"/> acts, in world space: its centre of mass, or its parent's when the
+        /// game gives it no physics of its own, as the editor's marker counts it (EditorMarker_CoM).</summary>
+        private static Vector3d CentreOf(Part p)
+        {
+            Part body = p.physicalSignificance == Part.PhysicalSignificance.FULL || p.parent == null ? p : p.parent;
+            return body.transform.position + body.transform.rotation * body.CoMOffset;
+        }
+
+        /// <summary>Gathers the piece's suspensions, masses and centres of mass, and names it.</summary>
         private static void Finish(Piece piece, string vesselName)
         {
             piece.Suspensions.AddRange(FixedTuning.TuningsOf(piece.Parts));
             foreach (Part p in piece.Parts)
             {
-                float mass = MassOf(p);
-                piece.DryMass += mass;
-                piece.CurrentMass += mass + p.GetResourceMass();
-                piece.FullMass += mass + FullResourceMass(p);
+                double dry = MassOf(p);
+                double current = dry + p.GetResourceMass();
+                double full = dry + FullResourceMass(p);
+                Vector3d centre = CentreOf(p);
+                piece.DryMass += dry;
+                piece.CurrentMass += current;
+                piece.FullMass += full;
+                piece.DryMoment += centre * dry;
+                piece.CurrentMoment += centre * current;
+                piece.FullMoment += centre * full;
             }
             Name(piece, vesselName);
+        }
+
+        /// <summary>
+        /// A vessel's name as the game shows it: the crafts that come with KSP are named by a tag (#autoLOC_...).
+        /// </summary>
+        public static string DisplayName(string vesselName)
+        {
+            return string.IsNullOrEmpty(vesselName) ? "" : Localizer.Format(vesselName);
         }
 
         /// <summary>
@@ -264,7 +287,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
 
             if (named != null)
             {
-                piece.Name = named.vesselNaming.vesselName;
+                piece.Name = DisplayName(named.vesselNaming.vesselName);
                 piece.NameSource = NameSource.Given;
                 piece.NamePart = named;
                 piece.Type = named.vesselNaming.vesselType;
@@ -275,7 +298,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
                 ModuleDockingNode port = piece.Separator.FindModuleImplementing<ModuleDockingNode>();
                 if (port != null && port.vesselInfo != null && !string.IsNullOrEmpty(port.vesselInfo.name))
                 {
-                    piece.Name = port.vesselInfo.name;
+                    piece.Name = DisplayName(port.vesselInfo.name);
                     piece.NameSource = NameSource.Docked;
                     piece.NamePart = piece.Separator;
                     piece.Type = port.vesselInfo.vesselType;
@@ -291,7 +314,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             }
             if (piece.Parent == null)
             {
-                piece.Name = vesselName;
+                piece.Name = DisplayName(vesselName);
                 piece.NameSource = NameSource.Vessel;
                 return;
             }

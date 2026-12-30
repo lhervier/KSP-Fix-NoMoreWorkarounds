@@ -8,13 +8,13 @@ one by one, each with its own switch in `GameData/KSPFixNoMoreWorkarounds/Plugin
 
 To fix some of these bugs, the mod has to change the gameplay. Know these before you install it.
 
-**Suspensions: you set your springs.** KSP sets the spring of every wheel and landing leg again at every physics step,
+**Suspensions: springs that hold still.** KSP sets the spring of every wheel and landing leg again at every physics step,
 from a load it cannot compute: rovers bounce on Eve, and a rover docked to a base jumps up on its wheels. With this
-mod, you set each spring once, with a window that does the maths, and nothing changes it behind your back.
+mod, each spring is set once, for what its vessel weighs: by itself, or by you, with a window that does the maths.
 
 **→ [The player's guide: springs](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/)**
-([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): five short illustrated
-chapters, with animations to play with. The fixes behind it: [Wheels](#wheels).
+([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): four short illustrated
+pages, with animations to play with. The fixes behind it: [Wheels](#wheels).
 
 **Docking: [Docking Snap](docs/docking/docking-snap/README.md).** When two ports capture each other, KSP closes the
 gap between them at once, by turning a whole vessel around its root. A few degrees at the ports are a metre or more
@@ -195,7 +195,7 @@ suspensions share: [the wheels](docs/wheels/README.md).
 
 | Fix | The bug | |
 |---|---|---|
-| [Damper Bounce](docs/wheels/damper-bounce/README.md) | Heavy rovers on light wheels bounce off the ground: think of a rover on Eve. | [See it](docs/wheels/damper-bounce/imgs/bulldozer-stock-eve.gif) |
+| [Damper Bounce](docs/wheels/damper-bounce/README.md) | Dampers throw vessels off the ground: a light probe on the runway, a rover on Eve, light or heavy. | [See it](docs/wheels/damper-bounce/imgs/bulldozer-stock-eve.gif) |
 | [End-Stop Slide](docs/wheels/end-stop-slide/README.md) | A rover resting on its end-stops slides, sideways on flat ground and down a slope, brakes on. | [See it](docs/wheels/end-stop-slide/imgs/rover.gif) |
 | [Fixed Tuning](docs/wheels/fixed-tuning/README.md) | Suspensions throw light vessels off the ground, and push vessels up when something else carries them. | |
 | [Phantom Slide](docs/wheels/phantom-slide/README.md) | A heavy vessel of many parts, parked on its wheels with its brakes on, creeps slowly sideways. | [See it](docs/wheels/phantom-slide/imgs/crane-sliding.gif) |

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui;
+using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 {
@@ -141,8 +142,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             {
                 TuningChoices.Damping = (float)dampingRatio;
             }
-            // Every suspension chosen, as the window's All button does.
-            TuningChoices.LeftOut.Clear();
             if (SuspensionsViewModel.Instance != null)
             {
                 SuspensionsViewModel.Instance.Refresh();
@@ -153,8 +152,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         [McpTool("suspension_pieces_read",
             "Reads the Suspensions window as it shows the vessel being built or the active vessel: per piece (root first, " +
             "each before its children), id, depth, name and where it comes from, separator, dry, current and " +
-            "full mass, the mass Dry, Current and Full set for, the carried / carries-its-parent ticks, whether they and " +
-            "Level are lit, by hand, " +
+            "full mass, the mass Dry, Mean, Current and Full set for, the link to its parent, automatic or not, its body " +
+            "and damping ratio (null: they differ), whether the masses and Level are lit, by hand, " +
             "and per suspension its tick, spring, how it was set and its bar (state, percent).")]
         internal static object PiecesRead()
         {
@@ -207,13 +206,19 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                     { "fullMass", System.Math.Round(piece.FullMass, 3) },
                     { "currentMass", System.Math.Round(piece.CurrentMass, 3) },
                     { "dryMass", System.Math.Round(piece.DryMass, 3) },
-                    { "setForFull", System.Math.Round(PieceChoices.RefMass(piece, MassKind.Full), 3) },
-                    { "setForCurrent", System.Math.Round(PieceChoices.RefMass(piece, MassKind.Current), 3) },
-                    { "setForDry", System.Math.Round(PieceChoices.RefMass(piece, MassKind.Dry), 3) },
+                    { "setForFull", System.Math.Round(PieceLoads.RefMass(piece, MassKind.Full), 3) },
+                    { "setForMean", System.Math.Round(PieceLoads.RefMass(piece, MassKind.Mean), 3) },
+                    { "setForCurrent", System.Math.Round(PieceLoads.RefMass(piece, MassKind.Current), 3) },
+                    { "setForDry", System.Math.Round(PieceLoads.RefMass(piece, MassKind.Dry), 3) },
                     { "link", PieceChoices.LinkOf(piece).ToString() },
                     { "linkChoices", PieceChoices.LinkChoices(piece).ConvertAll(l => (object)l.ToString()) },
                     { "carried", PieceChoices.IsCarried(piece) },
                     { "carriesParent", PieceChoices.IsCarryingParent(piece) },
+                    { "auto", piece.HasSuspensions && PieceChoices.IsAuto(piece) },
+                    { "autoLine", AutoLine(piece) },
+                    { "body", PieceChoices.BodyOf(piece).bodyName },
+                    { "dampingRatio", PieceDamping(piece) },
+                    { "meanLit", piece.HasSuspensions && PieceChoices.Holds(piece, MassKind.Mean) },
                     { "fullLit", piece.HasSuspensions && PieceChoices.Holds(piece, MassKind.Full) },
                     { "currentLit", piece.HasSuspensions && PieceChoices.Holds(piece, MassKind.Current) },
                     { "dryLit", piece.HasSuspensions && PieceChoices.Holds(piece, MassKind.Dry) },
@@ -228,9 +233,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             return new Dictionary<string, object>
             {
                 { "active", FixedTuning.IsActive },
-                { "body", TuningChoices.Body != null ? TuningChoices.Body.bodyName : "" },
                 { "compressionPct", 100.0 * TuningChoices.Compression },
-                { "dampingRatio", (double)TuningChoices.Damping },
                 { "windowOpen", SuspensionsViewModel.Instance != null && SuspensionsViewModel.Instance.WindowOpen },
                 { "pieces", pieces }
             };
@@ -238,10 +241,11 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 
         [McpTool("suspension_piece_set",
             "Does what a click in the Suspensions window does, on the piece of id pieceId (from suspension_pieces_read): " +
-            "action dry, current, full, level, spring (value: kN/m), onParent / apart / carriesParent (the link to its " +
+            "action auto, manual, dry, mean, current, full, level, spring (value: kN/m), damping (value: the ratio), body " +
+            "(body: its name), onParent / apart / carriesParent (the link to its " +
             "parent), tick (partId: the " +
             "suspension's part, value: 1 or 0), all / none (ticks). Returns what was done, then the read of the pieces.")]
-        internal static object PieceSet(double pieceId, string action, double value = 0, double partId = 0)
+        internal static object PieceSet(double pieceId, string action, double value = 0, double partId = 0, string body = "")
         {
             if (!FixedTuning.Enabled)
             {
@@ -256,6 +260,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             string result = "done";
             switch (action)
             {
+                case "auto": PieceChoices.SetAuto(piece, true); break;
+                case "manual": PieceChoices.SetAuto(piece, false); break;
+                case "mean": PieceChoices.SetFor(piece, MassKind.Mean); break;
+                case "damping": PieceChoices.SetDamping(piece, (float)value); break;
+                case "body":
+                    CelestialBody found = FlightGlobals.GetBodyByName(body);
+                    if (found == null || !found.hasSolidSurface)
+                    {
+                        return new Dictionary<string, object> { { "result", $"No body with a surface named {body}" } };
+                    }
+                    PieceChoices.SetBody(piece, found);
+                    break;
                 case "full": PieceChoices.SetFor(piece, MassKind.Full); break;
                 case "current": PieceChoices.SetFor(piece, MassKind.Current); break;
                 case "dry": PieceChoices.SetFor(piece, MassKind.Dry); break;
@@ -291,6 +307,31 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
                 }
             }
             return answer;
+        }
+
+        /// <summary>
+        /// What the line of automatic shows, in any language: the mass it counts, the mass now, the body (internal
+        /// name); null when the piece is not in automatic.
+        /// </summary>
+        private static object AutoLine(Piece piece)
+        {
+            if (!piece.HasSuspensions || !PieceChoices.IsAuto(piece))
+            {
+                return null;
+            }
+            return new Dictionary<string, object>
+            {
+                { "mean", PieceBodyController.Mass(PieceLoads.RefMass(piece, MassKind.Mean)) },
+                { "now", PieceBodyController.Mass(PieceLoads.RefMass(piece, MassKind.Current)) },
+                { "body", PieceBodyController.AutoBody(piece).bodyName }
+            };
+        }
+
+        /// <summary>The damping ratio of the piece's ticked suspensions; null when they differ.</summary>
+        private static object PieceDamping(Piece piece)
+        {
+            float damping;
+            return PieceChoices.Damping(piece, out damping) ? (object)System.Math.Round(damping, 3) : null;
         }
 
         private static string VesselName()

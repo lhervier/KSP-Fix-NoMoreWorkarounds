@@ -60,11 +60,11 @@ build, `damperLimit`, `kerbinCurve` (the spring below 1 g) and `bumpStopLoad`. T
 
 ## The scenarios
 
-Each loads a save, copied into a sandbox game, and waits 10 s before measuring. The crane's saves are in
-[`saves/`](../../../ksp-auto-tests/common/vessel-bodies/saves/), the others in the folder of the fix whose checked cases use them:
-[`SuspensionBounceRoverFlat`](../../../ksp-auto-tests/wheels/end-stop-slide/saves/SuspensionBounceRoverFlat.sfs) and
-[`SuspensionBounceEndStopsFlat`](../../../ksp-auto-tests/wheels/end-stop-slide/saves/SuspensionBounceEndStopsFlat.sfs) in End-Stop Slide,
-[`SuspensionBounceLightRoverEve`](../../../ksp-auto-tests/wheels/fixed-tuning/saves/SuspensionBounceLightRoverEve.sfs) in Fixed Tuning. The crane
+Each loads a save, copied into a sandbox game, and waits 10 s before measuring. The saves are all in
+[`saves/`](../../../ksp-auto-tests/common/vessel-bodies/saves/): the crane's,
+[`SuspensionBounceRoverFlat`](../../../ksp-auto-tests/common/vessel-bodies/saves/SuspensionBounceRoverFlat.sfs),
+[`SuspensionBounceEndStopsFlat`](../../../ksp-auto-tests/common/vessel-bodies/saves/SuspensionBounceEndStopsFlat.sfs) and
+[`SuspensionBounceLightRoverEve`](../../../ksp-auto-tests/common/vessel-bodies/saves/SuspensionBounceLightRoverEve.sfs). The crane
 on its end-stops is lowered onto them with the game's *Spring Strength* slider, which this mod hides unless
 `enabled = false` in the `FixedTuning` node. The table is that of the campaigns of the earlier build;
 [The current version](#the-current-version) says what its campaign does otherwise.
@@ -79,7 +79,7 @@ on its end-stops is lowered onto them with the game's *Spring Strength* slider, 
 
 A save of the crane already on its end-stops is not used: loading it breaks the crane, a wheel going through the
 ground and parts exploding as it settles. Lowered onto them after the load, it holds. The tanker it carries keeps its
-four legs on their automatic springs.
+four legs on their default springs.
 
 ## Taking a measurement
 
@@ -136,8 +136,8 @@ What this campaign does otherwise than the table of [The scenarios](#the-scenari
   before measuring.
 - **The crane on its end-stops** is lowered onto them, 10 s after the load, to springs that leave its wheels on their
   end-stops but still carry over half its weight, which the tyres read: it holds still in the three configurations,
-  End-Stop Slide off included. With Fixed Tuning on, this mod's suspension window sets every suspension of the vessel,
-  the tanker's legs too: *Auto* at two thirds of the travel, then 5 s later *Auto* for a mass of 8 t at a third of the
+  End-Stop Slide off included. With Fixed Tuning on, the tool `suspension_tuning_auto` sets every suspension of the
+  vessel, the tanker's legs too: for two thirds of the travel, then 5 s later for a mass of 8 t and a third of the
   travel; with Fixed Tuning off, each TR-2L wheel's *Spring Strength* to 0.5, then 5 s later to 1.0. Either way, the
   tyres read 54 to 55 % of the crane's weight with End-Stop Slide off. 60 s more before measuring.
 

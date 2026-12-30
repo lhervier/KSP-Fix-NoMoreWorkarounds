@@ -55,7 +55,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             // First line: icon, name, separator, by hand.
             Transform line1 = Line(go.transform, "Line1", 0);
             Image icon = BuildIcon(line1);
-            // The name and its gear, one block: hovering it highlights the part that names the piece, the gear opens it.
+            // The name and its gear, one block: hovering it highlights the whole piece, the gear opens it.
             var namedGo = new GameObject("Named", typeof(RectTransform));
             namedGo.transform.SetParent(line1, false);
             var namedBg = namedGo.AddComponent<Image>();
@@ -96,15 +96,13 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             var gapLe = gapGo.AddComponent<LayoutElement>();
             gapLe.minWidth = gapLe.preferredWidth = 4f;
 
-            // The separator's badge is a button: hovering it highlights the separator, a click opens its window.
+            // The separator's badge: what splits the piece from its parent, a label only.
             BadgeController separator = new BadgeBuilder()
                 .WithObjectName("Separator")
                 .WithParent(line1)
                 .WithText("")
                 .WithFontSize(SuspensionsPalette.ChipValueFontSize)
                 .WithColors(SuspensionsPalette.ChipValueColor, DefaultPalette.AccentBgColor, DefaultPalette.AccentBorderColor)
-                .WithClickable(SuspensionsPalette.ChipHoverTextColor, SuspensionsPalette.ChipHoverBgColor,
-                    DefaultPalette.AccentColor)
                 .WithPadding(5f, 1)
                 .WithContentSizeFitter()
                 .WithTooltip(ModLocalization.GetString("suspensions_separatorTip"))

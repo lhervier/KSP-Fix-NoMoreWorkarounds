@@ -71,15 +71,15 @@ whether each landing gear touches, how far it is pushed in, and its spring.
 |---|---|---|
 | **Aeris 3A**: touches at, sinking at | 60.0 m/s, 1.5 m/s | 60.0 m/s, 1.5 m/s |
 | back in the air after the touch | **5.4 s** | **never** |
-| main gears pushed in, at most | 103 % | 72 % |
-| nose gear pushed in, at most | 100 % | 84 % |
-| stops, past the start of the runway | 1224 m | 1279 m |
+| main gears pushed in, at most | 103 % | 69 % |
+| nose gear pushed in, at most | 100 % | 100 %, braking |
+| stops, past the start of the runway | 1224 m | 1280 m |
 | parts left, of 18 | 18 | 18 |
 | **Stearwing A300**: touches at, sinking at | 85.0 m/s, 1.4 m/s | 85.0 m/s, 1.4 m/s |
 | back in the air after the touch | never | never |
-| main gears pushed in, at most | 70 % | 46 % |
-| nose gear pushed in, at most | 93 % | 41 % |
-| stops, past the start of the runway | 1247 m | 1232 m |
+| main gears pushed in, at most | 70 % | 41 % |
+| nose gear pushed in, at most | 93 % | 87 %, braking |
+| stops, past the start of the runway | 1247 m | 1220 m |
 | parts left, of 56 | 56 | 56 |
 
 **Both planes land whole, in stock KSP and with this mod**, at the same speed and the same place.
@@ -88,16 +88,21 @@ whether each landing gear touches, how far it is pushed in, and its spring.
 KSP, never with this mod. The Stearwing was landed three times in each, without a bounce.
 
 **In stock KSP, the Aeris bounces.** Its three gears reach the end of their travel, and throw the plane back up. It flies
-on for five seconds, climbs nine metres, and comes down again. With this mod, the gears stop short of their
-end, and the wheels stay on the runway.
+on for five seconds, climbs nine metres, and comes down again. With this mod, the main gears stop short of
+their end, and the wheels stay on the runway.
+
+**With this mod, the nose gears are pushed in by the braking, not by the touch.** At the touch, that of the Aeris goes to
+31 %. Ten seconds later, as the plane brakes to a stop, all its weight comes onto it: it is at its end-stop for a fifth
+of a second, at 4 m/s, and the plane neither bounces nor breaks. Its spring is set for what it carries at rest
+([Default or manual](../../wheels/fixed-tuning/README.md#default-or-manual)).
 
 **It bounces because it was loaded in the air.** KSP does not save the springs of the gears, and works them out again only
 once a wheel is on the ground: the plane touches without any. A plane that has just taken off still has them, and does not
 bounce. [Fixed Tuning](../../wheels/fixed-tuning/README.md) sets them in the air too:
 [a plane loaded in the air](../../wheels/fixed-tuning/checking/loaded-in-flight.md).
 
-**The Stearwing does not bounce in either.** In stock KSP, its nose gear is pushed almost to its end; with this mod, less
-than half way.
+**The Stearwing does not bounce in either.** In stock KSP, its nose gear is pushed almost to its end as it
+touches; with this mod, close to it too, but as it brakes.
 
 ## Played by a script
 

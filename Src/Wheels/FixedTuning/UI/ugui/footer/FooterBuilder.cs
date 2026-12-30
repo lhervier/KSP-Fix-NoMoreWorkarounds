@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using com.github.lhervier.ksp.shared;
 using com.github.lhervier.ksp.shared.ugui;
-using com.github.lhervier.ksp.shared.ugui.button;
 using com.github.lhervier.ksp.shared.ugui.sprites;
 using com.github.lhervier.ksp.shared.ugui.textfield;
 using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles;
@@ -11,8 +10,7 @@ using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles;
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.footer
 {
     /// <summary>
-    /// The footer: the body the settings are made for (with HERE in flight), the compression aimed at and the damping
-    /// ratio, and under them what the last levelling answered.
+    /// The footer: the compression aimed at, and under it what the last levelling answered.
     /// </summary>
     internal class FooterBuilder : IUGUIBuilder<FooterController>
     {
@@ -49,37 +47,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.footer
             row.childForceExpandHeight = false;
             Transform r = rowGo.transform;
 
-            bool flight = HighLogic.LoadedSceneIsFlight;
-            Label(r, ModLocalization.GetString(flight ? "suspensions_gravityOf" : "suspensions_predictOn"),
-                SuspensionsPalette.LabelColor, 11, -1f);
-            ButtonController previous = SquareButton(r, "PreviousBody", "\u2039");
-            TextMeshProUGUI body = Label(r, "", SuspensionsPalette.ValueColor, 12, 60f);
-            body.alignment = TextAlignmentOptions.Center;
-            ButtonController next = SquareButton(r, "NextBody", "\u203A");
-            ButtonController here = null;
-            if (flight)
-            {
-                here = new ButtonBuilder()
-                    .WithObjectName("Here")
-                    .WithLabel(ModLocalization.GetString("suspensions_here"))
-                    .WithSize(16f)
-                    .WithFontSize(9)
-                    .WithAutoWidth(5f)
-                    .WithBackgroundColor(SuspensionsPalette.ButtonColor)
-                    .WithHoverColor(SuspensionsPalette.ButtonHoverColor)
-                    .WithTextColor(SuspensionsPalette.ButtonTextColor)
-                    .Build();
-                here.transform.SetParent(r, false);
-            }
-            var spacer = new GameObject("Spacer", typeof(RectTransform));
-            spacer.transform.SetParent(r, false);
-            spacer.AddComponent<LayoutElement>().flexibleWidth = 1f;
-
             Label(r, ModLocalization.GetString("suspensions_target"), SuspensionsPalette.LabelColor, 11, -1f);
             TextFieldController target = Field(r);
             Label(r, "%", SuspensionsPalette.LabelColor, 11, -1f);
-            Label(r, ModLocalization.GetString("suspensions_damping"), SuspensionsPalette.LabelColor, 11, -1f);
-            TextFieldController damping = Field(r);
 
             TextMeshProUGUI status = Label(go.transform, "", SuspensionsPalette.SmallColor, 10, -1f);
             status.enableWordWrapping = true;
@@ -87,10 +57,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.footer
             return go
                 .AddComponent<FooterController>()
                 .WithViewModel(_viewModel)
-                .WithBodyButtons(previous, next, here)
-                .WithBodyLabel(body)
                 .WithTargetField(target)
-                .WithDampingField(damping)
                 .WithStatusLabel(status);
         }
 
@@ -111,21 +78,6 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.footer
                 le.minWidth = le.preferredWidth = width;
             }
             return label;
-        }
-
-        private static ButtonController SquareButton(Transform parent, string name, string glyph)
-        {
-            ButtonController button = new ButtonBuilder()
-                .WithObjectName(name)
-                .WithLabel(glyph)
-                .WithSize(20f)
-                .WithFontSize(12)
-                .WithBackgroundColor(SuspensionsPalette.ButtonColor)
-                .WithHoverColor(SuspensionsPalette.ButtonHoverColor)
-                .WithTextColor(SuspensionsPalette.ButtonTextColor)
-                .Build();
-            button.transform.SetParent(parent, false);
-            return button;
         }
 
         private static TextFieldController Field(Transform parent)

@@ -6,7 +6,7 @@
 <title>{{t:index.title}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --sky:light-dark(#8583b9,#2f2c57);--sky2:light-dark(#9d9bcb,#3b3868);
@@ -106,234 +106,168 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;accent-color:var(--blu
 footer{font-size:15px}
 footer p{max-width:none}
 @media(prefers-reduced-motion:reduce){.screen img{transition:none}}
+/* Pages of the guide, the same bar at the top and at the foot */
+nav.chap{justify-content:flex-start;align-items:baseline}
+nav.chap span[aria-current]{opacity:1;border-bottom:3px solid transparent;color:var(--ocre)}
+.sky nav.chap a{color:var(--onsky)}
+footer.band{padding-block:clamp(28px,4vw,48px)}footer p:last-child{margin:0}
+.hero h1{text-wrap:balance}h2,h3{text-wrap:balance}
+.gap{margin-top:clamp(40px,6vw,80px)}
+.shot{margin:0;background:var(--tower);border-radius:18px;padding:10px;box-shadow:0 10px 0 var(--towerdk)}
+.shot img{display:block;width:100%;height:auto;border-radius:10px}
+.shot figcaption{color:#f1f0fb;font-size:15px;padding:10px 4px 0}
+.callout{margin:0;max-width:none;background:var(--ocre);color:#1d1b3a;border-radius:22px;padding:24px 30px;font-weight:900;font-size:clamp(22px,2.8vw,32px);line-height:1.2;box-shadow:0 8px 0 light-dark(#d19a2e,#b8862a)}
+.callout span{display:block;font-size:18px;font-weight:700;line-height:1.5;margin-top:10px}
+.callout.blue{background:var(--blue);color:#fff;box-shadow:0 8px 0 var(--bluedk)}
+.warnbox{border-left:5px solid var(--ocre);padding:4px 0 4px 18px;margin:20px 0;max-width:none}
+.list{padding-left:1.2em;margin:0 0 1em;max-width:66ch}.list li{margin-bottom:6px}
+.step h3{margin:0 0 6px}.step svg{display:block;width:120px;height:90px;margin-bottom:8px}
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}.steps.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:820px){.steps.three,.steps.two-up{grid-template-columns:minmax(0,1fr)}}
+a.step{text-decoration:none;display:block;transition:transform .15s}a.step:hover{transform:translateY(-3px)}a.step h3::after{content:" →";color:var(--ocre)}
+a:focus-visible{outline:3px solid var(--ocre);outline-offset:4px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){a.step{transition:none}}
+.sky2 .cap{color:var(--onsky);opacity:.95}.cases .cap{min-height:3.2em}
+.cases .under{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:12px}.cases .dl{margin:0}
+.seg button{font-size:15px;min-height:40px}.sky2 .seg button{color:var(--ink)}.sky2 .seg button[aria-pressed=true]{background:var(--ocre);color:#1d1b3a}
+.cases .cap{margin-top:20px}
+.sky .cases .cap{color:var(--onsky);opacity:1;min-height:4.8em}.sky .seg button{color:var(--ink)}.sky .seg button[aria-pressed=true]{background:var(--ocre);color:#1d1b3a}
+.pins{position:relative}.pin,.pinl{display:inline-grid;place-items:center;border-radius:50%;background:var(--ocre);color:#1d1b3a;font-weight:900}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.35)}.pinl{width:24px;height:24px;font-size:14px;line-height:1}
+@media(max-width:860px){.hero.flip .shot{order:0!important}}
 </style>
 </head>
 <body>
-
 <header class="band sky">
  <div class="in">
-  <nav class="chap" aria-label="{{t:index.nav_label}}"><span>{{t:index.nav_here}}</span><a href="chapitre-2.html">{{t:index.nav_next}}</a><span class="langs">{{langs}}</span></nav>
-  <p class="kick">{{t:index.kick}}</p>
-  <h1>{{t:index.h1}}</h1>
-  <div class="skip">
-   <p>{{t:index.skip_1}}</p>
-   <p>{{t:index.skip_2}}</p>
-  </div>
-  <div id="banc">
-  <h2>{{t:index.susp_h}}</h2>
-  <p class="lead">{{t:index.susp_lead}}</p>
-  <div class="steps">
-   <div class="step"><h3>{{t:index.susp_1_h}}</h3><p>{{t:index.susp_1}}</p></div>
-   <div class="step"><h3>{{t:index.susp_2_h}}</h3><p>{{t:index.susp_2}}</p></div>
-   <div class="step"><h3>{{t:index.susp_3_h}}</h3><p>{{t:index.susp_3}}</p></div>
-  </div>
-  <p>{{t:index.susp_try}}</p>
-  <div class="two">
-   <div class="stage"><canvas id="bench" height="320" aria-label="{{t:index.arialabel_4}}"></canvas></div>
-   <div class="pane" style="color:var(--ink)">
-    <h3>{{t:index.h3_7}}</h3>
-    <label class="sl">{{t:index.text_3}} <output id="kbOut"></output><input type="range" id="kb" min="0" max="1" step="0.001"></label>
-    <div class="gauge" aria-hidden="true"><i id="gFill"></i><b></b></div>
-    <p class="note" style="margin:4px 0 0">{{t:index.p_21}}</p>
-    <p class="msg" id="kbMsg" aria-live="polite"></p>
-    <h3 style="margin-top:14px">{{t:index.h3_8}}</h3>
-    <label class="sl">{{t:index.text_4}} <output id="zOut"></output><input type="range" id="zb" min="0" max="1.5" step="0.05" value="0.7"></label>
-    <div class="presets">
-     <button data-z="0.3">{{t:index.button_4}}</button><button data-z="0.7">{{t:index.button_5}}</button><button data-z="0.05">{{t:index.button_6}}</button>
-    </div>
-    <div class="ctl"><button id="drop" class="go">{{t:index.button_7}}</button><button id="run" aria-pressed="true">{{t:index.button_8}}</button></div>
-   </div>
-  </div>
-  <div class="two" style="margin-top:28px">
+  <nav class="chap" aria-label="{{t:common.nav_label}}"><span aria-current="page">{{t:common.n1}}</span><a href="manual.html">{{t:common.n2}}</a><a href="reference.html">{{t:common.n3}}</a><a href="why.html">{{t:common.n4}}</a><span class="langs">{{langs}}</span></nav>
+  <div class="hero" style="align-items:center">
    <div>
-    <h3>{{t:index.h3_9}}</h3>
-    <p>{{t:index.p_22}}</p>
+    <p class="kick">{{t:common.kick}}</p>
+    <h1>{{t:index.h1}}</h1>
+    <p class="lead">{{t:index.lead1}}</p>
+    <p class="lead">{{t:index.lead2}}</p>
    </div>
-   <div>
-    <h3>{{t:index.h3_10}}</h3>
-    <p>{{t:index.p_23}}</p>
+   <div class="cases">
+    <figure data-of="stock" style="margin:0">
+     <div class="screen"><div class="tt"><span>{{t:common.tt_stock}}</span><span>Kerbin</span></div>
+      <img src="{{img:docking-stock.gif}}" alt="{{t:index.dock_s_alt}}" width="560" height="314"></div>
+     <figcaption class="cap">{{t:index.dock_s_cap}}</figcaption>
+    </figure>
+    <figure data-of="mod" style="margin:0" hidden>
+     <div class="screen"><div class="tt"><span>{{t:common.tt_mod}}</span><span>Kerbin</span></div>
+      <img src="{{img:docking-modded.gif}}" alt="{{t:index.dock_m_alt}}" width="640" height="360" loading="lazy"></div>
+     <figcaption class="cap">{{t:index.dock_m_cap}}</figcaption>
+    </figure>
+    <div class="under"><span class="seg" role="group" aria-label="{{t:index.dock_label}}"><button data-case="stock" aria-pressed="true">{{t:common.stock}}</button><button data-case="mod" aria-pressed="false">{{t:common.modded}}</button></span>
+    <a class="dl" href="https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/raw/main/ksp-auto-tests/wheels/fixed-tuning/guide/guide-docking.sfs.zip">{{t:index.dl}}</a></div>
    </div>
-  </div>
   </div>
  </div>
 </header>
 
-<section class="band" id="videos">
+<section class="band" id="base">
  <div class="in">
- <div class="hero">
-  <div>
-   <h2>{{t:index.vid_h}}</h2>
-   <p class="lead">{{t:index.intro_bug}}</p>
-   <p class="lead">{{t:index.intro_cause}}</p>
-  </div>
-  <div class="cases">
-   <div class="ctl" style="margin:0 0 14px">
-    <span class="seg" role="group" aria-label="{{t:index.case_label}}">
-     <button data-case="dock" aria-pressed="true">{{t:index.case_dock}}</button><button data-case="probe" aria-pressed="false">{{t:index.case_probe}}</button><button data-case="eve" aria-pressed="false">{{t:index.case_eve}}</button>
-    </span>
-   </div>
-   <figure data-of="dock" style="margin:0">
-    <div class="screen">
-     <div class="tt"><span>{{t:index.dock_stock_tt}}</span><span>Kerbin</span></div>
-     <img src="{{img:docking-stock.gif}}" alt="{{t:index.dock_stock_alt}}" width="560" height="314" loading="lazy">
-    </div>
-    <figcaption class="cap">{{t:index.dock_stock_cap}}</figcaption>
-    <p class="dl"><a href="https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/raw/main/ksp-auto-tests/wheels/fixed-tuning/guide/guide-docking.sfs.zip">{{t:index.dl_save}}</a></p>
+  <h2>{{t:index.base_h}}</h2>
+  <p class="lead">{{t:index.base_1}}</p>
+  <div class="two" style="margin:28px 0 36px">
+   <figure class="shot">
+    <img src="{{img:mun-crane.jpg}}" alt="{{t:index.crane_alt}}" width="640" height="360" loading="lazy">
+    <figcaption>{{t:index.crane_cap}}</figcaption>
    </figure>
-   <figure data-of="probe" style="margin:0" hidden>
-    <div class="screen">
-     <div class="tt"><span>{{t:index.dock_stock_tt}}</span><span>Kerbin</span></div>
-     <img src="{{img:small-probe.gif}}" alt="{{t:index.probe_alt}}" width="640" height="361" loading="lazy">
-    </div>
-    <figcaption class="cap">{{t:index.probe_cap}}</figcaption>
-    <p class="dl"><a href="https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/blob/main/ksp-auto-tests/wheels/fixed-tuning/checking/probe/fixed-tuning-probe.craft">{{t:index.dl_craft}}</a></p>
-   </figure>
-   <figure data-of="eve" style="margin:0" hidden>
-    <div class="screen">
-     <div class="tt"><span>{{t:index.dock_stock_tt}}</span><span>Eve</span></div>
-     <img src="{{img:minirover-stock-eve.gif}}" alt="{{t:index.alt_1}}" width="560" height="315" loading="lazy">
-    </div>
-    <figcaption class="cap">{{t:index.eve_cap}}</figcaption>
-    <p class="dl"><a href="https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/raw/main/ksp-auto-tests/wheels/fixed-tuning/guide/guide-rover-eve.sfs.zip">{{t:index.dl_save}}</a></p>
+   <figure class="shot">
+    <div class="pins"><img src="{{img:mun-base.jpg}}" alt="{{t:index.base_alt}}" width="640" height="360" loading="lazy"><span class="pin" style="left:30.5%;top:37%" aria-hidden="true">1</span><span class="pin" style="left:67%;top:78%" aria-hidden="true">2</span></div>
+    <figcaption>{{t:index.base_cap}}</figcaption>
    </figure>
   </div>
- </div>
- <div class="hero flip" style="margin-top:clamp(32px,5vw,64px)">
-  <div>
-   <p class="lead">{{t:index.intro_fix}}</p>
-  </div>
-  <div class="cases">
-   <div class="ctl" style="margin:0 0 14px">
-    <span class="seg" role="group" aria-label="{{t:index.case_label}}">
-     <button data-case="dock" aria-pressed="true">{{t:index.case_dock}}</button><button data-case="probe" aria-pressed="false">{{t:index.case_probe}}</button><button data-case="eve" aria-pressed="false">{{t:index.case_eve}}</button>
-    </span>
-   </div>
-   <figure data-of="dock" style="margin:0">
-    <div class="screen">
-     <div class="tt"><span>{{t:index.dock_mod_tt}}</span><span>Kerbin</span></div>
-     <img src="{{img:docking-modded.gif}}" alt="{{t:index.dock_mod_alt}}" width="640" height="357" loading="lazy">
-    </div>
-    <figcaption class="cap">{{t:index.dock_mod_cap}}</figcaption>
-    <p class="dl"><a href="https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/raw/main/ksp-auto-tests/wheels/fixed-tuning/guide/guide-docking.sfs.zip">{{t:index.dl_save}}</a></p>
-   </figure>
-   <figure data-of="probe" style="margin:0" hidden>
-    <div class="screen">
-     <div class="tt"><span>{{t:index.dock_mod_tt}}</span><span>Kerbin</span></div>
-     <img src="{{img:smallprobe-modded.gif}}" alt="{{t:index.probe_mod_alt}}" width="640" height="357" loading="lazy">
-    </div>
-    <figcaption class="cap">{{t:index.probe_mod_cap}}</figcaption>
-    <p class="dl"><a href="https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/blob/main/ksp-auto-tests/wheels/fixed-tuning/checking/probe/fixed-tuning-probe.craft">{{t:index.dl_craft}}</a></p>
-   </figure>
-   <figure data-of="eve" style="margin:0" hidden>
-    <div class="screen">
-     <div class="tt"><span>{{t:index.dock_mod_tt}}</span><span>Eve</span></div>
-     <img src="{{img:minirover-modded.gif}}" alt="{{t:index.eve_mod_alt}}" width="560" height="315" loading="lazy">
-    </div>
-    <figcaption class="cap">{{t:index.eve_mod_cap}}</figcaption>
-    <p class="dl"><a href="https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/raw/main/ksp-auto-tests/wheels/fixed-tuning/guide/guide-rover-eve.sfs.zip">{{t:index.dl_save}}</a></p>
-   </figure>
-  </div>
- </div>
- <details class="curious" id="formules">
-  <summary><b>{{t:index.cur_kick}}</b> {{t:index.cur_h}}</summary>
-  <p>{{t:index.cur_lead}}</p>
-  <div class="points">
-   <div class="step"><h3><span class="n">1</span>{{t:index.cur_k_h}}</h3><p class="formula">{{t:index.cur_k_f}}</p><p>{{t:index.cur_k_why}}</p><ul class="calc"><li>{{t:index.cur_k_1}}</li><li>{{t:index.cur_k_2}}</li><li>{{t:index.cur_k_3}}</li></ul></div>
-   <div class="step"><h3><span class="n">2</span>{{t:index.cur_c_h}}</h3><p class="formula">{{t:index.cur_c_f}}</p><ul class="calc"><li>{{t:index.cur_c_1}}</li><li>{{t:index.cur_c_2}}</li><li>{{t:index.cur_c_3}}</li></ul></div>
-   <div class="step wide"><h3><span class="n">3</span>{{t:index.cur_x_h}}</h3><ul class="calc"><li>{{t:index.cur_x_1}}</li><li>{{t:index.cur_x_2}}</li><li>{{t:index.cur_x_3}}</li></ul></div>
-  </div>
-  <div class="moral">
-   <h3>{{t:index.cur_end_h}}</h3>
-   <p class="loop"><span>{{t:index.cur_l_k}}</span> → <span>{{t:index.cur_l_e}}</span> → <span>{{t:index.cur_l_k}}</span> → <span>{{t:index.cur_l_e}}</span> → …</p>
-   <p>{{t:index.cur_end}}</p>
-   <p>{{t:index.cur_end_2}}</p>
-  </div>
-  <p class="note">{{t:index.cur_note}}</p>
- </details>
+  <p class="lead">{{t:index.base_2}}</p>
+  <p style="margin:0 0 20px">{{t:index.why1}}</p>
+  <p class="callout">{{t:index.why2}}</p>
  </div>
 </section>
 
-<section class="band sky2" id="table">
+<section class="band sky2" id="plane">
  <div class="in">
-  <h2>{{t:index.auto_h}}</h2>
-  <p class="lead">{{t:index.auto_lead}}</p>
-  <div class="two part">
+  <div class="hero" style="align-items:center">
    <div>
-    <h3>{{t:index.six_h}}</h3>
-    <p>{{t:index.six_1}}</p>
-    <p>{{t:index.six_2}}</p>
-    <p>{{t:index.six_3}}</p>
+    <h2>{{t:index.plane_h}}</h2>
+    <p>{{t:index.vid_lead}}</p>
+    <p class="lead">{{t:index.plane_1}}</p>
+    <p>{{t:index.plane_2}}</p>
    </div>
-   <div class="pane">
-    <svg id="six" viewBox="0 70 480 195" role="img" aria-label="{{t:index.six_aria}}"></svg>
-    <p class="verdict" id="sixMsg" aria-live="polite"></p>
-    <div class="ctl"><button id="sixRun" class="go">{{t:index.six_run}}</button><button id="sixReset">{{t:index.six_reset}}</button></div>
+   <div class="cases">
+    <figure data-of="stock" style="margin:0">
+     <div class="screen"><div class="tt"><span>{{t:common.tt_stock}}</span><span>Kerbin</span></div>
+      <img src="{{img:loaded-in-flight-stock.gif}}" alt="{{t:index.plane_s_alt}}" width="640" height="360" loading="lazy"></div>
+     <figcaption class="cap">{{t:index.plane_s_cap}}</figcaption>
+    </figure>
+    <figure data-of="mod" style="margin:0" hidden>
+     <div class="screen"><div class="tt"><span>{{t:common.tt_mod}}</span><span>Kerbin</span></div>
+      <img src="{{img:loaded-in-flight-modded.gif}}" alt="{{t:index.plane_m_alt}}" width="640" height="360" loading="lazy"></div>
+     <figcaption class="cap">{{t:index.plane_m_cap}}</figcaption>
+    </figure>
+    <div class="under"><span class="seg" role="group" aria-label="{{t:index.plane_h}}"><button data-case="stock" aria-pressed="true">{{t:common.stock}}</button><button data-case="mod" aria-pressed="false">{{t:common.modded}}</button></span>
+    <a class="dl" href="https://github.com/lhervier/KSP-Fix-NoMoreWorkarounds/raw/main/ksp-auto-tests/wheels/fixed-tuning/checking/loaded-in-flight/fixed-tuning-loaded-in-flight.sfs.zip">{{t:index.dl}}</a></div>
    </div>
   </div>
-  <div class="two part flip">
+ </div>
+</section>
+
+<section class="band" id="auto">
+ <div class="in">
+  <h2>{{t:index.do_h}}</h2>
+  <p class="lead">{{t:index.do_lead}}</p>
+  <div class="steps three">
+   <div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="78" width="104" height="8" rx="3" fill="var(--metaldk)"/><path d="M48 34q12-28 24 0z" fill="var(--ocre)"/><rect x="48" y="34" width="24" height="36" fill="var(--metal)"/><rect x="64" y="34" width="8" height="36" fill="var(--metaldk)"/><path d="M48 54l-12 18h12zM72 54l12 18h-12z" fill="var(--blue)"/><path d="M52 70h16l4 8h-24z" fill="var(--tower)"/></svg><h3>{{t:index.m1}}</h3><p>{{t:index.m1p}}</p></div>
+   <div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="40" y="6" width="40" height="26" rx="5" fill="var(--blue)"/><rect x="66" y="6" width="14" height="26" rx="5" fill="var(--bluedk)"/><rect x="38" y="35" width="44" height="6" rx="2" fill="var(--ocre)"/><path d="M30 47l-8 5M90 47l8 5M30 40h-10M90 40h10" stroke="var(--ocre)" stroke-width="4" stroke-linecap="round"/><rect x="42" y="54" width="36" height="30" rx="4" fill="var(--metal)"/><rect x="66" y="54" width="12" height="30" rx="4" fill="var(--metaldk)"/></svg><h3>{{t:index.m2}}</h3><p>{{t:index.m2p}}</p></div>
+   <div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="62" cy="50" r="30" fill="var(--metal)"/><path d="M62 20a30 30 0 0 1 0 60 36 36 0 0 0 0-60z" fill="var(--metaldk)"/><circle cx="50" cy="42" r="6" fill="var(--metaldk)"/><circle cx="56" cy="62" r="4" fill="var(--metaldk)"/><path d="M10 66C14 20 60-6 104 22" fill="none" stroke="var(--ocre)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/><path d="M98 12l12 14-18 4z" fill="var(--blue)"/></svg><h3>{{t:index.m3}}</h3><p>{{t:index.m3p}}</p></div>
+  </div>
+  <p class="lead">{{t:index.do_rest}}</p>
+  <div class="hero gap" style="align-items:center">
    <div>
-    <h3>{{t:index.bus_h}}</h3>
-    <p>{{t:index.bus_1}}</p>
-    <p>{{t:index.bus_2}}</p>
-    <p>{{t:index.bus_3}}</p>
+    <h3 style="font-size:26px">{{t:index.do_man_h}}</h3>
+    <p>{{t:index.do_man}}</p>
+    <h3 style="font-size:26px;margin-top:28px">{{t:index.al_h}}</h3>
+    <p>{{t:index.al_1}}</p>
+    <p>{{t:index.al_2}}</p>
    </div>
-   <div class="pane">
-    <svg id="bus" viewBox="0 0 480 220" role="img" aria-label="{{t:index.bus_aria}}">
-     <rect x="20" y="32" width="440" height="156" rx="22" fill="var(--cloud)" stroke="var(--metaldk)" stroke-width="4"/>
-     <rect x="428" y="48" width="18" height="124" rx="8" fill="var(--sky2)"/>
-     <rect x="350" y="18" width="54" height="20" rx="6" fill="var(--tyre)"/><circle cx="377" cy="56" r="11" fill="var(--ocre)"/><rect x="350" y="182" width="54" height="20" rx="6" fill="var(--tyre)"/><circle cx="377" cy="164" r="11" fill="var(--ocre)"/>
-     <rect x="60" y="18" width="54" height="20" rx="6" fill="var(--tyre)"/><circle cx="87" cy="56" r="11" fill="var(--blue)"/><rect x="140" y="18" width="54" height="20" rx="6" fill="var(--tyre)"/><circle cx="167" cy="56" r="11" fill="var(--blue)"/><rect x="60" y="182" width="54" height="20" rx="6" fill="var(--tyre)"/><circle cx="87" cy="164" r="11" fill="var(--ok)"/><rect x="140" y="182" width="54" height="20" rx="6" fill="var(--tyre)"/><circle cx="167" cy="164" r="11" fill="var(--ok)"/>
-     <path d="M377 56V164" fill="none" stroke="var(--ocre)" stroke-width="5" stroke-linejoin="round"/><path d="M87 56H167" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linejoin="round"/><path d="M87 164H167" fill="none" stroke="var(--ok)" stroke-width="5" stroke-linejoin="round"/>
-     <circle cx="377" cy="110" r="17" fill="var(--ocre)" stroke="var(--card)" stroke-width="3"/><text x="377" y="116" text-anchor="middle" font-size="18" font-weight="900" fill="#1d1b3a">1</text><circle cx="127" cy="56" r="17" fill="var(--blue)" stroke="var(--card)" stroke-width="3"/><text x="127" y="62" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">2</text><circle cx="127" cy="164" r="17" fill="var(--ok)" stroke="var(--card)" stroke-width="3"/><text x="127" y="170" text-anchor="middle" font-size="18" font-weight="900" fill="#1d1b3a">3</text>
-     <text x="250" y="116" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">{{t:index.bus_front}}</text>
-    </svg>
-    <p class="cap">{{t:index.bus_cap}}</p>
-   </div>
-  </div>
-  <div class="part" id="realiste">
-   <h3>{{t:index.ksp_h}}</h3>
-   <p>{{t:index.ksp_0}}</p>
-   <div class="steps">
-    <div class="step"><span class="n">1</span><p>{{t:index.ksp_1}}</p></div>
-    <div class="step"><span class="n">2</span><p>{{t:index.ksp_2}}</p></div>
-    <div class="step"><span class="n">3</span><p>{{t:index.ksp_3}}</p></div>
-    <div class="step"><span class="n">4</span><p>{{t:index.ksp_4}}</p></div>
-   </div>
-   <p class="lead">{{t:index.ksp_5}}</p>
+   <figure class="shot">
+    <img src="{{img:alerte-grue.jpg}}" alt="{{t:index.al_aria}}" width="960" height="540" loading="lazy">
+    <figcaption>{{t:index.al_cap}}</figcaption>
+   </figure>
   </div>
  </div>
 </section>
 
-<section class="band" id="limites">
+<section class="band sky2" id="choice">
  <div class="in">
-  <h2>{{t:index.lim_h}}</h2>
-  <p class="lead">{{t:index.lim_lead}}</p>
-  <div class="steps">
-   <div class="step"><h3>{{t:index.lim_1_h}}</h3><p>{{t:index.lim_1}}</p></div>
-   <div class="step"><h3>{{t:index.lim_2_h}}</h3><p>{{t:index.lim_2}}</p></div>
-   <div class="step"><h3>{{t:index.lim_3_h}}</h3><p>{{t:index.lim_3}}</p></div>
+  <h2>{{t:index.ch_h}}</h2>
+  <p class="lead">{{t:index.ch_lead}}</p>
+  <p>{{t:index.ch_2}}</p>
+  <div class="steps two-up">
+   <div class="step"><span class="n" style="background:var(--metaldk)">✕</span><h3>{{t:index.ch_a_h}}</h3><p>{{t:index.ch_a}}</p></div>
+   <div class="step"><span class="n" style="background:var(--ok);color:#1d1b3a">✓</span><h3>{{t:index.ch_b_h}}</h3><p>{{t:index.ch_b}}</p></div>
   </div>
-  <p>{{t:index.p_29}}</p>
+  <p>{{t:index.ch_3}}</p>
+  <p style="margin:0">{{t:index.ch_4}}</p>
  </div>
 </section>
 
-<footer class="band sky">
+<section class="band">
  <div class="in">
-  <nav class="chap" aria-label="{{t:index.nav_label}}"><span>{{t:index.nav_here}}</span><a href="chapitre-2.html">{{t:index.nav_next}}</a></nav>
-  <p>{{t:index.p_30}}</p>
-  <p>{{t:index.p_31}}</p>
-  <p>{{t:index.sources}}</p>
-  <p>{{t:index.p_32}}</p>
+  <h2>{{t:index.go_h}}</h2>
+  <div class="steps three" style="margin-bottom:0">
+   <a class="step" href="manual.html"><h3>{{t:index.go_n2}}</h3><p>{{t:index.go_1}}</p></a>
+   <a class="step" href="reference.html"><h3>{{t:common.n3}}</h3><p>{{t:index.go_2}}</p></a>
+   <a class="step" href="why.html"><h3>{{t:index.go_n4}}</h3><p>{{t:index.go_3}}</p></a>
+  </div>
  </div>
-</footer>
+</section>
+
+<footer class="band sky"><div class="in"><nav class="chap" aria-label="{{t:common.nav_label}}"><span aria-current="page">{{t:common.n1}}</span><a href="manual.html">{{t:common.n2}}</a><a href="reference.html">{{t:common.n3}}</a><a href="why.html">{{t:common.n4}}</a></nav><p>{{t:common.foot}}</p></div></footer>
 
 <script>
-{
-const T={{json:index.js}},LOC={{json:common.locale}},F=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
-const g=9.81, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $=id=>document.getElementById(id);
-
-/* ---------- Three examples, one shown at a time: each group of videos has its own buttons ---------- */
+/* Without the mod / with the mod: each video has its own button, and always opens on "without" */
 document.querySelectorAll('.cases').forEach(g=>{
  const all=g.querySelectorAll('button');
  all.forEach(b=>b.onclick=()=>{
@@ -341,140 +275,6 @@ document.querySelectorAll('.cases').forEach(g=>{
   g.querySelectorAll('figure').forEach(f=>{
    f.hidden=f.dataset.of!==b.dataset.case;
    if(!f.hidden){const i=f.querySelector('img');i.src=i.src}})})});   // a GIF shown starts again from its first frame
-const fr=n=>n.toLocaleString(LOC,{maximumFractionDigits:n<10?1:0});
-
-/* Theme colours, resolved for canvas */
-const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
-const names=['sky','sky2','cloud','cloudsh','ink','blue','bluedk','bluehl','ocre','metal','metaldk','tyre','tyrehl','ground','grounddk','tower','towerdk','ok','warn','bad','card','line','onsky'];
-let C={};
-const readColors=()=>{for(const n of names){probe.style.color=`var(--${n})`;C[n]=getComputedStyle(probe).color}};
-readColors();
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);
-const themeObs=new MutationObserver(readColors);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-
-/* Canvas sizing */
-const fit=cv=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,h=+(cv.dataset.h||=cv.getAttribute('height'));cv.width=Math.round(r.width*d);cv.height=Math.round(h*d);cv.style.height=h+'px';const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);cv._w=r.width;cv._h=h;return x};
-
-/* Shared drawing */
-const rr=(x,a,b,w,h,r,f)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()};
-const cloud=(x,cx,cy,s,f,fs)=>{x.fillStyle=f;x.beginPath();x.arc(cx,cy,26*s,0,7);x.arc(cx+30*s,cy-12*s,34*s,0,7);x.arc(cx+66*s,cy+2*s,22*s,0,7);x.fill();rr(x,cx-26*s,cy+2*s,114*s,22*s,11*s,f);x.fillStyle=fs;x.beginPath();x.roundRect(cx-26*s,cy+14*s,114*s,10*s,[0,0,5*s,5*s]);x.fill()};
-const spring=(x,cx,top,bot,w,lw,col)=>{const n=7,h=bot-top;x.strokeStyle=col;x.lineWidth=lw;x.lineJoin='round';x.beginPath();x.moveTo(cx,top);for(let i=0;i<=n;i++){const y=top+h*(i+.5)/(n+1);x.lineTo(cx+(i%2?w:-w)/2,y)}x.lineTo(cx,bot);x.stroke()};
-const wheel=(x,cx,cy,r)=>{x.fillStyle=C.tyre;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle=C.tyrehl;x.beginPath();x.arc(cx-r*.12,cy-r*.12,r*.78,Math.PI*.9,Math.PI*1.6);x.lineTo(cx,cy);x.fill();x.fillStyle=C.metal;x.beginPath();x.arc(cx,cy,r*.42,0,7);x.fill();x.fillStyle=C.metaldk;x.beginPath();x.arc(cx,cy,r*.42,-Math.PI/2,Math.PI/2);x.fill()};
-const body=(x,a,b,w,h)=>{rr(x,a,b,w,h,8,C.blue);x.fillStyle=C.bluedk;x.beginPath();x.roundRect(a+w*.72,b,w*.28,h,[0,8,8,0]);x.fill();rr(x,a+10,b+5,6,h-10,3,C.bluehl);x.fillStyle=C.ocre;x.fillRect(a,b+h*.62,w,h*.14)};
-
-/* ---------- Bench ---------- */
-const bc=$('bench');let bx2=fit(bc);
-const Bn={m:250,trav:.2,L0:.27,R:.3,speed:3.5,s:0,vb:0,yb:0,hit:-9,t:0,run:!reduced,hist:[]};
-const kmin=5e3,kmax=400e3;
-const kOf=f=>kmin*(kmax/kmin)**f, fOf=k=>Math.log(k/kmin)/Math.log(kmax/kmin);
-const bump=s=>{const p=((s%5)+5)%5;return p<.8?.05*(1-Math.cos(2*Math.PI*p/.8)):0};
-let K=Bn.m*g/(.33*Bn.trav),Z=.7;
-$('kb').value=fOf(K);
-const bInit=()=>{const xe=Math.min(Bn.trav,Bn.m*g/K);Bn.yb=bump(Bn.s)+Bn.R+Bn.L0-xe;Bn.vb=0};
-bInit();
-const bUi=()=>{
- $('kbOut').textContent=fr(Math.round(K/1000))+' kN/m';$('zOut').textContent=Z.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2});
- const r=Bn.m*g/K/Bn.trav,pc=Math.min(1,r);
- let col=C.ok,msg=T.ok;
- if(r>=1){col=C.bad;msg=T.tooSoft}
- else if(r>.6){col=C.warn;msg=T.soft}
- else if(r<.1){col=C.warn;msg=T.tooStiff}
- const f=$('gFill');f.style.width=(pc*100)+'%';f.style.background=col;$('kbMsg').textContent=msg};
-bUi();
-$('kb').oninput=e=>{K=kOf(+e.target.value);bUi()};
-$('zb').oninput=e=>{Z=+e.target.value;bUi()};
-for(const b of document.querySelectorAll('.presets button'))b.onclick=()=>{Z=+b.dataset.z;$('zb').value=Z;bUi()};
-$('drop').onclick=()=>{Bn.yb+=1;Bn.vb=0;if(!Bn.run)toggleRun()};
-const toggleRun=()=>{Bn.run=!Bn.run;$('run').textContent=Bn.run?T.pause:T.play;$('run').setAttribute('aria-pressed',Bn.run)};
-$('run').onclick=toggleRun;
-if(!Bn.run){$('run').textContent=T.play;$('run').setAttribute('aria-pressed','false')}
-const bStep=dt=>{
- if(!(dt>0))return; /* two frames can share a timestamp: the ground's speed below would be 0/0 */
- const sub=40,h=dt/sub;
- for(let i=0;i<sub;i++){
-  const h0=bump(Bn.s);Bn.s+=Bn.speed*h;const h1=bump(Bn.s),hv=(h1-h0)/h,hub=h1+Bn.R;
-  let x=Bn.L0-(Bn.yb-hub),F=0;
-  if(x>0){const c=2*Z*Math.sqrt(K*Bn.m);F=Math.max(0,K*Math.min(x,Bn.trav)+c*(hv-Bn.vb))}
-  Bn.vb+=(F/Bn.m-g)*h;Bn.yb+=Bn.vb*h;
-  x=Bn.L0-(Bn.yb-hub);
-  if(x>Bn.trav){Bn.yb=hub+Bn.L0-Bn.trav;Bn.vb=Math.max(Bn.vb,hv);Bn.hit=Bn.t}
- }
- Bn.t+=dt;
- const x=Bn.L0-(Bn.yb-bump(Bn.s)-Bn.R);
- Bn.hist.push(Math.max(-.1,Math.min(1.05,x/Bn.trav)));if(Bn.hist.length>360)Bn.hist.shift();
-};
-const bDraw=()=>{
- const x=bx2,W=bc._w,Ht=bc._h,u=200,gy=Ht-110,cx=W*.42,Rd=28;
- x.fillStyle=C.sky;x.fillRect(0,0,W,Ht);
- cloud(x,W*.72,40,.55,C.cloud,C.cloudsh);
- x.fillStyle=C.ground;x.beginPath();x.moveTo(0,Ht);
- for(let px=0;px<=W;px+=4){const s=Bn.s+(px-cx)/u;x.lineTo(px,gy-bump(s)*u)}
- x.lineTo(W,Ht);x.fill();x.fillStyle=C.grounddk;x.fillRect(0,gy+10,W,Ht-gy);
- const b0=bump(Bn.s),hubM=b0+Bn.R,gHub=gy-b0*u-Rd;
- const bodyBot=gHub-Rd-8-(Bn.yb-hubM)*u;
- const hub=Math.min(gHub,bodyBot+Rd+8+Bn.L0*u);
- const lw=1.5+Math.log(K/kmin+1)*.9, hit=Bn.t-Bn.hit<.25;
- wheel(x,cx,hub,Rd);
- spring(x,cx,bodyBot+8,hub-Rd*.3,30,lw,hit?C.bad:C.ocre);
- rr(x,cx-24,bodyBot,48,8,3,hit?C.bad:C.metaldk);
- body(x,cx-95,bodyBot-64,190,64);
- x.fillStyle=C.onsky;x.font='800 14px Nunito,sans-serif';x.textAlign='left';x.fillText(T.wheelLoad,cx-95,Math.max(18,bodyBot-74));
- if(hit){x.fillStyle=C.bad;x.font='900 18px Nunito,sans-serif';x.textAlign='left';x.fillText(T.endStop,cx+40,bodyBot+16)}
- /* trace */
- const ty=Ht-62,th=50,tw=W-32;
- rr(x,16,ty-6,tw,th+12,10,C.card);
- x.fillStyle=C.line;x.fillRect(16,ty+th*(1-.33)-1,tw,2);
- x.fillStyle=C.bad;x.globalAlpha=.25;x.fillRect(16,ty-6,tw,6);x.globalAlpha=1;
- x.strokeStyle=C.blue;x.lineWidth=2.5;x.beginPath();
- Bn.hist.forEach((v,i)=>{const px=16+tw*i/359,py=ty+th*(1-Math.max(0,Math.min(1,v)));i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
- x.fillStyle=C.ink;x.font='700 13px Nunito,sans-serif';x.textAlign='right';x.fillText(T.trace,W-24,ty+th+2);
-};
-
-/* ---------- A six-wheeled rover whose springs are corrected from the load they really carry ----------
-   Rigid chassis, flat ground, centre of mass over the middle axle, rear axle mounted HI higher. Lengths in cm, loads
-   as shares of the weight. The balance makes the front and the rear axle carry the same load. */
-const HI=3,AIM=10;
-const S6={k:[],n:0,timer:0};
-const sixSolve=()=>{
- /* sag: front z+t, middle z, rear z-t-HI; kf(z+t) = kr(z-t-HI), and the loads add up to 1 */
- const[f,m,r]=S6.k,p=f*r/(f+r),z=(1+2*p*HI)/(m+4*p),t=(r*(z-HI)-f*z)/(f+r);
- const x=[z+t,z,z-t-HI];
- return{x,F:x.map((v,i)=>v*S6.k[i])}};
-const sixDraw=()=>{
- const{x,F}=sixSolve(),n1=v=>v.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
- const gy=206,R=24,px=[400,240,80],u=4,top=x.map((v,i)=>gy-R-(18-v)*u-(i===2?HI*u:0)); /* chassis height over each axle */
- let o=`<rect x="0" y="${gy}" width="480" height="8" fill="var(--grounddk)"/>`;
- px.forEach((cx,i)=>{
-  const w=2+4*F[i],end=gy-R,n=7;
-  const y0=top[i],pts=[];
-  for(let j=0;j<=n;j++)pts.push(`${cx+(j%2?9:-9)},${(y0+(end-y0)*(j+.5)/(n+1)).toFixed(1)}`);
-  o+=`<circle cx="${cx}" cy="${gy-R}" r="${R}" fill="var(--tyre)"/><circle cx="${cx}" cy="${gy-R}" r="10" fill="var(--metal)"/>`;
-  o+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--ocre)" stroke-width="${w.toFixed(1)}" stroke-linejoin="round"/>`});
- const yF=top[0],yR=yF+(top[1]-yF)*2; /* the chassis is straight: front and middle give the rear */
- o+=`<path d="M40 ${yR+(yR-top[1])*.25-44}L440 ${yF+(yF-top[1])*.25-44}V${yF+(yF-top[1])*.25}L120 ${top[1]+(yR-top[1])*.75}V${yR+(yR-top[1])*-.25-HI*u}L40 ${yR+(yR-top[1])*.25-HI*u}Z" fill="var(--blue)" stroke="var(--bluedk)" stroke-width="3" stroke-linejoin="round"/>`;
- px.forEach((cx,i)=>{o+=`<text x="${cx}" y="${gy+30}" text-anchor="middle" font-size="19" font-weight="900" fill="${i===1&&S6.n?'var(--bad)':'var(--ink)'}">${T.pct.replace('{v}',Math.round(F[i]*100))}</text><text x="${cx}" y="${gy+52}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--soft)">${F_cm(n1(x[i]))}</text>`});
- $('six').innerHTML=o;
- $('sixMsg').textContent=S6.n===0?T.sixStart:F[1]>.97?F6(T.sixEnd):F6(T.sixRun)};
-const F_cm=v=>T.shim.replace('{v}',v),F6=s=>s.replace('{n}',S6.n);
-const sixStop=()=>{clearInterval(S6.timer);S6.timer=0};
-const sixReset=()=>{sixStop();S6.k=[1,1,1].map(v=>v/3/AIM);S6.n=0;sixDraw()};
-const sixStep=()=>{const{F}=sixSolve();S6.k=F.map(v=>v/AIM);S6.n++;sixDraw();if(sixSolve().F[1]>.97)sixStop()};
-$('sixRun').onclick=()=>{sixReset();S6.timer=setInterval(sixStep,280)};
-$('sixReset').onclick=sixReset;
-sixReset();
-
-/* ---------- Loop ---------- */
-const vis=new Set();
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));
-io.observe(bc);
-const ro=new ResizeObserver(()=>{bx2=fit(bc);bDraw()});ro.observe(bc);
-let last=performance.now();
-const loop=t=>{
- const dt=Math.min(.05,(t-last)/1000);last=t;
- if(vis.has(bc)){if(Bn.run)bStep(dt);bDraw()}
- requestAnimationFrame(loop)};
-requestAnimationFrame(loop);
-}
 </script>
 </body>
 </html>

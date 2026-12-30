@@ -89,7 +89,7 @@ def extract_main():
 
 def check(checks, tables, install, limits):
     """The claims of the page. limits, by plane: speed, the slowest and the fastest touch (m/s); sink, the fastest
-    (m/s); pushed, how far a main gear and the nose's go at most (%); air, the longest time off the ground (s);
+    (m/s); pushed, how far a main gear and the nose's go at most (%), None when the page claims nothing; air, the longest time off the ground (s);
     promised, whether air and pushed are what this mod promises, and stock KSP does not hold."""
     log = {r["line"]: r["count"] for r in it.rows_of(tables, "KSP.log")}
     wanted = "1" if install.endswith("fix") else "0"
@@ -126,6 +126,8 @@ def check(checks, tables, install, limits):
         checks.check("%s: it keeps its %d parts" % (plane, PLANE[plane].parts), r.get("parts") == str(PLANE[plane].parts),
                      detail=str(r.get("parts")))
         for name, most in zip(("main", "nose"), limit["pushed"]):
+            if most is None:
+                continue
             found = [it.first(g["pushed in, at most"]) for g in gears if g["plane"] == plane and g["gear"].startswith(name)]
             checks.check("%s: its %s gear is pushed in by less than %g %%" % (plane, name, most),
                          bool(found) and all(v is not None and v < most for v in found), fix=limit["promised"],

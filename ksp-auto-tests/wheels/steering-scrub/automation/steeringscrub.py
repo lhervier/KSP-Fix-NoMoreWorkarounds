@@ -40,10 +40,9 @@ import ksptest  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "construction"))
 import construction  # noqa: E402
 from construction import read_markdown, first  # noqa: E402,F401
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "damper-bounce", "automation"))
-import damperbounce  # noqa: E402
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "end-stop-slide", "automation"))
-from endstopslide import cross, dot, flat, metres, percent, speed, unit  # noqa: E402,F401
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "common"))
+import wheels  # noqa: E402
+from wheels import cross, dot, flat, metres, percent, speed, unit  # noqa: E402,F401
 
 AUTOMATION = os.path.dirname(os.path.abspath(__file__))
 GROUP_FOLDER = os.path.dirname(AUTOMATION)
@@ -369,13 +368,13 @@ def validate_main(description, check):
 # --- The save made again with this mod (_setup/, construction.py) -------------------------------------------------
 
 SAVED_CLAIM = "the save holds the craft of the save it started from"
-terrain_module = damperbounce.terrain_module
-read_scene = damperbounce.read_scene
-extract_scene = damperbounce.extract_scene
-in_save = damperbounce.in_save
-read_files = damperbounce.read_files
-extract_files = damperbounce.extract_files
-check_files = damperbounce.check_files
+terrain_module = wheels.terrain_module
+read_scene = wheels.read_scene
+extract_scene = wheels.extract_scene
+in_save = wheels.in_save
+read_files = wheels.read_files
+extract_files = wheels.extract_files
+check_files = wheels.check_files
 
 
 def check_scene(checks, tables, page):

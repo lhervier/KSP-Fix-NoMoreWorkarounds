@@ -78,8 +78,8 @@ it, once its springs are soft enough for its wheels to rest on their end-stops; 
 - **With the game's sliders**, without this mod, or with `enabled = false` in the `FixedTuning` node in its `settings.cfg` file, which gives
   them back, and the *Advanced Tweakables* option: in a wheel's window, switch *Spring/Damper* to *Override*, then set
   *Spring Strength* to its minimum. Do the same on every wheel.
-- **With this mod's suspension window**, from the toolbar: tick *typed* next to *Mass*, type a mass much smaller than
-  the rover's, and press *Auto*: the springs are set for that mass, too soft for the rover.
+- **With this mod**: in a wheel's window, click *Suspension: Default* to turn it to *Manual*, then set *Spring* to its
+  minimum. Do the same on every wheel.
 
 Then drive on flat ground.
 
