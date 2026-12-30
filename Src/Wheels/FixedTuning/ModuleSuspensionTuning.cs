@@ -202,7 +202,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 
         /// <summary>
         /// Hands the suspension to the fix, which works it out at the next physics step (in the editor, when told the ship
-        /// is modified), or to the player, who finds it as it was.
+        /// is modified), or to the player, who starts from what automatic gave. Automatic writes over the player's setting,
+        /// which is not kept.
         /// </summary>
         public void SetAuto(bool auto)
         {

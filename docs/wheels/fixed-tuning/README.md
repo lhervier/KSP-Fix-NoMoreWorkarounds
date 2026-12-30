@@ -201,8 +201,9 @@ Every suspension is in **automatic** until the player takes it over. The fix the
 A third of the travel is aimed at for that mass: a vessel lands a little stiffer than that, its tanks nearly empty, and
 stands a little lower than that with its tanks full.
 
-In **manual**, the fix never changes a setting. Going manual keeps the setting the suspension had; going back to
-automatic works it out again.
+In **manual**, the fix never changes a setting. Going manual starts from what automatic gave, for the player to adjust.
+**Going back to automatic replaces the player's setting**, spring, damping ratio and body: going manual again does not
+bring it back.
 
 A wheel or a leg mounted in EVA construction stays in automatic when the others of its piece are; on a piece the
 player set, it becomes manual, set for its share of the mean mass. One the player had set keeps its setting.
