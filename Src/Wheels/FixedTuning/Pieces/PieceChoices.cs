@@ -244,14 +244,16 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         }
 
         /// <summary>
-        /// The setting each suspension of <paramref name="piece"/> gets for its mass of that kind: the mass shared
-        /// equally among all its suspensions, ticked or not, broken or not as in automatic, at the compression aimed at.
+        /// The setting each suspension of <paramref name="piece"/> gets for its mass of that kind: the mass shared by
+        /// the centre of mass (<see cref="PieceLoads.Shares"/>) among those that carry it (<see cref="Carrying"/>), broken
+        /// or not as in automatic, at the compression aimed at.
         /// </summary>
         public static List<FixedTuning.Prediction> Predictions(Piece piece, MassKind kind)
         {
             TuningChoices.Defaults();
-            return FixedTuning.Predict(Carrying(piece), PieceLoads.RefMass(piece, kind), null, Gravity(piece),
-                TuningChoices.Compression, true, PieceLoads.Standing(piece));
+            List<ModuleSuspensionTuning> carrying = Carrying(piece);
+            return FixedTuning.Predict(carrying, PieceLoads.RefMass(piece, kind), null, Gravity(piece),
+                TuningChoices.Compression, true, PieceLoads.Standing(piece), PieceLoads.Shares(piece, carrying, kind));
         }
 
         /// <summary>
@@ -282,7 +284,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             List<ModuleSuspensionTuning> ticked = Ticked(piece);
             List<FixedTuning.Prediction> predictions = Predictions(piece, kind);
             string what = $"{how} for {body.bodyName}, {mass:0.###} t over {predictions.Count}, " +
-                "shared equally";
+                "by the centre of mass";
             int set = 0;
             foreach (FixedTuning.Prediction p in predictions)
             {
@@ -299,28 +301,36 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         /// <summary>
         /// Whether the ticked suspensions of <paramref name="piece"/> all hold what Dry, Mean, Current or Full sets
         /// them to now: for the mass of now, and the body and compression chosen now (the spring a body gives is not
-        /// another's). The button stays lit while they do.
+        /// another's). The button stays lit while they do: the mass of all of them tells a change of load, each share
+        /// being read on a vessel that bends as it stands, within <see cref="SharePlay"/>.
         /// </summary>
         public static bool Holds(Piece piece, MassKind kind)
         {
             string how = How(kind);
             List<FixedTuning.Prediction> predictions = Predictions(piece, kind);
             int held = 0;
+            double was = 0, now = 0;
             foreach (FixedTuning.Prediction p in predictions)
             {
                 if (!IsTicked(p.Tuning))
                 {
                     continue;
                 }
-                if (p.Tuning.tunedHow != how || Math.Abs(p.Tuning.tunedMass - p.Share) > 1e-3 * Math.Max(1.0, p.Share) ||
-                    Math.Abs(p.Tuning.springRate - p.Spring) > 1e-3 * Math.Max(1.0, p.Spring))
+                if (p.Tuning.tunedHow != how || Math.Abs(p.Tuning.tunedMass - p.Share) > SharePlay * Math.Max(1.0, p.Share) ||
+                    Math.Abs(p.Tuning.springRate - p.Spring) > SharePlay * Math.Max(1.0, p.Spring))
                 {
                     return false;
                 }
+                was += p.Tuning.tunedMass;
+                now += p.Share;
                 held++;
             }
-            return held > 0;
+            return held > 0 && Math.Abs(was - now) <= 1e-3 * Math.Max(1.0, now);
         }
+
+        /// <summary>How far, as a fraction, a share or a spring may read from what was set and still be the same setting.
+        /// </summary>
+        private const double SharePlay = 0.02;
 
         /// <summary>
         /// Whether the ticked suspensions of <paramref name="piece"/> all hold what a levelling set them to, and, those
@@ -487,7 +497,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         /// measures, in the air or on the ground; a folded leg, in grey, the compression predicted for its piece's
         /// mass of now. In the editor, where the mass the piece lands with is not known, the band the leg would sink
         /// within, from its piece landing empty (<paramref name="predictedEmpty"/>) to landing full
-        /// (<paramref name="predicted"/>), with what it carries, its mass shared equally among its legs, with the spring
+        /// (<paramref name="predicted"/>), with what it carries, its mass shared by its centre of mass, with the spring
         /// it has (Lionel). Both from <see cref="PredictedCompressions"/>; a negative value leaves one out.
         /// </summary>
         public static Bar Bar(ModuleSuspensionTuning t, Piece piece, double predicted, double predictedEmpty = -1)
@@ -532,8 +542,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         /// </summary>
         public static Dictionary<ModuleSuspensionTuning, float> PredictedCompressions(Piece piece, MassKind kind)
         {
-            return FixedTuning.PredictedCompressions(Carrying(piece), PieceLoads.RefMass(piece, kind), Gravity(piece),
-                PieceLoads.Standing(piece));
+            List<ModuleSuspensionTuning> carrying = Carrying(piece);
+            return FixedTuning.PredictedCompressions(carrying, PieceLoads.RefMass(piece, kind), Gravity(piece),
+                PieceLoads.Standing(piece), PieceLoads.Shares(piece, carrying, kind));
         }
 
         /// <summary>The mass the bars are predicted for: tanks full in the editor, the top of the band; as they are now

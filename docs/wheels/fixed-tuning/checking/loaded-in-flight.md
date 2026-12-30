@@ -54,13 +54,14 @@ A physics step lasts a fiftieth of a second.
 
 | | on stock | with this mod |
 |---|---|---|
-| spring of each gear, just before the touch | 0 | 583 kN/m |
+| spring of each main gear, just before the touch | 0 | 708 kN/m |
+| spring of the nose gear, just before the touch | 0 | 333 kN/m |
 | sinking, just before the touch | 1.50 m/s | 1.50 m/s |
-| at the first step | 1.50 m/s | 1.41 m/s |
-| at the second | 1.50 m/s | 1.25 m/s |
-| at the third | 1.50 m/s | 0.98 m/s |
-| at the fourth | 1.22 m/s | 0.68 m/s |
-| main gears pushed in, at most | 104 % | 75 % |
+| at the first step | 1.50 m/s | 1.43 m/s |
+| at the second | 1.50 m/s | 1.18 m/s |
+| at the third | 1.50 m/s | 0.85 m/s |
+| at the fourth | 1.22 m/s | 0.51 m/s |
+| main gears pushed in, at most | 104 % | 69 % |
 | back in the air | 5.4 s | never |
 | parts, of 18 | 18 | 18 |
 
@@ -71,8 +72,8 @@ wheel is on the ground. For the first steps, the plane goes on sinking at the sa
 wheels. When the spring comes, the main gears are close to the end of their travel: it pushes from there, at full
 strength, and throws the plane back up for about five seconds.
 
-**With this mod, the spring is there before the touch.** The plane slows down from the first step, the gears stop short of
-their end, and the wheels stay on the runway.
+**With this mod, the spring is there before the touch.** The plane slows down from the first step, the main gears
+stop short of their end, and the wheels stay on the runway.
 
 ## Played by a script
 

@@ -3,9 +3,9 @@
     python extract.py moved-load-fix.txt moved-load-fix.log.gz > out.md
     python validate.py out.md --install fix
 
-What it checks: on a flat ground, the deck is level with its load shared; it tilts once the load is moved, and Current
-leaves it so; Level on the ground brings it back to the horizontal, every wheel within the bounds of the levelling; its
-springs are wrong once the load is moved again, and levelling again puts that right; no part exploded. One PASS or FAIL
+What it checks: on a flat ground, the deck is level with its load shared; it tilts once the load is moved, automatic
+changing no spring; Current brings it back to the horizontal, and Level on the ground finds nothing to add, every wheel
+within the bounds of the levelling; its springs are wrong once the load is moved again, and levelling again puts that right; no part exploded. One PASS or FAIL
 per claim, exit code 0 when every claim passes. A Features page checks what this mod adds: it is played with this mod
 only. Python 3 alone.
 """
@@ -50,7 +50,9 @@ def validate(checks, tables, fixed, install):
     rear, front = "all the ore at the rear, automatic", "all the ore at the front, the same springs"
     deck(rear, "the deck tilts, nose up", tilted, 1)
     r.check("moving the load changes no spring", scene, rear, mode="automatic", how="auto")
-    deck("set for Current", "the deck still tilts", tilted, 1)
+    deck("set for Current", "the deck is level", flat)
+    r.check("set for Current: in manual", scene, "set for Current", mode="manual", how="current")
+    r.sinks("set for Current", scene, "set for Current", 28, 38)
     deck("levelled", "the deck is level", flat)
     deck(front, "the deck tilts, nose down", tilted, -1)
     deck("levelled again", "the deck is level", flat)

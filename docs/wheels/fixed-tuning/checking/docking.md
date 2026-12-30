@@ -54,12 +54,12 @@ is the save both installs load. Unzip it into the folder of a sandbox game and l
 | | on stock | with this mod |
 |---|---|---|
 | docked | yes, 1 craft of 15 parts | yes, 1 craft of 15 parts |
-| spring of the rover's wheels, before | 25 and 40 kN/m | 71.2 kN/m |
-| spring of the rover's wheels, once docked | 1250 to 3847 kN/m | 71.2 kN/m |
+| spring of the rover's wheels, before | 25 and 40 kN/m | 66.6 and 75.9 kN/m |
+| spring of the rover's wheels, once docked | 1250 to 3847 kN/m | 66.6 and 75.9 kN/m |
 | wheels broken | 2 of 4 | none |
 | wheels on the ground at the end | 1 of 4 | 4 of 4 |
-| top vertical speed after the docking | 0.45 m/s | 11.5 mm/s |
-| top speed over the last 10 s | 0.36 m/s | 2.8 mm/s |
+| top vertical speed after the docking | 0.45 m/s | 14.2 mm/s |
+| top speed over the last 10 s | 0.36 m/s | 3.2 mm/s |
 
 ## What the measurements say
 
@@ -68,7 +68,7 @@ the whole of its 45 t among the rover's wheels, the only ones it counts on the g
 times over at once, though the base still stands on its girders. They push the rover up off the ground, its two rear
 wheels break, three wheels leave the ground, and the whole is still moving at the end of the 40 s.
 
-**With this mod, nothing moves.** Each wheel keeps the spring it had, 71.2 kN/m before the docking and after it, and
+**With this mod, nothing moves.** Each wheel keeps the spring it had, 66.6 or 75.9 kN/m, before the docking and after it, and
 goes on carrying what it carried: the rover stays on its four wheels, still.
 
 ## Played by a script

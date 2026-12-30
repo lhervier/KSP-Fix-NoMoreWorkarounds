@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
 {
@@ -30,17 +31,64 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
             return mass;
         }
 
-        /// <summary>The suspensions of <paramref name="piece"/>, and of the pieces that share what it carries: those the
-        /// whole stands on, whose mean axis is the vertical.</summary>
-        public static List<ModuleSuspensionTuning> Standing(Piece piece)
+        /// <summary>
+        /// The mass each suspension of <paramref name="carrying"/>, all of <paramref name="piece"/>, is set for, in t: what
+        /// balances the whole about its centre of mass, so that all of them sink alike. The whole is the piece, what it
+        /// carries, and the pieces that share it: a side tank on a single leg stands only with the others around the core.
+        /// Halfway between empty and full, each suspension gets halfway between its two loads. When the whole does not
+        /// balance on these suspensions, something else holds it (the half of a docked vessel): they share
+        /// <see cref="RefMass"/> equally.
+        /// </summary>
+        public static Dictionary<ModuleSuspensionTuning, double> Shares(Piece piece,
+            List<ModuleSuspensionTuning> carrying, MassKind kind)
+        {
+            HashSet<Piece> together = Together(piece);
+            HashSet<Piece> whole = new HashSet<Piece>(together);
+            List<ModuleSuspensionTuning> legs = new List<ModuleSuspensionTuning>(carrying);
+            foreach (Piece p in together)
+            {
+                whole.UnionWith(Carried(p));
+                if (p != piece)
+                {
+                    legs.AddRange(PieceChoices.Carrying(p));
+                }
+            }
+            double mass = 0;
+            Vector3d moment = Vector3d.zero;
+            foreach (Piece p in whole)
+            {
+                mass += Own(p, kind);
+                moment += OwnMoment(p, kind);
+            }
+            Dictionary<ModuleSuspensionTuning, double> balanced = mass > 0
+                ? FixedTuning.BalancedShares(legs, mass, moment / mass, Standing(piece)) : null;
+            Dictionary<ModuleSuspensionTuning, double> shares = new Dictionary<ModuleSuspensionTuning, double>();
+            double equal = RefMass(piece, kind) / System.Math.Max(carrying.Count, 1);
+            foreach (ModuleSuspensionTuning t in carrying)
+            {
+                double share;
+                shares[t] = balanced != null && balanced.TryGetValue(t, out share) ? share : equal;
+            }
+            return shares;
+        }
+
+        /// <summary><paramref name="piece"/>, and the pieces that share what it carries.</summary>
+        private static HashSet<Piece> Together(Piece piece)
         {
             HashSet<Piece> together = new HashSet<Piece> { piece };
             foreach (Piece load in Carried(piece))
             {
                 together.UnionWith(Sharers(piece, load));
             }
+            return together;
+        }
+
+        /// <summary>The suspensions of <paramref name="piece"/>, and of the pieces that share what it carries: those the
+        /// whole stands on, whose mean axis is the vertical.</summary>
+        public static List<ModuleSuspensionTuning> Standing(Piece piece)
+        {
             List<ModuleSuspensionTuning> standing = new List<ModuleSuspensionTuning>();
-            foreach (Piece p in together)
+            foreach (Piece p in Together(piece))
             {
                 standing.AddRange(p.Suspensions);
             }
@@ -61,6 +109,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
                 case MassKind.Current: return piece.CurrentMass;
                 case MassKind.Dry: return piece.DryMass;
                 default: return 0.5 * (piece.DryMass + piece.FullMass);
+            }
+        }
+
+        /// <summary>The mass of the piece of that kind by the place of its centre of mass, in t m.</summary>
+        private static Vector3d OwnMoment(Piece piece, MassKind kind)
+        {
+            switch (kind)
+            {
+                case MassKind.Full: return piece.FullMoment;
+                case MassKind.Current: return piece.CurrentMoment;
+                case MassKind.Dry: return piece.DryMoment;
+                default: return 0.5 * (piece.DryMoment + piece.FullMoment);
             }
         }
 

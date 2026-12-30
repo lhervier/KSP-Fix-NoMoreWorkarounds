@@ -33,9 +33,9 @@ def validate(checks, tables, fixed, install):
     hand = "the skycrane dropped, set by hand"
     vab = r.check("set by hand in the VAB: manual, as automatic set it", hand, "set by hand in the VAB", mass=WITH_CRANE,
                   mode="manual")
-    set_by_hand = automatic.spring_of(vab) or 0
+    as_set = vab["springs"] if vab else None
     for step in ("set by hand, with the skycrane", "set by hand, the skycrane let go"):
-        r.check(step + ": the springs as set", hand, step, spring=set_by_hand, within=0.005, mode="manual")
+        r.check(step + ": the springs as set", hand, step, mode="manual", springs=as_set)
     trip = "from one body to another"
     home = automatic.spring_of(r.row(trip, "Kerbin"))
     for step, body, share in (("Kerbin", "Kerbin", 1), ("Mun", "Mun", MUN), ("Jool", "Mun", MUN), ("Sun", "Mun", MUN),

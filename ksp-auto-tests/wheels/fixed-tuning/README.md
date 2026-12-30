@@ -13,11 +13,12 @@ it (step 1) and saves the light rover's, the lander's and the docking's again wi
 `automation/docking/` and `automation/loaded-in-flight/` (the checked pages), and `automation/level/`, `automation/warnings/`, `automation/ramp/`
 and `automation/by-hand/` (the Features pages, what this mod adds, played with it only), each hold `setup.py`,
 `run.py`, `extract.py` and `validate.py`, and `fixedtuning.py` what they share.
-Eight more Features pages, those of automatic, share `automatic.py`: `automation/editor/`, `automation/reworked/`,
-`automation/links/`, `automation/modes/`, `automation/eva-leg/`, `automation/tall-lander/`, `automation/broken-wheel/`
-and `automation/off-ground/`.
+Ten more Features pages, those of automatic, a truck and a plane, share `automatic.py`: `automation/editor/`, `automation/reworked/`,
+`automation/links/`, `automation/modes/`, `automation/eva-leg/`, `automation/tall-lander/`, `automation/broken-wheel/`,
+`automation/off-ground/`, `automation/moved-load/` and `automation/plane/`.
 Two installs: `stock` and `fix` (`automation/mods-*.txt`); `loaded-in-flight`, whose plane MechJeb lands
-([`autoland.py`](../../autoland.py)), has two of its own, `mechjeb-stock` and `mechjeb-fix`.
+([`autoland.py`](../../autoland.py)), has two of its own, `mechjeb-stock` and `mechjeb-fix`; the Features page
+`plane` is played in the second.
 The pages tell how to run them.
 
 Three saves made without this mod are shared with Damper Bounce, and lie in [`../common/`](../common/README.md): the
@@ -91,6 +92,10 @@ Those of automatic, and what each starts from:
 - [A truck whose load is moved](../../../docs/wheels/fixed-tuning/features/moved-load.md):
   [`features/moved-load/`](features/moved-load), with its craft, made for it,
   [`fixed-tuning-moved-load.craft`](features/moved-load/fixed-tuning-moved-load.craft);
+- [A plane, on the runway and landed](../../../docs/wheels/fixed-tuning/features/plane.md):
+  [`features/plane/`](features/plane); the game's *Aeris 3A*, and the save of
+  [`checking/loaded-in-flight/`](checking/loaded-in-flight), which the script gives the springs the plane had on the
+  runway;
 - [Legs off the ground](../../../docs/wheels/fixed-tuning/features/off-ground.md):
   [`features/off-ground/`](features/off-ground); the lander's save made again, in [`saved-again/`](saved-again).
 

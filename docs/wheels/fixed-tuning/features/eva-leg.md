@@ -1,7 +1,7 @@
 # Features: a leg put back in EVA construction
 
 Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../README.md#features): a landing leg
-taken off a lander and put back on its tank by a kerbal: in automatic, it is set as the others are; set by the player,
+taken off a lander and put back on its tank by a kerbal: in automatic, it is set for its share, as the others are; set by the player,
 it keeps its setting.
 
 A *Features* page checks what this mod adds to the game. Stock has nothing of it to compare with: it is played with
@@ -25,12 +25,13 @@ unzip it into the folder of a sandbox game and load it from that game. Three tim
 
 | | the leg put back | the seven others |
 |---|---|---|
-| every leg in automatic | automatic, 17.5 kN/m | automatic, 17.6 kN/m |
-| the seven others set by the player | manual, 17.5 kN/m | 30 kN/m, as set |
+| every leg in automatic | automatic, 16.8 kN/m | automatic, 17.6 kN/m |
+| the seven others set by the player | manual, 16.8 kN/m | 30 kN/m, as set |
 | that leg alone set by the player | 30 kN/m, as set | automatic, 17.6 kN/m |
 | the same, saved and loaded again | 30 kN/m, as set | automatic, 17.6 kN/m |
 
-**Among legs in automatic, the leg stays in automatic**, and gets the spring they have. **Among legs the player set, it
+**Among legs in automatic, the leg stays in automatic**, set as they are for its share of the lander: not put back
+exactly where it was, it carries a little less by the centre of mass, and gets a spring a little softer. **Among legs the player set, it
 becomes manual**, set for its share of the lander halfway between empty and full: automatic would leave one leg
 following its own rule beside seven that do not. **A leg the player set keeps its spring**, on the lander and in the
 save. The legs nobody touched are left alone each time.
@@ -52,8 +53,8 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 
 `run.py` prints a raw log: a section per scene, one line per reading of the game. From it and the `KSP.log` of the
 session, `extract.py` writes the tables the figures above come from, and `validate.py --install fix` checks what this
-page says of them, one PASS or FAIL per claim: this mod running; the leg put back in automatic with the spring of the
-others, the seven others untouched; among legs set by the player, manual with the spring of its share; set by the
+page says of them, one PASS or FAIL per claim: this mod running; the leg put back in automatic with the spring of its
+share, the seven others untouched; among legs set by the player, manual with the spring of its share; set by the
 player, its spring kept, after a load too. Each script tells how to run it.
 
 The raw log and the `KSP.log` of the run on this page, in

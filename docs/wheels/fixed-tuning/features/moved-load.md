@@ -1,7 +1,8 @@
 # Features: a truck whose load is moved
 
-Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../README.md#features): what only *Level on
-the ground* puts right: a load off centre, which tilts a truck that weighs no more than before.
+Part of [No More Workarounds](../../../../README.md#wheels), [Fixed Tuning](../README.md#features): a load
+moved to one end of a truck, which tilts though it weighs no more than before: *Current* puts it right, and *Level on the
+ground*, which measures instead of working out, finds the same springs.
 
 A *Features* page checks what this mod adds to the game. Stock has nothing of it to compare with: it is played with
 this mod only, as installed, in KSP 1.12.5 with Harmony, ModuleManager, KSP Community Fixes 1.41.1 and
@@ -30,24 +31,24 @@ horizontal.
 
 | | ore, front and rear | the deck tilts by | front wheels | rear wheels | front springs | rear springs |
 |---|---|---|---|---|---|---|
-| as launched, in automatic | 1.5 t, 1.5 t | 0.1° | 33 % | 32 to 33 % | 314 kN/m | 314 kN/m |
-| the ore at the rear | 0, 3 t | 1.7°, nose up | 20 % | 46 % | 314 kN/m | 314 kN/m |
-| set with *Current* | 0, 3 t | 1.7°, nose up | 20 % | 45 % | 316 kN/m | 316 kN/m |
-| levelled | 0, 3 t | 0.2° | 35 to 36 % | 32 to 33 % | 141 to 144 kN/m | 480 to 491 kN/m |
-| the ore at the front | 3 t, 0 | 5.4°, nose down | 94 to 95 % | 15 % | 141 to 144 kN/m | 480 to 491 kN/m |
-| levelled again | 3 t, 0 | 0.0° | 33 % | 33 to 34 % | 475 to 492 kN/m | 142 to 146 kN/m |
+| as launched, in automatic | 1.5 t, 1.5 t | 0.1° | 33 % | 33 % | 317 kN/m | 312 kN/m |
+| the ore at the rear | 0, 3 t | 1.7°, nose up | 20 % | 46 % | 317 kN/m | 312 kN/m |
+| set with *Current* | 0, 3 t | 0.0° | 33 % | 33 % | 156 kN/m | 475 kN/m |
+| levelled | 0, 3 t | 0.0° | 33 % | 33 % | 156 kN/m | 475 kN/m |
+| the ore at the front | 3 t, 0 | 4.8°, nose down | 86 % | 15 % | 156 kN/m | 475 kN/m |
+| levelled again | 3 t, 0 | 0.2° | 32 to 33 % | 30 to 31 % | 485 to 503 kN/m | 161 to 167 kN/m |
 
 The wheels' columns are the compression, in % of their travel. The three panels of the deck read the same tilt, and the
 navball too.
 
-**Automatic and *Current* cannot see where the load is**: they share the mass equally among the wheels. Moving the ore
-does not change the mass, so *Current* gives the springs automatic gave, and the deck stays tilted. **Level on the ground
-measures what each wheel carries**: it gives the rear wheels springs more than three times as stiff as the front ones,
-and the deck is level again.
+**Automatic does not see the ore move**: it sets the truck once, each tank counted half full, and changes nothing after.
+**One click on *Current* levels the deck**: it shares the mass the truck has now by its centre of mass, and gives the
+rear wheels springs three times as stiff as the front ones. **Level on the ground finds nothing to change**: it measures
+what each wheel carries, and that is what *Current* had worked out.
 
-**It holds for the load it measured, no other**: with the ore moved to the front, the springs left for a load at the
-rear tilt the truck three times more than those of automatic did, and its front wheels are nearly on their end-stops.
-Level a truck whose load stays where it is; after moving the load, level it again, or go back to *Auto*.
+**A setting holds for the load it was made for, no other**: with the ore moved to the front, the springs left for a load
+at the rear tilt the truck nearly three times more than those of automatic did, and its front wheels are close to
+their end-stops. After moving the load, press *Current* or *Level on the ground* again, or go back to *Auto*.
 
 ## Played by a script
 
@@ -66,8 +67,8 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 `run.py` prints a raw log: a section per scene, one line per reading of the game. From it and the `KSP.log` of the
 session, `extract.py` writes the tables the figures above come from, and `validate.py --install fix` checks what this
 page says of them, one PASS or FAIL per claim: this mod running, no part exploded; the ground flat; the deck level with
-the ore shared, tilted nose up once it is at the rear, no spring changed, and still with *Current*; level once levelled;
-tilted nose down once the ore is at the front; level once levelled again; every wheel then between 20 and 60 % of its
+the ore shared, tilted nose up once it is at the rear, no spring changed; level with *Current*, every wheel near the
+target; level once levelled; tilted nose down once the ore is at the front; level once levelled again; every wheel then between 20 and 60 % of its
 travel. Each script tells how to run it.
 
 The raw log and the `KSP.log` of the run on this page, in

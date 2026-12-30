@@ -130,8 +130,10 @@ regression, a new version of KSP or of this mod, shows at once.
   it.
 - **[A tall lander with its tanks full](features/tall-lander.md)**: it leans in automatic, *Full* stands it up again.
 - **[A broken wheel](features/broken-wheel.md)**: shown broken, its setting and the others' left as they were.
-- **[A truck whose load is moved](features/moved-load.md)**: all its ore moved to one end of its deck, it tilts, and
-  *Current* changes nothing; *Level on the ground* brings the deck back to the horizontal.
+- **[A truck whose load is moved](features/moved-load.md)**: all its ore moved to one end of its deck, it tilts;
+  *Current* brings the deck back to the horizontal, with the springs *Level on the ground* measures.
+- **[A plane, on the runway and landed](features/plane.md)**: its nose gear carries half of what a main gear does; the
+  three sink alike all the same, full before take-off and nearly empty once landed.
 - **[Legs off the ground](features/off-ground.md)**: automatic shares the lander among all its legs; in *Manual*, the legs
   off the ground unticked, *Current* brings the others back to the target; the save keeps the ticks.
 
@@ -180,7 +182,17 @@ Every suspension is in **automatic** until the player takes it over. The fix the
   vessel separates. What a decoupler holds counts with it when it has no suspension of its own: the ascent stage above a
   descent stage, the rocket a rover is launched on. Several pieces around the same one, side tanks with a leg each,
   share it. What a docking port or a claw holds does not count, unless the player says so ([Who carries
-  whom](#the-suspension-window)). The mass is shared equally among the piece's suspensions, broken wheels included.
+  whom](#the-suspension-window)).
+- **Which share each carries**: the one that balances the vessel about its centre of mass, broken wheels included, so
+  that all sink alike: the nose gear of a plane, far from it, gets a softer spring than the main gears. Halfway
+  between empty and full, a suspension gets halfway between its two loads. A tank counts half full whatever it holds:
+  automatic does not see a load moved from one to another, *Current* does. A piece that would not balance on its
+  own suspensions, because something else holds it too, half of a docked vessel for example, has its mass shared
+  equally among them.
+- **At rest, not braking**: a plane that brakes hard throws its weight onto its nose gear, which may reach its end-stop
+  for a moment, as that of the Aeris 3A does ([a plane, on the runway and landed](features/plane.md)). To go further,
+  in *Manual*, tick the nose gear alone and stiffen its spring with the slider, a landing at a time; set in the hangar,
+  the value found is saved with the craft.
 - **On which body**: the one the vessel is at.
 - **When**: at the launch; when a decoupler of the vessel fires; when the vessel reaches another body one can land on;
   when a port or a claw the player said carries something lets go. Loading the vessel again, burning fuel, docking, or
@@ -221,8 +233,8 @@ For each piece:
   broken, no spring left. A folded leg shows, in grey and without a warning, what the editor predicts. The gear under a
   bar opens its part's window.
 - **Dry**, **Mean**, **Current** and **Full** set the ticked suspensions for the piece's mass with its tanks empty,
-  halfway to full, as they are now, or full (whatever they hold now), shared equally among its ticked suspensions,
-  without the centre of mass, so that they sink to the compression aimed at. A button stays lit while the ticked
+  halfway to full, as they are now, or full (whatever they hold now), shared among its ticked suspensions by
+  the centre of mass, as in automatic, so that they all sink to the compression aimed at. A button stays lit while the ticked
   suspensions hold what it sets for the mass, the body and the compression chosen now.
 - **The body** those buttons work for, *Gravity of*, picked with the arrows; in flight, *HERE* brings back the body the
   vessel is at. Changing it changes what is predicted, not the springs, until a button or the slider is used. When the
@@ -230,8 +242,9 @@ For each piece:
 - **The spring slider** sets the ticked suspensions to one spring, from 0.05 to 2 times the one *Full* gives.
 - **The damping ratio**: 1 stops a wheel without a bounce, 0.7, the default, lets it overshoot a little, below 0.3 it
   bounces.
-- **Level on the ground**, in *Manual* and in flight only, is for a load off centre, which the buttons above share
-  equally among the wheels all the same ([a truck whose load is moved](features/moved-load.md)). It measures what each
+- **Level on the ground**, in *Manual* and in flight only, is for what the masses do not tell: wheels mounted at
+  different heights, a part to control from mounted at an angle, a load the vessel does not count as its own. It
+  measures what each
   ticked wheel of a piece standing still on its legs carries, its centre of mass included, and sets the springs so that
   the part the vessel is controlled from stands parallel to the ground under the wheels, and so that they sink to the
   compression aimed at on average, in a few passes. On flat ground, the navball ends up level. *Control from here* picks
@@ -260,7 +273,7 @@ on a piece does (*Auto*, *Manual*, *Dry*, *Mean*, *Current*, *Full*, *Level on t
 damping ratio, the link to its parent, the ticks).
 `suspension_tuning_read` reads every suspension of the vessel; `suspension_tuning_level` levels them all; and
 `suspension_tuning_auto` sets them all for a body and a mass, the vessel's or a typed one, shared by the vessel's
-centre of mass or equally, a setting the window itself no longer offers. Each stays within the window's bounds (a
+centre of mass or equally. Each stays within the window's bounds (a
 compression above 0 and below 100 %). This fix runs the same without the server.
 
 ### The part's window
@@ -374,11 +387,6 @@ if (wheel.wheelCollider.springRate != spring)
   - the damping ratio: a capsule on landing legs dropped from a few tens of centimetres, once for each damping ratio
     set; the Diag's graph, which draws each suspension's compression at every physics step, overshoots and settles
     as that ratio says, not at all at 1, a little below it.
-- **Automatic and the centre of mass.** Automatic shares the mass of a piece equally among its suspensions, wherever its
-  centre of mass is: a wheel close to it carries more than its share, and sinks deeper than aimed at. The two planes of
-  [Integration: planes landing](../../common/integration/planes-landing.md), set for their whole mass shared the same
-  way, stood with their main gears pushed in by about 44 %, and their nose gear by about 20 %, where 33 % is aimed at.
-  To study: whether automatic should follow the centre of mass.
 - **The checked cases with levelled suspensions.** The checked cases of every fix were played with suspensions set
   by prediction: as the vessel loads, or by `suspension_tuning_auto`. Played again with their suspensions set
   by *Level on the ground*, a vessel that bounces, slides or tips over where it stood still would be a fault of the

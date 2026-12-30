@@ -7,8 +7,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
 {
     /// <summary>
     /// The setting a suspension has while the player leaves it in automatic: the spring for the mean mass, halfway
-    /// between empty and full tanks, of what its piece carries (<see cref="PieceLoads"/>), on the body the vessel is at,
-    /// at the default compression and damping ratio. It is worked out again when a decoupler of the vessel fires, when
+    /// between empty and full tanks, of what its piece carries, shared so that every suspension sinks alike
+    /// (<see cref="PieceLoads.Shares"/>), on the body the vessel is at, at the default compression and damping ratio. It is worked out again when a decoupler of the vessel fires, when
     /// the body changes, and when what the player said of who carries whom changes or ends, not when parts are added or removed. A suspension the player set is never changed.
     /// </summary>
     internal static class AutoTuning
@@ -201,7 +201,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
         {
             double mass = PieceLoads.RefMass(piece, MassKind.Mean);
             List<FixedTuning.Prediction> predictions = Predictions(piece, body).FindAll(p => chosen.Contains(p.Tuning));
-            string what = $"automatic for {body.bodyName}, {mass:0.###} t over {piece.Suspensions.Count}, shared equally";
+            string what = $"automatic for {body.bodyName}, {mass:0.###} t over {piece.Suspensions.Count}, by the centre of mass";
             foreach (FixedTuning.Prediction p in predictions)
             {
                 p.Tuning.Set(p.Spring, FixedTuning.Damping, p.Share, what,
@@ -222,7 +222,8 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning
             // The vertical is that of every leg standing with these: a side tank with one splayed leg alone would take the
             // leg's own axis for it.
             return FixedTuning.Predict(piece.Suspensions, PieceLoads.RefMass(piece, MassKind.Mean), null,
-                FixedTuning.SurfaceGravity(body), FixedTuning.Compression, true, PieceLoads.Standing(piece));
+                FixedTuning.SurfaceGravity(body), FixedTuning.Compression, true, PieceLoads.Standing(piece),
+                PieceLoads.Shares(piece, piece.Suspensions, MassKind.Mean));
         }
 
     }

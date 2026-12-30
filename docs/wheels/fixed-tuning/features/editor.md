@@ -28,15 +28,17 @@ The mass each leg is set for, its spring, and how:
 | | leg 1 | leg 2 | legs 3 and 4 |
 |---|---|---|---|
 | as it opens | 2.18 t, 95.5 kN/m, *Auto* | 2.18 t, 95.5 kN/m, *Auto* | 2.18 t, 95.5 kN/m, *Auto* |
-| leg 1 apart | 1.33 t, 47.8 kN/m, *Auto* | 2.46 t, *Auto* | 2.46 t, *Auto* |
-| leg 2 set by hand | 1.33 t, *Auto* | 77 kN/m, *Manual*, the Mun, 0.4 | 2.46 t, *Auto* |
+| leg 1 apart | 1.33 t, 47.8 kN/m, *Auto* | 2.95 t, 132.9 kN/m, *Auto* | 1.50 t and 2.93 t, 57.9 and 132.0 kN/m, *Auto* |
+| leg 2 set by hand | 1.33 t, *Auto* | 77 kN/m, *Manual*, the Mun, 0.4 | as before |
 | saved, opened again | the same | the same | the same |
 | launched | the same | the same | the same |
 
 **Each leg is set for its tank and a quarter of the ascent stage**, which has no leg and which the four tanks carry
-together. Nobody had to do anything. **One tank said apart, the three others share the ascent stage between them.**
-The choice changes the setting, not the load: on the launch pad, that leg sinks deeper than the others, 62 % of its
-travel, for the ascent stage still bears on it. A leg set by the player is left alone, and **what the player said and
+together. Nobody had to do anything. **One tank said apart, the three others are set for the rest, balanced about its
+centre of mass**: leg 3, facing the tank left out, has nothing opposite to balance, and is set for little more than its
+own tank; legs 2 and 4, on either side, carry the ascent stage. The choice changes the setting, not the load: here it
+is the player's mistake, for on the launch pad the ascent stage still bears on the four legs. The first sinks to 53 % of
+its travel, deeper than the two others in *Auto*, 44 and 37 %. A leg set by the player is left alone, and **what the player said and
 set goes with the craft file**, and with the launch.
 
 **In *Auto*, the window says what each piece is set for**, under its choice of mode:
@@ -67,7 +69,7 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 `run.py` prints a raw log: a section per scene, one line per reading of the game. From it and the `KSP.log` of the
 session, `extract.py` writes the tables the figures above come from, and `validate.py --install fix` checks what this
 page says of them, one PASS or FAIL per claim: this mod running, no part exploded; each leg set for a quarter of the
-lander; leg 1 apart, set for its own tank, the others for a third of the rest; leg 2 as the player set it; all of it
+lander; leg 1 apart, set for its own tank, the others for the rest, balanced; leg 2 as the player set it; all of it
 found again in the craft opened again, and launched; the line of *Auto*, its masses and its body, and none in *Manual*. Each script tells how to run it.
 
 The raw log and the `KSP.log` of the run on this page, in

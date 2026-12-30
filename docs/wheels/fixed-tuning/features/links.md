@@ -32,14 +32,14 @@ Unzip them into the folder of a sandbox game and load them from that game.
 | said to carry the tank | 1.89 t | 67.9 kN/m | in the air |
 | saved, loaded again | 1.89 t | 67.9 kN/m | in the air |
 | undocked | 0.42 t | 14.9 kN/m | in the air |
-| the crane, loaded | 13.0 t | 122 kN/m | 58 to 79 % |
-| said to carry the tanker | 70.7 t | 667 kN/m | 14 to 28 % |
+| the crane, loaded | 13.0 t | 115 to 129 kN/m | 54 to 81 % |
+| said to carry the tanker | 70.7 t | 663 to 671 kN/m | 14 to 28 % |
 
 **A docking port tells nothing of who stands on whom**: docked, the probe and the crane are set each for its own mass,
 and a visitor that docks changes nobody's suspensions. **Once the player has said it, automatic counts both**, and the
 choice is found again in the save. **Undocking forgets it**: the probe is set for itself again.
 
-The crane, set for itself, holds its tanker all the same, at 58 to 79 % of the travel, with no warning; said to
+The crane, set for itself, holds its tanker all the same, at 54 to 81 % of the travel, with no warning; said to
 carry it, it stands higher, at 14 to 28 %: automatic counts
 the tanker halfway between empty and full, and it is nearly empty here.
 

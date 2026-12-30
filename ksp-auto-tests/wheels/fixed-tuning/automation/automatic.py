@@ -1,7 +1,8 @@
 """What the Features pages of automatic share: "in the hangar", "worked out again", "who carries whom", "automatic and
 manual", "a leg put back in EVA construction", "a tall lander with its tanks full", "a broken wheel" and "legs off the ground"
-(the folders editor, reworked, links, modes, eva-leg, tall-lander, broken-wheel and off-ground); and that of a truck
-whose load is moved, then levelled on the ground (moved-load).
+(the folders editor, reworked, links, modes, eva-leg, tall-lander, broken-wheel and off-ground); that of a truck
+whose load is moved, then levelled on the ground (moved-load); and that of a plane, on the runway with its tanks full,
+then landed nearly empty (plane).
 
     editor        the game's Two-Stage Lander in the VAB: four radial tanks with one leg each, held by decouplers to the
                   ascent stage they share. One is said apart, one set by the player; saved, loaded again, launched.
@@ -22,6 +23,8 @@ whose load is moved, then levelled on the ground (moved-load).
                   automatic; in manual, those four unticked, set for its mass of now; saved and loaded again.
     moved-load    fixed-tuning-moved-load.craft, a truck with two ore tanks on its deck, on the flat grass south of the
                   runway: its ore moved to the rear tank, then to the front one, levelled each time.
+    plane         the game's Aeris 3A launched onto the runway, its tanks full, and saved; then the same plane on its
+                  approach, its tanks at 15 %, with the springs it had on the runway, landed by MechJeb.
 
 They are played with this mod only: stock has nothing of it. Each reading is a "pieces" entry of the raw log: what
 suspension_pieces_read answers, the Suspensions window as it shows the vessel. A piece is named here by its rank among
@@ -35,7 +38,7 @@ import fixedtuning as ft
 from fixedtuning import ksptest, construction, shared, first
 
 EDITOR, REWORKED, LINKS, MODES, EVA_LEG, TALL = "editor", "reworked", "links", "modes", "eva-leg", "tall-lander"
-BROKEN, OFF_GROUND, MOVED_LOAD = "broken-wheel", "off-ground", "moved-load"
+BROKEN, OFF_GROUND, MOVED_LOAD, PLANE = "broken-wheel", "off-ground", "moved-load", "plane"
 # The save the page broken-wheel loads: the rover on Eve, one wheel broken.
 BROKEN_SAVE = "fixed-tuning-broken-wheel"
 
@@ -73,6 +76,13 @@ FRONT_TANK, REAR_TANK = 89009, 89010
 FRONT_WHEELS, REAR_WHEELS = (89011, 89012), (89013, 89014)
 DECK = (89005, 89006, 89007)
 GRASS = dict(latitude=-0.2, longitude=-74.62)
+# The plane: the game's craft, in Ships/SPH; its landing gears, in the order of its parts; what its tanks hold as it
+# lands; the two saves the page makes: on the runway, and on its approach.
+AERIS, GEAR_PART, GEARS = "Aeris 3A", "SmallGearBay", ("nose", "main 1", "main 2")
+FUEL_LEFT = 0.15
+RUNWAY_SAVE, APPROACH_SAVE = "fixed-tuning-plane-runway", "fixed-tuning-plane-approach"
+# Up to when a landing is at its touch, in s: MechJeb brakes later.
+TOUCH_S = 1.0
 
 
 # --- Playing -----------------------------------------------------------------------------------------------------
@@ -491,9 +501,87 @@ def play_moved_load(ksp, folder):
     ksptest.call("set_focus_lock", ignore=False)
 
 
+def block(lines, start):
+    """The end (past its closing brace) of the node whose name is at start."""
+    indent = lines[start][:len(lines[start]) - len(lines[start].lstrip())]
+    return next(n for n in range(start, len(lines)) if lines[n] == indent + "}") + 1
+
+
+def nodes(lines, name, start, end, depth):
+    """Where the nodes of a name lie between two lines, at that depth: [(start, end)]."""
+    return [(n, block(lines, n)) for n in range(start, end) if lines[n] == "\t" * depth + name]
+
+
+def plane_of(lines):
+    """Where the plane lies in a save, and each of its landing gears."""
+    # By its gears, not its name: a craft launched keeps the key of its translated name.
+    for vessel in nodes(lines, "VESSEL", 0, len(lines), 2):
+        gears = [(a, b) for a, b in nodes(lines, "PART", *vessel, 3) if "\t\t\t\tname = " + GEAR_PART in lines[a:b]]
+        if len(gears) == len(GEARS):
+            return vessel, gears
+    raise SystemExit("no vessel on %d %s in the save" % (len(GEARS), GEAR_PART))
+
+
+def tuning_node(lines, part):
+    return next(((a, b) for a, b in nodes(lines, "MODULE", *part, 4) if "\t\t\t\t\tname = " + TUNING in lines[a:b]), None)
+
+
+def read_lines(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read().split("\n")
+
+
+def put_on_approach(ksp, folder):
+    """Makes APPROACH_SAVE: the plane in the air of the page loaded-in-flight, a save made without this mod, given what
+    each landing gear of the plane on the runway holds (its ModuleSuspensionTuning node, as RUNWAY_SAVE has it), its
+    tanks at FUEL_LEFT. The same craft: its parts are in the same order."""
+    saves = os.path.join(ksp, "saves", folder)
+    runway = read_lines(os.path.join(saves, RUNWAY_SAVE + ".sfs"))
+    air = read_lines(os.path.join(saves, ft.START[ft.PLANE] + ".sfs"))
+    held = [runway[slice(*tuning_node(runway, gear))] for gear in plane_of(runway)[1]]
+    vessel, gears = plane_of(air)
+    for a, b in nodes(air, "RESOURCE", *vessel, 4):
+        if "\t\t\t\t\tname = LiquidFuel" in air[a:b]:
+            values = {line.split(" = ")[0].strip(): n for n, line in enumerate(air[a:b], a) if " = " in line}
+            most = float(air[values["maxAmount"]].split(" = ")[1])
+            air[values["amount"]] = "\t\t\t\t\tamount = %r" % (most * FUEL_LEFT)
+    for gear, node in reversed(list(zip(gears, held))):
+        if tuning_node(air, gear):
+            raise SystemExit("the save in the air already holds a setting of this mod")
+        after = nodes(air, "MODULE", *gear, 4)[-1][1]
+        air[after:after] = node
+    with open(os.path.join(saves, APPROACH_SAVE + ".sfs"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(air))
+
+
+def read_plane(label):
+    """The plane at rest: its mass, and each landing gear as the window shows it."""
+    plane = read_pieces(label)[0]
+    ksptest.entry("plane", {"label": label, "mass": plane["currentMass"], "pitch": ksptest.call("get_state")["vessel"]["pitch"],
+                            "gears": [{"name": name, "how": s["tunedHow"], "mass": s["tunedMass"], "spring": s["spring"],
+                                       "pct": s["barPct"]} for name, s in zip(GEARS, plane["suspensions"])]})
+
+
+def play_plane(ksp, folder):
+    """The plane launched, its brakes on, left to settle; then landed by the autoland, from the save made of it."""
+    ksptest.section("on the runway")
+    ksptest.read("launch_vessel", craft=os.path.join(ksp, "Ships", "SPH", AERIS + ".craft"), site="Runway")
+    ksptest.hide_diag_windows()
+    ksptest.call("set_controls", brakes=True)
+    ksptest.wait_for_rest(speed=0.005, least=10, most=60)
+    read_plane("tanks full, before take-off")
+    ksptest.save_game(folder, RUNWAY_SAVE)
+    put_on_approach(ksp, folder)
+    ksptest.section("landed")
+    aeris = ft.AERIS
+    ft.autoland.land(ksp, folder, ft.autoland.Plane(AERIS, APPROACH_SAVE, aeris.parts, aeris.gears, aeris.approach,
+                                                    aeris.touchdown, aeris.brake), ft.SECONDS[ft.PLANE])
+    read_plane("nearly empty, landed")
+
+
 PLAY = {EDITOR: play_editor, REWORKED: play_reworked, LINKS: play_links, MODES: play_modes, EVA_LEG: play_eva,
         TALL: play_tall, BROKEN: play_broken,
-        OFF_GROUND: play_off_ground, MOVED_LOAD: play_moved_load}
+        OFF_GROUND: play_off_ground, MOVED_LOAD: play_moved_load, PLANE: play_plane}
 
 
 def run_main(description, page):
@@ -522,6 +610,24 @@ def between(values, form):
     """The lowest and the highest of values, or the one they all are."""
     low, high = form % min(values), form % max(values)
     return low if low == high else "%s to %s" % (low, high)
+
+
+def pushed(data):
+    """How far each landing gear is pushed in at most, in the order of GEARS: within TOUCH_S of the touch, then until the
+    plane has stopped: [(name, at the touch, later, speed then)]."""
+    at = {name: n for n, name in enumerate(data["columns"])}
+    rows = [{name: raw[n] for name, n in at.items()} for raw in data["rows"]]
+    gears = range(len(ft.AERIS.gears))
+    start = next(r["time"] for r in rows if any(r["touch%d" % g] is True for g in gears))
+
+    def deep(row, g):
+        return 100 * row["depth%d" % g] / row["travel%d" % g] if row["touch%d" % g] is True else 0
+    found = []
+    for g in (2, 0, 1):  # autoland names the main gears first
+        touch = max(deep(r, g) for r in rows if start <= r["time"] < start + TOUCH_S)
+        later = max((r for r in rows if r["time"] >= start + TOUCH_S), key=lambda r: deep(r, g))
+        found.append((touch, deep(later, g), later["speed"]))
+    return [(name,) + f for name, f in zip(GEARS, found)]
 
 
 def extract_main(page):
@@ -598,6 +704,25 @@ def extract_main(page):
                             [[d["label"], "%.2f t" % d["mass"], "the game's" if d["game"] else "%.2f t" % d["setFor"],
                               "%.1f°" % (90 - d["pitch"]), ft.speed(d["speed"])] for _, d in rows("stands")]))
         print()
+    if rows("plane"):
+        print("## The plane\n")
+        print(ksptest.table(["step", "mass", "pitch", "gear", "how", "set for", "spring", "compression"],
+                            [[d["label"], "%.2f t" % d["mass"], "%.1f°" % d["pitch"], g["name"], g["how"],
+                              "%.2f t" % g["mass"], "%.0f kN/m" % g["spring"], "%.0f %%" % g["pct"]]
+                             for _, d in rows("plane") for g in d["gears"]]))
+        print()
+        for _, data in rows("samples"):
+            s = ft.autoland.summary(ft.AERIS, data)
+            if s is None:
+                continue
+            print("## The landing\n")
+            print(ksptest.table(["speed at the touch", "sinking at", "back in the air", "parts"],
+                                [["%.1f m/s" % s["speed"], "%.2f m/s" % s["sink"], "%.2f s" % s["air"], s["parts"]]]))
+            print("\n## The landing gears, pushed in at most\n")
+            print(ksptest.table(["gear", "at the touch", "later", "at the speed of"],
+                                [[name, "%.0f %%" % a, "%.0f %%" % b, "%.1f m/s" % v]
+                                 for name, a, b, v in pushed(data)]))
+            print()
     print("## Non-regression only\n\n### KSP.log\n")
     print(ksptest.table(["line", "count"], [[name, len(ksptest.log_lines(log, pattern))] for name, pattern in ft.LOG]))
 

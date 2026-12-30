@@ -3,7 +3,7 @@
     python extract.py eva-leg-fix.txt eva-leg-fix.log.gz > out.md
     python validate.py out.md --install fix
 
-What it checks: among legs in automatic, the leg stays in automatic, with their spring; among legs set by the player, it becomes
+What it checks: among legs in automatic, the leg stays in automatic, for its share; among legs set by the player, it becomes
 manual, for its share of the mean mass, the others untouched; set by the player, it keeps its spring, after a load
 too. One PASS or FAIL per claim, exit code 0 when every
 claim passes. A Features page checks what this mod adds: it is played with this mod only. Python 3 alone.
@@ -15,8 +15,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import automatic  # noqa: E402
 import fixedtuning as ft  # noqa: E402
 
-# The spring of a leg in automatic, for an eighth of the lander halfway between empty and full, in kN/m.
-SHARE = 17.6
+# The spring of a leg in automatic, for an eighth of the lander halfway between empty and full, in kN/m. The leg is not put back exactly
+# where it stood: its share, by the centre of mass, is a little under the others'.
+SHARE, PUT_BACK = 17.6, 16.8
 
 
 def validate(checks, tables, fixed, install):
@@ -31,9 +32,9 @@ def validate(checks, tables, fixed, install):
     one, others, hand = "the one put back", "the others", automatic.SET_SPRING
     auto, legs_set, leg_set = automatic.AUTO_LEG, automatic.SET_LEGS, automatic.SET_LEG
     check("every leg in automatic", auto, "before", others, 8, "auto", SHARE)
-    check("put back: in automatic as the others", auto, "put back", one, 1, "auto", SHARE)
+    check("put back: in automatic as the others, for its share", auto, "put back", one, 1, "auto", PUT_BACK)
     check("the others: untouched", auto, "put back", others, 7, "auto", SHARE)
-    check("among legs set by the player: manual, for its share", legs_set, "put back", one, 1, "mean", SHARE)
+    check("among legs set by the player: manual, for its share", legs_set, "put back", one, 1, "mean", PUT_BACK)
     check("those the player set: untouched", legs_set, "put back", others, 7, "full", hand)
     check("a leg set by the player: keeps its spring", leg_set, "put back", one, 1, "full", hand)
     check("the others: in automatic", leg_set, "put back", others, 7, "auto", SHARE)

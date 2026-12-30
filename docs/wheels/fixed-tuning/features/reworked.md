@@ -26,25 +26,26 @@ Two crafts that come with the game: *Rover + Skycrane*, a small rover hanging fr
 
 | The lander, a leg of it | set for the gravity of | spring |
 |---|---|---|
-| on the launch pad | Kerbin | 95.5 kN/m |
-| around the Mun | the Mun | 15.8 kN/m |
-| around Jool | the Mun | 15.8 kN/m |
-| around the Sun | the Mun | 15.8 kN/m |
-| around Eve | Eve | 162.3 kN/m |
-| one spring altered by the script | Eve | 194.8 kN/m |
-| saved, loaded again | Eve | 194.8 kN/m |
+| on the launch pad | Kerbin | 93.3 kN/m |
+| around the Mun | the Mun | 15.5 kN/m |
+| around Jool | the Mun | 15.5 kN/m |
+| around the Sun | the Mun | 15.5 kN/m |
+| around Eve | Eve | 158.6 kN/m |
+| one spring altered by the script | Eve | 190.3 kN/m |
+| saved, loaded again | Eve | 190.3 kN/m |
 
 | The rover | set for | spring of each of its six wheels | its wheels sink to |
 |---|---|---|---|
-| in *Auto*, its skycrane on it | 1.73 t | 63.1 kN/m | 32 to 36 % |
-| in *Auto*, the skycrane flown off | 0.73 t | 26.6 kN/m | 31 to 34 % |
-| set by hand, its skycrane on it | 1.73 t | 63.1 kN/m | 32 to 36 % |
-| set by hand, the skycrane flown off | 1.73 t | 63.1 kN/m | 18 to 21 % |
+| in *Auto*, its skycrane on it | 1.73 t | 60.0 to 66.2 kN/m | 33 to 35 % |
+| in *Auto*, the skycrane flown off | 0.73 t | 25.3 to 28.0 kN/m | 32 to 34 % |
+| set by hand, its skycrane on it | 1.73 t | 60.0 to 66.2 kN/m | 33 to 35 % |
+| set by hand, the skycrane flown off | 1.73 t | 60.0 to 66.2 kN/m | 19 to 21 % |
 
 **The lander is set for the body it is at**, ahead of the landing; around Jool and the Sun, where nobody lands, it keeps
 the setting it had. **Loading a save works nothing out again**: the altered spring is found as it was saved. **The rover
 is set for what stands on its wheels**: with the skycrane its decoupler holds, then alone, without anyone opening the
-window; either way its wheels stand near the target, a third of their travel. **A suspension the player set is left
+window; either way its wheels stand near the target, a third of their travel. The rover is a little heavier
+at one end: its springs follow the centre of mass. **A suspension the player set is left
 alone**: the same rover set by hand keeps its springs once the skycrane is gone, and stands higher on them.
 
 ## Played by a script

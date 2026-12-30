@@ -39,6 +39,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         /// <summary>The mass of the piece without its resources, in t.</summary>
         public double DryMass;
 
+        /// <summary>The sum of each part's mass by the place of its centre of mass, in t m, in world space, for each of
+        /// those masses: divided by the mass, the piece's centre of mass.</summary>
+        public Vector3d FullMoment;
+        public Vector3d CurrentMoment;
+        public Vector3d DryMoment;
+
         /// <summary>The name shown, and where it comes from.</summary>
         public string Name;
         public NameSource NameSource;
