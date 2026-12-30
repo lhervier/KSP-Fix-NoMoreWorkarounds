@@ -5,8 +5,8 @@ has, whatever docks, burns or lifts off. By default, the fix works that setting 
 do; the player who wants to can set each suspension.
 
 **→ How to play with it: [the player's guide to suspensions](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/)**
-([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): five short illustrated
-chapters, from why the stock springs cannot work to levelling a truck you have just unloaded.
+([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): four short illustrated
+pages, from what automatic does for you to setting a crane that carries more than its own weight.
 
 > **In KSP, suspensions push vessels up when something else carries them, and have no spring when a vessel loaded in
 > the air touches down.** A rover docked to a base standing on its own legs or girders jumps up on its wheels, a crane

@@ -13,8 +13,8 @@ from a load it cannot compute: rovers bounce on Eve, and a rover docked to a bas
 mod, each spring is set once, for what its vessel weighs: by itself, or by you, with a window that does the maths.
 
 **→ [The player's guide: springs](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/en/)**
-([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): five short illustrated
-chapters, with animations to play with. The fixes behind it: [Wheels](#wheels).
+([en français](https://lhervier.github.io/KSP-Fix-NoMoreWorkarounds/wheels/fixed-tuning/fr/)): four short illustrated
+pages, with animations to play with. The fixes behind it: [Wheels](#wheels).
 
 **Docking: [Docking Snap](docs/docking/docking-snap/README.md).** When two ports capture each other, KSP closes the
 gap between them at once, by turning a whole vessel around its root. A few degrees at the ports are a metre or more
