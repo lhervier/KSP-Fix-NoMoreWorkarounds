@@ -13,7 +13,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 {
     /// <summary>
     /// The cell of one suspension: its tick, its state (end-stop, folded), its bar with the target line, its compression,
-    /// its name, and a gear that opens the part's window to set it by hand.
+    /// its spring, its name, and a gear that opens the part's window to set it by hand.
     /// </summary>
     internal class LegCellBuilder : IUGUIBuilder<LegCellController>
     {
@@ -59,7 +59,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             tick.transform.SetParent(go.transform, false);
             Tooltips.Attach(tick.gameObject, ModLocalization.GetString("suspensions_tickTip"));
 
-            // What fades when the suspension is unticked: everything but the tick and the gear.
+            // What fades when the suspension is unticked: everything but the tick, the spring and the gear.
             var faded = new GameObject("Shown", typeof(RectTransform));
             faded.transform.SetParent(go.transform, false);
             var fadedLayout = faded.AddComponent<VerticalLayoutGroup>();
@@ -81,6 +81,10 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 .Build();
             TextMeshProUGUI percent = Label(faded.transform, "Percent", SuspensionsPalette.PercentFontSize,
                 SuspensionsPalette.PercentColor, 14f);
+            TextMeshProUGUI spring = Label(faded.transform, "Spring", SuspensionsPalette.LegSpringFontSize,
+                SuspensionsPalette.PercentGreyColor, 12f);
+            // Unticked, the spring stays readable: it is what the suspension keeps.
+            spring.gameObject.AddComponent<CanvasGroup>().ignoreParentGroups = true;
             TextMeshProUGUI name = Label(faded.transform, "Name", SuspensionsPalette.LegNameFontSize,
                 SuspensionsPalette.MassColor, 13f);
             name.text = _label;
@@ -109,6 +113,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 .WithStateLabel(state)
                 .WithGauge(gauge)
                 .WithPercentLabel(percent)
+                .WithSpringLabel(spring)
                 .WithGearButton(gear);
         }
 

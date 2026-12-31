@@ -226,7 +226,7 @@ For each piece:
   buttons set it; unticked, it carries nothing, a leg off the ground, and is left as it is (*All* and *None* tick or
   untick them all; in the editor, a tick follows the symmetry; the craft and the save keep it). *Default* counts them all
   ticked. The whole bar is the leg stretched out, filled from the bottom with what is left of it once pushed in, the
-  figure under it the compression, a line at the target. In the editor, the fill is a band: how far the leg would sink
+  figure under it the compression, a line at the target; under that figure, its spring in kN/m, ticked or not. In the editor, the fill is a band: how far the leg would sink
   with its piece landing empty and full, with what it carries, on the body it is set for (the home body in *Default*);
   *END-STOP* when it would bottom out even empty. In flight, it is the compression measured. Red where the flight warns: under
   15 % of the travel (too stiff) or past 90 % (too soft, near or on the end-stop); amber as it comes near either, under

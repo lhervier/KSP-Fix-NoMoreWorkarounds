@@ -442,7 +442,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             return mass.ToString("0.0", CultureInfo.InvariantCulture) + " t";
         }
 
-        private static string Spring(float spring)
+        internal static string Spring(float spring)
         {
             return spring.ToString(spring >= 100f ? "0" : "0.0", CultureInfo.InvariantCulture) + " kN/m";
         }

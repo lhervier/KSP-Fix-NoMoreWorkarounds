@@ -77,15 +77,16 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles
         // Leg cells
         public const float CellWidth = 44f;
         // Padding 4 + 4, tick 12, state 12, bar 44, percent 14, name 13, gear 18, six gaps of 3.
-        public const float CellHeight = 136f;
+        public const float CellHeight = 151f;
         // Without the tick and its gap, in automatic.
-        public const float CellHeightAuto = 121f;
+        public const float CellHeightAuto = 136f;
         public const float CellSpacing = 4f;
         public const float GaugeLength = 44f;
         public const float GaugeThickness = 14f;
         public const float Target = 0.33f;
         public const int StateFontSize = 9;
         public const int PercentFontSize = 11;
+        public const int LegSpringFontSize = 9;
         public const int LegNameFontSize = 10;
         public const float GearWidth = 22f;
         public const float GearHeight = 18f;

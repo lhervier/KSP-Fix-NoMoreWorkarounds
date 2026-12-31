@@ -11,7 +11,7 @@ using com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles;
 namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 {
     /// <summary>
-    /// Shows one suspension's bar as its piece's body hands it over, sends its tick to the view model, and opens the
+    /// Shows one suspension's spring, and its bar as its piece's body hands it over, sends its tick to the view model, and opens the
     /// part's window from its gear.
     /// </summary>
     internal class LegCellController : MonoBehaviour
@@ -75,6 +75,13 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         public LegCellController WithPercentLabel(TextMeshProUGUI label)
         {
             this._percent = label;
+            return this;
+        }
+
+        private TextMeshProUGUI _spring;
+        public LegCellController WithSpringLabel(TextMeshProUGUI label)
+        {
+            this._spring = label;
             return this;
         }
 
@@ -219,6 +226,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                     : bar.State == BarState.Predicted
                         ? Mathf.RoundToInt(bar.Low * 100f) + "\u2013" + Mathf.RoundToInt(bar.Fraction * 100f)
                         : Mathf.RoundToInt(bar.Fraction * 100f) + " %";
+                _spring.text = _tuning.IsTuned ? PieceBodyController.Spring(_tuning.springRate) : "\u2014";
                 _percent.color = grey ? SuspensionsPalette.PercentGreyColor : SuspensionsPalette.PercentColor;
             }
             finally
