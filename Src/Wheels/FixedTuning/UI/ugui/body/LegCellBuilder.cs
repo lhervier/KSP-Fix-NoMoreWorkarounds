@@ -14,6 +14,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
     /// <summary>
     /// The cell of one suspension: its tick, its state (end-stop, folded), its bar with the target line, its compression,
     /// its spring, its name, and a gear that opens the part's window to set it by hand.
+    /// The part is highlighted on the vessel while the mouse is over the cell.
     /// </summary>
     internal class LegCellBuilder : IUGUIBuilder<LegCellController>
     {
@@ -45,7 +46,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             bg.sprite = SpritesGlobal.Border(Color.white, Color.white, 1);
             bg.type = Image.Type.Sliced;
             bg.color = Color.clear;
-            bg.raycastTarget = false;
+            // Clear or not, it catches the mouse: the whole cell is hovered, gaps between its lines included.
+            bg.raycastTarget = true;
+            PointerHandler hover = go.AddComponent<PointerHandler>();
             var layout = go.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(0, 0, 4, 4);
             layout.spacing = 3f;
@@ -108,6 +111,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 .WithViewModel(_viewModel)
                 .WithTuning(_tuning)
                 .WithBackground(bg)
+                .WithHover(hover)
                 .WithTick(tick)
                 .WithFade(fade)
                 .WithStateLabel(state)

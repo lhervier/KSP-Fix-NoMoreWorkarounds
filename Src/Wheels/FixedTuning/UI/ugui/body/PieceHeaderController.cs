@@ -76,7 +76,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         }
 
         /// <summary>The parts highlighted while the name is hovered; empty otherwise.</summary>
-        private readonly List<Part> _highlighted = new List<Part>();
+        private readonly PartHighlight _highlight = new PartHighlight();
 
         private BadgeController _byHand;
         public PieceHeaderController WithByHandBadge(BadgeController badge)
@@ -122,7 +122,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             if (_namedHover != null)
             {
                 _namedHover.OnEnter = OnNamedEnter;
-                _namedHover.OnExit = Unhighlight;
+                _namedHover.OnExit = _highlight.Clear;
             }
             if (_link != null)
             {
@@ -141,7 +141,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 _namedHover.OnEnter = null;
                 _namedHover.OnExit = null;
             }
-            Unhighlight();
+            _highlight.Clear();
             if (_link != null)
             {
                 _link.OnSelected.Remove(OnLinkSelected);
@@ -155,7 +155,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         /// <summary>A closed window, or a tree built again, leaves no part highlighted.</summary>
         public void OnDisable()
         {
-            Unhighlight();
+            _highlight.Clear();
         }
 
         /// <summary>Highlights the whole piece while its name or its gear is hovered.</summary>
@@ -165,49 +165,20 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
         }
 
         /// <summary>
-        /// Highlights every part of the piece, its separator included, in the window's green, as the game highlights the
-        /// parts picked for an action group (EditorActionPartSelector): always on, until the mouse leaves.
+        /// Highlights every part of the piece, its separator included, until the mouse leaves.
         /// </summary>
         private void Highlight(Piece piece)
         {
-            Unhighlight();
+            _highlight.Clear();
             if (piece == null)
             {
                 return;
             }
             foreach (Part part in piece.Parts)
             {
-                Light(part);
+                _highlight.Add(part);
             }
-            if (piece.Separator != null && !_highlighted.Contains(piece.Separator))
-            {
-                Light(piece.Separator);
-            }
-        }
-
-        private void Light(Part part)
-        {
-            if (part == null)
-            {
-                return;
-            }
-            _highlighted.Add(part);
-            part.SetHighlightType(Part.HighlightType.AlwaysOn);
-            part.SetHighlightColor(SuspensionsPalette.HighlightColor);
-            part.SetHighlight(true, false);
-        }
-
-        /// <summary>Gives the highlighted parts back to the game's own highlighting.</summary>
-        private void Unhighlight()
-        {
-            foreach (Part part in _highlighted)
-            {
-                if (part != null)
-                {
-                    part.SetHighlightDefault();
-                }
-            }
-            _highlighted.Clear();
+            _highlight.Add(piece.Separator);
         }
 
         /// <summary>Opens the window of the part the piece is named after.</summary>

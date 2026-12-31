@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using com.github.lhervier.ksp.shared;
+using com.github.lhervier.ksp.shared.ugui;
 using com.github.lhervier.ksp.shared.ugui.button;
 using com.github.lhervier.ksp.shared.ugui.checkbox;
 using com.github.lhervier.ksp.shared.ugui.gauge;
@@ -12,7 +13,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 {
     /// <summary>
     /// Shows one suspension's spring, and its bar as its piece's body hands it over, sends its tick to the view model, and opens the
-    /// part's window from its gear.
+    /// part's window from its gear. Highlights the part on the vessel while the cell is hovered.
     /// </summary>
     internal class LegCellController : MonoBehaviour
     {
@@ -42,6 +43,15 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             this._background = background;
             return this;
         }
+
+        private PointerHandler _hover;
+        public LegCellController WithHover(PointerHandler hover)
+        {
+            this._hover = hover;
+            return this;
+        }
+
+        private readonly PartHighlight _highlight = new PartHighlight();
 
         private CheckboxController _tick;
         public LegCellController WithTick(CheckboxController tick)
@@ -102,6 +112,11 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             {
                 _gear.OnClick.Add(OnGearClicked);
             }
+            if (_hover != null)
+            {
+                _hover.OnEnter = OnCellEnter;
+                _hover.OnExit = _highlight.Clear;
+            }
         }
 
         public void OnDestroy()
@@ -114,11 +129,28 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             {
                 _gear.OnClick.Remove(OnGearClicked);
             }
+            if (_hover != null)
+            {
+                _hover.OnEnter = null;
+                _hover.OnExit = null;
+            }
+            _highlight.Clear();
         }
 
         // ============================================
         // Methods bound to events
         // ============================================
+
+        /// <summary>A closed window, or a tree built again, leaves no part highlighted.</summary>
+        public void OnDisable()
+        {
+            _highlight.Clear();
+        }
+
+        private void OnCellEnter()
+        {
+            _highlight.Add(_tuning != null ? _tuning.part : null);
+        }
 
         private void OnTickToggled(bool value)
         {

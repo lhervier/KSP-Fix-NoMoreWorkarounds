@@ -110,7 +110,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles
         public const float FieldHeight = 20f;
         public static readonly Color FooterBgColor = Rgb(24, 24, 24);           // #181818
 
-        // The parts highlighted on the vessel while a piece's name is hovered
+        // The parts highlighted on the vessel while a piece's name, or a suspension's bar, is hovered
         public static readonly Color HighlightColor = DefaultPalette.AccentColor;
 
         // Symmetry bracket under the cells

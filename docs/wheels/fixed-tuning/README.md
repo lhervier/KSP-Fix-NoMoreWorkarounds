@@ -231,8 +231,8 @@ For each piece:
   *END-STOP* when it would bottom out even empty. In flight, it is the compression measured. Red where the flight warns: under
   15 % of the travel (too stiff) or past 90 % (too soft, near or on the end-stop); amber as it comes near either, under
   20 % or past 75 %; green in between; full and grey in the air, the leg stretched out; full and red when the wheel is
-  broken, no spring left. A folded leg shows, in grey and without a warning, what the editor predicts. The gear under a
-  bar opens its part's window.
+  broken, no spring left. A folded leg shows, in grey and without a warning, what the editor predicts. Hovering a
+  bar turns its part green on the vessel; the gear under it opens the part's window.
 - **Dry**, **Mean**, **Current** and **Full** set the ticked suspensions for the piece's mass with its tanks empty,
   halfway to full, as they are now, or full (whatever they hold now), shared among its ticked suspensions by
   the centre of mass, as by default, so that they all sink to the compression aimed at. A button stays lit while the ticked
