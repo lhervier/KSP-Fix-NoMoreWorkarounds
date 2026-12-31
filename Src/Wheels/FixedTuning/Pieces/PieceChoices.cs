@@ -601,7 +601,9 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
         /// cref="SuspensionWatch.StiffBelow"/>).</summary>
         public const float StiffWarning = 0.2f;
 
-        /// <summary>Whether the bar warns of the end-stop: never for a folded leg.</summary>
-        public bool OnEndStop => (State == BarState.Measured || State == BarState.Predicted) && Fraction >= EndStop;
+        /// <summary>Whether the bar warns of the end-stop: in the editor, only when the suspension would be on it even
+        /// landing empty; never for a folded leg.</summary>
+        public bool OnEndStop => (State == BarState.Measured && Fraction >= EndStop) ||
+            (State == BarState.Predicted && Low >= EndStop);
     }
 }

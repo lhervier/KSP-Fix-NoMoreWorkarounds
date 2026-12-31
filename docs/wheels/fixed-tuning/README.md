@@ -228,7 +228,7 @@ For each piece:
   ticked. The whole bar is the leg stretched out, filled from the bottom with what is left of it once pushed in, the
   figure under it the compression, a line at the target. In the editor, the fill is a band: how far the leg would sink
   with its piece landing empty and full, with what it carries, on the body it is set for (the home body in *Default*);
-  *END-STOP* when full it would bottom out. In flight, it is the compression measured. Red where the flight warns: under
+  *END-STOP* when it would bottom out even empty. In flight, it is the compression measured. Red where the flight warns: under
   15 % of the travel (too stiff) or past 90 % (too soft, near or on the end-stop); amber as it comes near either, under
   20 % or past 75 %; green in between; full and grey in the air, the leg stretched out; full and red when the wheel is
   broken, no spring left. A folded leg shows, in grey and without a warning, what the editor predicts. The gear under a
