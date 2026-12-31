@@ -138,13 +138,20 @@ a:focus-visible{outline:3px solid var(--ocre);outline-offset:4px;border-radius:6
 .kw-r{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.kw-r .l{color:#a5a5a5;font-size:13px}
 .kw-seg{display:inline-flex;gap:1px;background:#333;border:1px solid #333;border-radius:4px;overflow:hidden}.kw-seg button{border-radius:0}
 .kw-f{background:#181818;border:1px solid #333;border-radius:4px;padding:10px;display:grid;gap:10px}
-.kw .sl{display:grid;grid-template-columns:auto minmax(0,1fr) 88px;gap:10px;align-items:center;margin:0;font-weight:600;color:#a5a5a5;font-size:13px}.kw .sl input{grid-column:auto;height:32px;accent-color:#8dbe45;width:100%}.kw .sl output{color:#e8e8e8;text-align:right;font-size:14px;font-weight:700}
+.kw .sl{display:grid;grid-template-columns:auto minmax(0,1fr) 152px;gap:10px;align-items:center;margin:0;font-weight:600;color:#a5a5a5;font-size:13px}.kw .sl input{display:block;position:relative;height:32px;width:100%;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.kw .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:16px;border:0;border-radius:0;background:#8dbe45}.kw .sl input::-moz-range-thumb{width:14px;height:16px;border:0;border-radius:0;background:#8dbe45}
+/* the track and the lines of the wheels, behind the handle: 14 px wide, it stops 7 px from each end */
+.kw-s{position:relative;height:32px}.kw-s::before,.kw-s .fill{content:"";position:absolute;left:0;top:14px;height:4px;width:100%;background:#2e2e2e}.kw-s .fill{background:#8dbe45}
+.kw-s .tick{position:absolute;top:2px;width:1px;height:28px;background:#e8e8e8;left:calc(7px + (100% - 14px)*var(--v))}
+.kw-warn{position:relative;display:inline-block;width:16px;height:14px;margin-left:6px;vertical-align:-1px;cursor:help}.kw-warn svg{display:block;width:100%;height:100%}
+.kw-warn::after{content:attr(aria-label);display:none;position:absolute;right:-4px;bottom:22px;width:230px;padding:6px 9px;background:#2a2a2a;border:1px solid #555;border-radius:4px;color:#ddd;font-size:12px;font-weight:600;text-align:left;white-space:normal;z-index:3}.kw-warn:hover::after,.kw-warn:focus::after{display:block}
+.kw .sl output{color:#e8e8e8;text-align:right;font-size:14px;font-weight:700;white-space:nowrap}
 .kw-small{color:#8f8f8f;font-size:12.5px;margin:0;max-width:none}
 .kw-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:340px}
 .kw-l{display:grid;justify-items:center;gap:4px;padding:6px 2px;border-radius:4px;font-size:12px;color:#9a9a9a}.kw-l.on{background:rgba(141,190,69,.07)}.kw-l.off{opacity:.45}
 .kw-l input{width:20px;height:20px;margin:0;accent-color:#8dbe45;cursor:pointer}
 .kw-l .st{height:16px;color:#e2605a;font-weight:800;font-size:11px;white-space:nowrap}
-.kw-l strong{color:#ddd;font-size:14px}
+.kw-l strong{color:#ddd;font-size:14px}.kw-l .kn{font-size:11.5px;white-space:nowrap}
 .kbar{position:relative;width:22px;height:70px;background:#262626;border:1px solid #3a3a3a;overflow:hidden}.kbar i{position:absolute;left:0;right:0;bottom:0;transition:height .35s,background .35s}.kbar b{position:absolute;left:0;right:0;height:2px;background:#e8e8e8;bottom:67%}
 .kw-foot{background:#181818;border-top:1px solid #222;padding:8px 12px;color:#a5a5a5;font-size:13px}
 .kw [hidden],[hidden]{display:none!important}
@@ -521,18 +528,19 @@ const mount=el=>{
  <div class="kw-h"><b>${T.s0}</b>${gear}<small>${T.given}</small><span class="m" data-e="m"></span></div>
  <div class="kw-b"><div class="kw-r"><span class="kw-seg"><button data-mode="auto">${T.auto}</button><button data-mode="manual">${T.manual}</button></span></div>
  <p class="kw-small" data-e="for"></p>
- <div class="kw-f" data-m><label class="sl">${T.spring}<input type="range" min="0" max="1" step="0.002"><output></output></label>
+ <div class="kw-f" data-m><div class="sl"><span>${T.spring}</span><span class="kw-s"><span class="fill"></span><span data-e="ticks"></span><input type="range" min="0" max="1" step="0.002" aria-label="${T.spring}"></span><output></output></div>
  <div class="kw-r">${['dry','mean','current','full'].map(k=>`<button data-k="${k}"></button>`).join('')}</div>
  <div class="kw-r"><button data-k="level">${T.level}</button></div>
  <div class="kw-r"><span class="l">${T.gravity}</span><button data-b="-1" aria-label="${T.prev}">‹</button><b data-e="body" style="min-width:64px;text-align:center"></b><button data-b="1" aria-label="${T.next}">›</button><button data-b="0">${T.here}</button></div></div>
  <div class="kw-r" data-m><span class="l">${T.damping}</span><b>${num(.7,2)}</b></div>
  <div class="kw-r" data-m><span class="kw-small" data-e="n"></span><button data-all="1">${T.all}</button><button data-all="0">${T.none}</button></div>
- <div class="kw-c">${P.map((p,i)=>`<div class="kw-l"><input type="checkbox" aria-label="${F(T.wheel,{n:i+1})}"><span class="st"></span><span class="kbar"><i></i><b></b></span><strong></strong><span>TR-2L #${i+1}</span>${gear}</div>`).join('')}</div></div>
+ <div class="kw-c">${P.map((p,i)=>`<div class="kw-l"><input type="checkbox" aria-label="${F(T.wheel,{n:i+1})}"><span class="st"></span><span class="kbar"><i></i><b></b></span><strong></strong><span class="kn"></span><span>TR-2L #${i+1}</span>${gear}</div>`).join('')}</div></div>
  <div class="kw-foot" data-m>${T.target} <b>${pct(AIM)}</b></div></div>
  <div class="under"><label class="sl">${T.fuel} <output data-e="fuel"></output><input type="range" data-s="fuel" min="0" max="1" step="0.05" value="${S.fuel}"></label>
  ${el.dataset.load==='1'?`<label class="sl">${T.load} <output data-e="load"></output><input type="range" data-s="load" min="0" max="10" step="0.5" value="0"></label>`:''}
  <p class="alert" aria-live="polite"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6l26 46H4z" fill="#f59b23"/><path d="M30 23v14M30 44v1" stroke="#1d1b3a" stroke-width="5" stroke-linecap="round"/></svg><span></span></p></div>`;
  const e=n=>el.querySelector(`[data-e=${n}]`),sl=el.querySelector('.kw .sl input'),so=el.querySelector('.kw .sl output'),cells=[...el.querySelectorAll('.kw-l')];
+ let mixed=false;
  const draw=()=>{
   const man=S.mode==='manual',c=comp(),any=S.on.some(Boolean),on=S.k.filter((v,i)=>S.on[i]);
   el.querySelectorAll('[data-m]').forEach(x=>x.hidden=!man);e('for').hidden=man;
@@ -540,8 +548,12 @@ const mount=el=>{
   e('m').textContent=num(mass('current').m,2)+' t';
   e('for').textContent=F(T.setFor,{m:num(mass('mean').m,2)+' t',n:num(mass('current').m,2)+' t',b:'Kerbin'});
   const[lo,hi]=range(),one=any&&on.every(v=>Math.abs(v-on[0])<1e-3*on[0]);
-  sl.disabled=!any;if(any)sl.value=(Math.min(hi,Math.max(...on))-lo)/(hi-lo);
-  so.textContent=!any?'—':one?num(on[0],1)+' kN/m':T.mixed;
+  sl.disabled=!any;
+  const at=v=>Math.max(0,Math.min(1,(v-lo)/(hi-lo))),low=any&&num(Math.min(...on),1),high=any&&num(Math.max(...on),1);mixed=any&&!one;
+  if(any)sl.value=at(on.reduce((a,b)=>a+b)/on.length); /* different: a line each, the handle at their mean */
+  const fill=el.querySelector('.fill');fill.hidden=!one;fill.style.width=sl.value*100+'%';
+  e('ticks').innerHTML=mixed?on.map(v=>`<i class="tick" style="--v:${at(v)}"></i>`).join(''):'';
+  so.innerHTML=!any?'—':(low!==high?low+' – ':'')+high+' kN/m'+(mixed?`<span class="kw-warn" role="img" tabindex="0" aria-label="${T.mixedTip}"><svg viewBox="0 0 60 52" aria-hidden="true"><path d="M30 0l30 52H0z" fill="#c9a04e"/><path d="M30 17v16M30 40v3" stroke="#141414" stroke-width="6"/></svg></span>`:'');
   el.querySelectorAll('.kw [data-k]').forEach(b=>{const k=b.dataset.k;b.style.opacity=any?1:.4;
    if(k==='level'){b.classList.toggle('lit',any&&S.how==='level');return}
    const s=springs(k,S.body);b.textContent=`${T[k]} · ${num(mass(k).m,2)} t`;
@@ -553,7 +565,7 @@ const mount=el=>{
    x.classList.toggle('on',man&&!!S.on[i]);x.classList.toggle('off',man&&!S.on[i]);
    const t=x.querySelector('input');t.hidden=!man;t.checked=!!S.on[i];
    const f=x.querySelector('i');f.style.height=(1-v)*100+'%';f.style.background=col;
-   x.querySelector('.st').textContent=v>=.98?T.endStop:'';x.querySelector('strong').textContent=pct(v)});
+   x.querySelector('.st').textContent=v>=.98?T.endStop:'';x.querySelector('strong').textContent=pct(v);x.querySelector('.kn').textContent=num(S.k[i],1)+' kN/m'});
   e('fuel').textContent=pct(S.fuel);if(e('load'))e('load').textContent=num(S.load,1)+' t';
   el.querySelector('.alert svg').style.display=a||b?'':'none';
   el.querySelector('.alert span').textContent=a&&b?F(T.warnBoth,{a,b}):a?F(T.warnStiff,{a}):b?F(T.warnSoft,{b}):T.fine};
@@ -569,6 +581,7 @@ const mount=el=>{
  el.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{S.on=S.on.map(()=>+b.dataset.all);S.how='';draw()});
  cells.forEach((x,i)=>x.querySelector('input').onchange=v=>{S.on[i]=+v.target.checked;S.how='';draw()});
  sl.oninput=()=>{const[lo,hi]=range(),v=lo+(hi-lo)*sl.value;S.how='slider';set(S.k.map(()=>v));draw()};
+ sl.onclick=()=>{if(mixed)sl.oninput()}; /* a press on the handle, without moving it, counts too */
  el.querySelectorAll('[data-s]').forEach(i=>i.oninput=()=>{S[i.dataset.s]=+i.value;if(S.how==='level')S.how='';draw()});
  draw()};
 document.querySelectorAll('.kwin').forEach(mount);

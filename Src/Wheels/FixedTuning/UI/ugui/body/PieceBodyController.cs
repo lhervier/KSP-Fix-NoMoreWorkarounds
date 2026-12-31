@@ -143,6 +143,13 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             return this;
         }
 
+        private Image _springWarning;
+        public PieceBodyController WithSpringWarning(Image warning)
+        {
+            this._springWarning = warning;
+            return this;
+        }
+
         private TextMeshProUGUI _ticked;
         public PieceBodyController WithTickedLabel(TextMeshProUGUI label)
         {
@@ -203,6 +210,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             _all.OnClick.Add(OnAllClicked);
             _none.OnClick.Add(OnNoneClicked);
             _slider.OnValueChanged.Add(OnSliderChanged);
+            _slider.OnPressed.Add(OnSliderPressed);
         }
 
         public void OnDestroy()
@@ -226,6 +234,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             _all.OnClick.Remove(OnAllClicked);
             _none.OnClick.Remove(OnNoneClicked);
             _slider.OnValueChanged.Remove(OnSliderChanged);
+            _slider.OnPressed.Remove(OnSliderPressed);
         }
 
         // ============================================
@@ -269,6 +278,18 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
             if (!_refreshing)
             {
                 _viewModel.SetSpring(_pieceId, value);
+            }
+        }
+
+        /// <summary>Pressing the handle, without moving it, sets different springs to the value it stands at, their mean.
+        /// </summary>
+        private void OnSliderPressed()
+        {
+            Piece piece = _viewModel.Find(_pieceId);
+            float spring;
+            if (piece != null && PieceChoices.Springs(piece, out spring) == SpringState.Mixed)
+            {
+                _viewModel.SetSpring(_pieceId, _slider.GetValue());
             }
         }
 
@@ -342,15 +363,22 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 float min, max, spring;
                 PieceChoices.SpringRange(piece, out min, out max);
                 SpringState state = PieceChoices.Springs(piece, out spring);
-                _slider.SetRange(Mathf.Min(min, state == SpringState.NotSet ? min : spring),
-                    Mathf.Max(max, spring));
-                if (state == SpringState.One || state == SpringState.Mixed)
+                List<float> springs = PieceChoices.SpringValues(piece);
+                bool mixed = state == SpringState.Mixed && springs.Count > 0;
+                float softest = springs.Count > 0 ? Mathf.Min(springs.ToArray()) : min;
+                float stiffest = springs.Count > 0 ? Mathf.Max(springs.ToArray()) : min;
+                _slider.SetRange(Mathf.Min(min, softest), Mathf.Max(max, stiffest));
+                // Different springs: a line at each, and the handle at their mean, without the fill that reads as a value.
+                _slider.SetMarks(mixed ? springs : null);
+                _slider.SetFillVisible(!mixed);
+                if (springs.Count > 0)
                 {
-                    _slider.SetValue(spring);
+                    _slider.SetValue(mixed ? Mean(springs) : spring);
                 }
+                _springWarning.enabled = mixed;
                 _spring.text = state == SpringState.NoneTicked ? "\u2014"
                     : state == SpringState.NotSet ? ModLocalization.GetString("suspensions_notSet")
-                    : state == SpringState.Mixed ? ModLocalization.GetString("suspensions_mixed")
+                    : mixed ? SpringSpan(softest, stiffest)
                     : Spring(spring);
 
                 _ticked.text = ModLocalization.GetString("suspensions_ticked", ticked, piece.Suspensions.Count);
@@ -444,7 +472,29 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
 
         internal static string Spring(float spring)
         {
-            return spring.ToString(spring >= 100f ? "0" : "0.0", CultureInfo.InvariantCulture) + " kN/m";
+            return SpringFigure(spring) + " kN/m";
+        }
+
+        private static string SpringFigure(float spring)
+        {
+            return spring.ToString(spring >= 100f ? "0" : "0.0", CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>The softest and the stiffest; one figure when they read the same.</summary>
+        private static string SpringSpan(float softest, float stiffest)
+        {
+            string low = SpringFigure(softest);
+            return (low != SpringFigure(stiffest) ? low + " \u2013 " : "") + Spring(stiffest);
+        }
+
+        private static float Mean(List<float> values)
+        {
+            float sum = 0f;
+            foreach (float value in values)
+            {
+                sum += value;
+            }
+            return sum / values.Count;
         }
     }
 }

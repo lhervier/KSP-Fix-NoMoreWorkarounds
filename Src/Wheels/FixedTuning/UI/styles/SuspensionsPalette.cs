@@ -60,6 +60,10 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles
 
         // The spring's frame, in manual
         public const float BodyButtonHeight = 20f;
+        // Shorter than the marks of the springs, which show above and below it.
+        public const float SpringHandleHeight = 16f;
+        public const float SpringValueWidth = 104f;
+        public const float SpringWarningSize = 14f;
         public static readonly Color FrameBgColor = Rgb(24, 24, 24);            // #181818
         public static readonly Color FrameBorderColor = Rgb(51, 51, 51);        // #333
 
@@ -76,7 +80,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.styles
 
         // Leg cells
         public const float CellWidth = 44f;
-        // Padding 4 + 4, tick 12, state 12, bar 44, percent 14, name 13, gear 18, six gaps of 3.
+        // Padding 4 + 4, tick 12, state 12, bar 44, percent 14, spring 12, name 13, gear 18, seven gaps of 3.
         public const float CellHeight = 151f;
         // Without the tick and its gap, in automatic.
         public const float CellHeightAuto = 136f;

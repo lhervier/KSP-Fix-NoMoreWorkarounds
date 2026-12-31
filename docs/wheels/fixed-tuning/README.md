@@ -240,7 +240,9 @@ For each piece:
 - **The body** those buttons work for, *Gravity of*, picked with the arrows; in flight, *HERE* brings back the body the
   vessel is at. Changing it changes what is predicted, not the springs, until a button or the slider is used. When the
   vessel leaves the body chosen for another, the choice follows; a body chosen ahead, the one to land on, stays.
-- **The spring slider** sets the ticked suspensions to one spring, from 0.05 to 2 times the one *Full* gives.
+- **The spring slider** sets the ticked suspensions to one spring, from 0.05 to 2 times the one *Full* gives. When their
+  springs differ, it shows a line at each, the softest and the stiffest beside it, and a warning triangle; its handle
+  stands at their mean, and pressing or moving it gives them all the same spring.
 - **The damping ratio**: 1 stops a wheel without a bounce, 0.7, the default, lets it overshoot a little, below 0.3 it
   bounces.
 - **Level on the ground**, in *Manual* and in flight only, is for what the masses do not tell: wheels mounted at

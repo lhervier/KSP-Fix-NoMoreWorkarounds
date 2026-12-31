@@ -417,6 +417,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.pieces
                 ? SpringState.One : SpringState.Mixed;
         }
 
+        /// <summary>The spring of each ticked suspension of <paramref name="piece"/> that is set.</summary>
+        public static List<float> SpringValues(Piece piece)
+        {
+            return Ticked(piece).FindAll(t => t.IsTuned).ConvertAll(t => t.springRate);
+        }
+
         /// <summary>The range of the common spring: from 0.05 to 2 times the spring Full gives, as the part's window.
         /// </summary>
         public static void SpringRange(Piece piece, out float min, out float max)

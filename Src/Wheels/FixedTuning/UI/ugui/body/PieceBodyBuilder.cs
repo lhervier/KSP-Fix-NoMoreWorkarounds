@@ -77,11 +77,14 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 .WithMin(0f)
                 .WithMax(1f)
                 .WithValue(0f)
+                .WithHandleHeight(SuspensionsPalette.SpringHandleHeight)
                 .Build();
             var sliderLe = slider.GetComponent<LayoutElement>() ?? slider.gameObject.AddComponent<LayoutElement>();
             sliderLe.flexibleWidth = 1f;
-            TextMeshProUGUI springValue = Label(springRow, "", 12, SuspensionsPalette.ValueColor, 78f);
+            TextMeshProUGUI springValue = Label(springRow, "", 12, SuspensionsPalette.ValueColor,
+                SuspensionsPalette.SpringValueWidth);
             springValue.alignment = TextAlignmentOptions.MidlineRight;
+            Image springWarning = Warning(springRow, ModLocalization.GetString("suspensions_mixedTip"));
             Transform setRow = Row(spring, "SetFor");
             ButtonController dry = MassButton(setRow, "Dry", "suspensions_dryTip");
             ButtonController mean = MassButton(setRow, "Mean", "suspensions_meanTip");
@@ -215,6 +218,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 .WithAutoSetFor(autoRow.gameObject, autoSetFor)
                 .WithSlider(slider)
                 .WithSpringLabel(springValue)
+                .WithSpringWarning(springWarning)
                 .WithTickedLabel(tickedCount)
                 .WithAllButton(all)
                 .WithNoneButton(none)
@@ -354,6 +358,22 @@ namespace com.github.lhervier.ksp.nmw.wheels.fixedtuning.ui.ugui.body
                 le.minWidth = le.preferredWidth = width;
             }
             return label;
+        }
+
+        /// <summary>A warning triangle and its tooltip; hidden, it keeps its place, and the slider its width.</summary>
+        private static Image Warning(Transform parent, string tip)
+        {
+            var go = new GameObject("Warning", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            Image image = go.AddComponent<Image>();
+            image.sprite = WarningSprite.Get();
+            image.color = SuspensionsPalette.WarningColor;
+            image.raycastTarget = true;
+            var le = go.AddComponent<LayoutElement>();
+            le.minWidth = le.preferredWidth = SuspensionsPalette.SpringWarningSize;
+            le.minHeight = le.preferredHeight = SuspensionsPalette.SpringWarningSize;
+            Tooltips.Attach(go, tip);
+            return image;
         }
 
         /// <summary>A button that sets the piece for a mass, which the controller writes on it.</summary>
