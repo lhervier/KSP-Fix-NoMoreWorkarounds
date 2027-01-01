@@ -214,6 +214,7 @@ Docking two vessels, on the ground above all, without making either of them jump
 |---|---|---|
 | [Docking Snap](docs/docking/docking-snap/README.md) | When two vessels dock, KSP snaps one into line with the other at once, sometimes into the ground. | |
 | [Docking Wheel Jump](docs/docking/docking-wheel-jump/README.md) | A vessel standing on its landing legs jumps when it docks. | [See it](docs/docking/docking-wheel-jump/imgs/docking.gif) |
+| [Lost Undock Button](docs/docking/lost-undock-button/README.md) | Two vessels docked by two pairs of ports: undock the first pair, and nothing offers to undock the other. | [See it](docs/docking/lost-undock-button/imgs/undock-stock.gif) |
 | [Resource Transfer](docs/docking/resource-transfer/README.md) | The In, Out and Stop buttons of a resource transfer do not always do what they say. | |
 
 ### Robotics

@@ -65,7 +65,8 @@ moves the base.
   pair's axis, so that the others meet too: a docking lines up the axes of two ports and leaves the roll as it is, so that on
   stock two vessels slightly rolled touch by one pair only. Ports built to face each other end against each other. Ports that were not stay as far apart as they were built, as on stock, and the screen tells so:
   pulling them together would bend the vessels. When the first pair is undocked, the game hands the vessels over to another
-  one, which docks in place and aligns in turn.
+  one, which docks in place and aligns in turn ([Lost Undock Button](../lost-undock-button/README.md) keeps its *Undock*
+  button).
 - **Autostruts stay on their side of the ports until they are aligned.** Once docked, the two vessels are one, and an
   autostrut to the heaviest part or to the root could go across the ports: born on the gap the capture left, it would
   hold the two vessels apart, the alignment would stall, and the vessel would jump at 100 % when the game builds it
@@ -132,8 +133,6 @@ The saves, the scripts and the readings of every session are in
 - **A vessel held to the ground may not follow**: on the runway, a rover of 1.2 t with its brakes on most often stops
   the alignment 17 to 40 mm short, and **Align ports** clicked again gains a few millimetres at most; with its brakes off,
   it goes to the end.
-- **Two vessels docked by several pairs of ports, the first one undocked**: as on stock, the pair left may show no *Undock*
-  button, and a save and a load do not bring it back.
 - **Claws and the other ways of joining two vessels** (`ModuleGrappleNode`, KAS) are left to the game.
 
 ## Work in progress
