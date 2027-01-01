@@ -9,7 +9,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
     /// <summary>
     /// Docks two vessels where they stand: neither moves, the joint between the ports is born on the gap the capture
     /// left, and the vessel's geometry keeps that gap. The two ports are then handed to their
-    /// <see cref="ModuleDockingSnap"/>, which closes the gap when the player asks.
+    /// <see cref="ModuleDockingSnap"/>, which closes the gap, by itself or when the player asks.
     ///
     /// A docking is left to the game when either vessel is packed, when either port has no
     /// <see cref="ModuleDockingSnap"/> or has one already busy with another docking, or when anything fails.
@@ -27,6 +27,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         private static ModuleDockingNode dockerNode;
         private static ModuleDockingNode dockeeNode;
         private static string formerRoots;
+        // Whether the pair just docked aligns by itself.
+        private static bool autoAlign;
 
         /// <summary>Applies the patches. Throws when they cannot all be applied, none being applied then.</summary>
         public static void Install(Harmony harmony)
@@ -67,6 +69,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         {
             livePoses = null;
             skipSnap = false;
+            autoAlign = false;
             Vessel docker = __instance.vessel;
             Vessel dockee = node != null ? node.vessel : null;
             if (docker == null || dockee == null || docker.packed || dockee.packed)
@@ -151,7 +154,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             }
             try
             {
-                DockingCamera.Aim(dockerNode, dockeeNode);
+                DockingCamera.Aim(dockerNode, dockeeNode, autoAlign);
             }
             catch (Exception e)
             {
@@ -194,6 +197,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             ModuleDockingSnap b = dockeeNode.part.FindModuleImplementing<ModuleDockingSnap>();
             a.Begin(dockerNode, b, dockeeNode, gap, true, formerRoots);
             b.Begin(dockeeNode, a, dockerNode, gap, false, formerRoots);
+            autoAlign = a.AlignSoon(b);
             Log.Info(string.Format(CultureInfo.InvariantCulture,
                 "{0} docked in place, nothing moved: ports {1:F1} mm and {2:F2} degree(s) apart, {3:F0} % aligned",
                 Name(merged), gap.Pos.magnitude * 1000f, Pose.Angle(gap.Rot, PortGeometry.Closed(gap).Rot),

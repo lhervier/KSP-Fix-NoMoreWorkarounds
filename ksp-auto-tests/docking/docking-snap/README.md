@@ -26,3 +26,10 @@ In [`checking/autostruts/`](checking/autostruts):
   docked in place by this mod, the alignment 30 % through its course
   ([`docking-snap-aligning-mun.sfs.zip`](checking/autostruts/docking-snap-aligning-mun.sfs.zip));
 - the runs, a raw log and a `KSP.log` per install: `autostruts-stock`, `autostruts-fix` (`.txt`, `.log.gz`).
+
+## Ports that align by themselves
+
+[Checking Docking Snap: ports that align by themselves](../../../docs/docking/docking-snap/checking/auto-align.md), played
+by `automation/auto-align/`. In [`checking/auto-align/`](checking/auto-align): the save of a rover facing a base on the runway
+([`docking-snap-rover-runway.sfs.zip`](checking/auto-align/docking-snap-rover-runway.sfs.zip)), and the runs
+`auto-align-stock`, `auto-align-fix` (`.txt`, `.log.gz`). The lander's save is that of the page above.

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using com.github.lhervier.ksp.shared;
 using HarmonyLib;
 
 namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
@@ -69,7 +70,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             }
             if (removed > 0)
             {
-                ScreenMessages.PostScreenMessage("Kerbals cannot go through ports that are not aligned yet", 5f);
+                ScreenMessages.PostScreenMessage(ModLocalization.GetString("dockingSnap_noCrew"), 5f);
             }
         }
     }

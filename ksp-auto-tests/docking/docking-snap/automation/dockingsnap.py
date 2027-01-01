@@ -1,5 +1,5 @@
-"""What the scripts of "Checking autostruts across the ports" share, on top of ksptest.py: the installs, the game and its
-saves, the protocol, and the tables of its page.
+"""What the scripts of the pages of Docking Snap share, on top of ksptest.py: the installs, the game and its saves, the
+protocols, and the tables of the pages.
 
 Two installs, one game: stock (without this mod) and fix (with it, as installed), both playing the sandbox game
 docking-snap. This mod is checked whole: no install turns one of its fixes off.
@@ -7,7 +7,8 @@ docking-snap. This mod is checked whole: no install turns one of its fixes off.
 The saves hold a station in orbit around the Mun and a lander about 70 cm from one of its ports, coming at 5 cm/s: the
 lander docks a few seconds after the load. They differ by the autostrut mode of the lander's parts that have one:
 heaviest part, root, grandparent. A fourth save holds the two already docked in place by this mod, the alignment
-30 % through its course, the lander's parts on heaviest part.
+30 % through its course, the lander's parts on heaviest part. The page auto-align plays the first one again, and a rover
+of 1.17 t on the runway, driven at 0.8 m/s against the port of a base standing on girders, 11 m ahead.
 
 What is read is what a player sees: the state of the ports and the window of the lander's port (the switch Align ports
 and the share aligned), the autostruts as Show Autostruts of the Alt+F12 menu draws them (list_autostruts), and the
@@ -23,6 +24,7 @@ A script of a page, in a folder of automation/, imports it from there:
 import os
 import re
 import sys
+import threading
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
@@ -40,14 +42,26 @@ CASES = [("heaviest", "docking-snap-heaviest-mun"), ("root", "docking-snap-root-
 # The case loaded docked in place, the alignment begun: this mod's alone.
 ALIGNING = "aligning"
 
+# The page "Ports that align by themselves": the lander, and a rover driven to a base.
+AUTO = "auto-align"
+ORBIT, ROVER = "lander in orbit", "rover on the runway"
+ROVER_SAVE = "docking-snap-rover-runway"
+AUTO_CASES = [(ORBIT, "docking-snap-heaviest-mun"), (ROVER, ROVER_SAVE)]
+# The rover's port, among those of the rover; how it is driven.
+ROVER_PORT = 4200003
+ROVER_SPEED, ROVER_DISTANCE = 0.8, 20
+CAMERA = 25
+
 STATION = "Station Mu"
 LANDER = "Mu Att. X2"
 # The lander's port that docks (the docker), and the station's port it docks to: their ids in every save.
 LANDER_PORT = 4164927613
 STATION_PORT = 1768768252
 
-PROVIDED = {GAME: [os.path.join(CHECKING, AUTOSTRUTS, save + ".sfs.zip") for _, save in CASES]}
-SAVES = {AUTOSTRUTS: {"stock": [s for c, s in CASES if c != ALIGNING], "fix": [s for _, s in CASES]}}
+PROVIDED = {GAME: [os.path.join(CHECKING, AUTOSTRUTS, save + ".sfs.zip") for _, save in CASES]
+            + [os.path.join(CHECKING, AUTO, ROVER_SAVE + ".sfs.zip")]}
+SAVES = {AUTOSTRUTS: {"stock": [s for c, s in CASES if c != ALIGNING], "fix": [s for _, s in CASES]},
+         AUTO: {install: [s for _, s in AUTO_CASES] for install in INSTALLS}}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
 
@@ -86,10 +100,10 @@ def wait_for_docking():
     raise SystemExit("the lander has not docked within %d s" % DOCK_WITHIN)
 
 
-def port_window():
-    """The window of the lander's port, as read_part_menus gives it; None when it is not open."""
+def port_window(port=LANDER_PORT):
+    """The window of a port, the lander's by default, as read_part_menus gives it; None when it is not open."""
     for window in ksptest.call("read_part_menus"):
-        if window["part"] == LANDER_PORT:
+        if window["part"] == port:
             return window
     return None
 
@@ -100,6 +114,21 @@ def item(window, name):
         if i.get("name") == name:
             return i
     return None
+
+
+def set_manual():
+    """The lander's port set to manual in its window: the page aligns the ports by hand. The game refuses clicks for a
+    few seconds after a load, about as long as the lander takes to dock; the ports then wait up to 3 s before they
+    align, and a port set to manual meanwhile stops them."""
+    for _ in range(20):
+        try:
+            ksptest.call("part_menu", action="open", part=LANDER_PORT)
+            ksptest.read("click_part_menu_field", part=LANDER_PORT, field="autoAlign")
+            return
+        except RuntimeError as e:
+            refused = e
+            ksptest.wait(0.5)
+    raise SystemExit("the lander's port could not be set to manual: %s" % refused)
 
 
 def align():
@@ -164,7 +193,10 @@ def play_autostruts(options):
         ksptest.read("load_save", folder=folder, save=save)
         ksptest.read("set_camera", distance=25)
         if case != ALIGNING:
+            # Before the window: the lander may dock while the game still refuses clicks.
             ksptest.read("list_parts", vessel=LANDER)
+            if options.install == "fix":
+                set_manual()
             ksptest.section("%s: docking" % case)
             wait_for_docking()
         else:
@@ -173,6 +205,80 @@ def play_autostruts(options):
         if options.install == "fix":
             ksptest.section("%s: aligning" % case)
             align()
+    ksptest.finish(options)
+
+
+def read_auto(case, port, began):
+    """One reading of a docking that nobody touches: the gap between the nodes, what the port's window would show (the
+    switch Align ports, None once gone, and the share aligned: the server opens no window during a drive), the camera,
+    and the speed of the craft up or down."""
+    ports = ksptest.call("list_docking_ports", **({"vessel": STATION} if case == ORBIT else {}))
+    found = next((p for p in ports if p["id"] == port), None)
+    try:
+        snap = ksptest.call("get_member", type="ModuleDockingSnap", match="part.persistentId=%d" % port,
+                            members=["active", "aligning", "shownProgress"])["values"]
+    except RuntimeError:
+        snap = {}  # Without this mod, no such module.
+    switch = snap.get("aligning") if snap.get("active") else None
+    camera = ksptest.call("get_member", type="FlightCamera", members=["distance", "targetMode"])["values"]
+    vertical = ksptest.call("get_member", type="FlightGlobals", member="ActiveVessel.verticalSpeed")["value"]
+    ksptest.entry("reading", {"seconds": round(time.time() - began, 2), "state": found["state"] if found else None,
+                              "nodeGapMm": found.get("nodeGapMm") if found else None,
+                              "switch": switch, "shown": snap.get("shownProgress"), "camera": camera["distance"],
+                              "target": camera["targetMode"], "vertical": vertical})
+    return switch
+
+
+def drive_rover(heading, ended):
+    """Drives the rover straight ahead until it stalls against the base, or the docking makes another craft active."""
+    try:
+        ksptest.call("drive", heading=heading, speed=ROVER_SPEED, distance=ROVER_DISTANCE)
+        ended.append("stalled or done")
+    except Exception as e:  # noqa: BLE001 -- told in the raw log by the main thread
+        ended.append(str(e))
+
+
+def play_auto(options):
+    """Plays the protocol of "Ports that align by themselves": the lander left to dock, then the rover driven to its base.
+    Once docked, nothing is touched, and the rover's brakes stay off: the ports are read every EVERY seconds until 5 s
+    after their switch is gone, the camera back. It never saves the game."""
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.open_game(folder)
+    for case, save in AUTO_CASES:
+        port = LANDER_PORT if case == ORBIT else ROVER_PORT
+        ksptest.section("%s: docking" % case)
+        ksptest.read("load_save", folder=folder, save=save)
+        ksptest.read("set_camera", distance=CAMERA)
+        thread, ended = None, []
+        if case == ROVER:
+            heading = ksptest.call("get_state")["vessel"]["roverHeading"]
+            thread = threading.Thread(target=drive_rover, args=(heading, ended), daemon=True)
+            thread.start()
+        began = time.time()
+        while True:
+            found = next((p for p in ksptest.call("list_docking_ports", **({"vessel": STATION} if case == ORBIT else {}))
+                          if p["id"] == port), None)
+            if found and found["state"].startswith("Docked"):
+                break
+            if time.time() - began > DOCK_WITHIN:
+                raise SystemExit("%s: not docked within %d s" % (case, DOCK_WITHIN))
+            time.sleep(0.3)
+        began = time.time()
+        gone = None
+        while time.time() - began < ALIGN_WITHIN:
+            switch = read_auto(case, port, began)
+            gone = None if switch is not None else gone or time.time()
+            # The camera stays a moment on the aligned ports, then takes a moment to go back.
+            if gone and time.time() - gone > 5:
+                break
+            time.sleep(EVERY)
+        if thread:
+            # Not before: stopping the drive puts the brakes on, and a braked rover does not follow its port.
+            if not ended:
+                ksptest.call("stop_drive")
+            thread.join(30)
+            ksptest.note("drive ended: %s" % (ended[0] if ended else "still running"))
     ksptest.finish(options)
 
 
@@ -248,6 +354,7 @@ DOCKED = r"\[NMW/DockingSnap\] .* docked in place, nothing moved: ports ([\d.]+)
          r"(?:, (\d+) % aligned)?"
 ALIGNED = r"\[NMW/DockingSnap\] .*: ports aligned( \(not settled\))? after [\d.]+ s, ([\d.]+) mm and ([\d.]+) " \
           r"degree\(s\) from the docked pose, (\d+) part\(s\) with autostruts across the ports cycled"
+STARTED = r"\[NMW/DockingSnap\] .*: alignment started by itself, ([\d.]+) s after the docking"
 STOPPED = r"\[NMW/DockingSnap\] .*: alignment stopped at"
 WARNING = r"^\[(WRN|ERR|EXC) [^\]]*\] \[NMW/DockingSnap\]"
 
@@ -452,3 +559,98 @@ def validate_autostruts(tables, install, checks):
     checks.check("heaviest: the autostruts across the ports back at the end",
                  (ksptest.number(heaviest.get("parts strutted across, at the end")) or 0) > 0, fix=True,
                  detail=heaviest.get("parts strutted across, at the end", "none"))
+
+
+# --- The page "Ports that align by themselves" ----------------------------------------------------------------------
+
+def extract_auto(raw, log):
+    """The page "Ports that align by themselves": what became of the ports, then of the camera."""
+    found = cases(raw)
+    # One line of each kind per case, in the order they are played.
+    docked = [re.search(DOCKED, l).groups() for l in ksptest.log_lines(log, DOCKED)]
+    started = [re.search(STARTED, l).group(1) for l in ksptest.log_lines(log, STARTED)]
+    ports, camera = [], []
+    for n, (case, _) in enumerate(AUTO_CASES):
+        read = [e["data"] for e in found.get(case, {}).get("docking") or [] if e["source"] == "reading"]
+        if not read:
+            continue
+        aligning = [r for r in read if r["switch"] is not None]
+        ports.append([case, fmt(read[0]["nodeGapMm"]),
+                      "%s %%" % docked[n][2] if n < len(docked) else "none",
+                      "%s s" % started[n] if n < len(started) else "none",
+                      "no switch" if not aligning else "aligned" if read[-1]["switch"] is None else "not aligned",
+                      "%.0f s" % next(r["seconds"] for r in read if r["seconds"] > aligning[-1]["seconds"])
+                      if aligning and read[-1]["switch"] is None else "none",
+                      fmt(read[-1]["nodeGapMm"]), "%.3f m/s" % max(abs(r["vertical"]) for r in read)])
+        nearest = min(read, key=lambda r: r["camera"])
+        camera.append([case, "%.1f m" % nearest["camera"], nearest["target"], "%.1f m" % read[-1]["camera"],
+                       read[-1]["target"]])
+    print("## The ports")
+    print()
+    print(ksptest.table(["scene", "gap once docked (mm)", "aligned at the capture (KSP.log)", "started after (KSP.log)",
+                         "end", "aligned after", "gap at the end (mm)", "top vertical speed"], ports))
+    print()
+    print("## The camera")
+    print()
+    print(ksptest.table(["scene", "nearest", "aimed at, then", "at the end", "aimed at, at the end"], camera))
+    print()
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [
+        ["ports aligned", len(ksptest.log_lines(log, ALIGNED))],
+        ["alignment stopped", len(ksptest.log_lines(log, STOPPED))],
+        ["Docking Snap warnings and errors", len(ksptest.log_lines(log, WARNING))]]))
+    print()
+    print("### Versions")
+    print()
+    print(versions_table(log))
+
+
+def first_number(cell):
+    """The number a cell starts with, "5.2 m" → 5.2; None when it has none."""
+    match = re.match(r"-?[\d.]+", cell or "")
+    return float(match.group(0)) if match else None
+
+
+def validate_auto(tables, install, checks):
+    """The claims of "Ports that align by themselves", from the Markdown of its extraction."""
+    fixed = install == "fix"
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    checks.check("KSP.log: no warning or error of Docking Snap", log.get("Docking Snap warnings and errors") == "0",
+                 detail=log.get("Docking Snap warnings and errors", "not read"))
+    ports = {r["scene"]: r for r in tables.get("The ports", [[]])[0]}
+    camera = {r["scene"]: r for r in tables.get("The camera", [[]])[0]}
+    checks.check("both scenes docked", sorted(ports) == sorted(c for c, _ in AUTO_CASES), detail=", ".join(ports))
+    if fixed:
+        checks.check("KSP.log: no alignment stopped", log.get("alignment stopped") == "0", fix=True,
+                     detail=log.get("alignment stopped", "not read"))
+    for case, _ in AUTO_CASES:
+        row, view = ports.get(case, {}), camera.get(case, {})
+        once = ksptest.number(row.get("gap once docked (mm)"))
+        if not fixed:
+            # The rover's ports are pulled apart again at once: nothing to claim of their gap.
+            if case == ORBIT:
+                checks.check("%s: the ports snapped together at the docking, within 2 mm" % case,
+                         once is not None and once <= 2.0, detail="%s mm" % row.get("gap once docked (mm)"))
+            continue
+        checks.check("%s: docked where it stands, over 10 mm apart" % case, once is not None and once > 10.0, fix=True,
+                     detail="%s mm" % row.get("gap once docked (mm)"))
+        checks.check("%s: aligned by itself, to the end" % case,
+                     row.get("started after (KSP.log)", "none") != "none" and row.get("end") == "aligned", fix=True,
+                     detail="started after %s, %s" % (row.get("started after (KSP.log)"), row.get("end")))
+        end = ksptest.number(row.get("gap at the end (mm)"))
+        checks.check("%s: the ports within 5 mm at the end" % case, end is not None and end <= 5.0, fix=True,
+                     detail="%s mm" % row.get("gap at the end (mm)"))
+        near, back = first_number(view.get("nearest")), first_number(view.get("at the end"))
+        checks.check("%s: the camera closed in on the ports, under 8 m" % case,
+                     near is not None and near < 8 and view.get("aimed at, then") == "Part", fix=True,
+                     detail="%s, %s" % (view.get("nearest"), view.get("aimed at, then")))
+        checks.check("%s: the camera back on the vessel, at %d m or more" % (case, CAMERA),
+                     back is not None and back >= CAMERA - 0.1 and view.get("aimed at, at the end") == "Vessel", fix=True,
+                     detail="%s, %s" % (view.get("at the end"), view.get("aimed at, at the end")))
+    if fixed:
+        thrown = first_number(ports.get(ROVER, {}).get("top vertical speed"))
+        checks.check("%s: not thrown, under 0.1 m/s up or down" % ROVER, thrown is not None and thrown < 0.1, fix=True,
+                     detail=ports.get(ROVER, {}).get("top vertical speed", "none"))

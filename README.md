@@ -22,8 +22,8 @@ at the far end of a long vessel, and a vessel standing on the ground goes into i
 
 ![How the stock docking can put a vessel into the ground, and what Docking Snap does instead](docs/docking/docking-snap/imgs/stock-snap.svg)
 
-With Docking Snap, the two vessels dock where they stand, and you close the gap yourself, slowly, with the **Align
-ports** switch of the port: the physics has the time to move what can move (an arm, a suspension). That is also how
+With Docking Snap, the two vessels dock where they stand, and the gap then closes slowly, by itself, or when you ask
+if you set the port to *Manual*: the physics has the time to move what can move (an arm, a suspension). That is also how
 real docking systems work: a soft capture first, holding the vessels as they come, then a hard dock once they are
 aligned.
 

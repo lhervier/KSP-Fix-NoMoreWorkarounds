@@ -6,7 +6,7 @@ with this mod.
 
 Once two vessels dock, they are one, and the game builds the autostruts of every part again over the whole of it: a
 part of the lander set to the heaviest part, or to the root, now holds on to a part of the station, across the ports.
-With this mod, the ports dock where they stand, a few centimetres apart, and close the gap only when the player turns
+With this mod, the ports dock where they stand, a few centimetres apart, and close the gap afterwards, here when the player turns
 *Align ports* on. Autostruts built across that gap would hold the two vessels where they stand: this page checks that
 they are not, and that they are once the ports are aligned.
 
@@ -24,8 +24,10 @@ an autostrut have it set to *Heaviest Part*, to *Root*, then to *Grandparent*. T
 holds the two docked in place by this mod, the alignment stopped 30 % through its course, the lander's parts on
 *Heaviest Part*. In a sandbox game, autostruts shown (*Show Autostruts*, page *Physics* of the debug menu, `Alt+F12`):
 
-1. **Load the save**, and watch the lander dock. Note the parts whose autostrut goes from the lander to the station.
-2. **With this mod, open the window of the lander's port** (right click on it): its **Alignment** tells how well the
+1. **Load the save**. With this mod, set the **Alignment** of the lander's port to *Manual* at once, in its window (right
+   click on it), so that the ports do not align before they are read: the lander docks about 3 seconds after the load, and the ports
+   wait up to 3 seconds more before they align. Watch the lander dock. Note the parts whose autostrut goes from the lander to the station.
+2. **With this mod, open the window of the lander's port**: its **Ports aligned** tells how well the
    ports stand in line once captured. Turn **Align ports** on, at its default speed of 10 % per second. Watch the
    alignment rise, and the autostruts, until the switch goes away: the ports are aligned. Note the autostruts again.
 
@@ -72,23 +74,23 @@ lander against the port first, and the autostruts are built on ports already tog
 | save | lander's port | docked in place (KSP.log) | parts strutted across the ports | lander's parts with an autostrut |
 |---|---|---|---|---|
 | heaviest | Docked (docker) | 28.9 mm, 0.20°, 52 % aligned | 0 | 10 |
-| root | Docked (docker) | 41.2 mm, 2.92°, 19 % aligned | 0 | 4 |
-| grandparent | Docked (docker) | 40.9 mm, 2.92°, 19 % aligned | 0 | 9 |
+| root | Docked (docker) | 40.9 mm, 2.92°, 19 % aligned | 0 | 4 |
+| grandparent | Docked (docker) | 41.2 mm, 2.91°, 20 % aligned | 0 | 9 |
 | aligning | Docked (docker) | saved, its course 30 % done | 0 | 10 |
 
 | save | first shown | last shown | end | parts strutted across, halfway | parts strutted across, at the end | ports aligned (KSP.log) |
 |---|---|---|---|---|---|---|
-| heaviest | Alignment: 51 % | Alignment: 99 % | switch gone: aligned | 0 | 10 | 0.0 mm, 0.01°, 10 cycled |
-| root | Alignment: 19 % | Alignment: 99 % | switch gone: aligned | 0 | 10 | 0.0 mm, 0.01°, 10 cycled |
-| grandparent | Alignment: 19 % | Alignment: 99 % | switch gone: aligned | 0 | 2 | 0.0 mm, 0.01°, 2 cycled |
-| aligning | Alignment: 59 % | Alignment: 99 % | switch gone: aligned | 0 | 10 | 0.0 mm, 0.00°, 10 cycled |
+| heaviest | Ports aligned: 51 % | Ports aligned: 99 % | switch gone: aligned | 0 | 10 | 0.0 mm, 0.01°, 10 cycled |
+| root | Ports aligned: 19 % | Ports aligned: 99 % | switch gone: aligned | 0 | 10 | 0.0 mm, 0.01°, 10 cycled |
+| grandparent | Ports aligned: 19 % | Ports aligned: 99 % | switch gone: aligned | 0 | 2 | 0.0 mm, 0.01°, 2 cycled |
+| aligning | Ports aligned: 59 % | Ports aligned: 99 % | switch gone: aligned | 0 | 10 | 0.0 mm, 0.00°, 10 cycled |
 
 **No autostrut goes across the ports until they are aligned.** The lander's parts keep the autostruts they had before
 the docking: to its own heaviest part, to its own root, the Mk2 lander can (the legs on it, set to leave out their
 parent, and the can itself have none, as before the docking), or for the grandparent, to the lander's port. The ports
 close at the pace of the window's share, and once the switch is gone, the autostruts go across the ports as on stock,
 built on aligned ports. Each alignment starts where the capture left the ports: 52 % for the lander captured
-29 mm off, 19 % for those captured with their axes 2.9° apart. The fourth save goes on from where it was saved the
+29 mm off, 19 or 20 % for those captured with their axes 2.9° apart. The fourth save goes on from where it was saved the
 same way.
 
 ## What the measurements say
@@ -113,7 +115,7 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 | The protocol, on the same install | `autostruts` | `python run.py --install stock --log autostruts-stock.log.gz > autostruts-stock.txt` |
 
 `run.py` loads each save in turn, waits for the lander to dock, and reads the ports and the autostruts; with this mod it
-turns *Align ports* on and reads the window of the lander's port every half second until the switch is gone, the
+sets the lander's port to *Manual* before it docks, then turns *Align ports* on and reads the window of the lander's port every half second until the switch is gone, the
 autostruts halfway through, then the ports and the autostruts again. It prints a raw log, one section per save and step.
 From it and the `KSP.log` of the session, `extract.py` writes the tables of this page, and `validate.py --install stock`
 (or `fix`) checks what this page says of them, one PASS or FAIL per claim: the lander docked in every save; on stock,

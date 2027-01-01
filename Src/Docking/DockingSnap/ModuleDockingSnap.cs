@@ -10,17 +10,28 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
     /// The alignment of a pair of ports docked in place, on each port: added by ModuleManager to every part with a
     /// <see cref="ModuleDockingNode"/>, saved with the vessel.
     ///
-    /// Until the alignment is done, both ports are highlighted in yellow and show an "Align ports" switch, like the
+    /// Every port has two settings, in the editor and in flight: whether it aligns by itself once docked, and how fast. Two
+    /// ports both set to do so align once the capture has settled and the camera has come to them; else, when the player
+    /// asks. Until the alignment is done, both ports are highlighted in yellow and show an "Align ports" switch, like the
     /// release valve's. While it is on, the gap between the ports shrinks at the speed the player sets, one way only:
     /// the rest of the joint between the ports, and the vessel's geometry with it, move from the gap the capture left
     /// to ports against each other, and the physics brings the vessels after it. At 100 %, the docking is the game's
-    /// own. The switch turns itself off when the vessels can no longer follow. Undocking at any point is the game's own
+    /// own. The switch turns itself off, and the screen says how far apart the ports still are, when the vessels can no
+    /// longer follow or the ports do not come together. Undocking at any point is the game's own
     /// undocking.
     ///
     /// The docker's module drives the alignment; the other one shows the same state.
     /// </summary>
     public class ModuleDockingSnap : PartModule
     {
+        /// <summary>Whether the ports align by themselves once docked: both ports must be set so. Read at the docking, and
+        /// until the alignment begins: afterwards, only <see cref="aligning"/> stops it.</summary>
+        [KSPField(isPersistant = true, guiActive = true, guiActiveEditor = true,
+            guiName = Loc.Prefix + "dockingSnap_autoAlign")]
+        [UI_Toggle(enabledText = Loc.Prefix + "dockingSnap_auto", disabledText = Loc.Prefix + "dockingSnap_manual",
+            affectSymCounterparts = UI_Scene.Editor)]
+        public bool autoAlign = true;
+
         /// <summary>The switch that closes the gap while on.</summary>
         [KSPField(isPersistant = true, guiActive = false, guiName = Loc.Prefix + "dockingSnap_alignPorts")]
         [UI_Toggle(enabledText = Loc.Prefix + "dockingSnap_aligning", disabledText = Loc.Prefix + "dockingSnap_stopped",
@@ -28,10 +39,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         public bool aligning;
 
         /// <summary>How fast the ports come into line, in percent of alignment (see <see cref="shownProgress"/>) per
-        /// second: a capture already well aligned has less to close, and closes sooner.</summary>
-        [KSPField(isPersistant = true, guiActive = false, guiName = Loc.Prefix + "dockingSnap_alignmentSpeed",
-            guiUnits = " %/s")]
-        [UI_FloatRange(minValue = 1f, maxValue = 100f, stepIncrement = 1f, affectSymCounterparts = UI_Scene.None)]
+        /// second: a capture already well aligned has less to close, and closes sooner. The slower of the two
+        /// ports counts.</summary>
+        [KSPField(isPersistant = true, guiActive = true, guiActiveEditor = true,
+            guiName = Loc.Prefix + "dockingSnap_alignmentSpeed", guiUnits = " %/s")]
+        [UI_FloatRange(minValue = 1f, maxValue = 100f, stepIncrement = 1f, affectSymCounterparts = UI_Scene.Editor)]
         public float speed = 10f;
 
         /// <summary>How far the alignment went, in percent of its course, from the gap the capture left to ports against
@@ -87,6 +99,14 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         private const float StillTime = 0.5f;
         private const float SettleTimeout = 3f;
 
+        // The farthest two ports at rest may stand from each other for the docking to be complete. A load on the joint
+        // holds them a few millimetres apart for good: about 3 mm on the inverted Mun bench.
+        private const float DockedDistance = 0.005f;
+        private const float DockedAngle = 0.5f;
+
+        // The progress on screen is posted again when it changes, and this often, before the line goes away.
+        private const float MessageEvery = 1f;
+
         /// <summary>The driving modules of the pairs docked in place and not aligned yet, among the loaded vessels.</summary>
         private static readonly HashSet<ModuleDockingSnap> drivers = new HashSet<ModuleDockingSnap>();
 
@@ -100,6 +120,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         private Pose stillGap;
         private int steps;
         private int loggedTenth;
+        // Docked, and about to align by itself. Not saved: a pair loaded in this state waits for the player.
+        private bool waiting;
+        private string postedKey;
+        private float postedProgress;
+        private float postedAt;
 
         /// <summary>The parts given an anchor on their side of the ports while this pair aligns: cycled once it is
         /// aligned, back to the game's anchors.</summary>
@@ -212,7 +237,17 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             settleTime = 0f;
             steps = 0;
             loggedTenth = 0;
+            waiting = false;
+            postedKey = null;
             Show();
+        }
+
+        /// <summary>Lets the pair just docked, this port driving it, align by itself once the capture has settled, when
+        /// both ports are set to. Returns whether it will.</summary>
+        internal bool AlignSoon(ModuleDockingSnap other)
+        {
+            waiting = autoAlign && other.autoAlign;
+            return waiting;
         }
 
         [KSPAction(Loc.Prefix + "dockingSnap_startAligning")]
@@ -241,12 +276,10 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 aligning = false;
                 return;
             }
-            aligning = on;
-            lagTime = 0f;
+            Restart(on);
             if (TryPartner(out ModuleDockingSnap other))
             {
-                other.aligning = on;
-                other.lagTime = 0f;
+                other.Restart(on);
                 if (on && HighLogic.LoadedSceneIsFlight)
                 {
                     // Autostruts across the ports built before this pair could keep them on their side (an older version,
@@ -262,12 +295,20 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             }
         }
 
+        /// <summary>This port's own part of <see cref="SetAligning"/>.</summary>
+        private void Restart(bool on)
+        {
+            aligning = on;
+            waiting = false;
+            lagTime = 0f;
+            settleTime = 0f;
+        }
+
         /// <summary>Shows the fields and the yellow highlight while the port is docked in place, and registers the
         /// driving module; hides and unregisters them otherwise.</summary>
         private void Show()
         {
             Fields[nameof(aligning)].guiActive = active;
-            Fields[nameof(speed)].guiActive = active;
             Fields[nameof(shownProgress)].guiActive = active;
             Actions[nameof(StartAligningAction)].active = active;
             Actions[nameof(StopAligningAction)].active = active;
@@ -300,6 +341,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         {
             active = false;
             aligning = false;
+            waiting = false;
             gap = "";
             formerRoots = "";
             replaced.Clear();
@@ -353,6 +395,10 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 shownProgress = Shown(PortGeometry.Alignment(PortGeometry.LiveGap(dn, en), dn, en));
                 other.shownProgress = shownProgress;
             }
+            if (waiting && dn != null && en != null)
+            {
+                Wait(other, PortGeometry.LiveGap(dn, en));
+            }
             if (!aligning)
             {
                 return;
@@ -367,12 +413,58 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             Step(other, dn, en, g0);
         }
 
+        /// <summary>Waits for the ports to be still after the capture, or for a while however they move, and for the
+        /// camera to be on them, then turns the switch on. A port set to manual meanwhile ends the wait.</summary>
+        private void Wait(ModuleDockingSnap other, Pose liveGap)
+        {
+            if (!autoAlign || !other.autoAlign)
+            {
+                waiting = false;
+                return;
+            }
+            PostProgress("dockingSnap_msgWaiting");
+            bool settled = Settled(liveGap);
+            if (vessel == FlightGlobals.ActiveVessel && !DockingCamera.Arrived)
+            {
+                return;
+            }
+            if (settled || settleTime >= SettleTimeout)
+            {
+                Log.Info(string.Format(CultureInfo.InvariantCulture, "{0}: alignment started by itself, {1:F2} s after " +
+                    "the docking{2}", vessel.GetDisplayName(), settleTime, settled ? "" : ", the ports still moving"));
+                SetAligning(true);
+            }
+        }
+
+        /// <summary>Tells the player how far the alignment is, without posting the same line at every step.</summary>
+        private void PostProgress(string key)
+        {
+            if (key == postedKey && shownProgress == postedProgress && Time.unscaledTime < postedAt + MessageEvery)
+            {
+                return;
+            }
+            postedKey = key;
+            postedProgress = shownProgress;
+            postedAt = Time.unscaledTime;
+            AlignmentMessage.Progress(vessel, key, shownProgress.ToString("F0"));
+        }
+
+        /// <summary>Turns the switch off and tells the player how far apart the ports still are.</summary>
+        private void Fail(string key, Pose liveGap, Pose closed)
+        {
+            SetAligning(false);
+            postedKey = null;
+            AlignmentMessage.Error(vessel, key, shownProgress.ToString("F0"),
+                (liveGap.Pos.magnitude * 1000f).ToString("F0"), Pose.Angle(liveGap.Rot, closed.Rot).ToString("F1"));
+        }
+
         /// <summary>Moves the alignment one physics step on, stopping it when the vessels can no longer follow; once its
         /// course is done, ends the docking in place when the ports are settled against each other.</summary>
         private void Step(ModuleDockingSnap other, ModuleDockingNode dn, ModuleDockingNode en, Pose g0)
         {
             Pose closed = PortGeometry.Closed(g0);
             Pose liveGap = PortGeometry.LiveGap(dn, en);
+            PostProgress("dockingSnap_msgAligning");
             float before = progress / 100f;
             if (before >= 1f)
             {
@@ -383,7 +475,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             // takes (100 - that alignment) / speed seconds. At least 1 % left, so that a capture all but perfect
             // still takes a few steps.
             float left = Mathf.Max(1f, 100f - PortGeometry.Alignment(g0, dn, en));
-            float now = Mathf.Min(1f, before + speed / left * TimeWarp.fixedDeltaTime);
+            float now = Mathf.Min(1f, before + Mathf.Min(speed, other.speed) / left * TimeWarp.fixedDeltaTime);
             Pose aimed = Aimed(g0, closed, now);
 
             // The live gap lagging behind the one aimed at so far: the vessels cannot follow, the switch goes off
@@ -394,8 +486,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             lagTime = lagDistance > StallDistance || lagAngle > StallAngle ? lagTime + TimeWarp.fixedDeltaTime : 0f;
             if (lagTime > StallTime)
             {
-                SetAligning(false);
-                ScreenMessages.PostScreenMessage("Port alignment stopped: the vessels cannot follow", 5f);
+                Fail("dockingSnap_msgCannotFollow", liveGap, closed);
                 Log.Info(string.Format(CultureInfo.InvariantCulture,
                     "{0}: alignment stopped at {1:F0} % aligned ({2:F1} % of its course), the ports {3:F1} mm and " +
                     "{4:F2} degree(s) off the aimed gap", vessel.GetDisplayName(), shownProgress, progress,
@@ -412,7 +503,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             }
             if (!PortGeometry.SetJointRest(dn, en, aimed))
             {
-                SetAligning(false);
+                Fail("dockingSnap_msgNoJoint", liveGap, closed);
                 Log.Warning($"{vessel.GetDisplayName()}: alignment stopped at {progress:F1} % of its course, joint " +
                     "between the ports missing or pose not a number");
                 return;
@@ -442,15 +533,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             return Pose.Lerp(g0, closed, t * t * (3f - 2f * t)).Normalized();
         }
 
-        /// <summary>Waits, the alignment's course done, for the ports to settle against each other, then ends the
-        /// docking in place: settled, or after a while however they move.</summary>
-        private void Settle(ModuleDockingSnap other, Pose liveGap, Pose closed)
+        /// <summary>Whether the ports have been still for a while: their gap is measured against the one of their last
+        /// move, and the stillness counted from it. To be called at every step, <see cref="settleTime"/> at zero before
+        /// the first one.</summary>
+        private bool Settled(Pose liveGap)
         {
-            float distance = liveGap.Pos.magnitude;
-            float angle = Pose.Angle(liveGap.Rot, closed.Rot);
-            // Settled means still, not closed: under a load, the joint between the ports holds them a few millimetres
-            // off the closed gap for good (about 3 mm on the inverted Mun bench, before and after the eased course).
-            // The gap is measured against the one of the last move, and the stillness counted from it.
             if (settleTime == 0f || (liveGap.Pos - stillGap.Pos).magnitude > StillDistance ||
                 Pose.Angle(liveGap.Rot, stillGap.Rot) > StillAngle)
             {
@@ -462,9 +549,27 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 stillTime += TimeWarp.fixedDeltaTime;
             }
             settleTime += TimeWarp.fixedDeltaTime;
-            bool settled = stillTime >= StillTime;
+            return stillTime >= StillTime;
+        }
+
+        /// <summary>Waits, the alignment's course done, for the ports to settle, or for a while however they move, then
+        /// ends the docking in place if they stand against each other, or stops the alignment.</summary>
+        private void Settle(ModuleDockingSnap other, Pose liveGap, Pose closed)
+        {
+            float distance = liveGap.Pos.magnitude;
+            float angle = Pose.Angle(liveGap.Rot, closed.Rot);
+            bool settled = Settled(liveGap);
             if (!settled && settleTime < SettleTimeout)
             {
+                return;
+            }
+            if (distance > DockedDistance || angle > DockedAngle)
+            {
+                // Another pair of ports between the two vessels, for one, holds them where it was captured.
+                Fail("dockingSnap_msgHeldApart", liveGap, closed);
+                Log.Info(string.Format(CultureInfo.InvariantCulture, "{0}: alignment stopped at the end of its course, " +
+                    "the ports held {1:F1} mm and {2:F2} degree(s) from the docked pose", vessel.GetDisplayName(),
+                    distance * 1000f, angle));
                 return;
             }
             HashSet<Part> sided = new HashSet<Part>(replaced);
@@ -472,7 +577,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             other.End();
             End();
             int cycled = CycleAutoStrutsAcross(other, sided);
-            ScreenMessages.PostScreenMessage("Ports aligned: docking complete", 3f);
+            AlignmentMessage.Done(vessel, "dockingSnap_msgComplete");
+            DockingCamera.Release(part, other.part);
             Log.Info(string.Format(CultureInfo.InvariantCulture, "{0}: ports aligned{1} after {2:F2} s, {3:F1} mm and " +
                 "{4:F2} degree(s) from the docked pose, {5} part(s) with autostruts across the ports cycled",
                 vessel.GetDisplayName(), settled ? "" : " (not settled)", settleTime, distance * 1000f, angle, cycled));

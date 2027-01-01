@@ -7,7 +7,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
 {
     /// <summary>
     /// Reads the settings and installs the patches, once, when KSP starts, when the fix is enabled: from then on, two vessels dock where they
-    /// stand, and nothing goes through their ports until the player has aligned them. Lives until KSP quits.
+    /// stand, and nothing goes through their ports until they are aligned. Lives until KSP quits.
     /// </summary>
     [KSPAddon(KSPAddon.Startup.Instantly, true)]
     public class DockingSnapInstaller : MonoBehaviour
@@ -33,7 +33,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 GameEvents.onCrewTransferPartListCreated.Add(OnCrewTransferPartListCreated);
                 DockInPlace.Install(harmony);
                 AutoStrutAnchor.Install(harmony);
-                Log.Info("Vessels docked where they stand, ports aligned by the player");
+                Log.Info("Vessels docked where they stand, ports aligned afterwards");
             }
             catch (Exception e)
             {
@@ -41,6 +41,11 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 GameEvents.onCrewTransferPartListCreated.Remove(OnCrewTransferPartListCreated);
                 Log.Error($"Could not install the patches, vessels dock as in the stock game: {e}");
             }
+        }
+
+        private void Update()
+        {
+            DockingCamera.Update();
         }
 
         private void OnDestroy()
