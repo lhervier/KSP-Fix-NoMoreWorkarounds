@@ -33,3 +33,14 @@ In [`checking/autostruts/`](checking/autostruts):
 by `automation/auto-align/`. In [`checking/auto-align/`](checking/auto-align): the save of a rover facing a base on the runway
 ([`docking-snap-rover-runway.sfs.zip`](checking/auto-align/docking-snap-rover-runway.sfs.zip)), and the runs
 `auto-align-stock`, `auto-align-fix` (`.txt`, `.log.gz`). The lander's save is that of the page above.
+
+## Several pairs of ports at once
+
+[Checking Docking Snap: several pairs of ports at once](../../../docs/docking/docking-snap/checking/several-pairs.md),
+played by `automation/several-pairs/`. In [`checking/several-pairs/`](checking/several-pairs): four saves of two modules of a
+base, 18 parts each at least, that face each other with two or three ports, on the runway
+([`docking-snap-two-pairs-runway.sfs.zip`](checking/several-pairs/docking-snap-two-pairs-runway.sfs.zip),
+[`docking-snap-three-pairs-runway.sfs.zip`](checking/several-pairs/docking-snap-three-pairs-runway.sfs.zip)) and in orbit
+([`docking-snap-two-pairs-orbit.sfs.zip`](checking/several-pairs/docking-snap-two-pairs-orbit.sfs.zip),
+[`docking-snap-unmatched-orbit.sfs.zip`](checking/several-pairs/docking-snap-unmatched-orbit.sfs.zip), one port built 30 mm
+off), and the runs `several-pairs-stock`, `several-pairs-fix` (`.txt`, `.log.gz`).

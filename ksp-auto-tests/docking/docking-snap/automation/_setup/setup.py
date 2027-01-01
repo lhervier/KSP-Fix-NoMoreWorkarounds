@@ -3,7 +3,7 @@ saves made by hand.
 
     python setup.py
 
-One step, KSP closed: the game docking-snap, its persistent.sfs from docking-snap-heaviest-mun, and the four saves
+One step, KSP closed: the game docking-snap, its persistent.sfs from docking-snap-heaviest-mun, and the saves
 (no script makes them). A game already there is kept, its saves written again. It changes nothing but saves/, and
 installs no mod: each page's setup.py puts the mods of its install. It asks before changing anything (--yes: it does
 not). Python 3 alone.

@@ -8,7 +8,8 @@ The saves hold a station in orbit around the Mun and a lander about 70 cm from o
 lander docks a few seconds after the load. They differ by the autostrut mode of the lander's parts that have one:
 heaviest part, root, grandparent. A fourth save holds the two already docked in place by this mod, the alignment
 30 % through its course, the lander's parts on heaviest part. The page auto-align plays the first one again, and a rover
-of 1.17 t on the runway, driven at 0.8 m/s against the port of a base standing on girders, 11 m ahead.
+of 1.17 t on the runway, driven at 0.8 m/s against the port of a base standing on girders, 11 m ahead. The page
+several-pairs has four saves of its own: two modules of a base, 20 t each, that face each other with two or three ports.
 
 What is read is what a player sees: the state of the ports and the window of the lander's port (the switch Align ports
 and the share aligned), the autostruts as Show Autostruts of the Alt+F12 menu draws them (list_autostruts), and the
@@ -52,6 +53,14 @@ ROVER_PORT = 4200003
 ROVER_SPEED, ROVER_DISTANCE = 0.8, 20
 CAMERA = 25
 
+# The page "Several pairs of ports at once": two modules of a base, docked by every pair of ports they face each other with.
+PAIRS = "several-pairs"
+UNMATCHED = "two pairs, one 30 mm off, in orbit"
+PAIR_CASES = [("two pairs, on the runway", "docking-snap-two-pairs-runway"),
+              ("three pairs, on the runway", "docking-snap-three-pairs-runway"),
+              ("two pairs, in orbit", "docking-snap-two-pairs-orbit"), (UNMATCHED, "docking-snap-unmatched-orbit")]
+MODULE_SPEED, MODULE_DISTANCE = 0.5, 5
+
 STATION = "Station Mu"
 LANDER = "Mu Att. X2"
 # The lander's port that docks (the docker), and the station's port it docks to: their ids in every save.
@@ -59,9 +68,11 @@ LANDER_PORT = 4164927613
 STATION_PORT = 1768768252
 
 PROVIDED = {GAME: [os.path.join(CHECKING, AUTOSTRUTS, save + ".sfs.zip") for _, save in CASES]
-            + [os.path.join(CHECKING, AUTO, ROVER_SAVE + ".sfs.zip")]}
+            + [os.path.join(CHECKING, AUTO, ROVER_SAVE + ".sfs.zip")]
+            + [os.path.join(CHECKING, PAIRS, save + ".sfs.zip") for _, save in PAIR_CASES]}
 SAVES = {AUTOSTRUTS: {"stock": [s for c, s in CASES if c != ALIGNING], "fix": [s for _, s in CASES]},
-         AUTO: {install: [s for _, s in AUTO_CASES] for install in INSTALLS}}
+         AUTO: {install: [s for _, s in AUTO_CASES] for install in INSTALLS},
+         PAIRS: {install: [s for _, s in PAIR_CASES] for install in INSTALLS}}
 
 GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
 
@@ -229,10 +240,10 @@ def read_auto(case, port, began):
     return switch
 
 
-def drive_rover(heading, ended):
+def drive_rover(heading, ended, speed=ROVER_SPEED, distance=ROVER_DISTANCE):
     """Drives the rover straight ahead until it stalls against the base, or the docking makes another craft active."""
     try:
-        ksptest.call("drive", heading=heading, speed=ROVER_SPEED, distance=ROVER_DISTANCE)
+        ksptest.call("drive", heading=heading, speed=speed, distance=distance)
         ended.append("stalled or done")
     except Exception as e:  # noqa: BLE001 -- told in the raw log by the main thread
         ended.append(str(e))
@@ -279,6 +290,83 @@ def play_auto(options):
                 ksptest.call("stop_drive")
             thread.join(30)
             ksptest.note("drive ended: %s" % (ended[0] if ended else "still running"))
+    ksptest.finish(options)
+
+
+def docked_pairs():
+    """The pairs of ports docked within the active vessel, the one that carries the hierarchy first: [(ports of the pair,
+    whether it is the first, the gap in mm)]. The game calls a port of each other pair "Docked (same vessel)"."""
+    ports = {p["id"]: p for p in ksptest.call("list_docking_ports") if p["state"].startswith("Docked")}
+    pairs = {}
+    for p in ports.values():
+        other = ports.get(p["dockedTo"])
+        if other:
+            first = "same vessel" not in p["state"] and "same vessel" not in other["state"]
+            pairs[tuple(sorted((p["id"], other["id"])))] = (first, p["nodeGapMm"])
+    return sorted(((ids, first, gap) for ids, (first, gap) in pairs.items()), key=lambda q: (not q[1], q[0]))
+
+
+def watch_pairs():
+    """Reads the gap of every pair every EVERY seconds, until 3 s after the switch of the first one is gone."""
+    began, gone = time.time(), None
+    while time.time() - began < ALIGN_WITHIN:
+        pairs = docked_pairs()
+        active = None
+        if pairs and pairs[0][1]:
+            try:
+                active = ksptest.call("get_member", type="ModuleDockingSnap", member="active",
+                                      match="part.persistentId=%d" % pairs[0][0][0])["value"]
+            except RuntimeError:
+                pass  # Without this mod, no such module.
+        ksptest.entry("pairs", {"seconds": round(time.time() - began, 2), "switch": bool(active),
+                                "pairs": [{"ports": ids, "first": first, "mm": gap} for ids, first, gap in pairs]})
+        gone = None if active else gone or time.time()
+        if gone and time.time() - gone > 3:
+            return
+        time.sleep(EVERY)
+
+
+def undock_first():
+    """Undocks the pair that carries the hierarchy, in the window of its port, as a player does."""
+    port = next(p["id"] for p in ksptest.call("list_docking_ports")
+                if p["offersUndock"] and "same vessel" not in p["state"])
+    ksptest.call("part_menu", action="open", part=port)
+    ksptest.wait(0.5)
+    ksptest.read("press_part_button", part=port, button="Undock")
+    ksptest.wait(1)
+
+
+def play_pairs(options):
+    """Plays the protocol of "Several pairs of ports at once": one module driven to the other on the runway, or drifting to
+    it in orbit, then nothing touched; in the last scene, the first pair undocked at the end. It never saves the game."""
+    ksptest.begin(options)
+    folder = GROUP.folder(options)
+    ksptest.open_game(folder)
+    for case, save in PAIR_CASES:
+        ksptest.section("%s: docking" % case)
+        ksptest.read("load_save", folder=folder, save=save)
+        ksptest.read("set_camera", distance=CAMERA)
+        thread, ended = None, []
+        if save.endswith("runway"):
+            heading = ksptest.call("get_state")["vessel"]["roverHeading"]
+            thread = threading.Thread(target=drive_rover, daemon=True,
+                                      args=(heading, ended, MODULE_SPEED, MODULE_DISTANCE))
+            thread.start()
+        began = time.time()
+        while len(docked_pairs()) < (3 if "three" in save else 2):
+            if time.time() - began > DOCK_WITHIN:
+                raise SystemExit("%s: not docked by every pair within %d s" % (case, DOCK_WITHIN))
+            time.sleep(0.2)
+        watch_pairs()
+        if thread:
+            if not ended:
+                ksptest.call("stop_drive")
+            thread.join(30)
+            ksptest.note("drive ended: %s" % (ended[0] if ended else "still running"))
+        if case == UNMATCHED:
+            ksptest.section("%s: first pair undocked" % case)
+            undock_first()
+            watch_pairs()
     ksptest.finish(options)
 
 
@@ -654,3 +742,92 @@ def validate_auto(tables, install, checks):
         thrown = first_number(ports.get(ROVER, {}).get("top vertical speed"))
         checks.check("%s: not thrown, under 0.1 m/s up or down" % ROVER, thrown is not None and thrown < 0.1, fix=True,
                      detail=ports.get(ROVER, {}).get("top vertical speed", "none"))
+
+
+# --- The page "Several pairs of ports at once" -----------------------------------------------------------------------
+
+def extract_pairs(raw, log):
+    """The page "Several pairs of ports at once": the gap of every pair, once docked and at the end, then what becomes of the
+    pair left when the first one is undocked."""
+    found = cases(raw)
+
+    def gaps(reading):
+        return ", ".join(fmt(p["mm"]) for p in reading["pairs"][1:]) or "none"
+
+    def read(case, step):
+        return [e["data"] for e in found.get(case, {}).get(step) or [] if e["source"] == "pairs" and e["data"]["pairs"]]
+
+    rows, left = [], []
+    for case, _ in PAIR_CASES:
+        r = read(case, "docking")
+        if r:
+            rows.append([case, fmt(r[0]["pairs"][0]["mm"]), gaps(r[0]), fmt(r[-1]["pairs"][0]["mm"]), gaps(r[-1]),
+                         "still aligning" if r[-1]["switch"] else "ended"])
+        r = read(case, "first pair undocked")
+        if r:
+            left.append([case, len(r[0]["pairs"]), fmt(r[0]["pairs"][0]["mm"]), fmt(r[-1]["pairs"][0]["mm"])])
+    print("## Every pair of ports")
+    print()
+    print(ksptest.table(["scene", "first pair, once docked (mm)", "the others, once docked (mm)",
+                         "first pair, at the end (mm)", "the others, at the end (mm)", "alignment"], rows))
+    print()
+    print("## The first pair undocked")
+    print()
+    print(ksptest.table(["scene", "pairs left", "gap once the first is undocked (mm)", "gap at the end (mm)"],
+                        left or [["none", "", "", ""]]))
+    print()
+    print("## Non-regression only")
+    print()
+    print("### KSP.log")
+    print()
+    print(ksptest.table(["line", "count"], [
+        ["ports aligned", len(ksptest.log_lines(log, ALIGNED))],
+        ["alignment stopped", len(ksptest.log_lines(log, STOPPED))],
+        ["Docking Snap warnings and errors", len(ksptest.log_lines(log, WARNING))]]))
+    print()
+    print("### Versions")
+    print()
+    print(versions_table(log))
+
+
+def validate_pairs(tables, install, checks):
+    """The claims of "Several pairs of ports at once", from the Markdown of its extraction."""
+    fixed = install == "fix"
+    log = {row["line"]: row["count"] for row in tables.get("KSP.log", [[]])[0]}
+    checks.check("KSP.log: no warning or error of Docking Snap", log.get("Docking Snap warnings and errors") == "0",
+                 detail=log.get("Docking Snap warnings and errors", "not read"))
+    if fixed:
+        checks.check("KSP.log: no alignment stopped", log.get("alignment stopped") == "0", fix=True,
+                     detail=log.get("alignment stopped", "not read"))
+        checks.check("KSP.log: ports aligned 5 time(s)", log.get("ports aligned") == "5", fix=True,
+                     detail=log.get("ports aligned", "not read"))
+    rows = {r["scene"]: r for r in tables.get("Every pair of ports", [[]])[0]}
+    checks.check("every scene docked by every pair", sorted(rows) == sorted(c for c, _ in PAIR_CASES),
+                 detail=", ".join(rows))
+
+    def numbers(cell):
+        return [float(n) for n in re.findall(r"[\d.]+", cell or "")]
+
+    for case, _ in PAIR_CASES:
+        row = rows.get(case, {})
+        once = numbers(row.get("first pair, once docked (mm)"))
+        if fixed:
+            checks.check("%s: docked where it stands, over 5 mm apart" % case, bool(once) and once[0] > 5, fix=True,
+                         detail="%s mm" % row.get("first pair, once docked (mm)"))
+        end, others = numbers(row.get("first pair, at the end (mm)")), numbers(row.get("the others, at the end (mm)"))
+        checks.check("%s: the first pair within 2 mm at the end" % case, bool(end) and end[0] <= 2,
+                     detail="%s mm" % row.get("first pair, at the end (mm)"))
+        if not fixed:
+            continue  # The game closes the first pair alone, and leaves the roll of the capture to the others.
+        if case == UNMATCHED:
+            checks.check("%s: the other pair as it was built, 30 mm apart, within 1 mm" % case,
+                         bool(others) and all(abs(o - 30) <= 1 for o in others), fix=True,
+                         detail="%s mm" % row.get("the others, at the end (mm)"))
+        else:
+            checks.check("%s: the others within 2 mm at the end" % case, bool(others) and all(o <= 2 for o in others),
+                         fix=True,
+                         detail="%s mm" % row.get("the others, at the end (mm)"))
+    for row in tables.get("The first pair undocked", [[]])[0]:
+        end = numbers(row.get("gap at the end (mm)"))
+        checks.check("the first pair undocked: the other one within 2 mm at the end", bool(end) and end[0] <= 2,
+                     detail="%s mm" % row.get("gap at the end (mm)"))

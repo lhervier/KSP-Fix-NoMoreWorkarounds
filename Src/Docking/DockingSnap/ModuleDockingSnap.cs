@@ -84,6 +84,18 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         [KSPField(isPersistant = true)]
         public string formerRoots = "";
 
+        /// <summary>The turn of the docker's side around the ports' axis that closes the other pairs of ports between the two
+        /// vessels, in degrees: from <see cref="turnFrom"/> at the share <see cref="turnSince"/> of the course, to
+        /// <see cref="turnTo"/> at its end. A pair alone keeps the roll of its capture.</summary>
+        [KSPField(isPersistant = true)]
+        public float turnFrom;
+
+        [KSPField(isPersistant = true)]
+        public float turnTo;
+
+        [KSPField(isPersistant = true)]
+        public float turnSince;
+
         // The vessels can no longer follow when the live gap lags this much behind the aimed one for this long.
         private const float StallDistance = 0.02f;
         private const float StallAngle = 1.5f;
@@ -132,6 +144,9 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
 
         /// <summary>The driving modules of the pairs docked in place and not aligned yet, among the loaded vessels.</summary>
         internal static IEnumerable<ModuleDockingSnap> Drivers => drivers;
+
+        /// <summary>The other pairs of ports that dock the same two vessels; kept by the driving module.</summary>
+        private readonly LoopPorts loops = new LoopPorts();
 
         /// <summary>The docking node docked in place, or null.</summary>
         internal ModuleDockingNode Node
@@ -226,11 +241,15 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             active = true;
             formerRoots = roots;
             replaced.Clear();
+            loops.Clear();
             driver = isDriver;
             partner = other.part.persistentId;
             nodeIndex = part.Modules.IndexOf(own);
             gap = g.Write();
             progress = 0f;
+            turnFrom = 0f;
+            turnTo = 0f;
+            turnSince = 0f;
             shownProgress = Shown(PortGeometry.Alignment(g, own, otherNode));
             aligning = false;
             lagTime = 0f;
@@ -345,6 +364,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             gap = "";
             formerRoots = "";
             replaced.Clear();
+            loops.Clear();
             nodeIndex = -1;
             Show();
         }
@@ -395,6 +415,10 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 shownProgress = Shown(PortGeometry.Alignment(PortGeometry.LiveGap(dn, en), dn, en));
                 other.shownProgress = shownProgress;
             }
+            if (++steps % RestEvery == 0)
+            {
+                FindLoops(other, dn, en);
+            }
             if (waiting && dn != null && en != null)
             {
                 Wait(other, PortGeometry.LiveGap(dn, en));
@@ -411,6 +435,33 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 return;
             }
             Step(other, dn, en, g0);
+        }
+
+        /// <summary>Looks for other pairs of ports docked between the two vessels; with a new one, aims at the turn that
+        /// closes them all, from the one reached so far.</summary>
+        private void FindLoops(ModuleDockingSnap other, ModuleDockingNode dn, ModuleDockingNode en)
+        {
+            Part child = part.parent == other.part ? part : other.part;
+            float course = progress / 100f;
+            if (!loops.Refresh(child, course) || course >= 1f || dn == null || en == null ||
+                !Pose.TryRead(gap, out Pose g0) ||
+                !loops.Turn(dn, en, child, PortGeometry.Closed(g0), out float turn) || Mathf.Abs(turn - turnTo) < 0.001f)
+            {
+                return;
+            }
+            turnFrom = TurnAt(course);
+            turnSince = course;
+            turnTo = turn;
+            Log.Info(string.Format(CultureInfo.InvariantCulture,
+                "{0}: turned by {1:F2} degree(s) around the ports on the way, for the other pair(s) to meet",
+                vessel.GetDisplayName(), turn));
+        }
+
+        /// <summary>The turn aimed at a share <paramref name="t"/> of the course (see <see cref="turnTo"/>).</summary>
+        private float TurnAt(float t)
+        {
+            float s = turnSince < 1f ? Mathf.Clamp01((t - turnSince) / (1f - turnSince)) : 1f;
+            return Mathf.Lerp(turnFrom, turnTo, s * s * (3f - 2f * s));
         }
 
         /// <summary>Waits for the ports to be still after the capture, or for a while however they move, and for the
@@ -462,7 +513,8 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
         /// course is done, ends the docking in place when the ports are settled against each other.</summary>
         private void Step(ModuleDockingSnap other, ModuleDockingNode dn, ModuleDockingNode en, Pose g0)
         {
-            Pose closed = PortGeometry.Closed(g0);
+            // Ports against each other, and turned for the other pairs to meet.
+            Pose closed = Aimed(g0, 1f);
             Pose liveGap = PortGeometry.LiveGap(dn, en);
             PostProgress("dockingSnap_msgAligning");
             float before = progress / 100f;
@@ -474,13 +526,14 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             // The speed is in percent of alignment per second: the course, from the alignment of the capture to 100 %,
             // takes (100 - that alignment) / speed seconds. At least 1 % left, so that a capture all but perfect
             // still takes a few steps.
-            float left = Mathf.Max(1f, 100f - PortGeometry.Alignment(g0, dn, en));
+            // With several pairs, the one that had the most left counts.
+            float left = Mathf.Max(1f, Mathf.Max(100f - PortGeometry.Alignment(g0, dn, en), loops.Left()));
             float now = Mathf.Min(1f, before + Mathf.Min(speed, other.speed) / left * TimeWarp.fixedDeltaTime);
-            Pose aimed = Aimed(g0, closed, now);
+            Pose aimed = Aimed(g0, now);
 
             // The live gap lagging behind the one aimed at so far: the vessels cannot follow, the switch goes off
             // instead of tearing the joints.
-            Pose lastAimed = Aimed(g0, closed, before);
+            Pose lastAimed = Aimed(g0, before);
             float lagDistance = (liveGap.Pos - lastAimed.Pos).magnitude;
             float lagAngle = Pose.Angle(liveGap.Rot, lastAimed.Rot);
             lagTime = lagDistance > StallDistance || lagAngle > StallAngle ? lagTime + TimeWarp.fixedDeltaTime : 0f;
@@ -495,7 +548,6 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             }
 
             // The joint's rest moves every few steps only, and at the end of the course.
-            steps++;
             if (steps % RestEvery != 0 && now < 1f)
             {
                 SetProgress(other, now);
@@ -509,6 +561,7 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
                 return;
             }
             PortGeometry.SetGeometry(dn, en, aimed);
+            loops.Follow(now);
             // The progress moves at every step, the joint's rest every few steps only: logged at the first move of the
             // rest in each tenth.
             if (Log.IsDebugEnabled && Mathf.FloorToInt(now * 10f) > loggedTenth)
@@ -524,13 +577,16 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
 
         /// <summary>
         /// The gap aimed at a share <paramref name="t"/> of the alignment's course, from the gap the capture left to the
-        /// closed one, along an eased curve: the ports start and stop at rest.
+        /// closed one, along an eased curve: the ports start and stop at rest. With other pairs of ports, turned on the
+        /// way around the axis of the dockee's (see <see cref="turnTo"/>).
         /// </summary>
-        private static Pose Aimed(Pose g0, Pose closed, float t)
+        private Pose Aimed(Pose g0, float t)
         {
             // Smoothstep: the joint's rest neither starts nor stops dead, the vessels are never kicked.
             t = Mathf.Clamp01(t);
-            return Pose.Lerp(g0, closed, t * t * (3f - 2f * t)).Normalized();
+            Pose aimed = Pose.Lerp(g0, PortGeometry.Closed(g0), t * t * (3f - 2f * t));
+            aimed.Rot = Quaternion.AngleAxis(TurnAt(t), Vector3.forward) * aimed.Rot;
+            return aimed.Normalized();
         }
 
         /// <summary>Whether the ports have been still for a while: their gap is measured against the one of their last
@@ -565,23 +621,35 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             }
             if (distance > DockedDistance || angle > DockedAngle)
             {
-                // Another pair of ports between the two vessels, for one, holds them where it was captured.
+                // A strut or a Kerbal's rope between the two vessels, or the ground under them, for one.
                 Fail("dockingSnap_msgHeldApart", liveGap, closed);
                 Log.Info(string.Format(CultureInfo.InvariantCulture, "{0}: alignment stopped at the end of its course, " +
                     "the ports held {1:F1} mm and {2:F2} degree(s) from the docked pose", vessel.GetDisplayName(),
                     distance * 1000f, angle));
                 return;
             }
+            loops.Widest(out float widest, out float widestAngle);
+            bool allMeet = widest <= DockedDistance && widestAngle <= DockedAngle;
+            string others = !loops.Any ? "" : string.Format(CultureInfo.InvariantCulture,
+                "; the other pair(s) within {0:F1} mm and {1:F2} degree(s)", widest * 1000f, widestAngle);
             HashSet<Part> sided = new HashSet<Part>(replaced);
             sided.UnionWith(other.replaced);
             other.End();
             End();
             int cycled = CycleAutoStrutsAcross(other, sided);
-            AlignmentMessage.Done(vessel, "dockingSnap_msgComplete");
+            if (allMeet)
+            {
+                AlignmentMessage.Done(vessel, "dockingSnap_msgComplete");
+            }
+            else
+            {
+                AlignmentMessage.Error(vessel, "dockingSnap_msgNotAllMeet", (widest * 1000f).ToString("F0"),
+                    widestAngle.ToString("F1"));
+            }
             DockingCamera.Release(part, other.part);
             Log.Info(string.Format(CultureInfo.InvariantCulture, "{0}: ports aligned{1} after {2:F2} s, {3:F1} mm and " +
-                "{4:F2} degree(s) from the docked pose, {5} part(s) with autostruts across the ports cycled",
-                vessel.GetDisplayName(), settled ? "" : " (not settled)", settleTime, distance * 1000f, angle, cycled));
+                "{4:F2} degree(s) from the docked pose, {5} part(s) with autostruts across the ports cycled{6}",
+                vessel.GetDisplayName(), settled ? "" : " (not settled)", settleTime, distance * 1000f, angle, cycled, others));
         }
 
         /// <summary>

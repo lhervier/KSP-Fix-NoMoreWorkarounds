@@ -59,6 +59,13 @@ moves the base.
   geometry with it, moves from the gap the capture left to ports against each other, one way only, at the speed set: the
   joints pull the vessels after it, what can move (an arm, suspensions) moves, and the alignment shown rises as the
   ports come together. At 100 %, the docking is the game's own, and the autostruts are built again on the aligned ports.
+- **Two vessels docked by several pairs of ports at once align by all of them.** The game joins two vessels by one pair;
+  each other pair gets a joint of its own, born where its ports stood, which would hold the vessels there. Their rest
+  moves along with the first pair's, to where the vessels' built shape puts them, and one vessel turns around the first
+  pair's axis, so that the others meet too: a docking lines up the axes of two ports and leaves the roll as it is, so that on
+  stock two vessels slightly rolled touch by one pair only. Ports built to face each other end against each other. Ports that were not stay as far apart as they were built, as on stock, and the screen tells so:
+  pulling them together would bend the vessels. When the first pair is undocked, the game hands the vessels over to another
+  one, which docks in place and aligns in turn.
 - **Autostruts stay on their side of the ports until they are aligned.** Once docked, the two vessels are one, and an
   autostrut to the heaviest part or to the root could go across the ports: born on the gap the capture left, it would
   hold the two vessels apart, the alignment would stall, and the vessel would jump at 100 % when the game builds it
@@ -105,6 +112,13 @@ protocol, by a script.
 
   **→ Full chapter: [Checking Docking Snap: ports that align by themselves](checking/auto-align.md)**
 
+- **Several pairs of ports at once**: two modules of 19 t that face each other with two or three ports, docked on the
+  runway and in orbit, their autostruts going across the ports. On stock, two modules rolled by about 1° stay docked with
+  their second pair 29 mm apart. With this mod, every pair closes, to within 0.1 mm; a port built 30 mm off stays so, and the
+  screen tells it.
+
+  **→ Full chapter: [Checking Docking Snap: several pairs of ports at once](checking/several-pairs.md)**
+
 The saves, the scripts and the readings of every session are in
 [the runs of Docking Snap](../../../ksp-auto-tests/docking/docking-snap/README.md).
 
@@ -118,9 +132,8 @@ The saves, the scripts and the readings of every session are in
 - **A vessel held to the ground may not follow**: on the runway, a rover of 1.2 t with its brakes on most often stops
   the alignment 17 to 40 mm short, and **Align ports** clicked again gains a few millimetres at most; with its brakes off,
   it goes to the end.
-- **Two vessels docked by two pairs of ports at once**: only the first pair aligns, and the second one can hold it back.
-  The alignment then stops with its message when the first pair is still more than 5 mm apart; below that, the docking is
-  complete, and the second pair keeps its gap.
+- **Two vessels docked by several pairs of ports, the first one undocked**: as on stock, the pair left may show no *Undock*
+  button, and a save and a load do not bring it back.
 - **Claws and the other ways of joining two vessels** (`ModuleGrappleNode`, KAS) are left to the game.
 
 ## Work in progress

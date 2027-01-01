@@ -28,6 +28,12 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             return Pose.Of(dockee.nodeTransform).Inverse() * Pose.Of(docker.nodeTransform);
         }
 
+        /// <summary>The gap between two ports in their vessel's geometry.</summary>
+        public static Pose GeometryGap(ModuleDockingNode docker, ModuleDockingNode dockee)
+        {
+            return InGeometry(dockee).Inverse() * InGeometry(docker);
+        }
+
         /// <summary>The gap of two ports perfectly docked, from <paramref name="gap"/>: both nodes at the same place,
         /// the docker's axis opposite the dockee's, the roll left as it is.</summary>
         public static Pose Closed(Pose gap)
@@ -136,23 +142,37 @@ namespace com.github.lhervier.ksp.nmw.docking.dockingsnap
             {
                 return false;
             }
-            Part p = child.part;
-            if (p.attachJoint == null || p.attachJoint.joints == null)
+            return SetJointRest(child.part.attachJoint, child, parent, childGap);
+        }
+
+        /// <summary>
+        /// Moves the rest of a joint between two ports to <paramref name="gap"/>, the node of <paramref name="a"/> in the
+        /// frame of <paramref name="b"/>'s, without rebuilding it, whichever port holds it. Returns false, changing
+        /// nothing, when the joint is missing or the pose aimed at is not a number.
+        /// </summary>
+        public static bool SetJointRest(PartJoint joint, ModuleDockingNode a, ModuleDockingNode b, Pose gap)
+        {
+            if (joint == null || joint.joints == null || joint.joints.Count == 0 || joint.joints[0] == null)
             {
                 return false;
             }
+            // The port that holds the joint is the one moved.
+            bool heldByA = joint.joints[0].gameObject != b.part.gameObject;
+            ModuleDockingNode mover = heldByA ? a : b;
+            ModuleDockingNode still = heldByA ? b : a;
+            Part p = mover.part;
             Pose live = Pose.Of(p.transform);
-            Pose target = Pose.Of(parent.nodeTransform) * childGap * Local(child).Inverse();
+            Pose target = Pose.Of(still.nodeTransform) * (heldByA ? gap : gap.Inverse()) * Local(mover).Inverse();
             if (!target.IsFinite())
             {
                 return false;
             }
             // Rebuilding the joint would fire onPartJointBreak and leave the old joint until the end of the frame.
-            // Instead, the child port is put where the new rest would hold it, the joint's connected anchor is read
+            // Instead, the port is put where the new rest would hold it, the joint's connected anchor is read
             // again there and its axis set again, which makes Unity take its rotation at rest from the poses of the
             // moment; then the port goes back where it was.
             Place(p, target.Normalized());
-            foreach (ConfigurableJoint j in p.attachJoint.joints)
+            foreach (ConfigurableJoint j in joint.joints)
             {
                 if (j == null || j.connectedBody == null)
                 {
