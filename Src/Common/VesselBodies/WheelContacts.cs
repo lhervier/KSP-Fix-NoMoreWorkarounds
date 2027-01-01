@@ -35,6 +35,12 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
         /// </summary>
         public static bool PredictForce = true;
 
+        /// <summary>
+        /// For how many physics steps the force of a wheel the game has just rebuilt is not to be trusted
+        /// (<see cref="Wheel.Rebuilt"/>). Public so that it can be changed in game (KSP-Util-MCPServer set_member).
+        /// </summary>
+        public static int RebuiltSteps = 3;
+
         /// <summary>One wheel, and its contact as read at the last step its vessel was read.</summary>
         public sealed class Wheel
         {
@@ -87,6 +93,18 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
             /// it reported for the last step. 0 off the ground.
             /// </summary>
             internal float comingForce;
+
+            /// <summary>Unity's wheel, as at the last read, and the step it was found to be a new one.</summary>
+            internal WheelCollider unity;
+            internal float rebuiltTime = float.NegativeInfinity;
+
+            /// <summary>
+            /// Whether the game has rebuilt the wheel within the last <see cref="RebuiltSteps"/> physics steps, while
+            /// its vessel was under physics, as it does for every wheel of two vessels that dock or undock. PhysX knows
+            /// nothing of where the new wheel was the step before: its damper pushes, then pulls, for several times the
+            /// weight the wheel carries, and what it does at one step says nothing of the next.
+            /// </summary>
+            internal bool Rebuilt => Time.fixedTime - rebuiltTime < (RebuiltSteps - 0.5f) * Time.fixedDeltaTime;
 
             // How much further into its travel PhysX will find the wheel at the start of the coming step than at the
             // start of the last one (m), as foreseen at the read of this step and at the read of the step before, and
@@ -211,6 +229,18 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
                 return null;
             }
             w = new Wheel { state = state, body = body, part = part };
+            // VPP gives a wheel enabled again a new state. One that was still updated a step ago is the same wheel,
+            // rebuilt in flight; one that was not comes back from rails, or is new.
+            for (int i = 0; i < all.Count; i++)
+            {
+                Wheel old = all[i];
+                if (old.part == part && old.state.wheelCol == state.wheelCol &&
+                    Time.fixedTime - old.seenTime < 1.5f * Time.fixedDeltaTime)
+                {
+                    w.unity = old.unity;
+                    w.rebuiltTime = old.rebuiltTime;
+                }
+            }
             byState[state] = w;
             all.Add(w);
             followed++;
@@ -317,6 +347,13 @@ namespace com.github.lhervier.ksp.nmw.common.vesselbodies
                 w.readTime = now;
             }
             VPWheelCollider col = w.state.wheelCol;
+            WheelCollider unity = UnityWheel(col);
+            // The reference kept to a destroyed wheel is still a reference: only a wheel never read has none.
+            if (!ReferenceEquals(w.unity, null) && !ReferenceEquals(w.unity, unity))
+            {
+                w.rebuiltTime = now;
+            }
+            w.unity = unity;
             w.grounded = Read(col, out w.hit, out w.travel, out w.compression);
             // The end-stop works along the axis of the suspension, as PhysX's does.
             w.axis = col.cachedTransform.up;

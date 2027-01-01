@@ -362,6 +362,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.endstopslide
             // left is no more than what its speed towards the end-stop, plus a step of free fall, would cover.
             wheels.Clear();
             bool near = false;
+            bool rebuilt = false;
             float fall = (float)vessel.graviticAcceleration.magnitude * dt;
             for (int i = 0; i < read.wheels.Count; i++)
             {
@@ -375,6 +376,7 @@ namespace com.github.lhervier.ksp.nmw.wheels.endstopslide
                 p.springForce = w.grounded ? w.hit.force : 0f;
                 p.comingSpringForce = w.comingForce;
                 p.gap = 0f;
+                rebuilt |= w.Rebuilt;
                 if (w.grounded)
                 {
                     p.point = w.hit.point;
@@ -391,9 +393,12 @@ namespace com.github.lhervier.ksp.nmw.wheels.endstopslide
                     p.gap = Mathf.Max(0f, w.gap);
                 }
             }
-            if (!near || vessel.packed)
+            if (!near || rebuilt || vessel.packed)
             {
-                // No wheel can reach its end-stop: nothing held, and nothing to keep for the next step.
+                // No wheel can reach its end-stop: nothing held, and nothing to keep for the next step. Nor is anything
+                // held while a wheel the game has just rebuilt (a docking, an undocking) pulls its vessel down for a
+                // step: taken to last, that pull would be met with a push of several times the vessel's weight, and the
+                // vessel would jump. PhysX's own limits hold the wheels meanwhile.
                 ContactSolver.Idle(balance);
                 return;
             }
