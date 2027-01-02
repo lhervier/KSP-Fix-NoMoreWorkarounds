@@ -94,7 +94,7 @@ release yet: `setup.py` builds it from its clone next to the clone of this mod. 
 section per scene, one line per reading of the game. From it and the `KSP.log` of the session, `extract.py` writes the
 table of this page, and `validate.py --install stock` (or another) checks what this page says of it, one PASS or FAIL
 per claim: on every install, the save loaded once, the rover read for 30 s, every part kept; on stock, the rover over
-1 m/s and off the ground 5 % of the time at least; with this mod, `KSP.log` saying six dampers were bounded, the rover
+1 m/s and off the ground 1 % of the time at least; with this mod, `KSP.log` saying six dampers were bounded, the rover
 under 0.25 m/s, never off the ground, under 10 mm/s over the last 10 s, and no wheel damaged. Each script tells how
 to run it.
 

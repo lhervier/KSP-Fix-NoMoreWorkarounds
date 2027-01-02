@@ -100,7 +100,7 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 session, `extract.py` writes the table of this page, and `validate.py --install stock` (or `fix`) checks what this page
 says of it, one PASS or FAIL per claim: on both installs, two saves loaded, the drive above 20 m/s for 10 s at least,
 every wheel on its end-stop half the time at least on flat ground, every part kept, nothing exploded; on stock, the
-tyres under 20 % of the weight and over 0.1 m/s across the heading on flat ground, and the rover over 0.3 m/s on the
+tyres under 20 % of the weight and over 0.08 m/s across the heading on flat ground, and the rover over 0.3 m/s on the
 slope; with this mod, the tyres reading 90 % of the weight at least and under 0.08 m/s across the heading on flat
 ground, and on the slope every wheel on its end-stop half the time at least, the tyres reading 90 % of the weight at
 least, the rover under 0.02 m/s from 2 s on and under 1 mm/s over the last 10 s. Each script tells how to run it.

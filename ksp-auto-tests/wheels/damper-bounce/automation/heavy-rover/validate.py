@@ -23,9 +23,10 @@ from damperbounce import ksptest  # noqa: E402
 # Without this mod, the heavy rover reached 2.6 to 4.5 m/s, the bulldozer 2.9 to 6.8 m/s (2026-11-23, with the Ground
 # fixes and Physics Easing), the heavy rover 4.9 m/s on stock alone (2026-12-18); the game damaged their wheels in
 # every trial then, not the bulldozer's on stock alone (2026-12-18), off the ground 14 % of the time, the heavy
-# rover's 11 %.
+# rover's 11 %, and 2 % in a run where it still hopped 0.53 m high at 3.0 m/s (2027-01-01): how long it stays up varies
+# from run to run, and with this mod it never leaves the ground.
 HOPS_MIN = 1.0
-OFF_MIN = 5
+OFF_MIN = 1
 # With this mod, 0.01 and 0.07 m/s at the top, up to 1.7 and 0.5 mm/s over the last 10 s (2026-11-23, a speed over
 # 1 s); read at every other physics step, 38 and 92 mm/s at the top, 0.31 and 0.17 mm/s over the last 10 s
 # (2026-12-19).

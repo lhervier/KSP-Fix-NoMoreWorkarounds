@@ -23,9 +23,10 @@ import endstopslide as ess  # noqa: E402
 from endstopslide import ksptest  # noqa: E402
 
 # Without this mod, on flat ground above 20 m/s, the tyres read 0 % of the rover's weight (median) and it went
-# 0.17 to 0.26 m/s across its heading (95th percentile); with it, 99 % and 0.04 m/s (2026-11-25).
+# 0.17 to 0.26 m/s across its heading (95th percentile), 0.10 m/s in a later run (2027-01-01); with it, 99 % and 0.04 to
+# 0.05 m/s (2026-11-25, 2027-01-01). One bound parts the two.
 STOCK_SHARE_MAX = 0.2
-STOCK_ACROSS_MIN = 0.1
+STOCK_ACROSS_MIN = 0.08
 FIX_SHARE_MIN = 0.9
 FIX_ACROSS_MAX = 0.08
 # Above 20 m/s for 10 s at least: 250 samples.

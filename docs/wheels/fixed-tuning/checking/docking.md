@@ -89,9 +89,9 @@ install, kept for the tests, is best. They start KSP and quit it themselves. In
 `run.py` prints a raw log: a section per scene, one line per reading of the game. From it and the `KSP.log` of the
 session, `extract.py` writes the tables of this page, and `validate.py --install stock` (or `fix`) checks what this
 page says of them, one PASS or FAIL per claim: on both installs, the save loaded once, the rover read for 40 s, docked,
-one craft of 15 parts at the end; on stock, the rover thrown: a wheel broken or off the ground, or over 0.3 m/s up or
-down; with this mod, this mod running and setting the suspensions by default, no wheel broken, every wheel on the
-ground at the end, under 0.1 m/s up or down, under 10 mm/s over the last 10 s, every spring kept across the docking.
+one craft at the end; on stock, the rover thrown: a wheel broken or off the ground, or over 0.3 m/s up or down; with
+this mod, this mod running and setting the suspensions by default, all 15 parts kept, no wheel broken, every wheel on
+the ground at the end, under 0.1 m/s up or down, under 10 mm/s over the last 10 s, every spring kept across the docking.
 Each script tells how to run it.
 
 Step 4 of `_setup` makes the save this page loads: it installs this mod, loads the save made without it, waits until

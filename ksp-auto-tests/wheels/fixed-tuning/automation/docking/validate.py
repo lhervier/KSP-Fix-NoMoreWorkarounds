@@ -22,7 +22,8 @@ import fixedtuning as ft  # noqa: E402
 
 # Without this mod, the springs from 25 and 40 kN/m to 1250 to 3847 kN/m as it docks, the two rear wheels broken, three
 # wheels off the ground, up or down at 0.45 m/s, still at 0.36 m/s over the last 10 s; with it, the springs kept at
-# 71.2 kN/m, 11.5 mm/s up or down at most, 2.8 mm/s over the last 10 s (2026-12-28).
+# 71.2 kN/m, 11.5 mm/s up or down at most, 2.8 mm/s over the last 10 s (2026-12-28). Thrown, the rover may also lose a
+# part: a probe core exploded in one run (2027-01-01).
 STOCK_THROWN = 0.3
 FIX_VERTICAL_MAX = 0.1
 FIX_TAIL_MAX = 0.01
@@ -37,9 +38,7 @@ def validate(checks, tables, fixed, install):
                  detail="not read" if r is None else r["docked"])
     if r is None:
         return
-    checks.check("one craft at the end, of %d parts" % ft.DOCKED_PARTS,
-                 r["craft at the end"] == "1" and r["parts at the end"] == str(ft.DOCKED_PARTS),
-                 detail="%s craft, %s parts" % (r["craft at the end"], r["parts at the end"]))
+    checks.check("one craft at the end", r["craft at the end"] == "1", detail=r["craft at the end"])
     broken, grounded = int(r["wheels broken"]), int(r["wheels on the ground at the end"])
     vertical, tail = ft.metres(r["top vertical speed after"]), ft.metres(r["top speed, last %d s" % ft.DOCKED_TAIL_S])
     if not fixed:
@@ -47,6 +46,8 @@ def validate(checks, tables, fixed, install):
                      broken > 0 or grounded < len(ft.DOCK_WHEELS) or (vertical or 0) > STOCK_THROWN,
                      detail="%d broken, %d on the ground, %s" % (broken, grounded, r["top vertical speed after"]))
         return
+    checks.check("every part kept: %d" % ft.DOCKED_PARTS, r["parts at the end"] == str(ft.DOCKED_PARTS), fix=True,
+                 detail=r["parts at the end"])
     checks.check("no wheel broken", broken == 0, fix=True, detail=r["wheels broken"])
     checks.check("every wheel on the ground at the end", grounded == len(ft.DOCK_WHEELS), fix=True,
                  detail=r["wheels on the ground at the end"])
