@@ -148,7 +148,9 @@ velocity changed after that read throws every force off by as much: Parking Brak
 back to zero at each step, makes the forces holding a vessel at rest on its end-stops overshoot, one long side held at
 a step, the other at the next ([Parking Brake](../../wheels/README.md#other-fixes-and-parking-brake)). A wheel that crosses its whole travel within a
 step meets PhysX's own end-stop, which the solver does not foresee either
-([End-Stop Slide](../../wheels/end-stop-slide/README.md#limits)).
+([End-Stop Slide](../../wheels/end-stop-slide/README.md#limits)). Nor is the force of a wheel the game has just rebuilt, at a docking,
+worth extending to the next step: End-Stop Slide holds nothing until it settles
+([After a docking](../../wheels/end-stop-slide/README.md#after-a-docking)).
 
 ## Performance
 
@@ -224,6 +226,9 @@ w.step = w.closing * dt;
 float along = Vector3.Dot(w.hit.normal, w.axis);
 return reported + along * (spring.spring * w.step + spring.damper * (w.step - w.lastStep) / dt);
 ```
+
+The read also tells a wheel the game has just rebuilt (`Wheel.Rebuilt`): its Unity `WheelCollider` is no longer the one of the last
+read, while its vessel was under physics. It stays so for `RebuiltSteps` physics steps.
 
 ### `ContactSolver`
 

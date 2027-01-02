@@ -10,6 +10,10 @@ rebuilt wheel starts with no spring and with its rest point at half its travel, 
 point back slowly: for some twenty physics steps, each leg pushes the vessel up. This fix gives the rebuilt wheel its
 spring, its damper and its rest point back right away.
 
+An undocking can do it too, when the two vessels are docked by several pairs of ports: undock the pair that holds them, and the game
+docks them again at once through another, which rebuilds the wheels of a vessel standing on them. This fix covers it the same way:
+see [One pair of two undocked](../../common/integration/undocking-one-pair.md), a test of the whole mod.
+
 Three other things move a landed vessel at a docking, which this fix does not change:
 
 - **The docking ports' pull.** Before the docking, the ports pull the two vessels together, and a vessel standing on
@@ -70,7 +74,7 @@ docking on:
   the docking, one line per leg:
 
   ```
-  [KSPFixDockingWheelJump] [DEBUG] landingLeg1-2 #3166387187: wheel collider rebuilt by a docking, spring 1.54 and rest point 0.106 given back
+  [NMW/DockingWheelJump] [DEBUG] landingLeg1-2 #3166387187: wheel collider rebuilt by a docking, spring 1.54 and rest point 0.106 given back
   ```
 
   (at `logLevel = Debug` in the same file). What is left is the docking itself, which brings the lander's port onto
@@ -125,8 +129,8 @@ collider.suspensionSpring = joint;
   Kerbin to a base the same way with `enabled = false` in the `DockingWheelJump` node, did not jump: its wheels carried less weight for a
   few steps, then as much as before. Dock a rover standing on other wheels, with the fix off then on, and watch its
   height.
-- **Undocking.** The game rebuilds the wheels at an undocking too; no jump has been seen there, with or without this
-  fix: undock a landed vessel, and watch its height.
+- **Undocking the only pair.** The game rebuilds the wheels at any undocking; when the two vessels do part, no jump has been
+  seen, with or without this fix: undock a landed vessel held by a single pair of ports, and watch its height.
 
 ## Settings
 

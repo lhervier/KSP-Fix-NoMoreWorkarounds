@@ -1,15 +1,15 @@
 # The runs: integration tests
 
 Part of [No More Workarounds](../../../README.md#integration-tests): the saves, the scripts and the `KSP.log` of every
-session of the integration tests. The base and the crane are played with this mod only, the rover on a truck and the
+session of the integration tests. The base, the crane and the undocking of one pair of two are played with this mod only, the rover on a truck and the
 planes in stock KSP too. The scripts are in [`automation/`](automation).
 
 ## The scripts
 
 `automation/_setup/setup.py` makes the game `integration` and puts the saves into it; `automation/mun-base/`,
-`automation/mun-crane/`, `automation/rover-on-a-truck/` and `automation/planes-landing/` each hold `setup.py`, `run.py`, `extract.py` and
+`automation/mun-crane/`, `automation/rover-on-a-truck/`, `automation/planes-landing/` and `automation/undocking-one-pair/` each hold `setup.py`, `run.py`, `extract.py` and
 `validate.py`; `automation/integration.py` holds what they share, `automation/rovertruck.py` what is the rover's alone,
-`automation/planes.py` what is the planes' (the autoland itself is in [`autoland.py`](../../autoland.py), shared with a
+`automation/onepair.py` what is the undocking's, `automation/planes.py` what is the planes' (the autoland itself is in [`autoland.py`](../../autoland.py), shared with a
 page of Fixed Tuning). The installs: `stock`, without this mod (`automation/mods-stock.txt`), for the
 rover on a truck only, and `fix`, with it (`automation/mods-fix.txt`); for the planes, the same two with MechJeb,
 `mechjeb-stock` and `mechjeb-fix` (`automation/mods-mechjeb-stock.txt`, `automation/mods-mechjeb-fix.txt`). Each page tells how to run them.
@@ -20,7 +20,8 @@ speed and its parts; then the position of each part against the root part, every
 latitude, longitude and altitude of the root part; the position and target of each robotic part; and the Suspensions
 window. On the truck, they read both vessels 25 times a second: where the rover's root part stands in the frame of the
 truck's, how far it leans, the truck's speed, and the parts of each. On the planes, at every physics step from 100 m of
-altitude down: the speeds, the place and the parts of the plane, how far each landing gear is pushed in, and its spring. `KSP.log` is read for this mod, the parts that explode, each flight started and the exceptions.
+altitude down: the speeds, the place and the parts of the plane, how far each landing gear is pushed in, and its spring. On the
+crafts of the undocking, at every physics step: the vertical speed, the altitude and the parts. `KSP.log` is read for this mod, the parts that explode, each flight started and the exceptions.
 
 ## A base on the Mun
 
@@ -67,3 +68,14 @@ altitude down: the speeds, the place and the parts of the plane, how far each la
   [`planes-landing-mechjeb-stock.log.gz`](planes-landing/planes-landing-mechjeb-stock.log.gz) in stock KSP,
   [`planes-landing-mechjeb-fix.txt`](planes-landing/planes-landing-mechjeb-fix.txt) and
   [`planes-landing-mechjeb-fix.log.gz`](planes-landing/planes-landing-mechjeb-fix.log.gz) with this mod.
+
+## One pair of two undocked
+
+[Integration: one pair of two undocked](../../../docs/common/integration/undocking-one-pair.md). In
+[`undocking-one-pair/`](undocking-one-pair):
+
+- the crafts: [`UndockBouncer.craft`](undocking-one-pair/UndockBouncer.craft), a rover held under an arch by two pairs of docking
+  ports, and [`DecoupleBouncer.craft`](undocking-one-pair/DecoupleBouncer.craft), by a decoupler and a pair of ports, both from the
+  [issue 207](https://github.com/KSPModdingLibs/KSPCommunityFixes/issues/207) of KSP Community Fixes;
+- the run: [`undocking-one-pair-fix.txt`](undocking-one-pair/undocking-one-pair-fix.txt), the raw log, and
+  [`undocking-one-pair-fix.log.gz`](undocking-one-pair/undocking-one-pair-fix.log.gz), the `KSP.log` of its session.

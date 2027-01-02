@@ -105,6 +105,16 @@ parts. The read of the contacts forgets a wheel that VPP has not updated for mor
 fix with it: the old one would otherwise be held as a wheel of its own, and take its share of the load away from the
 tyres that remain.
 
+### After a docking
+
+At a docking, the game rebuilds every wheel of the two vessels. PhysX knows nothing of where a new wheel was the step before: its
+damper pushes, then pulls, for several times the weight the wheel carries, and what it does at one step says nothing of the next.
+Taken to last, that pull would be met with a push that throws the vessel up. So the fix holds nothing for three physics steps after
+a wheel of the vessel is rebuilt, and PhysX's own end-stop holds the wheels meanwhile. A vessel back from rails is not concerned:
+its wheels are new, but the vessel was not under physics the step before.
+
+Checked with the whole mod: [One pair of two undocked](../../common/integration/undocking-one-pair.md).
+
 ### What the tyres see
 
 The force the fix applies to a wheel is added, as it is, to the one VPP reads for it, at the same step: grip, holding

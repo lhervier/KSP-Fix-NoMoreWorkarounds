@@ -2,8 +2,8 @@
 gestures, the readings, the tables and the claims.
 
 An integration test plays this mod whole on a vessel of a player, not on a bench made for one fix: what it shows is
-that the fixes hold together. Two pages are played with this mod only: in stock KSP, the vessels they load blow apart. The
-others, rover-on-a-truck and planes-landing, are played in stock KSP too.
+that the fixes hold together. The base and the crane are played with this mod only: in stock KSP, they blow apart; so is
+undocking-one-pair, which guards against a regression. rover-on-a-truck and planes-landing are played in stock KSP too.
 
 Two installs, one game: stock (without this mod) and fix (this mod, as installed), the sandbox game integration; the
 same two with MechJeb, mechjeb-stock and mechjeb-fix, for planes-landing. Five saves, loaded as made:
@@ -19,8 +19,10 @@ same two with MechJeb, mechjeb-stock and mechjeb-fix, for planes-landing. Five s
     integration-aeris-3a, integration-stearwing-a300    two planes of the game in the air 13 km from the runway, made in
                             stock KSP
 
-Four pages. The scripts of rover-on-a-truck are described in rovertruck.py, those of planes-landing in planes.py and autoland.py; the
-other two are played the same way:
+and two crafts, UndockBouncer and DecoupleBouncer, launched by undocking-one-pair.
+
+One page each. The scripts of rover-on-a-truck are described in rovertruck.py, those of planes-landing in planes.py and
+autoland.py, those of undocking-one-pair in onepair.py; the other two are played the same way:
 
     mun-base, mun-crane     the save loaded, left a minute and saved with this mod, then that save loaded (the stage
                             loaded); then the vessel warped an hour on rails; then saved and loaded again. At each of
@@ -65,6 +67,9 @@ START = {page: "integration-" + page for page in PAGES}
 # The planes MechJeb lands: one page, a save per plane.
 PLANES_LANDING = "planes-landing"
 PLANES = ("integration-aeris-3a", "integration-stearwing-a300")
+# The crafts that undock one pair of two: launched, no save loaded.
+ONE_PAIR = "undocking-one-pair"
+CRAFTS = {ONE_PAIR: [os.path.join(GROUP_FOLDER, ONE_PAIR, name + ".craft") for name in ("UndockBouncer", "DecoupleBouncer")]}
 FOLDERS = {page: os.path.join(GROUP_FOLDER, page) for page in PAGES}
 # No save is made again by _setup: each run saves its vessel with this mod first (see PREPARE_SECONDS).
 STEPS = []
@@ -74,7 +79,8 @@ PROVIDED = {GAME: [os.path.join(FOLDERS[page], START[page] + ".sfs.zip") for pag
 SAVES = {page: {"fix": [START[page]]} for page in PAGES}
 SAVES[ROVER_ON_A_TRUCK]["stock"] = [START[ROVER_ON_A_TRUCK]]
 SAVES[PLANES_LANDING] = {"mechjeb-stock": list(PLANES), "mechjeb-fix": list(PLANES)}
-GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME)
+SAVES[ONE_PAIR] = {"fix": []}
+GROUP = ksptest.Group(AUTOMATION, INSTALLS, PROVIDED, SAVES, name=GAME, crafts=CRAFTS)
 
 # The vessel of each page, as the game names it, and its parts.
 BASE, CRANE = "Base Mu 01 - Harraud", "SuspensionBounce Crane"

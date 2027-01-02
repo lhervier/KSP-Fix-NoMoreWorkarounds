@@ -278,6 +278,11 @@ Two are loaded, warped an hour, saved and loaded again, with this mod only: in s
 - [A crane on the Mun](docs/common/integration/mun-crane.md): a crane on six wheels, a tanker of 19.5 t hanging from
   its piston. Nothing breaks, nothing jumps.
 
+One guards against a regression, with this mod only too:
+
+- [One pair of two undocked](docs/common/integration/undocking-one-pair.md): a rover, its wheels on the ground, held under an
+  arch by two pairs of docking ports, one of them undocked. Nothing jumps.
+
 The others are played in stock KSP too:
 
 - [A rover on a truck](docs/common/integration/rover-on-a-truck.md): a small rover parked on the deck of a truck that
